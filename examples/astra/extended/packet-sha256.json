@@ -1,0 +1,37 @@
+{
+  "reference": {
+    "answers.tsv": "366a8ed2aa56d2832c81551951d91d0021e0433330bf12d094023ec10c50b760",
+    "documents/residents-2010.csv": "1797a8342cf5b7aef303277e5fe7c2ee43dd2f897d40fbc5cf9ebbe066210485",
+    "documents/residents-2020.csv": "26d1aff910f2debc14639ffa5dfe9fe2640641bfde5b54d5549685b46fd80512",
+    "questions.jsonl": "7a45b5c0fa240cebfb8eedf703dbf7aa5d628542ae033bbf1c979ef3a17fdacc",
+    "task.txt": "4eb3d481642ae265cc77099ff967d43c43ae70f2cb4123ef104986ed4396bf59"
+  },
+  "stress-a": {
+    "answers.tsv": "e1791f1b2f6110c5c8766786cb97d8d7811e29d6e556bb2edca81b2b45e36693",
+    "documents/apiary.csv": "94a5e5752f0fd505ec651c6ebfab0b87274b5bb42edd254c1efac2b972af2797",
+    "documents/cold-store.csv": "1f82371a5be8d9245c663c8def7dc178911d4f250f078f1c122808721baea2d0",
+    "questions.jsonl": "2318a54ea4f9834c90add1f0b745374189687878310fc54bbbd18be1e85d28fb",
+    "task.txt": "4eb3d481642ae265cc77099ff967d43c43ae70f2cb4123ef104986ed4396bf59"
+  },
+  "stress-b": {
+    "answers.tsv": "d7d702d596273ccfe971bf7bd12fb112881decd6f89231dcaca1ff6f0173681f",
+    "documents/harbor.csv": "439ab2e577ee8fafef7a0592c3c56593b8fa104067a351e6321aee871f6d526c",
+    "documents/kilns.csv": "dec5c2933bf0f75e9e90791b685f92e0b3087bd411e24db9ab2c73d74ae14bc3",
+    "questions.jsonl": "aa923dfa39ce623b099ec34e6210ac877314f6a55a80fdb21b6bfe2a5416e482",
+    "task.txt": "4eb3d481642ae265cc77099ff967d43c43ae70f2cb4123ef104986ed4396bf59"
+  },
+  "stress-c": {
+    "answers.tsv": "9895b0398d8415d6d96dc604dfa40b15110aa53ddf24a3172fe3f80e3cdae6bc",
+    "documents/looms.csv": "f87c23a6f383fa97370f4e9002362bd825be3084a6e53c0e7141d26002bd29ba",
+    "documents/optics.csv": "fcfdfc54cca018e06643e3fc130e5a34b89bcddfdf6826b4e85589db47bc30d4",
+    "questions.jsonl": "dfe8a6979804f39cf82470c904d7013ae92adc201dfd9fbdedcbd89b0ea26b97",
+    "task.txt": "4eb3d481642ae265cc77099ff967d43c43ae70f2cb4123ef104986ed4396bf59"
+  },
+  "stress-d": {
+    "answers.tsv": "0410f58ce410d206a1bceceacc9218ed7e9f1031101e2485d7d56582308bd203",
+    "documents/trams.csv": "a2493e990a36fabe8a4c68d364370c52d3ce85ce8d2995b408daa6bc1db4a4aa",
+    "documents/turbines.csv": "f228be1969bd068da74662153c4a546f4501aab49a6feb3bc5bc154cc5c890cd",
+    "questions.jsonl": "43abfe2dfd427fdeca40a399fb4733ef20f901bf49d5b6cb5db15fcbdc8318f8",
+    "task.txt": "4eb3d481642ae265cc77099ff967d43c43ae70f2cb4123ef104986ed4396bf59"
+  }
+}
