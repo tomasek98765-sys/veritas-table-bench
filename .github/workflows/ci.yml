@@ -1,0 +1,70 @@
+name: CI
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  core:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -v
+
+  integration:
+    name: PDF, dashboard and wheel on Python 3.12
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Validate PDFs against CSV and run the full test suite
+        run: |
+          python -m pip install -r requirements-pdf.txt
+          python -m veritas check --source pdf
+          python -m unittest discover -v
+      - name: Reproduce the checked-in dashboard byte for byte
+        run: |
+          python -m tools.replay --out "$RUNNER_TEMP/replay"
+          cmp START.html "$RUNNER_TEMP/replay/START.html"
+      - name: Exercise dashboard controls in a simulated DOM
+        run: node tests/dashboard.cjs
+      - name: Check bundled data from a clean installation outside the checkout
+        run: |
+          work="$(mktemp -d)"
+          python -m pip wheel --no-deps --wheel-dir "$work" .
+          cd "$work"
+          unset PYTHONPATH
+          python -m venv env
+          env/bin/python -m pip install --no-index --no-deps ./*.whl
+          env/bin/veritas-table-bench check
+          env/bin/veritas-table-bench check --suite stress
+          env/bin/veritas-table-bench check --suite reference
+          env/bin/veritas-table-bench check --suite challenge
