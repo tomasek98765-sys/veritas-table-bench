@@ -1,0 +1,29 @@
+name: Report a bug or disputed score
+description: Reproduce a problem with the evaluator, a case or the dashboard.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional examples. Leave out private tables, reports, logs and keys.
+        For security concerns, follow SECURITY.md before sharing details.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the release or commit, operating system and relevant Python or browser version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Give the commands or clicks. For a score, include the suite, case ID and track.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: For a disputed answer, identify the rows that support your reading of the question.
+    validations:
+      required: true
