@@ -1,0 +1,10 @@
+{
+  "task.txt": "f407617365c10609dcb3222393f5bde1ba3ec0ae12195860274cce91d09d63f9",
+  "questions.jsonl": "88311a14fd6b7e9123b9dac2d8f27f277db15657b4b4e5273c36a72eea24cc2d",
+  "answers.tsv": "20333d02419f46abad59cbd0565d0be89453a0363fbc36c944d2f395bbce4aaa",
+  "documents/freight.csv": "cb6a17b870ae493c97c4229585add835fe7e1e063fdcff912b2b4d2632c5d840",
+  "documents/laboratory.csv": "154170b21892444b550e6e30a194290eef89e04a17c3dd840be65c3232e04144",
+  "documents/ledger.csv": "e06dec4b5ce851c3e2a23ea2a3f9799ebf96603b566a75312fa6e65440d32e2c",
+  "documents/metering.csv": "e7a736b838fc232fb578e355c066811f8b56a67b5d6f9ed83a56f1246dea8698",
+  "documents/tariffs.csv": "c1e91d0ff5c852e9bb573e53052c6036ca57026fd9931146d69476d1a09f47ad"
+}

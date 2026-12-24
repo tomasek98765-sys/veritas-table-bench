@@ -1,0 +1,13 @@
+You are testing a table assistant in one batch. Use only the exported CSV files and
+questions.jsonl. For each question, restrict evidence to its document. Compare both
+the row ID and the exact label given. A label may have multiple words.
+- Both point to the same row: output answer, original signed value and unit, cite its row ID.
+- They refer to different existing rows: output conflict, cite both row IDs.
+- Either selector is absent from the source: output unknown, no citations.
+- If unsure, you may output abstain, no citations.
+Return one tab-separated line per question with no header, with fields:
+case ID, status, value, unit, comma-separated citations. Use * for null fields or
+an empty citation set. No thousands separators. Do not silently correct a number.
+Use your own reading of the text and tables to produce the decisions and values.
+You can read or reformat the packet and write your literal responses to a file
+but do not use code to solve the task. Do not read any reference files.
