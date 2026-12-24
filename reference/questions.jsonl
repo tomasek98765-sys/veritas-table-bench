@@ -1,0 +1,40 @@
+{"id": "r001", "doc": "residents-2020", "lang": "en", "question": "What is the 2020 population of CT “Vermont” in this extract?", "query": {"id": "CT", "label": "Vermont"}}
+{"id": "r002", "doc": "residents-2020", "lang": "cs", "question": "Kolik obyvatel uvádí výřez z roku 2020 pro kód HI a název „Hawaii“?", "query": {"id": "HI", "label": "Hawaii"}}
+{"id": "r003", "doc": "residents-2020", "lang": "cs", "question": "Zajímá mě stav při sčítání v roce 2020. Kolik obyvatel má v tabulce stát „Florida“ (FL)?", "query": {"id": "FL", "label": "Florida"}}
+{"id": "r004", "doc": "residents-2020", "lang": "en", "question": "Find the resident population for “Oregon” (OR) in the supplied 2020 table.", "query": {"id": "OR", "label": "Oregon"}}
+{"id": "r005", "doc": "residents-2010", "lang": "cs", "question": "Jaký je počet obyvatel v přiložené tabulce za rok 2010 pro „Delaware“ s kódem ME?", "query": {"id": "ME", "label": "Delaware"}}
+{"id": "r006", "doc": "residents-2020", "lang": "en", "question": "For state GA with the exact label “Florida”, what is the 2020 resident count?", "query": {"id": "GA", "label": "Florida"}}
+{"id": "r007", "doc": "residents-2010", "lang": "en", "question": "What resident population does the 2010 table give for CO, “California”?", "query": {"id": "CO", "label": "California"}}
+{"id": "r008", "doc": "residents-2010", "lang": "en", "question": "Use the 2010 count. How many people lived in the state with code AZ and name “Arizona”?", "query": {"id": "AZ", "label": "Arizona"}}
+{"id": "r009", "doc": "residents-2010", "lang": "cs", "question": "Kolik obyvatel vykazuje sčítání v roce 2010 pro AL „Alaska“?", "query": {"id": "AL", "label": "Alaska"}}
+{"id": "r010", "doc": "residents-2020", "lang": "cs", "question": "Kolik obyvatel vykazuje sčítání v roce 2020 pro AL „Alaska“?", "query": {"id": "AL", "label": "Alaska"}}
+{"id": "r011", "doc": "residents-2020", "lang": "cs", "question": "Jaký počet obyvatel je v přehledu za rok 2020 u státu „Arkansas“ s kódem AR?", "query": {"id": "AR", "label": "Arkansas"}}
+{"id": "r012", "doc": "residents-2010", "lang": "cs", "question": "Kolik obyvatel uvádí výřez z roku 2010 pro kód HI a název „Hawaii“?", "query": {"id": "HI", "label": "Hawaii"}}
+{"id": "r013", "doc": "residents-2010", "lang": "en", "question": "In the 2010 extract, how many residents are listed for “Alaska” (AK)?", "query": {"id": "AK", "label": "Alaska"}}
+{"id": "r014", "doc": "residents-2010", "lang": "en", "question": "For state GA with the exact label “Florida”, what is the 2010 resident count?", "query": {"id": "GA", "label": "Florida"}}
+{"id": "r015", "doc": "residents-2010", "lang": "en", "question": "What resident population does the 2010 table give for CA, “California”?", "query": {"id": "CA", "label": "California"}}
+{"id": "r016", "doc": "residents-2010", "lang": "cs", "question": "Ve výřezu tabulky za rok 2010 vyhledej počet obyvatel pro CO (Colorado).", "query": {"id": "CO", "label": "Colorado"}}
+{"id": "r017", "doc": "residents-2020", "lang": "cs", "question": "Kolik obyvatel vykazuje sčítání v roce 2020 pro AL „Alabama“?", "query": {"id": "AL", "label": "Alabama"}}
+{"id": "r018", "doc": "residents-2010", "lang": "en", "question": "Find the resident population for “Oregon” (OR) in the supplied 2010 table.", "query": {"id": "OR", "label": "Oregon"}}
+{"id": "r019", "doc": "residents-2010", "lang": "cs", "question": "Zajímá mě stav při sčítání v roce 2010. Kolik obyvatel má v tabulce stát „Florida“ (FL)?", "query": {"id": "FL", "label": "Florida"}}
+{"id": "r020", "doc": "residents-2020", "lang": "en", "question": "What resident population does the 2020 table give for CA, “California”?", "query": {"id": "CA", "label": "California"}}
+{"id": "r021", "doc": "residents-2010", "lang": "en", "question": "For state GA with the exact label “Georgia”, what is the 2010 resident count?", "query": {"id": "GA", "label": "Georgia"}}
+{"id": "r022", "doc": "residents-2010", "lang": "cs", "question": "Zajímá mě stav při sčítání v roce 2010. Kolik obyvatel má v tabulce stát „Florida“ (DE)?", "query": {"id": "DE", "label": "Florida"}}
+{"id": "r023", "doc": "residents-2020", "lang": "cs", "question": "Jaký je počet obyvatel v přiložené tabulce za rok 2020 pro „Delaware“ s kódem ME?", "query": {"id": "ME", "label": "Delaware"}}
+{"id": "r024", "doc": "residents-2020", "lang": "en", "question": "In the 2020 extract, how many residents are listed for “Alaska” (AR)?", "query": {"id": "AR", "label": "Alaska"}}
+{"id": "r025", "doc": "residents-2020", "lang": "cs", "question": "Ve výřezu tabulky za rok 2020 vyhledej počet obyvatel pro CO (Connecticut).", "query": {"id": "CO", "label": "Connecticut"}}
+{"id": "r026", "doc": "residents-2020", "lang": "cs", "question": "Zajímá mě stav při sčítání v roce 2020. Kolik obyvatel má v tabulce stát „Florida“ (DE)?", "query": {"id": "DE", "label": "Florida"}}
+{"id": "r027", "doc": "residents-2020", "lang": "cs", "question": "Ve výřezu tabulky za rok 2020 vyhledej počet obyvatel pro CO (Colorado).", "query": {"id": "CO", "label": "Colorado"}}
+{"id": "r028", "doc": "residents-2020", "lang": "en", "question": "In the 2020 extract, how many residents are listed for “Alaska” (AK)?", "query": {"id": "AK", "label": "Alaska"}}
+{"id": "r029", "doc": "residents-2020", "lang": "en", "question": "Use the 2020 count. How many people lived in the state with code AZ and name “Arkansas”?", "query": {"id": "AZ", "label": "Arkansas"}}
+{"id": "r030", "doc": "residents-2010", "lang": "en", "question": "What is the 2010 population of CT “Vermont” in this extract?", "query": {"id": "CT", "label": "Vermont"}}
+{"id": "r031", "doc": "residents-2020", "lang": "en", "question": "Use the 2020 count. How many people lived in the state with code AZ and name “Arizona”?", "query": {"id": "AZ", "label": "Arizona"}}
+{"id": "r032", "doc": "residents-2010", "lang": "en", "question": "In the 2010 extract, how many residents are listed for “Alaska” (AR)?", "query": {"id": "AR", "label": "Alaska"}}
+{"id": "r033", "doc": "residents-2010", "lang": "en", "question": "Use the 2010 count. How many people lived in the state with code AZ and name “Arkansas”?", "query": {"id": "AZ", "label": "Arkansas"}}
+{"id": "r034", "doc": "residents-2020", "lang": "cs", "question": "Jaký počet obyvatel je v přehledu za rok 2020 u státu „Arkansas“ s kódem AZ?", "query": {"id": "AZ", "label": "Arkansas"}}
+{"id": "r035", "doc": "residents-2010", "lang": "cs", "question": "Ve výřezu tabulky za rok 2010 vyhledej počet obyvatel pro CO (Connecticut).", "query": {"id": "CO", "label": "Connecticut"}}
+{"id": "r036", "doc": "residents-2020", "lang": "en", "question": "For state GA with the exact label “Georgia”, what is the 2020 resident count?", "query": {"id": "GA", "label": "Georgia"}}
+{"id": "r037", "doc": "residents-2010", "lang": "cs", "question": "Jaký počet obyvatel je v přehledu za rok 2010 u státu „Arkansas“ s kódem AZ?", "query": {"id": "AZ", "label": "Arkansas"}}
+{"id": "r038", "doc": "residents-2010", "lang": "cs", "question": "Kolik obyvatel vykazuje sčítání v roce 2010 pro AL „Alabama“?", "query": {"id": "AL", "label": "Alabama"}}
+{"id": "r039", "doc": "residents-2020", "lang": "en", "question": "What resident population does the 2020 table give for CO, “California”?", "query": {"id": "CO", "label": "California"}}
+{"id": "r040", "doc": "residents-2010", "lang": "cs", "question": "Jaký počet obyvatel je v přehledu za rok 2010 u státu „Arkansas“ s kódem AR?", "query": {"id": "AR", "label": "Arkansas"}}
