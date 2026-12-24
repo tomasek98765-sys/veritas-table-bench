@@ -1,0 +1,120 @@
+{"id": "v001", "doc": "tariffs", "lang": "cs", "question": "Kolik stojí A12 Start?", "query": {"id": "A12", "label": "Start"}}
+{"id": "v002", "doc": "tariffs", "lang": "cs", "question": "Kolik stojí A12 Plus?", "query": {"id": "A12", "label": "Plus"}}
+{"id": "v003", "doc": "freight", "lang": "cs", "question": "Jaký hmotnostní limit platí pro službu A21 „Kurýr“?", "query": {"id": "A21", "label": "Kurýr"}}
+{"id": "v004", "doc": "freight", "lang": "en", "question": "How heavy can a parcel be with service A12, “Expres”?", "query": {"id": "A12", "label": "Expres"}}
+{"id": "v005", "doc": "freight", "lang": "cs", "question": "Jaký hmotnostní limit platí pro službu R09 „Kurýr“?", "query": {"id": "R09", "label": "Kurýr"}}
+{"id": "v006", "doc": "freight", "lang": "en", "question": "How heavy can a parcel be with service R90, “Start”?", "query": {"id": "R90", "label": "Start"}}
+{"id": "v007", "doc": "tariffs", "lang": "cs", "question": "Na kolik měsíčně vyjde tarif A13 „Cesty“?", "query": {"id": "A13", "label": "Cesty"}}
+{"id": "v008", "doc": "ledger", "lang": "cs", "question": "O kolik se změnil zůstatek při pohybu „Vratka zboží“ (F24)?", "query": {"id": "F24", "label": "Vratka zboží"}}
+{"id": "v009", "doc": "tariffs", "lang": "en", "question": "What monthly price is listed for B70 Plus Max?", "query": {"id": "B70", "label": "Plus Max"}}
+{"id": "v010", "doc": "metering", "lang": "cs", "question": "Jakou spotřebu uvádí výkaz pro E61 (Dílna)?", "query": {"id": "E61", "label": "Dílna"}}
+{"id": "v011", "doc": "freight", "lang": "cs", "question": "Jakou nejvyšší hmotnost povoluje služba N81 s názvem „Paleta 120“?", "query": {"id": "N81", "label": "Paleta 120"}}
+{"id": "v012", "doc": "tariffs", "lang": "en", "question": "How much does plan D23, “Cesty”, cost per month?", "query": {"id": "D23", "label": "Cesty"}}
+{"id": "v013", "doc": "tariffs", "lang": "cs", "question": "Kolik činí paušál za tarif s kódem A21 a názvem „Start Mini“?", "query": {"id": "A21", "label": "Start Mini"}}
+{"id": "v014", "doc": "laboratory", "lang": "cs", "question": "Jak dopadlo měření s kódem T23 a názvem „Komora C“?", "query": {"id": "T23", "label": "Komora C"}}
+{"id": "v015", "doc": "freight", "lang": "cs", "question": "Jakou nejvyšší hmotnost povoluje služba N81 s názvem „Dopis S“?", "query": {"id": "N81", "label": "Dopis S"}}
+{"id": "v016", "doc": "metering", "lang": "cs", "question": "Kolik vykazuje odběrné místo „Myčka A“ s identifikátorem W20?", "query": {"id": "W20", "label": "Myčka A"}}
+{"id": "v017", "doc": "tariffs", "lang": "cs", "question": "Kolik stojí A22 Start?", "query": {"id": "A22", "label": "Start"}}
+{"id": "v018", "doc": "ledger", "lang": "cs", "question": "Jaká je hodnota transakce T32 s popisem „Doprava Brno“?", "query": {"id": "T32", "label": "Doprava Brno"}}
+{"id": "v019", "doc": "tariffs", "lang": "en", "question": "What monthly price is listed for B70 Plus Mini?", "query": {"id": "B70", "label": "Plus Mini"}}
+{"id": "v020", "doc": "ledger", "lang": "cs", "question": "Jaká částka je ve výpisu u transakce „Poplatek převodem“ s identifikátorem P12?", "query": {"id": "P12", "label": "Poplatek převodem"}}
+{"id": "v021", "doc": "freight", "lang": "cs", "question": "Kolik smí vážit zásilka včetně obalu u služby B07 (Expres Plus)?", "query": {"id": "B07", "label": "Expres Plus"}}
+{"id": "v022", "doc": "freight", "lang": "cs", "question": "Kolik smí vážit zásilka včetně obalu u služby B07 (Expres)?", "query": {"id": "B07", "label": "Expres"}}
+{"id": "v023", "doc": "metering", "lang": "en", "question": "What was the monthly consumption at Vrátnice (meter W20)?", "query": {"id": "W20", "label": "Vrátnice"}}
+{"id": "v024", "doc": "ledger", "lang": "cs", "question": "Jaká je částka včetně znaménka u platby V03 (Vratka obalů)?", "query": {"id": "V03", "label": "Vratka obalů"}}
+{"id": "v025", "doc": "metering", "lang": "cs", "question": "Kolik vykazuje odběrné místo „Myčka A“ s identifikátorem W02?", "query": {"id": "W02", "label": "Myčka A"}}
+{"id": "v026", "doc": "tariffs", "lang": "cs", "question": "Jaká je cena za měsíc u tarifu „Volání“ (B08)?", "query": {"id": "B08", "label": "Volání"}}
+{"id": "v027", "doc": "ledger", "lang": "en", "question": "What amount does the ledger show for transaction K11, “Záloha Jih”?", "query": {"id": "K11", "label": "Záloha Jih"}}
+{"id": "v028", "doc": "freight", "lang": "cs", "question": "Kolik může nejvýše vážit zásilka u služby „Start“ (A21)?", "query": {"id": "A21", "label": "Start"}}
+{"id": "v029", "doc": "freight", "lang": "en", "question": "How heavy can a parcel be with service A12, “Start”?", "query": {"id": "A12", "label": "Start"}}
+{"id": "v030", "doc": "laboratory", "lang": "en", "question": "What reading does the lab report give for Délka vzorku (code L11)?", "query": {"id": "L11", "label": "Délka vzorku"}}
+{"id": "v031", "doc": "tariffs", "lang": "cs", "question": "Jaká je cena za měsíc u tarifu „Plus Max“ (C01)?", "query": {"id": "C01", "label": "Plus Max"}}
+{"id": "v032", "doc": "laboratory", "lang": "en", "question": "What value was measured for T23, “Hmotnost B”?", "query": {"id": "T23", "label": "Hmotnost B"}}
+{"id": "v033", "doc": "freight", "lang": "cs", "question": "Jaký limit hmotnosti má služba „Paleta 80“ s kódem B70?", "query": {"id": "B70", "label": "Paleta 80"}}
+{"id": "v034", "doc": "ledger", "lang": "en", "question": "How much did “Nájem skladu” with code F42 change the balance by?", "query": {"id": "F42", "label": "Nájem skladu"}}
+{"id": "v035", "doc": "tariffs", "lang": "cs", "question": "Jaký měsíční paušál má tarif „Cesty Pro“ s kódem D23?", "query": {"id": "D23", "label": "Cesty Pro"}}
+{"id": "v036", "doc": "metering", "lang": "en", "question": "How much did the site “Kotelna Sever” (W23) consume over the month?", "query": {"id": "W23", "label": "Kotelna Sever"}}
+{"id": "v037", "doc": "laboratory", "lang": "cs", "question": "Jak dopadlo měření s kódem T03 a názvem „Komora D“?", "query": {"id": "T03", "label": "Komora D"}}
+{"id": "v038", "doc": "freight", "lang": "cs", "question": "Jaký limit hmotnosti má služba „Expres Plus“ s kódem B70?", "query": {"id": "B70", "label": "Expres Plus"}}
+{"id": "v039", "doc": "tariffs", "lang": "en", "question": "What is the monthly fee for Rodina (code A22)?", "query": {"id": "A22", "label": "Rodina"}}
+{"id": "v040", "doc": "freight", "lang": "en", "question": "What is the maximum shipment weight under N81 Paleta 80?", "query": {"id": "N81", "label": "Paleta 80"}}
+{"id": "v041", "doc": "ledger", "lang": "cs", "question": "Jaká je hodnota transakce T31 s popisem „Doprava Brno“?", "query": {"id": "T31", "label": "Doprava Brno"}}
+{"id": "v042", "doc": "tariffs", "lang": "en", "question": "How much does plan D32, “Cesty”, cost per month?", "query": {"id": "D32", "label": "Cesty"}}
+{"id": "v043", "doc": "freight", "lang": "cs", "question": "Jaký limit hmotnosti má služba „Priority“ s kódem B08?", "query": {"id": "B08", "label": "Priority"}}
+{"id": "v044", "doc": "tariffs", "lang": "en", "question": "What is the monthly fee for Rodina (code C10)?", "query": {"id": "C10", "label": "Rodina"}}
+{"id": "v045", "doc": "ledger", "lang": "cs", "question": "Jakou hodnotu má pohyb „Nájem dílny“ s kódem K10?", "query": {"id": "K10", "label": "Nájem dílny"}}
+{"id": "v046", "doc": "freight", "lang": "cs", "question": "Kolik může nejvýše vážit zásilka u služby „Start XL“ (A21)?", "query": {"id": "A21", "label": "Start XL"}}
+{"id": "v047", "doc": "freight", "lang": "cs", "question": "Jaká je maximální hmotnost zásilky pro R09 Dopis L?", "query": {"id": "R09", "label": "Dopis L"}}
+{"id": "v048", "doc": "ledger", "lang": "en", "question": "What amount does the ledger show for transaction F24, “Záloha Jih”?", "query": {"id": "F24", "label": "Záloha Jih"}}
+{"id": "v049", "doc": "tariffs", "lang": "cs", "question": "Kolik měsíčně zaplatím za tarif B07 (Plus)?", "query": {"id": "B07", "label": "Plus"}}
+{"id": "v050", "doc": "metering", "lang": "cs", "question": "Jaká byla měsíční spotřeba v provozu „Hala 11“ s kódem E16?", "query": {"id": "E16", "label": "Hala 11"}}
+{"id": "v051", "doc": "ledger", "lang": "en", "question": "How much did “Převod mzdy” with code F22 change the balance by?", "query": {"id": "F22", "label": "Převod mzdy"}}
+{"id": "v052", "doc": "metering", "lang": "en", "question": "How much did the site “Kotelna Sever” (H31) consume over the month?", "query": {"id": "H31", "label": "Kotelna Sever"}}
+{"id": "v053", "doc": "freight", "lang": "cs", "question": "Jaká je maximální hmotnost zásilky pro P51 Dopis L?", "query": {"id": "P51", "label": "Dopis L"}}
+{"id": "v054", "doc": "freight", "lang": "cs", "question": "Jakou nejvyšší hmotnost povoluje služba R90 s názvem „Paleta 120“?", "query": {"id": "R90", "label": "Paleta 120"}}
+{"id": "v055", "doc": "freight", "lang": "en", "question": "What is the weight limit for Dopis M (service P50)?", "query": {"id": "P50", "label": "Dopis M"}}
+{"id": "v056", "doc": "ledger", "lang": "en", "question": "How much did “Záloha Sever” with code F42 change the balance by?", "query": {"id": "F42", "label": "Záloha Sever"}}
+{"id": "v057", "doc": "laboratory", "lang": "cs", "question": "Jaký výsledek má měření „Šířka vzorku“ s kódem L12?", "query": {"id": "L12", "label": "Šířka vzorku"}}
+{"id": "v058", "doc": "tariffs", "lang": "cs", "question": "Jaká částka se účtuje každý měsíc za tarif Start Mini s označením C10?", "query": {"id": "C10", "label": "Start Mini"}}
+{"id": "v059", "doc": "ledger", "lang": "cs", "question": "Jaká částka je zaúčtovaná u položky K01 „Nájem skladu“?", "query": {"id": "K01", "label": "Nájem skladu"}}
+{"id": "v060", "doc": "metering", "lang": "en", "question": "How much did the site “Kotelna Sever” (E12) consume over the month?", "query": {"id": "E12", "label": "Kotelna Sever"}}
+{"id": "v061", "doc": "laboratory", "lang": "cs", "question": "Jaká je naměřená hodnota v řádku M01 Hmotnost B?", "query": {"id": "M01", "label": "Hmotnost B"}}
+{"id": "v062", "doc": "metering", "lang": "en", "question": "What was the monthly consumption at Myčka B (meter W20)?", "query": {"id": "W20", "label": "Myčka B"}}
+{"id": "v063", "doc": "ledger", "lang": "cs", "question": "Jaká částka figuruje ve výpisu pod označením P21 Vratka obalů?", "query": {"id": "P21", "label": "Vratka obalů"}}
+{"id": "v064", "doc": "laboratory", "lang": "en", "question": "What value was measured for T02, “Hmotnost B”?", "query": {"id": "T02", "label": "Hmotnost B"}}
+{"id": "v065", "doc": "laboratory", "lang": "cs", "question": "Kolik ukazuje protokol u měření T02 (Komora A)?", "query": {"id": "T02", "label": "Komora A"}}
+{"id": "v066", "doc": "ledger", "lang": "cs", "question": "Jaká je částka včetně znaménka u platby V03 (Vratka zboží)?", "query": {"id": "V03", "label": "Vratka zboží"}}
+{"id": "v067", "doc": "laboratory", "lang": "cs", "question": "Jaký údaj je zapsaný u měření „Komora D“ pod kódem T30?", "query": {"id": "T30", "label": "Komora D"}}
+{"id": "v068", "doc": "ledger", "lang": "cs", "question": "O kolik se změnil zůstatek při pohybu „Vratka zboží“ (V30)?", "query": {"id": "V30", "label": "Vratka zboží"}}
+{"id": "v069", "doc": "tariffs", "lang": "cs", "question": "Jaká je cena za měsíc u tarifu „Plus Max“ (B08)?", "query": {"id": "B08", "label": "Plus Max"}}
+{"id": "v070", "doc": "metering", "lang": "cs", "question": "Jaká byla měsíční spotřeba v provozu „Hala 11“ s kódem E51?", "query": {"id": "E51", "label": "Hala 11"}}
+{"id": "v071", "doc": "freight", "lang": "cs", "question": "Jak těžkou zásilku lze poslat službou „Dopis S“ pod kódem P05?", "query": {"id": "P05", "label": "Dopis S"}}
+{"id": "v072", "doc": "laboratory", "lang": "cs", "question": "Jak dopadlo měření s kódem T03 a názvem „Komora C“?", "query": {"id": "T03", "label": "Komora C"}}
+{"id": "v073", "doc": "metering", "lang": "cs", "question": "Kolik se spotřebovalo na odběrném místě W23 „Zahrada“?", "query": {"id": "W23", "label": "Zahrada"}}
+{"id": "v074", "doc": "ledger", "lang": "cs", "question": "Jakou hodnotu má pohyb „Nájem dílny“ s kódem T31?", "query": {"id": "T31", "label": "Nájem dílny"}}
+{"id": "v075", "doc": "metering", "lang": "cs", "question": "Kolik vykazuje odběrné místo „Sklad“ s identifikátorem W32?", "query": {"id": "W32", "label": "Sklad"}}
+{"id": "v076", "doc": "laboratory", "lang": "cs", "question": "Jaká hodnota byla naměřena u položky T20 „Komora B“?", "query": {"id": "T20", "label": "Komora B"}}
+{"id": "v077", "doc": "metering", "lang": "cs", "question": "Jaká spotřeba připadá na měřidlo H31 označené „Kotelna Jih“?", "query": {"id": "H31", "label": "Kotelna Jih"}}
+{"id": "v078", "doc": "tariffs", "lang": "en", "question": "How much does plan D24, “Weekend”, cost per month?", "query": {"id": "D24", "label": "Weekend"}}
+{"id": "v079", "doc": "ledger", "lang": "en", "question": "What signed amount was posted for P12 (Doprava Praha)?", "query": {"id": "P12", "label": "Doprava Praha"}}
+{"id": "v080", "doc": "metering", "lang": "cs", "question": "Jakou spotřebu uvádí výkaz pro E12 (Dílna)?", "query": {"id": "E12", "label": "Dílna"}}
+{"id": "v081", "doc": "metering", "lang": "cs", "question": "Kolik naměřili za měsíc v provozu „Kotelna Jih“ (E11)?", "query": {"id": "E11", "label": "Kotelna Jih"}}
+{"id": "v082", "doc": "laboratory", "lang": "en", "question": "What value was measured for M10, “Hmotnost B”?", "query": {"id": "M10", "label": "Hmotnost B"}}
+{"id": "v083", "doc": "metering", "lang": "cs", "question": "Kolik naměřili za měsíc v provozu „Dílna malá“ (E11)?", "query": {"id": "E11", "label": "Dílna malá"}}
+{"id": "v084", "doc": "laboratory", "lang": "cs", "question": "Jaká hodnota byla naměřena u položky T20 „Teplota lázně“?", "query": {"id": "T20", "label": "Teplota lázně"}}
+{"id": "v085", "doc": "metering", "lang": "cs", "question": "Jaký je údaj o spotřebě v řádku E16 Hala 2?", "query": {"id": "E16", "label": "Hala 2"}}
+{"id": "v086", "doc": "laboratory", "lang": "cs", "question": "Jaký údaj je zapsaný u měření „Komora D“ pod kódem H40?", "query": {"id": "H40", "label": "Komora D"}}
+{"id": "v087", "doc": "tariffs", "lang": "en", "question": "What is the monthly fee for Rodina (code C01)?", "query": {"id": "C01", "label": "Rodina"}}
+{"id": "v088", "doc": "ledger", "lang": "cs", "question": "Jaká částka figuruje ve výpisu pod označením K11 Poplatek převodem?", "query": {"id": "K11", "label": "Poplatek převodem"}}
+{"id": "v089", "doc": "metering", "lang": "cs", "question": "Jaká spotřeba připadá na měřidlo H13 označené „Kotelna Jih“?", "query": {"id": "H13", "label": "Kotelna Jih"}}
+{"id": "v090", "doc": "freight", "lang": "en", "question": "What is the weight limit for Dopis M (service P51)?", "query": {"id": "P51", "label": "Dopis M"}}
+{"id": "v091", "doc": "ledger", "lang": "cs", "question": "Jaká částka figuruje ve výpisu pod označením P21 Poplatek převodem?", "query": {"id": "P21", "label": "Poplatek převodem"}}
+{"id": "v092", "doc": "laboratory", "lang": "cs", "question": "Jaká je naměřená hodnota v řádku M01 Hmotnost A?", "query": {"id": "M01", "label": "Hmotnost A"}}
+{"id": "v093", "doc": "freight", "lang": "en", "question": "What is the maximum shipment weight under N18 Paleta 80?", "query": {"id": "N18", "label": "Paleta 80"}}
+{"id": "v094", "doc": "laboratory", "lang": "en", "question": "What result is recorded for measurement H40 (Vlhkost 2)?", "query": {"id": "H40", "label": "Vlhkost 2"}}
+{"id": "v095", "doc": "tariffs", "lang": "cs", "question": "Kolik měsíčně zaplatím za tarif B70 (Plus)?", "query": {"id": "B70", "label": "Plus"}}
+{"id": "v096", "doc": "tariffs", "lang": "cs", "question": "Jaký měsíční paušál má tarif „Start“ s kódem D23?", "query": {"id": "D23", "label": "Start"}}
+{"id": "v097", "doc": "laboratory", "lang": "cs", "question": "Jaká hodnota je v protokolu u položky „Vlhkost 1“ (H04)?", "query": {"id": "H04", "label": "Vlhkost 1"}}
+{"id": "v098", "doc": "freight", "lang": "cs", "question": "Jak těžkou zásilku lze poslat službou „Dopis S“ pod kódem P50?", "query": {"id": "P50", "label": "Dopis S"}}
+{"id": "v099", "doc": "ledger", "lang": "en", "question": "What amount does the ledger show for transaction F24, “Záloha Sever”?", "query": {"id": "F24", "label": "Záloha Sever"}}
+{"id": "v100", "doc": "laboratory", "lang": "en", "question": "What result is recorded for measurement H40 (Vlhkost 1)?", "query": {"id": "H40", "label": "Vlhkost 1"}}
+{"id": "v101", "doc": "metering", "lang": "cs", "question": "Jakou spotřebu uvádí výkaz pro E61 (Dílna malá)?", "query": {"id": "E61", "label": "Dílna malá"}}
+{"id": "v102", "doc": "metering", "lang": "en", "question": "What usage is recorded for meter E15, “Hala 1”?", "query": {"id": "E15", "label": "Hala 1"}}
+{"id": "v103", "doc": "laboratory", "lang": "cs", "question": "Jaká hodnota byla naměřena u položky T03 „Komora B“?", "query": {"id": "T03", "label": "Komora B"}}
+{"id": "v104", "doc": "ledger", "lang": "cs", "question": "Jakou hodnotu má pohyb „Dobropis“ s kódem K10?", "query": {"id": "K10", "label": "Dobropis"}}
+{"id": "v105", "doc": "ledger", "lang": "cs", "question": "Jaká částka je ve výpisu u transakce „Poplatek kartou“ s identifikátorem P12?", "query": {"id": "P12", "label": "Poplatek kartou"}}
+{"id": "v106", "doc": "laboratory", "lang": "en", "question": "What reading does the lab report give for Hmotnost A (code L11)?", "query": {"id": "L11", "label": "Hmotnost A"}}
+{"id": "v107", "doc": "laboratory", "lang": "cs", "question": "Jaký výsledek má měření „Šířka vzorku“ s kódem L11?", "query": {"id": "L11", "label": "Šířka vzorku"}}
+{"id": "v108", "doc": "metering", "lang": "cs", "question": "Jaký je údaj o spotřebě v řádku E16 Dílna?", "query": {"id": "E16", "label": "Dílna"}}
+{"id": "v109", "doc": "metering", "lang": "en", "question": "What was the monthly consumption at Hala 1 (meter W20)?", "query": {"id": "W20", "label": "Hala 1"}}
+{"id": "v110", "doc": "freight", "lang": "en", "question": "What is the weight limit for Balík XS (service P50)?", "query": {"id": "P50", "label": "Balík XS"}}
+{"id": "v111", "doc": "tariffs", "lang": "cs", "question": "Jaká částka se účtuje každý měsíc za tarif Rodina Duo s označením C10?", "query": {"id": "C10", "label": "Rodina Duo"}}
+{"id": "v112", "doc": "metering", "lang": "en", "question": "What usage is recorded for meter E51, “Hala 1”?", "query": {"id": "E51", "label": "Hala 1"}}
+{"id": "v113", "doc": "metering", "lang": "cs", "question": "Kolik se spotřebovalo na odběrném místě W23 „Myčka A“?", "query": {"id": "W23", "label": "Myčka A"}}
+{"id": "v114", "doc": "laboratory", "lang": "en", "question": "What result is recorded for measurement M11 (Objem vzorku)?", "query": {"id": "M11", "label": "Objem vzorku"}}
+{"id": "v115", "doc": "laboratory", "lang": "cs", "question": "Jaká hodnota je v protokolu u položky „Šířka vzorku“ (H04)?", "query": {"id": "H04", "label": "Šířka vzorku"}}
+{"id": "v116", "doc": "ledger", "lang": "cs", "question": "Jaká částka je zaúčtovaná u položky K10 „Nájem skladu“?", "query": {"id": "K10", "label": "Nájem skladu"}}
+{"id": "v117", "doc": "tariffs", "lang": "cs", "question": "Na kolik měsíčně vyjde tarif A13 „Start Max“?", "query": {"id": "A13", "label": "Start Max"}}
+{"id": "v118", "doc": "laboratory", "lang": "cs", "question": "Kolik ukazuje protokol u měření T20 (Komora A)?", "query": {"id": "T20", "label": "Komora A"}}
+{"id": "v119", "doc": "ledger", "lang": "en", "question": "What signed amount was posted for T32 (Doprava Praha)?", "query": {"id": "T32", "label": "Doprava Praha"}}
+{"id": "v120", "doc": "tariffs", "lang": "cs", "question": "Kolik činí paušál za tarif s kódem A13 a názvem „Start Mini“?", "query": {"id": "A13", "label": "Start Mini"}}
