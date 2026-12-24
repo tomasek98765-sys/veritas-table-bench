@@ -1,0 +1,11 @@
+id,label,value,unit
+A12,Start,2.5,kg
+A21,Start XL,5,kg
+P05,Dopis S,250,g
+P50,Dopis M,500,g
+P51,Dopis L,750,g
+B07,Expres,12.5,kg
+B70,Expres Plus,25,kg
+N18,Paleta 80,0.8,t
+N81,Paleta 120,1.2,t
+R09,Kurýr,8,kg

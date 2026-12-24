@@ -1,0 +1,11 @@
+id,label,value,unit
+E15,Hala 1,1250.6,kWh
+E51,Hala 11,1250.9,kWh
+E16,Hala 2,910,kWh
+W02,Myčka A,45.25,m³
+W20,Myčka B,45.52,m³
+H13,Kotelna Jih,12.5,GJ
+H31,Kotelna Sever,21.5,GJ
+E61,Dílna,910,kWh
+W23,Zahrada,0,m³
+E11,Dílna malá,199.8,kWh

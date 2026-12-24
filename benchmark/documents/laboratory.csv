@@ -1,0 +1,11 @@
+id,label,value,unit
+T02,Komora A,-18.5,°C
+T20,Komora B,-15.8,°C
+T03,Komora C,4.2,°C
+H04,Vlhkost 1,42.7,%
+H40,Vlhkost 2,47.2,%
+L11,Délka vzorku,8.05,mm
+L12,Šířka vzorku,8.50,mm
+M01,Hmotnost A,0.025,g
+M10,Hmotnost B,25,mg
+T30,Komora D,0.0,°C
