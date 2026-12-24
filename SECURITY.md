@@ -1,0 +1,22 @@
+# Reporting a security issue
+
+If GitHub shows **Report a vulnerability** in this repository's security
+section, select it to [submit a private report](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
+If the option is missing, use an existing private channel with a maintainer
+or open an issue asking only for a private contact. Keep vulnerability details
+and affected files out of public issues and pull requests.
+
+Include the version or commit, operating system, affected command or page,
+observed impact and steps to reproduce using a small fictional example.
+Remove credentials, personal details and private paths.
+
+## Handling benchmark data
+
+- HTML reports contain executable JavaScript and embed source rows, questions,
+  reference answers and predictions. Filters only change what is visible.
+  Share reports only with people allowed to see the entire dataset.
+- A text export omits the answer key but still includes source documents.
+  Check permission before sending an export to an external model or service.
+- Open HTML only from trusted sources. Treat unfamiliar PDFs and prediction
+  files as untrusted input. Use an isolated environment without credentials
+  or access to sensitive files when you need to inspect them.

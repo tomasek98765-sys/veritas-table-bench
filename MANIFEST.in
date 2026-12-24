@@ -1,0 +1,9 @@
+include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md START.html requirements-pdf.txt
+recursive-include docs *.md *.txt
+recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv
+recursive-include tests *.py *.cjs
+recursive-include tools *.py
+recursive-include benchmark *.csv *.pdf *.jsonl *.md
+recursive-include challenge *.csv *.jsonl *.md SHA256SUMS
+recursive-include stress *.csv *.jsonl *.md
+recursive-include reference *.csv *.jsonl *.md

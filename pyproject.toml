@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritas-table-bench"
+dynamic = ["version"]
+description = "Offline tests for assistant answers, conflicts and row citations in tables"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md", "docs/font-notice.txt"]
+keywords = ["evaluation", "grounding", "citations", "tables", "benchmark"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+    "Natural Language :: Czech",
+    "Natural Language :: English",
+]
+
+[project.optional-dependencies]
+pdf = ["pdfplumber==0.11.9"]
+
+[project.scripts]
+veritas-table-bench = "veritas.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "veritas.__version__"}
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "veritas",
+    "veritas._suites.benchmark",
+    "veritas._suites.challenge",
+    "veritas._suites.stress",
+    "veritas._suites.reference",
+]
+
+[tool.setuptools.package-dir]
+"veritas._suites.benchmark" = "benchmark"
+"veritas._suites.challenge" = "challenge"
+"veritas._suites.stress" = "stress"
+"veritas._suites.reference" = "reference"
+
+[tool.setuptools.package-data]
+"*" = ["questions.jsonl", "gold.jsonl", "documents/*.csv", "documents/*.pdf", "README.md"]

@@ -1,0 +1,2 @@
+# Optional PDF reading and cross-checking
+pdfplumber==0.11.9
