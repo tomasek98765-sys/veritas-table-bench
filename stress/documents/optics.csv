@@ -1,0 +1,21 @@
+id,label,value,unit
+C-01,Čočka,10.5,µm
+Z-30,Zrcadlo 33,-0.625,mm
+B-700,"Beam, narrow",-80,µm
+C-101,Čočka B,0.105,mm
+C-11,Čočka A,0,µm
+R-112,Rim Blue,-2.0,µm
+Z-03,Zrcadlo 31,-6.25,µm
+B-07,Beam II,-0.008,mm
+B-707,"Beam, wide",0.080,mm
+C-100,Čočka B2,-1.05,mm
+Z-330,Zrcadlo,-6.250,µm
+B-770,Beam I,0.8,µm
+C-110,Čočka A2,-105,µm
+R-12,Rim,0.020,mm
+B-77,Beam III,8,µm
+R-211,Rim Red 1,0.2,mm
+R-21,Rim Red 10,20,µm
+Z-333,Zrcadlo 3,0.0625,mm
+R-121,Rim Red 11,-0.020,mm
+Z-303,Zrcadlo 30,0.00,mm

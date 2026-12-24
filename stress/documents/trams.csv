@@ -1,0 +1,21 @@
+id,label,value,unit
+U-77,Úvoz,0.25,min
+E-303,Elm St,42,s
+D-12,Dvůr B2,35,s
+D-211,"Dvůr, park",0,s
+E-03,"Elm St, depot",-42,s
+E-33,Elm Sq,-42,s
+L-11,"Lake End, loop",15,s
+L-01,Lake End A,-1.5,min
+U-700,"Úvoz, škola",-25,s
+L-10,Lake End,-15,s
+D-121,Dvůr B1,-3.5,min
+L-100,Lake,0,s
+E-30,Elm,4.2,min
+L-110,Lake End B,1.50,min
+D-212,Dvůr,3.05,min
+U-707,"Úvoz, most",25,s
+U-07,Úvoz I,-0.25,min
+E-330,Elm St S,0.42,min
+U-70,Úvoz II,2.5,min
+D-112,Dvůr B,0.0,min

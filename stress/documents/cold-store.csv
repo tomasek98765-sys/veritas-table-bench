@@ -1,0 +1,21 @@
+id,label,value,unit
+K-212,Komora A,0.05,°C
+K-211,Komora B2,0.0,°C
+B-707,Bay,-8.14,°C
+B-07,Bay 10,-18.4,°C
+C-01,Cellar West 2,4.07,°C
+S-30,Sklad I,2.25,°C
+S-303,Sklad,-2.52,°C
+S-33,Sklad III,2.52,°C
+K-112,Komora,-0.05,°C
+B-77,Bay 101,-14.8,°C
+S-333,"Sklad, pravý",-2.25,°C
+S-03,"Sklad, levý",-2.25,°C
+K-121,Komora B1,0.5,°C
+B-770,Bay 11,-18.40,°C
+C-101,Cellar West,7.04,°C
+C-110,Cellar East,7.40,°C
+K-12,"Komora, zadní",-0.5,°C
+B-700,Bay 1,-18.04,°C
+C-10,Cellar,4,°C
+C-11,Cellar West 1,4.70,°C

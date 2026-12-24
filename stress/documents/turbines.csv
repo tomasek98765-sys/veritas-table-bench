@@ -1,0 +1,21 @@
+id,label,value,unit
+P-333,Point 04,2.065,MW
+P-30,Point 44,2065,kW
+S-121,"Stráň, les",1.09,MW
+S-21,Stráň,1.90,MW
+N-77,North Ridge,1240,kW
+N-707,North Bridge,1420,kW
+P-33,Point 4,2.65,MW
+H-11,Háj,705,kW
+S-12,Stráň A2,1900,kW
+S-112,Stráň A1,1090,kW
+H-110,"Háj, západ",0.750,MW
+H-10,"Háj, východ",75,kW
+N-770,North Ridge B,0,kW
+N-700,North Shore,1.042,MW
+H-100,Háj II,750,kW
+P-330,Point 41,265,kW
+N-07,North,1.42,MW
+P-303,Point 40,2650,kW
+H-01,Háj I,0.075,MW
+S-211,Stráň A,0.00,MW
