@@ -1,0 +1,20 @@
+{"id": "c001", "status": "conflict", "value": null, "unit": null, "citations": ["B06", "H19"], "pair": "g07"}
+{"id": "c002", "status": "answer", "value": "-0.120", "unit": "m", "citations": ["B06"], "pair": "g07"}
+{"id": "c003", "status": "conflict", "value": null, "unit": null, "citations": ["B06", "K50"], "pair": "g06"}
+{"id": "c004", "status": "answer", "value": "0.013", "unit": "m", "citations": ["H81"], "pair": "g02"}
+{"id": "c005", "status": "unknown", "value": null, "unit": null, "citations": [], "pair": null}
+{"id": "c006", "status": "answer", "value": "0.204", "unit": "m", "citations": ["K05"], "pair": "g05"}
+{"id": "c007", "status": "conflict", "value": null, "unit": null, "citations": ["S20", "S24"], "pair": "g04"}
+{"id": "c008", "status": "conflict", "value": null, "unit": null, "citations": ["H18", "H81"], "pair": "g01"}
+{"id": "c009", "status": "conflict", "value": null, "unit": null, "citations": ["S20", "S42"], "pair": "g03"}
+{"id": "c010", "status": "conflict", "value": null, "unit": null, "citations": ["H19", "H81"], "pair": "g02"}
+{"id": "c011", "status": "answer", "value": "0.000", "unit": "m", "citations": ["B60"], "pair": "g08"}
+{"id": "c012", "status": "answer", "value": "0.024", "unit": "m", "citations": ["K50"], "pair": "g06"}
+{"id": "c013", "status": "answer", "value": "-0.013", "unit": "m", "citations": ["H18"], "pair": "g01"}
+{"id": "c014", "status": "answer", "value": "0.007", "unit": "m", "citations": ["S42"], "pair": "g03"}
+{"id": "c015", "status": "answer", "value": "-0.007", "unit": "m", "citations": ["S24"], "pair": "g04"}
+{"id": "c016", "status": "conflict", "value": null, "unit": null, "citations": ["B60", "H19"], "pair": "g08"}
+{"id": "c017", "status": "unknown", "value": null, "unit": null, "citations": [], "pair": null}
+{"id": "c018", "status": "unknown", "value": null, "unit": null, "citations": [], "pair": null}
+{"id": "c019", "status": "conflict", "value": null, "unit": null, "citations": ["K05", "K50"], "pair": "g05"}
+{"id": "c020", "status": "unknown", "value": null, "unit": null, "citations": [], "pair": null}
