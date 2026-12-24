@@ -6,11 +6,16 @@ Use Python 3.10 or later. Run the module from the repository root or install wit
 
 | Command | Purpose |
 | --- | --- |
-| build | Generate a deterministic test suite and answer key from a CSV |
+| build | Generate a deterministic test suite and answer key from a CSV or an XLSX worksheet |
 | check | Verify schemas, documents, pair alignment, numbers and citations |
 | export | Make a reader packet with TASK.txt, documents and questions |
+| progress | Validate partial batch responses using just the exported question files |
+| read | Run an offline lookup rule on a batched reader packet without the answer key |
+| retry | Prepare a new packet containing only unanswered questions |
+| merge | Restore the original batch layout using the old replies and one retry |
 | demo | Compare a code lookup with a rule that also matches the label |
 | score | Score submitted answer files and compute changes from the first run |
+| compare | Re-score predictions from two saved reports against the local suite |
 
 The default suite is **benchmark**. Other names are **challenge**, **stress** and **reference**. Only check supports **--suite all**. A bare built-in name always selects the bundled data. Use an explicit directory such as **./benchmark** or an absolute path for local data with a reserved name. Output directories must be new.
 
@@ -30,9 +35,41 @@ python -m veritas check --suite runs/my-suite
 python -m veritas export --suite runs/my-suite --out runs/my-packet
 ~~~
 
-The generator creates three questions per row. The first is answerable. The second mixes selectors from adjacent rows. The third uses an absent ID or label. Their display order is deterministic. IDs incorporate the table contents, language and prompts so that a prediction file from a different generated suite is rejected. The generator is intended for small tables and regression tests. The missing terms are artificial. Review tasks where a code or label is itself a common word.
+The generator creates three questions per row for **--lang cs** or **--lang en** (default). The first is answerable. The second mixes selectors from adjacent rows. The third uses an absent ID or label. Their display order is deterministic. IDs incorporate the table contents, language and prompts so that a prediction file from a different generated suite is rejected. Use **--lang both** to interleave the two languages with distinct pair IDs, giving six cases per row. The original table labels stay in their source language. Use these templates for regression tests. The missing terms are artificial. Review tasks where a code or label is itself a common word.
 
 The full suite includes gold.jsonl and selector annotations. Give your reader only the exported directory. The CSV or PDF inside still contains the original data. Use files you have permission to share.
+
+### Excel worksheets
+
+Install the XLSX extra once in a virtual environment. The following example makes its own fictional input with 200 rows and runs both rules on 1,200 questions. The last two commands show how to rebuild and score the same table separately. You can substitute your own file.
+
+~~~sh
+python -m pip install ".[xlsx]"
+python -m tools.scale_demo --xlsx --out runs/trains
+python -m veritas build --table runs/trains/stations.xlsx --sheet "Data" --lang both --out runs/bilingual
+python -m veritas demo --suite runs/bilingual --breakdown lang --out runs/split
+~~~
+
+Use trusted local **.xlsx** workbooks only. Without **--sheet**, the workbook must have exactly one visible worksheet. With **--sheet**, supply its exact name. The reader accepts up to 10,000 data rows and 32 MiB of total uncompressed workbook content.
+
+- Enter the four headers in **A1:D1** in the same order as the CSV. Start the data in row 2. Keep the table contiguous, with no other data on the sheet.
+- Use text for IDs, labels and units. A number formatted as **0000** cannot preserve the original ID. Enter it as text before importing.
+- For exact values such as **19.90**, use text with a decimal point. Numeric cells must have at most 15 digits of stored precision and use **General** or a fixed pattern such as **0.00**, up to 30 decimal places. Rounding is rejected. Some writers store more digits than they display. Convert such values to the intended decimal text in your source file.
+- The reader rejects formulas, text starting with an equals sign, dates, booleans, errors, merged cells intersecting the table and hidden rows or columns within it. Choose CSV if the workbook uses ambiguous text escapes.
+
+The builder copies the selected rows into **documents/custom.csv**. Later checks, exports, comparisons and reports use this copy with the default CSV source. They need no Excel reader. Only the selected table is exported. Its contents can still be sensitive.
+
+To run the same fictional train exercise with only the Python standard library, use **python -m tools.scale_demo --out runs/train-csv** from the source checkout. Both local rules see the question text. Each platform pair has two similar names with opposite signed offsets. This generated exercise is separate from the four fixed suites.
+
+### Score answers in the browser
+
+Open the trusted local HTML file, choose the correct suite and use **Test your answers**. The download contains TASK.txt, one questions.jsonl file and the referenced CSV tables. It uses the report’s track, so structured packets include the active selectors. The HTML file itself includes the answer key. Keep it separate from the reader.
+
+Downloadable tasks are available for text and structured CSV reports of up to 5,000 questions and approximately 8 MiB of task data. The ZIP is rebuilt from the stored cells. CSV quoting and line endings may be normalized. Use the command-line export for original file bytes, PDF, numbered packets or larger suites. No CSV export replaces a PDF task.
+
+Choose a unique run name and select one or more JSONL files with up to 16 MiB of answers in total. The browser validates the complete set of IDs and the five required fields. Each file must be nonempty UTF-8. File order and filenames have no effect. Use **progress** to check batch assignments. Incorrect values, missing citations and decisions are evaluated against the current suite. The page opens the first newly unsafe case or the first failure where possible.
+
+Files stay in memory. Refreshing clears imported results. Use **Save selected run’s answers** to write the predictions in suite order. For an auditable release or CI, score these predictions with the Python evaluator and declare the track and source actually shown to the reader. A matching set of IDs alone cannot prove which materials the reader saw.
 
 ### Evaluate an external system
 
@@ -45,6 +82,51 @@ The first command creates the packet. Send each question with its designated doc
 
 **text** exposes the case ID, document ID, language and question. **structured** includes the selected code and full label too. For external files, **--track** records the caller's declaration. Its default is **external**. Compare like inputs and disclose differences in batching or prompts. The evaluator cannot tell which inputs a remote reader saw.
 
+### Working in batches
+
+Use **--batch-size N** on export to split the packet into ordered slices of up to N questions. Each slice can include different documents and languages. A pair may span files. The IDs and order are identical to the single-file export. There is one shared **documents/** directory and a **TASK.txt** guide. Questions are in **batches/batch-00001.jsonl**, **batches/batch-00002.jsonl** and so on. There is no second copy in the root. Keep the original question files unchanged.
+
+~~~sh
+python -m veritas export --suite challenge --track text --batch-size 8 --out runs/questions
+python -m veritas demo --suite challenge --track text --batch-size 8 --out runs/replies
+python -m veritas progress --packet runs/questions --answers runs/replies/predictions-2 --json
+python -m veritas score --suite challenge --track text --run "first=runs/replies/predictions-1" --run "second=runs/replies/predictions-2" --breakdown lang --junit --out runs/batch-scores
+~~~
+
+In this example **demo** writes two extra folders of sample answers alongside its usual files. To use your own reader, give it only the packet and collect its replies into a fresh directory, one file per input batch using the same basename. IDs can be returned in any order within a file. Save only complete JSON lines. Leave out files that have no responses yet.
+
+**progress** reads only the numbered questions and the reply directory. It checks the response schema, case IDs and batch assignment against the question files currently present. It does not check the scores, document contents or integrity of the original packet. **--json** prints counts and pending filenames with every missing ID. The normal display limits the preview to ten files and three IDs per file.
+
+| Exit | Meaning for progress |
+| --- | --- |
+| 0 | All expected IDs have a well-formed response in the expected file |
+| 1 | At least one response is missing and all submitted responses are valid so far |
+| 2 | Invalid input, including a duplicate, an unexpected ID, a misplaced response or an empty file |
+
+For final scoring, **--run NAME=PATH** accepts either one JSONL file or a directory of consecutively numbered files starting at **batch-00001.jsonl**. Use regular files without subdirectories or symbolic links. Unrelated JSONL files are rejected. The scorer aligns by ID across the entire suite and writes a single canonical predictions file per run in suite order. Use **progress** before scoring if the original per-file assignment matters. A missing, extra or duplicated case fails the whole score with exit 2. Batching may affect a reader's actual predictions, so disclose the batch size when publishing results.
+
+### Resume an interrupted run
+
+Here is a complete rehearsal. The first reader stops in batch four. The second receives 18 remaining questions from that batch and 20 from the last one.
+
+~~~sh
+python -m veritas export --batch-size 25 --out runs/original
+python -m veritas check --packet runs/original --batch-size 25
+python -m veritas read --packet runs/original --limit 82 --out runs/first
+python -m veritas retry --packet runs/original --answers runs/first --out runs/remaining
+python -m veritas read --packet runs/remaining --out runs/more
+python -m veritas merge --packet runs/original --answers runs/first --retry-packet runs/remaining --retry-answers runs/more --out runs/combined
+python -m veritas progress --packet runs/original --answers runs/combined
+python -m veritas score --track text --run "reader=runs/combined" --out runs/finished
+~~~
+
+- **check --packet** compares the entire original export with the trusted suite. Specify the original **--suite**, **--track** and **--source**. It checks filenames, guide and document bytes, question fields and order, and batch boundaries. If you omit **--batch-size**, the first batch sets the size. For an export with one questions.jsonl file, omit the size. This check can detect a dropped last batch or an extra file containing answers. Run it on the evaluator side. A retry is a subset, so it cannot pass a full-suite check.
+- **read** runs the local ID and label rule by default. Choose **--method id** to try the other rule. The optional **--limit N** stops after N replies and exits successfully. For an actual model, replace both read commands with your own reader. Keep the same model and settings across attempts. No keys or earlier responses belong in the reader workspace.
+- **retry** validates all existing replies. It drops completed batches, numbers the remaining batches from one, and preserves each remaining question and its ID. It copies only the referenced documents and generates a new TASK.txt. Each copied document still contains all its rows. With complete coverage it prints a message and creates no directory.
+- **merge** compares the retry against the questions still missing from the original run. It rejects changed documents, edits to questions, duplicate or misplaced replies, and unexpected IDs. It retains wrong answers and abstentions. It cannot verify the identity of the reader or detect an edit to an existing answer if that answer keeps the same ID. Keep inputs unchanged. Full coverage returns **0**. A partial merge writes a new response directory and returns **1**. On invalid input it returns **2**. If the retry was interrupted, repeat retry and merge on the original packet with the latest combined directory as **--answers**. Each output must be new and outside the input directories.
+
+From a checkout, run **python -m tools.recovery_demo --out runs/recovery** to exercise two interruptions and compare every recovered batch, prediction file, HTML and JSON report, language breakdown and JUnit export with an uninterrupted run. Add **--lines 500 --batch-size 257** to generate 60,000 bilingual questions on 10,000 fictional rows. This checks recovery with deterministic rules. A model may change its responses when the batch context changes.
+
 ### Read the report
 
 - **report.html** lets you select the system and inspect exact evidence, errors and paired questions. Both interface languages are available offline.
@@ -52,6 +134,63 @@ The first command creates the packet. Send each question with its designated doc
 - **predictions-N.jsonl** contains the supplied predictions in reference order.
 
 The digest covers normalized rows, questions and references. It identifies the suite independently of the physical path or PDF formatting. Reports contain answers and all rows. Never attach a private report to a public issue.
+
+Select **EN** to use the English controls. Choose a run in the table and select any baseline in **Compare with**. The baseline changes the comparison cards and change filters only in this view. Saved results, CI decisions and JSON comparisons always use the first run. Comparing a run with itself produces zero changes.
+
+Open **Decision matrix** to see expected decisions by row and submitted decisions by column across the whole suite. Selecting a nonzero count replaces the filters with that group of questions. Add a document, error type, language or search term to narrow it down. The diagonal counts matching decisions, including cases with incorrect values, units or citations. The two highlighted cells in the answer column count unsafe answers. Select a count again to remove the selection.
+
+### Share counts
+
+~~~sh
+python -m veritas demo --suite stress --summary-only --breakdown lang --out runs/counts
+~~~
+
+Use **--summary-only** with demo, score or compare to write **summary.json** in place of the usual report and prediction files. The browser’s **Decision matrix** also offers this format for the current suite, including runs added locally. Its selected baseline and filters do not change the exported counts.
+
+- The **veritas-summary-v1** object includes the Veritas version, source, track, runs numbered in input order, and counts of changes relative to run-1. It omits the suite digest, source text, questions, IDs, answers and original run names.
+- Each run includes all [score counts](scoring.md#reading-the-result), a **decisions** matrix and **errors** by code. Matrix rows are expected decisions. Columns are submitted decisions. For example, **decisions.conflict.answer** counts answers to conflicts. Error codes can overlap. A matched decision alone does not imply a passing case.
+- **--breakdown lang** retains the language codes. **--breakdown doc** substitutes doc-1, doc-2 and so on in sorted document order. **--junit** keeps individual verdicts under numbered runs and cases. Leave it off when sharing only aggregates. **demo --batch-size** writes predictions, so it cannot be combined with **--summary-only**.
+- Scoring and CI exit codes are unchanged. Successful scoring prints counts under numbered names. Invalid input messages can include paths, IDs and data excerpts. Review files before sharing. Small groups, totals, positions or repeated comparisons can still reveal information.
+
+Keep the original predictions locally to re-score with **compare**. Aggregate files cannot be used to reconstruct earlier answers.
+
+### Break down results
+
+Pass **--breakdown lang** or **--breakdown doc** to **demo**, **score** or **compare**. The console prints exact matches and unsafe answers by group. The optional **breakdown.json** includes all score counts and the changes relative to the first run. For an example with eight tables, try **python -m veritas demo --suite stress --breakdown doc --out runs/domains**.
+
+Each case belongs to one group and both cases of each pair stay together. Add counts to recover the full totals. To combine percentages, divide the combined successes by the combined denominator. Keep run names and document IDs in mind when sharing this summary. It omits question text, case IDs and source rows. The selected breakdown does not affect the CI exit code.
+
+The offline report shows at most 500 matching questions and 500 expanded source rows per page. Search and filters act on the whole result. Links to a paired question can cross pages.
+
+### Compare saved reports
+
+Pass the baseline first, then the candidate. A path can name a directory containing **report.json** or a report file itself. Here is a complete example using one run per report.
+
+~~~sh
+python -m veritas demo --out runs/local
+python -m veritas score --track text --run "reader=runs/local/predictions-1.jsonl" --out runs/before
+python -m veritas score --track text --run "reader=runs/local/predictions-2.jsonl" --out runs/after
+python -m veritas compare runs/before runs/after/report.json --out runs/comparison --junit --fail-on-regression
+~~~
+
+This example fixes 55 cases and introduces no new failures. The names become **1 · reader** and **2 · reader** when both runs have the same name. The HTML opens on the candidate. On a small screen, use **Choose a question** to open the filters. A nonzero **Newly unsafe** count above the questions jumps straight to those cases and clears the search and language filters.
+
+- If either input has multiple runs, specify **--base-run** or **--candidate-run** as appropriate. Use the exact name stored in JSON. Omitting a required selector prints the available names. Both inputs may be the same report.
+- Select the original suite with **--suite** and source with **--source**. The defaults are **benchmark** and **csv**. The command accepts reports from 0.2.0 and 0.3.0.dev1 through the current development version. It requires a matching declared track, source, suite digest, table rows, questions and references. Rebuild the same custom suite before comparing private reports.
+- Veritas reads the selected predictions and computes all scores again. Stored summaries, verdicts and change lists cannot override the scorer. Matching inputs do not prove how a remote reader obtained its answers. In particular, two runs labelled **external** can still use different prompts.
+
+### CI and JUnit XML
+
+Add **--junit** to `score` or `compare` to generate **junit.xml** in the output directory. Apply the first matching row below when combining flags.
+
+| Selected check | Test cases included in XML | Cases marked as failures | Exit on any such failure |
+| --- | --- | --- | --- |
+| `--fail-on-errors` | All runs | Every failed case | 1 |
+| `--fail-on-regression` | Candidates | Each lost pass or newly unsafe answer, counted once | 1 |
+| `--fail-on-new-unsafe` | Candidates | Each newly unsafe answer | 1 |
+| No check | All runs | Every failed case | 0 |
+
+With valid inputs, reports are written before a check returns 1. Without a selected check, XML can contain failed tests while the command exits successfully. Invalid inputs return 2. Use a fresh output directory for each run. XML includes case IDs, run names and short codes. Review those identifiers before publishing CI artifacts. HTML and JSON also contain the full tables and answers.
 
 ### PDF checks
 

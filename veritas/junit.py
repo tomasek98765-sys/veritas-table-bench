@@ -1,0 +1,44 @@
+"""Export Veritas verdicts to JUnit XML without embedding benchmark data."""
+
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+
+def write_junit(path: Path, payload: dict, *, regression: bool = False,
+                new_unsafe: bool = False, errors: bool = False, anonymous: bool = False) -> None:
+    """Report all failures unless only comparison gates are active."""
+    compare = (regression or new_unsafe) and not errors
+    runs = payload["runs"][1:] if compare else payload["runs"]
+    root = ET.Element("testsuites", errors="0", skipped="0")
+    total = failed = 0
+    for index, run in enumerate(runs):
+        # build_report lists changes in candidate order, all against run zero.
+        criteria = {}
+        if compare:
+            change = payload["changes"][index]
+            criteria["new_unsafe"] = set(change["new_unsafe"])
+            if regression:
+                criteria["regressed"] = set(change["regressed"])
+
+        name, items = run["name"], run["items"]
+        if anonymous:
+            name = f"run-{index + (2 if compare else 1)}"
+        suite = ET.SubElement(root, "testsuite", name=name, tests=str(len(items)),
+                              errors="0", skipped="0")
+        failures = 0
+        for number, (uid, item) in enumerate(items.items(), 1):
+            case_name = f"case-{number:05d}" if anonymous else uid
+            case = ET.SubElement(suite, "testcase", classname=name, name=case_name)
+            reasons = [code for code, ids in criteria.items() if uid in ids]
+            if reasons or (not compare and not item["passed"]):
+                codes = reasons + item["errors"]
+                ET.SubElement(case, "failure", type=codes[0], message=", ".join(codes))
+                failures += 1
+        suite.set("failures", str(failures))
+        total += len(items)
+        failed += failures
+
+    root.set("tests", str(total))
+    root.set("failures", str(failed))
+    ET.indent(root)
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)

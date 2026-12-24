@@ -8,8 +8,8 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 ## Run the checks
 
 From the repository root, use Python 3.10 or later. The core tests need only
-the standard library. Tests that require the optional PDF reader will skip if
-it is missing.
+the standard library. Tests for optional PDF or Excel imports skip when their
+reader is missing.
 
 ```sh
 python -m unittest discover -v
@@ -24,6 +24,17 @@ python -m veritas check --source pdf
 python -m unittest discover -v
 ```
 
+For Excel changes, install **python -m pip install ".[xlsx]"**. The reader uses
+a private worksheet accessor in openpyxl 3.1.5 to check the stored values and
+metadata. Check the raw XML tests before updating that pin. Verify the same
+source checkout without site packages using **python -BS -m unittest discover**.
+
+~~~sh
+python -m unittest tests.test_workbook tests.test_workbook_cli tests.test_scale_demo
+python -m tools.scale_demo --xlsx --out runs/stations
+node tests/dashboard.cjs --stdin < runs/stations/report.html
+~~~
+
 For a dashboard or scoring change, rebuild the page in a **new** directory.
 
 ```sh
@@ -36,6 +47,8 @@ CI compares its bytes with a fresh replay. Test the checked-in page with
 Node.js 22 using `node tests/dashboard.cjs`. The test simulates the DOM.
 For layout changes, also open the page in a browser and try switching suites,
 filtering cases and expanding the source table on a narrow screen.
+
+For reader and batch changes, try **python -m tools.recovery_demo --out runs/recovery**. This command checks original packet integrity and compares every batch and score output after two interruptions. Add **--lines 500 --batch-size 257** for the larger exercise.
 
 ## Propose a change
 

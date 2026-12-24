@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from decimal import Decimal
+from heapq import nsmallest
 from typing import Any
 
 _Record = dict[str, Any]
@@ -67,6 +68,11 @@ def _validate(row: _Record, where: str, *, gold: bool) -> None:
                 raise ValueError(f"{where} requires {required} citation(s)")
 
 
+def validate_prediction(row: _Record, source: str) -> None:
+    """Apply the same contract with or without a reference answer."""
+    _validate(row, source, gold=False)
+
+
 def _index(rows: list[_Record], *, gold: bool) -> dict[str, _Record]:
     name = "gold" if gold else "predictions"
     if not isinstance(rows, list) or not rows:
@@ -126,6 +132,13 @@ def _errors(expected: _Record, given: _Record) -> list[str]:
     return errors
 
 
+def _preview_ids(values: set[str]) -> str:
+    """Keep incomplete large runs readable without dumping the entire case list."""
+    if len(values) <= 5:
+        return repr(sorted(values))
+    return f"{nsmallest(5, values)!r} (+{len(values) - 5} more, {len(values)} total)"
+
+
 def evaluate(gold: list[_Record], predictions: list[_Record]) -> dict[str, Any]:
     """Score one complete run in gold order. Invalid inputs raise ValueError."""
     expected = _index(gold, gold=True)
@@ -135,7 +148,7 @@ def evaluate(gold: list[_Record], predictions: list[_Record]) -> dict[str, Any]:
     extra = submitted.keys() - expected.keys()
     if missing or extra:
         raise ValueError(
-            f"Prediction ID mismatch. Missing {sorted(missing)!r}, extra {sorted(extra)!r}"
+            f"Prediction ID mismatch. Missing {_preview_ids(missing)}, extra {_preview_ids(extra)}"
         )
 
     summary = {

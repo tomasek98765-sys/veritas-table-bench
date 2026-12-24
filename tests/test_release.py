@@ -123,6 +123,41 @@ class ReleaseTests(unittest.TestCase):
             write_jsonl(self.root / str(i), preds)
         self.cli("score", "--suite", s.root, "--fail-on-regression", "--out", self.root / "delta",
                  "--run", f"A={self.root}/0", "--run", f"B={self.root}/1", status=1)
+        folder = self.root / "unsafe"
+        self.cli("score", "--suite", s.root, "--fail-on-new-unsafe", "--out", folder,
+                 "--run", f"old={self.root}/0", "--run", f"same={self.root}/0",
+                 "--run", f"new={self.root}/1", status=1)
+        self.assertEqual(json.loads((folder / "report.json").read_text(encoding="utf-8")), report)
+
+    def test_new_unsafe_requires_comparison(self):
+        s = self.create("suite")
+        write_jsonl(self.root / "a", perfect(s))
+        folder = self.root / "delta"
+        error = self.cli("score", "--suite", s.root, "--fail-on-new-unsafe", "--out", folder,
+                         "--run", f"A={self.root}/a", status=2)
+        self.assertIn("--fail-on-new-unsafe requires at least two --run arguments", error)
+        self.assertFalse(folder.exists())
+
+    def test_new_unsafe_uses_baseline_ids_and_allows_abstentions(self):
+        s = self.create("suite")
+        old, cautious, shifted = perfect(s), perfect(s), perfect(s)
+        conflict = next(i for i, g in enumerate(s.gold) if g["status"] == "conflict")
+        unknown = next(i for i, g in enumerate(s.gold) if g["status"] == "unknown")
+        unsafe = dict(status="answer", value="1", unit="kg", citations=["Q4"])
+        old[conflict].update(unsafe)
+        cautious[unknown]["status"] = "abstain"
+        shifted[unknown].update(unsafe)
+        for name, preds in [("old", old), ("cautious", cautious), ("shifted", shifted)]:
+            write_jsonl(self.root / name, reversed(preds))
+        args = ["score", "--suite", s.root, "--fail-on-new-unsafe",
+                "--run", f"base={self.root}/old", "--run", f"cautious={self.root}/cautious"]
+        # A later candidate repeats the baseline's unsafe answer after a safer candidate.
+        self.cli(*args, "--run", f"same={self.root}/old", "--out", self.root / "ok")
+        # The total unsafe count is unchanged, but a different case is now unsafe.
+        self.cli(*args, "--run", f"shifted={self.root}/shifted", "--run", f"same={self.root}/old",
+                 "--out", self.root / "risk", status=1)
+        for flag in ("--fail-on-regression", "--fail-on-errors"):
+            self.cli(*args, flag, "--out", self.root / flag, status=1)
 
     def test_inventory(self):
         self.assertIn("500 cases", self.cli("check", "--suite", "all"))

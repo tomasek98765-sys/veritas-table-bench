@@ -83,6 +83,20 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(label, fallback)
         self.assertNotIn(attack, html)
 
+    def test_fallback_compares_each_candidate_to_the_first_run(self):
+        runs = [{"name": name, "summary": {"passed": 0, "total": 3}}
+                for name in ("Base", "Second", "Third")]
+        changes = [{"new_unsafe": ["a"], "resolved_unsafe": ["b", "c"]},
+                   {"new_unsafe": [], "resolved_unsafe": []}]
+        html = render({"runs": runs, "changes": changes}, {"runs": runs[:1]})
+        fallback = html.split("<script", 1)[0]
+        self.assertEqual(fallback.count("Oproti prvnímu běhu"), 2)
+        self.assertEqual(fallback.count("Compared with the first run"), 2)
+        self.assertIn("Nově rizikové 1 · Už nejsou rizikové 2", fallback)
+        self.assertIn("Newly unsafe 1 · No longer unsafe 2", fallback)
+        self.assertIn("Nově rizikové 0 · Už nejsou rizikové 0", fallback)
+        self.assertIn("Newly unsafe 0 · No longer unsafe 0", fallback)
+
     def test_control_references_have_unique_targets(self):
         parsed = Scripts(render({"runs": [{"name": "Single"}]}))
         ids = [attrs["id"] for _, attrs in parsed.tags if "id" in attrs]

@@ -12,6 +12,8 @@ Remove credentials, personal details and private paths.
 
 ## Handling benchmark data
 
+- Use **--summary-only** to avoid writing source text, original identifiers and answers into reports. Check the counts before sharing, especially for small groups. Optional JUnit files still show the sequence of test outcomes. Validation errors can include input paths or excerpts.
+
 - HTML reports contain executable JavaScript and embed source rows, questions,
   reference answers and predictions. Filters only change what is visible.
   Share reports only with people allowed to see the entire dataset.

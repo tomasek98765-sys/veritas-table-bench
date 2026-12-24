@@ -29,9 +29,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
+      - name: Recover an interrupted bilingual reader run
+        run: python -m tools.recovery_demo --out "${{ runner.temp }}/recovery"
 
   integration:
-    name: PDF, dashboard and wheel on Python 3.12
+    name: PDF, Excel, dashboard and wheel on Python 3.12
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -45,9 +47,9 @@ jobs:
         with:
           node-version: "22"
           package-manager-cache: false
-      - name: Validate PDFs against CSV and run the full test suite
+      - name: Validate PDF and Excel imports and run the full test suite
         run: |
-          python -m pip install -r requirements-pdf.txt
+          python -m pip install -r requirements-pdf.txt ".[xlsx]"
           python -m veritas check --source pdf
           python -m unittest discover -v
       - name: Reproduce the checked-in dashboard byte for byte
@@ -56,6 +58,12 @@ jobs:
           cmp START.html "$RUNNER_TEMP/replay/START.html"
       - name: Exercise dashboard controls in a simulated DOM
         run: node tests/dashboard.cjs
+      - name: Verify the bilingual demo from Excel against CSV
+        run: |
+          python -m tools.scale_demo --xlsx --out "$RUNNER_TEMP/excel"
+          python -m tools.scale_demo --out "$RUNNER_TEMP/csv"
+          cmp "$RUNNER_TEMP/csv/report.html" "$RUNNER_TEMP/excel/report.html"
+          node tests/dashboard.cjs --stdin < "$RUNNER_TEMP/excel/report.html"
       - name: Check bundled data from a clean installation outside the checkout
         run: |
           work="$(mktemp -d)"
@@ -68,3 +76,16 @@ jobs:
           env/bin/veritas-table-bench check --suite stress
           env/bin/veritas-table-bench check --suite reference
           env/bin/veritas-table-bench check --suite challenge
+          env/bin/veritas-table-bench demo --batch-size 25 --out rules
+          env/bin/veritas-table-bench export --batch-size 25 --out packet
+          env/bin/veritas-table-bench progress --packet packet --answers rules/predictions-1 --json
+          env/bin/veritas-table-bench score --track text --run reader=rules/predictions-1 --out scored
+          cmp scored/predictions-1.jsonl rules/predictions-1.jsonl
+          env/bin/veritas-table-bench compare rules rules/report.json \
+            --base-run "Pouze ID" --candidate-run "ID i název" \
+            --fail-on-regression --junit --out compared
+          test -s compared/junit.xml
+          env/bin/veritas-table-bench build --table "$RUNNER_TEMP/csv/stations.csv" \
+            --lang both --out bilingual
+          env/bin/veritas-table-bench demo --suite bilingual --breakdown lang --out split
+          cmp split/breakdown.json "$RUNNER_TEMP/excel/breakdown.json"

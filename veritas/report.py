@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from . import __version__
@@ -66,6 +67,30 @@ def build_report(suite: Suite, runs: list[tuple[str, list[dict]]], *,
             "demo": demo, "documents": suite.documents, "cases": cases, "runs": entries}
 
 
+def breakdown(payload: dict, by: str) -> dict:
+    """Partition cases without splitting pairs. Retain counts, never report private rows."""
+    if by not in ("lang", "doc"):
+        raise ValueError("use lang or doc for breakdown")
+    partitions = defaultdict(list)
+    for case in payload["cases"]:
+        partitions[case[by]].append(case["gold"])
+    groups = []
+    for value, gold in sorted(partitions.items()):
+        group_runs = []
+        for entry in payload["runs"]:
+            predictions = [entry["items"][g["id"]]["prediction"] for g in gold]
+            summary = evaluate(gold, predictions)["summary"]
+            group_runs.append({"name": entry["name"], "summary": summary})
+        changes = []
+        for diff in _changes(gold, payload["runs"]):
+            counts = {key: len(diff[key]) for key in
+                      ("fixed", "regressed", "new_unsafe", "resolved_unsafe")}
+            changes.append({"base": diff["base"], "candidate": diff["candidate"], **counts})
+        groups.append({by: value, "runs": group_runs, "changes": changes})
+    return {key: payload[key] for key in ("version", "suite_sha256", "track", "source")} | {
+        "by": by, "groups": groups}
+
+
 def write_report(folder: Path, payload: dict) -> None:
     from .dashboard import render
 
@@ -73,7 +98,7 @@ def write_report(folder: Path, payload: dict) -> None:
     (folder / "report.html").write_text(html, encoding="utf-8", newline="\n")
     (folder / "report.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-        encoding="utf-8")
+        encoding="utf-8", newline="\n")
     for idx, run in enumerate(payload["runs"], 1):
         write_jsonl(folder / f"predictions-{idx}.jsonl",
                     (item["prediction"] for item in run["items"].values()))
@@ -93,5 +118,11 @@ def summary_table(payload: dict) -> str:
     for change in payload["changes"]:
         lines.append(f"{change['candidate']} vs {change['base']}: "
                      f"{len(change['fixed'])} fixed, {len(change['regressed'])} regressed, "
-                     f"{len(change['new_unsafe'])} newly unsafe")
+                     f"{len(change['new_unsafe'])} newly unsafe, "
+                     f"{len(change['resolved_unsafe'])} no longer unsafe")
+        for key, label in (("new_unsafe", "Newly unsafe"), ("regressed", "Regressed")):
+            ids = change[key]
+            if ids:
+                extra = f" (+{len(ids) - 5} more)" if len(ids) > 5 else ""
+                lines.append(f"  {label}: {', '.join(ids[:5])}{extra}")
     return "\n".join(lines)

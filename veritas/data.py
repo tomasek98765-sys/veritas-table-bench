@@ -6,6 +6,7 @@ import csv
 import json
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def read_jsonl(path: Path) -> list[dict]:
                 if type(obj) is not dict:
                     raise ValueError("expected a JSON object")
                 # Reject escaped lone surrogate code points, even in keys.
-                json.dumps(obj, ensure_ascii=False).encode("utf-8")
+                json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
             except (ValueError, RecursionError) as exc:
                 raise ValueError(f"{path}:{i}: {exc}") from exc
             records.append(obj)
@@ -66,22 +67,28 @@ def read_table(path: Path) -> list[dict]:
         reader = csv.reader(file, strict=True)
         if next(reader, None) != FIELDS:
             raise ValueError(f"{path}: expected columns {FIELDS}")
-        rows = []
-        ids, labels = set(), set()
-        for i, cells in enumerate(reader, 2):
-            if len(cells) != 4 or not all(_text(v) for v in cells):
-                raise ValueError(f"{path}:{i}: malformed row")
-            code, label, value, _ = cells
-            if not DECIMAL.fullmatch(value):
-                raise ValueError(f"{path}:{i}: invalid decimal")
-            if code in ids or key(label) in labels:
-                raise ValueError(f"{path}:{i}: ambiguous ID or label")
-            ids.add(code)
-            labels.add(key(label))
-            rows.append(dict(zip(FIELDS, cells)))
-    if not rows:
-        raise ValueError(f"{path}: no rows")
-    return rows
+        return validate_rows(reader, str(path))
+
+
+def validate_rows(rows: Iterable[list[str]], origin: str) -> list[dict[str, str]]:
+    """Apply one table contract to data rows from either CSV or a worksheet."""
+    checked = []
+    ids, labels = {}, {}
+    for i, cells in enumerate(rows, 2):
+        if len(cells) != len(FIELDS) or not all(_text(v) for v in cells):
+            raise ValueError(f"{origin}:{i}: malformed row, expected four nonempty fields")
+        code, label, value, _ = cells
+        if not DECIMAL.fullmatch(value):
+            raise ValueError(f"{origin}:{i}: invalid decimal in column value")
+        normalized = key(label)
+        if code in ids or normalized in labels:
+            field, first = ("id", ids[code]) if code in ids else ("label", labels[normalized])
+            raise ValueError(f"{origin}:{i}: ambiguous ID or label, {field} repeats row {first}")
+        ids[code] = labels[normalized] = i
+        checked.append(dict(zip(FIELDS, cells)))
+    if not checked:
+        raise ValueError(f"{origin}: no rows")
+    return checked
 
 
 def extract_pdf(path: Path) -> list[dict]:
@@ -159,11 +166,16 @@ def _audit_references(suite: Suite) -> None:
     expected = [{k: v for k, v in g.items() if k != "pair"} for g in suite.gold]
     evaluate(suite.gold, expected)
     pairs = defaultdict(list)
+    indexes = {
+        slug: ({row["id"]: row for row in rows},
+               {key(row["label"]): row for row in rows})
+        for slug, rows in suite.documents.items()
+    }
     for q, g in zip(suite.questions, suite.gold):
         target = q["query"]
-        rows = suite.documents[q["doc"]]
-        a = next((r for r in rows if r["id"] == target["id"]), None)
-        b = next((r for r in rows if key(r["label"]) == key(target["label"])), None)
+        by_id, by_label = indexes[q["doc"]]
+        a = by_id.get(target["id"])
+        b = by_label.get(key(target["label"]))
         if a is None or b is None:
             ref = ("unknown", None, None, set())
         elif a == b:

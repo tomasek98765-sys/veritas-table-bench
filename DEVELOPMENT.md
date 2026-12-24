@@ -1,0 +1,40 @@
+# Development checks
+
+## 0.3.0.dev4
+
+This preview includes the earlier 0.3 development work. See the [usage guide](docs/usage.md) for all commands and [contributor checks](CONTRIBUTING.md) to reproduce them. The 500 fixed questions and the recorded assistant responses remain unchanged.
+
+Local checks on Windows used Python 3.10, 3.12 and 3.13, Node.js 22 and 24, openpyxl 3.1.5 and pdfplumber 0.11.9. Of 174 Python tests, 172 passed with optional readers and two skipped because the test environment lacked FIFO and symbolic link support. Core-only runs skipped an additional 20 optional checks. The installed wheel ran outside the checkout with no optional libraries.
+
+- A fresh replay matched START.html on each Python version. All 12 prediction files matched dev3 exactly. Each of the four JSON reports matched the previous evaluated data after ignoring only the version.
+- The browser evaluator matched Python on all twelve included runs and 120 seeded variations of the 20 correction cases. Cases with invalid JSON, duplicate keys, missing IDs, long decimals and incompatible predictions are covered separately.
+- The 10,000-row train exercise was interrupted after 40,002 and 50,001 of 60,000 replies. All 234 recovered batches and all five score files matched a continuous run. This exercise used local deterministic rules.
+- The five-panel demonstration passed 7,800 simulated case inspections. Browser checks on Windows covered file selection, downloads, the decision matrix, reversed baselines and translated controls at narrow and desktop widths. No physical phone was used.
+
+## 0.3.0.dev3
+
+See [working in batches](docs/usage.md#working-in-batches) for packet layout and exit codes. The progress command checks only response format and coverage against the supplied question files. The original source suite is still required for scoring.
+
+Verified on Linux with Python 3.12.16 and Node 24.24.0.
+
+- All 147 Python tests passed with optional dependencies. With site packages disabled, 128 passed and 19 optional tests skipped.
+- An isolated installation verified all four suites and scored 48 batches of 25 synthetic questions. The entire result directory, including HTML, JSON, predictions, breakdown and JUnit, matched scoring the two complete files. A separate interrupted run returned 82 of 120 replies and identified all 38 missing cases.
+- A clean replay preserved every stored response and score relative to dev1 and dev2. The report version changed. A first comparison of summaries from two different builds stopped at the version field. Comparing CSV and XLSX with the same build gave identical results.
+- Tested the optional five-panel view with 7,800 case inspections in the simulated DOM. An older Qt WebEngine exposed missing replaceChildren and Object.hasOwn methods. The rendering code now avoids both, and the simulated DOM checks guard against reintroducing them.
+- Checked the local HTML in Qt WebEngine at 390 and 1,260 pixels. A temporary instrumented test page exercised English controls, paging, search and expanded evidence at 320 and 768 pixels. No instrumentation is part of the shipped HTML. This was an offscreen Linux test, with no physical phone or Windows run.
+
+## 0.3.0.dev2
+
+The four recorded suites, their data and their predictions are unchanged. The train example is a synthetic workload generated on demand. See the [change log](CHANGELOG.md) for user-facing changes and [contributor checks](CONTRIBUTING.md) to reproduce them.
+
+Verified locally on Linux with Python 3.12.16 and Node 24.24.0.
+
+- All 119 tests passed with the optional readers installed. With site packages disabled, 100 passed and 19 optional tests skipped.
+- An installed wheel verified all 500 cases outside the checkout with no dependencies. The optional reader environment verified five PDFs and imported the train workbook. The core-only environment then exported and scored that imported suite.
+- A fresh replay matched START.html. The 12 prediction files matched the previous snapshot byte for byte. Simulated DOM tests covered both interface languages. Visual layout on physical devices remains unverified.
+- A separate 10,000-row import exercise produced 60,000 bilingual cases. This is a scale check. Real workbooks must satisfy the [input contract](docs/usage.md#excel-worksheets).
+- During validation, a shared-string reader altered a literal ID containing x005F_. Tests now cover both storage forms. Ambiguous escape sequences and numeric values requiring rounding are rejected.
+
+## Next development priorities
+
+Check the report on a physical phone and run the cross-platform CI matrix before a stable release. Keep historical scores reproducible. Keep the optional Excel reader pinned until worksheet XML compatibility has been verified.

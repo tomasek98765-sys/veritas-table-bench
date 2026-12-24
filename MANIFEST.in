@@ -1,4 +1,5 @@
-include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md START.html requirements-pdf.txt
+include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md DEVELOPMENT.md START.html requirements-pdf.txt
+recursive-include veritas/assets *.css *.html *.js
 recursive-include docs *.md *.txt
 recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv
 recursive-include tests *.py *.cjs

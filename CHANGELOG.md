@@ -1,5 +1,36 @@
 # Change log
 
+## 0.3.0.dev4 · Development preview
+
+- Write counts and decision matrices with `--summary-only` or download them from the dashboard. Use numbered run, document and case identifiers in optional summary-mode breakdowns and JUnit output.
+- Download a reader-only ZIP and score local JSONL files directly in the offline dashboard. Save any selected run’s predictions in suite order. Cross-check browser results against Python for every recorded run, randomized changes and malformed inputs.
+- Choose any run as the comparison baseline in the offline dashboard. Select counts in a decision matrix and filter by document and error type. Index pairs and evidence rows for navigation. Keep suite counts together on narrow screens.
+- Verify an exported reader packet with `check --packet`. Compare its full contents with the local suite, including the last batch, source documents and guide.
+- Run either local rule directly on a batched reader packet with `read`. The reader needs no reference file. Use `--limit` to stop partway through a batch.
+- Repeat only unanswered questions with `retry` and restore the original batch order using `merge`. A second interruption can be recovered the same way.
+- Reproduce two interruptions on a bilingual dataset with `python -m tools.recovery_demo`. Compare every response batch and score file with the uninterrupted run.
+- Reject overflowing JSON numbers when reading JSONL. Write report JSON with consistent line endings across platforms. Retain support for opening dev3 reports.
+
+## 0.3.0.dev3 · Unreleased
+
+- Split reader packets and demo replies with `--batch-size`. Score response directories by case ID and keep single-file output in suite order.
+- Use `progress` to validate partial submissions without a key. List missing batches and IDs with `--json`.
+- Restore interactive controls in older embedded browsers and improve spacing on narrow screens.
+- Generate one offline view with all four recorded suites and the separate train exercise using `python -m tools.replay --with-trains --out runs/showcase`.
+
+## 0.3.0.dev2 · Unreleased
+
+- Build a suite from a trusted Excel worksheet with the optional XLSX extra. Preserve text IDs, reject rounding and copy just the selected table to CSV.
+- Generate Czech and English questions together with `--lang both`. Add summaries by language or document using `--breakdown`.
+- Index lookup terms once per document. Page through long question lists and expanded tables in the offline report.
+- Add a reproducible 1,200-question train example using two local rules. The four recorded suites and their predictions are unchanged.
+
+## 0.3.0.dev1 · Unreleased
+
+- Compare two saved reports with `veritas compare`. Validate the local suite, source and track, then re-score both sets of predictions.
+- Display the baseline and candidate side by side, with bilingual filters for newly unsafe answers and cases where that risk disappeared.
+- Add `--fail-on-new-unsafe` and optional JUnit XML to scoring and comparisons. Show affected case IDs in the terminal.
+
 ## 0.2.0 · 2026-12-24
 
 - Expanded the text benchmark from 140 to 500 cases across four suites, with two time-specific Census extracts and eight new synthetic tables.

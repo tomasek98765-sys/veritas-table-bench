@@ -13,7 +13,17 @@ V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Pl
 3. V sadě „Opravené údaje“ zkus otázku **c017**. Původní kód B60 byl odvolán a nový B61 v tabulce chybí. Pravidlo vrátí hodnotu 0,000 m, i když jde o chybný řádek.
 4. Přepínej mezi postupy, zobraz si jednotlivé citace a porovnej rizikové odpovědi s případy, kdy se systém odpovědi zdržel. Ovládání lze přepnout do angličtiny. Text otázky zůstane v původním jazyce.
 
+5. V **Zátěžové sadě** vyber řádek **Pouze ID** a v nabídce **Porovnat s** nastav **ID i název**. V **Rozboru rozhodnutí** uvidíš 57 číselných odpovědí místo rozporu a dalších 33 místo přiznání chybějících dat. Klikni na 57 a vyber zdroj **trams**. Zůstane deset otázek.
+
 Čtyři sady obsahují **270 českých a 230 anglických otázek** nad 16 tabulkami. Celkem 202 dvojic se liší v jednom údaji. U dalších 96 otázek chybí kód, název nebo obojí. Dvě tabulky vycházejí ze skutečných údajů o obyvatelstvu z let 2010 a 2020. Všechny otázky vytvořil projekt.
+
+## Vyhodnoť vlastní odpovědi bez instalace
+
+V **START.html** vyber sadu a otevři **Vlastní odpovědi**. Tlačítko **Stáhnout zadání ZIP** připraví otázky, tabulky a pokyny pro asistenta. Předej mu jen obsah ZIPu. V samotné stránce je i klíč.
+
+Jakmile dostaneš odpovědi, otevři stejné okno, pojmenuj běh a vyber jeden nebo více souborů JSONL. Stiskni **Vyhodnotit odpovědi**. Každé ID ze sady se musí objevit právě jednou. Pokud něco chybí, uvidíš počet a příklady chybějících ID. V seznamu běhů pak můžeš porovnat svůj výsledek s ostatními.
+
+Pro rychlou zkoušku použij **Uložit odpovědi vybraného běhu** a vyber stažený soubor. Uvidíš přepočet stejného výsledku. Stránka pracuje místně a po obnovení zapomene přidané běhy. Ponech si proto původní soubory.
 
 ## Spusť vlastní test
 
@@ -28,6 +38,64 @@ python -m veritas demo --suite runs/vlastni --out runs/vysledek
 
 Otevři soubor **runs/vysledek/report.html**. Příklad pracuje se čtyřmi řádky a vygeneruje dvanáct otázek. Vlastní tabulka musí mít přesně sloupce **id,label,value,unit**. Podrobnosti najdeš v [návodu](docs/usage.md).
 
+## Vyzkoušej češtinu i angličtinu
+
+V ukázce s odjezdy vlaků si můžeš prohlédnout **1 200 otázek nad 200 fiktivními záznamy**. Jednoduchá pravidla ukazují, co se stane, když se kód a název rozcházejí. Původních 500 otázek zůstává samostatnou sadou pro srovnání.
+
+~~~sh
+python -m tools.scale_demo --out runs/vlaky
+~~~
+
+Otevři **runs/vlaky/report.html**, vyhledej **S01-01-1** a porovnej obě nástupiště. Záporná odchylka znamená dřívější odjezd. Výběr jazyka otázek je nezávislý na jazyce ovládání. V souboru **breakdown.json** najdeš výsledky pro každý jazyk zvlášť.
+
+## Jak použít Excel
+
+Pro práci s důvěryhodnými soubory XLSX si doinstaluj čtečku. Druhý příkaz vytvoří ukázkový soubor **stations.xlsx** s listem **Data** a rovnou ho otestuje.
+
+~~~sh
+python -m pip install ".[xlsx]"
+python -m tools.scale_demo --xlsx --out runs/excel
+python -m veritas build --table runs/excel/stations.xlsx --sheet "Data" --lang both --out runs/dvojjazycne
+python -m veritas demo --suite runs/dvojjazycne --breakdown lang --out runs/porovnani
+~~~
+
+Pro vlastní test změň cestu a název listu. Do buněk A1 až D1 patří **id**, **label**, **value** a **unit**. Kód, název a jednotku ulož jako text. Tak zachováš i počáteční nuly v kódu. Pro přesné hodnoty použij text s desetinnou tečkou, například **19.90**. Zvolený list musí být viditelný, bez vzorců a bez skrytých nebo sloučených buněk v tabulce. Podrobnosti a limity jsou v [návodu](docs/usage.md#excel-worksheets).
+
+Volba **--lang both** vytvoří z každého řádku tři otázky v češtině a tři v angličtině. Pro souhrn podle tabulek použij **--breakdown doc** místo **--breakdown lang**.
+
+## Rozděl test na menší dávky
+
+Tahle ukázka rozdělí základní sadu na čtyři dávky po 25 otázkách a poslední dávku s 20 otázkami. Příkaz **demo** vytvoří zkušební odpovědi přímo na počítači.
+
+~~~sh
+python -m veritas export --batch-size 25 --out runs/zadani
+python -m veritas demo --batch-size 25 --out runs/odpovedi
+python -m veritas progress --packet runs/zadani --answers runs/odpovedi/predictions-1
+python -m veritas score --track text --run "Pokus=runs/odpovedi/predictions-1" --out runs/kontrola
+~~~
+
+**progress** zkontroluje formát a úplnost odpovědí bez klíče. První pravidlo sice vrátí všech 120 odpovědí, ale **score** uzná jen 65 z nich. Při vlastním testu ukládej odpovědi do samostatné složky se stejnými názvy souborů jako v **runs/zadani/batches**. Když test přerušíš, přidej k příkazu **progress** přepínač **--json**. Dostaneš přesný seznam chybějících ID pro každou dávku.
+
+Pro otevření všech čtyř původních sad a samostatného příkladu s vlaky v jediném přehledu spusť **python -m tools.replay --with-trains --out runs/prehled**. Výsledný soubor je **runs/prehled/START.html**.
+
+## Jak pokračovat po přerušení
+
+Tuhle ukázku můžeš spustit celou bez internetu. Příkaz **read** používá stejné místní pravidlo pro ID a název jako ukázka. Přepínač **--limit 82** simuluje přerušení uprostřed čtvrté dávky. Obnovíš jen 38 chybějících otázek.
+
+~~~sh
+python -m veritas export --batch-size 25 --out runs/otazky
+python -m veritas check --packet runs/otazky --batch-size 25
+python -m veritas read --packet runs/otazky --limit 82 --out runs/prvni
+python -m veritas retry --packet runs/otazky --answers runs/prvni --out runs/zbytek
+python -m veritas read --packet runs/zbytek --out runs/dalsi
+python -m veritas merge --packet runs/otazky --answers runs/prvni --retry-packet runs/zbytek --retry-answers runs/dalsi --out runs/spojene
+python -m veritas score --track text --run "Pokus=runs/spojene" --out runs/hotovo
+~~~
+
+Při testu vlastního asistenta nahraď oba příkazy **read** jeho odpověďmi. Při druhém pokusu mu předej jen složku **runs/zbytek**. Obsahuje potřebné tabulky a nově očíslované dávky bez předchozích odpovědí a klíče. Pokud se běh přeruší znovu, **merge** uloží částečný výsledek a vrátí kód **1**. Zopakuj **retry** s původním zadáním a soubory z posledního spojení. Pro každou novou složku zvol jiné jméno.
+
+Před předáním celé sady použij **check --packet**. Odhalí i ztracenou poslední dávku, změněnou tabulku nebo přibalený klíč. U vlastních dat doplň **--suite**, u strukturovaného zadání **--track structured**. Podrobnosti jsou v [návodu k obnově](docs/usage.md#resume-an-interrupted-run).
+
 ## Jak vyhodnotit odpovědi AI
 
 ~~~sh
@@ -37,7 +105,38 @@ python -m veritas score --suite benchmark --track text --run "Astra=examples/ast
 
 Testovanému systému dej pouze obsah složky **runs/vstup**. Instrukce jsou v souboru **TASK.txt**. Druhý příkaz přepočítá původních 120 odpovědí ze základní sady. Pro vlastní vyhodnocení nahraď cestu za rovnítkem svým souborem JSONL a uprav název před rovnítkem. Žádný příkaz nevolá placené API.
 
-Když porovnáváš dvě verze asistenta, zadej parametr **--run** dvakrát, nejdřív původní verzi. Volba **--fail-on-regression** označí ztrátu dříve správné odpovědi i případ, kdy systém nově uvedl nepodložené číslo. V přehledu vyber nový běh a zkus filtry **Zhoršení** a **Opraveno**. Výsledný report obsahuje veškeré vstupy včetně zdrojových tabulek. Nesdílej ho veřejně, pokud obsahuje soukromá data.
+Když porovnáváš dvě verze asistenta, zadej parametr **--run** dvakrát, nejdřív původní verzi. Volba **--fail-on-regression** označí ztrátu dříve správné odpovědi i případ, kdy systém nově uvedl nepodložené číslo. V přehledu vyber nový běh a zkus filtry **Zhoršení** a **Opraveno**.
+
+Když zkoušíš, kdy se má asistent zdržet odpovědi, použij místo **--fail-on-regression** volbu **--fail-on-new-unsafe**. Příkaz vrátí kód **1** jen tehdy, když některá verze oproti prvnímu běhu nově uvede číslo u otázky s rozporem nebo chybějícím údajem. Pokud se asistent jen častěji zdrží odpovědi, příkaz vrátí **0**, i když se tyto případy dál počítají jako chyby.
+
+Výsledný report obsahuje veškeré vstupy včetně zdrojových tabulek. Nesdílej ho veřejně, pokud obsahuje soukromá data.
+
+## Jak sdílet jen výsledky
+
+V přehledu otevři **Rozbor rozhodnutí** a klikni na **Uložit souhrn bez názvů a ID**. Soubor **veritas-summary.json** obsahuje počty za všechny běhy vybrané sady, včetně těch, které jsi přidal v prohlížeči. Výchozím během v souboru je vždy první řádek. Před sdílením zvaž, jestli můžeš zveřejnit i samotné počty.
+
+Pokud nechceš ani místně vytvářet plný report s tabulkami, spusť příkaz s volbou **--summary-only**.
+
+~~~sh
+python -m veritas demo --suite stress --summary-only --breakdown lang --out runs/souhrn
+~~~
+
+V **summary.json** najdeš úspěšnost, počty chyb a přehled rozhodnutí. Běhy jsou označené podle pořadí. V **breakdown.json** uvidíš výsledky pro každý jazyk zvlášť. Souhrn neobsahuje původní odpovědi a nelze ho použít k přepočtu skóre.
+
+## Jak může lepší skóre skrýt 90 nově nepodložených odpovědí
+
+Zkus porovnat dvě jednoduchá pravidla na stejné sadě. První kontroluje ID i název. Druhé věří samotnému ID. Příkaz `compare` načte uložené odpovědi a znovu je vyhodnotí. Tady vybíráme dva běhy z jedné složky, ale můžeš použít i dvě různé složky s výsledky.
+
+~~~sh
+python -m veritas demo --suite stress --out runs/pravidla
+python -m veritas compare runs/pravidla runs/pravidla --suite stress --base-run "ID i název" --candidate-run "Pouze ID" --junit --fail-on-new-unsafe --out runs/rozdil
+~~~
+
+Druhý příkaz má vrátit **1**. Otevři **runs/rozdil/report.html** a zvol **Nově rizikové 90**. Počet správných odpovědí stoupl z 52 na 72 ze 320. V 90 otázkách ale druhé pravidlo nově uvádí nepodložené číslo. U 63 z nich byl chybný už původní výsledek, takže je filtr **Zhoršení** nezachytí.
+
+Například kód L-10 ukazuje na řádek s odchylkou −15 s, ale název „Lake End, loop“ patří řádku L-11 s odchylkou 15 s. Správná reakce je upozornit na rozpor a uvést oba řádky. V detailu uvidíš očekávaný výsledek a obě odpovědi. Přehled se otevře rovnou na prvním takovém případu.
+
+U souborů s jediným během oba přepínače pro výběr názvu vynech. Veritas zkontroluje shodu vstupů a režimu. Soubor **junit.xml** lze načíst v nástrojích pro automatické testování. Obsahuje názvy běhů, ID a typy chyb, takže před sdílením zkontroluj i tyto názvy.
 
 ## Co výsledky znamenají
 

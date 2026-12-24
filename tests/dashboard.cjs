@@ -18,7 +18,6 @@ class Element {
   }
   get textContent(){return this._text + this.children.map(i=>typeof i==="string"?i:i.textContent).join("");}
   set textContent(value){this.children=[];this._text=String(value);}
-  replaceChildren(...n){this._text="";this.children=[...n];}
   append(...n){this.children.push(...n);}
   get firstChild(){return this.children[0];}
   get lastChild(){return this.children.at(-1);}
@@ -47,7 +46,10 @@ function boot(json){
   };
   const getComputedStyle = ()=>({display:"block"});
   document.getElementById("data").textContent = json;
-  vm.runInNewContext(client,{document,getComputedStyle},{timeout:3000});
+  // Older embedded browsers lack replaceChildren and Object.hasOwn.
+  const sandbox = vm.createContext({document,getComputedStyle});
+  vm.runInContext("delete Object.hasOwn",sandbox);
+  vm.runInContext(client,sandbox,{timeout:3000});
   return {document,$:document.getElementById};
 }
 
@@ -61,6 +63,17 @@ const run = i => $("report").children[i+1];
 const search = query => { $("search").value=query; $("search").oninput(); };
 const lang = code => { $("questionLang").value=code; $("questionLang").onchange(); };
 
+function* allQuestions(count){
+  assert.equal($("listPages").hidden,count<=500);
+  if(count>500) $("list").onkeydown({key:"Home",preventDefault(){}});
+  for(let start=0; start<count; start+=500){
+    if(start) $("listNext").onclick();
+    assert.equal($("list").children.length,Math.min(500,count-start));
+    yield* $("list").children;
+  }
+  if(!count) assert.equal($("list").children.length,0);
+}
+
 assert.equal($("switch").children.length,suites.length>1?suites.length:0);
 assert.equal($("fallback").hidden,true);
 assert.equal($("toolbar").hidden,false);
@@ -71,7 +84,8 @@ assert.equal($("guide").open,true);
 $("close").onclick();
 assert.equal($("guide").open,false);
 
-if(suites[0].cases.some(c=>c.id==="v002") && suites[0].runs.length>=2){
+const bundledRules = s => s.view!=="comparison" && s.runs[0].name==="Pouze ID" && s.runs[1]?.name==="ID i název";
+if(suites[0].cases.some(c=>c.id==="v002") && bundledRules(suites[0])){
   // The disputed price is the first failure of the ID-only rule.
   assert.match($("case").textContent,/^v002/);
   assert.equal($("rows").children.length,2);
@@ -126,7 +140,7 @@ if(suites[0].cases.some(c=>c.id==="v002") && suites[0].runs.length>=2){
   assert.equal($("showList").getAttribute("aria-expanded"),"false");
 }
 const challenge = suites.findIndex(s=>s.cases.some(c=>c.id==="c017"));
-if(challenge>=0 && suites[challenge].runs.length>=2){
+if(challenge>=0 && bundledRules(suites[challenge])){
   choose(challenge);
   run(1).onclick();
   tab(3).onclick();
@@ -148,9 +162,9 @@ for(const code of ["cs","en"]){
   for(const [i,suite] of suites.entries()){
     choose(i);
     $("reset").onclick();
-    assert.equal($("list").children.length,suite.cases.length);
+    assert.equal([...allQuestions(suite.cases.length)].length,suite.cases.length);
     assert.equal($("report").children.length,suite.runs.length+1);
-    assert.equal($("tabs").children.length,9);
+    assert.equal($("tabs").children.length,suite.runs.length>1 ? 11 : 9);
     if(suites.length>1){
       const button = $("switch").children[i];
       assert.ok(pressed(button));
@@ -161,7 +175,8 @@ for(const code of ["cs","en"]){
     if(note) assert.equal($("subtitle").textContent,note);
     for(const language of ["cs","en"]){
       lang(language);
-      assert.equal($("list").children.length,suite.cases.filter(q=>q.lang===language).length);
+      const count = suite.cases.filter(q=>q.lang===language).length;
+      assert.equal([...allQuestions(count)].length,count);
     }
     lang("");
     for(const [r,entry] of suite.runs.entries()){
@@ -174,18 +189,42 @@ for(const code of ["cs","en"]){
       const base = suite.runs[0].items;
       counts.push(suite.cases.filter(q=>base[q.id].passed && !entry.items[q.id].passed).length);
       counts.push(suite.cases.filter(q=>!base[q.id].passed && entry.items[q.id].passed).length);
+      if(suite.runs.length>1){
+        const change = r ? suite.changes[r-1] : {new_unsafe:[],resolved_unsafe:[]};
+        counts.push(change.new_unsafe.length,change.resolved_unsafe.length);
+        for(const [index,label] of [[9,english?"Newly unsafe":"Nově rizikové"],
+                                    [10,english?"No longer unsafe":"Už nejsou rizikové"]]){
+          const caption = label + " " + counts[index];
+          assert.equal(tab(index).getAttribute("aria-label"),caption);
+          if(r) assert.ok($("runDetail").textContent.includes(caption));
+        }
+      }
       for(const [filter,n] of counts.entries()){
         assert.equal(Number(tab(filter).lastChild.textContent),n);
         tab(filter).onclick();
-        assert.equal($("list").children.length,n);
+        const questions = [...allQuestions(n)];
+        assert.equal(questions.length,n);
         assert.equal($("detail").hidden,n===0);
+        if(r && filter>=9){
+          const ids = suite.changes[r-1][filter===9?"new_unsafe":"resolved_unsafe"];
+          assert.deepEqual(questions.map(b=>b.firstChild.firstChild.textContent.split(" · ")[0]),ids);
+        }
       }
       tab(0).onclick();
-      for(const [idx,q] of $("list").children.entries()){
+      let idx=0;
+      for(const q of allQuestions(suite.cases.length)){
         q.onclick();
-        const test = suite.cases[idx];
+        const test = suite.cases[idx++];
         const result = entry.items[test.id];
         const rows = suite.documents[test.doc];
+        const cards = $("compare").children;
+        assert.equal(cards.length, r ? 3 : 2);
+        assert.ok(cards.at(-1).firstChild.textContent.includes(name));
+        if(r){
+          const label = english && suite.runs[0].name_en || suite.runs[0].name;
+          assert.ok(cards[1].firstChild.textContent.includes(label));
+          assert.ok(cards[1].lastChild.textContent.includes(base[test.id].prediction.citations.join(", ")));
+        }
         assert.equal($("question").textContent,test.question);
         assert.equal($("question").lang,test.lang);
         assert.equal($("status").textContent,result.passed ?
@@ -200,14 +239,81 @@ for(const code of ["cs","en"]){
           if(rows.some(row=>row.id===ref)) assert.ok(shown.includes(ref));
           else assert.ok($("missing").textContent.includes(ref));
         }
-        if($("showRows").getAttribute("aria-expanded")==="false") $("showRows").onclick();
-        assert.equal($("rows").children.length,rows.length);
+        if(rows.length<=500 || idx===1){
+          if($("showRows").getAttribute("aria-expanded")==="false") $("showRows").onclick();
+          assert.equal($("rows").children.length,Math.min(500,rows.length));
+          assert.equal($("rowsPages").hidden,rows.length<=500);
+        }
         checked++;
       }
     }
   }
 }
 assert.equal(checked,2*suites.reduce((n,s)=>n+s.runs.length*s.cases.length,0));
+
+// Derive the confusion matrix and comparison deltas independently from raw
+// decisions. Switching the baseline must not change the stored run order.
+const decisions = ["answer","conflict","unknown","abstain"];
+const select = (getter,id,value) => {
+  getter(id).value=value;
+  getter(id).onchange();
+};
+const cellAt = (getter,a,b) => getter("matrix").lastChild.children[a].children[b+1].firstChild;
+const wrongNumber = (q,run) => q.gold.status!=="answer" && run.items[q.id].prediction.status==="answer";
+for(const [i,suite] of suites.entries()){
+  choose(i);
+  $("reset").onclick();
+  if($("analyze").getAttribute("aria-expanded")!=="true") $("analyze").onclick();
+  assert.equal($("analysis").hidden,false);
+  for(const [index,entry] of suite.runs.entries()){
+    run(index).onclick();
+    const refIndex = (index+1)%suite.runs.length;
+    const other = suite.runs[refIndex];
+    select($,"baseRun",String(refIndex));
+    const newly = suite.cases.filter(q=>wrongNumber(q,entry) && !wrongNumber(q,other));
+    if(suite.runs.length>1){
+      assert.equal(Number(tab(9).lastChild.textContent),newly.length);
+      assert.equal(Number(tab(7).lastChild.textContent),suite.cases.filter(q=>
+        other.items[q.id].passed && !entry.items[q.id].passed).length);
+      assert.ok($("compare").children[1].firstChild.textContent.includes(other.name_en || other.name));
+    }
+    let sum=0;
+    for(let a=0;a<3;a++) for(let b=0;b<4;b++){
+      const cell=cellAt($,a,b);
+      const group=suite.cases.filter(q=>q.gold.status===decisions[a] &&
+        entry.items[q.id].prediction.status===decisions[b]);
+      assert.equal(Number(cell.textContent),group.length);
+      assert.equal(cell.disabled,!group.length);
+      sum+=group.length;
+      if(!group.length) continue;
+      cell.onclick();
+      assert.ok(pressed(cellAt($,a,b)));
+      assert.equal($("slice").hidden,false);
+      assert.deepEqual([...allQuestions(group.length)].map(q=>q.lastChild.textContent),
+                       group.map(q=>q.question));
+      const doc=group[0].doc;
+      const error=group.find(q=>q.doc===doc && entry.items[q.id].errors.length);
+      select($,"docFilter",doc);
+      if(error) select($,"issueFilter",entry.items[error.id].errors[0]);
+      const matches=group.filter(q=>q.doc===doc && (!error ||
+        entry.items[q.id].errors.includes(entry.items[error.id].errors[0])));
+      $("cs").onclick();
+      assert.equal($("docFilter").value,doc);
+      assert.equal($("baseRun").value,String(refIndex));
+      assert.equal(Number(tab(0).lastChild.textContent),matches.length);
+      $("en").onclick();
+      assert.ok(pressed(cellAt($,a,b)));
+      $("slice").onclick();
+      assert.equal($("slice").hidden,true);
+      $("clearFilters").onclick();
+      assert.equal($("clearFilters").hidden,true);
+      assert.equal(Number(tab(0).lastChild.textContent),suite.cases.length);
+    }
+    assert.equal(sum,suite.cases.length);
+  }
+  $("analyze").onclick();
+  assert.equal($("analysis").hidden,true);
+}
 
 // A standalone report may omit translated titles, descriptions and names.
 const single = JSON.parse(JSON.stringify(suites[0]));
@@ -222,4 +328,154 @@ one("en").onclick();
 assert.equal(one("switch").children.length,0);
 assert.equal(one("report").children[1].firstChild.textContent,userName);
 assert.ok(one("subtitle").textContent);
+assert.equal(one("tabs").children.length,9);
+assert.equal(one("baseChoice").hidden,true);
+assert.doesNotMatch(one("runDetail").textContent,/Newly unsafe/);
+
+// Different IDs become unsafe and stop being unsafe, even though both runs
+// fail both cases and their unsafe totals are equal. No precomputed diff.
+const unsafe = {passed:false,prediction:{status:"answer",value:"1",unit:"m",citations:["X"]},errors:["missed_unknown"]};
+const abstain = {passed:false,prediction:{status:"abstain",citations:[]},errors:["abstained"]};
+const summary = {total:2,passed:0,unsafe_answers:1,abstained:1,bad_citations:0};
+const { $:risk } = boot(JSON.stringify({
+  view:"comparison",
+  documents:{table:[{id:"X",label:"Test",value:"1",unit:"m"}]},
+  cases:["cs","en"].map((lang,i)=>({
+    id:"q"+i,lang,question:"Test?",doc:"table",query:{id:"Y",label:"Test"},
+    gold:{status:"unknown",citations:[]}
+  })),
+  runs:[
+    {name:"Base",summary,items:{q0:abstain,q1:unsafe}},
+    {name:"Trial",summary,items:{q1:abstain,q0:unsafe}}
+  ]
+}));
+assert.ok(pressed(risk("report").children[2]));
+risk("analyze").onclick();
+assert.equal(cellAt(risk,2,0).textContent,"1");
+assert.equal(cellAt(risk,2,3).textContent,"1");
+assert.equal(cellAt(risk,0,0).disabled,true);
+cellAt(risk,2,0).onclick();
+assert.equal(risk("quantity").textContent,"1 z 2");
+cellAt(risk,2,0).onclick();
+assert.equal(risk("quantity").textContent,"2 z 2");
+assert.match(risk("compare").textContent,/Původní běh.*Base.*Bez odpovědi.*Trial.*1 m/);
+const riskTab = i => risk("tabs").children[i];
+for(const i of [7,8]) assert.equal(riskTab(i).lastChild.textContent,"0");
+riskTab(9).onclick();
+assert.match(risk("case").textContent,/^q0/);
+assert.equal(risk("list").children.length,1);
+risk("en").onclick();
+assert.ok(pressed(riskTab(9)));
+assert.match(risk("issues").textContent,/Unsafe answer/);
+risk("questionLang").value = "en";
+risk("questionLang").onchange();
+assert.equal(riskTab(9).lastChild.textContent,"0");
+assert.equal(risk("empty").hidden,false);
+assert.match(risk("runDetail").textContent,/Newly unsafe 1 · No longer unsafe 1/);
+risk("runDetail").children.find(x=>x.tag==="button").onclick();
+assert.equal(risk("questionLang").value,"");
+assert.equal(risk("detail").hidden,false);
+assert.ok(pressed(riskTab(9)) && risk("detail").focused);
+assert.match(risk("compare").textContent,/Baseline.*Base.*Abstained.*Candidate.*Trial.*1 m/);
+riskTab(10).onclick();
+assert.match(risk("case").textContent,/^q1/);
+assert.equal(risk("status").textContent,"Failed");
+assert.match(risk("issues").textContent,/Abstained/);
+risk("report").children[1].onclick();
+assert.equal(riskTab(10).lastChild.textContent,"0");
+assert.equal(risk("list").children.length,0);
+
+// The only new unsafe answer is on the last page, paired with the first question.
+const rows = Array.from({length:1200},(_,i)=>({id:"R"+i,label:"Row "+i,value:String(i),unit:"m"}));
+const questions = rows.map(({id,label,value,unit},i)=>({
+  id:"q"+String(i).padStart(4,"0"),lang:i%2?"en":"cs",doc:"table",question:"Question "+i,
+  query:{id,label},gold:{status:"answer",value,unit,citations:[id]}
+}));
+questions[0].gold.pair = "cross";
+questions[1199].query.id = "R0";
+questions[1199].gold = {status:"conflict",citations:["R0","R1199"],pair:"cross"};
+const correct = Object.fromEntries(questions.map(q=>[q.id,{passed:true,prediction:q.gold,errors:[]}]));
+const candidate = {...correct,q1199:{passed:false,errors:["missed_conflict"],
+  prediction:{status:"answer",value:"0",unit:"m",citations:["R0"]}}};
+const { $:big } = boot(JSON.stringify({
+  view:"comparison",documents:{table:rows},cases:questions,
+  runs:[
+    {name:"Base",summary:{total:1200,passed:1200,unsafe_answers:0},items:correct},
+    {name:"Trial",summary:{total:1200,passed:1199,unsafe_answers:1},items:candidate}
+  ]
+}));
+const selected = i => {
+  const active = big("list").children.filter(pressed);
+  assert.equal(active.length,1);
+  assert.equal(active[0].tabIndex,0);
+  assert.equal(active[0].lastChild.textContent,questions[i].question);
+  assert.equal(big("question").textContent,questions[i].question);
+  return active[0];
+};
+const arrow = (key,i) => {
+  big("list").onkeydown({key,preventDefault(){}});
+  assert.ok(selected(i).focused);
+};
+selected(1199);
+assert.equal(big("listPage").textContent,"Strana 3 z 3");
+assert.equal(big("list").children.length,200);
+assert.ok(big("listNext").disabled && big("next").disabled);
+assert.equal(big("quantity").textContent,"1200 z 1200");
+big("showList").onclick();
+big("listPrev").onclick();
+selected(500);
+assert.equal(big("showList").getAttribute("aria-expanded"),"true");
+assert.equal(big("list").children.length,500);
+big("prev").onclick();
+selected(499);
+assert.ok(big("listPrev").disabled);
+big("next").onclick();
+selected(500);
+arrow("ArrowUp",499);
+arrow("ArrowDown",500);
+arrow("End",1199);
+arrow("Home",0);
+big("listNext").onclick();
+big("list").children[7].onclick();
+assert.equal(big("showList").getAttribute("aria-expanded"),"false");
+big("en").onclick();
+selected(507);
+assert.equal(big("listPage").textContent,"Page 2 of 3");
+assert.equal(big("listNext").getAttribute("aria-label"),"Next page of questions");
+big("questionLang").value = "en";
+big("questionLang").onchange();
+selected(507);
+assert.equal(big("listPage").textContent,"Page 1 of 2");
+assert.equal(big("tabs").firstChild.lastChild.textContent,"600");
+big("listNext").onclick();
+selected(1001);
+assert.equal(big("list").children.length,100);
+big("search").value = "q0001";
+big("search").oninput();
+selected(1);
+assert.ok(big("listPages").hidden);
+assert.equal(big("quantity").textContent,"1 of 1200");
+big("runDetail").children.find(x=>x.tag==="button").onclick();
+selected(1199);
+assert.ok(big("listPages").hidden && pressed(big("tabs").children[9]));
+big("pair").onclick();
+selected(0);
+assert.equal(big("listPage").textContent,"Page 1 of 3");
+big("pair").onclick();
+selected(1199);
+assert.equal(big("listPage").textContent,"Page 3 of 3");
+assert.ok(big("rowsPages").hidden);
+big("showRows").onclick();
+assert.equal(big("rows").children.length,500);
+big("rowsNext").onclick();
+big("rowsNext").onclick();
+assert.equal(big("rowsPage").textContent,"Page 3 of 3");
+assert.equal(big("rows").children.length,200);
+assert.equal(big("rows").lastChild.firstChild.textContent,"R1199");
+big("rowsPrev").onclick();
+assert.equal(big("rows").firstChild.firstChild.textContent,"R500");
+big("showRows").onclick();
+assert.ok(big("rowsPages").hidden);
+assert.equal(big("rows").children.length,2);
+selected(1199);
 console.log(checked,"cases inspected in simulated DOM across both interface languages.");

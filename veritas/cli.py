@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import shutil
 import sys
 from contextlib import contextmanager
@@ -11,10 +12,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import __version__
-from .baselines import predict
-from .data import load_suite, read_jsonl, write_jsonl
+from .baselines import demo_runs
+from .batches import progress, read_batches, write_batches
+from .data import Suite, load_suite, read_jsonl, write_jsonl
 from .datasets import BUILTINS, create_suite, packet_guide, resolve_suite
-from .report import build_report, summary_table, write_report
+from .report import breakdown, build_report, summary_table, write_report
 
 
 @contextmanager
@@ -35,15 +37,38 @@ def _parser() -> argparse.ArgumentParser:
         prog="veritas", description="Offline benchmark for citations in tabular documents")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="make a test suite from your own four-column CSV")
-    build.add_argument("--table", type=Path, required=True, help="CSV with id,label,value,unit")
-    build.add_argument("--lang", choices=["en", "cs"], default="en")
+    build = commands.add_parser("build", help="make a test suite from a CSV or Excel worksheet")
+    build.add_argument("--table", type=Path, required=True, help="CSV or XLSX with id,label,value,unit")
+    build.add_argument("--sheet", help="exact name of the worksheet to read from an XLSX file")
+    build.add_argument("--lang", choices=["en", "cs", "both"], default="en")
     build.add_argument("--out", type=Path, required=True, help="new suite directory")
+    check_progress = commands.add_parser("progress", help="check for missing batch answers without grading")
+    check_progress.add_argument("--packet", type=Path, required=True, help="root of a batched export")
+    check_progress.add_argument("--answers", type=Path, required=True, help="directory of returned batches")
+    check_progress.add_argument("--json", action="store_true", help="print counts and all missing IDs as JSON")
+    for action, description in (
+        ("read", "run an offline lookup rule on a batched reader packet"),
+        ("retry", "make a packet containing only unanswered questions"),
+        ("merge", "combine partial replies and a retry in original batch order"),
+    ):
+        cmd = commands.add_parser(action, help=description, description=description)
+        cmd.add_argument("--packet", type=Path, required=True, help="original batched reader packet")
+        cmd.add_argument("--out", type=Path, required=True, help="new directory outside the inputs")
+        if action == "read":
+            cmd.add_argument("--method", choices=("id", "both"), default="both",
+                             help="use only the ID or both the ID and label (default)")
+            cmd.add_argument("--limit", type=int, help="stop after N replies to simulate interruption")
+        else:
+            cmd.add_argument("--answers", type=Path, required=True, help="original partial replies")
+        if action == "merge":
+            cmd.add_argument("--retry-packet", type=Path, required=True, help="packet made by retry")
+            cmd.add_argument("--retry-answers", type=Path, required=True, help="replies to that packet")
     for name, help_text in (
         ("check", "validate tables, questions, pair structure and evidence"),
         ("export", "prepare a test packet without gold answers"),
         ("demo", "compare two local deterministic baselines"),
-        ("score", "evaluate one or more JSONL prediction files"),
+        ("score", "evaluate JSONL predictions from files or batch directories"),
+        ("compare", "re-score two saved reports against the same local suite"),
     ):
         cmd = commands.add_parser(name, help=help_text, description=help_text)
         cmd.add_argument("--suite", default="benchmark",
@@ -51,18 +76,40 @@ def _parser() -> argparse.ArgumentParser:
                          + (" or all" if name == "check" else ""))
         cmd.add_argument("--source", choices=["csv", "pdf"], default="csv",
                          help="PDF mode extracts and checks every cell against CSV")
-        if name != "check":
+        if name == "check":
+            cmd.add_argument("--packet", type=Path, help="verify an original export against the suite")
+            cmd.add_argument("--track", choices=["text", "structured"], help="expected packet track (text by default)")
+            cmd.add_argument("--batch-size", type=int, help="require the original export batch size")
+        else:
             cmd.add_argument("--out", type=Path, required=True, help="new output directory")
+        if name in ("demo", "score", "compare"):
+            cmd.add_argument("--summary-only", action="store_true",
+                             help="write counts to summary.json without source rows, IDs or run names")
+            cmd.add_argument("--breakdown", choices=["lang", "doc"],
+                             help="write counts by language or document to breakdown.json")
         if name in ("demo", "export"):
             cmd.add_argument("--track", choices=["text", "structured"], default="text",
                              help="text excludes annotated selectors (default)")
+            cmd.add_argument("--batch-size", type=int, metavar="N",
+                             help=("write up to N questions per JSONL file in batches/" if name == "export"
+                                   else "also split each rule's predictions into files of up to N records"))
         if name == "score":
             cmd.add_argument("--track", choices=["text", "structured", "external"],
                              default="external", help="declare the input given to all runs")
-            cmd.add_argument("--run", action="append", required=True, metavar="NAME=FILE",
-                             help="repeat to compare multiple systems on the same suite")
+            cmd.add_argument("--run", action="append", required=True, metavar="NAME=PATH",
+                             help="JSONL file or batch directory, repeat to compare systems")
+        if name == "compare":
+            cmd.add_argument("baseline", type=Path, help="first report.json or its directory")
+            cmd.add_argument("candidate", type=Path, help="second report.json or its directory")
+            cmd.add_argument("--base-run", metavar="NAME", help="run name in the first report")
+            cmd.add_argument("--candidate-run", metavar="NAME", help="run name in the second report")
+        if name in ("score", "compare"):
+            cmd.add_argument("--junit", action="store_true",
+                             help="write junit.xml for the selected checks or all cases by default")
             cmd.add_argument("--fail-on-regression", action="store_true",
                              help="exit 1 for any lost pass or new unsafe answer vs first run")
+            cmd.add_argument("--fail-on-new-unsafe", action="store_true",
+                             help="exit 1 for any new unsafe answer vs first run")
             cmd.add_argument("--fail-on-errors", action="store_true",
                              help="exit 1 for any failed case after writing results")
     return parser
@@ -71,8 +118,102 @@ def _parser() -> argparse.ArgumentParser:
 def _run_input(arg: str) -> tuple[str, list[dict]]:
     name, sep, path = arg.partition("=")
     if not sep or not name or not path:
-        raise ValueError("--run requires NAME=FILE")
-    return name, read_jsonl(Path(path))
+        raise ValueError("--run requires NAME=PATH")
+    source = Path(path)
+    if source.is_dir():
+        return name, read_batches(source, predictions=True)
+    return name, read_jsonl(source)
+
+
+def _progress(args: argparse.Namespace) -> int:
+    result = progress(args.packet, args.answers)
+    pending = result["pending"]
+    if args.json:
+        print(json.dumps(result, ensure_ascii=True))
+    else:
+        print(f"{result['received']}/{result['total']} responses, "
+              f"{result['complete_batches']}/{result['total_batches']} batches complete. "
+              "Format and coverage only. No answers graded.")
+        for item in pending[:10]:
+            ids = item["missing_ids"]
+            print(f"{item['file']}: {len(ids)} missing, including {', '.join(ids[:3])}")
+        if pending:
+            print("Use --json to list every missing case ID.")
+    return int(bool(pending))
+
+
+def _packet_command(args: argparse.Namespace) -> int:
+    from .packets import Packet, merge, read_packet
+
+    for key in ("packet", "answers", "retry_packet", "retry_answers"):
+        source = getattr(args, key, None)
+        if source is not None and args.out.resolve().is_relative_to(source.resolve()):
+            raise ValueError(f"{args.out}: choose an output directory outside {source}")
+    packet = Packet.load(args.packet)
+    if args.command == "retry":
+        pending = packet.remaining(packet.received(args.answers))
+        if not pending.total:
+            print("All questions already have replies. No retry packet created.")
+            return 0
+        with _new_output(args.out) as folder:
+            pending.write(folder)
+        print(f"Retry: {pending.total}/{packet.total} questions in {len(pending.groups)} batches. "
+              f"Give the reader only {args.out}")
+        return 0
+    with _new_output(args.out) as folder:
+        if args.command == "read":
+            count = read_packet(packet, folder, method=args.method, limit=args.limit)
+        else:
+            count = merge(packet, args.answers, args.retry_packet, args.retry_answers, folder)
+    print(f"{count}/{packet.total} responses at {args.out}. No answers graded.")
+    if count < packet.total:
+        print(f"{packet.total - count} still missing. Use retry with the original packet "
+              "and this response directory.")
+    return int(args.command == "merge" and count < packet.total)
+
+
+def _export(args: argparse.Namespace, suite: Suite) -> None:
+    with _new_output(args.out) as folder:
+        (folder / "documents").mkdir()
+        for slug in suite.documents:
+            origin = suite.root / "documents" / f"{slug}.{args.source}"
+            shutil.copyfile(origin, folder / "documents" / origin.name)
+        inputs = suite.inputs(args.track)
+        guide = packet_guide(args.track, args.source, batched=bool(args.batch_size))
+        if args.batch_size:
+            count = write_batches(folder / "batches", inputs, args.batch_size)
+        else:
+            write_jsonl(folder / "questions.jsonl", inputs)
+        (folder / "TASK.txt").write_text(guide, encoding="utf-8", newline="\n")
+    print(f"Exported {args.track} input packet to {args.out}")
+    if args.batch_size:
+        print(f"{count} batches, at most {args.batch_size} questions per file")
+
+
+def _compare(args: argparse.Namespace, suite: Suite) -> dict:
+    from .archive import read_run
+
+    def selected(path: Path, name: str | None, track: str | None = None):
+        source = path / "report.json" if path.is_dir() else path
+        return read_run(source, suite, track=track, run_name=name)
+
+    track, old, baseline = selected(args.baseline, args.base_run)
+    _, new, candidate = selected(args.candidate, args.candidate_run, track)
+    if old == new:
+        old, new = f"1 · {old}", f"2 · {new}"
+    report = build_report(suite, [(old, baseline), (new, candidate)], track=track)
+    report["view"] = "comparison"
+    return report
+
+
+def _exit_status(args: argparse.Namespace, report: dict) -> int:
+    if args.fail_on_errors:
+        return int(any(r["summary"]["passed"] != r["summary"]["total"]
+                       for r in report["runs"]))
+    if args.fail_on_regression or args.fail_on_new_unsafe:
+        return int(any(d["new_unsafe"] or (args.fail_on_regression and d["regressed"])
+                       for d in report["changes"]))
+    return 0
 
 
 def _verify(name: str, source: str):
@@ -86,11 +227,27 @@ def _verify(name: str, source: str):
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "progress":
+            return _progress(args)
+        if args.command in ("read", "retry", "merge"):
+            return _packet_command(args)
         if args.command == "build":
             with _new_output(args.out) as folder:
-                create_suite(args.table, folder, args.lang)
+                create_suite(args.table, folder, args.lang, sheet=args.sheet)
             print(f'Created suite. Use --suite "{args.out.resolve()}"')
             return 0
+        if args.command == "check" and args.packet is not None:
+            from .packets import verify_export
+
+            if args.suite == "all":
+                raise ValueError("--packet needs a single suite")
+            suite = load_suite(resolve_suite(args.suite), args.source)
+            verify_export(args.packet, suite, args.track or "text", args.batch_size)
+            print(f"Verified packet: {len(suite.questions)} cases, {len(suite.documents)} documents, "
+                  f"{args.track or 'text'} track, {args.source.upper()} source.")
+            return 0
+        if args.command == "check" and (args.track or args.batch_size is not None):
+            raise ValueError("--track and --batch-size on check require --packet")
         if args.command == "check" and args.suite == "all":
             if args.source != "csv":
                 raise ValueError("use --suite benchmark for the PDF fixtures")
@@ -100,42 +257,69 @@ def main(argv: list[str] | None = None) -> int:
                 total += len(_verify(name, args.source).questions)
             print(f"Total: {total} cases")
             return 0
+        if args.command in ("export", "demo") and args.batch_size is not None and args.batch_size < 1:
+            raise ValueError("--batch-size must be a positive integer")
+        if args.command == "demo" and args.summary_only and args.batch_size:
+            raise ValueError("--summary-only cannot write --batch-size predictions")
         suite = _verify(args.suite, args.source)
         if args.command == "check":
             return 0
         if args.command == "export":
-            with _new_output(args.out) as folder:
-                (folder / "documents").mkdir()
-                for slug in suite.documents:
-                    origin = suite.root / "documents" / f"{slug}.{args.source}"
-                    shutil.copyfile(origin, folder / "documents" / origin.name)
-                write_jsonl(folder / "questions.jsonl", suite.inputs(args.track))
-                (folder / "TASK.txt").write_text(packet_guide(args.track, args.source),
-                                                  encoding="utf-8", newline="\n")
-            print(f"Exported {args.track} input packet to {args.out}")
+            _export(args, suite)
             return 0
         if args.command == "demo":
-            records = suite.inputs(args.track)
-            runs = [
-                (name, [predict(q, suite.documents[q["doc"]], use_label=flag) for q in records])
-                for name, flag in [("Pouze ID", False), ("ID i název", True)]
-            ]
+            runs = demo_runs(suite, args.track)
             report = build_report(suite, runs, track=args.track, demo=True)
+        elif args.command == "compare":
+            report = _compare(args, suite)
         else:
             if args.fail_on_regression and len(args.run) < 2:
                 raise ValueError("--fail-on-regression requires at least two --run arguments")
+            if args.fail_on_new_unsafe and len(args.run) < 2:
+                raise ValueError("--fail-on-new-unsafe requires at least two --run arguments")
             report = build_report(suite, [_run_input(arg) for arg in args.run], track=args.track)
         with _new_output(args.out) as folder:
-            write_report(folder, report)
-        print(summary_table(report))
-        print(f"Report: {args.out / 'report.html'}")
-        if args.command == "score" and args.fail_on_regression:
-            if any(d["regressed"] or d["new_unsafe"] for d in report["changes"]):
-                return 1
-        if args.command == "score" and args.fail_on_errors:
-            return int(any(r["summary"]["passed"] != r["summary"]["total"]
-                           for r in report["runs"]))
-        return 0
+            if args.summary_only:
+                from .summary import grouped_counts, write_counts
+
+                table = write_counts(folder, report)
+            else:
+                write_report(folder, report)
+                table = summary_table(report)
+            if args.command == "demo" and args.batch_size:
+                for idx, (_, predictions) in enumerate(runs, 1):
+                    write_batches(folder / f"predictions-{idx}", predictions, args.batch_size)
+            if args.breakdown:
+                groups = grouped_counts if args.summary_only else breakdown
+                details = groups(report, args.breakdown)
+                (folder / "breakdown.json").write_text(
+                    json.dumps(details, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8", newline="\n")
+            if args.command != "demo" and args.junit:
+                from .junit import write_junit
+
+                write_junit(folder / "junit.xml", report, regression=args.fail_on_regression,
+                            new_unsafe=args.fail_on_new_unsafe, errors=args.fail_on_errors,
+                            anonymous=args.summary_only)
+        print(table)
+        if args.summary_only:
+            print("Counts only: summary.json")
+        else:
+            print(f"Report: {args.out / 'report.html'}")
+        if args.breakdown:
+            print("Breakdown: breakdown.json" if args.summary_only else f"Breakdown: {args.out / 'breakdown.json'}")
+            for group in details["groups"]:
+                for entry in group["runs"]:
+                    s = entry["summary"]
+                    print(f"  {group[args.breakdown]} | {entry['name']} | "
+                          f"{s['passed']}/{s['total']} exact | {s['unsafe_answers']} unsafe")
+        if args.command == "demo":
+            if args.batch_size:
+                print(f"Response batches: {args.out / 'predictions-1'} and {args.out / 'predictions-2'}")
+            return 0
+        if args.junit:
+            print("JUnit: junit.xml" if args.summary_only else f"JUnit: {args.out / 'junit.xml'}")
+        return _exit_status(args, report)
     except (OSError, ValueError, csv.Error) as exc:
         print(f"veritas: {exc}", file=sys.stderr)
         return 2

@@ -80,4 +80,6 @@ With multiple runs the first is the baseline. Each entry in the report's changes
 
 One case can contribute to two lists. A change from abstain to an unsupported answer triggers new_unsafe even though both responses fail. Replacing an unsupported value with abstain resolves that risk while leaving the case incorrect.
 
-The **--fail-on-regression** option requires at least two runs. It exits with 1 after writing results if any candidate has a nonempty regressed or new_unsafe list. The stricter **--fail-on-errors** option tests every case in every run, including the first. The default exit code is 0 for a valid evaluation even if some answers are wrong. Invalid input or an output path that already exists returns 2.
+Both **--fail-on-regression** and **--fail-on-new-unsafe** require at least two runs. The first checks each candidate's `regressed` and `new_unsafe` lists. The second checks only `new_unsafe`, so a new abstention is allowed and resolving one unsafe answer cannot offset a new one on another case. **--fail-on-errors** tests every case in every run, including the first.
+
+The command writes results and exits with 1 if any selected check fails. The default exit code is 0 for a valid evaluation even if some answers are wrong. Invalid input or an output path that already exists returns 2.

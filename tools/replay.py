@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from examples.astra.convert import prediction_file, recorded_run
-from veritas.baselines import predict
+from veritas.baselines import demo_runs
 from veritas.cli import _new_output
 from veritas.dashboard import render
 from veritas.data import load_suite, read_jsonl
@@ -41,11 +41,7 @@ PILOTS = ("benchmark", "challenge")
 def comparison(slug):
     title, title_en, note, note_en = PANELS[slug]
     suite = load_suite(ROOT / slug)
-    inputs = suite.inputs("text")
-    runs = [
-        (name, [predict(q, suite.documents[q["doc"]], use_label=flag) for q in inputs])
-        for name, flag in [("Pouze ID", False), ("ID i název", True)]
-    ]
+    runs = demo_runs(suite, "text")
     recorded = list(recorded_run(slug))
     if recorded != read_jsonl(prediction_file(slug)):
         raise ValueError(f"{slug} TSV and JSONL predictions differ")
@@ -59,6 +55,8 @@ def comparison(slug):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="new directory")
+    parser.add_argument("--with-trains", action="store_true",
+                        help="include the separate 1,200-case synthetic departure exercise")
     args = parser.parse_args()
     try:
         with _new_output(args.out) as folder:
@@ -71,6 +69,13 @@ def main():
                 reports.append(report)
                 print(report["title_en"])
                 print(summary_table(report))
+            if args.with_trains:
+                from tools.scale_demo import generate
+
+                exercise = generate(folder / "trains")
+                print("Separate train exercise, generated questions and local rules only")
+                print(summary_table(exercise))
+                reports.append(exercise)
             (folder / "START.html").write_text(render(*reports), encoding="utf-8", newline="\n")
         print(args.out / "START.html")
     except (OSError, ValueError) as exc:
