@@ -1,0 +1,320 @@
+{"id": "s-00548c399fae7219", "pair": "p-6047182f58fca622", "status": "conflict", "value": null, "unit": null, "citations": ["L-10", "L-11"]}
+{"id": "s-0118a92e1f059e96", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-01fc74287fa27718", "pair": "p-0d9d48e66b19e248", "status": "conflict", "value": null, "unit": null, "citations": ["S-10", "S-110"]}
+{"id": "s-026b44541f3db862", "pair": "p-7a1428cdf1f42f2a", "status": "answer", "value": "0.8", "unit": "µm", "citations": ["B-770"]}
+{"id": "s-0398744787a92892", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-0419adcbcab238ee", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-04c479b04e39f174", "pair": "p-5e23db970cfcd895", "status": "answer", "value": "1.50", "unit": "min", "citations": ["L-110"]}
+{"id": "s-0593fc585dccf51e", "pair": "p-5d0641ab5a14a51a", "status": "conflict", "value": null, "unit": null, "citations": ["K-211", "K-112"]}
+{"id": "s-06291e0fcc28a3dd", "pair": "p-4ca6b39681a85897", "status": "conflict", "value": null, "unit": null, "citations": ["C-101", "C-01"]}
+{"id": "s-0802a1e5585af53c", "pair": "p-1ca44f2782b708b6", "status": "answer", "value": "-0.05", "unit": "°C", "citations": ["K-112"]}
+{"id": "s-08592af10bcb1625", "pair": "p-dbf228b9f4dfe7b5", "status": "conflict", "value": null, "unit": null, "citations": ["S-303", "S-333"]}
+{"id": "s-08b5b805319aac31", "pair": "p-ab3ed746062aff89", "status": "conflict", "value": null, "unit": null, "citations": ["S-33", "S-303"]}
+{"id": "s-0a1deb3293ce1600", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-0b507b3231bbe330", "pair": "p-645c4ef3a60287a4", "status": "answer", "value": "-2.52", "unit": "°C", "citations": ["S-303"]}
+{"id": "s-0b5ad83cc2768489", "pair": "p-2070d742e03de0b5", "status": "conflict", "value": null, "unit": null, "citations": ["Z-330", "Z-333"]}
+{"id": "s-0cba66251f9990a2", "pair": "p-03a7d4fd15f1632b", "status": "answer", "value": "0", "unit": "kW", "citations": ["N-770"]}
+{"id": "s-0cebbf2a9bca2160", "pair": "p-1bd7e61c082dd78d", "status": "answer", "value": "4.20", "unit": "kg", "citations": ["S-330"]}
+{"id": "s-0d351d0828c48309", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-0d553f5e36aea874", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-0d573bad451a1891", "pair": "p-f9c1b10c2c0c28bc", "status": "answer", "value": "-8.14", "unit": "°C", "citations": ["B-707"]}
+{"id": "s-12274b379c1d5594", "pair": "p-a09bb650199e0168", "status": "conflict", "value": null, "unit": null, "citations": ["G-30", "G-303"]}
+{"id": "s-1249fca2891a42b9", "pair": "p-6a529da6c4a8b270", "status": "conflict", "value": null, "unit": null, "citations": ["D-121", "D-112"]}
+{"id": "s-124fefad04377e81", "pair": "p-1a28e076a7174819", "status": "answer", "value": "0.075", "unit": "m", "citations": ["W-112"]}
+{"id": "s-127b0456e171e484", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-12ac9a26c35f50c2", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-16033fe389844634", "pair": "p-991410ee04b18417", "status": "answer", "value": "0", "unit": "s", "citations": ["D-211"]}
+{"id": "s-1652a0e569eceff7", "pair": "p-90b7dbf934950a3f", "status": "conflict", "value": null, "unit": null, "citations": ["B-07", "B-700"]}
+{"id": "s-18260ff39e4eca4c", "pair": "p-3fe64bc79bd18369", "status": "conflict", "value": null, "unit": null, "citations": ["F-303", "F-03"]}
+{"id": "s-185e6d8610b3eafc", "pair": "p-3de377f2df5b1501", "status": "conflict", "value": null, "unit": null, "citations": ["C-11", "C-110"]}
+{"id": "s-18a945ba45d6ab5b", "pair": "p-033821a971230ac7", "status": "conflict", "value": null, "unit": null, "citations": ["L-212", "L-21"]}
+{"id": "s-18df30929e79e871", "pair": "p-3d7f35403902d960", "status": "answer", "value": "1.42", "unit": "MW", "citations": ["N-07"]}
+{"id": "s-1a6b49e6ab66b4d9", "pair": "p-8b898ff988822d17", "status": "answer", "value": "-18.40", "unit": "°C", "citations": ["B-770"]}
+{"id": "s-1a718b20ed9243fd", "pair": "p-45b5d9a8258562bb", "status": "answer", "value": "0.995", "unit": "m", "citations": ["P-07"]}
+{"id": "s-1d916d1a22cbd4ed", "pair": "p-9dfc4feab43b95a1", "status": "conflict", "value": null, "unit": null, "citations": ["S-110", "S-11"]}
+{"id": "s-1e283c38a543d8ad", "pair": "p-6e604598c8d0c84c", "status": "conflict", "value": null, "unit": null, "citations": ["L-303", "L-333"]}
+{"id": "s-20d79815db080145", "pair": "p-01274b810d20d517", "status": "answer", "value": "955", "unit": "mm", "citations": ["P-70"]}
+{"id": "s-2123bc8b942be4db", "pair": "p-aeb315f99b95aec9", "status": "conflict", "value": null, "unit": null, "citations": ["S-33", "S-30"]}
+{"id": "s-223d74375942123a", "pair": "p-460bbacf79b01fad", "status": "conflict", "value": null, "unit": null, "citations": ["K-21", "K-12"]}
+{"id": "s-230608e737df3efa", "pair": "p-6047182f58fca622", "status": "answer", "value": "-15", "unit": "s", "citations": ["L-10"]}
+{"id": "s-23c55236a9d7a17e", "pair": "p-9e2a9c755228ccc9", "status": "answer", "value": "1025", "unit": "g", "citations": ["H-11"]}
+{"id": "s-23cb5628fea05cd7", "pair": "p-66741a5750372386", "status": "conflict", "value": null, "unit": null, "citations": ["S-121", "S-112"]}
+{"id": "s-2561b9056a124155", "pair": "p-51fb10588e45ce01", "status": "answer", "value": "0.075", "unit": "MW", "citations": ["H-01"]}
+{"id": "s-25c5599c3d5471b9", "pair": "p-8e95c82da8a18dea", "status": "answer", "value": "0.0", "unit": "min", "citations": ["D-112"]}
+{"id": "s-25d63e74c132a293", "pair": "p-8b898ff988822d17", "status": "conflict", "value": null, "unit": null, "citations": ["B-770", "B-07"]}
+{"id": "s-27cbe686883e94a1", "pair": "p-75f7f9150314dc69", "status": "conflict", "value": null, "unit": null, "citations": ["M-01", "M-10"]}
+{"id": "s-2941a4a259dc3361", "pair": "p-5d99d5d9e6d1f8ea", "status": "answer", "value": "0.41", "unit": "m", "citations": ["M-11"]}
+{"id": "s-298ddec466c8f5ef", "pair": "p-99da450028a1b64b", "status": "answer", "value": "8", "unit": "h", "citations": ["P-707"]}
+{"id": "s-2a25c87c0b9a8c8a", "pair": "p-8e95c82da8a18dea", "status": "conflict", "value": null, "unit": null, "citations": ["D-112", "D-211"]}
+{"id": "s-2c4204e54f73ba39", "pair": "p-a75ed7ca744260b5", "status": "answer", "value": "-10.2", "unit": "cm", "citations": ["V-770"]}
+{"id": "s-2c4c52b480ccf244", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-2df8ae3d8d40c610", "pair": "p-c0cc957f61b90fd5", "status": "conflict", "value": null, "unit": null, "citations": ["K-121", "K-112"]}
+{"id": "s-2e60066778492538", "pair": "p-575cc9afd465d51f", "status": "answer", "value": "99.5", "unit": "cm", "citations": ["P-700"]}
+{"id": "s-2e88457b853f3f01", "pair": "p-050604d3228115f9", "status": "answer", "value": "0", "unit": "kg", "citations": ["H-101"]}
+{"id": "s-30769e9201843f29", "pair": "p-4a4e406943c760a0", "status": "answer", "value": "2065", "unit": "kW", "citations": ["P-30"]}
+{"id": "s-32021e1235dd3f66", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-324dab02f8f2f794", "pair": "p-10ac64f824bf0bbd", "status": "answer", "value": "-0.020", "unit": "mm", "citations": ["R-121"]}
+{"id": "s-34c8e34f6765048c", "pair": "p-0f3923a69d0ed73a", "status": "conflict", "value": null, "unit": null, "citations": ["K-112", "K-21"]}
+{"id": "s-353cbd25a0d71b3e", "pair": "p-66741a5750372386", "status": "answer", "value": "1.09", "unit": "MW", "citations": ["S-121"]}
+{"id": "s-3586ddb6240a72ee", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-35948ad4bb80a423", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-3690d4eef3e3935a", "pair": "p-aeb315f99b95aec9", "status": "answer", "value": "2.52", "unit": "°C", "citations": ["S-33"]}
+{"id": "s-37f1a9a3146b3e6a", "pair": "p-1083b87d2bf7718f", "status": "answer", "value": "1.84", "unit": "m", "citations": ["T-110"]}
+{"id": "s-37f1f789bd705735", "pair": "p-52f76a39c92ea70b", "status": "answer", "value": "1525", "unit": "mm", "citations": ["K-12"]}
+{"id": "s-385ab61d63452305", "pair": "p-b1a90a06f572d694", "status": "conflict", "value": null, "unit": null, "citations": ["U-70", "U-07"]}
+{"id": "s-38855f120ec6d0b7", "pair": "p-b5931c5eb21c50cd", "status": "conflict", "value": null, "unit": null, "citations": ["S-112", "S-21"]}
+{"id": "s-389f9bfc39b538a6", "pair": "p-4b01ad9941a27f2e", "status": "conflict", "value": null, "unit": null, "citations": ["D-12", "D-121"]}
+{"id": "s-3a506d547f78eae0", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-3a8ea5fd252b4fd7", "pair": "p-cba29e0b65a71b73", "status": "answer", "value": "-2.0", "unit": "µm", "citations": ["R-112"]}
+{"id": "s-3b5becf3f89b2757", "pair": "p-c10914f896b254c5", "status": "answer", "value": "3.51", "unit": "h", "citations": ["S-01"]}
+{"id": "s-3be0ddac63bae32e", "pair": "p-645c4ef3a60287a4", "status": "conflict", "value": null, "unit": null, "citations": ["S-303", "S-33"]}
+{"id": "s-3c02d1fb90b8f89e", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-3ccb157d5e0a9eb8", "pair": "p-ce946669c635f768", "status": "answer", "value": "0.080", "unit": "mm", "citations": ["B-707"]}
+{"id": "s-3d317fabba0343c0", "pair": "p-a09bb650199e0168", "status": "answer", "value": "6.20", "unit": "h", "citations": ["G-30"]}
+{"id": "s-3d32b46119d46219", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-3dec5c0024e8eaec", "pair": "p-a89a8b15baa79dfd", "status": "answer", "value": "1250", "unit": "g", "citations": ["H-100"]}
+{"id": "s-3e3a889ef13379e7", "pair": "p-172119f28a27629b", "status": "conflict", "value": null, "unit": null, "citations": ["B-77", "B-770"]}
+{"id": "s-3e88eb5d258f0e79", "pair": "p-9531bcda62779228", "status": "answer", "value": "3.18", "unit": "kg", "citations": ["L-121"]}
+{"id": "s-3e9d70093caeea72", "pair": "p-8ffba972d3362d1f", "status": "conflict", "value": null, "unit": null, "citations": ["P-707", "P-70"]}
+{"id": "s-3ebffdd53159e8bd", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-400b3547ba095130", "pair": "p-8ffba972d3362d1f", "status": "answer", "value": "0.955", "unit": "m", "citations": ["P-707"]}
+{"id": "s-40c793baf6b19515", "pair": "p-24042e98134c4041", "status": "answer", "value": "265", "unit": "kW", "citations": ["P-330"]}
+{"id": "s-4267fa384b46d605", "pair": "p-72c96e93e063155d", "status": "conflict", "value": null, "unit": null, "citations": ["W-21", "W-112"]}
+{"id": "s-4288d9bc007c6b20", "pair": "p-c1332f5c94cc281f", "status": "conflict", "value": null, "unit": null, "citations": ["S-21", "S-211"]}
+{"id": "s-42f6a7e320de1d09", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-43003b0fdab9ca1a", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-44f2449744b56c35", "pair": "p-5434ec37a375785a", "status": "conflict", "value": null, "unit": null, "citations": ["F-03", "F-333"]}
+{"id": "s-46087341c9ade4c7", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-46c7f9040be1f7f5", "pair": "p-22a4c9b91dd647c9", "status": "conflict", "value": null, "unit": null, "citations": ["H-11", "H-01"]}
+{"id": "s-47010f3bd97a6774", "pair": "p-10ad61102941c46e", "status": "answer", "value": "0.00", "unit": "MW", "citations": ["S-211"]}
+{"id": "s-4752bd156c8184c9", "pair": "p-bcd19c56487c7214", "status": "conflict", "value": null, "unit": null, "citations": ["V-700", "V-70"]}
+{"id": "s-47db50601378434f", "pair": "p-1a28e076a7174819", "status": "conflict", "value": null, "unit": null, "citations": ["W-112", "W-212"]}
+{"id": "s-48ea93c36e7c0bc7", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-499e3de645e5eb3e", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-49a77df371889ded", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-4a7a743efe398d2c", "pair": "p-0ef3ec808af31dfb", "status": "answer", "value": "15", "unit": "s", "citations": ["L-11"]}
+{"id": "s-4aeb5c4b208fa776", "pair": "p-57e443e8dd44f619", "status": "conflict", "value": null, "unit": null, "citations": ["Z-03", "Z-30"]}
+{"id": "s-4d0cb8508fd73cb2", "pair": "p-a01d13c398ca0025", "status": "answer", "value": "75", "unit": "kW", "citations": ["H-10"]}
+{"id": "s-4dcdcbfd757330b3", "pair": "p-62cbe1e09956345e", "status": "conflict", "value": null, "unit": null, "citations": ["L-112", "L-121"]}
+{"id": "s-4e5f8a3bbce2100a", "pair": "p-35c3e04aa8f203e7", "status": "answer", "value": "-42", "unit": "s", "citations": ["E-03"]}
+{"id": "s-4f2ff2e10e422169", "pair": "p-449fe0948c415c47", "status": "answer", "value": "-2.25", "unit": "°C", "citations": ["S-03"]}
+{"id": "s-50340be4acd9a16e", "pair": "p-4b01ad9941a27f2e", "status": "answer", "value": "35", "unit": "s", "citations": ["D-12"]}
+{"id": "s-509f53edd56f6631", "pair": "p-95f0682b2af452ef", "status": "conflict", "value": null, "unit": null, "citations": ["C-01", "C-11"]}
+{"id": "s-523b8dff9b5b569f", "pair": "p-a75ed7ca744260b5", "status": "conflict", "value": null, "unit": null, "citations": ["V-770", "V-700"]}
+{"id": "s-572a0c3f9fc4096f", "pair": "p-62cbe1e09956345e", "status": "answer", "value": "3.81", "unit": "kg", "citations": ["L-112"]}
+{"id": "s-586b70ca14412ab5", "pair": "p-1bb4bd7400a7dc5c", "status": "answer", "value": "1.042", "unit": "MW", "citations": ["N-700"]}
+{"id": "s-5923b94256296180", "pair": "p-4ca6b39681a85897", "status": "answer", "value": "0.105", "unit": "mm", "citations": ["C-101"]}
+{"id": "s-5955a3e4ed871a6f", "pair": "p-c3d1107790ae3e19", "status": "answer", "value": "0", "unit": "µm", "citations": ["C-11"]}
+{"id": "s-5aa029ffc67a1e8b", "pair": "p-d31f436c9ee7a026", "status": "conflict", "value": null, "unit": null, "citations": ["P-70", "P-700"]}
+{"id": "s-5afe91ded29f8096", "pair": "p-3e083ff6fba10781", "status": "answer", "value": "42", "unit": "s", "citations": ["E-303"]}
+{"id": "s-5be0b707ef9bc8c7", "pair": "p-6c588de67495b094", "status": "conflict", "value": null, "unit": null, "citations": ["W-121", "W-21"]}
+{"id": "s-5cf117d9dd08e196", "pair": "p-b4e34ec4a26fefe9", "status": "conflict", "value": null, "unit": null, "citations": ["C-10", "C-11"]}
+{"id": "s-5d9d6b046c845a69", "pair": "p-050604d3228115f9", "status": "conflict", "value": null, "unit": null, "citations": ["H-101", "H-01"]}
+{"id": "s-5f436ab59d9929d8", "pair": "p-c3d1107790ae3e19", "status": "conflict", "value": null, "unit": null, "citations": ["C-11", "C-100"]}
+{"id": "s-604d52921cf29e07", "pair": "p-0ef3ec808af31dfb", "status": "conflict", "value": null, "unit": null, "citations": ["L-11", "L-100"]}
+{"id": "s-605e60d0ae4fc06f", "pair": "p-14a7a3e8964c7cf7", "status": "conflict", "value": null, "unit": null, "citations": ["J-07", "J-70"]}
+{"id": "s-62d93a917372be6b", "pair": "p-4149928d4699da3c", "status": "conflict", "value": null, "unit": null, "citations": ["W-212", "W-121"]}
+{"id": "s-637ce5793c9b904e", "pair": "p-ab3ed746062aff89", "status": "answer", "value": "4200", "unit": "g", "citations": ["S-33"]}
+{"id": "s-64a56e8f368c8a6b", "pair": "p-14a7a3e8964c7cf7", "status": "answer", "value": "0.85", "unit": "kg", "citations": ["J-07"]}
+{"id": "s-6541b695445f9cf9", "pair": "p-9f64d31946c5e0b7", "status": "conflict", "value": null, "unit": null, "citations": ["J-707", "J-07"]}
+{"id": "s-66361aac9e4369f6", "pair": "p-a41d9f7d986529b1", "status": "answer", "value": "9.05", "unit": "h", "citations": ["A-21"]}
+{"id": "s-67753becb3415d09", "pair": "p-ad7662586a6482e2", "status": "conflict", "value": null, "unit": null, "citations": ["A-112", "A-211"]}
+{"id": "s-683b1bf7953a0310", "pair": "p-8af6f87a657fe329", "status": "conflict", "value": null, "unit": null, "citations": ["U-707", "U-700"]}
+{"id": "s-68750e4ee394bc31", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-6993029bed15daf2", "pair": "p-24042e98134c4041", "status": "conflict", "value": null, "unit": null, "citations": ["P-330", "P-30"]}
+{"id": "s-69bc6cb3a897411a", "pair": "p-b1a90a06f572d694", "status": "answer", "value": "2.5", "unit": "min", "citations": ["U-70"]}
+{"id": "s-6bb793996895e570", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-6c98e08ce6cc4103", "pair": "p-1188f3a3c197d796", "status": "conflict", "value": null, "unit": null, "citations": ["S-333", "S-330"]}
+{"id": "s-6e86faa5f52aea9c", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-6efac1b0815e1921", "pair": "p-991410ee04b18417", "status": "conflict", "value": null, "unit": null, "citations": ["D-211", "D-12"]}
+{"id": "s-703bf26838ab50ab", "pair": "p-215aafcf03850950", "status": "conflict", "value": null, "unit": null, "citations": ["Z-333", "Z-03"]}
+{"id": "s-712f4566c629fa8b", "pair": "p-9b1f5136ff0bcd0d", "status": "answer", "value": "0.020", "unit": "mm", "citations": ["R-12"]}
+{"id": "s-72403c9a96981a94", "pair": "p-5d958dd280ad654b", "status": "answer", "value": "1.025", "unit": "kg", "citations": ["H-01"]}
+{"id": "s-72a9a7411c1c6e78", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-737db813c992e6a3", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-73a345b4e4d61f04", "pair": "p-f12bc4cb10e3e52b", "status": "conflict", "value": null, "unit": null, "citations": ["Z-30", "Z-330"]}
+{"id": "s-75550cf7b60fdaec", "pair": "p-3d7f35403902d960", "status": "conflict", "value": null, "unit": null, "citations": ["N-07", "N-707"]}
+{"id": "s-756fb034943ec8d9", "pair": "p-baad9e66ed575853", "status": "conflict", "value": null, "unit": null, "citations": ["E-33", "E-03"]}
+{"id": "s-7910cc7bcbdbaf2d", "pair": "p-ce946669c635f768", "status": "conflict", "value": null, "unit": null, "citations": ["B-707", "B-770"]}
+{"id": "s-7915f9c410100a5a", "pair": "p-75f7f9150314dc69", "status": "answer", "value": "-4.1", "unit": "cm", "citations": ["M-01"]}
+{"id": "s-79e7f07b2a483e99", "pair": "p-5f8173654d29fc6c", "status": "answer", "value": "110", "unit": "cm", "citations": ["L-33"]}
+{"id": "s-7a6a715887fe898b", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-7a73e55d6f477ebc", "pair": "p-51fb10588e45ce01", "status": "conflict", "value": null, "unit": null, "citations": ["H-01", "H-110"]}
+{"id": "s-7acad68341b422fb", "pair": "p-a44cf039cbb3e663", "status": "answer", "value": "3.15", "unit": "h", "citations": ["S-11"]}
+{"id": "s-7bc854d5e3e28157", "pair": "p-e21aff9a19f81b13", "status": "answer", "value": "2.25", "unit": "°C", "citations": ["S-30"]}
+{"id": "s-7bd216cf34caecbc", "pair": "p-4f329c4a61ea2a89", "status": "answer", "value": "805", "unit": "g", "citations": ["J-70"]}
+{"id": "s-7c00391a05bb08b8", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-7c08f6636a29e5d9", "pair": "p-5f8173654d29fc6c", "status": "conflict", "value": null, "unit": null, "citations": ["L-33", "L-03"]}
+{"id": "s-7e3329c3743643c9", "pair": "p-a01d13c398ca0025", "status": "conflict", "value": null, "unit": null, "citations": ["H-10", "H-11"]}
+{"id": "s-7f2e60cf42b6ce7d", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-7f430cd3fa95581f", "pair": "p-7a1428cdf1f42f2a", "status": "conflict", "value": null, "unit": null, "citations": ["B-770", "B-07"]}
+{"id": "s-8062d877cc9f2f88", "pair": "p-b4e34ec4a26fefe9", "status": "answer", "value": "4", "unit": "°C", "citations": ["C-10"]}
+{"id": "s-80e7b31588449c5c", "pair": "p-6c588de67495b094", "status": "answer", "value": "-7.05", "unit": "cm", "citations": ["W-121"]}
+{"id": "s-81906c385d314b57", "pair": "p-5a4df8d67abda682", "status": "answer", "value": "1010", "unit": "mm", "citations": ["L-333"]}
+{"id": "s-82ca04b276d1cadb", "pair": "p-1188f3a3c197d796", "status": "answer", "value": "2.40", "unit": "kg", "citations": ["S-333"]}
+{"id": "s-831e993cc8e9c4ca", "pair": "p-f404b8bba3e38f96", "status": "answer", "value": "-1.05", "unit": "mm", "citations": ["C-100"]}
+{"id": "s-848645292d434e23", "pair": "p-b9245d26164e03f8", "status": "conflict", "value": null, "unit": null, "citations": ["P-33", "P-330"]}
+{"id": "s-851a34bddee11724", "pair": "p-a0965e7ca3f13a5a", "status": "answer", "value": "-25", "unit": "s", "citations": ["U-700"]}
+{"id": "s-8790aea929136f44", "pair": "p-634e087965686930", "status": "answer", "value": "0.05", "unit": "°C", "citations": ["K-212"]}
+{"id": "s-891fbd66cf77bb7c", "pair": "p-4e6cdc07ac2e493f", "status": "conflict", "value": null, "unit": null, "citations": ["L-21", "L-112"]}
+{"id": "s-8950cf46336965bf", "pair": "p-9ee263f4b7ce660f", "status": "answer", "value": "1480", "unit": "mm", "citations": ["T-10"]}
+{"id": "s-89743b8d5dc96fb1", "pair": "p-9c41b7e1f6ee7a21", "status": "conflict", "value": null, "unit": null, "citations": ["J-700", "J-707"]}
+{"id": "s-899c44be81b05991", "pair": "p-944b30a5c5b7facb", "status": "conflict", "value": null, "unit": null, "citations": ["C-01", "C-10"]}
+{"id": "s-89adacfecebfd31a", "pair": "p-3de377f2df5b1501", "status": "answer", "value": "4.70", "unit": "°C", "citations": ["C-11"]}
+{"id": "s-89c184cd4af6d445", "pair": "p-4aa8963d5e5e791f", "status": "answer", "value": "0", "unit": "s", "citations": ["L-100"]}
+{"id": "s-8d250f6c0e12e66f", "pair": "p-6c5f616a2eb721bc", "status": "answer", "value": "1100", "unit": "mm", "citations": ["L-03"]}
+{"id": "s-8d7639e6dba6773d", "pair": "p-2070d742e03de0b5", "status": "answer", "value": "-6.250", "unit": "µm", "citations": ["Z-330"]}
+{"id": "s-8d8e3e1e8441ed94", "pair": "p-bd922a4c8856ae94", "status": "answer", "value": "0.102", "unit": "m", "citations": ["V-70"]}
+{"id": "s-8dd25066a3d4dfb0", "pair": "p-9f64d31946c5e0b7", "status": "answer", "value": "850", "unit": "g", "citations": ["J-707"]}
+{"id": "s-8e042d9d268e5c78", "pair": "p-1bd7e61c082dd78d", "status": "conflict", "value": null, "unit": null, "citations": ["S-330", "S-33"]}
+{"id": "s-8f195dfa94763c0f", "pair": "p-95345d4da4e701f3", "status": "answer", "value": "265", "unit": "min", "citations": ["G-330"]}
+{"id": "s-8f64f3efc590aaf1", "pair": "p-62efb69cb021a950", "status": "conflict", "value": null, "unit": null, "citations": ["G-03", "G-330"]}
+{"id": "s-90e8ad0771c5d681", "pair": "p-a0965e7ca3f13a5a", "status": "conflict", "value": null, "unit": null, "citations": ["U-700", "U-70"]}
+{"id": "s-91205daec866b3cd", "pair": "p-575cc9afd465d51f", "status": "conflict", "value": null, "unit": null, "citations": ["P-700", "P-707"]}
+{"id": "s-91d4a10edd2352aa", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-9211ddc5b3a2a5dd", "pair": "p-9b1f5136ff0bcd0d", "status": "conflict", "value": null, "unit": null, "citations": ["R-12", "R-112"]}
+{"id": "s-9328db011930bf1c", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-962a1edb10663eb1", "pair": "p-8eb0160708e2b2cf", "status": "conflict", "value": null, "unit": null, "citations": ["T-01", "T-10"]}
+{"id": "s-96924c1e37c0a846", "pair": "p-1ca44f2782b708b6", "status": "conflict", "value": null, "unit": null, "citations": ["K-112", "K-211"]}
+{"id": "s-970d306834ee6862", "pair": "p-f2a11c0378837051", "status": "answer", "value": "9.50", "unit": "h", "citations": ["A-212"]}
+{"id": "s-9726aa80785a3e48", "pair": "p-2b7e2a162ace851e", "status": "answer", "value": "0.0", "unit": "°C", "citations": ["K-211"]}
+{"id": "s-98d9cd2265fbc745", "pair": "p-45b5d9a8258562bb", "status": "conflict", "value": null, "unit": null, "citations": ["P-07", "P-700"]}
+{"id": "s-99804094364471b8", "pair": "p-a44cf039cbb3e663", "status": "conflict", "value": null, "unit": null, "citations": ["S-11", "S-01"]}
+{"id": "s-9982560df42020af", "pair": "p-1bb4bd7400a7dc5c", "status": "conflict", "value": null, "unit": null, "citations": ["N-700", "N-07"]}
+{"id": "s-9a6182332f9a3f98", "pair": "p-d916e4e0fe648590", "status": "conflict", "value": null, "unit": null, "citations": ["B-07", "B-707"]}
+{"id": "s-9b471bd8f732a9ed", "pair": "p-af9303f87ce13fcc", "status": "conflict", "value": null, "unit": null, "citations": ["A-211", "A-212"]}
+{"id": "s-9b99247588bef6a5", "pair": "p-3056a07cd52126d1", "status": "answer", "value": "148", "unit": "cm", "citations": ["T-100"]}
+{"id": "s-9d6956414793efa0", "pair": "p-9531bcda62779228", "status": "conflict", "value": null, "unit": null, "citations": ["L-121", "L-212"]}
+{"id": "s-a00a0e008300ed7b", "pair": "p-a22fa4820af1f7de", "status": "conflict", "value": null, "unit": null, "citations": ["P-07", "P-70"]}
+{"id": "s-a070f9105e3a29d9", "pair": "p-af9303f87ce13fcc", "status": "answer", "value": "509", "unit": "min", "citations": ["A-211"]}
+{"id": "s-a1983615a1536ccb", "pair": "p-d31f436c9ee7a026", "status": "answer", "value": "408", "unit": "min", "citations": ["P-70"]}
+{"id": "s-a261d8b0f7e87440", "pair": "p-23c10a56483744d7", "status": "answer", "value": "-0.12", "unit": "m", "citations": ["F-30"]}
+{"id": "s-a3e4788b6196ef2b", "pair": "p-f404b8bba3e38f96", "status": "conflict", "value": null, "unit": null, "citations": ["C-100", "C-101"]}
+{"id": "s-a430be7d1ff0728c", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-a482bc70aa3d74b9", "pair": "p-215aafcf03850950", "status": "answer", "value": "0.0625", "unit": "mm", "citations": ["Z-333"]}
+{"id": "s-a4de8500f49223f8", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-a5ae1573b0420103", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-a78e668e31572328", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-a8133cfcc683baaa", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-a84ee5cf41436525", "pair": "p-5a4df8d67abda682", "status": "conflict", "value": null, "unit": null, "citations": ["L-333", "L-33"]}
+{"id": "s-a8bc49102623b604", "pair": "p-62f6f5a4026ba5b4", "status": "answer", "value": "-12.50", "unit": "cm", "citations": ["F-333"]}
+{"id": "s-a8f090be90b1d3ab", "pair": "p-172119f28a27629b", "status": "answer", "value": "-14.8", "unit": "°C", "citations": ["B-77"]}
+{"id": "s-a94dddb47290003f", "pair": "p-5e23db970cfcd895", "status": "conflict", "value": null, "unit": null, "citations": ["L-110", "L-10"]}
+{"id": "s-acd49d9ac3460787", "pair": "p-8eb0160708e2b2cf", "status": "answer", "value": "184", "unit": "cm", "citations": ["T-01"]}
+{"id": "s-ae6d485d984340f5", "pair": "p-b60e14ed7548afce", "status": "answer", "value": "2.065", "unit": "MW", "citations": ["P-333"]}
+{"id": "s-ae80dd3ca192b420", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-b013381e66474cf5", "pair": "p-449fe0948c415c47", "status": "conflict", "value": null, "unit": null, "citations": ["S-03", "S-303"]}
+{"id": "s-b17e406897f7d2ce", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-b1976a5b12ed99dd", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-b2097bfb6325ad70", "pair": "p-2b568c8c1c112fee", "status": "answer", "value": "625", "unit": "min", "citations": ["G-303"]}
+{"id": "s-b236b78693d7215e", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-b317dbbaceebad1d", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-b31afcf953bbfc19", "pair": "p-944b30a5c5b7facb", "status": "answer", "value": "4.07", "unit": "°C", "citations": ["C-01"]}
+{"id": "s-b3d1c9b6f3c5b00f", "pair": "p-0f3923a69d0ed73a", "status": "answer", "value": "152.5", "unit": "cm", "citations": ["K-112"]}
+{"id": "s-b4471ece9aa80451", "pair": "p-9c41b7e1f6ee7a21", "status": "answer", "value": "5.8", "unit": "kg", "citations": ["J-700"]}
+{"id": "s-b7118e1bfbc41b9e", "pair": "p-b5931c5eb21c50cd", "status": "answer", "value": "1090", "unit": "kW", "citations": ["S-112"]}
+{"id": "s-b7d65df8cf461ac1", "pair": "p-99da450028a1b64b", "status": "conflict", "value": null, "unit": null, "citations": ["P-707", "P-07"]}
+{"id": "s-baaf423786c39e3f", "pair": "p-9dfc4feab43b95a1", "status": "answer", "value": "315", "unit": "min", "citations": ["S-110"]}
+{"id": "s-bb0ea6c9dca7b508", "pair": "p-a5bd21eec7e6e20a", "status": "conflict", "value": null, "unit": null, "citations": ["M-10", "M-110"]}
+{"id": "s-bbd025203913941a", "pair": "p-0d9d48e66b19e248", "status": "answer", "value": "351", "unit": "min", "citations": ["S-10"]}
+{"id": "s-bc8306ecefb7bdf1", "pair": "p-570822b6c019e4a8", "status": "conflict", "value": null, "unit": null, "citations": ["C-110", "C-01"]}
+{"id": "s-bccff002928f19ce", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-bd64c39c6fde9636", "pair": "p-460bbacf79b01fad", "status": "answer", "value": "125.5", "unit": "cm", "citations": ["K-21"]}
+{"id": "s-be7b6ab22f0545ed", "pair": "p-01274b810d20d517", "status": "conflict", "value": null, "unit": null, "citations": ["P-70", "P-07"]}
+{"id": "s-becf0e5cd9a2f410", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-bf5e16c693600be0", "pair": "p-2b568c8c1c112fee", "status": "conflict", "value": null, "unit": null, "citations": ["G-303", "G-03"]}
+{"id": "s-c0c5d31e3acc972a", "pair": "p-22a4c9b91dd647c9", "status": "answer", "value": "705", "unit": "kW", "citations": ["H-11"]}
+{"id": "s-c0f4e72231cfeedc", "pair": "p-533a90a18687176f", "status": "conflict", "value": null, "unit": null, "citations": ["H-110", "H-10"]}
+{"id": "s-c109fe9a0272280d", "pair": "p-9e2a9c755228ccc9", "status": "conflict", "value": null, "unit": null, "citations": ["H-11", "H-100"]}
+{"id": "s-c22059a000a39ef0", "pair": "p-9ee263f4b7ce660f", "status": "conflict", "value": null, "unit": null, "citations": ["T-10", "T-110"]}
+{"id": "s-c255fe50f64b8b73", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-c27c33302fdfe17c", "pair": "p-c10914f896b254c5", "status": "conflict", "value": null, "unit": null, "citations": ["S-01", "S-10"]}
+{"id": "s-c2f5a34336b9215d", "pair": "p-033821a971230ac7", "status": "answer", "value": "3180", "unit": "g", "citations": ["L-212"]}
+{"id": "s-c39732b25bd7626d", "pair": "p-a22fa4820af1f7de", "status": "answer", "value": "8.0", "unit": "h", "citations": ["P-07"]}
+{"id": "s-c4190d9b4f26ef27", "pair": "p-f2a11c0378837051", "status": "conflict", "value": null, "unit": null, "citations": ["A-212", "A-21"]}
+{"id": "s-c4c9040eb1fbf645", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-c4cdd02bfe973b91", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-c50fb95934ca2784", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-c5224d5afeca826e", "pair": "p-10ad61102941c46e", "status": "conflict", "value": null, "unit": null, "citations": ["S-211", "S-121"]}
+{"id": "s-c5f9ad3b609cf697", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-c860423321715c29", "pair": "p-8af6f87a657fe329", "status": "answer", "value": "25", "unit": "s", "citations": ["U-707"]}
+{"id": "s-c96c8df90a514976", "pair": "p-2b7e2a162ace851e", "status": "conflict", "value": null, "unit": null, "citations": ["K-211", "K-212"]}
+{"id": "s-c9dc37ccea96fbf4", "pair": "p-10ac64f824bf0bbd", "status": "conflict", "value": null, "unit": null, "citations": ["R-121", "R-211"]}
+{"id": "s-c9e42afe108713ca", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-ccb06c57bfb0233d", "pair": "p-c1332f5c94cc281f", "status": "answer", "value": "1.90", "unit": "MW", "citations": ["S-21"]}
+{"id": "s-cdf1680a51cc267e", "pair": "p-4aa8963d5e5e791f", "status": "conflict", "value": null, "unit": null, "citations": ["L-100", "L-110"]}
+{"id": "s-cf2419804b07a2f7", "pair": "p-7d6ba5aa0ce8d1a2", "status": "conflict", "value": null, "unit": null, "citations": ["P-700", "P-707"]}
+{"id": "s-cfd594f25b022b7d", "pair": "p-0cf53b70177ce3b0", "status": "answer", "value": "-0.041", "unit": "m", "citations": ["M-110"]}
+{"id": "s-d0861cc1b64a29b3", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-d0cc2a20f12d000a", "pair": "p-3fe64bc79bd18369", "status": "answer", "value": "0", "unit": "cm", "citations": ["F-303"]}
+{"id": "s-d0d6c794be366154", "pair": "p-96c09b759389c997", "status": "answer", "value": "-80", "unit": "µm", "citations": ["B-700"]}
+{"id": "s-d143109f5f9aa4d0", "pair": "p-57e443e8dd44f619", "status": "answer", "value": "-6.25", "unit": "µm", "citations": ["Z-03"]}
+{"id": "s-d1900b9ecad110b9", "pair": "p-6a529da6c4a8b270", "status": "answer", "value": "-3.5", "unit": "min", "citations": ["D-121"]}
+{"id": "s-d1fcd049c21366cd", "pair": "p-35c3e04aa8f203e7", "status": "conflict", "value": null, "unit": null, "citations": ["E-03", "E-303"]}
+{"id": "s-d25593228fe68806", "pair": "p-86b7230a3eab9fd7", "status": "conflict", "value": null, "unit": null, "citations": ["U-07", "U-707"]}
+{"id": "s-d3d857a532f51400", "pair": "p-03a7d4fd15f1632b", "status": "conflict", "value": null, "unit": null, "citations": ["N-770", "N-700"]}
+{"id": "s-d3f9bec10f338ac1", "pair": "p-1083b87d2bf7718f", "status": "conflict", "value": null, "unit": null, "citations": ["T-110", "T-100"]}
+{"id": "s-d41616615f72e2b8", "pair": "p-b9245d26164e03f8", "status": "answer", "value": "2.65", "unit": "MW", "citations": ["P-33"]}
+{"id": "s-d459f5a41c90a368", "pair": "p-97063f4586302062", "status": "conflict", "value": null, "unit": null, "citations": ["E-330", "E-33"]}
+{"id": "s-d4bab97cc70503e6", "pair": "p-f12bc4cb10e3e52b", "status": "answer", "value": "-0.625", "unit": "mm", "citations": ["Z-30"]}
+{"id": "s-d5dd057ed17090d3", "pair": "p-baad9e66ed575853", "status": "answer", "value": "-42", "unit": "s", "citations": ["E-33"]}
+{"id": "s-d5fd652bb8779e11", "pair": "p-5d3ccc6f95f944da", "status": "conflict", "value": null, "unit": null, "citations": ["N-707", "N-770"]}
+{"id": "s-d74865e662c4d9dd", "pair": "p-62f6f5a4026ba5b4", "status": "conflict", "value": null, "unit": null, "citations": ["F-333", "F-30"]}
+{"id": "s-d80dbb0d5a4115bf", "pair": "p-62efb69cb021a950", "status": "answer", "value": "6.25", "unit": "h", "citations": ["G-03"]}
+{"id": "s-d827e7213723b2a8", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-d8395edd6707c901", "pair": "p-90b7dbf934950a3f", "status": "answer", "value": "-0.008", "unit": "mm", "citations": ["B-07"]}
+{"id": "s-d86de634a8cefc3b", "pair": "p-cba29e0b65a71b73", "status": "conflict", "value": null, "unit": null, "citations": ["R-112", "R-121"]}
+{"id": "s-d8c4edea1862d3a3", "pair": "p-3e083ff6fba10781", "status": "conflict", "value": null, "unit": null, "citations": ["E-303", "E-330"]}
+{"id": "s-d905569b6e8a5712", "pair": "p-7d6ba5aa0ce8d1a2", "status": "answer", "value": "4.80", "unit": "h", "citations": ["P-700"]}
+{"id": "s-da5c24f7b3e97ed7", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-da65832d1db707c6", "pair": "p-96c09b759389c997", "status": "conflict", "value": null, "unit": null, "citations": ["B-700", "B-707"]}
+{"id": "s-daca38108cecc50a", "pair": "p-5434ec37a375785a", "status": "answer", "value": "-12.5", "unit": "cm", "citations": ["F-03"]}
+{"id": "s-dbbf5fa774d7f1cc", "pair": "p-324677abb340c49b", "status": "conflict", "value": null, "unit": null, "citations": ["V-707", "V-770"]}
+{"id": "s-dd30b4e21e325423", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-dd3fa98a90b831a1", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-dd8482b011a4bab4", "pair": "p-4149928d4699da3c", "status": "answer", "value": "7.05", "unit": "cm", "citations": ["W-212"]}
+{"id": "s-dd93228c6fe90d91", "pair": "p-c0cc957f61b90fd5", "status": "answer", "value": "0.5", "unit": "°C", "citations": ["K-121"]}
+{"id": "s-dff0a8bef1e81ddd", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-e0492a76d055536c", "pair": "p-4fd8899cf1aba3d6", "status": "conflict", "value": null, "unit": null, "citations": ["R-211", "R-12"]}
+{"id": "s-e0be63193f40cfad", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-e131b048ce2f04ba", "pair": "p-dbf228b9f4dfe7b5", "status": "answer", "value": "4.20", "unit": "kg", "citations": ["S-303"]}
+{"id": "s-e376f8304ae5a1e1", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-e43d1f8a2e06f953", "pair": "p-5d958dd280ad654b", "status": "conflict", "value": null, "unit": null, "citations": ["H-01", "H-11"]}
+{"id": "s-e47aa877a5e3b63c", "pair": "p-3056a07cd52126d1", "status": "conflict", "value": null, "unit": null, "citations": ["T-100", "T-01"]}
+{"id": "s-e47b80a6a33e52cb", "pair": "p-4f329c4a61ea2a89", "status": "conflict", "value": null, "unit": null, "citations": ["J-70", "J-700"]}
+{"id": "s-e609b2a68a825fd4", "pair": "p-b60e14ed7548afce", "status": "conflict", "value": null, "unit": null, "citations": ["P-333", "P-33"]}
+{"id": "s-e6b5b43492416118", "pair": "p-533a90a18687176f", "status": "answer", "value": "0.750", "unit": "MW", "citations": ["H-110"]}
+{"id": "s-e736a1235ee106bd", "pair": "p-bcd19c56487c7214", "status": "answer", "value": "10.20", "unit": "cm", "citations": ["V-700"]}
+{"id": "s-e741c8cd45988370", "pair": "p-72c96e93e063155d", "status": "answer", "value": "-0.705", "unit": "m", "citations": ["W-21"]}
+{"id": "s-e87f38200d68eeab", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-e90d7351524bcbfe", "pair": "p-6c5f616a2eb721bc", "status": "conflict", "value": null, "unit": null, "citations": ["L-03", "L-303"]}
+{"id": "s-e98e70873393930a", "pair": "p-634e087965686930", "status": "conflict", "value": null, "unit": null, "citations": ["K-212", "K-121"]}
+{"id": "s-e9e5ecb8e5b75bfe", "pair": "p-bd922a4c8856ae94", "status": "conflict", "value": null, "unit": null, "citations": ["V-70", "V-707"]}
+{"id": "s-ebaaf834c71b0e53", "pair": "p-95f0682b2af452ef", "status": "answer", "value": "10.5", "unit": "µm", "citations": ["C-01"]}
+{"id": "s-ec83b10fd6f16880", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-ed094307256e4951", "pair": "p-5d3ccc6f95f944da", "status": "answer", "value": "1420", "unit": "kW", "citations": ["N-707"]}
+{"id": "s-eed9de682a186a1f", "pair": "p-95345d4da4e701f3", "status": "conflict", "value": null, "unit": null, "citations": ["G-330", "G-30"]}
+{"id": "s-f044005ce01f62ed", "pair": "p-5d99d5d9e6d1f8ea", "status": "conflict", "value": null, "unit": null, "citations": ["M-11", "M-01"]}
+{"id": "s-f154ac548838f531", "pair": "p-e21aff9a19f81b13", "status": "conflict", "value": null, "unit": null, "citations": ["S-30", "S-03"]}
+{"id": "s-f1e560ade4bdf1c1", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-f3c20cc3fbee5f2e", "pair": "p-86b7230a3eab9fd7", "status": "answer", "value": "-0.25", "unit": "min", "citations": ["U-07"]}
+{"id": "s-f491dbc1f49433bd", "pair": "p-6e604598c8d0c84c", "status": "answer", "value": "1.10", "unit": "m", "citations": ["L-303"]}
+{"id": "s-f4f0ba5dd4849d82", "pair": "p-ad7662586a6482e2", "status": "answer", "value": "590", "unit": "min", "citations": ["A-112"]}
+{"id": "s-f541f098b5d02989", "pair": "p-f9c1b10c2c0c28bc", "status": "conflict", "value": null, "unit": null, "citations": ["B-707", "B-77"]}
+{"id": "s-f561a090c8189443", "pair": "p-d916e4e0fe648590", "status": "answer", "value": "-18.4", "unit": "°C", "citations": ["B-07"]}
+{"id": "s-f6f5165439031adb", "pair": "p-570822b6c019e4a8", "status": "answer", "value": "7.40", "unit": "°C", "citations": ["C-110"]}
+{"id": "s-f9b57d61efac78dd", "pair": "p-a41d9f7d986529b1", "status": "conflict", "value": null, "unit": null, "citations": ["A-21", "A-112"]}
+{"id": "s-fa4de8d15b824271", "pair": "p-97063f4586302062", "status": "answer", "value": "0.42", "unit": "min", "citations": ["E-330"]}
+{"id": "s-fac4bb42249e970e", "pair": "p-a5bd21eec7e6e20a", "status": "answer", "value": "0.014", "unit": "m", "citations": ["M-10"]}
+{"id": "s-fc4ddd82a87b4830", "pair": "p-4a4e406943c760a0", "status": "conflict", "value": null, "unit": null, "citations": ["P-30", "P-333"]}
+{"id": "s-fc62f04c04a46f3d", "pair": "p-0cf53b70177ce3b0", "status": "conflict", "value": null, "unit": null, "citations": ["M-110", "M-11"]}
+{"id": "s-fca3a48edcbf85ea", "pair": "p-4fd8899cf1aba3d6", "status": "answer", "value": "0.2", "unit": "mm", "citations": ["R-211"]}
+{"id": "s-fd214d3175cd9e77", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-fd3cae2abd3c02b0", "pair": "p-324677abb340c49b", "status": "answer", "value": "0.00", "unit": "m", "citations": ["V-707"]}
+{"id": "s-fdc17acdb879698c", "pair": "p-5d0641ab5a14a51a", "status": "answer", "value": "152.50", "unit": "cm", "citations": ["K-211"]}
+{"id": "s-fdcee53cc9a487bf", "pair": "p-a89a8b15baa79dfd", "status": "conflict", "value": null, "unit": null, "citations": ["H-100", "H-101"]}
+{"id": "s-fde3ee7d1272f913", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-fdfd50de6dd174e8", "pair": null, "status": "unknown", "value": null, "unit": null, "citations": []}
+{"id": "s-fe7b625156cb0057", "pair": "p-52f76a39c92ea70b", "status": "conflict", "value": null, "unit": null, "citations": ["K-12", "K-211"]}
+{"id": "s-fee4d656c7d33dae", "pair": "p-4e6cdc07ac2e493f", "status": "answer", "value": "318", "unit": "g", "citations": ["L-21"]}
+{"id": "s-fff6ea5c6719a02f", "pair": "p-23c10a56483744d7", "status": "conflict", "value": null, "unit": null, "citations": ["F-30", "F-303"]}
