@@ -81,6 +81,33 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(details["checked_development_sha256"], [self.study.references_sha256])
         self.assertEqual(details["runs"][0]["counts"]["unsupported_number"], 48)
 
+    def test_wording_review_checks_both_questions_and_groups_from_data_alone(self):
+        archive = review_run.wording.RECORD / "tree"
+        with patch("subprocess.run", side_effect=AssertionError("no external programs")):
+            receipt = review_run.review("wordings-5184", archive, self.out)
+        self.assertEqual(receipt["matches"], ["tree"])
+        self.assertEqual(receipt["flags"], ["matching_archived_or_example_output"])
+        self.assertEqual((receipt["total"], receipt["passed"]), (5184, 3209))
+        self.assertEqual((receipt["requests_sha256"], receipt["references_sha256"]),
+                         (review_run.WORDING_REQUESTS, review_run.WORDING_REFERENCES))
+        self.assertEqual(set(receipt["files"]), {"wordings.json", "WORDINGS.md",
+                                                 "study.json", "cases.jsonl", "SUMMARY.md"})
+        for name, sha in receipt["files"].items():
+            self.assertEqual(digest((self.out / name).read_bytes()), sha)
+        groups = receipt["wordings"]
+        self.assertEqual((groups["all_passed"], groups["groups"]), (0, 864))
+        self.assertEqual((groups["any_unsupported"], groups["non_answer"]), (142, 576))
+        self.assertEqual(groups["passed"], receipt["passed"])
+        data = json.loads((self.out / "wordings.json").read_bytes())
+        self.assertEqual(data["runs"][0]["counts"], groups)
+        self.assertEqual(data["sizes"], [{"size": 6, "groups": 864}])
+
+    def test_wording_review_requires_the_registered_packet_even_if_an_archive_is_changed(self):
+        with patch.object(review_run, "WORDING_REFERENCES", "0" * 64):
+            with self.assertRaisesRegex(ValueError, "registered task"):
+                review_run.review("wordings-5184", review_run.wording.RECORD / "bayes", self.out)
+        self.assertFalse(self.out.exists())
+
     def test_incomplete_disclosures_and_invalid_reply_count_without_reprinting_raw_text(self):
         run = deepcopy(self.rule)
         run.system.update(exposure="unknown", revision=None, parameters={"method": None})

@@ -11,7 +11,7 @@ Try the [single-turn submission guide](docs/submissions.md) with the local rule 
 
 Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
 
-Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate either trusted packet and write a receipt. Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
+Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate a trusted packet and write a receipt. Choose **public-500**, **depots-864** or **wordings-5184**. Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
 
 To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
 
@@ -70,7 +70,7 @@ For an optional layout and download test, install Playwright in a separate devel
 
 The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
-From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report from the committed source, checks its bytes, regenerates CS-EN.html and reproduces both study runs for STUDY.html. It creates the full source ZIP with four offline pages and two separate reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
+From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report from the committed source, checks its bytes, regenerates CS-EN.html and reruns both classifiers on the original and expanded packets. It creates the full source ZIP with four offline pages and three separate reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
 
 ## Propose a change
 

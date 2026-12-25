@@ -8,18 +8,21 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from veritas import __version__
+from veritas import __version__, wordings
 from veritas.cli import _new_output
+from veritas.data import load_suite
 from veritas.protocol import Study, digest, encoded, suites
 from veritas.study import example
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
-from . import holdout
+from . import holdout, wording
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "examples" / "study" / "depots"
-TASKS = ("public-500", "depots-864")
+TASKS = ("public-500", "depots-864", "wordings-5184")
 PUBLIC_REQUESTS = "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5"
 PUBLIC_REFERENCES = "1a4fdce6b2d995b633240c7c8a4a962d703b1f0ddabd72e79fdc5aa9e18e2102"
+WORDING_REQUESTS = "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552"
+WORDING_REFERENCES = "fd7b49605ba2ad2212bf8d302b130af7d6a55502090b4eaab7951b63c4143d61"
 
 
 def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, str]]:
@@ -30,13 +33,23 @@ def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, st
     if task == "public-500":
         baselines = {method: digest(example(public.packet, method).bytes()) for method in ("id", "both")}
         return public, [], baselines
-    if task != "depots-864":
+    if task == "wordings-5184":
+        record = wording.RECORD
+        draw = json.loads((record / "draw.json").read_bytes())
+        if wording.prepare(work / "draw") != draw:
+            raise ValueError("the wording reconstruction differs from the registered task")
+        study = Study.create({"custom": load_suite(work / "draw" / "suite")})
+        if (study.packet.sha256, study.references_sha256) != (WORDING_REQUESTS, WORDING_REFERENCES):
+            raise ValueError("the six wordings differ from the registered task")
+    elif task == "depots-864":
+        record = ARCHIVE
+        draw = json.loads((record / "draw.json").read_bytes())
+        if holdout.generate(work / "draw", draw["seed"]) != draw:
+            raise ValueError("the depot reconstruction differs from the registered task")
+        study = holdout.audit(work / "draw" / "suite")
+    else:
         raise ValueError("unrecognized public study task")
-    draw = json.loads((ARCHIVE / "draw.json").read_bytes())
-    if holdout.generate(work / "draw", draw["seed"]) != draw:
-        raise ValueError("the depot reconstruction differs from the registered task")
-    study = holdout.audit(work / "draw" / "suite")
-    known = {name: digest((ARCHIVE / name / "responses.jsonl").read_bytes()) for name in ("bayes", "tree")}
+    known = {name: digest((record / name / "responses.jsonl").read_bytes()) for name in ("bayes", "tree")}
     return study, [public.references_sha256], known
 
 
@@ -52,6 +65,10 @@ def review(task: str, submission: Path, out: Path) -> dict:
             raise ValueError("these tasks are public. Review fresh withheld tests under a separate protocol.")
         report, cases = score(study, [run])
         report["checked_development_sha256"] = development
+        analysis = None
+        if task == "wordings-5184":
+            index = wordings.group_requests(study, required=6)
+            analysis = wordings.analyze(study, [run], cases, index)
 
     record = report["runs"][0]
     counts = record["counts"]
@@ -80,8 +97,12 @@ def review(task: str, submission: Path, out: Path) -> dict:
     }
     with _new_output(out) as folder:
         write_report(folder, report, cases)
-        receipt["files"] = {name: digest((folder / name).read_bytes())
-                            for name in ("study.json", "SUMMARY.md", "cases.jsonl")}
+        files = ["study.json", "SUMMARY.md", "cases.jsonl"]
+        if analysis is not None:
+            wordings.write(folder, analysis)
+            receipt["wordings"] = analysis["runs"][0]["counts"]
+            files.extend(["wordings.json", "WORDINGS.md"])
+        receipt["files"] = {name: digest((folder / name).read_bytes()) for name in files}
         (folder / "review.json").write_bytes(encoded(receipt) + b"\n")
     return receipt
 
@@ -99,6 +120,10 @@ def main():
         parser.error(str(exc))
     print(f"{args.task} | {receipt['passed']}/{receipt['total']} exact | "
           f"{receipt['invalid']} unusable | {receipt['abstained']} abstentions")
+    if "wordings" in receipt:
+        groups = receipt["wordings"]
+        print(f"{groups['all_passed']}/{groups['groups']} correct under all six wordings | "
+              f"{groups['any_unsupported']}/{groups['non_answer']} groups with an unsupported number")
     if receipt["flags"]:
         print("Review flags: " + ", ".join(receipt["flags"]))
     if receipt["matches"]:

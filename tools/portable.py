@@ -34,13 +34,16 @@ def build(folder: Path, *, include_files: bool = False) -> None:
 
         tasks = work / "reader-tasks"
         tasks.mkdir()
+        wordings = work / "wordings"
+        follow_up = reproduce_wording(wordings, primary=study, rerun=include_files)
         materials = Materials(
             depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
             public=reader_download(public, tasks / "Public-500.zip", 500),
+            wordings=reader_download(wordings / "draw/packet", tasks / "Wordings-5184.zip", 5184),
             license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
         )
         reports = [
-            reproduce_wording(work / "wordings", primary=study, rerun=include_files),
+            follow_up,
             *(comparison(name) for name in PANELS),
             *(json.loads((languages / name / "report.json").read_bytes()) for name in ("example", "revisions")),
         ]

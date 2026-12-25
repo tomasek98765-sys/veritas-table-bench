@@ -1,4 +1,4 @@
-"""The portable study is one offline page with two downloadable, task-only ZIPs."""
+"""The portable study is one offline page with three downloadable, task-only ZIPs."""
 
 import base64
 import hashlib
@@ -56,9 +56,12 @@ class PortableTests(unittest.TestCase):
 
     def test_every_link_is_a_download_and_matches_the_original_packet_bytes(self):
         links = [(tag, attrs) for tag, attrs in self.parsed.tags if "href" in attrs]
+        draw = json.loads((ROOT / "examples/study/wording/draw.json").read_bytes())
         expected = {"Public-500.zip": (500, PUBLIC_REQUESTS),
+                    "Wordings-5184.zip": (5184, draw["requests_sha256"]),
                     "Depots-864.zip": (864, json.loads(self.parsed.scripts[0])[0]["study"]["requests_sha256"])}
-        self.assertEqual(len(links), 2)
+        self.assertEqual(len(links), len(expected))
+        packets = {}
         for tag, attrs in links:
             self.assertEqual(tag, "a")
             name = attrs["download"]
@@ -74,9 +77,15 @@ class PortableTests(unittest.TestCase):
                                  {folder + "/" + f for f in ("TASK.txt", "packet.json", "requests.jsonl")})
                 archive.extractall(self.root)
             packet = Requests.load(self.root / folder)
+            packets[folder] = {record["id"]: record for record in packet.records}
             self.assertEqual((len(packet.records), packet.sha256), (count, fingerprint))
             self.assertEqual(digest((self.root / folder / "requests.jsonl").read_bytes()), fingerprint)
         self.assertFalse(expected)
+        original = packets["Depots-864"]
+        expanded = packets["Wordings-5184"]
+        self.assertTrue(set(original) < set(expanded))
+        self.assertTrue(all(original[uid] == expanded[uid] for uid in original))
+        self.assertTrue(set(expanded).isdisjoint(packets["Public-500"]))
 
     def test_each_wording_card_matches_its_raw_response_and_the_original_question(self):
         source = ROOT / "examples/study/wording"
@@ -109,7 +118,7 @@ class PortableTests(unittest.TestCase):
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'
         minimal = {"runs": [{"name": "reader"}]}
-        page = render(minimal, materials=Materials(b"", b"", hostile))
+        page = render(minimal, materials=Materials(b"", b"", b"", hostile))
         self.assertNotIn(hostile, page)
         self.assertIn("&lt;/pre&gt;&lt;script&gt;bad()", page)
         self.assertEqual(len(Scripts(page).scripts), 2)
