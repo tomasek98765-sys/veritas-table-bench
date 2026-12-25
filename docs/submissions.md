@@ -96,3 +96,19 @@ For a joint comparison, repeat **--run**. Later runs are compared with the first
 ## Submit for review
 
 Share the two data files, packet name and digest, source revision, collection method, exposure rationale and the exact reproduction command in a pull request. Include the numbers of invalid outputs and abstentions. Identify known limitations and anyone involved in authoring or tuning the data. Reviewers should run **check** and **score** from a trusted checkout with the original packet. They do not need to execute contributor code. File hashes establish consistency with the supplied record. They do not authenticate the provider or prove the reported settings.
+
+For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/** or **contributions/depots-864/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
+
+## Recompute a contribution
+
+Work in a trusted copy of this project. Place only the two regular input files in a separate folder. Inspect them as untrusted text in an isolated environment without credentials. Use Python 3.10 or later from the trusted project root. The following command also works on **runs/local** from the [offline exercise](#try-a-complete-run).
+
+~~~sh
+python -EBS -m tools.review_run --task public-500 --submission runs/local --out runs/rechecked
+~~~
+
+For the 864-case study, choose **--task depots-864**. The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on either public packet was unseen.
+
+The receipt hashes both original files and the three regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the two archived classifiers on Depots. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
+
+**Human review remains necessary.** Confirm the model revision, interface, acquisition procedure, prior exposure, comparability and rights before accepting a result. Do not rank runs just because a command succeeded. Unknown conditions warrant a standalone report, and training results belong in a separate development section. Add **--fail-on-invalid** to return 1 after writing a review with unusable attempts. Validation failures return 2 without a partial report.

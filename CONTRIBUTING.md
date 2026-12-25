@@ -11,6 +11,8 @@ Try the [single-turn submission guide](docs/submissions.md) with the local rule 
 
 Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
 
+Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate either trusted packet and write a receipt. Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
+
 To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
 
 ## Run the checks

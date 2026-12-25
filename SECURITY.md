@@ -22,3 +22,8 @@ Remove credentials, personal details and private paths.
 - Open HTML only from trusted sources. Treat unfamiliar PDFs and prediction
   files as untrusted input. Use an isolated environment without credentials
   or access to sensitive files when you need to inspect them.
+- For a [submitted study](docs/submissions.md#recompute-a-contribution), run the
+  reviewer from a trusted source tree. Keep only the two incoming data files
+  in a separate directory. Inspect the full diff and permissions before accepting
+  a change. A passing review checks file integrity and grading. People still
+  need to verify publication rights and check raw replies for private material.

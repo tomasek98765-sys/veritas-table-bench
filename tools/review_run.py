@@ -1,0 +1,112 @@
+"""Recompute one public contribution from two data files in a trusted checkout."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from veritas import __version__
+from veritas.cli import _new_output
+from veritas.protocol import Study, digest, encoded, suites
+from veritas.study import example
+from veritas.study_metrics import score, write_report
+from veritas.submission import Submission
+from . import holdout
+
+ARCHIVE = Path(__file__).resolve().parents[1] / "examples" / "study" / "depots"
+TASKS = ("public-500", "depots-864")
+PUBLIC_REQUESTS = "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5"
+PUBLIC_REFERENCES = "1a4fdce6b2d995b633240c7c8a4a962d703b1f0ddabd72e79fdc5aa9e18e2102"
+
+
+def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, str]]:
+    """Only the reviewer's own checkout supplies the questions, references and comparison digests."""
+    public = Study.create(suites("all"))
+    if (public.packet.sha256, public.references_sha256) != (PUBLIC_REQUESTS, PUBLIC_REFERENCES):
+        raise ValueError("the public development set differs from the registered task")
+    if task == "public-500":
+        baselines = {method: digest(example(public.packet, method).bytes()) for method in ("id", "both")}
+        return public, [], baselines
+    if task != "depots-864":
+        raise ValueError("unrecognized public study task")
+    draw = json.loads((ARCHIVE / "draw.json").read_bytes())
+    if holdout.generate(work / "draw", draw["seed"]) != draw:
+        raise ValueError("the depot reconstruction differs from the registered task")
+    study = holdout.audit(work / "draw" / "suite")
+    known = {name: digest((ARCHIVE / name / "responses.jsonl").read_bytes()) for name in ("bayes", "tree")}
+    return study, [public.references_sha256], known
+
+
+def review(task: str, submission: Path, out: Path) -> dict:
+    """Check integrity and recompute counts. Provider claims still need human review."""
+    if out.resolve().is_relative_to(submission.resolve()):
+        raise ValueError("place the review outside the submitted files")
+    with TemporaryDirectory() as tmp:
+        study, development, known = _trusted_task(task, Path(tmp))
+        run = Submission.load(study.packet, submission)
+        system = run.system
+        if system["exposure"] == "unseen":
+            raise ValueError("these tasks are public. Review fresh withheld tests under a separate protocol.")
+        report, cases = score(study, [run])
+        report["checked_development_sha256"] = development
+
+    record = report["runs"][0]
+    counts = record["counts"]
+    raw = record["manifest"]["responses_sha256"]
+    flags = []
+    if system["exposure"] == "trained":
+        flags.append("development_only")
+    if system["exposure"] == "unknown":
+        flags.append("unknown_exposure")
+    if system["revision"] is None:
+        flags.append("unknown_revision")
+    if None in system["parameters"].values():
+        flags.append("unknown_parameters")
+    if counts["invalid"]:
+        flags.append("unusable_attempts")
+    matches = [name for name, fingerprint in known.items() if fingerprint == raw]
+    if matches:
+        flags.append("matching_archived_or_example_output")
+    receipt = {
+        "schema": "veritas-contribution-review-v1", "version": __version__, "task": task,
+        "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
+        "run_sha256": digest(encoded(record["manifest"]) + b"\n"), "responses_sha256": raw,
+        "exposure": system["exposure"], "total": counts["total"], "passed": counts["passed"],
+        "invalid": counts["invalid"], "abstained": counts["abstained"],
+        "matches": matches, "flags": flags, "requires_human_review": True,
+    }
+    with _new_output(out) as folder:
+        write_report(folder, report, cases)
+        receipt["files"] = {name: digest((folder / name).read_bytes())
+                            for name in ("study.json", "SUMMARY.md", "cases.jsonl")}
+        (folder / "review.json").write_bytes(encoded(receipt) + b"\n")
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", required=True, choices=TASKS)
+    parser.add_argument("--submission", required=True, type=Path, help="only run.json and responses.jsonl")
+    parser.add_argument("--out", required=True, type=Path, help="new review directory outside the submission")
+    parser.add_argument("--fail-on-invalid", action="store_true", help="exit 1 after counting unusable replies")
+    args = parser.parse_args()
+    try:
+        receipt = review(args.task, args.submission, args.out)
+    except (OSError, ValueError, csv.Error) as exc:
+        parser.error(str(exc))
+    print(f"{args.task} | {receipt['passed']}/{receipt['total']} exact | "
+          f"{receipt['invalid']} unusable | {receipt['abstained']} abstentions")
+    if receipt["flags"]:
+        print("Review flags: " + ", ".join(receipt["flags"]))
+    if receipt["matches"]:
+        print("Identical output bytes: " + ", ".join(receipt["matches"]))
+    print("Check provenance, settings, prior exposure and redistribution rights before publication.")
+    print(args.out / "review.json")
+    return int(bool(args.fail_on_invalid and receipt["invalid"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
