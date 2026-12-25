@@ -11,6 +11,7 @@ from veritas.cli import _new_output
 from veritas.protocol import digest, encoded
 from veritas.study_review import write_review
 from veritas.submission import Submission
+from veritas.territories import INDEX as TERRITORIES_INDEX
 from . import audit_tables, study_run, table_evidence, table_results
 from .package_release import reader_download
 from .registered_tables import ARCHIVE, OUTPUTS, PLAN, prepare
@@ -53,7 +54,10 @@ def _verify_scores(report, standard, cases):
     first = original.pop("exposure_check")
     _require(first.pop("status") == "no_known_overlap" and original.pop("version") == "0.3.0rc4",
              "wrong original evaluator or recorded exposure")
-    shared = {k: v for k, v in exposure.items() if k not in ("archive", "status")}
+    # The later public pilot adds an overlap check that rc4 could not have run.
+    field = "checked_territories_index_sha256"
+    _require(exposure.get(field) == TERRITORIES_INDEX, "missing Territories-80 exposure check")
+    shared = {k: v for k, v in exposure.items() if k not in ("archive", "status", field)}
     _require(encoded(shared) == encoded(first), "different task hashes or run metadata")
     current = {k: v for k, v in standard.items() if k not in ("version", "exposure_check")}
     _require(encoded(current) == encoded(original), "the per-request scores differ from the original")

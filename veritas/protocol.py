@@ -13,6 +13,7 @@ from .data import FIELDS, Suite, _text, key, load_suite, parse_jsonl, validate_r
 from .datasets import BUILTINS, resolve_suite
 from .packets import _inventory
 from .prompts import instructions
+from .territories import CREDIT as TERRITORIES_CREDIT, PACKET as TERRITORIES_PACKET
 
 PROTOCOL = "veritas-single-turn-v1"
 OUTCOMES = ("response", "timeout", "refusal", "context_limit", "transport_error")
@@ -145,8 +146,12 @@ class Requests:
         return encoded({"protocol": PROTOCOL, "requests_sha256": self.sha256,
                         "count": len(self.records)}) + b"\n"
 
+    def instructions(self) -> bytes:
+        """Keep any operator credit with the data, outside the exact model inputs."""
+        return (TASK + (TERRITORIES_CREDIT if self.sha256 == TERRITORIES_PACKET else "")).encode()
+
     def write(self, folder: Path):
-        (folder / "TASK.txt").write_bytes(TASK.encode())
+        (folder / "TASK.txt").write_bytes(self.instructions())
         (folder / "packet.json").write_bytes(self.metadata())
         with (folder / "requests.jsonl").open("xb") as stream:
             for request in self.records:
@@ -157,8 +162,8 @@ class Requests:
 
         data = b"".join(encoded(request) + b"\n" for request in self.records)
         # Validate the projection even if a caller constructed Requests by hand.
-        self._checked(data, self.metadata(), TASK.encode())
-        write(path, {"TASK.txt": TASK.encode(), "packet.json": self.metadata(), "requests.jsonl": data})
+        self._checked(data, self.metadata(), self.instructions())
+        write(path, {"TASK.txt": self.instructions(), "packet.json": self.metadata(), "requests.jsonl": data})
 
     @classmethod
     def load(cls, folder: Path) -> Requests:
@@ -179,7 +184,7 @@ class Requests:
         for request in records:
             unpack(request)
         packet = cls.create(records)
-        if digest(data) != packet.sha256 or metadata != packet.metadata() or task != TASK.encode():
+        if digest(data) != packet.sha256 or metadata != packet.metadata() or task != packet.instructions():
             raise ValueError("packet bytes, order or metadata differ")
         return packet
 

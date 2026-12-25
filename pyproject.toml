@@ -57,5 +57,5 @@ packages = [
 [tool.setuptools.package-data]
 "veritas._depots" = ["queries.csv"]
 "veritas._tables" = ["questions.csv", "tables.csv"]
-veritas = ["assets/*.css", "assets/*.html", "assets/*.js", "depots-index.csv"]
+veritas = ["assets/*.css", "assets/*.html", "assets/*.js", "depots-index.csv", "territories-index.csv"]
 "*" = ["questions.jsonl", "gold.jsonl", "documents/*.csv", "documents/*.pdf", "README.md"]

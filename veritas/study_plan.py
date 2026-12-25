@@ -11,6 +11,7 @@ from . import __version__
 from .protocol import (PROTOCOL, Study, check_separation, digest, encoded, object_from,
                        overlap_identity, overlap_text, read_file, row_and_query_identities, suites)
 from .submission import Submission, check_conditions, validate_system
+from . import territories
 
 SCHEMA = "veritas-study-plan-v1"
 MAX_PLAN = 1024 * 1024
@@ -45,9 +46,9 @@ EXPOSURE_NOTES = {
         "Historické opakování Depots-864. Označení unseen platí jen pro původní test. Otázky jsou nyní veřejné.",
     ),
     "no_known_overlap": (
-        "No known overlap. Development, Depots and Tables-576 checks found no repeated questions or ID/name pairs. "
+        "No known overlap. Development, Depots, Tables-576 and Territories-80 checks found no repeated questions or ID/name pairs. "
         "Prior exposure and independence still need human review.",
-        "Ve vývojové sadě, Depots a Tables-576 se nenašly stejné otázky ani dvojice kódů a názvů. "
+        "Ve vývojové sadě, Depots, Tables-576 a Territories-80 se nenašly stejné otázky ani dvojice kódů a názvů. "
         "Předchozí znalost dat a nezávislost musí ověřit člověk.",
     ),
 }
@@ -122,18 +123,33 @@ def _check_tables(study: Study) -> None:
         raise ValueError("the unseen task reuses Tables-576 question text")
 
 
+def _check_territories(study: Study) -> None:
+    if study.packet.sha256 == territories.PACKET:
+        raise ValueError("the Territories-80 pilot is already public")
+    data = files("veritas").joinpath("territories-index.csv").read_bytes()
+    if digest(data) != territories.INDEX:
+        raise ValueError("different Territories-80 exposure index")
+    known = {(item["kind"], item["sha256"]) for item in csv.DictReader(data.decode().splitlines())}
+    if any(("identity", digest(encoded(pair))) in known for pair in row_and_query_identities(study.collection)):
+        raise ValueError("the unseen task reuses a Territories-80 row or query identity")
+    questions = (overlap_text(q["question"]) for s in study.collection.values() for q in s.questions)
+    if any(("question", digest(encoded(text))) in known for text in questions):
+        raise ValueError("the unseen task reuses Territories-80 question text")
+
+
 def _screen_public(study: Study, *, archive: str | None = None) -> str:
     if archive != "depots-864":
         _check_depots(study)
     if archive != "tables-576":
         _check_tables(study)
+    _check_territories(study)
     public = suites("all")
     check_separation(study.collection, public)
     return Study.create(public).references_sha256
 
 
 def _evidence(archive: str | None = None) -> dict:
-    stamps = {}
+    stamps = {"checked_territories_index_sha256": territories.INDEX}
     if archive != "depots-864":
         stamps.update(checked_depots_index_sha256=DEPOTS_INDEX, checked_depots_questions_sha256=DEPOTS_QUESTIONS)
     if archive != "tables-576":
