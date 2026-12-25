@@ -14,6 +14,7 @@ from .packets import _inventory
 from .prompts import instructions
 
 PROTOCOL = "veritas-single-turn-v1"
+OUTCOMES = ("response", "timeout", "refusal", "context_limit", "transport_error")
 MAX_BYTES = 64 * 1024 * 1024
 TASK = """Veritas Table Bench | One question per request
 

@@ -42,6 +42,35 @@ For a new test, record the study plan, reader revision and settings before colle
 
 The four outer fields are mandatory. Use `outcome` equal to `response` whenever text was returned, including malformed text. For a missing reply use `timeout`, `transport_error`, `context_limit` or `refusal` with JSON `null` for `output`. Never convert an unusable response into a valid `abstain`. Empty, malformed and wrong-ID text fail the case. A bad or incomplete outer record invalidates the submission.
 
+## Use one prompt per file
+
+You can skip the outer JSONL formatting. **study split** writes one UTF-8 file per request to **prompts/** with its exact final newline. Save the original response with the same filename under **replies/**. The collector checks the prompts against the original packet and reconstructs the envelope from the verified ID and prompt digest.
+
+Try the [local reference adapter](../tools/file_reader.py) on the 20-question corrections suite. Run each line separately. The first progress check returns 1 because 13 requests are still missing.
+
+~~~sh
+python -m veritas study prepare --suite challenge --out runs/input
+python -m veritas study split --packet runs/input --out runs/work
+python -m tools.file_reader --packet runs/input --workspace runs/work --system runs/rule.json --limit 7
+python -m veritas study progress --packet runs/input --workspace runs/work --json
+python -m tools.file_reader --packet runs/input --workspace runs/work --system runs/rule.json
+python -m veritas study collect --packet runs/input --workspace runs/work --system runs/rule.json --out runs/rule
+python -m veritas study score --suite challenge --run runs/rule --out runs/score
+~~~
+
+The reference adapter uses the ID-and-name rule. It creates a separate metadata file and writes only missing replies. For your reader start with a fresh workspace and your own metadata. Use one worker per folder. A request whose filename is **q-….txt** can have at most one file with the same stem in **replies/**.
+
+| File extension | Contents and interpretation |
+| --- | --- |
+| `.txt` | The entire UTF-8 reply. Preserve spaces, line endings and even an empty response. |
+| `.timeout`, `.refusal`, `.context_limit`, `.transport_error` | An empty marker for a confirmed failure without text. The failed case counts. |
+| `.pending` | An empty reservation created before starting a request. It stays unresolved until the original outcome is known. |
+| No file | Missing record. Check the collection log before starting a request. |
+
+**study progress** verifies the files and reports counts without scoring them. With **--json** it also lists every missing and pending ID. Exit 0 means all attempts have a record, 1 means some are unresolved and 2 means an invalid workspace. A complete workspace can contain incorrect replies. Use **study check --fail-on-invalid** on the collected submission to detect unusable attempts.
+
+After an interruption, recover the original reply or confirmed failure. If a crash left both a reservation and an output, verify the recorded output before resolving the marker. Preserve the original files separately. Do not retry a possibly completed request. If the attempt cannot be reconstructed, disclose that the run is incomplete. Extra, missing or duplicate outcomes and changed prompts block collection.
+
 ## Describe the reader
 
 Copy [system.template.json](../examples/study/system.template.json) to **runs/system.json**. Replace the provider, model, interface and actual run date. The date placeholder deliberately fails validation. Preserve the five declared conditions only when the run meets them. Use the actual revision or pinned weight digest. For an unreported revision, use JSON `null`. A rolling alias is insufficient.

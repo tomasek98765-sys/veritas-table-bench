@@ -10,8 +10,9 @@ import re
 
 from .data import parse_jsonl
 from .packets import _inventory
-from .protocol import MAX_BYTES, PROTOCOL, Requests, digest, encoded, object_from, read_file
+from .protocol import MAX_BYTES, OUTCOMES, PROTOCOL, Requests, digest, encoded, object_from, read_file
 from .scoring import validate_prediction
+from .study_files import inspect_workspace
 
 SCHEMA = "veritas-submission-v1"
 CONDITIONS = {"fresh_context": True, "attempts": 1, "tools": False,
@@ -20,7 +21,6 @@ _LABEL = re.compile(r"[\w][\w .,+()/@:=~-]{0,119}")
 _FIELDS = {"provider", "model", "revision", "kind", "interface", "date", "exposure",
            "parameters", "conditions"}
 _GENERATION = {"temperature", "top_p", "seed", "max_output_tokens", "reasoning_effort"}
-_OUTCOMES = ("response", "timeout", "refusal", "context_limit", "transport_error")
 _PRIVATE = re.compile(r"(^|_)(api_key|key|token|password|secret|authorization|credential|cookie)($|_)")
 
 
@@ -56,7 +56,7 @@ def validate_system(system: dict) -> None:
     if type(system) is not dict or set(system) != _FIELDS:
         raise ValueError(f"expected exactly the system fields {sorted(_FIELDS)}")
     for field in ("provider", "model", "interface", "date"):
-        if not _identifier(system[field]):
+        if not _identifier(system[field]) or system[field].casefold() == f"replace {field}":
             raise ValueError(f"invalid system field {field}")
     if system["revision"] is not None and not _identifier(system["revision"]):
         raise ValueError("invalid model revision")
@@ -110,7 +110,7 @@ def validate_responses(packet: Requests, rows: list[dict]) -> dict[str, dict]:
         if record["prompt_sha256"] != expected[uid]:
             raise ValueError(f"response {index}: prompt digest mismatch")
         state, output = record["outcome"], record["output"]
-        if (state not in _OUTCOMES or (state == "response" and not isinstance(output, str))
+        if (state not in OUTCOMES or (state == "response" and not isinstance(output, str))
                 or (state != "response" and output is not None)):
             raise ValueError(f"response {index}: incompatible outcome or output")
         responses[uid] = record
@@ -150,10 +150,16 @@ class Submission:
         return cls(system, packet.sha256, validate_responses(packet, rows))
 
     @classmethod
-    def collect(cls, packet: Requests, system_path: Path, responses_path: Path) -> Submission:
+    def collect(cls, packet: Requests, system_path: Path, responses_path: Path | None = None,
+                *, workspace: Path | None = None) -> Submission:
+        if (workspace is None) == (responses_path is None):
+            raise ValueError("provide exactly one of --responses or --workspace")
         system = object_from(read_file(system_path, 16384).decode(), "system.json")
-        text = read_file(responses_path).decode("utf-8")
-        rows = parse_jsonl(text.removesuffix("\n").split("\n"), "responses.jsonl")
+        if responses_path is not None:
+            text = read_file(responses_path).decode("utf-8")
+            rows = parse_jsonl(text.removesuffix("\n").split("\n"), "responses.jsonl")
+        else:
+            rows = inspect_workspace(packet, workspace).complete()
         return cls.create(packet, system, rows)
 
     def bytes(self) -> bytes:

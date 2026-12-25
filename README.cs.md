@@ -6,7 +6,7 @@
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Tento návod popisuje **0.3.0.dev13**. Rozbal ZIP a otevři **STUDY.html** pro nové srovnání, **START.html** pro původních 500 otázek nebo **CS-EN.html** pro dvě jazyková cvičení. Nepotřebuješ instalaci, účet ani internet. Jazyk ovládání přepneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
+Tento návod popisuje **0.3.0.dev14**. Rozbal ZIP a otevři **STUDY.html** pro nové srovnání, **START.html** pro původních 500 otázek nebo **CS-EN.html** pro dvě jazyková cvičení. Nepotřebuješ instalaci, účet ani internet. Jazyk ovládání přepneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
 
 ## Dva klasifikátory a stejných 864 otázek
 
@@ -25,6 +25,22 @@ python -BS -m tools.reproduce_study --rerun --out runs/study
 Otevři **runs/study/STUDY.html**. Program ověří zadání, uložené modely, všechny výsledky a shodu nových odpovědí s původními po jednotlivých bajtech. Při opakování zvol novou cílovou složku.
 
 Úlohy i klasifikátory vytvořil jeden projekt. Výsledky platí pro tuto sadu, která je nyní veřejná. [Metodika a omezení](docs/study.md) i [postup pro další modely](docs/submissions.md) jsou anglicky. Vlastnímu modelu předej jen příslušný ZIP ze složky **reader-tasks**. Plné přehledy obsahují řešení.
+
+## Jak navázat po přerušení
+
+Při práci s jednotlivými soubory rozděl zadání příkazem **study split**. V následujícím cvičení místní pravidlo zodpoví prvních sedm otázek z dvaceti. Příkaz **study progress** vypíše 13 chybějících odpovědí a záměrně vrátí kód 1. Spouštěj proto jednotlivé řádky postupně z kořenové složky projektu.
+
+~~~sh
+python -m veritas study prepare --suite challenge --out runs/input
+python -m veritas study split --packet runs/input --out runs/work
+python -m tools.file_reader --packet runs/input --workspace runs/work --system runs/rule.json --limit 7
+python -m veritas study progress --packet runs/input --workspace runs/work
+python -m tools.file_reader --packet runs/input --workspace runs/work --system runs/rule.json
+python -m veritas study collect --packet runs/input --workspace runs/work --system runs/rule.json --out runs/rule
+python -m veritas study score --suite challenge --run runs/rule --out runs/score
+~~~
+
+V **runs/score/SUMMARY.md** najdeš výsledek. Při vlastním měření použij novou složku. Každému souboru v **prompts** odpovídá jeden nezměněný výstup stejného jména v **replies**. Značka **.pending** znamená, že pokus mohl začít. Před pokračováním ověř, co se s ním stalo. Pokus automaticky neopakuj. [Přehled stavů a formát souborů](docs/submissions.md#use-one-prompt-per-file) popisuje i případy bez odpovědi.
 
 ## Co ověřuje základní sada
 

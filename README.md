@@ -6,7 +6,7 @@
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev13**. Open **STUDY.html** in the extracted dev13 ZIP for the new comparison, **START.html** to explore the original questions and **CS-EN.html** for two bilingual exercises. No installation or API key is required. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires the newer source or package.
+This guide covers **0.3.0.dev14**. Open **STUDY.html** in the extracted ZIP for the new comparison, **START.html** to explore the original questions and **CS-EN.html** for two bilingual exercises. No installation or API key is required. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
 
 ## Two classifiers, one set of questions
 
@@ -78,6 +78,8 @@ python -m veritas check --suite runs/paired --require-full-pairing
 The four-row CSV gives 12 matched queries. [Check coverage before testing](docs/usage.md#check-bilingual-coverage) to catch missing or duplicated counterparts.
 
 ## Test your own assistant
+
+For a reproducible study, [use one prompt per file](docs/submissions.md#use-one-prompt-per-file). A 20-question example shows how to pause after seven replies, list pending requests and finish once. It preserves the first output even when a reader returns malformed text.
 
 **Without installing Python**, open START.html, switch to EN and choose **Test your answers**. Download the task ZIP for the selected suite. Give only that packet to your reader. Select the returned JSONL files together, name the run and choose **Score answers**. To try the workflow using a known result, save the selected run’s answers and import them under a new name. The page processes files locally and forgets added runs on reload. Keep the original JSONL files.
 

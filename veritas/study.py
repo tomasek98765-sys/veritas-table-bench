@@ -9,6 +9,7 @@ from pathlib import Path
 from . import __version__
 from .baselines import predict
 from .protocol import Requests, Study, check_separation, encoded, suites, unpack
+from .study_files import inspect_workspace, split
 from .study_metrics import score, write_report
 from .submission import CONDITIONS, Submission, check_conditions, parse_reply
 
@@ -18,6 +19,8 @@ def add_parser(commands) -> None:
     actions = study.add_subparsers(dest="action", required=True)
     for name, purpose in (
         ("prepare", "export one independent text prompt per question"),
+        ("split", "create prompts/ and replies/ for a file-based reader"),
+        ("progress", "list missing and pending attempts without grading or changing replies"),
         ("example", "run a local lookup rule on a study packet"),
         ("collect", "package a system description and unedited raw replies"),
         ("check", "check a packet and optionally validate submissions without scoring"),
@@ -28,58 +31,89 @@ def add_parser(commands) -> None:
             cmd.add_argument("--suite", default="all", help="default all 500 public cases, or one suite")
             cmd.add_argument("--disjoint-from", metavar="SUITE", action="append", default=[],
                              help="reject question or selector reuse from a development set, repeatable")
-        if name in ("check", "example", "collect", "score"):
+        if name != "prepare":
             cmd.add_argument("--packet", type=Path, required=name != "score",
                              help="directory created with study prepare")
+        if name == "progress":
+            cmd.add_argument("--workspace", type=Path, required=True, help="directory created with study split")
+            cmd.add_argument("--json", action="store_true", help="print counts and all missing and pending IDs")
         if name == "example":
             cmd.add_argument("--method", choices=("id", "both"), default="both")
         if name == "collect":
             cmd.add_argument("--system", type=Path, required=True, help="declared model and run conditions")
-            cmd.add_argument("--responses", type=Path, required=True, help="one raw record per request")
+            source = cmd.add_mutually_exclusive_group(required=True)
+            source.add_argument("--responses", type=Path, help="JSONL file with one raw record per request")
+            source.add_argument("--workspace", type=Path, help="directory created with study split")
         if name in ("check", "score"):
             cmd.add_argument("--run", action="append", type=Path, required=name == "score", default=[],
                              help="submission directory, repeat to compare against the first")
             cmd.add_argument("--fail-on-invalid", action="store_true",
                              help="return 1 for unusable replies, without dropping their cases")
-        if name != "check":
+        if name not in ("check", "progress"):
             cmd.add_argument("--out", type=Path, required=True, help="new directory outside the input packet")
+
+
+def example_system(method: str) -> dict:
+    return {"kind": "rule", "provider": "Veritas", "model": "ID only" if method == "id" else "ID and label",
+            "interface": "local text lookup", "date": datetime.now(timezone.utc).date().isoformat(),
+            "exposure": "public", "parameters": {"method": method}, "conditions": CONDITIONS,
+            "revision": __version__}
 
 
 def example(packet: Requests, method: str) -> Submission:
     """Reproducible rule demonstration. Neither training nor access to the suite is required."""
-    system = {"kind": "rule", "provider": "Veritas", "model": "ID only" if method == "id" else "ID and label",
-              "interface": "local text lookup", "date": datetime.now(timezone.utc).date().isoformat(),
-              "exposure": "public", "parameters": {"method": method}, "conditions": CONDITIONS,
-              "revision": __version__}
     rows = []
     for record in packet.records:
         question, table = unpack(record)
         result = predict(question, table, use_label=method == "both")
         rows.append({"id": record["id"], "prompt_sha256": record["prompt_sha256"],
                      "outcome": "response", "output": encoded(result).decode()})
-    return Submission.create(packet, system, rows)
+    return Submission.create(packet, example_system(method), rows)
 
 
 def _check_destination(args: argparse.Namespace) -> None:
-    if args.action == "check":
+    if args.action in ("check", "progress"):
         return
-    sources = [*getattr(args, "run", []), getattr(args, "packet", None)]
+    sources = [*getattr(args, "run", []), getattr(args, "packet", None), getattr(args, "workspace", None)]
     for source in sources:
         if source is not None and args.out.resolve().is_relative_to(source.resolve()):
-            raise ValueError("choose an output directory outside the input packet and submissions")
+            raise ValueError("choose an output directory outside the packet, workspace and submissions")
+
+
+def _progress(args: argparse.Namespace) -> int:
+    info = inspect_workspace(Requests.load(args.packet), args.workspace).summary()
+    if args.json:
+        print(encoded(info).decode())
+    else:
+        print(f"{info['recorded']}/{info['total']} attempts recorded. "
+              f"{len(info['missing'])} missing, {len(info['pending'])} pending. No answers graded.")
+        if info["pending"]:
+            print(f"Check pending attempts before continuing. First pending ID: {info['pending'][0]}")
+        if info["missing"]:
+            print(f"First missing prompt: {info['missing'][0]}.txt")
+    return int(info["recorded"] != info["total"])
 
 
 def execute(args: argparse.Namespace) -> int:
     from .cli import _new_output
 
     _check_destination(args)
+    if args.action == "progress":
+        return _progress(args)
+    if args.action == "split":
+        packet = Requests.load(args.packet)
+        with _new_output(args.out) as folder:
+            split(packet, folder)
+        print(f"Wrote {len(packet.records)} prompts to {args.out / 'prompts'}. "
+              f"Save one unedited output per matching filename in {args.out / 'replies'}.")
+        return 0
     if args.action in ("example", "collect"):
         packet = Requests.load(args.packet)
         with _new_output(args.out) as folder:
             if args.action == "example":
                 run = example(packet, args.method)
             else:
-                run = Submission.collect(packet, args.system, args.responses)
+                run = Submission.collect(packet, args.system, args.responses, workspace=args.workspace)
             run.write(folder)
         print(f"Recorded {len(run.responses)} attempts in {args.out}. No answers graded.")
         return 0
