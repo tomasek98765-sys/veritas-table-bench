@@ -4,6 +4,10 @@
 
 **Odpovídá citovaný řádek na otázku?** Veritas zkouší, zda asistent zohlední opravu zadání, upozorní na rozpor a pozná, kdy údaj v tabulce chybí. Ověří rozhodnutí, číslo, jednotku i všechny citované řádky. Ukázka i vyhodnocení fungují bez internetu.
 
+**0.3.0** · **[Stáhnout celý ZIP · 5,7 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/veritas_table_bench-0.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/SHA256SUMS)
+
+Rozbal celý **Veritas-0.3.0.zip**, otevři **index.html** a vyber **Česky**. Dostaneš šest přehledů a pět zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
+
 ## Vyzkoušej si Veritas
 
 | Co máš k dispozici | Kde začít |
@@ -19,9 +23,7 @@ python -BS -m tools.portable --include-files --out runs/demo
 
 Otevři **runs/demo/index.html** a vyber **Česky**. Příkaz spusť v kořenové složce projektu v Pythonu 3.10 nebo novějším. Výstupní složka musí být nová. Nepotřebuješ účet, připojení k modelu ani další balíčky.
 
-Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
-
-Veřejná verze dev10 obsahuje původní otázky a dvojjazyčnou ukázku. Pro měření popsaná níže použij zdrojový kód nebo úplný ZIP verze 0.3.0. [Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally)
+[Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally) · [Licence MIT](LICENSE)
 
 ## Správné číslo ze zrušeného požadavku
 

@@ -4,6 +4,10 @@
 
 **Does the cited row answer the question?** Test whether a table reader follows corrections, flags conflicts and recognizes missing data. Veritas checks the decision, number, unit and exact row citations. The browser demo and Python evaluator run offline.
 
+**0.3.0** · **[Download the full ZIP · 5.7 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/veritas_table_bench-0.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/SHA256SUMS)
+
+Extract **Veritas-0.3.0.zip** and open **index.html** for six reports and five reader tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
+
 ## Try it
 
 | What you have | Where to start |
@@ -19,9 +23,7 @@ python -BS -m tools.portable --include-files --out runs/demo
 
 Open **runs/demo/index.html**. Use Python 3.10 or later in the project root and a new output directory. No account, model service or extra packages are needed.
 
-Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
-
-The public dev10 download contains the starter and a bilingual exercise. Use the 0.3.0 source or full ZIP for the studies below. [Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally)
+[Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally) · [MIT license](LICENSE)
 
 ## A real citation to a cancelled request
 

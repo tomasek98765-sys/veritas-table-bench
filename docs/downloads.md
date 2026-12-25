@@ -2,19 +2,21 @@
 
 [Česky](#jak-ověřit-stažený-soubor) · [First run](../README.md) · [Build the release](../CONTRIBUTING.md#build-the-download-locally)
 
-For a quick look, use the portable HTML. For source, studies and reader tasks, choose the full Veritas ZIP. In version 0.3.0, extract it before opening **index.html**. The wheel is for installing the command line with the four development suites. The public dev10 starter has a ZIP and a wheel. Its ZIP contains **START.html** and **CS-EN.html**. The newer candidate also has **STUDY.html**, [**TABLES.html**](tables.md), [**TERRITORIES.html**](territories.md), five reader packets and the combined **Veritas.html**.
+For six reports and five reader tasks, [download Veritas-0.3.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip), extract the whole folder and open **index.html**. The [standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) opens without extraction. The wheel installs the Python command line. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.3.0) contains all three files and their checksums.
+
+**Veritas-0.3.0.zip** · SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`
 
 ## One file
 
 Save the versioned file and its **SHA256SUMS** together in a directory, for example **downloads/**. Keep their original names. The automatically generated GitHub source archives and the unversioned convenience copies have different names. Use the manifest from the same versioned directory.
 
-With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the public starter.
+With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the full 0.3.0 ZIP.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash downloads/Veritas-0.3.0.dev10.zip -Algorithm SHA256` |
-| macOS | `shasum -a 256 downloads/Veritas-0.3.0.dev10.zip` |
-| Linux | `sha256sum downloads/Veritas-0.3.0.dev10.zip` |
+| Windows PowerShell | `Get-FileHash downloads/Veritas-0.3.0.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 downloads/Veritas-0.3.0.zip` |
+| Linux | `sha256sum downloads/Veritas-0.3.0.zip` |
 
 If you have a trusted checkout of the current verifier, use Python 3.10 or later. This also checks the contents without extracting files, executing the page or installing the wheel.
 
@@ -42,7 +44,9 @@ A matching checksum confirms consistency with the manifest. Anyone able to repla
 
 ## Jak ověřit stažený soubor
 
-Pro ukázku stačí jediná stránka HTML. Pro vlastní pokusy se zdrojovým kódem zvol úplný ZIP. Ve verzi 0.3.0 ho rozbal, otevři **index.html** a vyber **Česky**. Balíček **wheel** slouží k instalaci příkazové řádky. Veřejná verze dev10 má jen ZIP a wheel. Prohlížečovou ukázku spustíš otevřením **START.html** po rozbalení. Novější ZIP přidává **STUDY.html**, [**TABLES.html**](tables.cs.md), [**TERRITORIES.html**](territories.cs.md), pět zadání bez řešení a souhrnný **Veritas.html**.
+Pro šest přehledů a pět zadání si [stáhni Veritas-0.3.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip), rozbal celou složku, otevři **index.html** a vyber **Česky**. [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) otevřeš přímo. Balíček wheel nainstaluje rozhraní pro příkazový řádek. Ve [složce verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.3.0) najdeš všechny tři soubory i kontrolní součty.
+
+**Veritas-0.3.0.zip** · SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`
 
 1. Do složky **downloads/** ulož soubor s číslem verze a soubor **SHA256SUMS** ze stejné složky dané verze. Ponech původní názvy. Automaticky vytvořený ZIP se zdrojovým kódem z GitHubu se od připraveného balíčku liší.
 2. Použij [příkaz pro svůj systém](#one-file) a porovnej všech 64 znaků kontrolního součtu s důvěryhodným záznamem pro svůj soubor. Pokud už máš důvěryhodnou kopii aktuálního kontrolního programu, můžeš použít i Python 3.10 nebo novější.

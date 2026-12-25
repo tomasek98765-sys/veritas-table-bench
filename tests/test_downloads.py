@@ -12,8 +12,8 @@ from veritas import __version__
 from veritas.protocol import Study, suites
 
 ROOT = Path(__file__).resolve().parents[1]
-# Keep the current public links usable while a newer build is tested locally.
-PUBLISHED = "0.3.0.dev10"
+# Keep stable links when testing the next development version.
+PUBLISHED = "0.3.0"
 BASE = f"https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v{PUBLISHED}/"
 
 
@@ -80,9 +80,12 @@ class DownloadTests(unittest.TestCase):
                 guide = (ROOT / name).read_text(encoding="utf-8")
                 self.assertIn(f"**{__version__}**", guide)
                 line, = [row for row in guide.splitlines() if "/heads/downloads/" in row]
-                self.assertIn(f"· {PUBLISHED} ·", line)
-                self.assertEqual(line.count("/heads/downloads/"), 3)
-                for file in (f"Veritas-{PUBLISHED}.zip", "SHA256SUMS",
+                self.assertIn(f"**{PUBLISHED}** ·", line)
+                self.assertEqual(line.count("/heads/downloads/"), 4)
+                self.assertIn("**index.html**", guide)
+                self.assertIn("**Source code (zip)**", guide)
+                self.assertLess(guide.index(line), guide.index("## "))
+                for file in (f"Veritas-{PUBLISHED}.zip", f"Veritas-{PUBLISHED}.html", "SHA256SUMS",
                              f"veritas_table_bench-{PUBLISHED}-py3-none-any.whl"):
                     self.assertIn(f"]({BASE}{file})", line)
 
