@@ -36,6 +36,18 @@ def add_parser(commands) -> None:
         if name == "score":
             cmd.add_argument("--wordings", action="store_true",
                              help="report same-language changes across repeated queries")
+            cmd.add_argument("--changes", action="store_true",
+                             help="write changes.json with request IDs for gains and losses against the first run")
+            cmd.add_argument("--junit", action="store_true",
+                             help="write junit.xml for selected checks, or all requests by default")
+            cmd.add_argument("--fail-on-errors", action="store_true",
+                             help="exit 1 for any incorrect answer in any run")
+            cmd.add_argument("--fail-on-regression", action="store_true",
+                             help="exit 1 for any lost pass or new unsupported number vs the first run")
+            cmd.add_argument("--fail-on-new-unsafe", action="store_true",
+                             help="exit 1 for a new unsupported number on a request vs the first run")
+            cmd.add_argument("--fail-on-new-unsafe-query", action="store_true",
+                             help="exit 1 for a new query affected by any unsupported number across wordings")
         if name != "prepare":
             cmd.add_argument("--packet", type=Path, required=name != "score",
                              help="directory created with study prepare")
@@ -126,7 +138,8 @@ def execute(args: argparse.Namespace) -> int:
     target = suites(args.suite)
     study = Study.create(target)
     grouping = None
-    if args.require_wordings is not None or getattr(args, "wordings", False):
+    if (args.require_wordings is not None or getattr(args, "wordings", False)
+            or getattr(args, "fail_on_new_unsafe_query", False)):
         from . import wordings
 
         grouping = wordings.group_requests(study, args.require_wordings)
@@ -155,18 +168,25 @@ def execute(args: argparse.Namespace) -> int:
             count = sum(parse_reply(record)[1] is not None for record in run.responses.values())
             invalid += count
             print(f"Run {i} contains {len(run.responses)} attempts, {count} unusable replies.")
-    else:
-        report, cases = score(study, runs)
-        report["checked_development_sha256"] = checked
-        with _new_output(args.out) as folder:
-            write_report(folder, report, cases)
-            if grouping is not None:
-                wordings.write(folder, wordings.analyze(study, runs, cases, grouping))
-        invalid = 0
-        for run in report["runs"]:
-            c = run["counts"]
-            invalid += c["invalid"]
-            print(f"Run {run['run']} | {c['passed']}/{c['total']} exact | "
-                  f"{c['unsupported_number']} unsupported | {c['invalid']} invalid")
-        print(args.out / "SUMMARY.md")
-    return int(args.fail_on_invalid and invalid > 0)
+        return int(args.fail_on_invalid and invalid > 0)
+
+    from .study_checks import Checks, write_checks
+
+    selected = Checks(errors=args.fail_on_errors, invalid=args.fail_on_invalid,
+                      regression=args.fail_on_regression, new_unsafe=args.fail_on_new_unsafe,
+                      new_query=args.fail_on_new_unsafe_query)
+    report, cases = score(study, runs)
+    report["checked_development_sha256"] = checked
+    analysis = wordings.analyze(study, runs, cases, grouping) if grouping is not None else None
+    with _new_output(args.out) as folder:
+        write_report(folder, report, cases)
+        if analysis is not None:
+            wordings.write(folder, analysis)
+        failed = write_checks(folder, report, cases, analysis, selected, junit=args.junit,
+                              save_changes=args.changes)
+    for run in report["runs"]:
+        c = run["counts"]
+        print(f"Run {run['run']} | {c['passed']}/{c['total']} exact | "
+              f"{c['unsupported_number']} unsupported | {c['invalid']} invalid")
+    print(args.out / "SUMMARY.md")
+    return int(failed)

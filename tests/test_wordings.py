@@ -17,7 +17,7 @@ from veritas.study_metrics import score
 from veritas.wordings import analyze, group_requests
 
 
-class WordingTests(unittest.TestCase):
+class RepeatedFixture:
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -50,6 +50,8 @@ class WordingTests(unittest.TestCase):
         row = self.run.responses[uid]
         row["output"] = encoded(dict(json.loads(row["output"]), **changes)).decode()
 
+
+class WordingTests(RepeatedFixture, unittest.TestCase):
     def test_normalizes_decimals_units_and_row_order(self):
         self.replace(self.groups["answer"][0], value="+1,200", unit=" EUR ")
         for uid, ids in zip(self.groups["conflict"], (["D1", "C1"], ["C1", "D1"]), strict=True):

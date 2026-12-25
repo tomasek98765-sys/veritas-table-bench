@@ -58,6 +58,7 @@ def build(target):
             subprocess.run([sys.executable, *map(str, args)], cwd=source, env=env, check=True)
 
         replay, portable = Path(tmp) / "replay", Path(tmp) / "portable"
+        run("-IBS", "tools/audit_study.py")
         run("-BS", "-m", "tools.replay", "--out", replay)
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
