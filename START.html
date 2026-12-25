@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bHQ3GsDvseGSkLcsqBaTVHN6mxF07RgohKFZsg4bCCA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3BFb8MgkJltmY4ljEzy/otIaIsgQLAmepY7qY7soBL8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ověření odpovědí · Veritas Table Bench</title>
 <style>
@@ -48,6 +48,25 @@ h3{font-size:16px;letter-spacing:-.015em}
 #subtitle{color:var(--muted);margin-top:7px}
 .meta{color:var(--muted);gap:8px;flex-wrap:wrap}
 #runDetail{flex:1 1 400px;overflow-wrap:anywhere}
+#study{margin:18px 0 8px;background:var(--ink);border-radius:14px;padding:18px 22px;color:white}
+#study .flex{flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+#studyRun{font:13px/1.5 var(--mono);color:#8ce8d2;overflow-wrap:anywhere}
+#studyChecks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#studyChecks button{border:1px solid #567074;background:#203f45;color:white;padding:12px 14px;
+  border-radius:9px;text-align:left;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;line-height:1.3}
+#studyChecks b{font-size:27px;line-height:1.1;font-weight:650;letter-spacing:-.03em;color:#8ce8d2}
+#studyChecks span{flex:1;min-width:0;font-size:14px;font-weight:600}
+#studyChecks button:not(:disabled):after{content:"→";color:#8ce8d2;font-size:20px}
+#studyChecks button[aria-pressed=true],#studyChecks button:not(:disabled):hover{background:#005e55;border-color:#8ce8d2}
+#studyChecks button:focus-visible{outline:2px solid white;outline-offset:2px}
+#studyChecks button:disabled{opacity:.7}
+#studyHelp{color:#c5dcdf;font-size:13px;margin-top:10px}
+@media(max-width:840px){
+  #study{padding:14px}
+  #studyChecks{grid-template-columns:minmax(0,1fr);gap:6px}
+  #studyChecks button{padding:8px 10px;min-height:46px}
+  #studyChecks b{font-size:21px;min-width:3ch;text-align:right}
+}
 .summary-bar{margin:11px 3px 0;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
 .summary-bar label{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}
 .summary-bar select{flex:1;max-width:230px}
@@ -433,6 +452,11 @@ dialog p{margin-top:13px}
       <span id="analysisLabel"></span>
     </button>
   </div>
+  <section id="study" aria-labelledby="studyTitle" hidden>
+    <div class="flex"><h2 id="studyTitle"></h2><span id="studyRun"></span></div>
+    <div id="studyChecks"></div>
+    <p id="studyHelp" class="subtle"></p>
+  </section>
   <section id="analysis" class="panel" aria-labelledby="analysisTitle" hidden>
     <div>
       <h2 id="analysisTitle"></h2>
@@ -1542,6 +1566,12 @@ JSON.parse($("scopeData").getAttribute("data-languages") || "[]").forEach((index
 });
 const copy = {
   cs: {
+    study:{title:"Co jednoduchá kontrola přehlédne",heading:"Kdy skutečné číslo nestačí",
+      filterCited:"Chyba přes shodu s řádkem",filterDecision:"Chyba při správném rozhodnutí",
+      cited:"Číslo i jednotka sedí s citovaným řádkem, odpověď je chybná",
+      decision:"Správné rozhodnutí, chyba v údajích nebo citacích",
+      same:"Dvojice se stejnou chybou v obou jazycích",
+      help:"Vyber počet a prohlédni si důkazy. První dvě čísla počítají otázky, poslední dvojice. Výběry se mohou překrývat."},
     ui: {
       heading:"Ověření odpovědí", helpLabel:"Metodika", printLabel:"Tisk",
       questionsTitle:"Otázky", onlyCs:"Česky", onlyEn:"Anglicky",
@@ -1628,6 +1658,12 @@ const copy = {
     match:(id,label) => `ID ${id} a název „${label}“ ukazují na stejný řádek.`
   },
   en: {
+    study:{title:"Failures a simple check would miss",heading:"When a real number is wrong",
+      filterCited:"Failed despite matching a cited value",filterDecision:"Failed despite a correct decision",
+      cited:"Number and unit match a cited row, yet the answer fails",
+      decision:"Correct decision with faulty details or citations",
+      same:"Pairs with the same error in both languages",
+      help:"Select a count to inspect the evidence. The first two counts are questions, the last is pairs. These groups can overlap."},
     ui: {
       heading:"Answer verification", helpLabel:"Method", printLabel:"Print",
       questionsTitle:"Questions", onlyCs:"Czech", onlyEn:"English",
@@ -1799,12 +1835,20 @@ function indexSuite() {
 function calculate() {
   const counts = Array(12).fill(0);
   const matches = new Map();
+  const weak = {"cited-value":new Set(),"right-decision":new Set()};
   const flags = new Uint16Array(cases.length);
   const cells = new Uint8Array(cases.length);
   let added = 0, resolved = 0;
   cases.forEach((c,i) => {
     const item = run.items[c.id];
     const pred = item.prediction;
+    if (!item.passed) {
+      if (pred.status===c.gold.status) weak["right-decision"].add(c);
+      if (pred.status==="answer" && pred.citations.some(id=>{
+        const row=tables.get(c.doc).ids.get(id);
+        return row && VeritasScore.amountKey(row)===VeritasScore.amountKey(pred);
+      })) weak["cited-value"].add(c);
+    }
     if (alternatives.has(c) && !item.passed && pred.status==="answer" &&
         pred.citations.length===1 && pred.citations[0]===c.query.id) {
       const refs = alternatives.get(c).get(VeritasScore.amountKey(pred));
@@ -1819,7 +1863,36 @@ function calculate() {
   });
   const previous = run===base ? null : VeritasLanguages.analyze(cases,base,aligned,false).changed;
   const bilingual = VeritasLanguages.analyze(cases,run,aligned,true,previous);
-  metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual};
+  metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual,weak};
+}
+
+function studyChecks(issue) {
+  $("study").hidden=!data.study;
+  if (!data.study) return;
+  const w=t.study;
+  $("studyTitle").textContent=w.title;
+  $("studyRun").textContent=runName(run);
+  $("studyHelp").textContent=w.help;
+  const options=[
+    ["cited-value",w.cited,metrics.weak["cited-value"].size],
+    ["right-decision",w.decision,metrics.weak["right-decision"].size],
+    ["cs-en-same_failed",w.same,metrics.bilingual.counts.same_failed]
+  ];
+  setContent("studyChecks",...options.map(([id,title,count])=>{
+    const button=el("button");
+    button.append(el("b","",String(count)),el("span","",title));
+    button.disabled=!count;
+    button.setAttribute("aria-pressed",issue===id);
+    button.onclick=()=>{
+      if (issue===id) { reset(); $("detail").focus(); return; }
+      const preferred=data.study.examples?.[runs.indexOf(run)]?.[id]?.[lang];
+      current=cases.find(c=>c.id===preferred && matchesIssue(c,id)) ||
+        cases.find(c=>c.lang===lang && matchesIssue(c,id));
+      reset(null,0,id);
+      $("detail").focus();
+    };
+    return button;
+  }));
 }
 
 function languageReview() {
@@ -1852,6 +1925,7 @@ function languageReview() {
 }
 
 function matchesIssue(c,issue) {
+  if (issue==="cited-value" || issue==="right-decision") return metrics.weak[issue].has(c);
   if (issue==="other-doc") return metrics.matches.has(c);
   if (!issue.startsWith("cs-en-")) return run.items[c.id].errors.includes(issue);
   const match=metrics.bilingual.byCase.get(c);
@@ -1998,6 +2072,8 @@ function measure(i, n, total) {
 
 function setup() {
   const track = t.track[data.track] || "";
+  $("heading").textContent=data.study ? t.study.heading : t.ui.heading;
+  document.title=$("heading").textContent+" · Veritas Table Bench";
   const fmt = new Intl.NumberFormat(lang,{style:"percent",maximumFractionDigits:1});
   $("version").textContent = data.version ? "v" + data.version : "";
   $("subtitle").textContent = label(data,"note") ||
@@ -2038,6 +2114,7 @@ function setup() {
   $("docFilter").hidden = tables.size===1;
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
+  issues.push(["cited-value",t.study.filterCited],["right-decision",t.study.filterDecision]);
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
   if (aligned[0].length) {
     const {groups,reasons,transitions}=t.aligned;
@@ -2089,6 +2166,7 @@ function filter() {
   const query = searchable($("search").value);
   const target = $("questionLang").value;
   const doc = $("docFilter").value, issue = $("issueFilter").value;
+  studyChecks(issue);
   $("slice").hidden = slice===null;
   if (slice!==null) {
     $("slice").textContent = cellName(slice);

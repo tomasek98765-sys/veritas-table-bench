@@ -101,6 +101,44 @@ $("close").onclick();
 assert.equal($("guide").open,false);
 
 const bundledRules = s => s.view!=="comparison" && s.runs[0].name==="Pouze ID" && s.runs[1]?.name==="ID i název";
+if(suites[0].study){
+  for(const locale of ["cs","en"]){
+    const {$:ui}=boot(packet,locale);
+    assert.equal(ui("study").hidden,false);
+    const checks=()=>ui("studyChecks").children;
+    const values=()=>checks().map(btn=>Number(btn.firstChild.textContent));
+    assert.deepEqual(values(),[48,48,145]);
+    assert.match(ui("studyRun").textContent,/BernoulliNB/);
+    checks()[0].onclick();
+    assert.ok(pressed(checks()[0]));
+    assert.equal(ui("issueFilter").value,"cited-value");
+    assert.equal(ui("list").children.length,48);
+    assert.match(ui("case").textContent,locale==="cs" ? /-0404 / : /-0649 /);
+    assert.match(ui("reason").textContent,locale==="cs" ? /Západní hala C/ : /Cedar Works II C/);
+    assert.match(ui("rows").textContent,locale==="cs" ? /DP03-107/ : /DP02-112/);
+    checks()[1].onclick();
+    assert.equal(ui("issueFilter").value,"right-decision");
+    assert.match(ui("case").textContent,locale==="cs" ? /-0559 / : /-0317 /);
+    assert.equal(ui("list").children.length,48);
+    checks()[2].onclick();
+    assert.equal(ui("list").children.length,290);
+    assert.equal(ui("issueFilter").value,"cs-en-same_failed");
+    checks()[2].onclick();
+    assert.equal(ui("issueFilter").value,"");
+    ui("report").children[2].onclick();
+    assert.deepEqual(values(),[50,0,157]);
+    assert.equal(checks()[1].disabled,true);
+    checks()[0].onclick();
+    assert.match(ui("case").textContent,locale==="cs" ? /-0246 / : /-0602 /);
+    assert.equal(ui("list").children.length,50);
+    const before=ui("case").textContent;
+    ui(locale==="cs"?"en":"cs").onclick();
+    assert.ok(pressed(checks()[0]));
+    assert.equal(ui("case").textContent,before);
+    ui("clearFilters").onclick();
+    assert.equal(ui("issueFilter").value,"");
+  }
+} else assert.equal($("study").hidden,true);
 if(suites[0].cases.some(c=>c.id==="v002") && bundledRules(suites[0])){
   // The disputed price is the first failure of the ID-only rule.
   assert.match($("case").textContent,/^v002/);

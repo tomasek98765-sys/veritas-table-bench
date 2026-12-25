@@ -15,6 +15,12 @@ JSON.parse($("scopeData").getAttribute("data-languages") || "[]").forEach((index
 });
 const copy = {
   cs: {
+    study:{title:"Co jednoduchá kontrola přehlédne",heading:"Kdy skutečné číslo nestačí",
+      filterCited:"Chyba přes shodu s řádkem",filterDecision:"Chyba při správném rozhodnutí",
+      cited:"Číslo i jednotka sedí s citovaným řádkem, odpověď je chybná",
+      decision:"Správné rozhodnutí, chyba v údajích nebo citacích",
+      same:"Dvojice se stejnou chybou v obou jazycích",
+      help:"Vyber počet a prohlédni si důkazy. První dvě čísla počítají otázky, poslední dvojice. Výběry se mohou překrývat."},
     ui: {
       heading:"Ověření odpovědí", helpLabel:"Metodika", printLabel:"Tisk",
       questionsTitle:"Otázky", onlyCs:"Česky", onlyEn:"Anglicky",
@@ -101,6 +107,12 @@ const copy = {
     match:(id,label) => `ID ${id} a název „${label}“ ukazují na stejný řádek.`
   },
   en: {
+    study:{title:"Failures a simple check would miss",heading:"When a real number is wrong",
+      filterCited:"Failed despite matching a cited value",filterDecision:"Failed despite a correct decision",
+      cited:"Number and unit match a cited row, yet the answer fails",
+      decision:"Correct decision with faulty details or citations",
+      same:"Pairs with the same error in both languages",
+      help:"Select a count to inspect the evidence. The first two counts are questions, the last is pairs. These groups can overlap."},
     ui: {
       heading:"Answer verification", helpLabel:"Method", printLabel:"Print",
       questionsTitle:"Questions", onlyCs:"Czech", onlyEn:"English",
@@ -272,12 +284,20 @@ function indexSuite() {
 function calculate() {
   const counts = Array(12).fill(0);
   const matches = new Map();
+  const weak = {"cited-value":new Set(),"right-decision":new Set()};
   const flags = new Uint16Array(cases.length);
   const cells = new Uint8Array(cases.length);
   let added = 0, resolved = 0;
   cases.forEach((c,i) => {
     const item = run.items[c.id];
     const pred = item.prediction;
+    if (!item.passed) {
+      if (pred.status===c.gold.status) weak["right-decision"].add(c);
+      if (pred.status==="answer" && pred.citations.some(id=>{
+        const row=tables.get(c.doc).ids.get(id);
+        return row && VeritasScore.amountKey(row)===VeritasScore.amountKey(pred);
+      })) weak["cited-value"].add(c);
+    }
     if (alternatives.has(c) && !item.passed && pred.status==="answer" &&
         pred.citations.length===1 && pred.citations[0]===c.query.id) {
       const refs = alternatives.get(c).get(VeritasScore.amountKey(pred));
@@ -292,7 +312,36 @@ function calculate() {
   });
   const previous = run===base ? null : VeritasLanguages.analyze(cases,base,aligned,false).changed;
   const bilingual = VeritasLanguages.analyze(cases,run,aligned,true,previous);
-  metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual};
+  metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual,weak};
+}
+
+function studyChecks(issue) {
+  $("study").hidden=!data.study;
+  if (!data.study) return;
+  const w=t.study;
+  $("studyTitle").textContent=w.title;
+  $("studyRun").textContent=runName(run);
+  $("studyHelp").textContent=w.help;
+  const options=[
+    ["cited-value",w.cited,metrics.weak["cited-value"].size],
+    ["right-decision",w.decision,metrics.weak["right-decision"].size],
+    ["cs-en-same_failed",w.same,metrics.bilingual.counts.same_failed]
+  ];
+  setContent("studyChecks",...options.map(([id,title,count])=>{
+    const button=el("button");
+    button.append(el("b","",String(count)),el("span","",title));
+    button.disabled=!count;
+    button.setAttribute("aria-pressed",issue===id);
+    button.onclick=()=>{
+      if (issue===id) { reset(); $("detail").focus(); return; }
+      const preferred=data.study.examples?.[runs.indexOf(run)]?.[id]?.[lang];
+      current=cases.find(c=>c.id===preferred && matchesIssue(c,id)) ||
+        cases.find(c=>c.lang===lang && matchesIssue(c,id));
+      reset(null,0,id);
+      $("detail").focus();
+    };
+    return button;
+  }));
 }
 
 function languageReview() {
@@ -325,6 +374,7 @@ function languageReview() {
 }
 
 function matchesIssue(c,issue) {
+  if (issue==="cited-value" || issue==="right-decision") return metrics.weak[issue].has(c);
   if (issue==="other-doc") return metrics.matches.has(c);
   if (!issue.startsWith("cs-en-")) return run.items[c.id].errors.includes(issue);
   const match=metrics.bilingual.byCase.get(c);
@@ -471,6 +521,8 @@ function measure(i, n, total) {
 
 function setup() {
   const track = t.track[data.track] || "";
+  $("heading").textContent=data.study ? t.study.heading : t.ui.heading;
+  document.title=$("heading").textContent+" · Veritas Table Bench";
   const fmt = new Intl.NumberFormat(lang,{style:"percent",maximumFractionDigits:1});
   $("version").textContent = data.version ? "v" + data.version : "";
   $("subtitle").textContent = label(data,"note") ||
@@ -511,6 +563,7 @@ function setup() {
   $("docFilter").hidden = tables.size===1;
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
+  issues.push(["cited-value",t.study.filterCited],["right-decision",t.study.filterDecision]);
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
   if (aligned[0].length) {
     const {groups,reasons,transitions}=t.aligned;
@@ -562,6 +615,7 @@ function filter() {
   const query = searchable($("search").value);
   const target = $("questionLang").value;
   const doc = $("docFilter").value, issue = $("issueFilter").value;
+  studyChecks(issue);
   $("slice").hidden = slice===null;
   if (slice!==null) {
     $("slice").textContent = cellName(slice);
