@@ -17,6 +17,8 @@ To check the existing study, run **python -BS -m tools.reproduce_study --rerun -
 
 Check the counts a second way with **python -IBS tools/audit_study.py**. The [standalone checker](docs/audit.md) must remain usable with the four data folders and the Python standard library alone. It does not import the package. The [comparison exercise](docs/study-checks.md) checks two readers on the same prompts and separates failures by request and by query.
 
+For a prospective comparison, [record the plan](docs/plans.md) before collecting answers. Retain the digest and evaluator commit separately. Explain how a reviewer can recover them. Keep public replays separate from any newly held-out task.
+
 ## Run the checks
 
 From the repository root, use Python 3.10 or later. The core tests need only

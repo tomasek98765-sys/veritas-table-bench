@@ -9,7 +9,8 @@ from pathlib import Path
 
 from . import __version__
 from .data import key
-from .protocol import PROTOCOL, Study, _footprint, check_separation, digest, encoded, object_from, read_file, suites
+from .protocol import (PROTOCOL, Study, check_separation, digest, encoded, object_from,
+                       read_file, row_and_query_identities, suites)
 from .submission import Submission, check_conditions, validate_system
 
 SCHEMA = "veritas-study-plan-v1"
@@ -40,13 +41,17 @@ def _check_depots(study: Study) -> None:
     if digest(data) != DEPOTS_INDEX:
         raise ValueError("different archived Depots lookup index")
     known = {(r["id"], key(r["label"])) for r in csv.DictReader(data.decode().splitlines())}
-    if known & _footprint(study.collection)["row or query identity"]:
+    if known & row_and_query_identities(study.collection):
         raise ValueError("the unseen task reuses an archived Depots row or query identity")
 
 
 def create(study: Study, systems: list[dict], development: list[str], required: int | None) -> dict:
     if type(systems) is not list or not systems:
         raise ValueError("a study plan needs at least one reader")
+    if required is not None:
+        from .wordings import group_requests
+
+        group_requests(study, required)
     readers = [_spec(system) for system in systems]
     check_conditions(readers, require_known=True)
     if len({encoded(system) for system in readers}) != len(readers):

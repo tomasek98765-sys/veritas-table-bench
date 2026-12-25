@@ -39,6 +39,10 @@ The original Depots sample is now public. Choose `public` for repeat tests and `
 
 For a new test, record the study plan, reader revision and settings before collecting results. Store the new trusted suite separately. Use `study prepare --suite PATH --disjoint-from all --out runs/new` to reject exact reuse of questions or (ID, full label) combinations from the four development suites. Repeat `--disjoint-from` for other known sets. This cannot check training history, near duplicates or authorship. Record the digests before inference.
 
+## Record the intended comparison
+
+Use [study plan](plans.md) to record the task, answer key fingerprint, exact settings and baseline before the first reply. Store the digest separately with the source revision. Supply both **--plan** and **--plan-sha256** to **study check** and **study score**. Keep the plan outside the reader packet and the two-file submission. A reviewer can use an independently retained plan to verify the comparison.
+
 ## Run once per question
 
 1. Decode each JSON line as UTF-8. The only message to the reader is the verbatim **prompt** string, including the final newline. Send one prompt per fresh context. Do not add examples, system or developer instructions, model tools, web access, structured-output enforcement or information from earlier requests. Check that the interface supports these conditions first.

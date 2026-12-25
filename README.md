@@ -57,6 +57,10 @@ python -IBS tools/audit_study.py --case 0035
 
 To track changes in a reader, [compare the same requests in CI](docs/study-checks.md). Even with fewer unsupported replies overall, the tree introduced an unsupported number on 77 prompts and affected 70 previously unaffected queries. Downloadable task packets contain no answer keys. The reviewer CSVs expose the intended selectors and must stay with the evaluator.
 
+## Set up a comparison before the first reply
+
+[Try the offline study plan](docs/plans.md) with two lookup rules. Save the plan fingerprint separately before running them. It covers the prompts, hidden references, reader order, settings and evaluator version. The rules score 162 and 213 out of 500, yet the second loses **50** previous passes. The guide shows how to inspect these changes and repeat the process with a new evaluation set.
+
 ## A price can be genuine and still be wrong
 
 Consider the question **“What does A12 Plus cost?”**

@@ -60,16 +60,19 @@ def suites(name: str) -> dict[str, Suite]:
             for slug in names}
 
 
-def _footprint(collection: dict[str, Suite]) -> dict[str, set]:
-    questions, selectors, identities = set(), set(), set()
+def row_and_query_identities(collection: dict[str, Suite]) -> set[tuple[str, str]]:
+    """An absent selector in one set may appear as an actual row in another."""
+    identities = set()
     for suite in collection.values():
-        for q in suite.questions:
-            questions.add(key(q["question"]))
-            selectors.add((q["query"]["id"], key(q["query"]["label"])))
+        identities.update((q["query"]["id"], key(q["query"]["label"])) for q in suite.questions)
         for rows in suite.documents.values():
             identities.update((r["id"], key(r["label"])) for r in rows)
-    # A previous absent selector may have become a row, or vice versa.
-    return {"question text": questions, "row or query identity": selectors | identities}
+    return identities
+
+
+def _footprint(collection: dict[str, Suite]) -> dict[str, set]:
+    questions = {key(q["question"]) for suite in collection.values() for q in suite.questions}
+    return {"question text": questions, "row or query identity": row_and_query_identities(collection)}
 
 
 def check_separation(target: dict[str, Suite], development: dict[str, Suite]) -> None:

@@ -1,5 +1,10 @@
 # Change log
 
+## 0.3.0.dev17 · Development preview
+
+- [Plan a comparison](docs/plans.md) before collecting answers. Match the exact task, hidden references, reader order, known settings, required wording coverage and evaluator version. Supply a previously recorded plan digest to check the result against it.
+- Planned unseen studies check for exact overlap with the public development suites and archived Depots row and query identities. The check cannot verify training exposure or authorship. Existing studies remain reproducible and dev16 reports remain readable.
+
 ## 0.3.0.dev16 · Development preview
 
 - [Inspect both studies from plain text and CSV](docs/audit.md) using the standalone checker. Rebuild request hashes and scores from 144 table rows and the archived first replies. The packaging process runs this second calculation before building the offline pages.

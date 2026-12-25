@@ -147,6 +147,28 @@ class PlanTests(unittest.TestCase):
 
 
 class SeparationTests(RepeatedFixture, unittest.TestCase):
+    def test_identical_prompts_cannot_hide_a_changed_answer_or_selector(self):
+        folder = self.root / "approved"
+        folder.mkdir()
+        pin = study_plan.write(folder, study_plan.create(self.study, [self.run.system], [], None))
+        for field in ("selector", "answer"):
+            with self.subTest(field=field):
+                data = deepcopy(self.study.collection)
+                if field == "selector":
+                    data["custom"].questions[0]["query"]["label"] += " altered"
+                else:
+                    answer = next(g for g in data["custom"].gold if g["status"] == "answer")
+                    answer["value"] = "5.00"
+                changed = Study.create(data)
+                self.assertEqual(self.study.packet.sha256, changed.packet.sha256)
+                self.assertNotEqual(self.study.references_sha256, changed.references_sha256)
+                with self.assertRaisesRegex(ValueError, "plan differs"):
+                    study_plan.verify(folder / "plan.json", pin, changed, [], None, [self.run])
+
+    def test_declared_coverage_is_checked_when_creating_a_plan(self):
+        with self.assertRaisesRegex(ValueError, "expected exactly 3 wordings"):
+            study_plan.create(self.study, [self.run.system], [], 3)
+
     def test_new_study_checks_public_data_and_requires_the_same_coverage(self):
         self.run.system["exposure"] = "unseen"
         plan = study_plan.create(self.study, [self.run.system], [], 2)

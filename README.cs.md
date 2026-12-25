@@ -67,6 +67,26 @@ Nejdřív znovu spočítá výsledky obou měření. Potom vypíše tabulku, vš
 
 [Ukázka pro automatické testy](docs/study-checks.md) odhalí nové chyby i při zlepšení celkového výsledku. U rozhodovacího stromu přibylo 77 nepodložených odpovědí na konkrétní formulace a 70 nově dotčených dotazů. Tyto počty se překrývají. Program je vypíše zvlášť do **junit.xml** a **changes.json**.
 
+## Zaznamenej plán před první odpovědí
+
+Před porovnáním ulož zadání, pořadí systémů a jejich nastavení. Následující příklad používá dvě jednoduchá pravidla nad 500 veřejnými otázkami. Vše běží místně.
+
+~~~sh
+python -BS -m veritas study prepare --out runs/input500
+python -BS -m veritas study plan --packet runs/input500 --example id --example both --out runs/plan
+~~~
+
+Otevři **runs/plan/PLAN.md**. Ulož si zvlášť 64 znaků z řádku **Plan SHA-256** a dosaď je místo **ULOZENY_OTISK** v obou příkazech níže. Při kontrole se musí shodovat i skryté řešení.
+
+~~~sh
+python -BS -m veritas study check --packet runs/input500 --plan runs/plan/plan.json --plan-sha256 ULOZENY_OTISK
+python -BS -m veritas study example --packet runs/input500 --method id --out runs/id
+python -BS -m veritas study example --packet runs/input500 --method both --out runs/both
+python -BS -m veritas study score --packet runs/input500 --plan runs/plan/plan.json --plan-sha256 ULOZENY_OTISK --run runs/id --run runs/both --changes --out runs/compared
+~~~
+
+V **runs/compared/SUMMARY.md** najdeš 162 a 213 správných odpovědí. V **changes.json** uvidíš 101 oprav i 50 zhoršení. [Podrobný postup](docs/plans.md) vysvětluje, jak zapojit vlastní modely a oddělit vývojová data. Samotný otisk nedokazuje, kdy plán vznikl ani zda model úlohy znal.
+
 ## Jak navázat po přerušení
 
 Při práci s jednotlivými soubory rozděl zadání příkazem **study split**. V následujícím cvičení místní pravidlo zodpoví prvních sedm otázek z dvaceti. Příkaz **study progress** vypíše 13 chybějících odpovědí a záměrně vrátí kód 1. Spouštěj proto jednotlivé řádky postupně z kořenové složky projektu.
