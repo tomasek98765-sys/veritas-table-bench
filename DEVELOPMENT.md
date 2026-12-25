@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc6
+
+The [Czech pilot](docs/territories.md) uses 16 rows from two Czech Statistical Office publications. We checked the projected totals, ages, codes and names against the two page images and their text layers. A second implementation rebuilt the 80 prompts and answer keys from the selected data. It agreed on all 160 first-attempt verdicts. Repeated inference with the two archived classifiers matched every original response byte for byte. Neither a generative model nor a paid service was used for these measurements.
+
+On Linux, CPython 3.12.14 passed 420 tests, retaining all 396 tests from rc5. Without site packages, CPython 3.12.14 and 3.13.5 each passed 395 tests and skipped 25 optional checks. Both produced the same portable HTML. Restoring rc5 preserved all four scores and all twelve original prediction files. An extracted Python source archive passed 95 targeted tests and reproduced all four studies. We ran the five example commands in each language of the pilot guide.
+
+We checked all 7,204 records in the five task ZIPs against the corresponding downloads inside the portable HTML. They contain 6,340 distinct prompts and 5,860 different question texts. The 864 Depots prompts occur in the wording study too. The Czech pilot page contained the same 640 row instances, reader inputs and first responses as the checked data. The XML report recorded all 60 reader errors and the separate check detected an altered XML fixture. Node exercised all four table views and translation round trips in both interface languages. These simulated checks leave device layout, browser download clicks, public availability and hosted CI unverified.
+
 ## 0.3.0rc5
 
 The [six-table study](docs/tables.md) kept both fitted classifiers and their decoder fixed. The original plan and first attempts were recorded with rc4. The independent standard-library calculation recovered all 576 requests from CSV. Repeating both readers on the now public data reproduced all 1,152 raw replies. The public plan example gave the same case verdicts. Versions and exposure declarations distinguish this replay from the original experiment.
