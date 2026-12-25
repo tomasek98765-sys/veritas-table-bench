@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.prices import FORMAT, PRICES
+from tools.prices import FORMAT, PRICES, orders
 from veritas.cli import main
 from veritas.data import load_suite, read_jsonl, write_jsonl
 from veritas.datasets import BUILTINS, create_suite, resolve_suite
@@ -220,7 +220,8 @@ class PromptTests(unittest.TestCase):
         create_suite(PRICES, self.root, "both", csv_format=FORMAT)
         inputs = []
         expected = []
-        for folder in [resolve_suite(name) for name in BUILTINS] + [self.root]:
+        orders(self.root / "orders")
+        for folder in [resolve_suite(name) for name in BUILTINS] + [self.root, self.root / "orders/suite"]:
             suite = load_suite(folder)
             for track in ("text", "structured"):
                 for lang, limit in (("cs", 8), ("en", 3)):

@@ -11,6 +11,7 @@ Use Python 3.10 or later. Run the module from the repository root or install wit
 | export | Make a reader packet with TASK.txt, documents and questions |
 | progress | Validate partial batch responses using just the exported question files |
 | read | Run an offline lookup rule on a batched reader packet without the answer key |
+| collect | Sort loose JSONL replies into the original batches, preserving previous answers |
 | retry | Prepare a new packet containing only unanswered questions |
 | merge | Restore the original batch layout using the old replies and one retry |
 | demo | Compare a code lookup with a rule that also matches the label |
@@ -39,6 +40,42 @@ python -m veritas export --suite runs/my-suite --out runs/my-packet
 The generator creates three questions per row for **--lang cs** or **--lang en** (default). The first is answerable. The second mixes selectors from adjacent rows. The third uses an absent ID or label. Their display order is deterministic. IDs incorporate the table contents, language and prompts so that a prediction file from a different generated suite is rejected. Use **--lang both** to interleave the two languages with distinct pair IDs, giving six cases per row. The original table labels stay in their source language. Use these templates for regression tests. The missing terms are artificial. Review tasks where a code or label is itself a common word.
 
 The full suite includes gold.jsonl and selector annotations. Give your reader only the exported directory. The CSV or PDF inside still contains the original data. Use files you have permission to share.
+
+### Write your own questions
+
+Use **build --cases FILE** to replace the automatic generator with your own wording. Use only material you can share with your intended readers. The separate recipe is UTF-8 CSV with a comma, semicolon or tab separator. Keep the following header in this order. The separator is detected from the header independently of **--delimiter** for the source tables.
+
+~~~csv
+table;lang;question;id;label;change_id;change_label
+1;cs;Škrtám C19. Kolik v lednu stojí tarif „{label}“ s kódem {id}?;A12;Start;B07;
+1;en;What did {id} cost in January under the name “{label}”?;A12;Start;;Plus
+1;cs;Kolik v lednu stojí {id} s úplným názvem „{label}“?;C19;Start Mini Plus;;
+~~~
+
+| Field | How to fill it |
+| --- | --- |
+| table | Position of the source file in the command, starting at 1. Include at least one recipe row for every source. |
+| lang | cs or en, independently for each row. Omit the command-line --lang option. |
+| question | Use {id} and {label} once each, separated from surrounding words. No other braces. Include any withdrawn terms literally. |
+| id, label | The active terms. ID is case-sensitive. Label matching ignores case and repeated spaces. |
+| change_id, change_label | For a pair, fill just one of these. For an unknown case, leave both empty. |
+
+For a pair, the original terms must select the same row. The changed term must select a different row in the same table. The first example yields a supported January price of 490 Kč and a conflict requiring A12 and B07. An unknown case must have at least one absent term. Negative cases may use an absent ID, an absent label or both. Duplicating the same question within a document is an error.
+
+The [complete example](../examples/objednavky.csv) contains Czech and English versions of 30 questions about two fictional price lists. To prepare individual prompts and test both input tracks, run these commands from the source checkout.
+
+~~~sh
+python -m veritas build --table examples/ceny-leden.csv --table examples/ceny-unor.csv --columns Kód Název Cena Měna --decimal-comma --delimiter semicolon --cases examples/objednavky.csv --out runs/orders-suite
+python -m veritas check --suite runs/orders-suite
+python -m veritas demo --suite runs/orders-suite --out runs/orders-text
+python -m veritas demo --suite runs/orders-suite --track structured --out runs/orders-structured
+python -m veritas export --suite runs/orders-suite --prompts cs --batch-size 1 --out runs/orders-tasks
+python -m veritas check --suite runs/orders-suite --packet runs/orders-tasks --prompts cs --batch-size 1
+~~~
+
+Review **case-map.jsonl** in the suite directory to match each recipe row to its case IDs and statuses. The header counts as row 1. Case order is independent of recipe order. Reordering source documents changes their assigned numbers. The checker verifies terms, cells, citations and pair construction. A person still needs to check whether the intended terms are unambiguous in the actual language and whether the two translations mean the same thing. Do that review before running a reader.
+
+Share only the exported task. Keep the map, recipe, reports and suite private when evaluating a reader. Use **restore --suite runs/orders-suite** to reopen a saved report for custom wording, or reopen it in a browser report that already contains this suite. The generic CSV generator cannot reconstruct the author's intent.
 
 ### Several documents
 

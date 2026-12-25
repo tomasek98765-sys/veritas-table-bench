@@ -75,7 +75,7 @@ def check_for_generation(rows: list[dict], origin: str) -> None:
 
 
 def import_documents(tables: list[Path], *, sheet: str | None,
-                     csv_format: CsvFormat) -> dict[str, list[dict]]:
+                     csv_format: CsvFormat, automatic: bool = True) -> dict[str, list[dict]]:
     """Read each source once, assigning portable document names in input order."""
     if not tables:
         raise ValueError("select at least one table")
@@ -95,6 +95,7 @@ def import_documents(tables: list[Path], *, sheet: str | None,
             rows = read_workbook(path, sheet=sheet)
         else:
             rows = csv_format.read(path)
-        check_for_generation(rows, str(path))
+        if automatic:
+            check_for_generation(rows, str(path))
         documents[doc] = rows
     return documents

@@ -78,6 +78,18 @@ Volba **--columns** vybírá přesné názvy čtyř sloupců v pořadí kód, n�
 
 První soubor dostane označení **table-01**, druhý **table-02**. Každá otázka se hodnotí pouze proti určené tabulce. Podrobnosti o shodách najdeš v **scope.json**. Pro sdílení pouhých počtů přidej **--summary-only**. [Podrobný postup](docs/usage.md#several-documents)
 
+## Piš otázky vlastními slovy
+
+V [ukázce objednávek](examples/objednavky.csv) je třeba věta „Škrtám C19. Kolik v lednu stojí tarif „{label}“ s kódem {id}?“. Doplň kód **A12** a název **Start**. Pro druhou otázku změň jen kód na **B07**. První odpověď má být **490 Kč** s citací A12. Druhá musí upozornit na rozpor mezi B07 a A12. Vyřazený C19 do citací nepatří.
+
+~~~sh
+python -m tools.replay --with-orders --out runs/objednavky
+~~~
+
+V **runs/objednavky/START.html** zvol **Opravy objednávek**. Pravidlo čtoucí jen kód projde ve 26 ze 60 případů. Když kontroluje i název, projde ve 38 případech. Všech 26 rizikových odpovědí zmizí, ale šest dříve správných odpovědí se zhorší. Podívej se na filtr **Zhoršení**. Jde o dvě místní pravidla nad fiktivními daty.
+
+Vlastní soubor s otázkami zadej pomocí **build --cases**. Každý řádek popisuje jednu dvojici nebo dotaz s chybějícím údajem. Jazyk zvol pro každý řádek zvlášť. Správné hodnoty, jednotky i citace se načtou z tabulek. Před testem zkontroluj smysl otázek i vygenerovaný klíč podle **case-map.jsonl**. [Popis sloupců a příkazy](docs/usage.md#write-your-own-questions)
+
 ## Vyzkoušej češtinu i angličtinu
 
 V ukázce s odjezdy vlaků si můžeš prohlédnout **1 200 otázek nad 200 fiktivními záznamy**. Jednoduchá pravidla ukazují, co se stane, když se kód a název rozcházejí. Původních 500 otázek zůstává samostatnou sadou pro srovnání.

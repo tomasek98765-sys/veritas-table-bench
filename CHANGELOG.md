@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev9 · Development preview
+
+- Write custom Czech and English questions for CSV and Excel sources with `build --cases`. Derive minimal pairs, missing-term cases and exact evidence from the source cells. Check references and preserve a private mapping from recipe rows to case IDs.
+- Add `tools.replay --with-orders`, a separate exercise with 60 questions about two fictional price lists. No historical cases or recorded responses changed.
+- Check the custom exercise from an installed wheel, test one-question prompts and require the original suite when restoring authored wording. Continue reading dev8 reports.
+
 ## 0.3.0.dev8 · Development preview
 
 - Prepare Czech or English chat prompts for text and structured CSV tasks. Each prompt includes one full table. Bound both the question count and UTF-8 bytes. Verify all prompt files against the suite with `check --packet`.

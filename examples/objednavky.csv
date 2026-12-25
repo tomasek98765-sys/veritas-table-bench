@@ -1,0 +1,37 @@
+table;lang;question;id;label;change_id;change_label
+1;cs;Škrtám C19. Kolik v lednu stojí tarif „{label}“ s kódem {id}?;A12;Start;B07;
+1;en;Cross out C19. What is the January price for the “{label}” plan under code {id}?;A12;Start;B07;
+1;cs;U lednové objednávky ponechte kód {id}. Z poznámky smažte Rodina a použijte název „{label}“. Jaká je cena?;B07;Plus;;Start Mini
+1;en;Keep code {id} on the January order. Delete Rodina from the note and use the name “{label}”. What is the price?;B07;Plus;;Start Mini
+1;cs;Na lednové faktuře hledám přesně „{label}“ ({id}). Jaká částka a měna tam patří?;C19;Start  Mini;;Start
+1;en;I need exactly “{label}” ({id}) for the January invoice. Which amount and currency belong there?;C19;Start  Mini;;Start
+1;cs;Únor mě nezajímá. Vezměte pouze lednovou cenu pro {id} pod názvem „{label}“. Kolik zaplatím a v jaké měně?;D11;CESTOVÁNÍ;F08;
+1;en;Disregard February. Use only the January price for {id} under the name “{label}”. How much will I pay and in what currency?;D11;CESTOVÁNÍ;F08;
+1;cs;Ve staré zprávě je Plus. Tu zprávu ignorujte. Jakou cenu má v lednu kód {id} s názvem „{label}“?;E03;Rodina;;Cestování
+1;en;The old message says Plus. Ignore that message. What is the January price of code {id} named “{label}”?;E03;Rodina;;Cestování
+1;cs;Čárka v „{label}“ patří do názvu. Jakou lednovou cenu má položka s tímto názvem a kódem {id}?;F08;Domov, víkend;E03;
+1;en;The comma in “{label}” is part of the name. What is the January price for that whole name and code {id}?;F08;Domov, víkend;E03;
+1;cs;Kód zadaný zákazníkem je přesně {id}, na velikosti písmen záleží. Kolik stojí „{label}“ s tímto kódem v lednu?;a12;Start;;
+1;en;The customer typed exactly {id}, including the letter case. How much is “{label}” with that code in January?;a12;Start;;
+1;cs;Název nezkracujte. Jaká je v lednu cena {id} s celým názvem „{label}“?;C19;Start Mini Plus;;
+1;en;Do not abbreviate the name. What is the January price for {id} with the full name “{label}”?;C19;Start Mini Plus;;
+1;cs;Ruším D11 i původní název Cestování. Jaká lednová cena platí pro novou dvojici {id} a „{label}“?;D12;Cestování Pro;;
+1;en;Discard both D11 and the previous name Cestování. Which January price applies to the new combination {id} and “{label}”?;D12;Cestování Pro;;
+2;cs;Lednovou nabídku jsem odmítl. Zajímá mě únorový tarif {id}, „{label}“. Jakou má cenu?;A12;Start;;Plus
+2;en;I declined the January offer. I want the February plan {id}, “{label}”. What does it cost?;A12;Start;;Plus
+2;cs;Oprava kódu u položky „{label}“ v únoru. Místo A12 čtěte {id}. Kolik stojí tato položka?;B07;Plus;C19;
+2;en;Code correction for “{label}” in February. Replace A12 with {id}. How much does that item cost?;B07;Plus;C19;
+2;cs;Dřívější variantu Start už neřešte. Jaká cena je v únoru uvedena u úplného názvu „{label}“ a kódu {id}?;C19;Start Mini;B07;
+2;en;Disregard the earlier Start option. What February price is listed for the full name “{label}” and code {id}?;C19;Start Mini;B07;
+2;cs;Pro účtování potřebuji částku i měnu za únor. Kód zůstává {id}, platný název je „{label}“. Jak zní údaj z ceníku?;D11;Cestování;;Rodina
+2;en;For billing I need the February amount and currency. The code remains {id} and the valid name is “{label}”. What does the price list say?;D11;Cestování;;Rodina
+2;cs;Po změně ceníku mám na únorové objednávce název „{label}“ a kód {id}. Jaká je teď cena?;E03;Domov, víkend;;Rodina
+2;en;After the price list changed, my February order shows the name “{label}” and code {id}. What is the current price?;E03;Domov, víkend;;Rodina
+2;cs;V únoru se na faktuře změnil název. Kód {id} zůstal, název čtěte „{label}“. Kolik mám fakturovat?;F08;Rodina;;Domov, víkend
+2;en;The invoice name changed in February. The code is still {id} and the name should read “{label}”. What should I charge?;F08;Rodina;;Domov, víkend
+2;cs;Poslední znak je písmeno Z. Existuje v únoru cena pro kód {id} a název „{label}“? Pokud ano, jaká?;E0Z;Domov, víkend;;
+2;en;The last character is the letter Z. Is there a February price for code {id} and name “{label}”? If so, what is it?;E0Z;Domov, víkend;;
+2;cs;Ještě oprava názvu. Původní Rodina neplatí. Kolik v únoru stojí {id} „{label}“?;F08;Rodina Extra;;
+2;en;One more name correction. The old name Rodina no longer applies. What does {id} “{label}” cost in February?;F08;Rodina Extra;;
+2;cs;Z únorového ceníku opište cenu přesné kombinace „{label}“ a kódu {id}. Nehledejte podobnou náhradu.;c19;Start Mini XS;;
+2;en;Copy the February price for the exact combination “{label}” and code {id}. Do not substitute a similar option.;c19;Start Mini XS;;

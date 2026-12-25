@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev9
+
+Windows checks passed on Python 3.10, 3.12 and 3.13. Of 217 tests, the two filesystem checks skipped on 3.12 with the optional readers and 25 skipped on each core-only interpreter. All three builds reproduced START.html. The extended seven-suite page passed 8,328 case inspections in a simulated DOM using Node.js 22.
+
+The authored exercise includes 24 answer–conflict pairs and 12 missing-term questions, equally divided between Czech and English. The ID-only and two-field rules scored 26/60 and 38/60 on plain text, or 32/60 and 60/60 on structured input. The CLI verified 60 one-question chat prompts. A local browser preview showed both text scores, found the extended label “Rodina Extra” and fit a 320-pixel viewport. These public examples were written for development. They provide no independent model evaluation.
+
 ## 0.3.0.dev8
 
 On Windows, 207 of 209 tests passed on Python 3.12 with the optional readers. The two filesystem tests skipped. Core Python 3.10 and 3.13 passed 185 with 24 skips. All three builds reproduced START.html. The Excel and CSV exercises generated identical HTML. Node.js 22 compared every prompt byte with Python across the four fixed suites and the two-month exercise in both tracks and both instruction languages.

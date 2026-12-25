@@ -4,16 +4,18 @@ import argparse
 import json
 from pathlib import Path
 
-from veritas.baselines import Lookup
+from veritas.author import create_authored
+from veritas.baselines import Lookup, demo_runs
 from veritas.cli import _new_output
 from veritas.data import load_suite
 from veritas.datasets import create_suite
-from veritas.ingest import CsvFormat
+from veritas.ingest import CsvFormat, import_documents
 from veritas.report import build_report, summary_table, write_report
 from veritas.scope import diagnose
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 PRICES = (EXAMPLES / "ceny-leden.csv", EXAMPLES / "ceny-unor.csv")
+ORDERS = EXAMPLES / "objednavky.csv"
 FORMAT = CsvFormat(delimiter="semicolon", columns=("Kód", "Název", "Cena", "Měna"), decimal_comma=True)
 
 
@@ -40,6 +42,26 @@ def generate(folder: Path) -> dict:
         write_report(out, report)
         (out / "scope.json").write_text(json.dumps(diagnose(report), ensure_ascii=False, indent=2) + "\n",
                                         encoding="utf-8", newline="\n")
+    return report
+
+
+def orders(folder: Path) -> dict:
+    """Rehearse free-form bilingual orders with the two existing lookup policies."""
+    with _new_output(folder) as out:
+        suite_dir = out / "suite"
+        suite_dir.mkdir()
+        documents = import_documents(list(PRICES), sheet=None, csv_format=FORMAT, automatic=False)
+        create_authored(suite_dir, documents, ORDERS)
+        suite = load_suite(suite_dir)
+        report = build_report(suite, demo_runs(suite, "text"), track="text", demo=True)
+        report.update(
+            title="Opravy objednávek", title_en="Order corrections",
+            note="Dva ceníky a 30 dotazů v češtině i angličtině. Všímej si škrtů, změny měny a "
+                 "prohozených názvů. Obě pravidla čtou běžný text. Jde o samostatnou fiktivní ukázku.",
+            note_en="Two price lists and 30 requests in Czech and English. Look for corrections, a change "
+                    "of currency and swapped names. Both rules read plain text in this separate fictional exercise.",
+        )
+        write_report(out, report)
     return report
 
 

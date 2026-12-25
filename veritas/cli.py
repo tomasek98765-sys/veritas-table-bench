@@ -49,7 +49,10 @@ def _parser() -> argparse.ArgumentParser:
     csv_group.add_argument("--encoding", choices=ENCODINGS, default="utf-8")
     csv_group.add_argument("--decimal-comma", action="store_true",
                            help="read fractions with a comma, reject decimal points")
-    build.add_argument("--lang", choices=["en", "cs", "both"], default="en")
+    build.add_argument("--lang", choices=["en", "cs", "both"],
+                       help="automatic questions only, default en")
+    build.add_argument("--cases", type=Path,
+                       help="author questions from a separate UTF-8 CSV with one pair or unknown per row")
     build.add_argument("--out", type=Path, required=True, help="new suite directory")
     check_progress = commands.add_parser("progress", help="check for missing batch answers without grading")
     check_progress.add_argument("--packet", type=Path, required=True, help="root of a batched export")
@@ -279,8 +282,20 @@ def main(argv: list[str] | None = None) -> int:
                 csv_format = CsvFormat(delimiter=args.delimiter, encoding=args.encoding,
                                        decimal_comma=args.decimal_comma,
                                        columns=tuple(args.columns) if args.columns else None)
-                create_suite(args.table, folder, args.lang, sheet=args.sheet, csv_format=csv_format)
+                if args.cases is None:
+                    create_suite(args.table, folder, args.lang or "en", sheet=args.sheet, csv_format=csv_format)
+                else:
+                    from .author import create_authored
+                    from .ingest import import_documents
+
+                    if args.lang:
+                        raise ValueError("--cases supplies its own languages, omit --lang")
+                    documents = import_documents(args.table, sheet=args.sheet, csv_format=csv_format,
+                                                 automatic=False)
+                    create_authored(folder, documents, args.cases)
             print(f'Created suite. Use --suite "{args.out.resolve()}"')
+            if args.cases:
+                print("Review case-map.jsonl against the original wording before exporting.")
             return 0
         if args.command == "check" and args.packet is not None:
             from .packets import verify_export

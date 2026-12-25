@@ -59,6 +59,8 @@ def main():
                         help="include the separate 1,200-case synthetic departure exercise")
     parser.add_argument("--with-prices", action="store_true",
                         help="include a separate two-month Czech CSV exercise")
+    parser.add_argument("--with-orders", action="store_true",
+                        help="include a separate bilingual exercise with custom wording")
     args = parser.parse_args()
     try:
         with _new_output(args.out) as folder:
@@ -76,6 +78,13 @@ def main():
 
                 exercise = prices(folder / "prices")
                 print("Separate price exercise, generated questions and local rules only")
+                print(summary_table(exercise))
+                reports.append(exercise)
+            if args.with_orders:
+                from tools.prices import orders
+
+                exercise = orders(folder / "orders")
+                print("Separate bilingual order exercise, authored cases and local rules only")
                 print(summary_table(exercise))
                 reports.append(exercise)
             if args.with_trains:

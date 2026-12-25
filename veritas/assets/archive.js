@@ -62,6 +62,7 @@ const VeritasArchive = (() => {
 
   async function generated(saved,version) {
     requireValue(saved.source==="csv","original");
+    requireValue(!saved.cases.some(c=>c && typeof c.id==="string" && c.id.startsWith("w")),"original");
     const names=Object.keys(saved.documents).sort();
     requireValue(names.length>0 && names.length<=20,"original");
     const langs=new Set(saved.cases.map(c=>c && c.lang));

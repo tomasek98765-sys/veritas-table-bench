@@ -133,6 +133,12 @@ Start Mini costs 349.50 Kč in January and 329.50 Kč in February. Both tables u
 
 Repeat **--table** to build a multi-document suite. Map exact CSV header names with **--columns**, choose a delimiter and enable decimal commas where needed. Use **--scope** with demo, score or compare to write a separate diagnostic. See the [two-file example and matching rules](docs/usage.md#several-documents). Include both exercises in one report with **python -m tools.replay --with-prices --with-trains --out runs/all-examples**.
 
+### Write your own questions
+
+Use **build --cases** to write realistic questions, including corrections and distractions. For each pair, provide one sentence with **{id}** and **{label}**, the active terms and one replacement. Veritas generates both questions, derives evidence from the table and checks the pair. You can also specify a case with missing terms. See the [recipe and commands](docs/usage.md#write-your-own-questions).
+
+Try **python -m tools.replay --with-orders --out runs/orders** and open the resulting START.html. In **Order corrections**, the two-field rule removes all 26 unsafe answers but loses six passes. It scores 38/60 on plain text and 60/60 when given the active terms. The [wording](examples/objednavky.csv) is public and the two rules are deterministic. This separate exercise has no model results.
+
 ### Try a larger example
 
 Run **python -m tools.scale_demo --out runs/trains** to generate 1,200 questions about fictional departures. Open **runs/trains/report.html** and search for **S01-01-1**. The second platform uses a similar name and the opposite sign. Try the same exercise through Excel with **python -m tools.scale_demo --xlsx --out runs/trains-xlsx** after installing the extra. This exercise runs two local rules and stays separate from the 500 recorded cases. To view all five panels together, run **python -m tools.replay --with-trains --out runs/showcase** and open **runs/showcase/START.html**.
