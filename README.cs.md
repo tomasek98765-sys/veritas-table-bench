@@ -20,7 +20,7 @@ Otevři **runs/demo/Veritas.html**. Příkaz spusť v kořenové složce projekt
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Veřejná verze dev10 obsahuje původní otázky a dvojjazyčnou ukázku. Měření popsaná níže najdeš v novějším kandidátovi na vydání. [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally).
+Veřejná verze dev10 obsahuje původní otázky a dvojjazyčnou ukázku. Měření popsaná níže najdeš v novějším kandidátovi na vydání. [Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally)
 
 ## Správné číslo ze zrušeného požadavku
 

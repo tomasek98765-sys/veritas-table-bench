@@ -1,0 +1,210 @@
+"""Check local Veritas release files without opening HTML, importing a wheel or extracting ZIPs."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+from hashlib import sha256
+from html.parser import HTMLParser
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import re
+import zlib
+from zipfile import BadZipFile, ZipFile
+
+PACKETS = {
+    "Public-500": "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5",
+    "Depots-864": "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586",
+    "Wordings-5184": "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552",
+}
+VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
+MAX_BYTES = 64 * 1024 * 1024
+TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
+STARTER_ONLY = {"0.3.0.dev10", "0.3.0.dev11", "0.3.0.dev12"}
+NO_PORTABLE_PAGE = STARTER_ONLY | {"0.3.0.dev13"}
+
+
+def task_names(version: str) -> set[str]:
+    if version in STARTER_ONLY:
+        return set()
+    if version in ("0.3.0.dev13", "0.3.0.dev14"):
+        return {"Public-500", "Depots-864"}
+    return set(PACKETS)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path: Path, limit=MAX_BYTES) -> bytes:
+    require(not path.is_symlink() and path.is_file(), f"expected a regular file: {path.name}")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, f"unexpected file size: {path.name}")
+    return data
+
+
+def contents(blob: bytes, prefix="") -> dict[str, bytes]:
+    """Validate CRCs and keep bounded, uniquely named files in memory."""
+    result = {}
+    with ZipFile(BytesIO(blob)) as z:
+        entries = z.infolist()
+        require(len(entries) <= 4096 and sum(e.file_size for e in entries) <= MAX_BYTES,
+                "unexpected archive size")
+        for item in entries:
+            name = item.filename.removeprefix(prefix)
+            require(item.filename.startswith(prefix) and name not in result and "\\" not in name
+                    and not {".", "..", ""}.intersection(name.split("/")),
+                    "unexpected or repeated archive path")
+            result[name] = z.read(item)
+    return result
+
+
+class Downloads(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.packets = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a" or "download" not in dict(attrs):
+            return
+        link = dict(attrs)
+        name = link["download"]
+        data = link.get("href") or ""
+        label = "data:application/zip;base64,"
+        require(name not in self.packets and data.startswith(label), "invalid embedded download")
+        self.packets[name] = base64.b64decode(data[len(label):], validate=True)
+
+
+def check_packets(version: str, html: bytes | None, source: dict[str, bytes] | None) -> None:
+    tasks = task_names(version)
+    expected = {f"{key}.zip" for key in tasks}
+    packets = {}
+    if source is not None:
+        packets = {n.removeprefix("reader-tasks/"): b for n, b in source.items() if n.startswith("reader-tasks/")}
+        require(set(packets) == expected, f"unexpected reader tasks for {version}")
+    if html is not None:
+        links = Downloads()
+        links.feed(html.decode("utf-8"))
+        links.close()
+        require(set(links.packets) == expected, f"unexpected embedded downloads for {version}")
+        require(source is None or links.packets == packets, "embedded and packaged tasks differ")
+        packets = links.packets
+    for task in sorted(tasks):
+        fingerprint = PACKETS[task]
+        name = task + ".zip"
+        files = contents(packets[name], task + "/")
+        require(set(files) == {"TASK.txt", "packet.json", "requests.jsonl"}, f"{name} has unexpected files")
+        requests = files["requests.jsonl"]
+        count = int(task.split("-")[1])
+        require(sha256(requests).hexdigest() == fingerprint and requests.count(b"\n") == count,
+                f"{name} differs from the published requests")
+        meta = {"count": count, "protocol": "veritas-single-turn-v1", "requests_sha256": fingerprint}
+        require(files["packet.json"] == json.dumps(meta, sort_keys=True, separators=(",", ":")).encode() + b"\n",
+                f"invalid {name} metadata")
+        require(sha256(files["TASK.txt"]).hexdigest() == TASK_SHA256, f"unexpected instructions in {name}")
+
+
+def check_wheel(blob: bytes, version: str, source: dict[str, bytes] | None) -> None:
+    files = contents(blob)
+    info = f"veritas_table_bench-{version}.dist-info/"
+    record = info + "RECORD"
+    require(record in files and "veritas/__init__.py" in files, "wheel is missing its package or RECORD")
+    require(f'__version__ = "{version}"'.encode() in files["veritas/__init__.py"].splitlines()
+            and f"Version: {version}".encode() in files.get(info + "METADATA", b"").splitlines(),
+            "wheel has a different version")
+    actual = sorted(csv.reader(StringIO(files[record].decode("utf-8"), newline="")))
+    expected = [[record, "", ""]]
+    for name, data in files.items():
+        require(name.startswith(("veritas/", info)), "unexpected file in wheel")
+        if name != record:
+            checksum = base64.urlsafe_b64encode(sha256(data).digest()).decode().rstrip("=")
+            expected.append([name, "sha256=" + checksum, str(len(data))])
+    require(actual == sorted(expected), "wheel RECORD, file sizes or hashes differ")
+    if source is not None:
+        modules = {name: body for name, body in source.items() if name.startswith("veritas/")}
+        for name, body in source.items():
+            if name.startswith(("benchmark/", "challenge/", "reference/", "stress/")) and name != "challenge/SHA256SUMS":
+                modules["veritas/_suites/" + name] = body
+        require(modules == {n: b for n, b in files.items() if n.startswith("veritas/")},
+                "wheel code or datasets differ from the source ZIP")
+
+
+def verify(folder: Path, *, only: str | None = None, expected: str | None = None,
+           commit: str | None = None) -> dict:
+    manifest = read(folder / "SHA256SUMS", 4096)
+    fingerprint = sha256(manifest).hexdigest()
+    require(expected is None or fingerprint == expected, "SHA256SUMS differs from the saved digest")
+    rows = [line.split() for line in manifest.decode("ascii").splitlines()]
+    require(len(rows) in (2, 3) and all(len(r) == 2 and re.fullmatch("[0-9a-f]{64}", r[0]) for r in rows),
+            "expected SHA-256 records for one versioned Veritas release")
+    sums = {name: value for value, name in rows}
+    require(len(sums) == len(rows), "repeated file in SHA256SUMS")
+    versions = [m[1] for n in sums if (m := re.fullmatch(fr"Veritas-({VERSION})\.zip", n))]
+    require(len(versions) == 1, "expected a versioned Veritas ZIP")
+    version = versions[0]
+    base = "Veritas-" + version
+    names = {"html": base + ".html", "zip": base + ".zip",
+             "wheel": f"veritas_table_bench-{version}-py3-none-any.whl"}
+    if version in NO_PORTABLE_PAGE:
+        del names["html"]
+    require(set(sums) == set(names.values()), "files do not belong to the same release")
+    require(only is None or only in names, f"that download is unavailable for {version}")
+    require(commit is None or only in (None, "zip"), "the source commit check requires the ZIP")
+    data = {}
+    for kind, name in names.items():
+        if only is None or kind == only:
+            data[kind] = read(folder / name)
+            require(sha256(data[kind]).hexdigest() == sums[name], f"SHA-256 mismatch for {name}")
+    source = None
+    revision = None
+    if "zip" in data:
+        source = contents(data["zip"], base + "/")
+        build = source.get("BUILD.txt", b"").decode("ascii")
+        match = re.fullmatch(rf"Veritas Table Bench {re.escape(version)}\nGit commit ([a-f0-9]{{40}})\n", build)
+        require(match, "source ZIP has an invalid BUILD.txt")
+        revision = match[1]
+        require(commit is None or revision == commit, "unexpected source commit in BUILD.txt")
+        require(f'__version__ = "{version}"'.encode() in source.get("veritas/__init__.py", b"").splitlines(),
+                "source code has a different version")
+        pages = {"START.html", "CS-EN.html"}
+        if version not in STARTER_ONLY:
+            pages.add("STUDY.html")
+        if version not in NO_PORTABLE_PAGE:
+            pages.add("Veritas.html")
+        require(all(source.get(page) for page in pages), f"missing offline page for {version}")
+        require("html" not in data or data["html"] == source.get("Veritas.html"), "standalone page and ZIP differ")
+        check_packets(version, source.get("Veritas.html"), source)
+    elif "html" in data:
+        check_packets(version, data["html"], None)
+    if "wheel" in data:
+        check_wheel(data["wheel"], version, source)
+    return {"version": version, "files": [names[kind] for kind in data],
+            "manifest_sha256": fingerprint, "declared_commit": revision}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path, help="directory containing the versioned files and SHA256SUMS")
+    parser.add_argument("--only", choices=("html", "zip", "wheel"), help="verify a single download")
+    parser.add_argument("--manifest-sha256", help="SHA-256 retained separately for SHA256SUMS")
+    parser.add_argument("--commit", help="full expected source commit for the ZIP")
+    args = parser.parse_args()
+    try:
+        result = verify(args.folder, only=args.only, expected=args.manifest_sha256, commit=args.commit)
+    except (OSError, ValueError, BadZipFile, csv.Error, RuntimeError, zlib.error, EOFError) as exc:
+        parser.error(str(exc))
+    for name in result["files"]:
+        print(f"OK  {name}")
+    if result["declared_commit"]:
+        print("Declared source commit", result["declared_commit"])
+    print("Manifest SHA-256", result["manifest_sha256"])
+    if not args.manifest_sha256:
+        print("Local consistency only. Verify the manifest origin separately.")
+
+
+if __name__ == "__main__":
+    main()

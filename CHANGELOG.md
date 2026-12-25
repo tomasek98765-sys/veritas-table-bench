@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0rc1 · Release candidate
+
+- Start with a [measured failure in English](README.md) or [in Czech](README.cs.md). Both examples are checked against the unedited replies and source rows. The full [English walkthrough](docs/walkthrough.md) and [Czech walkthrough](docs/walkthrough.cs.md) retain the detailed exercises.
+- [Verify a single file or a complete release](docs/downloads.md) without opening the page or installing a wheel. Cross-check the three task archives, source files and wheel contents. The checker also understands the smaller starter releases.
+- Include the missing study checksums, summaries, figures and training requirements in Python source distributions. The release builder now checks all non-hidden project files in the intermediate source archive before building the wheel from it. Continue reading dev17 reports.
+
 ## 0.3.0.dev17 · Development preview
 
 - [Plan a comparison](docs/plans.md) before collecting answers. Match the exact task, hidden references, reader order, known settings, required wording coverage and evaluator version. Supply a previously recorded plan digest to check the result against it.

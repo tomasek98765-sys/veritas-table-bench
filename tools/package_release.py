@@ -113,6 +113,7 @@ def build(target):
         checksums = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
                             for p in sorted(out.iterdir()))
         (out / "SHA256SUMS").write_text(checksums, encoding="ascii", newline="\n")
+        run("-IBS", "tools/verify_release.py", out, "--commit", commit)
     return commit
 
 

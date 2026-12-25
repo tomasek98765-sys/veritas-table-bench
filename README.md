@@ -20,7 +20,7 @@ Open **runs/demo/Veritas.html**. Use Python 3.10 or later in the project root an
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-The public dev10 download contains the starter and a bilingual exercise. The studies below are in the newer release candidate. [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally).
+The public dev10 download contains the starter and a bilingual exercise. The studies below are in the newer release candidate. [Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally)
 
 ## A real citation to a cancelled request
 
