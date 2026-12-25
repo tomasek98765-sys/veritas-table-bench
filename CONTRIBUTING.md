@@ -15,6 +15,8 @@ Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to 
 
 To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
 
+Check the counts a second way with **python -IBS tools/audit_study.py**. The [standalone checker](docs/audit.md) must remain usable with the four data folders and the Python standard library alone. It does not import the package. The [comparison exercise](docs/study-checks.md) checks two readers on the same prompts and separates failures by request and by query.
+
 ## Run the checks
 
 From the repository root, use Python 3.10 or later. The core tests need only

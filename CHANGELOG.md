@@ -1,5 +1,10 @@
 # Change log
 
+## 0.3.0.dev16 · Development preview
+
+- [Inspect both studies from plain text and CSV](docs/audit.md) using the standalone checker. Rebuild request hashes and scores from 144 table rows and the archived first replies. The packaging process runs this second calculation before building the offline pages.
+- [Compare single-turn submissions in CI](docs/study-checks.md) with **--changes**, **--junit** and checks for lost passes or newly unsupported numbers. Track distinct queries separately from individual wordings. Continue reading dev15 reports.
+
 ## 0.3.0.dev15 · Development preview
 
 - [Compare six wordings per query](docs/wordings.md) on the same 12 synthetic depot tables. The two frozen classifiers each processed 5,184 prompts. The public follow-up repeats all 864 original prompts and keeps both sets of scores separate.

@@ -21,6 +21,11 @@ one reader answers the same query six ways. Wordings-5184.zip includes
 all 864 original requests. Keep their scores separate. Rebuild it with
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 
+For a second calculation from the source rows and saved replies, run
+python -IBS tools/audit_study.py --case 0035
+Keep examples/study/evidence/ with the reviewer. It reveals the intended
+terms in each question. Give readers only the task packets.
+
 For the original 500 questions and your own data, start here.
 
 1. Extract the ZIP. Open START.html in a browser with JavaScript enabled.
@@ -55,6 +60,11 @@ Ve Veritas.html vyber „Alespoň jednou nepodložené číslo“ a porovnej
 šest odpovědí na různé formulace stejného dotazu. Wordings-5184.zip
 obsahuje i všech 864 původních otázek. Skóre obou sad proto nesčítej.
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
+
+Pro kontrolu výsledků přímo z tabulek a uložených odpovědí spusť
+python -IBS tools/audit_study.py --case 0048
+Údaje v examples/study/evidence/ prozrazují, které části otázky platí.
+Nech je u hodnotitele. Modelu předej jen balíček se zadáním.
 
 Pro původních 500 otázek a vlastní tabulky začni zde.
 

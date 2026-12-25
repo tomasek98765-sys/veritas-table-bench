@@ -1,12 +1,12 @@
 # Veritas Table Bench
 
-[Česky](README.cs.md) · [Usage guide](docs/usage.md) · [Scoring](docs/scoring.md) · [Results and limits](docs/results.md) · [Contributing](CONTRIBUTING.md)
+[Česky](README.cs.md) · [Usage](docs/usage.md) · [Scoring](docs/scoring.md) · [Verify results](docs/audit.md) · [CI](docs/study-checks.md) · [Contributing](CONTRIBUTING.md)
 
 **Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations. Explore 500 Czech and English development questions, reproduce a separate 864-question evaluation or bring your own CSV. The browser and Python scorer work offline.
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev15**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
+This guide covers **0.3.0.dev16**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
 
 | To do this | Use this file in the current source ZIP |
 | --- | --- |
@@ -46,6 +46,16 @@ Open **Veritas.html** and select **At least one unsupported number** to compare 
 ~~~sh
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 ~~~
+
+## Verify one result from the source rows
+
+Run the [standalone checker](docs/audit.md) from the extracted ZIP or checkout. It uses the Python standard library and the original data files. It checks both studies before printing the twelve source rows and all replies for case 0035.
+
+~~~sh
+python -IBS tools/audit_study.py --case 0035
+~~~
+
+To track changes in a reader, [compare the same requests in CI](docs/study-checks.md). Even with fewer unsupported replies overall, the tree introduced an unsupported number on 77 prompts and affected 70 previously unaffected queries. Downloadable task packets contain no answer keys. The reviewer CSVs expose the intended selectors and must stay with the evaluator.
 
 ## A price can be genuine and still be wrong
 

@@ -6,7 +6,7 @@
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Tento návod popisuje **0.3.0.dev15**. **Rozbal ZIP a otevři Veritas.html** v prohlížeči s povoleným JavaScriptem. Stejný obsah má samostatný soubor HTML pro tuto verzi. Nepotřebuješ instalaci, účet ani internet. Češtinu zapneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
+Tento návod popisuje **0.3.0.dev16**. **Rozbal ZIP a otevři Veritas.html** v prohlížeči s povoleným JavaScriptem. Stejný obsah má samostatný soubor HTML pro tuto verzi. Nepotřebuješ instalaci, účet ani internet. Češtinu zapneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
 
 | Co chceš vyzkoušet | Soubor v ZIPu této verze |
 | --- | --- |
@@ -52,6 +52,20 @@ python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 ~~~
 
 Otevři **runs/wordings/WORDINGS.html**. Pro nový model použij jen **Wordings-5184.zip** ze složky **reader-tasks**. Cizí výsledky lze ověřit ze souborů **run.json** a **responses.jsonl** podle [návodu pro přispěvatele](docs/submissions.md#recompute-a-contribution).
+
+## Jak si ověřit výsledek
+
+V rozbaleném ZIPu spusť následující příkaz. Stačí Python 3.10 nebo novější. Program používá jen standardní knihovnu Pythonu a uložené podklady.
+
+~~~sh
+python -IBS tools/audit_study.py --case 0048
+~~~
+
+Nejdřív znovu spočítá výsledky obou měření. Potom vypíše tabulku, všech šest otázek a dvanáct odpovědí. U řádku **DP11-115** je název „Bell Point II“. Požadovaná „Jižní točna“ v tabulce chybí. Číslo **228,98 USD** je u řádku DP11-120, o který už uživatel neměl zájem.
+
+[Tabulky](examples/study/evidence/tables.csv) a [úplná znění otázek](examples/study/evidence/queries.csv) můžeš otevřít i v tabulkovém editoru. Soubor s otázkami obsahuje správný výběr kódu a názvu. Modelu proto předávej jen balíček ze složky **reader-tasks**. Kontrolní výpočet napsal stejný projekt. [Návod k ověření](docs/audit.md) popisuje jeho možnosti a omezení.
+
+[Ukázka pro automatické testy](docs/study-checks.md) odhalí nové chyby i při zlepšení celkového výsledku. U rozhodovacího stromu přibylo 77 nepodložených odpovědí na konkrétní formulace a 70 nově dotčených dotazů. Tyto počty se překrývají. Program je vypíše zvlášť do **junit.xml** a **changes.json**.
 
 ## Jak navázat po přerušení
 

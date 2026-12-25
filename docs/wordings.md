@@ -8,6 +8,8 @@ These are two supervised mention classifiers with a shared lookup step. This pub
 
 ## Inspect a cancelled request
 
+For a terminal view of this case and its table, run `python -IBS tools/audit_study.py --case 0035`. See [how the second calculation works](audit.md).
+
 Open **Veritas.html** from the full ZIP. Select **EN**, **Depot records**, the decision tree and **At least one unsupported number**. In the first example, case **w83db9cbdd1c6bd96-0035**, compare the following replies.
 
 | Wording | First reply | Result |
@@ -61,6 +63,8 @@ python -BS -m veritas study score --suite runs/wordings/draw/suite --packet runs
 Compare **SUMMARY.md**, **study.json**, **cases.jsonl**, **WORDINGS.md** and **wordings.json** in the two folders. Rebuild both figures with `python -BS -m tools.wording_figures --out runs/figures`.
 
 ## Score a new reader
+
+When comparing two runs, [check new unsupported answers in CI](study-checks.md). A different phrasing of the same query can introduce an error without changing the number of queries affected.
 
 Use **Wordings-5184.zip** from **reader-tasks/**, or run the first command below and share **only runs/forms/packet/** with the reader. Use the [collection protocol](submissions.md) and record the first attempt for every prompt in a new context. Keep the answer key, HTML files, run history and grouping information away from the reader. Replace **runs/submission** with the directory holding your two data files.
 

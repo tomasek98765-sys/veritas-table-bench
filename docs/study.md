@@ -76,6 +76,8 @@ A pass requires the correct decision, full citation set and any required decimal
 
 ## Evidence trail
 
+[Recompute the results from source rows](audit.md) without installing the package, loading the answer key or running inference. The checker also prints any selected example alongside the underlying twelve rows.
+
 The [recorded digests](../examples/study/depots/draw.json) identify the requests, references and recipe. These Git revisions document the sequence in the project history. There is no independent timestamp or external audit.
 
 | Saved item | Revision |

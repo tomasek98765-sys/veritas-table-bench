@@ -104,6 +104,8 @@ For a joint comparison, repeat **--run**. Later runs are compared with the first
 
 ## Submit for review
 
+Before submitting a revision, [inspect paired changes](study-checks.md) with **study score --changes** and at least two comparable runs. Select **--junit** to report checks to CI.
+
 Share the two data files, packet name and digest, source revision, collection method, exposure rationale and the exact reproduction command in a pull request. Include the numbers of invalid outputs and abstentions. Identify known limitations and anyone involved in authoring or tuning the data. Reviewers should run **check** and **score** from a trusted checkout with the original packet. They do not need to execute contributor code. File hashes establish consistency with the supplied record. They do not authenticate the provider or prove the reported settings.
 
 For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/** or **contributions/wordings-5184/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
