@@ -53,7 +53,7 @@ def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, st
     return study, [public.references_sha256], known
 
 
-def review(task: str, submission: Path, out: Path) -> dict:
+def review(task: str, submission: Path, out: Path, *, html: bool = False) -> dict:
     """Check integrity and recompute counts. Provider claims still need human review."""
     if out.resolve().is_relative_to(submission.resolve()):
         raise ValueError("place the review outside the submitted files")
@@ -65,7 +65,7 @@ def review(task: str, submission: Path, out: Path) -> dict:
             raise ValueError("these tasks are public. Review fresh withheld tests under a separate protocol.")
         report, cases = score(study, [run])
         report["checked_development_sha256"] = development
-        analysis = None
+        index = analysis = None
         if task == "wordings-5184":
             index = wordings.group_requests(study, required=6)
             analysis = wordings.analyze(study, [run], cases, index)
@@ -102,6 +102,11 @@ def review(task: str, submission: Path, out: Path) -> dict:
             wordings.write(folder, analysis)
             receipt["wordings"] = analysis["runs"][0]["counts"]
             files.extend(["wordings.json", "WORDINGS.md"])
+        if html:
+            from veritas.study_review import write_review
+
+            write_review(folder, study, [run], report, cases, index, analysis)
+            files.append("review.html")
         receipt["files"] = {name: digest((folder / name).read_bytes()) for name in files}
         (folder / "review.json").write_bytes(encoded(receipt) + b"\n")
     return receipt
@@ -112,10 +117,11 @@ def main():
     parser.add_argument("--task", required=True, choices=TASKS)
     parser.add_argument("--submission", required=True, type=Path, help="only run.json and responses.jsonl")
     parser.add_argument("--out", required=True, type=Path, help="new review directory outside the submission")
+    parser.add_argument("--html", action="store_true", help="include a local review.html with reference answers")
     parser.add_argument("--fail-on-invalid", action="store_true", help="exit 1 after counting unusable replies")
     args = parser.parse_args()
     try:
-        receipt = review(args.task, args.submission, args.out)
+        receipt = review(args.task, args.submission, args.out, html=args.html)
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
     print(f"{args.task} | {receipt['passed']}/{receipt['total']} exact | "
@@ -130,6 +136,8 @@ def main():
         print("Identical output bytes: " + ", ".join(receipt["matches"]))
     print("Check provenance, settings, prior exposure and redistribution rights before publication.")
     print(args.out / "review.json")
+    if args.html:
+        print(args.out / "review.html")
     return int(bool(args.fail_on_invalid and receipt["invalid"]))
 
 

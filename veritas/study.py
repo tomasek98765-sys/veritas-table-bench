@@ -56,6 +56,8 @@ def add_parser(commands) -> None:
                                  help="language of the explanation, preserving the original question")
             display.add_argument("--json", action="store_true", help="print only the machine-readable explanation")
         if name == "score":
+            cmd.add_argument("--html", action="store_true",
+                             help="write review.html with questions, reference answers and parsed replies")
             cmd.add_argument("--changes", action="store_true",
                              help="write changes.json with request IDs for gains and losses against the first run")
             cmd.add_argument("--junit", action="store_true",
@@ -240,6 +242,10 @@ def execute(args: argparse.Namespace) -> int:
         write_report(folder, report, cases)
         if analysis is not None:
             wordings.write(folder, analysis)
+        if args.html:
+            from .study_review import write_review
+
+            write_review(folder, study, runs, report, cases, grouping, analysis)
         failed = write_checks(folder, report, cases, analysis, selected, junit=args.junit,
                               save_changes=args.changes)
     for run in report["runs"]:
@@ -247,4 +253,6 @@ def execute(args: argparse.Namespace) -> int:
         print(f"Run {run['run']} | {c['passed']}/{c['total']} exact | "
               f"{c['unsupported_number']} unsupported | {c['invalid']} invalid")
     print(args.out / "SUMMARY.md")
+    if args.html:
+        print(args.out / "review.html")
     return int(failed)

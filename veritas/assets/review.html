@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'sha256-STYLE_HASH'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study review · Veritas Table Bench</title>
+<style>REVIEW_STYLES</style>
+</head>
+<body>
+<header>
+  <div class="wrap line">
+    <div class="brand">
+      <svg viewBox="0 0 40 36" aria-hidden="true" width="33" height="32">
+        <path d="M1 3h10l10 19-5 10Z" fill="#152f36"/>
+        <path d="M18 29 31 3h9L24 34h-8Z" fill="#008475"/>
+        <path d="M15 3h11l-5.5 11Z" fill="#51c5ac"/>
+      </svg>
+      <span>Veritas <em>Table Bench</em></span>
+    </div>
+    <div id="languages" hidden>
+      <button id="cs" lang="cs" aria-label="Česky">CS</button>
+      <button id="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="fallback">
+    <h1>Study results · <span lang="cs">Výsledky měření</span></h1>
+    STATIC_SUMMARY
+    <p>Open this trusted file in a browser with JavaScript enabled to inspect the questions.</p>
+    <p lang="cs">Otázky zobrazíš otevřením důvěryhodné kopie v prohlížeči s povoleným JavaScriptem.</p>
+  </section>
+  <div id="app" hidden>
+    <div class="line">
+      <h1 id="title"></h1>
+      <span id="version" class="mono"></span>
+    </div>
+    <section id="totals" class="cards" aria-labelledby="title"></section>
+    <details id="meta">
+      <summary id="metaLabel"></summary>
+      <div id="identity"></div>
+    </details>
+    <section id="filters">
+      <label><span id="findLabel"></span><input id="find" type="search" autocomplete="off" spellcheck="false"></label>
+      <label><span id="modeLabel"></span><select id="mode"></select></label>
+      <label><span id="readerLabel"></span><select id="reader"></select></label>
+      <label><span id="langLabel"></span><select id="lang"></select></label>
+    </section>
+    <div class="line" id="nav">
+      <div id="count" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="tools">
+        <button id="clear"></button>
+        <button id="prev"></button>
+        <button id="next"></button>
+      </div>
+    </div>
+    <section id="case" aria-labelledby="question" hidden>
+      <div class="question">
+        <div id="ids" class="mono"></div>
+        <h2 id="question"></h2>
+        <div id="wordings"></div>
+      </div>
+      <div id="compare" class="cards"></div>
+      <h3 id="rowsLabel"></h3>
+      <div id="targets"></div>
+      <div id="rows"></div>
+      <details>
+        <summary id="hashLabel"></summary>
+        <div id="hashes" class="mono"></div>
+      </details>
+    </section>
+    <p id="empty" hidden></p>
+    <footer id="foot"></footer>
+  </div>
+</main>
