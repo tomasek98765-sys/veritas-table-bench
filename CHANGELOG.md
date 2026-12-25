@@ -4,6 +4,7 @@
 
 - Open the complete [offline collection](docs/research.md) in English or Czech. It includes twelve task packets, six interactive demonstrations and an offline verifier.
 - The toolkit and dashboard are version 0.4.0. The study engine stays at 0.3.0 so the same plans, first attempts and reports can be checked byte for byte. The dashboard also imports 0.3.0 reports.
+- JUnit exports use the same UTF-8 bytes and line endings on Windows and Linux. The original evidence hashes and scoring rules are unchanged.
 
 - [Names-240](experiments/names/README.md) checks five municipalities named Olešná and five other municipalities. [Compare the first replies](docs/demo/Names.html) and inspect the effect of adding a district or changing table size. Contributions now include a matched study report.
 - Prepare Responses batch files offline from an existing assignment and reconcile each returned request ID. The reader runtime used for earlier measurements stays unchanged.

@@ -3,19 +3,44 @@
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
 from tools import engine_030, package_operator, public_release, verify_release
 from veritas import STUDY_VERSION, __version__
 from veritas.archive import REPORT_VERSIONS
+from veritas.junit import write_junit
 from veritas.protocol import digest, encoded
 from veritas.study import example_system
+from veritas.study_checks import Checks, write_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReleaseBoundary(unittest.TestCase):
+    def test_junit_bytes_survive_a_windows_text_writer(self):
+        # ElementTree opens path arguments in native text mode. Reproduce the
+        # Windows default on every platform without changing the saved hashes.
+        def windows_open(path, mode, **kwargs):
+            kwargs.setdefault("newline", "\r\n")
+            return open(path, mode, **kwargs)
+
+        with TemporaryDirectory() as work, patch.object(ET, "open", windows_open, create=True):
+            out = Path(work)
+            items = {"a": {"passed": False, "errors": ["wrong_value"]}}
+            write_junit(out / "regular.xml", {"runs": [{"name": "checks", "items": items}]})
+            case = {"run": 1, "request": "a", "passed": False}
+            write_checks(out, {}, [case], None, Checks(), junit=True, save_changes=False)
+            for name in ("regular.xml", "junit.xml"):
+                with self.subTest(name=name):
+                    raw = (out / name).read_bytes()
+                    self.assertIn(b"?>\n<testsuites", raw)
+                    self.assertNotIn(b"\r", raw)
+                    self.assertEqual(len(ET.fromstring(raw).findall(".//failure")), 1)
+
     def test_dashboard_and_study_versions_are_separate(self):
         self.assertEqual(__version__, "0.4.0")
         self.assertEqual(STUDY_VERSION, "0.3.0")
@@ -23,6 +48,15 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertEqual(REPORT_VERSIONS[-2:], (STUDY_VERSION, __version__))
         self.assertEqual(public_release.BASE, "Veritas-0.4.0")
         self.assertEqual(public_release.WHEEL, "veritas_table_bench-0.4.0-py3-none-any.whl")
+
+    def test_junit_portability_preserves_the_original_scorer(self):
+        for path, (_, expected) in engine_030.XML_OUTPUTS.items():
+            raw = (ROOT / path).read_bytes()
+            with self.subTest(path=path):
+                self.assertEqual(digest(engine_030.original(path, raw)), expected)
+                for other in (raw + b"# changed\n", raw.replace(b"ET.tostring", b"render_xml")):
+                    with self.assertRaises(ValueError):
+                        engine_030.original(path, other)
 
     def test_operator_and_original_engine_are_pinned_to_their_actual_sources(self):
         for name, expected in engine_030.OPERATOR_SHA.items():

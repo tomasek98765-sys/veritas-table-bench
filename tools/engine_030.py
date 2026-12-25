@@ -1,8 +1,8 @@
 """Verify the frozen 0.3.0 study implementation independently of the toolkit version.
 
-The only differences allowed in the original Python modules are the split of
-version constants and the extra accepted dashboard version. Reconstruct the
-original operator sources, then check every affected file before packaging it.
+The version split, previous dashboard support and platform-independent JUnit
+serialization are the only migrations. Restore the original sources for
+comparison and for packaging the frozen reader.
 """
 
 from __future__ import annotations
@@ -18,6 +18,10 @@ OPERATOR_SHA = {
 }
 STUDY_MODULES = frozenset(f"veritas/{name}.py" for name in
                           ("reader", "study", "study_plan", "study_metrics", "study_explain", "wordings"))
+XML_OUTPUTS = {
+    "veritas/junit.py": (b"path", "f3d51b7ff7445ad532953c338a658845b50222dd64665c9e7197393825ffd42b"),
+    "veritas/study_checks.py": (b'out / "junit.xml"', "e57dbaf209e49f4b9506770ae6b394bc8c6dcb2f33e97ff1758c4491da59823c"),
+}
 VERSION_SPLIT = b'''
 # The version field in study plans and sessions identifies the frozen study
 # engine. Keep it separate from the distribution and interactive report version.
@@ -37,6 +41,16 @@ def original(path: str, data: bytes) -> bytes:
         if data.count(expected) != 1:
             raise ValueError("expected support for the previous report version")
         data = data.replace(expected, b"    __version__,")
+    elif path in XML_OUTPUTS:
+        destination, expected_sha = XML_OUTPUTS[path]
+        receiver = destination if destination == b"path" else b"(" + destination + b")"
+        line = receiver + b'.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))'
+        original_line = b'ET.ElementTree(root).write(' + destination + b', encoding="utf-8", xml_declaration=True)'
+        if data.count(line) != 1:
+            raise ValueError("unexpected JUnit writer in " + path)
+        data = data.replace(line, original_line)
+        if digest(data) != expected_sha:
+            raise ValueError("different source for the 0.3.0 JUnit writer in " + path)
     elif path in STUDY_MODULES or path in OPERATOR_SHA:
         if data.count(b"STUDY_VERSION") != 2:
             raise ValueError("unexpected study version fields in " + path)

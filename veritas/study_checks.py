@@ -143,7 +143,7 @@ def write_checks(out: Path, report: dict, cases: list[dict], analysis: dict | No
         root.set("tests", str(total))
         root.set("failures", str(failed))
         ET.indent(root)
-        ET.ElementTree(root).write(out / "junit.xml", encoding="utf-8", xml_declaration=True)
+        (out / "junit.xml").write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
     for name, (n, bad) in counts.items():
         print(f"{name} | {bad}/{n} checks failed")
     return bool(failed and (selected.absolute or selected.comparison))

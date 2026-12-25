@@ -67,4 +67,4 @@ def write_junit(path: Path, payload: dict, *, regression: bool = False,
     root.set("tests", str(total))
     root.set("failures", str(failed))
     ET.indent(root)
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    path.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
