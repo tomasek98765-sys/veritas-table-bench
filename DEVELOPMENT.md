@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev14
+
+Linux and CPython 3.12.14 passed all 301 tests, retaining the 281 dev13 tests. With site packages disabled both CPython 3.12.14 and 3.13.5 passed 276 and skipped 25 optional tests. The portable HTML matched byte for byte between these interpreters on this machine. Node.js 24 checked 6,936 views in the combined report, 3,000 in the starter and 8,328 in the extended replay. These tests simulate the DOM. Real browser layout and download behavior for the combined viewer still need verification.
+
+The local file reader stopped after 147 of 500 replies and resumed with the remaining 353. Both submission files matched a single uninterrupted rule run. Tests also interrupt a pending request and verify that resuming cannot silently retry it. The review tool reproduced the original counts and recognized byte-identical public replications of both classifiers. The 12 earlier prediction files and all four historical report payloads are unchanged apart from report versions.
+
 ## 0.3.0.dev13
 
 On Linux, CPython 3.12.14 passed 281 tests with the optional readers and training libraries. CPython 3.12.14 and 3.13.5 each passed 256 tests with 25 skips without site packages. All 247 dev12 tests remain in the suite. The 12 historical prediction files matched byte for byte, and four report JSON files matched apart from the version. Node.js 24 checked 3,000 starter, 8,328 extended and 3,456 study views in a simulated DOM. Browser layout for this revision still needs a separate check.
