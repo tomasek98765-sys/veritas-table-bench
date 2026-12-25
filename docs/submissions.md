@@ -19,6 +19,16 @@ Open **runs/score/review.html** or **runs/score/SUMMARY.md**. The included ID-an
 
 ## Choose a task
 
+You can use a reader ZIP directly with **--packet**. You do not need to unpack it. To try the whole workflow with the 20-question corrections exercise, run these commands from a trusted checkout.
+
+~~~sh
+python -BS -m veritas study prepare --suite challenge --zip --out runs/task.zip
+python -BS -m veritas study example --packet runs/task.zip --out runs/rule
+python -BS -m veritas study score --suite challenge --packet runs/task.zip --run runs/rule --html --out runs/results
+~~~
+
+Open **runs/results/review.html**. The ID-and-name rule passes 1/20 on these corrections. Other **study** commands that accept **--packet** also accept a reader ZIP. Without **--zip**, **prepare** creates a folder as before. Check the task digest separately for a new comparison. The full application ZIP contains solutions and cannot be used as a reader packet.
+
 | Packet | Questions | SHA-256 of requests.jsonl |
 | --- | ---: | --- |
 | Public development suites | 500 | `ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5` |

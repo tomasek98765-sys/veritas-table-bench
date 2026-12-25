@@ -30,6 +30,8 @@ def add_parser(commands) -> None:
         ("explain", "show a request, matching table rows and the reason for each verdict"),
     ):
         cmd = actions.add_parser(name, help=purpose, description=purpose)
+        if name == "prepare":
+            cmd.add_argument("--zip", action="store_true", help="write the reader packet as one new .zip file")
         if name in ("prepare", "plan", "check", "score", "explain"):
             cmd.add_argument("--suite", default="all", help="default all 500 public cases, or one suite")
             cmd.add_argument("--disjoint-from", metavar="SUITE", action="append", default=[],
@@ -73,7 +75,7 @@ def add_parser(commands) -> None:
                              help="exit 1 for a new query affected by any unsupported number across wordings")
         if name != "prepare":
             cmd.add_argument("--packet", type=Path, required=name not in ("score", "explain"),
-                             help="directory created with study prepare")
+                             help="study packet directory or reader ZIP, with no answer key")
         if name == "progress":
             cmd.add_argument("--workspace", type=Path, required=True, help="directory created with study split")
             cmd.add_argument("--json", action="store_true", help="print counts and all missing and pending IDs")
@@ -93,7 +95,9 @@ def add_parser(commands) -> None:
             cmd.add_argument("--fail-on-invalid", action="store_true",
                              help="return 1 for unusable replies, without dropping their cases")
         if name not in ("check", "progress", "explain"):
-            cmd.add_argument("--out", type=Path, required=True, help="new directory outside the input packet")
+            cmd.add_argument("--out", type=Path, required=True,
+                             help="new directory, or new .zip file with --zip" if name == "prepare"
+                             else "new directory outside the input packet")
 
 
 def example_system(method: str) -> dict:
@@ -182,8 +186,11 @@ def execute(args: argparse.Namespace) -> int:
     if checked and not explaining:
         print(f"No exact question or selector overlap with {len(checked)} development sets.")
     if args.action == "prepare":
-        with _new_output(args.out) as folder:
-            study.packet.write(folder)
+        if args.zip:
+            study.packet.write_zip(args.out)
+        else:
+            with _new_output(args.out) as folder:
+                study.packet.write(folder)
         print(f"Wrote {len(study.packet.records)} independent prompts to {args.out}.")
         print(f"Requests SHA-256 {study.packet.sha256}")
         return 0

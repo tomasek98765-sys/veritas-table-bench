@@ -152,18 +152,34 @@ class Requests:
             for request in self.records:
                 stream.write(encoded(request) + b"\n")
 
+    def write_zip(self, path: Path) -> None:
+        from .study_zip import write
+
+        data = b"".join(encoded(request) + b"\n" for request in self.records)
+        # Validate the projection even if a caller constructed Requests by hand.
+        self._checked(data, self.metadata(), TASK.encode())
+        write(path, {"TASK.txt": TASK.encode(), "packet.json": self.metadata(), "requests.jsonl": data})
+
     @classmethod
     def load(cls, folder: Path) -> Requests:
+        if folder.suffix.lower() == ".zip" and not folder.is_dir():
+            from .study_zip import read
+
+            files = read(folder)
+            return cls._checked(files["requests.jsonl"], files["packet.json"], files["TASK.txt"])
         _inventory(folder, {"TASK.txt", "packet.json", "requests.jsonl"})
-        data = read_file(folder / "requests.jsonl")
+        return cls._checked(read_file(folder / "requests.jsonl"), read_file(folder / "packet.json", 4096),
+                            read_file(folder / "TASK.txt", 4096))
+
+    @classmethod
+    def _checked(cls, data: bytes, metadata: bytes, task: bytes) -> Requests:
         if not data.endswith(b"\n"):
             raise ValueError("incomplete requests.jsonl, expected final newline")
         records = parse_jsonl(data[:-1].decode("utf-8").split("\n"), "requests.jsonl")
         for request in records:
             unpack(request)
         packet = cls.create(records)
-        if (digest(data) != packet.sha256 or read_file(folder / "packet.json", 4096) != packet.metadata()
-                or read_file(folder / "TASK.txt", 4096) != TASK.encode()):
+        if digest(data) != packet.sha256 or metadata != packet.metadata() or task != TASK.encode():
             raise ValueError("packet bytes, order or metadata differ")
         return packet
 

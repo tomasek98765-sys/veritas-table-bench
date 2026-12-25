@@ -4,6 +4,14 @@
 
 Nejdřív rozbal celý ZIP. Příkazy spouštěj v kořenové složce projektu. Pro každé spuštění zvol novou výstupní složku.
 
+Malý ZIP se zadáním pro model můžeš použít rovnou. Příkaz **study prepare --zip** vytvoří jen instrukce, zadání a kontrolní údaje. Všechny volby **--packet** v příkazech **study** přijmou složku i ZIP. Pro krátký pokus s 20 opravami zadání spusť následující příkazy a otevři **runs/results/review.html**.
+
+~~~sh
+python -BS -m veritas study prepare --suite challenge --zip --out runs/task.zip
+python -BS -m veritas study example --packet runs/task.zip --out runs/rule
+python -BS -m veritas study score --suite challenge --packet runs/task.zip --run runs/rule --html --out runs/results
+~~~
+
 | Co chceš vyzkoušet | Soubor v ZIPu této verze |
 | --- | --- |
 | Všech sedm ukázek pohromadě | **Veritas.html** |

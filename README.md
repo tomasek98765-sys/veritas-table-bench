@@ -8,7 +8,7 @@
 
 | What you have | Where to start |
 | --- | --- |
-| Full ZIP for **0.3.0rc5** | Extract it and open **Veritas.html** in a browser. Select **EN** and **At least one unsupported number**. |
+| Full ZIP for **0.3.0rc6** | Extract it and open **Veritas.html** in a browser. Select **EN** and **At least one unsupported number**. |
 | Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for all seven panels. |
 | Your own table | In either HTML file choose **Build from CSV → Try an example**. [CSV and Excel guide](docs/usage.md#custom-tables) |
 
