@@ -53,37 +53,32 @@ def _reader(record):
             **{field: system[field] for field in ("provider", "model", "revision", "kind", "exposure")}}
 
 
-def explain(study: Study, runs: list[Submission], report: dict, cases: list[dict], grouping: dict | None,
-            *, request: str | None = None, case: str | None = None, first: str = "failed") -> dict:
-    """Use the same verdicts as study score. Never serialize an unusable reply."""
-    index = {}
-    for item in cases:
-        index.setdefault(item["request"], []).append(item)
-    uid = _select(index, request=request, case=case, first=first, readers=len(runs))
-    selected = index[uid][0]
-    slug = selected["suite"]
-    suite = study.collection[slug]
-    members = {uid}
-    if grouping is not None:
-        for group in grouping["groups"]:
-            if uid in group["requests"]:
-                members.update(group["requests"])
-                break
-    questions = {study.ids[slug, q["id"]]: (q, g) for q, g in zip(suite.questions, suite.gold, strict=True)}
-    original, reference = questions[uid]
-    target = original["query"]
-    rows = suite.documents[original["doc"]]
-    by_id = next((r["id"] for r in rows if r["id"] == target["id"]), None)
-    by_label = next((r["id"] for r in rows if key(r["label"]) == key(target["label"])), None)
-    row_ids = {r["id"] for r in rows}
-    needed = {by_id, by_label}
-    forms = []
-    for member in [uid, *(other for other in questions if other != uid and other in members)]:
-        question, gold = questions[member]
+class Evidence:
+    """Index the trusted data once for single-case and whole-study reviews."""
+
+    def __init__(self, study: Study, runs: list[Submission], report: dict, cases: list[dict]):
+        self.runs = runs
+        self.verdicts = {}
+        for item in cases:
+            self.verdicts.setdefault(item["request"], []).append(item)
+        self.questions = {}
+        self.tables = {}
+        for slug, suite in study.collection.items():
+            for question, ref in zip(suite.questions, suite.gold, strict=True):
+                self.questions[study.ids[slug, question["id"]]] = (question, ref)
+            for doc, rows in suite.documents.items():
+                self.tables[slug, doc] = ({row["id"]: (i, row) for i, row in enumerate(rows)},
+                                          {key(row["label"]): row["id"] for row in rows})
+        self.info = {"version": __version__, "requests_sha256": study.packet.sha256,
+                     "references_sha256": study.references_sha256,
+                     "checked_development_sha256": report.get("checked_development_sha256", []),
+                     "plan": report.get("plan"), "readers": [_reader(row) for row in report["runs"]]}
+
+    def _form(self, member: str, rows: dict, needed: set) -> dict:
+        question, gold = self.questions[member]
         answers = []
-        for run, verdict in zip(runs, index[member], strict=True):
-            record = run.responses[member]
-            decision, failure = parse_reply(record)
+        for run, verdict in zip(self.runs, self.verdicts[member], strict=True):
+            decision, failure = parse_reply(run.responses[member])
             cited = set(decision["citations"]) if decision is not None else set()
             needed.update(cited)
             answers.append({"run": verdict["run"], "passed": verdict["passed"], "failure": failure,
@@ -91,17 +86,40 @@ def explain(study: Study, runs: list[Submission], report: dict, cases: list[dict
                             "unsupported_number": verdict["unsupported_number"],
                             "weak_checks_passed": verdict["weak_checks_passed"],
                             "missing_citations": sorted(set(gold["citations"]) - cited),
-                            "unrecognized_rows": sorted(cited - row_ids)})
-        forms.append({"request": member, "case": question["id"], "question": question["question"],
-                      "prompt_sha256": runs[0].responses[member]["prompt_sha256"], "replies": answers})
-    return {"schema": "veritas-explanation-v1", "version": __version__,
-            "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
-            "checked_development_sha256": report.get("checked_development_sha256", []),
-            "plan": report.get("plan"), "selected": uid, "suite": slug, "document": original["doc"],
-            "language": original["lang"], "requested": target, "by_id": by_id, "by_label": by_label,
-            "expected": {k: reference[k] for k in ("status", "value", "unit", "citations")},
-            "row_count": len(rows), "rows": [r for r in rows if r["id"] in needed],
-            "readers": [_reader(data) for data in report["runs"]], "forms": forms}
+                            "unrecognized_rows": sorted(code for code in cited if code not in rows)})
+        return {"request": member, "case": question["id"], "question": question["question"],
+                "prompt_sha256": self.runs[0].responses[member]["prompt_sha256"], "replies": answers}
+
+    def record(self, uid: str, others=()) -> dict:
+        """Return only the requested rows and rows cited by the selected responses."""
+        slug = self.verdicts[uid][0]["suite"]
+        original, reference = self.questions[uid]
+        target = original["query"]
+        rows, labels = self.tables[slug, original["doc"]]
+        by_id = target["id"] if target["id"] in rows else None
+        by_label = labels.get(key(target["label"]))
+        needed = {by_id, by_label}
+        forms = [self._form(member, rows, needed) for member in (uid, *others)]
+        related = sorted(rows[code] for code in needed if code in rows)
+        return {"selected": uid, "suite": slug, "document": original["doc"],
+                "language": original["lang"], "requested": target, "by_id": by_id, "by_label": by_label,
+                "expected": {k: reference[k] for k in ("status", "value", "unit", "citations")},
+                "row_count": len(rows), "rows": [row for _, row in related], "forms": forms}
+
+
+def explain(study: Study, runs: list[Submission], report: dict, cases: list[dict], grouping: dict | None,
+            *, request: str | None = None, case: str | None = None, first: str = "failed") -> dict:
+    """Use the same verdicts as study score. Never serialize an unusable reply."""
+    evidence = Evidence(study, runs, report, cases)
+    uid = _select(evidence.verdicts, request=request, case=case, first=first, readers=len(runs))
+    members = set()
+    if grouping is not None:
+        for group in grouping["groups"]:
+            if uid in group["requests"]:
+                members.update(group["requests"])
+                break
+    others = [member for member in evidence.questions if member != uid and member in members]
+    return {"schema": "veritas-explanation-v1", **evidence.info, **evidence.record(uid, others)}
 
 
 MESSAGES = {
