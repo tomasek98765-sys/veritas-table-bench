@@ -11,7 +11,7 @@ Try the [single-turn submission guide](docs/submissions.md) with the local rule 
 
 Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
 
-Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate a trusted packet and write a receipt. Choose **public-500**, **depots-864**, **wordings-5184** or [**tables-576**](docs/tables.md#verify-it-locally). Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
+Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate a trusted packet and write a receipt. Choose **public-500**, **depots-864**, **wordings-5184**, [**tables-576**](docs/tables.md#verify-it-locally) or [**territories-80**](docs/territories.md#review-a-new-submission). Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
 
 To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
 
@@ -78,7 +78,7 @@ The version in the guides describes the current source. Keep the public ZIP, whe
 
 From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. Everything runs locally in a temporary copy of the commit. The builder checks every non-hidden project file in a Python source distribution against the Git snapshot, then uses that archive to build the wheel. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
 
-The builder recomputes the three studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with five offline pages and four reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
+The builder recomputes the four studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with six offline pages and five reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
 
 The builder runs **python -IBS tools/verify_release.py** before making the output directory available. To [verify the files again](docs/downloads.md) after copying them, run **python -IBS tools/verify_release.py runs/dist** from a trusted checkout. Record the manifest digest separately before distribution.
 

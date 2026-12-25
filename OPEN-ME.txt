@@ -21,6 +21,12 @@ one reader answers the same query six ways. Wordings-5184.zip includes
 all 864 original requests. Keep their scores separate. Rebuild it with
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 
+Open TERRITORIES.html to see a correct conflict with the wrong evidence.
+Try the two years and both measures in the Czech Statistical Office data.
+Give a reader only reader-tasks/Territories-80.zip. See docs/territories.md.
+python -BS -m tools.reproduce_territories --rerun --out runs/czech
+python -IBS tools/audit_territories.py
+
 Open TABLES.html to compare the same question across six changing tables.
 See why 60.41 m³ belongs to an order the question explicitly excludes.
 Rebuild this page and check the saved replies with
@@ -66,6 +72,12 @@ Ve Veritas.html vyber „Alespoň jednou nepodložené číslo“ a porovnej
 šest odpovědí na různé formulace stejného dotazu. Wordings-5184.zip
 obsahuje i všech 864 původních otázek. Skóre obou sad proto nesčítej.
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
+
+V TERRITORIES.html prozkoumej správně rozpoznaný rozpor s chybnou citací.
+Vyzkoušej oba roky i ukazatele z tabulek ČSÚ. Čtečce dej pouze
+reader-tasks/Territories-80.zip. Návod najdeš v docs/territories.cs.md.
+python -BS -m tools.reproduce_territories --rerun --out runs/czech
+python -IBS tools/audit_territories.py
 
 V TABLES.html porovnej odpovědi na stejnou otázku v šesti tabulkách.
 Uvidíš, proč 60,41 m³ patří k objednávce, kterou má čtečka vynechat.

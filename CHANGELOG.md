@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0rc6 · Release candidate
+
+- [Check 80 Czech and English requests on real public statistics](docs/territories.md). Compare the first attempts of two local classifiers, reproduce the scores offline and inspect the original source references. The [Czech guide](docs/territories.cs.md) includes the same commands.
+- Open **TERRITORIES.html** in the full ZIP to inspect a citation error, follow a translation and switch years or measures. The task ZIP contains only reader inputs and the source credit.
+- Accept a three-file reader ZIP directly with `--packet` and write one with `study prepare --zip`. Review two-file contributions with `tools.review_run --task territories-80`. Check new unseen declarations against the pilot and retain earlier archived results.
+
 ## 0.3.0rc5 · Release candidate
 
 - [Test whether an answer follows a changed table](docs/tables.md). Check six versions of each of 96 questions, from the original data and both local classifiers. The archive includes the plan, first attempts and a standalone scorer.

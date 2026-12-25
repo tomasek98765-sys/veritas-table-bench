@@ -35,19 +35,21 @@ Open **runs/results/review.html**. The ID-and-name rule passes 1/20 on these cor
 | Depots replication | 864 | `4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586` |
 | Six wordings of each Depots query | 5,184 | `0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552` |
 | [Six tables for each question](tables.md) | 576 | `31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f` |
+| [Czech population and age tables](territories.md) | 80 | `025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4` |
 
 Choose one file from **reader-tasks/** in the full ZIP or use the download controls in **Veritas.html**. Only **TASK.txt**, **packet.json** and **requests.jsonl** go to the reader. Keep the checkout, HTML, annotations, answers, scores and other runs separate.
 
-| File | Rebuild from a trusted checkout | Folder to share |
+| File | Rebuild from a trusted checkout | Reader input to share |
 | --- | --- | --- |
 | Public-500.zip | `python -BS -m veritas study prepare --out runs/public` | runs/public/ |
 | Depots-864.zip | `python -BS -m tools.reproduce_study --out runs/depots` | runs/depots/draw/packet/ |
 | Wordings-5184.zip | `python -BS -m tools.wording --out runs/forms` | runs/forms/packet/ |
 | Tables-576.zip | `python -BS -m tools.reproduce_tables --out runs/tables` | runs/tables/draw/packet/ |
+| Territories-80.zip | `python -BS -m tools.territories --out runs/czech` | runs/czech/Territories-80.zip |
 
 The third packet includes all 864 requests in the second. Select a task before collection and keep their totals separate. [Score the six wordings](wordings.md#score-a-new-reader) to see how many distinct queries failed at least once.
 
-Both original samples, Depots and Tables-576, are now public. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
+All five tasks are public. Preserve the [data credit](../examples/study/territories/README.md) in the Czech pilot ZIP. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
 
 The [overlap check](plans.md#check-prior-exposure) also applies to unplanned runs. An exact replay of the historical first attempts is identified separately. A changed date, output or answer key cannot inherit that status.
 
@@ -128,7 +130,7 @@ Use [study explain](explain.md) to inspect a single failure with its question an
 
 Share the two data files, packet name and digest, source revision, collection method, exposure rationale and the exact reproduction command in a pull request. Include the numbers of invalid outputs and abstentions. Identify known limitations and anyone involved in authoring or tuning the data. Reviewers should run **check** and **score** from a trusted checkout with the original packet. They do not need to execute contributor code. File hashes establish consistency with the supplied record. They do not authenticate the provider or prove the reported settings.
 
-For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/**, **contributions/wordings-5184/** or **contributions/tables-576/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
+For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/**, **contributions/wordings-5184/**, **contributions/tables-576/** or **contributions/territories-80/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
 
 ## Recompute a contribution
 
@@ -140,7 +142,7 @@ Work in a trusted copy of this project. Place only the two regular input files i
 python -EBS -m tools.review_run --task public-500 --submission runs/local --out runs/rechecked
 ~~~
 
-For the 864-case study, choose **--task depots-864**. For the six wordings, choose **--task wordings-5184**. For the six table versions, choose **--task tables-576**. The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The wording test adds **wordings.json** and **WORDINGS.md**. The table test adds **tables.json** and **TABLES.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
+For the 864-case study, choose **--task depots-864**. For the six wordings, choose **--task wordings-5184**. For the six table versions, choose **--task tables-576**. For the Czech pilot, choose [**--task territories-80**](territories.md#review-a-new-submission). The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The wording test adds **wordings.json** and **WORDINGS.md**. The table test adds **tables.json** and **TABLES.md**. The pilot adds **territories.json** and **TERRITORIES.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
 
 The receipt hashes both original files and all regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the two archived classifiers on the other three tasks. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
 

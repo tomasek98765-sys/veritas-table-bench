@@ -17,10 +17,11 @@ python -BS -m veritas study score --suite challenge --packet runs/task.zip --run
 | Všech sedm ukázek pohromadě | **Veritas.html** |
 | Porovnání šesti formulací stejného dotazu | **Veritas.html** → **Alespoň jednou nepodložené číslo** |
 | Výsledky obou klasifikátorů a konkrétní chyby | **STUDY.html** |
+| [Kontrola citací na datech ČSÚ](territories.cs.md) | **TERRITORIES.html** |
 | [Stejná otázka a šest různých tabulek](tables.cs.md) | **TABLES.html** |
 | Původních 500 otázek nebo vlastní tabulku CSV | **START.html** |
 | Dvě jazyková cvičení se záměrnými chybami | **CS-EN.html** |
-| Čtyři sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
+| Pět sad zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
 
 Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším.
 
@@ -94,7 +95,7 @@ V **runs/compared/SUMMARY.md** najdeš 162 a 213 správných odpovědí. V **cha
 
 ### Jak poznat dříve použité zadání
 
-Označení **unseen** patří jen doloženému prvnímu měření na dosud neveřejných datech. Příkazy **study check** se zadaným během, **study score** a **study explain** kontrolují překryv i bez plánu. Porovnají texty všech 500 vývojových otázek a 5 184 znění o depech. Ověří i dvojice kódů a názvů v řádcích a zadáních včetně chybějících údajů. Zápis české diakritiky se při kontrole sjednotí. Velká a malá písmena v kódech mají stále různý význam.
+Označení **unseen** patří jen doloženému prvnímu měření na dosud neveřejných datech. Příkazy **study check** se zadaným během, **study score** a **study explain** kontrolují překryv i bez plánu. Porovnají texty všech 500 vývojových otázek, 5 184 znění o depech, 96 otázek k měnícím se tabulkám a 80 otázek k údajům ČSÚ. Ověří i dvojice kódů a názvů v řádcích a zadáních včetně chybějících údajů. Zápis české diakritiky se při kontrole sjednotí. Velká a malá písmena v kódech mají stále různý význam.
 
 V **study.json** najdeš u běhů označených **unseen** položku **exposure_check**. Stav **no_known_overlap** znamená, že kontrola nenašla přesnou shodu. Nezávislost a dřívější přístup k úlohám musí ověřit člověk. Stav **archived_replay** znamená přesnou kopii uloženého původního pokusu. Pro nové opakování veřejné studie zvol **public**, při trénování na těchto datech **trained**. Pokud předchozí znalost nelze doložit, použij **unknown** a výsledky vyhodnoť samostatně.
 

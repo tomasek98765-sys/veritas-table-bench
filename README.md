@@ -49,6 +49,10 @@ We trained two local classifiers on 500 development questions, froze their weigh
 
 The project authored the tasks and readers. The sets overlap and are now public. These results describe supervised classifiers. They do not estimate LLM performance. The [historical Astra example](docs/results.md) used a separate batched protocol.
 
+## Can a correct decision have the wrong evidence?
+
+Open **TERRITORIES.html** in the full ZIP or [replay 80 questions on Czech public data](docs/territories.md). A reader correctly flagged a conflict about two districts but cited a third district the question excluded. Every cited row existed. The two classifiers passed **52/80** and **48/80**. This public pilot uses selected rows from the Czech Statistical Office's 2024 and 2025 population tables.
+
 ## What changes when the table changes?
 
 Open **TABLES.html** or [reproduce the six-table test](docs/tables.md). The question stays fixed while values, names and codes move. BernoulliNB got **350/576** replies right, the tree **264/576**. Both passed all six tables for exactly the same **24/96** questions. In one failure a reader cited the correct volume for an order the question explicitly excluded.

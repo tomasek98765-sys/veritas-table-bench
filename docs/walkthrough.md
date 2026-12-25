@@ -9,6 +9,7 @@ From the full ZIP, extract all files. From a source checkout, run the Python exa
 | Explore seven panels without installing anything | **Veritas.html** in a browser with JavaScript enabled |
 | Compare six wordings of one request | **Veritas.html** → **At least one unsupported number** |
 | Check the two classifiers, including row evidence | **STUDY.html** |
+| [Inspect citations on public Czech statistics](territories.md) | **TERRITORIES.html** |
 | [Keep one question and change the table](tables.md) | **TABLES.html** |
 | Explore the original 500 tasks or build your own CSV test | **START.html** |
 | See how two revisions can score equally and fail differently | **CS-EN.html** |

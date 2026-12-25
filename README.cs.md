@@ -51,6 +51,10 @@ Dva místní klasifikátory jsme natrénovali na 500 vývojových otázkách. Te
 
 Úlohy i modely pocházejí ze stejného projektu. Sady se překrývají a jsou nyní veřejné. Ze skóre klasifikátorů nelze usuzovat na výkon jazykových modelů. [Historická ukázka s Astrou](docs/results.md) proběhla po dávkách za jiných podmínek.
 
+## Stačí správně poznat rozpor?
+
+Otevři **TERRITORIES.html** v úplném ZIPu nebo [zopakuj 80 otázek nad daty ČSÚ](docs/territories.cs.md). Čtečka správně poznala rozpor mezi dvěma okresy, ale jako doklad uvedla třetí, výslovně vyloučený okres. Všechny citované řádky přitom existovaly. Dva klasifikátory uspěly v **52/80** a **48/80** případech. Veřejný pilot vychází z vybraných řádků tabulek ČSÚ pro roky 2024 a 2025.
+
 ## Co když se změní tabulka?
 
 Otevři **TABLES.html** nebo [zopakuj pokus se šesti tabulkami](docs/tables.cs.md). Otázka zůstává stejná, mění se čísla, názvy a kódy. BernoulliNB uspěl u **350 z 576** odpovědí, strom u **264 z 576**. Všech šest verzí zvládly oba modely u stejných **24 z 96** otázek. V jedné z ukázek čtečka správně citovala objem objednávky, kterou měla výslovně vynechat.

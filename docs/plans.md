@@ -55,7 +55,7 @@ The primary score counts exact passes over **every request**. It requires the ri
 | Protocol | Veritas version, protocol identifier, primary metric, baseline, required number of wordings and checked development sets. Keep the source commit separately to identify the exact code. |
 | Systems | All declared settings and identities, including order. A valid collection date is required on the submission and excluded from the plan. |
 | Overlap | `--disjoint-from` rejects repeated question text or the same ID and full label anywhere among rows and selectors. Text and labels ignore case and whitespace differences. IDs are case-sensitive. Overlap checks apply Unicode NFC to all three fields. Prompts and grading retain the original text. |
-| Unseen | Plans and completed submissions marked `unseen` are checked against 500 development questions, 5,184 public Depots wordings, 432 Depots ID and label combinations, 96 Tables-576 questions and 312 Tables-576 ID and label combinations. The checks include absent selectors. |
+| Unseen | Plans and completed submissions marked `unseen` are checked against 500 development questions, 5,184 public Depots wordings, 432 Depots ID and label combinations, 96 Tables-576 questions, 312 Tables-576 ID and label combinations, and the 80 questions and 14 code/name combinations in [Territories-80](territories.md). The checks include absent selectors. |
 
 The evaluator reconstructs the canonical plan from local data. The result in **study.json** records the plan digest and `expected_digest_supplied`. Without `--plan-sha256` the local match has no separately supplied digest. A mismatch fails with exit 2 before writing results. A successful check without runs only validates the setup.
 
@@ -63,7 +63,7 @@ These checks cannot establish when a plan was made, who authored a dataset, whet
 
 ## Check prior exposure
 
-The 864 original Depots requests occur again in the six-wording task. [Tables-576](tables.md) adds 96 questions, each repeated across six tables. The overlap check covers **5,780 distinct public questions** in total. It checks the question even if a contributor has attached different rows or annotated a different target. For example, removing “II” from a selector while retaining the original “High Depot II” question still reuses the text.
+The 864 original Depots requests occur again in the six-wording task. [Tables-576](tables.md) adds 96 questions, each repeated across six tables. The Czech pilot adds 80 questions. The overlap check covers **5,860 distinct public questions** in total. It checks the question even if a contributor has attached different rows or annotated a different target. For example, removing “II” from a selector while retaining the original “High Depot II” question still reuses the text.
 
 **study collect** preserves the attempt data and checks its format. Use **study check** with the trusted suite, packet and each **--run** to check exposure. **study score** and **study explain** perform the same check, even without a plan. An overlapping `unseen` declaration exits 2 before writing results. Preserve the original files, investigate and correct the declaration if necessary. Use `public` for a replication, `trained` for data used in training or tuning, or `unknown` when exposure cannot be established.
 
