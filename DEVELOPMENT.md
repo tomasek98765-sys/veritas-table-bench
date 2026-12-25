@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc4
+
+We used temporary copies of genuine rule outputs to test a false **unseen** declaration. On rc3, planning and contribution review rejected it, but **study check**, **study score** and **study explain** accepted all 500 public prompts without a plan. All five now reject it. Additional controls cover Czech names written with decomposed accents and a public question reused with different annotations and rows. The [overlap check](docs/plans.md) can flag known reuse. It cannot establish the provenance of a new run.
+
+On Linux, CPython 3.12.14 passed 368 tests, including all 357 from rc3. Without site packages, 3.12.14 and 3.13.5 each passed 343 and skipped 25 optional tests. Both produced byte-identical portable pages and comparison files. A fresh extraction of the Python source archive passed 45 targeted tests and reproduced both classifier experiments and the portable page. All 12 rc3 prediction files and the scores in four starter reports matched.
+
+We checked 5,184 prompts, 10,368 replies and their verdicts against the original records. Node.js exercised the bilingual comparison, single-reader review, public rules and all four change filters in a simulated DOM. Browser layout, mobile downloads and hosted CI for this candidate remain unverified.
+
 ## 0.3.0rc3
 
 On Linux, CPython 3.12.14 passed all 357 tests including the 350 from rc2. Without site packages CPython 3.12.14 and 3.13.5 each passed 332 and skipped 25 optional tests. Both versions produced identical portable pages and identical files for the planned six-wording comparison with **--html**. We recovered all 12 prediction files and all scores from the four rc2 starter reports. Both classifier replays, the portable page build and 34 targeted tests passed in a clean Python source archive.
