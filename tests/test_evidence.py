@@ -60,6 +60,35 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn(b"reconstructed requests differ", proc.stderr)
         self.assertEqual(proc.stdout, b"")
 
+    def test_each_readme_quotes_a_real_failure_and_the_two_correct_source_rows(self):
+        for lang, guide, number in (("en", "README.md", "0035"), ("cs", "README.cs.md", "0048")):
+            with self.subTest(guide=guide):
+                text = (audit.ROOT.parents[1] / guide).read_text(encoding="utf-8")
+                self.assertIn(f"tools/audit_study.py --case {number}", text)
+                example = audit.audit(number=number)["example"]
+                form = example["forms"]["replacement"]
+                self.assertIn("> " + form["question"], text.splitlines())
+                self.assertEqual(example["language"], lang)
+                self.assertEqual(example["expected"], "unknown")
+                self.assertEqual(example["citations"], [])
+                self.assertNotIn(example["requested_label"], [r["label"] for r in example["table"]])
+                result = form["replies"]["tree"]
+                self.assertFalse(result["passed"])
+                wrong = result["answer"]
+                cited, = wrong["citations"]
+                self.assertNotEqual(cited, example["requested_id"])
+                rows = {r["id"]: r for r in example["table"]}
+                for field in ("value", "unit"):
+                    self.assertEqual(wrong[field], rows[cited][field])
+                for code in (cited, example["requested_id"]):
+                    row = rows[code]
+                    value = row["value"].replace("-", "−")
+                    if lang == "cs":
+                        value = value.replace(".", ",")
+                    self.assertIn(f"| {code} | {row['label']} | {value} {row['unit']} |", text.splitlines())
+                    if code == cited:
+                        self.assertIn(f"**{value} {row['unit']}**", text)
+
     def test_corrupt_aggregate_and_substituted_response_both_fail(self):
         self.copy_inputs()
         source = self.root / "depots/study.json"
