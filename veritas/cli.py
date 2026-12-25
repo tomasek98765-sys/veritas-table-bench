@@ -143,8 +143,12 @@ def _parser() -> argparse.ArgumentParser:
                              help="exit 1 for any new unsafe answer vs first run")
             cmd.add_argument("--fail-on-errors", action="store_true",
                              help="exit 1 for any failed case after writing results")
-            cmd.add_argument("--fail-on-language-difference", action="store_true",
-                             help="exit 1 if matched CS and EN responses differ, implies --languages")
+            language_checks = cmd.add_mutually_exclusive_group()
+            language_checks.add_argument("--fail-on-language-difference", action="store_true",
+                                         help="exit 1 if matched CS and EN responses differ, implies --languages")
+            language_checks.add_argument("--fail-on-new-language-difference", action="store_true",
+                                         help="exit 1 for a new CS/EN disagreement vs the first run, "
+                                              "implies --languages")
     return parser
 
 
@@ -347,6 +351,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("--fail-on-regression requires at least two --run arguments")
             if args.fail_on_new_unsafe and len(args.run) < 2:
                 raise ValueError("--fail-on-new-unsafe requires at least two --run arguments")
+            if args.fail_on_new_language_difference and len(args.run) < 2:
+                raise ValueError("--fail-on-new-language-difference requires at least two --run arguments")
             report = build_report(suite, [_run_input(arg) for arg in args.run], track=args.track)
         with _new_output(args.out) as folder:
             if args.command == "restore":
@@ -354,9 +360,11 @@ def main(argv: list[str] | None = None) -> int:
 
                 report, original = restore(args.archive, folder, source=args.source, original=args.suite,
                                            counts_only=args.summary_only)
-                if (args.fail_on_regression or args.fail_on_new_unsafe) and len(report["runs"]) < 2:
+                if (args.fail_on_regression or args.fail_on_new_unsafe or
+                        args.fail_on_new_language_difference) and len(report["runs"]) < 2:
                     raise ValueError("comparison checks require at least two saved runs")
-            language_gate = args.command != "demo" and args.fail_on_language_difference
+            new_only = args.command != "demo" and args.fail_on_new_language_difference
+            language_gate = new_only or (args.command != "demo" and args.fail_on_language_difference)
             language_failed = False
             if args.languages or language_gate:
                 from .languages import counts_only, summary as language_summary
@@ -364,8 +372,12 @@ def main(argv: list[str] | None = None) -> int:
 
                 languages = compare_languages(report)
                 if language_gate and not languages["aligned"]:
-                    raise ValueError("--fail-on-language-difference needs at least one matched CS/EN query")
-                language_failed = language_gate and any(entry["different"] for entry in languages["runs"])
+                    option = "--fail-on-new-language-difference" if new_only else "--fail-on-language-difference"
+                    raise ValueError(f"{option} needs at least one matched CS/EN query")
+                if new_only:
+                    language_failed = any(change["new_differences"] for change in languages["changes"])
+                elif language_gate:
+                    language_failed = any(entry["different"] for entry in languages["runs"])
                 public = counts_only(languages) if args.summary_only else languages
                 (folder / "languages.json").write_text(json.dumps(public, indent=2, ensure_ascii=False) + "\n",
                                                         encoding="utf-8", newline="\n")
@@ -396,7 +408,8 @@ def main(argv: list[str] | None = None) -> int:
 
                 write_junit(folder / "junit.xml", report, regression=args.fail_on_regression,
                             new_unsafe=args.fail_on_new_unsafe, errors=args.fail_on_errors,
-                            anonymous=args.summary_only, languages=languages if language_gate else None)
+                            anonymous=args.summary_only, languages=languages if language_gate else None,
+                            new_language_only=new_only)
         print(table)
         if args.summary_only:
             print("Counts only: summary.json")

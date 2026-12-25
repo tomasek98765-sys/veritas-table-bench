@@ -11,6 +11,7 @@ _OUTCOMES = ("both_passed", "cs_only", "en_only", "both_failed")
 _FIELDS = ("status", "value", "unit", "citations")
 _COUNTS = (*_OUTCOMES, "different", "same_failed", "unsafe_only_cs", "unsafe_only_en",
            *(field + "_changed" for field in _FIELDS))
+_DELTAS = ("new_differences", "resolved_differences", "persistent_differences")
 
 
 def alignment(cases: list[dict]) -> dict:
@@ -68,23 +69,41 @@ def _run(cases: list[dict], pairs: list, entry: dict) -> dict:
     return {"name": entry["name"], **counts, "pairs": details}
 
 
+def _compare(base: dict, candidate: dict) -> dict:
+    """Compare aligned queries individually. Equal totals can conceal a regression."""
+    counts = dict.fromkeys(_DELTAS, 0)
+    transitions = []
+    # Both lists are built from the same ordered alignment in diagnose().
+    for old, new in zip(base["pairs"], candidate["pairs"], strict=True):
+        before, after = old["differences"], new["differences"]
+        if before and after:
+            counts["persistent_differences"] += 1
+        elif before or after:
+            counts["new_differences" if after else "resolved_differences"] += 1
+            transitions.append({"cs": new["cs"], "en": new["en"], "before": before, "after": after})
+    return {"base": base["name"], "candidate": candidate["name"], **counts, "transitions": transitions}
+
+
 def diagnose(report: dict) -> dict:
     """Summarize a freshly scored report. The query key does not establish a translation."""
     cases = report["cases"]
     index = alignment(cases)
     pairs = index["pairs"]
+    runs = [_run(cases, pairs, r) for r in report["runs"]]
     return {"schema": "veritas-languages-v1", "version": report["version"],
             "source": report["source"], "track": report["track"],
             "total": len(cases), "aligned": len(pairs),
             "unmatched_cases": index["unmatched_cases"], "ambiguous_cases": index["ambiguous_cases"],
-            "runs": [_run(cases, pairs, r) for r in report["runs"]]}
+            "runs": runs, "changes": [_compare(runs[0], run) for run in runs[1:]]}
 
 
 def counts_only(result: dict) -> dict:
     keys = ("schema", "version", "source", "track", "total", "aligned", "unmatched_cases", "ambiguous_cases")
     return {**{k: result[k] for k in keys},
             "runs": [{"name": f"run-{i}", **{k: run[k] for k in _COUNTS}}
-                     for i, run in enumerate(result["runs"], 1)]}
+                     for i, run in enumerate(result["runs"], 1)],
+            "changes": [{"base": "run-1", "candidate": f"run-{i}", **{k: change[k] for k in _DELTAS}}
+                        for i, change in enumerate(result["changes"], 2)]}
 
 
 def summary(result: dict) -> str:
@@ -94,24 +113,28 @@ def summary(result: dict) -> str:
     if not result["aligned"]:
         lines.append("  No comparable responses. Match one CS and one EN question by table, ID and label.")
         return "\n".join(lines)
-    for run in result["runs"]:
+    for i, run in enumerate(result["runs"]):
         n = run["different"]
         differences = "1 response differs" if n == 1 else f"{n} responses differ"
         lines.append(f"  {run['name']} | correct in both {run['both_passed']} | "
                      f"{differences} | identical failures {run['same_failed']}")
+        new_ids = set()
+        if i:
+            change = result["changes"][i - 1]
+            lines.append(f"    vs {change['base']} | new differences {change['new_differences']} | "
+                         f"resolved {change['resolved_differences']} | persistent {change['persistent_differences']}")
+            new_ids = {p["cs"] for p in change.get("transitions", []) if p["after"]}
         if not run["different"]:
             continue
         fields = ", ".join(f"{field} {run[field + '_changed']}" for field in _FIELDS)
         lines.append(f"    Changes: {fields} | unsafe only in CS {run['unsafe_only_cs']}, "
                      f"only in EN {run['unsafe_only_en']}")
         if "pairs" in run:
-            shown = 0
-            for pair in run["pairs"]:
-                if pair["differences"]:
-                    lines.append(f"    {pair['cs']} / {pair['en']} · {', '.join(pair['differences'])}")
-                    shown += 1
-                    if shown == 5:
-                        break
-            if run["different"] > shown:
-                lines.append(f"    (+{run['different'] - shown} more)")
+            examples = [p for p in run["pairs"] if p["differences"]]
+            examples.sort(key=lambda p: p["cs"] not in new_ids)
+            for pair in examples[:5]:
+                marker = "new · " if pair["cs"] in new_ids else ""
+                lines.append(f"    {marker}{pair['cs']} / {pair['en']} · {', '.join(pair['differences'])}")
+            if len(examples) > 5:
+                lines.append(f"    (+{len(examples) - 5} more)")
     return "\n".join(lines)

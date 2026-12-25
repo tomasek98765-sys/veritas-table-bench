@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from tools.language_demo import generate
+from tools.language_demo import showcase
 from veritas.languages import counts_only
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +54,7 @@ def starter(page, width, screenshots):
 
 
 def example(page, width, folder, expected, screenshots):
-    page.set_content((folder / "report.html").read_text(encoding="utf-8"))
+    page.set_content((folder / "CS-EN.html").read_text(encoding="utf-8"))
     page.locator("#en").click()
     page.get_by_role("button", name="CS / EN differences 6", exact=True).click()
     check(page.locator("#quantity").text_content() == "12 of 60", "Six different pairs")
@@ -65,7 +65,7 @@ def example(page, width, folder, expected, screenshots):
     for field in ("status_changed", "value_changed", "unit_changed", "citations_changed",
                   "unsafe_only_cs", "unsafe_only_en", "same_failed"):
         page.locator("#languageCounts ." + field).click()
-        total = expected["runs"][1][field] * 2
+        total = expected[0]["runs"][1][field] * 2
         check(page.locator("#quantity").text_content() == f"{total} of 60", field)
         first = page.locator("#case").inner_text()
         page.locator("#parallel").click()
@@ -74,6 +74,34 @@ def example(page, width, folder, expected, screenshots):
         check(page.locator("#quantity").text_content() == f"{total} z 60", field)
         fits(page, width, "Filtered diagnostics " + field)
         page.locator("#en").click()
+    check_download(page, expected[0])
+    if width <= 840:
+        page.locator("#suiteSelect").select_option("1")
+    else:
+        page.locator("#switch button").nth(1).click()
+    if not page.locator("#analysis").is_visible():
+        page.locator("#analyze").click()
+    check(page.locator("#languageCounts .new_differences b").inner_text() == "1", "New difference")
+    if screenshots and width in (390, 1280):
+        page.mouse.move(0, 0)
+        page.locator("#languageReview").screenshot(path=screenshots / f"changes-{width}.png")
+    for field, code in (("new_differences", "C19"), ("resolved_differences", "A12")):
+        page.locator("#languageCounts ." + field).click()
+        check(page.locator("#quantity").text_content() == "2 of 60", field)
+        check(code in page.locator("#question").inner_text(), "Unexpected transition")
+        page.locator("#parallel").click()
+        check(code in page.locator("#question").inner_text(), "Mismatched transition")
+        fits(page, width, "Revision " + field)
+    page.locator("#languageCounts .persistent_differences").click()
+    check(page.locator("#quantity").text_content() == "10 of 60", "Persistent differences")
+    page.locator("#baseRun").select_option("1")
+    page.locator("#report button.run").first.click()
+    page.locator("#languageCounts .new_differences").click()
+    check("A12" in page.locator("#question").inner_text(), "Reversed comparison")
+    check_download(page, expected[1])
+
+
+def check_download(page, expected):
     with page.expect_download() as downloaded:
         page.locator("#languageDownload").click()
     check(downloaded.value.suggested_filename == "veritas-languages.json", "Download filename")
@@ -94,7 +122,7 @@ def main():
         args.screenshots.mkdir(parents=True)
     with TemporaryDirectory() as work, sync_playwright() as pw:
         folder = Path(work) / "example"
-        expected = counts_only(generate(folder))
+        expected = [counts_only(result) for result in showcase(folder)]
         browser = pw.chromium.launch(headless=True, executable_path=args.chromium)
         print("Chromium", browser.version)
         for width in WIDTHS:

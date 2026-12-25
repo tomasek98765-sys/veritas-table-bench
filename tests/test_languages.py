@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from xml.etree import ElementTree
 
-from tools.language_demo import generate
+from tools.language_demo import generate, showcase
 from tools.prices import orders
 from tools.replay import PANELS, comparison
 from veritas.baselines import demo_runs
@@ -25,6 +25,7 @@ from veritas.report import build_report
 ROOT = Path(__file__).resolve().parents[1]
 NODE = os.environ.get("VERITAS_NODE") or shutil.which("node")
 GATE = "--fail-on-language-difference"
+NEW_GATE = "--fail-on-new-language-difference"
 
 
 def selector(lang, doc="source", uid="A", label="Čaj Plus"):
@@ -120,7 +121,11 @@ class LanguageTests(unittest.TestCase):
 
     @unittest.skipUnless(NODE, "Node.js required for browser parity tests")
     def test_browser_and_python_compare_the_same_pairs_and_download_identical_counts(self):
-        reports = [self.report(), self.sample, *(comparison(name) for name in PANELS)]
+        path = self.root / "revisions"
+        generate(path, compare_revisions=True)
+        revisions = json.loads((path / "report.json").read_text(encoding="utf-8"))
+        reversed_runs = dict(revisions, runs=revisions["runs"][::-1])
+        reports = [self.report(), self.sample, revisions, reversed_runs, *(comparison(name) for name in PANELS)]
         data = subprocess.check_output([NODE, str(ROOT / "tests/browser_languages.cjs")],
                                        input=json.dumps(reports).encode(), timeout=20)
         for report, actual in zip(reports, json.loads(data), strict=True):
@@ -130,6 +135,7 @@ class LanguageTests(unittest.TestCase):
             self.assertEqual(actual["counts"], counts_only(result))
             for pairs, run in zip(actual["runs"], result["runs"], strict=True):
                 self.assertEqual(pairs, run["pairs"])
+            self.assertEqual(actual["transitions"], [c["transitions"] for c in result["changes"]])
 
     def test_walkthrough_is_reproducible_and_returns_actionable_examples(self):
         out = self.root / "walkthrough"
@@ -220,3 +226,127 @@ class LanguageTests(unittest.TestCase):
         result = json.loads((out / "languages.json").read_text(encoding="utf-8"))
         self.assertEqual([r["same_failed"] for r in result["runs"]], [17, 11])
         self.assertEqual(ElementTree.parse(out / "junit.xml").getroot().get("failures"), "0")
+
+    def test_equal_scores_can_hide_a_new_difference_in_another_pair(self):
+        demo = self.root / "revisions"
+        result = generate(demo, compare_revisions=True)
+        report = json.loads((demo / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["runs"][0]["summary"], report["runs"][1]["summary"])
+        self.assertEqual(report["runs"][1]["summary"]["passed"], 51)
+        self.assertEqual([r["different"] for r in result["runs"]], [6, 6])
+        self.assertEqual(counts_only(result)["changes"], [
+            dict(base="run-1", candidate="run-2", new_differences=1,
+                 resolved_differences=1, persistent_differences=5)])
+        by_id = {c["id"]: c["query"]["id"] for c in report["cases"]}
+        transitions = result["changes"][0]["transitions"]
+        self.assertEqual({by_id[t["cs"]]: (t["before"], t["after"]) for t in transitions},
+                         {"A12": (["value"], []), "C19": ([], ["value"])})
+        new = next(p for p in transitions if p["after"])
+        target = f'{new["cs"]} / {new["en"]}'
+        for cmd, args in (
+            ("restore", (demo,)),
+            ("compare", (demo, demo, "--base-run", "Dříve", "--candidate-run", "Nyní")),
+            ("score", ("--track", "structured", "--run", f"Dříve={demo}/predictions-1.jsonl",
+                       "--run", f"Nyní={demo}/predictions-2.jsonl")),
+        ):
+            with self.subTest(command=cmd):
+                out = self.root / cmd
+                text = self.cli(cmd, *args, "--suite", demo / "suite", NEW_GATE, "--junit", "--out", out,
+                                status=1)
+                self.assertIn("new differences 1 | resolved 1 | persistent 5", text)
+                self.assertIn("new · " + target, text)
+                self.assertEqual(json.loads((out / "languages.json").read_text(encoding="utf-8")), result)
+                xml = ElementTree.parse(out / "junit.xml").getroot()
+                self.assertEqual((xml.get("tests"), xml.get("failures")), ("30", "1"))
+                failure = xml.find(".//failure")
+                self.assertEqual(failure.attrib, {"type": "new_language_difference", "message": "value"})
+                self.assertEqual(xml.find(".//testcase[failure]").get("name"), target)
+                self.assertEqual([s.get("name") for s in xml], ["CS/EN · Nyní"])
+
+    def test_both_experiments_in_the_portable_download_are_replayable(self):
+        folder = self.root / "examples"
+        reports = showcase(folder)
+        self.assertEqual(len(reports), 2)
+        for result, name in zip(reports, ("example", "revisions"), strict=True):
+            raw = json.loads((folder / name / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(result, diagnose(raw))
+        self.assertEqual([d["changes"][0]["new_differences"] for d in reports], [6, 1])
+        self.assertIn("Before and after", (folder / "CS-EN.html").read_text(encoding="utf-8"))
+        if NODE:
+            log = subprocess.check_output([NODE, str(ROOT / "tests/dashboard.cjs"), "--stdin"],
+                                          input=(folder / "CS-EN.html").read_bytes(), timeout=30)
+            self.assertIn(b"480 cases inspected", log)
+
+    def test_each_candidate_is_compared_to_the_first_run(self):
+        clean = self.root / "clean.jsonl"
+        errors = self.root / "errors.jsonl"
+        write_jsonl(clean, self.clean)
+        write_jsonl(errors, self.changed)
+        out = self.root / "multi"
+        self.cli("score", "--suite", self.suite.root, "--run", f"A={errors}", "--run", f"B={clean}",
+                 "--run", f"C={errors}", NEW_GATE, "--junit", "--out", out)
+        result = json.loads((out / "languages.json").read_text(encoding="utf-8"))
+        self.assertEqual(counts_only(result)["changes"], [
+            dict(base="run-1", candidate="run-2", new_differences=0,
+                 resolved_differences=6, persistent_differences=0),
+            dict(base="run-1", candidate="run-3", new_differences=0,
+                 resolved_differences=0, persistent_differences=6)])
+        xml = ElementTree.parse(out / "junit.xml").getroot()
+        self.assertEqual((xml.get("tests"), xml.get("failures")), ("60", "0"))
+        self.assertEqual([s.get("name") for s in xml], ["CS/EN · B", "CS/EN · C"])
+        strict = self.root / "all"
+        self.cli("restore", out, "--suite", self.suite.root, GATE, "--junit", "--out", strict, status=1)
+        self.assertEqual(ElementTree.parse(strict / "junit.xml").getroot().get("failures"), "12")
+
+    def test_consistency_can_be_restored_by_making_both_responses_wrong(self):
+        clean, changed = deepcopy(self.clean), deepcopy(self.clean)
+        i, j = next((i, j) for i, j in alignment(self.suite.questions)["pairs"] if clean[i]["status"] == "answer")
+        clean[i]["unit"] = "bad"
+        changed[i]["unit"] = changed[j]["unit"] = "bad"
+        rows = [("first", clean), ("candidate", changed)]
+        diff = diagnose(build_report(self.suite, rows))
+        self.assertEqual(diff["changes"][0]["resolved_differences"], 1)
+        self.assertEqual(diff["runs"][1]["same_failed"], 1)
+        for name, data in rows:
+            write_jsonl(self.root / f"{name}.jsonl", data)
+        args = ("score", "--suite", self.suite.root, NEW_GATE, "--junit",
+                "--run", f"first={self.root}/first.jsonl", "--run", f"candidate={self.root}/candidate.jsonl")
+        self.cli(*args, "--out", self.root / "consistent")
+        gated = self.root / "correct"
+        self.cli(*args, "--fail-on-regression", "--out", gated, status=1)
+        root = ElementTree.parse(gated / "junit.xml").getroot()
+        self.assertEqual([s.get("failures") for s in root], ["1", "0"])
+        self.assertEqual(root.find(".//failure").get("type"), "regressed")
+
+    def test_new_language_check_requires_a_baseline_and_at_least_one_pair(self):
+        path = self.root / "invalid"
+        one = self.root / "one"
+        args = ("--suite", self.suite.root)
+        prediction = f"solo={self.root}/orders/predictions-1.jsonl"
+        self.cli("score", *args, "--run", prediction, "--out", one)
+        for cmd in (("score", *args, "--run", prediction), ("restore", one, *args)):
+            msg = self.cli(*cmd, NEW_GATE, "--out", path, status=2)
+            self.assertIn("at least two", msg)
+            self.assertFalse(path.exists())
+        no_match = self.root / "no-match"
+        self.cli("demo", "--out", no_match)
+        msg = self.cli("restore", no_match, NEW_GATE, "--out", path, status=2)
+        self.assertIn(NEW_GATE, msg)
+        self.assertIn("at least one matched", msg)
+        self.assertFalse(path.exists())
+
+    def test_new_language_gate_combines_with_case_checks_and_keeps_private_data_out(self):
+        for flag, expected in (("--fail-on-errors", 150), ("--fail-on-regression", 90),
+                               ("--fail-on-new-unsafe", 90)):
+            out, console = self.score(flag, flag, NEW_GATE, "--summary-only", "--junit", status=1)
+            data = json.loads((out / "languages.json").read_text(encoding="utf-8"))
+            self.assertNotIn("transitions", data["changes"][0])
+            self.assertEqual(data["changes"][0]["new_differences"], 6)
+            xml = ElementTree.parse(out / "junit.xml").getroot()
+            self.assertEqual(xml.get("tests"), str(expected))
+            self.assertEqual(xml.get("failures"), str(len(xml.findall(".//failure"))))
+            self.assertEqual(len(xml.findall(".//failure[@type='new_language_difference']")), 6)
+            self.assertEqual(xml[-1].get("name"), "CS/EN · run-2")
+            payload = console + "".join(p.read_text(encoding="utf-8") for p in out.iterdir())
+            for token in ("private", "first-private", "second-private", str(self.root), self.clean[0]["id"]):
+                self.assertNotIn(token, payload)

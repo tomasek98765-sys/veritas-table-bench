@@ -50,8 +50,8 @@ def build(target):
         run("-BS", "-m", "tools.replay", "--out", replay)
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
-        run("-BS", "-m", "tools.language_demo", "--out", example)
-        files["CS-EN.html"] = (example / "report.html").read_bytes()
+        run("-BS", "-m", "tools.language_demo", "--both", "--out", example)
+        files["CS-EN.html"] = (example / "CS-EN.html").read_bytes()
         files["BUILD.txt"] = f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode()
         write_zip(out / f"Veritas-{__version__}.zip", files)
         run("-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",

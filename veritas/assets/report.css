@@ -52,15 +52,18 @@ h3{font-size:16px;letter-spacing:-.015em}
 #languageReview{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.8fr;gap:12px 24px;align-items:center;
   padding-top:16px;border-top:1px solid var(--line);margin-top:5px}
 #languageDownload{margin-top:5px}
-#languageCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-#languageCounts button{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;
+#languageCounts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}
+#languageCounts button{grid-column:span 3;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;line-height:1.3;min-height:64px;gap:4px;padding:8px 4px;font-size:13px;overflow-wrap:anywhere}
 #languageCounts button b{font-size:19px}
 #languageCounts .both_passed{color:var(--teal);background:var(--mint)}
-#languageCounts .different,#languageCounts .same_failed{grid-column:span 2;flex-direction:row;gap:10px;min-height:43px;background:var(--paper)}
+#languageCounts .different,#languageCounts .same_failed{grid-column:span 6;flex-direction:row;gap:10px;min-height:43px;background:var(--paper)}
 #languageCounts .same_failed b{color:var(--amber)}
 #languageCounts [class$="_changed"]{min-height:54px}
-#languageCounts [class^="unsafe_only_"]{grid-column:span 2;flex-direction:row;gap:10px;min-height:43px}
+#languageCounts [class$="_differences"]{grid-column:span 4;min-height:54px}
+#languageCounts .new_differences:not(:disabled){color:var(--amber);background:var(--sand)}
+#languageCounts .resolved_differences:not(:disabled){color:var(--teal);background:var(--mint)}
+#languageCounts [class^="unsafe_only_"]{grid-column:span 6;flex-direction:row;gap:10px;min-height:43px}
 #languageCounts [class^="unsafe_only_"]:not(:disabled){background:var(--sand);color:var(--amber)}
 #languageCounts button[aria-pressed=true],#languageCounts button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--ink)}
 #languageCounts button:disabled{opacity:.68}
@@ -293,7 +296,9 @@ dialog p{margin-top:13px}
   .head .icon{padding:8px}
   #print span,#help span{display:none}
   #suiteSelect{width:100%;margin:0 0 9px}
-  #languageCounts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #languageCounts button,#languageCounts [class$="_differences"]{grid-column:span 6}
+  #languageCounts .different,#languageCounts .same_failed,#languageCounts [class^="unsafe_only_"],
+  #languageCounts .persistent_differences{grid-column:1/-1}
   .import-actions{width:100%}
   .import-actions button{flex:1 1 124px;padding:7px}
   #reader,#builder,#files,#chat{padding:17px}

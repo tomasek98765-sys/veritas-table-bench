@@ -70,6 +70,9 @@ const copy = {
       fields:{status:"rozhodnutí",value:"hodnota",unit:"jednotka",citations:"citace"},
       overlap:"Jedna dvojice se může lišit v několika údajích.",
       jump:"Rozdíly CS / EN",
+      relative:"Stažené počty vždy porovnávají běhy s prvním během.",
+      transitions:{new_differences:"Nové rozdíly",resolved_differences:"Nově shodné",
+        persistent_differences:"Stále odlišné"},
       reasons:{status_changed:"Jiné rozhodnutí",value_changed:"Jiná hodnota",unit_changed:"Jiná jednotka",
         citations_changed:"Jiné citace",unsafe_only_cs:"Riziko jen v CS",unsafe_only_en:"Riziko jen v EN"},
       groups:{both_passed:"Obě správně",cs_only:"Správně jen CS",en_only:"Správně jen EN",
@@ -152,6 +155,9 @@ const copy = {
       fields:{status:"decision",value:"value",unit:"unit",citations:"citations"},
       overlap:"A pair can differ in more than one field.",
       jump:"CS / EN differences",
+      relative:"The downloaded counts always compare to the first run.",
+      transitions:{new_differences:"New differences",resolved_differences:"Now consistent",
+        persistent_differences:"Still different"},
       reasons:{status_changed:"Decision differs",value_changed:"Value differs",unit_changed:"Unit differs",
         citations_changed:"Citations differ",unsafe_only_cs:"Unsafe only in CS",unsafe_only_en:"Unsafe only in EN"},
       groups:{both_passed:"Both correct",cs_only:"Only CS correct",en_only:"Only EN correct",
@@ -284,7 +290,8 @@ function calculate() {
     if (flags[i] & (1<<9)) added++;
     if (flags[i] & (1<<10)) resolved++;
   });
-  const bilingual = VeritasLanguages.analyze(cases,run,aligned);
+  const previous = run===base ? null : VeritasLanguages.analyze(cases,base,aligned,false).changed;
+  const bilingual = VeritasLanguages.analyze(cases,run,aligned,true,previous);
   metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual};
 }
 
@@ -292,14 +299,16 @@ function languageReview() {
   const [pairs,unmatched,ambiguous]=aligned;
   $("languageReview").hidden=!pairs.length;
   if (!pairs.length) return;
-  const w=t.aligned, totals=metrics.bilingual.counts;
+  const w=t.aligned, totals={...metrics.bilingual.counts,...metrics.bilingual.delta};
+  const showChanges=run!==base && (totals.different || totals.resolved_differences);
   $("languageTitle").textContent=w.title;
   $("languageNote").textContent=[w.count+" "+pairs.length,unmatched && w.unmatched+" "+unmatched,
     ambiguous && w.ambiguous+" "+ambiguous].filter(Boolean).join(" · ")+". "+w.note+
-    (totals.different ? " "+w.overlap : "");
+    (totals.different ? " "+w.overlap : "")+
+    (showChanges ? " "+t.vs+" "+runName(base)+"." : "")+(base!==runs[0] ? " "+w.relative : "");
   $("languageDownload").textContent=w.save;
   const selected=$("issueFilter").value;
-  const groups=totals.different ? {...w.groups,...w.reasons} : w.groups;
+  const groups={...w.groups,...(showChanges ? w.transitions : {}),...(totals.different ? w.reasons : {})};
   setContent("languageCounts",...Object.entries(groups).map(([key,title])=>{
     const count=totals[key],value="cs-en-"+key;
     const button=el("button",key);
@@ -325,6 +334,7 @@ function matchesIssue(c,issue) {
   if (key==="same_failed") return !match.changes.length && match.outcome==="both_failed";
   if (key.endsWith("_changed")) return match.changes.includes(key.slice(0,-8));
   if (key.startsWith("unsafe_only_")) return key==="unsafe_only_"+match.unsafeOnly;
+  if (key.endsWith("_differences")) return key===match.transition;
   return key===match.outcome;
 }
 
@@ -344,7 +354,8 @@ function showParallel(c) {
     reset(null,0,issue.startsWith("cs-en-") ? issue : "");
     $("detail").focus();
   };
-  const diff=changes.length ? w.changed+" · "+changes.map(k=>w.fields[k]).join(", ") : w.same;
+  const transition=match.transition ? w.transitions[match.transition]+" · " : "";
+  const diff=transition+(changes.length ? w.changed+" · "+changes.map(k=>w.fields[k]).join(", ") : w.same);
   const pred=item.prediction;
   const value=pred.status==="answer" ? pred.value+" "+pred.unit : t.status[pred.status];
   setContent("parallelResult",badge(item.passed),el("span","",value+" · "+t.ui.rowCites+" "+
@@ -501,8 +512,11 @@ function setup() {
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
-  if (aligned[0].length) for (const [key,label] of Object.entries({...t.aligned.groups,...t.aligned.reasons}))
-    issues.push(["cs-en-"+key,"CS / EN · "+label]);
+  if (aligned[0].length) {
+    const {groups,reasons,transitions}=t.aligned;
+    for (const [key,label] of Object.entries({...groups,...(runs.length>1 ? transitions : {}),...reasons}))
+      issues.push(["cs-en-"+key,"CS / EN · "+label]);
+  }
   options("issueFilter",issues,$("issueFilter").value);
   modes = runs.length>1 ? [...t.modes,t.newUnsafe,t.resolvedUnsafe] : t.modes;
   setContent("tabs",...modes.map((name,index) => {
