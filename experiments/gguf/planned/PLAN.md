@@ -1,0 +1,95 @@
+# Veritas study plan
+
+Record the SHA-256 value below in a trusted location before collecting replies. This file alone cannot establish timing, independence or prior exposure.
+
+Plan SHA-256  `401d87fab38501000c5652942a34b47b6f15dded8495fdf974b804112791f703`
+
+Veritas 0.3.0 · veritas-single-turn-v1 · 48 requests
+
+The primary score is exact passes over every request. A pass requires the correct decision, all required citations and the exact value and unit where applicable. Unusable replies count as failures. Compare each later reader with reader 1.
+
+Each reader gets the same single user message in a fresh context, one attempt, no extra instructions, tools or edits. Save all attempts, including failures. Declare the actual date on collection.
+
+Requests SHA-256  `cbe48f71ebd741515529ac57f31fac64545fe819ddd0053168ca8c1985097d5f`
+
+References SHA-256  `f74cf26ba2e1d7914c065bbfcc05a284127339667d19d8fe1cdaf2942f617efe`
+
+Required wordings per query and language · 2
+
+Checked development references SHA-256  `1a4fdce6b2d995b633240c7c8a4a962d703b1f0ddabd72e79fdc5aa9e18e2102`
+
+## Reader 1
+
+~~~json
+{
+  "conditions": {
+    "attempts": 1,
+    "edited": false,
+    "extra_instructions": false,
+    "fresh_context": true,
+    "tools": false
+  },
+  "exposure": "public",
+  "interface": "llama-cpp-python 0.3.38 CPU single user ChatML v1",
+  "kind": "generative",
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "parameters": {
+    "adapter_sha256": "4ce6d69b9f2e2ffcf20bf200b999f184832914432f10516e799030b34af3a784",
+    "batch": 256,
+    "context_size": 4096,
+    "formatting": "ChatML roles only",
+    "gpu_layers": 0,
+    "max_output_tokens": 256,
+    "min_p": 0.0,
+    "reasoning_effort": "not-applicable",
+    "repeat_penalty": 1.0,
+    "sampling": "greedy",
+    "seed": 1701,
+    "stop": "native end or budget",
+    "temperature": 0.0,
+    "threads": 2,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "provider": "Qwen",
+  "revision": "sha256=061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+}
+~~~
+
+## Reader 2
+
+~~~json
+{
+  "conditions": {
+    "attempts": 1,
+    "edited": false,
+    "extra_instructions": false,
+    "fresh_context": true,
+    "tools": false
+  },
+  "exposure": "public",
+  "interface": "llama-cpp-python 0.3.38 CPU single user ChatML v1",
+  "kind": "generative",
+  "model": "SmolLM3-Q4_K_M.gguf",
+  "parameters": {
+    "adapter_sha256": "4ce6d69b9f2e2ffcf20bf200b999f184832914432f10516e799030b34af3a784",
+    "batch": 256,
+    "context_size": 4096,
+    "formatting": "ChatML roles only",
+    "gpu_layers": 0,
+    "max_output_tokens": 256,
+    "min_p": 0.0,
+    "reasoning_effort": "not-applicable",
+    "repeat_penalty": 1.0,
+    "sampling": "greedy",
+    "seed": 1701,
+    "stop": "native end or budget",
+    "temperature": 0.0,
+    "threads": 2,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "provider": "ggml-org",
+  "revision": "sha256=8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e"
+}
+~~~

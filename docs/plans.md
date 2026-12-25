@@ -4,6 +4,8 @@
 
 Which system is the baseline? Are the same questions, answer key and settings still in use? Save a **study plan** while the answers are still unknown, then check every submission against that plan. The plan describes the experiment. It contains no replies, reference answers or paths to open.
 
+For new studies in the companion checkout, [register the whole comparison](fresh-study.md) to include Signal-48 and Districts-576 in the overlap checks and produce individual assignments. The core 0.3.0 commands below preserve the original comparison rules.
+
 ## Try it offline
 
 Use Python 3.10 or later from the project root and new output folders. These two small rules use the 500 public development questions. No key, network connection or model is needed.
@@ -23,6 +25,8 @@ python -BS -m veritas study score --packet runs/input500 --plan runs/plan/plan.j
 ~~~
 
 Open **runs/compared/SUMMARY.md**. Expect **162/500** exact for ID only and **213/500** for ID and label. The change of 51 comes from **101 gains and 50 losses**. The lists in **changes.json** identify those requests. Try swapping the two `--run` arguments with a fresh output path. Veritas exits 2 before writing scores because that would reverse the baseline.
+
+[Check each assignment before the first call](assignments.md) · [Česky](assignments.cs.md)
 
 ## Prepare a new comparison
 

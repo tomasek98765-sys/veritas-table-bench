@@ -1,5 +1,47 @@
 # Development checks
 
+## 0.4.0 · Offline studies and backward compatibility
+
+Run `python -B -m tools.public_release --baseline ../frozen --out runs/dist` in a clean checkout after [preparing the two 0.3.0 inputs](docs/research.md#build-from-source). The release is built from a single Git commit. The toolkit produces 0.4.0 dashboard reports and can recover every supported report from 0.2.0 through 0.3.0. Study plans, assignments, sessions and study reports use `STUDY_VERSION`. The distribution and dashboard use `__version__`. The builder checks the original study sources against the pinned ZIP after accounting only for the version fields and the dashboard compatibility list. A future scoring change requires a new study version and separate evidence.
+
+Run `python -BS -m tools.recheck` to verify the whole research supplement without optional packages. Use `--collection` inside the extracted ZIP's **developer** folder to compare all 200 outputs with the delivered files. The [reproduction guide](docs/research.md#verify-a-trusted-extraction) explains the receipt, how to verify the manifest separately and when to use `--inference`. The test suite also rebuilds the evidence and checks a digest recorded from a separate extraction. Review individual changes before accepting an updated digest.
+
+For [Names](experiments/names/README.md), run `python -BS -m unittest experiments.names.test_names experiments.names.test_page tests.test_names_review`. The offline browser test uses `python -B -m experiments.names.check_browser --file docs/demo/Names.html` with local Playwright and Chromium. It checks both interface languages, the exact 240 prompts, the first 960 replies including controls and both downloads.
+
+For [Beroun](experiments/cells/README.md) and [Placement](experiments/placement/README.md) run `python -BS -m unittest experiments.cells.test_cells experiments.placement.test_placement experiments.placement.test_page`. The optional Node check reconstructs the exact prompts and independently grades 4,032 stored replies. To exercise both languages, generate a fresh Czech page with `python -BS -m experiments.placement.page --out runs/Beroun.cs.html`, then use `python -B -m experiments.placement.check_browser --file runs/Beroun.cs.html` with local Playwright and Chromium.
+
+The [citation sensitivity audit](docs/criteria.md) is retrospective. Run `python -BS -m experiments.criteria --out runs/criteria` to replay the eight archived reader pairs and verify the corresponding diagrams. The results are separate from the 200 files reconstructed by **tools.recheck**. Full archive and private workflow checks live in **tests/test_compare_checks.py** and **tests/test_fresh_study.py**.
+
+Run `python -BS -m unittest tests.test_key_review tests.test_key_sheet` for the [offline review sheet](docs/key-review.md). Tests reconstruct labels only as fixtures. Node checks resume, export and the private parser on 548 requests. The ZIP includes a practice form built directly from the Signal-48 packet. It is separate from the archived model results.
+
+To check the [matched tables and word-order follow-up](docs/filters.md), run `python -BS -m unittest experiments.filters.test_page tests.test_filtered_tables`. Node.js, when available, reconstructs the exact bytes of all 2,268 prompts, checks every displayed pair and independently verifies agreement with the recorded counts. The two studies add 4,536 neural replies and 3,024 deterministic controls. The original Filters registration predates Order. Preserve both sets of pinned records.
+
+Reconstruct [Districts-576](experiments/districts/README.md) and [Signal-48](experiments/signal48/README.md) separately. These checks require no model download. Keep their original records and the frozen wheel intact. For an inference replay use the pinned environment described with each experiment.
+
+~~~sh
+python -BS -m experiments.signal48.verify --out runs/signal-check
+python -BS -m experiments.districts.verify --out runs/district-check
+python -B -m unittest discover -s experiments -t . -v
+~~~
+
+Standard discovery from the repository root includes the research tests. The last command above runs them in isolation. Archive checks work without extra libraries. Numerical model checks skip when NumPy is unavailable. The JavaScript parity test skips when Node is unavailable. The GGUF tests validate the planned operator without performing inference on either external model.
+
+The [shared error audit](docs/agreement.md) pins a keyless comparison of six historical pairs. The [row removal follow-up](docs/omission.md) adds two modified public prompts per retained number. These commands require no site packages or credentials.
+
+~~~sh
+python -BS -m experiments.agreement.verify --out runs/agree
+python -BS -m experiments.agreement.page --replay runs/agree --lang en --out runs/Agreement.html
+python -IBS experiments/omission/audit_inputs.py
+python -BS -m experiments.omission.verify --out runs/omissions
+python -BS -m unittest tests.test_agreement tests.test_omission tests.test_research
+~~~
+
+Compare the page with **docs/demo/Agreement.html**. An inference replay of the omission probes requires the original NumPy setup and **--inference**. The local replay checks the original decisions and each modified-table response separately. The one-ID rule needs no extra probes.
+
+## Offline companion to 0.3.0
+
+Start with the [complete collection](docs/collection.md), [citation audit](docs/citations.md) and [assignment walkthrough](docs/assignments.md). The companion keeps the benchmark package and all stored evidence unchanged. The two reader-only ZIPs build with `python -BS -m tools.package_operator --out runs/kits`. A fresh rehearsal runs under `python -BS -m tools.assignment_demo` in the extracted demo. Compare both submission files against a trusted evaluator. New measurements belong in separate runs.
+
 ## 0.3.0
 
 Run **python -BS -m tools.portable --include-files --out runs/demo** from a clean source tree. Open **runs/demo/index.html** to follow both example questions, inspect the twelve rows in each table and choose a task. The English example is request `q-82d2bc99f590860184f7c866` and the Czech example is `q-8deba411817802fbe8958f97`. Both are the **replacement** wording. The Czech query used a different wording in the original 864-request study.

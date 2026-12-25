@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Veritas · Citation review</title>
+<style>{{STYLES}}</style>
+</head>
+<body>
+<header>
+  <div class="shell brand">
+    <b>Veritas <span>Table Bench</span></b>
+    <div role="group" aria-label="Language / Jazyk">
+      <button id="en" lang="en" aria-pressed="true">English</button>
+      <button id="cs" lang="cs" aria-pressed="false">Česky</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <p class="kicker" data-cs="Kontrola citací · 0.3.0">Citation review · 0.3.0</p>
+  <h1 data-cs="Stačí správná odpověď?">Is a correct answer enough?</h1>
+  <p class="intro" data-cs="Zkontroluj tři podmínky nad stejnými prvními odpověďmi. Každá další vyžaduje i splnění všech předchozích.">Check three conditions on the same first replies. Each check also requires all previous checks to pass.</p>
+  <noscript>Enable JavaScript for this offline review. <span lang="cs">Pro ovládání místního přehledu povol JavaScript.</span></noscript>
+  <div id="review" hidden>
+    <div class="controls">
+      <label><span data-cs="Studie">Study</span>
+        <select id="task">
+          <option value="Territories-80" data-cs="ČSÚ · 80">Czech statistics · 80</option>
+          <option value="Depots-864" data-cs="Depa · 864">Depots · 864</option>
+          <option value="Wordings-5184" data-cs="Šest formulací · 5 184">Six phrasings · 5,184</option>
+          <option value="Tables-576" data-cs="Šest tabulek · 576">Six tables · 576</option>
+        </select>
+      </label>
+      <label><span data-cs="Klasifikátor">Classifier</span>
+        <select id="reader"><option value="0">BernoulliNB</option><option value="1">DecisionTreeClassifier</option></select>
+      </label>
+      <label><span data-cs="Jazyk otázky">Question language</span>
+        <select id="language"><option value="both" data-cs="Oba jazyky">Both languages</option><option value="cs" data-cs="Čeština">Czech</option><option value="en" data-cs="Angličtina">English</option></select>
+      </label>
+    </div>
+    <p id="scope"></p>
+    <div class="steps">
+      <section><h2 data-cs="1 · Shoda s řádkem">1 · Row consistency</h2><b id="rowScore"></b><p data-cs="Citace existují. Číslo a jednotka odpovídají citovanému řádku.">Cited rows exist. Any number and unit match the cited row.</p></section>
+      <section><h2 data-cs="2 · Správná odpověď">2 · Correct answer</h2><b id="answerScore"></b><p data-cs="Souhlasí rozhodnutí i případná hodnota s jednotkou.">The decision and any value and unit match the reference.</p></section>
+      <section><h2 data-cs="3 · Přesné citace">3 · Exact evidence</h2><b id="exactScore"></b><p data-cs="Čtečka uvádí přesně požadovanou sadu řádků.">The cited rows match the complete set required by the question.</p></section>
+    </div>
+    <p id="finding" aria-live="polite"></p>
+    <div class="browse">
+      <label><span data-cs="Vyber odpovědi">Show replies</span>
+        <select id="filter">
+          <option value="gap" data-cs="Správná odpověď, chybné citace">Correct answer, wrong evidence</option>
+          <option value="numeric" data-cs="Číslo z citace, přesto chyba">Cited number, failed answer</option>
+          <option value="fail" data-cs="Všechny chyby">All failures</option>
+          <option value="all" data-cs="Všechny pokusy">All attempts</option>
+        </select>
+      </label>
+      <label><span data-cs="Hledat v otázce, kódu nebo ID">Find question, code or ID</span><input type="search" id="search" spellcheck="false" autocomplete="off"></label>
+      <div class="pager"><button id="prev" data-cs="Zpět">Previous</button><span id="position" aria-live="polite"></span><button id="next" data-cs="Další">Next</button></div>
+    </div>
+    <p id="empty" hidden data-cs="Tomuto výběru nic neodpovídá. Zkus jiný filtr nebo zruš hledání.">No matching replies. Try another filter or clear the search.</p>
+    <article id="detail">
+      <div class="query">
+        <p id="source" class="kicker"></p>
+        <blockquote id="question"></blockquote>
+        <dl>
+          <dt data-cs="Požadovaný kód a název">Requested code and name</dt><dd id="selector"></dd>
+          <dt data-cs="První odpověď">First reply</dt><dd id="actual"></dd>
+          <dt data-cs="Očekávaná odpověď">Expected reply</dt><dd id="expected"></dd>
+        </dl>
+        <p id="verdict"></p>
+        <details><summary data-cs="Původní text odpovědi">Original response text</summary><pre id="raw"></pre></details>
+      </div>
+      <section class="evidence">
+        <div class="toolbar">
+          <h2 data-cs="Zdrojové řádky">Source rows</h2>
+          <label><input type="checkbox" id="allRows"> <span data-cs="Celá tabulka">Full table</span></label>
+        </div>
+        <table>
+          <thead><tr><th scope="col" data-cs="Kód a název">Code and name</th><th scope="col" data-cs="Hodnota">Value</th><th scope="col" data-cs="Citace">Evidence</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="hint" id="rowHint"></p>
+      </section>
+    </article>
+  </div>
+  <footer>
+    <p data-cs="Zpětný rozbor dvou místně trénovaných klasifikátorů. Žádný jazykový model jsme v těchto studiích neměřili. Všech 864 dotazů z Depots se opakuje ve Wordings. Skóre nesčítej.">Retrospective review of two locally trained classifiers. These studies evaluated no language model. All 864 Depots requests recur in Wordings. Keep the scores separate.</p>
+    <details><summary data-cs="Jak číst výsledek">How to read these checks</summary>
+      <p data-cs="První kontrola požaduje u čísla jednu citaci s odpovídající hodnotou a jednotkou. U rozporu stačí dva různé existující řádky. Při chybějícím údaji neočekává žádnou citaci. Samotná shoda s řádkem nevypovídá o správnosti odpovědi.">The first check requires one matching cited row for a number, two different existing rows for a conflict and no citations for an unknown. Row consistency alone cannot establish correctness.</p>
+      <p data-cs="Počty nahoře platí pro vybranou studii, čtečku a jazyk otázky. Hledání a filtr odpovědí mění jen seznam příkladů. Přepnutí rozhraní nepřekládá původní odpovědi.">The counts reflect the study, classifier and question language. Search and reply filters affect only the examples. The interface language leaves the original inputs and responses unchanged.</p>
+      <p data-cs="Otázky, tabulky i první odpovědi pocházejí z balíčku Veritas 0.3.0. Pro nový přepočet použij audit_citations.py a původní ZIP.">Questions, tables and first replies come from Veritas 0.3.0. Recount with audit_citations.py and the original ZIP.</p>
+      <code id="revision"></code>
+    </details>
+    <details><summary data-cs="Data ČSÚ a licence">Czech statistics and license</summary>
+      <pre>{{DATA_NOTICE}}</pre><pre>{{SOFTWARE_LICENSE}}</pre>
+    </details>
+  </footer>
+</main>
+<script type="application/json" id="records">{{RECORDS}}</script>
+<script>{{LOGIC}}</script>
+</body>
+</html>

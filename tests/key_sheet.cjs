@@ -1,0 +1,55 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const fs = require("node:fs");
+const input = JSON.parse(fs.readFileSync(0, "utf8"));
+const page = input.html;
+const task = JSON.parse(page.match(/<script id="data" type="application\/json">([^<]+)<\/script>/)[1]);
+const script = page.match(/<script>([\s\S]+?)<\/script>/)[1];
+new vm.Script(script);  // Include UI syntax in this check.
+const validation = script.slice(0, script.indexOf("(() => {"));
+assert.ok(validation.includes("function keyInputs"));
+const use = data => vm.runInNewContext(validation + "\nkeyInputs(data)", {data, TextEncoder});
+const k = use(task);
+const review = input.review;
+const rows = new Map(review.entries.map(r => [r.id, r]));
+for (const entry of review.entries) assert.equal(k.error(entry), "");
+const text = k.save(rows);
+assert.equal(k.save(k.load(text)), text);
+assert.equal(k.save(new Map([...rows].reverse())), text);
+const row = review.entries[0];
+const resume = new Map([[row.id, row]]);
+assert.equal(k.load(k.save(resume)).size, 1);
+const old = k.save(resume);
+const reject = values => assert.throws(() => k.load(JSON.stringify({...review, entries: values})));
+reject([row, row]);
+reject([row, null]);
+reject([{...row, id: "another"}]);
+reject([{...row, prompt_sha256: null}]);
+reject([{...row, status: ["unknown"]}]);
+reject([{...row, extra: true}]);
+reject([{...row, code: ""}]);
+reject([{...row, label: "missing raw string"}]);
+reject([{...row, status: "answer", citations: ["absent-row"]}]);
+reject([{...row, status: "conflict", citations: [row.code, row.code]}]);
+assert.throws(() => k.load(old.replace('"schema":', '"schema":null,"schema":')));
+assert.throws(() => k.load(old.replace('"prompt_sha256":', '"prompt_sha256":null,"prompt_sha256":')));
+assert.throws(() => k.load(old.replace(task.requests_sha256, "0".repeat(64))));
+assert.throws(() => k.load(old + old));
+assert.throws(() => k.load(old.slice(0, 90)));
+assert.throws(() => k.load(JSON.stringify({...review, ["__proto__"]: {}})));
+assert.equal(k.save(resume), old);
+for (const status of ["unclear", "translation", "source"]) {
+  const flag = {...row, status, code:null, label:null, citations:[]};
+  assert.equal(k.error(flag), "");
+  reject([{...flag, label:row.label}]);
+}
+const q = task.cases.find(item => item.id === row.id);
+const odd = use({...task, cases: [{...q, question: "𐐀149 149𐐀 ř149 149_ 159 ‘Příliš žluťoučký’ __proto__"}]});
+const answer = {...row, status:"unknown", label:"Příliš žluťoučký", citations:[], code:"159"};
+assert.equal(odd.error(answer), "");
+assert.equal(odd.error({...answer, code:"149"}), "needCode");
+assert.equal(odd.error({...answer, code:"__proto__"}), "");
+assert.equal(odd.error({...answer, label:"Příli"}), "needLabel");
+process.stdout.write(text);

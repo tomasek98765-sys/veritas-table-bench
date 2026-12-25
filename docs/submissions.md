@@ -4,6 +4,8 @@
 
 The single-turn protocol (`veritas-single-turn-v1`) compares readers on exactly the same text requests. You can try the entire process offline. Veritas has no model provider, keys or paid calls built in. Use only systems, inputs and outputs you have permission to use and redistribute.
 
+For OpenAI Batch, [prepare or verify a Responses file offline](batch-responses.md). The operator can export exact input text and record the settings digest before collection. For an existing run, use the original input and complete results. The importer joins unordered outputs and errors, preserves first replies and can check both submission files against the originals without writing anything. These local operations need no account or API request.
+
 ## Try a complete run
 
 From a checkout with Python 3.10 or later, use new folders for all outputs.
@@ -36,8 +38,15 @@ Open **runs/results/review.html**. The ID-and-name rule passes 1/20 on these cor
 | Six wordings of each Depots query | 5,184 | `0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552` |
 | [Six tables for each question](tables.md) | 576 | `31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f` |
 | [Czech population and age tables](territories.md) | 80 | `025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4` |
+| [Two wordings of instrument readings](../experiments/signal48/README.md) | 48 | `cbe48f71ebd741515529ac57f31fac64545fe819ddd0053168ca8c1985097d5f` |
+| [Matched ages in Czech districts](../experiments/districts/README.md) | 576 | `2c90e7786511d4c7ff10a3f9c084102be0b5e2266798ef3ebb77bef6c013efdf` |
+| [Filtered municipality views](filters.md) | 756 | `2bd246f4b35d4b2a2def7d127d07bcf95f032a26b6383bb8500b184d724abee9` |
+| [Word order on the same views](filters.md) | 1,512 | `1515ad8d2040a10189bef68f6a74d731342026ebf92f0bb7cd78566461ec72cb` |
+| [Municipality cells](../experiments/cells/README.md) | 576 | `a70531b646590278ebc1af09c94d46370fdf57c69f04c78cc597eb724de6aeb5` |
+| [Sentence placement](../experiments/placement/README.md) | 768 | `92b174e0ba50d4307d7d3cd1230baedac42a76bdc49db66ab88dcffe7b7b2b72` |
+| [Five places called Olešná](../experiments/names/README.md) | 240 | `b6915151c7fc131474f808daeb403c5a23ae51e9a646c2ec73643e2becb8a08f` |
 
-Choose one file from **reader-tasks/** in the full ZIP or use the download controls in **Veritas.html**. Only **TASK.txt**, **packet.json** and **requests.jsonl** go to the reader. Keep the checkout, HTML, annotations, answers, scores and other runs separate.
+Choose one of the first five tasks from **reader-tasks/** in the original ZIP or use the download controls in **Veritas.html**. All twelve packets are in **explore/reader-tasks/** in the research download. The seven newer studies are also in the companion source below. Only **TASK.txt**, **packet.json** and **requests.jsonl** go to the reader. Keep the checkout, HTML, annotations, answers, scores and other runs separate.
 
 | File | Rebuild from a trusted checkout | Reader input to share |
 | --- | --- | --- |
@@ -46,16 +55,25 @@ Choose one file from **reader-tasks/** in the full ZIP or use the download contr
 | Wordings-5184.zip | `python -BS -m tools.wording --out runs/forms` | runs/forms/packet/ |
 | Tables-576.zip | `python -BS -m tools.reproduce_tables --out runs/tables` | runs/tables/draw/packet/ |
 | Territories-80.zip | `python -BS -m tools.territories --out runs/czech` | runs/czech/Territories-80.zip |
+| Signal-48.zip | [Check the registration](../experiments/signal48/README.md#reproduce-offline) | [Reader ZIP](../experiments/signal48/frozen/Signal-48.zip) |
+| Districts-576.zip | [Check the registration](../experiments/districts/README.md#reproduce-the-evidence) | [Reader ZIP](../experiments/districts/frozen/Districts-576.zip) with [CREDIT.txt](../experiments/districts/CREDIT.txt) |
+| Filters-756.zip | [Check the registration](filters.md) | [Reader ZIP](../experiments/filters/frozen/Filters-756.zip) with [CREDIT.txt](../experiments/filters/CREDIT.txt) |
+| Order-1512.zip | [Check the registration](filters.md) | [Reader ZIP](../experiments/order/frozen/Order-1512.zip) with [CREDIT.txt](../experiments/filters/CREDIT.txt) |
+| Beroun-576.zip | [Check the registration](../experiments/cells/README.md) | [Reader ZIP](../experiments/cells/frozen/registration/reader-1/Reader.zip) with [CREDIT.txt](../experiments/cells/CREDIT.txt) |
+| Placement-768.zip | [Check the registration](../experiments/placement/README.md) | [Reader ZIP](../experiments/placement/frozen/window/Reader.zip) with [CREDIT.txt](../experiments/cells/CREDIT.txt) |
+| Names-240.zip | [Check the registration](../experiments/names/README.md) | [Reader ZIP](../experiments/names/frozen/registration/reader-1/Reader.zip) with [CREDIT.txt](../experiments/names/CREDIT.txt) |
 
 The third packet includes all 864 requests in the second. Select a task before collection and keep their totals separate. [Score the six wordings](wordings.md#score-a-new-reader) to see how many distinct queries failed at least once.
 
-All five tasks are public. Preserve the [data credit](../examples/study/territories/README.md) in the Czech pilot ZIP. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
+Use the public replication protocol for repeat evaluations on all twelve known tasks. Keep CREDIT-NAMES.txt beside Names-240.zip. Placement-768 reuses 192 direct questions from Beroun-576. Keep CREDIT-BEROUN.txt with either research ZIP. Order-1512 repeats the selectors and views from Filters-756 in two new wordings. Keep the separate municipality credit with either ZIP. Keep the Districts data credit next to the ZIP and outside the prompt. Preserve the [data credit](../examples/study/territories/README.md) in the Czech pilot ZIP. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
 
 The [overlap check](plans.md#check-prior-exposure) also applies to unplanned runs. An exact replay of the historical first attempts is identified separately. A changed date, output or answer key cannot inherit that status.
 
 For a new test, record the study plan, reader revision and settings before collecting results. Store the new trusted suite separately. Use `study prepare --suite PATH --disjoint-from all --out runs/new` to reject exact reuse of questions or (ID, full label) combinations from the four development suites. Repeat `--disjoint-from` for other known sets. This cannot check training history, near duplicates or authorship. Record the digests before inference.
 
 ## Record the intended comparison
+
+For planned collection, the [assignment companion](assignments.md) gives the operator the unchanged three-file task ZIP plus a separate **assignment.json**. Verify that file's digest independently. Only the original user message goes to the reader.
 
 Use [study plan](plans.md) to record the task, answer key fingerprint, exact settings and baseline before the first reply. Store the digest separately with the source revision. Supply both **--plan** and **--plan-sha256** to **study check** and **study score**. Keep the plan outside the reader packet and the two-file submission. A reviewer can use an independently retained plan to verify the comparison.
 
@@ -132,7 +150,7 @@ Use [study explain](explain.md) to inspect a single failure with its question an
 
 Share the two data files, packet name and digest, source revision, collection method, exposure rationale and the exact reproduction command in a pull request. Include the numbers of invalid outputs and abstentions. Identify known limitations and anyone involved in authoring or tuning the data. Reviewers should run **check** and **score** from a trusted checkout with the original packet. They do not need to execute contributor code. File hashes establish consistency with the supplied record. They do not authenticate the provider or prove the reported settings.
 
-For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/**, **contributions/wordings-5184/**, **contributions/tables-576/** or **contributions/territories-80/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
+For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/**, **contributions/wordings-5184/**, **contributions/tables-576/**, **contributions/territories-80/**, **contributions/signal-48/**, **contributions/districts-576/**, **contributions/filters-756/**, **contributions/order-1512/**, **contributions/beroun-576/**, **contributions/placement-768/** or **contributions/names-240/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
 
 ## Recompute a contribution
 
@@ -144,8 +162,29 @@ Work in a trusted copy of this project. Place only the two regular input files i
 python -EBS -m tools.review_run --task public-500 --submission runs/local --out runs/rechecked
 ~~~
 
-For the 864-case study, choose **--task depots-864**. For the six wordings, choose **--task wordings-5184**. For the six table versions, choose **--task tables-576**. For the Czech pilot, choose [**--task territories-80**](territories.md#review-a-new-submission). The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The wording test adds **wordings.json** and **WORDINGS.md**. The table test adds **tables.json** and **TABLES.md**. The pilot adds **territories.json** and **TERRITORIES.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
+For the 864-case study, choose **--task depots-864**. For the six wordings, choose **--task wordings-5184**. For the six table versions, choose **--task tables-576**. For the Czech pilot, choose [**--task territories-80**](territories.md#review-a-new-submission). For the seven research tasks, choose **--task signal-48**, **--task districts-576**, **--task filters-756**, **--task order-1512**, **--task beroun-576**, **--task placement-768** or **--task names-240**. The Names reviewer produces **NAMES.md**, **names.json** and **name-pairs.jsonl** for the 20 label changes and 80 matched views. Signal, Districts and Order report pairs of wordings. Placement checks all four forms of each direct question. Use the experiment’s own **verify** command for the original first attempts. The reviewer regenerates or verifies the registered data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The wording test adds **wordings.json** and **WORDINGS.md**. The table test adds **tables.json** and **TABLES.md**. The pilot adds **territories.json** and **TERRITORIES.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
 
-The receipt hashes both original files and all regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the two archived classifiers on the other three tasks. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
+The receipt hashes both original files and all regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the archived classifiers or conditional language models for the selected study. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
 
 **Human review remains necessary.** Confirm the model revision, interface, acquisition procedure, prior exposure, comparability and rights before accepting a result. Do not rank runs just because a command succeeded. Unknown conditions warrant a standalone report, and training results belong in a separate development section. Add **--fail-on-invalid** to return 1 after writing a review with unusable attempts. Validation failures return 2 without a partial report.
+
+For `--task filters-756`, the reviewer writes **FILTERS.md** and **view-pairs.jsonl**. For `--task order-1512`, it writes **ORDER.md** and **order-pairs.jsonl**. Both include the paired JSON summary, the data credit and checksums for all reports. The [paired guide](filters.md) explains how to interpret changes.
+
+## Check the cited rows
+
+From this companion checkout, add **--evidence** to any of the twelve reviews. For example, the existing Bayes run on Territories-80 has two correct conflict decisions with incorrect evidence. Both requests appear in the new report.
+
+~~~sh
+python -EBS -m tools.review_run --task territories-80 --submission examples/study/territories/bayes --evidence --out runs/rows
+~~~
+
+Read **EVIDENCE.md** for counts, **evidence.json** for language breakdowns and **findings.jsonl** for the affected request IDs without submitted text. **review.json** pins the generated reports. Keep the original data private until a human has checked it. Multiple flags can apply to one attempt. A correct value and unit with a wrong citation has exactly one cause in the breakdown. Matching a different row with the same value and unit is especially hard to spot.
+
+- **--fail-on-wrong-evidence** flags a correct measurement with the wrong row set, or a correct conflict decision citing the wrong rows.
+- **--fail-on-unsupported** flags a number where the selectors conflict or do not resolve.
+- **--fail-on-citation-gap** flags any extra pass when a judge ignores the entire citation field. This covers the previous wrong-row check plus replies that would be correct if the judge never required or read the citations field.
+- All three imply **--evidence** and return 1 after saving the results if the selected condition occurred. Add **--fail-on-invalid** to catch unusable first attempts too. These checks cover specific errors. A zero exit status alone does not establish accuracy.
+
+The diagnostic judge still requires one JSON object on one line, unique keys, the correct request ID and decision, a correct value and unit where required, and no unrelated fields. It ignores only **citations**, including its absence. It cannot grant an official pass. **citation_gap** is the sum of **wrong_evidence** and **invalid_citation_only**. Every latter case keeps the **unusable** flag. The optional **citation_failure** field in **findings.jsonl** identifies one cause in priority order (omitted field, wrong type, malformed ID, duplicate ID, forbidden nonempty list). Check **invalid_citation_answer**, **invalid_citation_conflict** and **invalid_citation_unknown** for the breakdown by correct decision.
+
+For a **custom public** task, replace **--task** with **--suite path/to/trusted-suite --packet path/to/original.zip**. Use only a trusted suite and its own original packet. Keep the submission and output separate from both. The reviewer checks every prompt against the local suite, and refuses to bypass the registered checks for known tasks. Handle prospective private comparisons with a [study plan](plans.md) before any outputs exist.

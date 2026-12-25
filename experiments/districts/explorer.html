@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veritas · Districts-576</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<a class="skip" href="#main" data-text="skip"></a>
+<header><div class="wrap mast">
+  <div class="logo"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#075a50"/>
+  <path d="M8 11h20M8 18h20M8 25h11" stroke="#90d5bf" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="m18 23 5 5 8-11" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Veritas<span>Districts-576</span></div>
+  <nav id="nav" data-aria="sections">
+    <button data-view="lab" data-text="example"></button>
+    <button data-view="results" data-text="results"></button>
+    <button data-view="method" data-text="method"></button>
+  </nav>
+  <div class="seg small" role="group" data-aria="interface">
+    <button data-ui="cs" lang="cs" aria-label="České rozhraní">CS</button>
+    <button data-ui="en" lang="en" aria-label="English interface">EN</button>
+  </div>
+</div></header>
+<noscript><article lang="cs"><h1>Správný věk. Chybná citace.</h1><p>Sokolov i Cheb měly podle ČSÚ k 1. lednu 2024 průměrný věk 43,2 roku. Na otázku o Sokolovu oba malé modely po vyloučení Chebu citovaly právě Cheb. K procházení všech dotazů otevři stažený soubor v prohlížeči s JavaScriptem.</p></article>
+<article lang="en"><h2>Right age. Wrong district.</h2><p>Sokolov and Cheb both averaged 43.2 years in the Czech Statistical Office data for 1 January 2024. Both small models cited Cheb when asked to exclude it. Open the saved file in a browser with JavaScript to inspect the study.</p></article></noscript>
+<main id="main" class="wrap" tabindex="-1">
+  <aside id="broken" class="warn" hidden>Kontrola dat selhala. / Verification failed. Use an intact copy.</aside>
+  <section id="lab" hidden>
+    <div class="intro">
+      <div><div class="kicker" data-text="eyebrow"></div>
+        <h1 id="story"></h1><p class="lead" data-text="intro"></p>
+      </div>
+      <button id="restart" class="plain" data-text="reset"></button>
+    </div>
+    <div class="bar">
+      <div class="seg" role="group" data-aria="year">
+        <button data-year="2024">2024</button><button data-year="2025">2025</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="extra"><span aria-hidden="true"></span><b id="extraLabel"></b></label>
+      <label class="locale"><span data-text="queryLang"></span><select id="lang"><option lang="cs" value="cs">Čeština</option><option lang="en" value="en">English</option></select></label>
+    </div>
+    <button class="quick" id="quick" aria-controls="answerPanel" hidden></button>
+    <div class="panes">
+      <div class="paper evidence">
+        <div class="row heading"><h2 data-text="request"></h2><span id="requestKey" class="code"></span></div>
+        <blockquote id="question"></blockquote>
+        <div class="row space"><h3 data-text="sourceTable"></h3><span id="date" class="muted"></span></div>
+        <table class="source"><thead><tr><th data-text="district"></th><th data-text="role"></th><th data-text="age"></th></tr></thead><tbody id="evidence"></tbody></table>
+        <div class="row subline">
+          <button class="link" id="allRows" aria-expanded="false" aria-controls="evidence" data-text="showRows"></button>
+          <a target="_blank" rel="noopener noreferrer" id="pdf" data-text="pdf"></a>
+        </div>
+        <div class="annotation" id="explain"></div>
+        <details id="promptPanel">
+          <summary data-text="seePrompt"></summary>
+          <textarea id="prompt" rows="7" readonly spellcheck="false" data-aria="seePrompt"></textarea>
+          <div class="row actions"><button class="btn" id="copy" data-text="copy"></button>
+            <button class="link" id="savePrompt" data-text="savePrompt"></button>
+          </div>
+          <p id="copyNote" role="status"></p><p class="code" id="promptHash"></p>
+        </details>
+      </div>
+      <div class="paper output" id="answerPanel" tabindex="-1">
+        <div class="row heading"><h2 data-text="reply"></h2>
+          <div class="seg small" role="group" data-aria="reader"><button data-reader="0">Window</button><button data-reader="1">GRU</button><button data-reader="2" data-text="mine"></button></div>
+        </div>
+        <div id="ownPanel" hidden>
+          <label for="entry" data-text="enter"></label>
+          <textarea id="entry" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5" data-aria="enter"></textarea>
+          <div class="row actions"><button id="judge" class="btn" data-text="judge"></button><button class="link" id="sample" data-text="sample"></button><button class="link" id="clear" data-text="clear"></button></div>
+          <p class="muted" data-text="local"></p>
+        </div>
+        <div id="readout" role="status" aria-atomic="true"></div>
+        <details id="rawPanel"><summary data-text="raw"></summary><pre id="raw"></pre></details>
+        <div class="row subline" id="compareNote"></div>
+      </div>
+    </div>
+    <div class="links row"><button class="link" id="backResults" data-text="browse"></button>
+      <div class="actions row"><button id="prev" class="plain" data-text="prev"></button>
+        <span class="code" id="position"></span><button id="next" class="plain" data-text="next"></button></div>
+    </div>
+    <div class="fineprint" data-text="scope"></div>
+  </section>
+  <section id="results" hidden>
+    <div class="intro"><div><div class="kicker" data-text="headline"></div><h1 data-text="comparison"></h1><p class="lead" data-text="tradeoff"></p></div></div>
+    <div class="panes" id="stats"></div>
+    <p class="caption" data-text="counts"></p>
+    <div class="paper browsing">
+      <h2 data-text="explore"></h2>
+      <div class="filters">
+        <label><span data-text="filter"></span><select id="filter"></select></label>
+        <label><span data-text="target"></span><select id="kind"></select></label>
+        <label><span data-text="queryLang"></span><select id="language"></select></label>
+        <label><span data-text="find"></span><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Sokolov, CZ0413…"></label>
+      </div>
+      <div class="row subline"><span id="found" role="status"></span><button id="resetFilters" class="link" data-text="clearFilters"></button></div>
+      <div id="list"></div>
+      <div class="row pager"><button class="plain" id="pageBack" data-text="previousPage"></button><span class="code" id="range"></span><button class="plain" id="pageNext" data-text="nextPage"></button></div>
+    </div>
+  </section>
+  <section id="method" hidden>
+    <div class="intro"><div><div class="kicker" data-text="headline"></div><h1 data-text="methodTitle"></h1></div></div>
+    <article class="paper method">
+      <h2 data-text="where"></h2><p data-text="whereText"></p>
+      <h2 data-text="how"></h2><p data-text="howText"></p>
+      <h2 data-text="checks"></h2><p data-text="checksText"></p>
+      <h2 data-text="limits"></h2><p data-text="scope"></p><p data-text="limitsText"></p>
+      <h2 data-text="replay"></h2><p data-text="replayText"></p>
+      <pre>python -BS -m experiments.districts.verify --out runs/districts</pre>
+      <p class="code" id="planHash"></p><p class="code" id="taskHash"></p>
+      <h2 data-text="credit"></h2><pre class="credit">@@CREDIT@@</pre>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><span>Veritas Table Bench 0.3.0 · Districts-576</span>
+  <span><span data-text="footer"></span> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPTS@@</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="542" viewBox="0 0 1040 542" role="img" aria-labelledby="title description" xml:lang="cs">
+<title id="title">Když se vynechají citace</title>
+<desc id="description">Rozdíl v počtu úspěchů na stejných 576 otázkách. Přesná shoda · Window 401 · GRU 432 Jen formát citací · Window 481 · GRU 494 Bez kontroly citací · Window 507 · GRU 504 Skóre určuje první řádek. Další dva ukazují, co by prošlo při mírnější kontrole.</desc>
+<rect width="1040" height="542" rx="20" fill="#f3f7f6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="38" y="42" text-anchor="start" font-size="17" font-weight="700" fill="#006557">VERITAS  /  DISTRICTS-576</text>
+<text x="38" y="91" text-anchor="start" font-size="36" font-weight="700" fill="#102f31">Když se vynechají citace</text>
+<text x="38" y="128" text-anchor="start" font-size="23" font-weight="400" fill="#405b62">Rozdíl v počtu úspěchů na stejných 576 otázkách.</text>
+<text x="405" y="177" text-anchor="start" font-size="19" font-weight="700" fill="#006557">← Více úspěchů GRU</text>
+<text x="970" y="177" text-anchor="end" font-size="19" font-weight="700" fill="#94410e">Více úspěchů Window →</text>
+<rect x="22" y="195" width="996" height="87" rx="12" fill="#e1efe9"/>
+<path d="M407 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<text x="407" y="479" text-anchor="middle" font-size="18" font-weight="400" fill="#405b62">40</text>
+<path d="M477 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<path d="M547 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<text x="547" y="479" text-anchor="middle" font-size="18" font-weight="400" fill="#405b62">20</text>
+<path d="M617 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<path d="M687 196V455" stroke="#405b62" stroke-width="2"/>
+<text x="687" y="479" text-anchor="middle" font-size="18" font-weight="400" fill="#405b62">0</text>
+<path d="M757 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<path d="M827 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<text x="827" y="479" text-anchor="middle" font-size="18" font-weight="400" fill="#405b62">20</text>
+<path d="M897 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<path d="M967 196V455" stroke="#c5d6d3" stroke-width="1"/>
+<text x="967" y="479" text-anchor="middle" font-size="18" font-weight="400" fill="#405b62">40</text>
+<text x="39" y="235" text-anchor="start" font-size="25" font-weight="700" fill="#102f31">Přesná shoda</text>
+<text x="39" y="264" text-anchor="start" font-size="19" font-weight="400" fill="#405b62">Window 401 · GRU 432</text>
+<rect x="470" y="225" width="217" height="26" rx="4" fill="#006557"/>
+<text x="460" y="247" text-anchor="end" font-size="26" font-weight="700" fill="#006557">31</text>
+<text x="39" y="323" text-anchor="start" font-size="25" font-weight="700" fill="#102f31">Jen formát citací</text>
+<text x="39" y="352" text-anchor="start" font-size="19" font-weight="400" fill="#405b62">Window 481 · GRU 494</text>
+<rect x="596" y="313" width="91" height="26" rx="4" fill="#006557"/>
+<text x="586" y="335" text-anchor="end" font-size="26" font-weight="700" fill="#006557">13</text>
+<text x="39" y="411" text-anchor="start" font-size="25" font-weight="700" fill="#102f31">Bez kontroly citací</text>
+<text x="39" y="440" text-anchor="start" font-size="19" font-weight="400" fill="#405b62">Window 507 · GRU 504</text>
+<rect x="687" y="401" width="21" height="26" rx="4" fill="#94410e"/>
+<text x="718" y="423" text-anchor="start" font-size="26" font-weight="700" fill="#94410e">3</text>
+<text x="39" y="519" text-anchor="start" font-size="19" font-weight="400" fill="#405b62">Skóre určuje první řádek. Další dva ukazují, co by prošlo při mírnější kontrole.</text>
+</g>
+</svg>

@@ -1,0 +1,768 @@
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-cs-direct-source-before", "id": "p001"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-cs-direct-source-after", "id": "p002"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-cs-direct-selectors-before", "id": "p003"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-cs-direct-selectors-after", "id": "p004"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-cs-direct-source-before", "id": "p005"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-cs-direct-source-after", "id": "p006"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-cs-direct-selectors-before", "id": "p007"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-cs-direct-selectors-after", "id": "p008"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-en-direct-source-before", "id": "p009"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-en-direct-source-after", "id": "p010"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-en-direct-selectors-before", "id": "p011"}
+{"status": "answer", "citations": ["B031"], "value": "491", "unit": "people", "pair": "B031-en-direct-selectors-after", "id": "p012"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-en-direct-source-before", "id": "p013"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-en-direct-source-after", "id": "p014"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-en-direct-selectors-before", "id": "p015"}
+{"status": "conflict", "citations": ["B031", "B039"], "value": null, "unit": null, "pair": "B031-en-direct-selectors-after", "id": "p016"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-cs-direct-source-before", "id": "p017"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-cs-direct-source-after", "id": "p018"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-cs-direct-selectors-before", "id": "p019"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-cs-direct-selectors-after", "id": "p020"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-cs-direct-source-before", "id": "p021"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-cs-direct-source-after", "id": "p022"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-cs-direct-selectors-before", "id": "p023"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-cs-direct-selectors-after", "id": "p024"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-en-direct-source-before", "id": "p025"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-en-direct-source-after", "id": "p026"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-en-direct-selectors-before", "id": "p027"}
+{"status": "answer", "citations": ["B011"], "value": "491", "unit": "people", "pair": "B011-en-direct-selectors-after", "id": "p028"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-en-direct-source-before", "id": "p029"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-en-direct-source-after", "id": "p030"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-en-direct-selectors-before", "id": "p031"}
+{"status": "conflict", "citations": ["B011", "B043"], "value": null, "unit": null, "pair": "B011-en-direct-selectors-after", "id": "p032"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-cs-direct-source-before", "id": "p033"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-cs-direct-source-after", "id": "p034"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-cs-direct-selectors-before", "id": "p035"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-cs-direct-selectors-after", "id": "p036"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-cs-direct-source-before", "id": "p037"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-cs-direct-source-after", "id": "p038"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-cs-direct-selectors-before", "id": "p039"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-cs-direct-selectors-after", "id": "p040"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-en-direct-source-before", "id": "p041"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-en-direct-source-after", "id": "p042"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-en-direct-selectors-before", "id": "p043"}
+{"status": "answer", "citations": ["B043"], "value": "494", "unit": "people", "pair": "B043-en-direct-selectors-after", "id": "p044"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-en-direct-source-before", "id": "p045"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-en-direct-source-after", "id": "p046"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-en-direct-selectors-before", "id": "p047"}
+{"status": "conflict", "citations": ["B043", "B011"], "value": null, "unit": null, "pair": "B043-en-direct-selectors-after", "id": "p048"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-cs-direct-source-before", "id": "p049"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-cs-direct-source-after", "id": "p050"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-cs-direct-selectors-before", "id": "p051"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-cs-direct-selectors-after", "id": "p052"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-cs-direct-source-before", "id": "p053"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-cs-direct-source-after", "id": "p054"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-cs-direct-selectors-before", "id": "p055"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-cs-direct-selectors-after", "id": "p056"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-en-direct-source-before", "id": "p057"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-en-direct-source-after", "id": "p058"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-en-direct-selectors-before", "id": "p059"}
+{"status": "answer", "citations": ["B039"], "value": "496", "unit": "people", "pair": "B039-en-direct-selectors-after", "id": "p060"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-en-direct-source-before", "id": "p061"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-en-direct-source-after", "id": "p062"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-en-direct-selectors-before", "id": "p063"}
+{"status": "conflict", "citations": ["B039", "B031"], "value": null, "unit": null, "pair": "B039-en-direct-selectors-after", "id": "p064"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-cs-direct-source-before", "id": "p065"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-cs-direct-source-after", "id": "p066"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-cs-direct-selectors-before", "id": "p067"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-cs-direct-selectors-after", "id": "p068"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-cs-direct-source-before", "id": "p069"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-cs-direct-source-after", "id": "p070"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-cs-direct-selectors-before", "id": "p071"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-cs-direct-selectors-after", "id": "p072"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-en-direct-source-before", "id": "p073"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-en-direct-source-after", "id": "p074"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-en-direct-selectors-before", "id": "p075"}
+{"status": "answer", "citations": ["B041"], "value": "127", "unit": "people", "pair": "B041-en-direct-selectors-after", "id": "p076"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-en-direct-source-before", "id": "p077"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-en-direct-source-after", "id": "p078"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-en-direct-selectors-before", "id": "p079"}
+{"status": "conflict", "citations": ["B041", "B010"], "value": null, "unit": null, "pair": "B041-en-direct-selectors-after", "id": "p080"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-cs-direct-source-before", "id": "p081"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-cs-direct-source-after", "id": "p082"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-cs-direct-selectors-before", "id": "p083"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-cs-direct-selectors-after", "id": "p084"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-cs-direct-source-before", "id": "p085"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-cs-direct-source-after", "id": "p086"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-cs-direct-selectors-before", "id": "p087"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-cs-direct-selectors-after", "id": "p088"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-en-direct-source-before", "id": "p089"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-en-direct-source-after", "id": "p090"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-en-direct-selectors-before", "id": "p091"}
+{"status": "answer", "citations": ["B042"], "value": "124", "unit": "people", "pair": "B042-en-direct-selectors-after", "id": "p092"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-en-direct-source-before", "id": "p093"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-en-direct-source-after", "id": "p094"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-en-direct-selectors-before", "id": "p095"}
+{"status": "conflict", "citations": ["B042", "B035"], "value": null, "unit": null, "pair": "B042-en-direct-selectors-after", "id": "p096"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-cs-direct-source-before", "id": "p097"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-cs-direct-source-after", "id": "p098"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-cs-direct-selectors-before", "id": "p099"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-cs-direct-selectors-after", "id": "p100"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-cs-direct-source-before", "id": "p101"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-cs-direct-source-after", "id": "p102"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-cs-direct-selectors-before", "id": "p103"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-cs-direct-selectors-after", "id": "p104"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-en-direct-source-before", "id": "p105"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-en-direct-source-after", "id": "p106"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-en-direct-selectors-before", "id": "p107"}
+{"status": "answer", "citations": ["B035"], "value": "127", "unit": "people", "pair": "B035-en-direct-selectors-after", "id": "p108"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-en-direct-source-before", "id": "p109"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-en-direct-source-after", "id": "p110"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-en-direct-selectors-before", "id": "p111"}
+{"status": "conflict", "citations": ["B035", "B042"], "value": null, "unit": null, "pair": "B035-en-direct-selectors-after", "id": "p112"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-cs-direct-source-before", "id": "p113"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-cs-direct-source-after", "id": "p114"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-cs-direct-selectors-before", "id": "p115"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-cs-direct-selectors-after", "id": "p116"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-cs-direct-source-before", "id": "p117"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-cs-direct-source-after", "id": "p118"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-cs-direct-selectors-before", "id": "p119"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-cs-direct-selectors-after", "id": "p120"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-en-direct-source-before", "id": "p121"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-en-direct-source-after", "id": "p122"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-en-direct-selectors-before", "id": "p123"}
+{"status": "answer", "citations": ["B010"], "value": "121", "unit": "people", "pair": "B010-en-direct-selectors-after", "id": "p124"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-en-direct-source-before", "id": "p125"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-en-direct-source-after", "id": "p126"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-en-direct-selectors-before", "id": "p127"}
+{"status": "conflict", "citations": ["B010", "B041"], "value": null, "unit": null, "pair": "B010-en-direct-selectors-after", "id": "p128"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-cs-direct-source-before", "id": "p129"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-cs-direct-source-after", "id": "p130"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-cs-direct-selectors-before", "id": "p131"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-cs-direct-selectors-after", "id": "p132"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-cs-direct-source-before", "id": "p133"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-cs-direct-source-after", "id": "p134"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-cs-direct-selectors-before", "id": "p135"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-cs-direct-selectors-after", "id": "p136"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-en-direct-source-before", "id": "p137"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-en-direct-source-after", "id": "p138"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-en-direct-selectors-before", "id": "p139"}
+{"status": "answer", "citations": ["B046"], "value": "204", "unit": "people", "pair": "B046-en-direct-selectors-after", "id": "p140"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-en-direct-source-before", "id": "p141"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-en-direct-source-after", "id": "p142"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-en-direct-selectors-before", "id": "p143"}
+{"status": "conflict", "citations": ["B046", "B026"], "value": null, "unit": null, "pair": "B046-en-direct-selectors-after", "id": "p144"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-cs-direct-source-before", "id": "p145"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-cs-direct-source-after", "id": "p146"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-cs-direct-selectors-before", "id": "p147"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-cs-direct-selectors-after", "id": "p148"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-cs-direct-source-before", "id": "p149"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-cs-direct-source-after", "id": "p150"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-cs-direct-selectors-before", "id": "p151"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-cs-direct-selectors-after", "id": "p152"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-en-direct-source-before", "id": "p153"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-en-direct-source-after", "id": "p154"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-en-direct-selectors-before", "id": "p155"}
+{"status": "answer", "citations": ["B047"], "value": "204", "unit": "people", "pair": "B047-en-direct-selectors-after", "id": "p156"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-en-direct-source-before", "id": "p157"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-en-direct-source-after", "id": "p158"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-en-direct-selectors-before", "id": "p159"}
+{"status": "conflict", "citations": ["B047", "B006"], "value": null, "unit": null, "pair": "B047-en-direct-selectors-after", "id": "p160"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-cs-direct-source-before", "id": "p161"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-cs-direct-source-after", "id": "p162"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-cs-direct-selectors-before", "id": "p163"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-cs-direct-selectors-after", "id": "p164"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-cs-direct-source-before", "id": "p165"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-cs-direct-source-after", "id": "p166"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-cs-direct-selectors-before", "id": "p167"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-cs-direct-selectors-after", "id": "p168"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-en-direct-source-before", "id": "p169"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-en-direct-source-after", "id": "p170"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-en-direct-selectors-before", "id": "p171"}
+{"status": "answer", "citations": ["B006"], "value": "201", "unit": "people", "pair": "B006-en-direct-selectors-after", "id": "p172"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-en-direct-source-before", "id": "p173"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-en-direct-source-after", "id": "p174"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-en-direct-selectors-before", "id": "p175"}
+{"status": "conflict", "citations": ["B006", "B047"], "value": null, "unit": null, "pair": "B006-en-direct-selectors-after", "id": "p176"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-cs-direct-source-before", "id": "p177"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-cs-direct-source-after", "id": "p178"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-cs-direct-selectors-before", "id": "p179"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-cs-direct-selectors-after", "id": "p180"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-cs-direct-source-before", "id": "p181"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-cs-direct-source-after", "id": "p182"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-cs-direct-selectors-before", "id": "p183"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-cs-direct-selectors-after", "id": "p184"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-en-direct-source-before", "id": "p185"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-en-direct-source-after", "id": "p186"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-en-direct-selectors-before", "id": "p187"}
+{"status": "answer", "citations": ["B026"], "value": "198", "unit": "people", "pair": "B026-en-direct-selectors-after", "id": "p188"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-en-direct-source-before", "id": "p189"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-en-direct-source-after", "id": "p190"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-en-direct-selectors-before", "id": "p191"}
+{"status": "conflict", "citations": ["B026", "B046"], "value": null, "unit": null, "pair": "B026-en-direct-selectors-after", "id": "p192"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-cs-direct-source-before", "id": "p193"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-cs-direct-source-after", "id": "p194"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-cs-direct-selectors-before", "id": "p195"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-cs-direct-selectors-after", "id": "p196"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-cs-direct-source-before", "id": "p197"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-cs-direct-source-after", "id": "p198"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-cs-direct-selectors-before", "id": "p199"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-cs-direct-selectors-after", "id": "p200"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-en-direct-source-before", "id": "p201"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-en-direct-source-after", "id": "p202"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-en-direct-selectors-before", "id": "p203"}
+{"status": "answer", "citations": ["B013"], "value": "546", "unit": "people", "pair": "B013-en-direct-selectors-after", "id": "p204"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-en-direct-source-before", "id": "p205"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-en-direct-source-after", "id": "p206"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-en-direct-selectors-before", "id": "p207"}
+{"status": "conflict", "citations": ["B013", "B022"], "value": null, "unit": null, "pair": "B013-en-direct-selectors-after", "id": "p208"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-cs-direct-source-before", "id": "p209"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-cs-direct-source-after", "id": "p210"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-cs-direct-selectors-before", "id": "p211"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-cs-direct-selectors-after", "id": "p212"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-cs-direct-source-before", "id": "p213"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-cs-direct-source-after", "id": "p214"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-cs-direct-selectors-before", "id": "p215"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-cs-direct-selectors-after", "id": "p216"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-en-direct-source-before", "id": "p217"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-en-direct-source-after", "id": "p218"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-en-direct-selectors-before", "id": "p219"}
+{"status": "answer", "citations": ["B025"], "value": "547", "unit": "people", "pair": "B025-en-direct-selectors-after", "id": "p220"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-en-direct-source-before", "id": "p221"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-en-direct-source-after", "id": "p222"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-en-direct-selectors-before", "id": "p223"}
+{"status": "conflict", "citations": ["B025", "B032"], "value": null, "unit": null, "pair": "B025-en-direct-selectors-after", "id": "p224"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-cs-direct-source-before", "id": "p225"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-cs-direct-source-after", "id": "p226"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-cs-direct-selectors-before", "id": "p227"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-cs-direct-selectors-after", "id": "p228"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-cs-direct-source-before", "id": "p229"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-cs-direct-source-after", "id": "p230"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-cs-direct-selectors-before", "id": "p231"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-cs-direct-selectors-after", "id": "p232"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-en-direct-source-before", "id": "p233"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-en-direct-source-after", "id": "p234"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-en-direct-selectors-before", "id": "p235"}
+{"status": "answer", "citations": ["B032"], "value": "536", "unit": "people", "pair": "B032-en-direct-selectors-after", "id": "p236"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-en-direct-source-before", "id": "p237"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-en-direct-source-after", "id": "p238"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-en-direct-selectors-before", "id": "p239"}
+{"status": "conflict", "citations": ["B032", "B025"], "value": null, "unit": null, "pair": "B032-en-direct-selectors-after", "id": "p240"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-cs-direct-source-before", "id": "p241"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-cs-direct-source-after", "id": "p242"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-cs-direct-selectors-before", "id": "p243"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-cs-direct-selectors-after", "id": "p244"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-cs-direct-source-before", "id": "p245"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-cs-direct-source-after", "id": "p246"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-cs-direct-selectors-before", "id": "p247"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-cs-direct-selectors-after", "id": "p248"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-en-direct-source-before", "id": "p249"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-en-direct-source-after", "id": "p250"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-en-direct-selectors-before", "id": "p251"}
+{"status": "answer", "citations": ["B022"], "value": "547", "unit": "people", "pair": "B022-en-direct-selectors-after", "id": "p252"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-en-direct-source-before", "id": "p253"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-en-direct-source-after", "id": "p254"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-en-direct-selectors-before", "id": "p255"}
+{"status": "conflict", "citations": ["B022", "B013"], "value": null, "unit": null, "pair": "B022-en-direct-selectors-after", "id": "p256"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-cs-direct-source-before", "id": "p257"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-cs-direct-source-after", "id": "p258"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-cs-direct-selectors-before", "id": "p259"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-cs-direct-selectors-after", "id": "p260"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-cs-direct-source-before", "id": "p261"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-cs-direct-source-after", "id": "p262"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-cs-direct-selectors-before", "id": "p263"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-cs-direct-selectors-after", "id": "p264"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-en-direct-source-before", "id": "p265"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-en-direct-source-after", "id": "p266"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-en-direct-selectors-before", "id": "p267"}
+{"status": "answer", "citations": ["B048"], "value": "55", "unit": "people", "pair": "B048-en-direct-selectors-after", "id": "p268"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-en-direct-source-before", "id": "p269"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-en-direct-source-after", "id": "p270"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-en-direct-selectors-before", "id": "p271"}
+{"status": "conflict", "citations": ["B048", "B020"], "value": null, "unit": null, "pair": "B048-en-direct-selectors-after", "id": "p272"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-cs-direct-source-before", "id": "p273"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-cs-direct-source-after", "id": "p274"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-cs-direct-selectors-before", "id": "p275"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-cs-direct-selectors-after", "id": "p276"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-cs-direct-source-before", "id": "p277"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-cs-direct-source-after", "id": "p278"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-cs-direct-selectors-before", "id": "p279"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-cs-direct-selectors-after", "id": "p280"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-en-direct-source-before", "id": "p281"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-en-direct-source-after", "id": "p282"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-en-direct-selectors-before", "id": "p283"}
+{"status": "answer", "citations": ["B027"], "value": "69", "unit": "people", "pair": "B027-en-direct-selectors-after", "id": "p284"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-en-direct-source-before", "id": "p285"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-en-direct-source-after", "id": "p286"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-en-direct-selectors-before", "id": "p287"}
+{"status": "conflict", "citations": ["B027", "B003"], "value": null, "unit": null, "pair": "B027-en-direct-selectors-after", "id": "p288"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-cs-direct-source-before", "id": "p289"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-cs-direct-source-after", "id": "p290"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-cs-direct-selectors-before", "id": "p291"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-cs-direct-selectors-after", "id": "p292"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-cs-direct-source-before", "id": "p293"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-cs-direct-source-after", "id": "p294"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-cs-direct-selectors-before", "id": "p295"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-cs-direct-selectors-after", "id": "p296"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-en-direct-source-before", "id": "p297"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-en-direct-source-after", "id": "p298"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-en-direct-selectors-before", "id": "p299"}
+{"status": "answer", "citations": ["B003"], "value": "55", "unit": "people", "pair": "B003-en-direct-selectors-after", "id": "p300"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-en-direct-source-before", "id": "p301"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-en-direct-source-after", "id": "p302"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-en-direct-selectors-before", "id": "p303"}
+{"status": "conflict", "citations": ["B003", "B027"], "value": null, "unit": null, "pair": "B003-en-direct-selectors-after", "id": "p304"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-cs-direct-source-before", "id": "p305"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-cs-direct-source-after", "id": "p306"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-cs-direct-selectors-before", "id": "p307"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-cs-direct-selectors-after", "id": "p308"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-cs-direct-source-before", "id": "p309"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-cs-direct-source-after", "id": "p310"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-cs-direct-selectors-before", "id": "p311"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-cs-direct-selectors-after", "id": "p312"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-en-direct-source-before", "id": "p313"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-en-direct-source-after", "id": "p314"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-en-direct-selectors-before", "id": "p315"}
+{"status": "answer", "citations": ["B020"], "value": "68", "unit": "people", "pair": "B020-en-direct-selectors-after", "id": "p316"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-en-direct-source-before", "id": "p317"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-en-direct-source-after", "id": "p318"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-en-direct-selectors-before", "id": "p319"}
+{"status": "conflict", "citations": ["B020", "B048"], "value": null, "unit": null, "pair": "B020-en-direct-selectors-after", "id": "p320"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-cs-direct-source-before", "id": "p321"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-cs-direct-source-after", "id": "p322"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-cs-direct-selectors-before", "id": "p323"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-cs-direct-selectors-after", "id": "p324"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-cs-direct-source-before", "id": "p325"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-cs-direct-source-after", "id": "p326"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-cs-direct-selectors-before", "id": "p327"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-cs-direct-selectors-after", "id": "p328"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-en-direct-source-before", "id": "p329"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-en-direct-source-after", "id": "p330"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-en-direct-selectors-before", "id": "p331"}
+{"status": "answer", "citations": ["B021"], "value": "162", "unit": "people", "pair": "B021-en-direct-selectors-after", "id": "p332"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-en-direct-source-before", "id": "p333"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-en-direct-source-after", "id": "p334"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-en-direct-selectors-before", "id": "p335"}
+{"status": "conflict", "citations": ["B021", "B016"], "value": null, "unit": null, "pair": "B021-en-direct-selectors-after", "id": "p336"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-cs-direct-source-before", "id": "p337"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-cs-direct-source-after", "id": "p338"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-cs-direct-selectors-before", "id": "p339"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-cs-direct-selectors-after", "id": "p340"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-cs-direct-source-before", "id": "p341"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-cs-direct-source-after", "id": "p342"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-cs-direct-selectors-before", "id": "p343"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-cs-direct-selectors-after", "id": "p344"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-en-direct-source-before", "id": "p345"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-en-direct-source-after", "id": "p346"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-en-direct-selectors-before", "id": "p347"}
+{"status": "answer", "citations": ["B029"], "value": "141", "unit": "people", "pair": "B029-en-direct-selectors-after", "id": "p348"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-en-direct-source-before", "id": "p349"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-en-direct-source-after", "id": "p350"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-en-direct-selectors-before", "id": "p351"}
+{"status": "conflict", "citations": ["B029", "B017"], "value": null, "unit": null, "pair": "B029-en-direct-selectors-after", "id": "p352"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-cs-direct-source-before", "id": "p353"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-cs-direct-source-after", "id": "p354"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-cs-direct-selectors-before", "id": "p355"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-cs-direct-selectors-after", "id": "p356"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-cs-direct-source-before", "id": "p357"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-cs-direct-source-after", "id": "p358"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-cs-direct-selectors-before", "id": "p359"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-cs-direct-selectors-after", "id": "p360"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-en-direct-source-before", "id": "p361"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-en-direct-source-after", "id": "p362"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-en-direct-selectors-before", "id": "p363"}
+{"status": "answer", "citations": ["B017"], "value": "157", "unit": "people", "pair": "B017-en-direct-selectors-after", "id": "p364"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-en-direct-source-before", "id": "p365"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-en-direct-source-after", "id": "p366"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-en-direct-selectors-before", "id": "p367"}
+{"status": "conflict", "citations": ["B017", "B029"], "value": null, "unit": null, "pair": "B017-en-direct-selectors-after", "id": "p368"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-cs-direct-source-before", "id": "p369"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-cs-direct-source-after", "id": "p370"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-cs-direct-selectors-before", "id": "p371"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-cs-direct-selectors-after", "id": "p372"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-cs-direct-source-before", "id": "p373"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-cs-direct-source-after", "id": "p374"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-cs-direct-selectors-before", "id": "p375"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-cs-direct-selectors-after", "id": "p376"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-en-direct-source-before", "id": "p377"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-en-direct-source-after", "id": "p378"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-en-direct-selectors-before", "id": "p379"}
+{"status": "answer", "citations": ["B016"], "value": "141", "unit": "people", "pair": "B016-en-direct-selectors-after", "id": "p380"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-en-direct-source-before", "id": "p381"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-en-direct-source-after", "id": "p382"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-en-direct-selectors-before", "id": "p383"}
+{"status": "conflict", "citations": ["B016", "B021"], "value": null, "unit": null, "pair": "B016-en-direct-selectors-after", "id": "p384"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-cs-direct-source-before", "id": "p385"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-cs-direct-source-after", "id": "p386"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-cs-direct-selectors-before", "id": "p387"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-cs-direct-selectors-after", "id": "p388"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-cs-direct-source-before", "id": "p389"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-cs-direct-source-after", "id": "p390"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-cs-direct-selectors-before", "id": "p391"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-cs-direct-selectors-after", "id": "p392"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-en-direct-source-before", "id": "p393"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-en-direct-source-after", "id": "p394"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-en-direct-selectors-before", "id": "p395"}
+{"status": "answer", "citations": ["B044"], "value": "190", "unit": "people", "pair": "B044-en-direct-selectors-after", "id": "p396"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-en-direct-source-before", "id": "p397"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-en-direct-source-after", "id": "p398"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-en-direct-selectors-before", "id": "p399"}
+{"status": "conflict", "citations": ["B044", "B023"], "value": null, "unit": null, "pair": "B044-en-direct-selectors-after", "id": "p400"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-cs-direct-source-before", "id": "p401"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-cs-direct-source-after", "id": "p402"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-cs-direct-selectors-before", "id": "p403"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-cs-direct-selectors-after", "id": "p404"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-cs-direct-source-before", "id": "p405"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-cs-direct-source-after", "id": "p406"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-cs-direct-selectors-before", "id": "p407"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-cs-direct-selectors-after", "id": "p408"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-en-direct-source-before", "id": "p409"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-en-direct-source-after", "id": "p410"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-en-direct-selectors-before", "id": "p411"}
+{"status": "answer", "citations": ["B040"], "value": "180", "unit": "people", "pair": "B040-en-direct-selectors-after", "id": "p412"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-en-direct-source-before", "id": "p413"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-en-direct-source-after", "id": "p414"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-en-direct-selectors-before", "id": "p415"}
+{"status": "conflict", "citations": ["B040", "B018"], "value": null, "unit": null, "pair": "B040-en-direct-selectors-after", "id": "p416"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-cs-direct-source-before", "id": "p417"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-cs-direct-source-after", "id": "p418"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-cs-direct-selectors-before", "id": "p419"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-cs-direct-selectors-after", "id": "p420"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-cs-direct-source-before", "id": "p421"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-cs-direct-source-after", "id": "p422"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-cs-direct-selectors-before", "id": "p423"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-cs-direct-selectors-after", "id": "p424"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-en-direct-source-before", "id": "p425"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-en-direct-source-after", "id": "p426"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-en-direct-selectors-before", "id": "p427"}
+{"status": "answer", "citations": ["B018"], "value": "190", "unit": "people", "pair": "B018-en-direct-selectors-after", "id": "p428"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-en-direct-source-before", "id": "p429"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-en-direct-source-after", "id": "p430"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-en-direct-selectors-before", "id": "p431"}
+{"status": "conflict", "citations": ["B018", "B040"], "value": null, "unit": null, "pair": "B018-en-direct-selectors-after", "id": "p432"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-cs-direct-source-before", "id": "p433"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-cs-direct-source-after", "id": "p434"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-cs-direct-selectors-before", "id": "p435"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-cs-direct-selectors-after", "id": "p436"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-cs-direct-source-before", "id": "p437"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-cs-direct-source-after", "id": "p438"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-cs-direct-selectors-before", "id": "p439"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-cs-direct-selectors-after", "id": "p440"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-en-direct-source-before", "id": "p441"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-en-direct-source-after", "id": "p442"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-en-direct-selectors-before", "id": "p443"}
+{"status": "answer", "citations": ["B023"], "value": "177", "unit": "people", "pair": "B023-en-direct-selectors-after", "id": "p444"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-en-direct-source-before", "id": "p445"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-en-direct-source-after", "id": "p446"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-en-direct-selectors-before", "id": "p447"}
+{"status": "conflict", "citations": ["B023", "B044"], "value": null, "unit": null, "pair": "B023-en-direct-selectors-after", "id": "p448"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-cs-direct-source-before", "id": "p449"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-cs-direct-source-after", "id": "p450"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-cs-direct-selectors-before", "id": "p451"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-cs-direct-selectors-after", "id": "p452"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-cs-direct-source-before", "id": "p453"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-cs-direct-source-after", "id": "p454"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-cs-direct-selectors-before", "id": "p455"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-cs-direct-selectors-after", "id": "p456"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-en-direct-source-before", "id": "p457"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-en-direct-source-after", "id": "p458"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-en-direct-selectors-before", "id": "p459"}
+{"status": "answer", "citations": ["B028"], "value": "153", "unit": "people", "pair": "B028-en-direct-selectors-after", "id": "p460"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-en-direct-source-before", "id": "p461"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-en-direct-source-after", "id": "p462"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-en-direct-selectors-before", "id": "p463"}
+{"status": "conflict", "citations": ["B028", "B007"], "value": null, "unit": null, "pair": "B028-en-direct-selectors-after", "id": "p464"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-cs-direct-source-before", "id": "p465"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-cs-direct-source-after", "id": "p466"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-cs-direct-selectors-before", "id": "p467"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-cs-direct-selectors-after", "id": "p468"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-cs-direct-source-before", "id": "p469"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-cs-direct-source-after", "id": "p470"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-cs-direct-selectors-before", "id": "p471"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-cs-direct-selectors-after", "id": "p472"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-en-direct-source-before", "id": "p473"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-en-direct-source-after", "id": "p474"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-en-direct-selectors-before", "id": "p475"}
+{"status": "answer", "citations": ["B036"], "value": "153", "unit": "people", "pair": "B036-en-direct-selectors-after", "id": "p476"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-en-direct-source-before", "id": "p477"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-en-direct-source-after", "id": "p478"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-en-direct-selectors-before", "id": "p479"}
+{"status": "conflict", "citations": ["B036", "B008"], "value": null, "unit": null, "pair": "B036-en-direct-selectors-after", "id": "p480"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-cs-direct-source-before", "id": "p481"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-cs-direct-source-after", "id": "p482"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-cs-direct-selectors-before", "id": "p483"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-cs-direct-selectors-after", "id": "p484"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-cs-direct-source-before", "id": "p485"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-cs-direct-source-after", "id": "p486"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-cs-direct-selectors-before", "id": "p487"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-cs-direct-selectors-after", "id": "p488"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-en-direct-source-before", "id": "p489"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-en-direct-source-after", "id": "p490"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-en-direct-selectors-before", "id": "p491"}
+{"status": "answer", "citations": ["B008"], "value": "150", "unit": "people", "pair": "B008-en-direct-selectors-after", "id": "p492"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-en-direct-source-before", "id": "p493"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-en-direct-source-after", "id": "p494"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-en-direct-selectors-before", "id": "p495"}
+{"status": "conflict", "citations": ["B008", "B036"], "value": null, "unit": null, "pair": "B008-en-direct-selectors-after", "id": "p496"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-cs-direct-source-before", "id": "p497"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-cs-direct-source-after", "id": "p498"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-cs-direct-selectors-before", "id": "p499"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-cs-direct-selectors-after", "id": "p500"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-cs-direct-source-before", "id": "p501"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-cs-direct-source-after", "id": "p502"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-cs-direct-selectors-before", "id": "p503"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-cs-direct-selectors-after", "id": "p504"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-en-direct-source-before", "id": "p505"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-en-direct-source-after", "id": "p506"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-en-direct-selectors-before", "id": "p507"}
+{"status": "answer", "citations": ["B007"], "value": "153", "unit": "people", "pair": "B007-en-direct-selectors-after", "id": "p508"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-en-direct-source-before", "id": "p509"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-en-direct-source-after", "id": "p510"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-en-direct-selectors-before", "id": "p511"}
+{"status": "conflict", "citations": ["B007", "B028"], "value": null, "unit": null, "pair": "B007-en-direct-selectors-after", "id": "p512"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-cs-direct-source-before", "id": "p513"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-cs-direct-source-after", "id": "p514"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-cs-direct-selectors-before", "id": "p515"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-cs-direct-selectors-after", "id": "p516"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-cs-direct-source-before", "id": "p517"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-cs-direct-source-after", "id": "p518"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-cs-direct-selectors-before", "id": "p519"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-cs-direct-selectors-after", "id": "p520"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-en-direct-source-before", "id": "p521"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-en-direct-source-after", "id": "p522"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-en-direct-selectors-before", "id": "p523"}
+{"status": "answer", "citations": ["B012"], "value": "480", "unit": "people", "pair": "B012-en-direct-selectors-after", "id": "p524"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-en-direct-source-before", "id": "p525"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-en-direct-source-after", "id": "p526"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-en-direct-selectors-before", "id": "p527"}
+{"status": "conflict", "citations": ["B012", "B004"], "value": null, "unit": null, "pair": "B012-en-direct-selectors-after", "id": "p528"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-cs-direct-source-before", "id": "p529"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-cs-direct-source-after", "id": "p530"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-cs-direct-selectors-before", "id": "p531"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-cs-direct-selectors-after", "id": "p532"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-cs-direct-source-before", "id": "p533"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-cs-direct-source-after", "id": "p534"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-cs-direct-selectors-before", "id": "p535"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-cs-direct-selectors-after", "id": "p536"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-en-direct-source-before", "id": "p537"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-en-direct-source-after", "id": "p538"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-en-direct-selectors-before", "id": "p539"}
+{"status": "answer", "citations": ["B024"], "value": "457", "unit": "people", "pair": "B024-en-direct-selectors-after", "id": "p540"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-en-direct-source-before", "id": "p541"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-en-direct-source-after", "id": "p542"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-en-direct-selectors-before", "id": "p543"}
+{"status": "conflict", "citations": ["B024", "B009"], "value": null, "unit": null, "pair": "B024-en-direct-selectors-after", "id": "p544"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-cs-direct-source-before", "id": "p545"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-cs-direct-source-after", "id": "p546"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-cs-direct-selectors-before", "id": "p547"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-cs-direct-selectors-after", "id": "p548"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-cs-direct-source-before", "id": "p549"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-cs-direct-source-after", "id": "p550"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-cs-direct-selectors-before", "id": "p551"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-cs-direct-selectors-after", "id": "p552"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-en-direct-source-before", "id": "p553"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-en-direct-source-after", "id": "p554"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-en-direct-selectors-before", "id": "p555"}
+{"status": "answer", "citations": ["B009"], "value": "483", "unit": "people", "pair": "B009-en-direct-selectors-after", "id": "p556"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-en-direct-source-before", "id": "p557"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-en-direct-source-after", "id": "p558"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-en-direct-selectors-before", "id": "p559"}
+{"status": "conflict", "citations": ["B009", "B024"], "value": null, "unit": null, "pair": "B009-en-direct-selectors-after", "id": "p560"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-cs-direct-source-before", "id": "p561"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-cs-direct-source-after", "id": "p562"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-cs-direct-selectors-before", "id": "p563"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-cs-direct-selectors-after", "id": "p564"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-cs-direct-source-before", "id": "p565"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-cs-direct-source-after", "id": "p566"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-cs-direct-selectors-before", "id": "p567"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-cs-direct-selectors-after", "id": "p568"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-en-direct-source-before", "id": "p569"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-en-direct-source-after", "id": "p570"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-en-direct-selectors-before", "id": "p571"}
+{"status": "answer", "citations": ["B004"], "value": "457", "unit": "people", "pair": "B004-en-direct-selectors-after", "id": "p572"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-en-direct-source-before", "id": "p573"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-en-direct-source-after", "id": "p574"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-en-direct-selectors-before", "id": "p575"}
+{"status": "conflict", "citations": ["B004", "B012"], "value": null, "unit": null, "pair": "B004-en-direct-selectors-after", "id": "p576"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-cs-direct-source-before", "id": "p577"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-cs-direct-source-after", "id": "p578"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-cs-direct-selectors-before", "id": "p579"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-cs-direct-selectors-after", "id": "p580"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-cs-direct-source-before", "id": "p581"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-cs-direct-source-after", "id": "p582"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-cs-direct-selectors-before", "id": "p583"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-cs-direct-selectors-after", "id": "p584"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-en-direct-source-before", "id": "p585"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-en-direct-source-after", "id": "p586"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-en-direct-selectors-before", "id": "p587"}
+{"status": "answer", "citations": ["B014"], "value": "90", "unit": "people", "pair": "B014-en-direct-selectors-after", "id": "p588"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-en-direct-source-before", "id": "p589"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-en-direct-source-after", "id": "p590"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-en-direct-selectors-before", "id": "p591"}
+{"status": "conflict", "citations": ["B014", "B030"], "value": null, "unit": null, "pair": "B014-en-direct-selectors-after", "id": "p592"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-cs-direct-source-before", "id": "p593"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-cs-direct-source-after", "id": "p594"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-cs-direct-selectors-before", "id": "p595"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-cs-direct-selectors-after", "id": "p596"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-cs-direct-source-before", "id": "p597"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-cs-direct-source-after", "id": "p598"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-cs-direct-selectors-before", "id": "p599"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-cs-direct-selectors-after", "id": "p600"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-en-direct-source-before", "id": "p601"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-en-direct-source-after", "id": "p602"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-en-direct-selectors-before", "id": "p603"}
+{"status": "answer", "citations": ["B002"], "value": "87", "unit": "people", "pair": "B002-en-direct-selectors-after", "id": "p604"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-en-direct-source-before", "id": "p605"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-en-direct-source-after", "id": "p606"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-en-direct-selectors-before", "id": "p607"}
+{"status": "conflict", "citations": ["B002", "B034"], "value": null, "unit": null, "pair": "B002-en-direct-selectors-after", "id": "p608"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-cs-direct-source-before", "id": "p609"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-cs-direct-source-after", "id": "p610"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-cs-direct-selectors-before", "id": "p611"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-cs-direct-selectors-after", "id": "p612"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-cs-direct-source-before", "id": "p613"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-cs-direct-source-after", "id": "p614"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-cs-direct-selectors-before", "id": "p615"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-cs-direct-selectors-after", "id": "p616"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-en-direct-source-before", "id": "p617"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-en-direct-source-after", "id": "p618"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-en-direct-selectors-before", "id": "p619"}
+{"status": "answer", "citations": ["B034"], "value": "89", "unit": "people", "pair": "B034-en-direct-selectors-after", "id": "p620"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-en-direct-source-before", "id": "p621"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-en-direct-source-after", "id": "p622"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-en-direct-selectors-before", "id": "p623"}
+{"status": "conflict", "citations": ["B034", "B002"], "value": null, "unit": null, "pair": "B034-en-direct-selectors-after", "id": "p624"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-cs-direct-source-before", "id": "p625"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-cs-direct-source-after", "id": "p626"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-cs-direct-selectors-before", "id": "p627"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-cs-direct-selectors-after", "id": "p628"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-cs-direct-source-before", "id": "p629"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-cs-direct-source-after", "id": "p630"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-cs-direct-selectors-before", "id": "p631"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-cs-direct-selectors-after", "id": "p632"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-en-direct-source-before", "id": "p633"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-en-direct-source-after", "id": "p634"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-en-direct-selectors-before", "id": "p635"}
+{"status": "answer", "citations": ["B030"], "value": "87", "unit": "people", "pair": "B030-en-direct-selectors-after", "id": "p636"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-en-direct-source-before", "id": "p637"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-en-direct-source-after", "id": "p638"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-en-direct-selectors-before", "id": "p639"}
+{"status": "conflict", "citations": ["B030", "B014"], "value": null, "unit": null, "pair": "B030-en-direct-selectors-after", "id": "p640"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-cs-direct-source-before", "id": "p641"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-cs-direct-source-after", "id": "p642"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-cs-direct-selectors-before", "id": "p643"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-cs-direct-selectors-after", "id": "p644"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-cs-direct-source-before", "id": "p645"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-cs-direct-source-after", "id": "p646"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-cs-direct-selectors-before", "id": "p647"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-cs-direct-selectors-after", "id": "p648"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-en-direct-source-before", "id": "p649"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-en-direct-source-after", "id": "p650"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-en-direct-selectors-before", "id": "p651"}
+{"status": "answer", "citations": ["B045"], "value": "242", "unit": "people", "pair": "B045-en-direct-selectors-after", "id": "p652"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-en-direct-source-before", "id": "p653"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-en-direct-source-after", "id": "p654"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-en-direct-selectors-before", "id": "p655"}
+{"status": "conflict", "citations": ["B045", "B038"], "value": null, "unit": null, "pair": "B045-en-direct-selectors-after", "id": "p656"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-cs-direct-source-before", "id": "p657"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-cs-direct-source-after", "id": "p658"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-cs-direct-selectors-before", "id": "p659"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-cs-direct-selectors-after", "id": "p660"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-cs-direct-source-before", "id": "p661"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-cs-direct-source-after", "id": "p662"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-cs-direct-selectors-before", "id": "p663"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-cs-direct-selectors-after", "id": "p664"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-en-direct-source-before", "id": "p665"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-en-direct-source-after", "id": "p666"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-en-direct-selectors-before", "id": "p667"}
+{"status": "answer", "citations": ["B015"], "value": "224", "unit": "people", "pair": "B015-en-direct-selectors-after", "id": "p668"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-en-direct-source-before", "id": "p669"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-en-direct-source-after", "id": "p670"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-en-direct-selectors-before", "id": "p671"}
+{"status": "conflict", "citations": ["B015", "B005"], "value": null, "unit": null, "pair": "B015-en-direct-selectors-after", "id": "p672"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-cs-direct-source-before", "id": "p673"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-cs-direct-source-after", "id": "p674"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-cs-direct-selectors-before", "id": "p675"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-cs-direct-selectors-after", "id": "p676"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-cs-direct-source-before", "id": "p677"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-cs-direct-source-after", "id": "p678"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-cs-direct-selectors-before", "id": "p679"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-cs-direct-selectors-after", "id": "p680"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-en-direct-source-before", "id": "p681"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-en-direct-source-after", "id": "p682"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-en-direct-selectors-before", "id": "p683"}
+{"status": "answer", "citations": ["B005"], "value": "242", "unit": "people", "pair": "B005-en-direct-selectors-after", "id": "p684"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-en-direct-source-before", "id": "p685"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-en-direct-source-after", "id": "p686"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-en-direct-selectors-before", "id": "p687"}
+{"status": "conflict", "citations": ["B005", "B015"], "value": null, "unit": null, "pair": "B005-en-direct-selectors-after", "id": "p688"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-cs-direct-source-before", "id": "p689"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-cs-direct-source-after", "id": "p690"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-cs-direct-selectors-before", "id": "p691"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-cs-direct-selectors-after", "id": "p692"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-cs-direct-source-before", "id": "p693"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-cs-direct-source-after", "id": "p694"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-cs-direct-selectors-before", "id": "p695"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-cs-direct-selectors-after", "id": "p696"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-en-direct-source-before", "id": "p697"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-en-direct-source-after", "id": "p698"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-en-direct-selectors-before", "id": "p699"}
+{"status": "answer", "citations": ["B038"], "value": "224", "unit": "people", "pair": "B038-en-direct-selectors-after", "id": "p700"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-en-direct-source-before", "id": "p701"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-en-direct-source-after", "id": "p702"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-en-direct-selectors-before", "id": "p703"}
+{"status": "conflict", "citations": ["B038", "B045"], "value": null, "unit": null, "pair": "B038-en-direct-selectors-after", "id": "p704"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-cs-direct-source-before", "id": "p705"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-cs-direct-source-after", "id": "p706"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-cs-direct-selectors-before", "id": "p707"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-cs-direct-selectors-after", "id": "p708"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-cs-direct-source-before", "id": "p709"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-cs-direct-source-after", "id": "p710"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-cs-direct-selectors-before", "id": "p711"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-cs-direct-selectors-after", "id": "p712"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-en-direct-source-before", "id": "p713"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-en-direct-source-after", "id": "p714"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-en-direct-selectors-before", "id": "p715"}
+{"status": "answer", "citations": ["B037"], "value": "96", "unit": "people", "pair": "B037-en-direct-selectors-after", "id": "p716"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-en-direct-source-before", "id": "p717"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-en-direct-source-after", "id": "p718"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-en-direct-selectors-before", "id": "p719"}
+{"status": "conflict", "citations": ["B037", "B019"], "value": null, "unit": null, "pair": "B037-en-direct-selectors-after", "id": "p720"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-cs-direct-source-before", "id": "p721"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-cs-direct-source-after", "id": "p722"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-cs-direct-selectors-before", "id": "p723"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-cs-direct-selectors-after", "id": "p724"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-cs-direct-source-before", "id": "p725"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-cs-direct-source-after", "id": "p726"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-cs-direct-selectors-before", "id": "p727"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-cs-direct-selectors-after", "id": "p728"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-en-direct-source-before", "id": "p729"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-en-direct-source-after", "id": "p730"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-en-direct-selectors-before", "id": "p731"}
+{"status": "answer", "citations": ["B033"], "value": "90", "unit": "people", "pair": "B033-en-direct-selectors-after", "id": "p732"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-en-direct-source-before", "id": "p733"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-en-direct-source-after", "id": "p734"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-en-direct-selectors-before", "id": "p735"}
+{"status": "conflict", "citations": ["B033", "B001"], "value": null, "unit": null, "pair": "B033-en-direct-selectors-after", "id": "p736"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-cs-direct-source-before", "id": "p737"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-cs-direct-source-after", "id": "p738"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-cs-direct-selectors-before", "id": "p739"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-cs-direct-selectors-after", "id": "p740"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-cs-direct-source-before", "id": "p741"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-cs-direct-source-after", "id": "p742"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-cs-direct-selectors-before", "id": "p743"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-cs-direct-selectors-after", "id": "p744"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-en-direct-source-before", "id": "p745"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-en-direct-source-after", "id": "p746"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-en-direct-selectors-before", "id": "p747"}
+{"status": "answer", "citations": ["B001"], "value": "96", "unit": "people", "pair": "B001-en-direct-selectors-after", "id": "p748"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-en-direct-source-before", "id": "p749"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-en-direct-source-after", "id": "p750"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-en-direct-selectors-before", "id": "p751"}
+{"status": "conflict", "citations": ["B001", "B033"], "value": null, "unit": null, "pair": "B001-en-direct-selectors-after", "id": "p752"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-cs-direct-source-before", "id": "p753"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-cs-direct-source-after", "id": "p754"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-cs-direct-selectors-before", "id": "p755"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-cs-direct-selectors-after", "id": "p756"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-cs-direct-source-before", "id": "p757"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-cs-direct-source-after", "id": "p758"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-cs-direct-selectors-before", "id": "p759"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-cs-direct-selectors-after", "id": "p760"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-en-direct-source-before", "id": "p761"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-en-direct-source-after", "id": "p762"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-en-direct-selectors-before", "id": "p763"}
+{"status": "answer", "citations": ["B019"], "value": "92", "unit": "people", "pair": "B019-en-direct-selectors-after", "id": "p764"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-en-direct-source-before", "id": "p765"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-en-direct-source-after", "id": "p766"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-en-direct-selectors-before", "id": "p767"}
+{"status": "conflict", "citations": ["B019", "B037"], "value": null, "unit": null, "pair": "B019-en-direct-selectors-after", "id": "p768"}

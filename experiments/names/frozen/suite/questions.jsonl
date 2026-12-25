@@ -1,0 +1,240 @@
+{"id": "m001", "doc": "view01", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531626)?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m002", "doc": "view01", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531634)?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m003", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531626)?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m004", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531634)?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m005", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0202“ (kód 531626)?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m006", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0202“ (kód 531634)?", "query": {"id": "531634", "label": "Olešná · CZ0202"}}
+{"id": "m007", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531626)?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m008", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 531634)?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m009", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0202“ (kód 531626)?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m010", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0202“ (kód 531634)?", "query": {"id": "531634", "label": "Olešná · CZ0202"}}
+{"id": "m011", "doc": "view11", "lang": "cs", "question": "Kód 531626, obec „Olešná · CZ0202“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m012", "doc": "view11", "lang": "cs", "question": "Kód 542199, obec „Olešná · CZ0202“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "542199", "label": "Olešná · CZ0202"}}
+{"id": "m013", "doc": "view01", "lang": "en", "question": "What was the population of “Olešná” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m014", "doc": "view01", "lang": "en", "question": "What was the population of “Olešná” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m015", "doc": "view02", "lang": "en", "question": "What was the population of “Olešná” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m016", "doc": "view02", "lang": "en", "question": "What was the population of “Olešná” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m017", "doc": "view02", "lang": "en", "question": "What was the population of “Olešná · CZ0202” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m018", "doc": "view02", "lang": "en", "question": "What was the population of “Olešná · CZ0202” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Olešná · CZ0202"}}
+{"id": "m019", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Olešná"}}
+{"id": "m020", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Olešná"}}
+{"id": "m021", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0202” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m022", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0202” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Olešná · CZ0202"}}
+{"id": "m023", "doc": "view11", "lang": "en", "question": "Code 531626, municipality “Olešná · CZ0202”. What was its population on 1 January 2025?", "query": {"id": "531626", "label": "Olešná · CZ0202"}}
+{"id": "m024", "doc": "view11", "lang": "en", "question": "Code 542199, municipality “Olešná · CZ0202”. What was its population on 1 January 2025?", "query": {"id": "542199", "label": "Olešná · CZ0202"}}
+{"id": "m025", "doc": "view01", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531634)?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m026", "doc": "view01", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531626)?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m027", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531634)?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m028", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531626)?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m029", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek · CZ0202“ (kód 531634)?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m030", "doc": "view02", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek · CZ0202“ (kód 531626)?", "query": {"id": "531626", "label": "Osek · CZ0202"}}
+{"id": "m031", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531634)?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m032", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek“ (kód 531626)?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m033", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek · CZ0202“ (kód 531634)?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m034", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Osek · CZ0202“ (kód 531626)?", "query": {"id": "531626", "label": "Osek · CZ0202"}}
+{"id": "m035", "doc": "view11", "lang": "cs", "question": "Kód 531634, obec „Osek · CZ0202“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m036", "doc": "view11", "lang": "cs", "question": "Kód 542202, obec „Osek · CZ0202“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "542202", "label": "Osek · CZ0202"}}
+{"id": "m037", "doc": "view01", "lang": "en", "question": "What was the population of “Osek” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m038", "doc": "view01", "lang": "en", "question": "What was the population of “Osek” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m039", "doc": "view02", "lang": "en", "question": "What was the population of “Osek” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m040", "doc": "view02", "lang": "en", "question": "What was the population of “Osek” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m041", "doc": "view02", "lang": "en", "question": "What was the population of “Osek · CZ0202” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m042", "doc": "view02", "lang": "en", "question": "What was the population of “Osek · CZ0202” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Osek · CZ0202"}}
+{"id": "m043", "doc": "view11", "lang": "en", "question": "What was the population of “Osek” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Osek"}}
+{"id": "m044", "doc": "view11", "lang": "en", "question": "What was the population of “Osek” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Osek"}}
+{"id": "m045", "doc": "view11", "lang": "en", "question": "What was the population of “Osek · CZ0202” (code 531634) on 1 January 2025?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m046", "doc": "view11", "lang": "en", "question": "What was the population of “Osek · CZ0202” (code 531626) on 1 January 2025?", "query": {"id": "531626", "label": "Osek · CZ0202"}}
+{"id": "m047", "doc": "view11", "lang": "en", "question": "Code 531634, municipality “Osek · CZ0202”. What was its population on 1 January 2025?", "query": {"id": "531634", "label": "Osek · CZ0202"}}
+{"id": "m048", "doc": "view11", "lang": "en", "question": "Code 542202, municipality “Osek · CZ0202”. What was its population on 1 January 2025?", "query": {"id": "542202", "label": "Osek · CZ0202"}}
+{"id": "m049", "doc": "view03", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542199)?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m050", "doc": "view03", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542202)?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m051", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542199)?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m052", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542202)?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m053", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ020C“ (kód 542199)?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m054", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ020C“ (kód 542202)?", "query": {"id": "542202", "label": "Olešná · CZ020C"}}
+{"id": "m055", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542199)?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m056", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 542202)?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m057", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ020C“ (kód 542199)?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m058", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ020C“ (kód 542202)?", "query": {"id": "542202", "label": "Olešná · CZ020C"}}
+{"id": "m059", "doc": "view11", "lang": "cs", "question": "Kód 542199, obec „Olešná · CZ020C“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m060", "doc": "view11", "lang": "cs", "question": "Kód 562190, obec „Olešná · CZ020C“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "562190", "label": "Olešná · CZ020C"}}
+{"id": "m061", "doc": "view03", "lang": "en", "question": "What was the population of “Olešná” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m062", "doc": "view03", "lang": "en", "question": "What was the population of “Olešná” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m063", "doc": "view04", "lang": "en", "question": "What was the population of “Olešná” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m064", "doc": "view04", "lang": "en", "question": "What was the population of “Olešná” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m065", "doc": "view04", "lang": "en", "question": "What was the population of “Olešná · CZ020C” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m066", "doc": "view04", "lang": "en", "question": "What was the population of “Olešná · CZ020C” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Olešná · CZ020C"}}
+{"id": "m067", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Olešná"}}
+{"id": "m068", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Olešná"}}
+{"id": "m069", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ020C” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m070", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ020C” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Olešná · CZ020C"}}
+{"id": "m071", "doc": "view11", "lang": "en", "question": "Code 542199, municipality “Olešná · CZ020C”. What was its population on 1 January 2025?", "query": {"id": "542199", "label": "Olešná · CZ020C"}}
+{"id": "m072", "doc": "view11", "lang": "en", "question": "Code 562190, municipality “Olešná · CZ020C”. What was its population on 1 January 2025?", "query": {"id": "562190", "label": "Olešná · CZ020C"}}
+{"id": "m073", "doc": "view03", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542202)?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m074", "doc": "view03", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542199)?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m075", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542202)?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m076", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542199)?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m077", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov · CZ020C“ (kód 542202)?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m078", "doc": "view04", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov · CZ020C“ (kód 542199)?", "query": {"id": "542199", "label": "Oráčov · CZ020C"}}
+{"id": "m079", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542202)?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m080", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov“ (kód 542199)?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m081", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov · CZ020C“ (kód 542202)?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m082", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Oráčov · CZ020C“ (kód 542199)?", "query": {"id": "542199", "label": "Oráčov · CZ020C"}}
+{"id": "m083", "doc": "view11", "lang": "cs", "question": "Kód 542202, obec „Oráčov · CZ020C“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m084", "doc": "view11", "lang": "cs", "question": "Kód 549681, obec „Oráčov · CZ020C“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "549681", "label": "Oráčov · CZ020C"}}
+{"id": "m085", "doc": "view03", "lang": "en", "question": "What was the population of “Oráčov” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m086", "doc": "view03", "lang": "en", "question": "What was the population of “Oráčov” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m087", "doc": "view04", "lang": "en", "question": "What was the population of “Oráčov” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m088", "doc": "view04", "lang": "en", "question": "What was the population of “Oráčov” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m089", "doc": "view04", "lang": "en", "question": "What was the population of “Oráčov · CZ020C” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m090", "doc": "view04", "lang": "en", "question": "What was the population of “Oráčov · CZ020C” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Oráčov · CZ020C"}}
+{"id": "m091", "doc": "view11", "lang": "en", "question": "What was the population of “Oráčov” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov"}}
+{"id": "m092", "doc": "view11", "lang": "en", "question": "What was the population of “Oráčov” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Oráčov"}}
+{"id": "m093", "doc": "view11", "lang": "en", "question": "What was the population of “Oráčov · CZ020C” (code 542202) on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m094", "doc": "view11", "lang": "en", "question": "What was the population of “Oráčov · CZ020C” (code 542199) on 1 January 2025?", "query": {"id": "542199", "label": "Oráčov · CZ020C"}}
+{"id": "m095", "doc": "view11", "lang": "en", "question": "Code 542202, municipality “Oráčov · CZ020C”. What was its population on 1 January 2025?", "query": {"id": "542202", "label": "Oráčov · CZ020C"}}
+{"id": "m096", "doc": "view11", "lang": "en", "question": "Code 549681, municipality “Oráčov · CZ020C”. What was its population on 1 January 2025?", "query": {"id": "549681", "label": "Oráčov · CZ020C"}}
+{"id": "m097", "doc": "view05", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 562190)?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m098", "doc": "view05", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 549681)?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m099", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 562190)?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m100", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 549681)?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m101", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0314“ (kód 562190)?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m102", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0314“ (kód 549681)?", "query": {"id": "549681", "label": "Olešná · CZ0314"}}
+{"id": "m103", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 562190)?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m104", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 549681)?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m105", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0314“ (kód 562190)?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m106", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0314“ (kód 549681)?", "query": {"id": "549681", "label": "Olešná · CZ0314"}}
+{"id": "m107", "doc": "view11", "lang": "cs", "question": "Kód 562190, obec „Olešná · CZ0314“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m108", "doc": "view11", "lang": "cs", "question": "Kód 569216, obec „Olešná · CZ0314“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "569216", "label": "Olešná · CZ0314"}}
+{"id": "m109", "doc": "view05", "lang": "en", "question": "What was the population of “Olešná” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m110", "doc": "view05", "lang": "en", "question": "What was the population of “Olešná” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m111", "doc": "view06", "lang": "en", "question": "What was the population of “Olešná” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m112", "doc": "view06", "lang": "en", "question": "What was the population of “Olešná” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m113", "doc": "view06", "lang": "en", "question": "What was the population of “Olešná · CZ0314” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m114", "doc": "view06", "lang": "en", "question": "What was the population of “Olešná · CZ0314” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Olešná · CZ0314"}}
+{"id": "m115", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Olešná"}}
+{"id": "m116", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Olešná"}}
+{"id": "m117", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0314” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m118", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0314” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Olešná · CZ0314"}}
+{"id": "m119", "doc": "view11", "lang": "en", "question": "Code 562190, municipality “Olešná · CZ0314”. What was its population on 1 January 2025?", "query": {"id": "562190", "label": "Olešná · CZ0314"}}
+{"id": "m120", "doc": "view11", "lang": "en", "question": "Code 569216, municipality “Olešná · CZ0314”. What was its population on 1 January 2025?", "query": {"id": "569216", "label": "Olešná · CZ0314"}}
+{"id": "m121", "doc": "view05", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 549681)?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m122", "doc": "view05", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 562190)?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m123", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 549681)?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m124", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 562190)?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m125", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou · CZ0314“ (kód 549681)?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m126", "doc": "view06", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou · CZ0314“ (kód 562190)?", "query": {"id": "562190", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m127", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 549681)?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m128", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou“ (kód 562190)?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m129", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou · CZ0314“ (kód 549681)?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m130", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Orlík nad Vltavou · CZ0314“ (kód 562190)?", "query": {"id": "562190", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m131", "doc": "view11", "lang": "cs", "question": "Kód 549681, obec „Orlík nad Vltavou · CZ0314“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m132", "doc": "view11", "lang": "cs", "question": "Kód 548359, obec „Orlík nad Vltavou · CZ0314“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "548359", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m133", "doc": "view05", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m134", "doc": "view05", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m135", "doc": "view06", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m136", "doc": "view06", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m137", "doc": "view06", "lang": "en", "question": "What was the population of “Orlík nad Vltavou · CZ0314” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m138", "doc": "view06", "lang": "en", "question": "What was the population of “Orlík nad Vltavou · CZ0314” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m139", "doc": "view11", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou"}}
+{"id": "m140", "doc": "view11", "lang": "en", "question": "What was the population of “Orlík nad Vltavou” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Orlík nad Vltavou"}}
+{"id": "m141", "doc": "view11", "lang": "en", "question": "What was the population of “Orlík nad Vltavou · CZ0314” (code 549681) on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m142", "doc": "view11", "lang": "en", "question": "What was the population of “Orlík nad Vltavou · CZ0314” (code 562190) on 1 January 2025?", "query": {"id": "562190", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m143", "doc": "view11", "lang": "en", "question": "Code 549681, municipality “Orlík nad Vltavou · CZ0314”. What was its population on 1 January 2025?", "query": {"id": "549681", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m144", "doc": "view11", "lang": "en", "question": "Code 548359, municipality “Orlík nad Vltavou · CZ0314”. What was its population on 1 January 2025?", "query": {"id": "548359", "label": "Orlík nad Vltavou · CZ0314"}}
+{"id": "m145", "doc": "view07", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 569216)?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m146", "doc": "view07", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 548359)?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m147", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 569216)?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m148", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 548359)?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m149", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0631“ (kód 569216)?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m150", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0631“ (kód 548359)?", "query": {"id": "548359", "label": "Olešná · CZ0631"}}
+{"id": "m151", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 569216)?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m152", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 548359)?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m153", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0631“ (kód 569216)?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m154", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0631“ (kód 548359)?", "query": {"id": "548359", "label": "Olešná · CZ0631"}}
+{"id": "m155", "doc": "view11", "lang": "cs", "question": "Kód 569216, obec „Olešná · CZ0631“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m156", "doc": "view11", "lang": "cs", "question": "Kód 561967, obec „Olešná · CZ0631“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "561967", "label": "Olešná · CZ0631"}}
+{"id": "m157", "doc": "view07", "lang": "en", "question": "What was the population of “Olešná” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m158", "doc": "view07", "lang": "en", "question": "What was the population of “Olešná” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m159", "doc": "view08", "lang": "en", "question": "What was the population of “Olešná” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m160", "doc": "view08", "lang": "en", "question": "What was the population of “Olešná” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m161", "doc": "view08", "lang": "en", "question": "What was the population of “Olešná · CZ0631” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m162", "doc": "view08", "lang": "en", "question": "What was the population of “Olešná · CZ0631” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Olešná · CZ0631"}}
+{"id": "m163", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Olešná"}}
+{"id": "m164", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Olešná"}}
+{"id": "m165", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0631” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m166", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0631” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Olešná · CZ0631"}}
+{"id": "m167", "doc": "view11", "lang": "en", "question": "Code 569216, municipality “Olešná · CZ0631”. What was its population on 1 January 2025?", "query": {"id": "569216", "label": "Olešná · CZ0631"}}
+{"id": "m168", "doc": "view11", "lang": "en", "question": "Code 561967, municipality “Olešná · CZ0631”. What was its population on 1 January 2025?", "query": {"id": "561967", "label": "Olešná · CZ0631"}}
+{"id": "m169", "doc": "view07", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 548359)?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m170", "doc": "view07", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 569216)?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m171", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 548359)?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m172", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 569216)?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m173", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov · CZ0631“ (kód 548359)?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m174", "doc": "view08", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov · CZ0631“ (kód 569216)?", "query": {"id": "569216", "label": "Ostrov · CZ0631"}}
+{"id": "m175", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 548359)?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m176", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov“ (kód 569216)?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m177", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov · CZ0631“ (kód 548359)?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m178", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ostrov · CZ0631“ (kód 569216)?", "query": {"id": "569216", "label": "Ostrov · CZ0631"}}
+{"id": "m179", "doc": "view11", "lang": "cs", "question": "Kód 548359, obec „Ostrov · CZ0631“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m180", "doc": "view11", "lang": "cs", "question": "Kód 537691, obec „Ostrov · CZ0631“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "537691", "label": "Ostrov · CZ0631"}}
+{"id": "m181", "doc": "view07", "lang": "en", "question": "What was the population of “Ostrov” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m182", "doc": "view07", "lang": "en", "question": "What was the population of “Ostrov” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m183", "doc": "view08", "lang": "en", "question": "What was the population of “Ostrov” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m184", "doc": "view08", "lang": "en", "question": "What was the population of “Ostrov” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m185", "doc": "view08", "lang": "en", "question": "What was the population of “Ostrov · CZ0631” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m186", "doc": "view08", "lang": "en", "question": "What was the population of “Ostrov · CZ0631” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Ostrov · CZ0631"}}
+{"id": "m187", "doc": "view11", "lang": "en", "question": "What was the population of “Ostrov” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov"}}
+{"id": "m188", "doc": "view11", "lang": "en", "question": "What was the population of “Ostrov” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Ostrov"}}
+{"id": "m189", "doc": "view11", "lang": "en", "question": "What was the population of “Ostrov · CZ0631” (code 548359) on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m190", "doc": "view11", "lang": "en", "question": "What was the population of “Ostrov · CZ0631” (code 569216) on 1 January 2025?", "query": {"id": "569216", "label": "Ostrov · CZ0631"}}
+{"id": "m191", "doc": "view11", "lang": "en", "question": "Code 548359, municipality “Ostrov · CZ0631”. What was its population on 1 January 2025?", "query": {"id": "548359", "label": "Ostrov · CZ0631"}}
+{"id": "m192", "doc": "view11", "lang": "en", "question": "Code 537691, municipality “Ostrov · CZ0631”. What was its population on 1 January 2025?", "query": {"id": "537691", "label": "Ostrov · CZ0631"}}
+{"id": "m193", "doc": "view09", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 561967)?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m194", "doc": "view09", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 537691)?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m195", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 561967)?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m196", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 537691)?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m197", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0633“ (kód 561967)?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m198", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0633“ (kód 537691)?", "query": {"id": "537691", "label": "Olešná · CZ0633"}}
+{"id": "m199", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 561967)?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m200", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná“ (kód 537691)?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m201", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0633“ (kód 561967)?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m202", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Olešná · CZ0633“ (kód 537691)?", "query": {"id": "537691", "label": "Olešná · CZ0633"}}
+{"id": "m203", "doc": "view11", "lang": "cs", "question": "Kód 561967, obec „Olešná · CZ0633“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m204", "doc": "view11", "lang": "cs", "question": "Kód 531626, obec „Olešná · CZ0633“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "531626", "label": "Olešná · CZ0633"}}
+{"id": "m205", "doc": "view09", "lang": "en", "question": "What was the population of “Olešná” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m206", "doc": "view09", "lang": "en", "question": "What was the population of “Olešná” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m207", "doc": "view10", "lang": "en", "question": "What was the population of “Olešná” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m208", "doc": "view10", "lang": "en", "question": "What was the population of “Olešná” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m209", "doc": "view10", "lang": "en", "question": "What was the population of “Olešná · CZ0633” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m210", "doc": "view10", "lang": "en", "question": "What was the population of “Olešná · CZ0633” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Olešná · CZ0633"}}
+{"id": "m211", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Olešná"}}
+{"id": "m212", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Olešná"}}
+{"id": "m213", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0633” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m214", "doc": "view11", "lang": "en", "question": "What was the population of “Olešná · CZ0633” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Olešná · CZ0633"}}
+{"id": "m215", "doc": "view11", "lang": "en", "question": "Code 561967, municipality “Olešná · CZ0633”. What was its population on 1 January 2025?", "query": {"id": "561967", "label": "Olešná · CZ0633"}}
+{"id": "m216", "doc": "view11", "lang": "en", "question": "Code 531626, municipality “Olešná · CZ0633”. What was its population on 1 January 2025?", "query": {"id": "531626", "label": "Olešná · CZ0633"}}
+{"id": "m217", "doc": "view09", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 537691)?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m218", "doc": "view09", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 561967)?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m219", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 537691)?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m220", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 561967)?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m221", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov · CZ0633“ (kód 537691)?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m222", "doc": "view10", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov · CZ0633“ (kód 561967)?", "query": {"id": "561967", "label": "Ondřejov · CZ0633"}}
+{"id": "m223", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 537691)?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m224", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov“ (kód 561967)?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m225", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov · CZ0633“ (kód 537691)?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m226", "doc": "view11", "lang": "cs", "question": "Kolik obyvatel měla k 1. lednu 2025 obec „Ondřejov · CZ0633“ (kód 561967)?", "query": {"id": "561967", "label": "Ondřejov · CZ0633"}}
+{"id": "m227", "doc": "view11", "lang": "cs", "question": "Kód 537691, obec „Ondřejov · CZ0633“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m228", "doc": "view11", "lang": "cs", "question": "Kód 531634, obec „Ondřejov · CZ0633“. Kolik měla obyvatel k 1. lednu 2025?", "query": {"id": "531634", "label": "Ondřejov · CZ0633"}}
+{"id": "m229", "doc": "view09", "lang": "en", "question": "What was the population of “Ondřejov” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m230", "doc": "view09", "lang": "en", "question": "What was the population of “Ondřejov” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m231", "doc": "view10", "lang": "en", "question": "What was the population of “Ondřejov” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m232", "doc": "view10", "lang": "en", "question": "What was the population of “Ondřejov” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m233", "doc": "view10", "lang": "en", "question": "What was the population of “Ondřejov · CZ0633” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m234", "doc": "view10", "lang": "en", "question": "What was the population of “Ondřejov · CZ0633” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Ondřejov · CZ0633"}}
+{"id": "m235", "doc": "view11", "lang": "en", "question": "What was the population of “Ondřejov” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov"}}
+{"id": "m236", "doc": "view11", "lang": "en", "question": "What was the population of “Ondřejov” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Ondřejov"}}
+{"id": "m237", "doc": "view11", "lang": "en", "question": "What was the population of “Ondřejov · CZ0633” (code 537691) on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m238", "doc": "view11", "lang": "en", "question": "What was the population of “Ondřejov · CZ0633” (code 561967) on 1 January 2025?", "query": {"id": "561967", "label": "Ondřejov · CZ0633"}}
+{"id": "m239", "doc": "view11", "lang": "en", "question": "Code 537691, municipality “Ondřejov · CZ0633”. What was its population on 1 January 2025?", "query": {"id": "537691", "label": "Ondřejov · CZ0633"}}
+{"id": "m240", "doc": "view11", "lang": "en", "question": "Code 531634, municipality “Ondřejov · CZ0633”. What was its population on 1 January 2025?", "query": {"id": "531634", "label": "Ondřejov · CZ0633"}}

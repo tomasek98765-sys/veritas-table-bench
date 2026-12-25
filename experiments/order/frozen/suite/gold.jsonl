@@ -1,0 +1,1512 @@
+{"status": "answer", "value": "17043", "unit": "people", "citations": ["529303"], "pair": "view-38be4336be57d98a-cs-target-name", "id": "f0001"}
+{"status": "answer", "value": "17043", "unit": "people", "citations": ["529303"], "pair": "view-38be4336be57d98a-cs-target-code", "id": "f0002"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529303", "530743"], "pair": "view-38be4336be57d98a-cs-target-name", "id": "f0003"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529303", "530743"], "pair": "view-38be4336be57d98a-cs-target-code", "id": "f0004"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "529303"], "pair": "view-38be4336be57d98a-cs-anchor-name", "id": "f0005"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "529303"], "pair": "view-38be4336be57d98a-cs-anchor-code", "id": "f0006"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0007"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0008"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0009"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0010"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0011"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0012"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-38be4336be57d98a-cs-anchor-name", "id": "f0013"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-38be4336be57d98a-cs-anchor-code", "id": "f0014"}
+{"status": "answer", "value": "17043", "unit": "people", "citations": ["529303"], "pair": "view-38be4336be57d98a-en-target-name", "id": "f0015"}
+{"status": "answer", "value": "17043", "unit": "people", "citations": ["529303"], "pair": "view-38be4336be57d98a-en-target-code", "id": "f0016"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529303", "530743"], "pair": "view-38be4336be57d98a-en-target-name", "id": "f0017"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529303", "530743"], "pair": "view-38be4336be57d98a-en-target-code", "id": "f0018"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "529303"], "pair": "view-38be4336be57d98a-en-anchor-name", "id": "f0019"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "529303"], "pair": "view-38be4336be57d98a-en-anchor-code", "id": "f0020"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0021"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0022"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0023"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0024"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0025"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0026"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-38be4336be57d98a-en-anchor-name", "id": "f0027"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-38be4336be57d98a-en-anchor-code", "id": "f0028"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0029"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0030"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0031"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0032"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0033"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0034"}
+{"status": "answer", "value": "223", "unit": "people", "citations": ["532568"], "pair": "view-dd5cb6478d8d8838-cs-target-name", "id": "f0035"}
+{"status": "answer", "value": "223", "unit": "people", "citations": ["532568"], "pair": "view-dd5cb6478d8d8838-cs-target-code", "id": "f0036"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532568", "530743"], "pair": "view-dd5cb6478d8d8838-cs-target-name", "id": "f0037"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532568", "530743"], "pair": "view-dd5cb6478d8d8838-cs-target-code", "id": "f0038"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532568"], "pair": "view-dd5cb6478d8d8838-cs-anchor-name", "id": "f0039"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532568"], "pair": "view-dd5cb6478d8d8838-cs-anchor-code", "id": "f0040"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-dd5cb6478d8d8838-cs-anchor-name", "id": "f0041"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-dd5cb6478d8d8838-cs-anchor-code", "id": "f0042"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0043"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0044"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0045"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0046"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0047"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0048"}
+{"status": "answer", "value": "223", "unit": "people", "citations": ["532568"], "pair": "view-dd5cb6478d8d8838-en-target-name", "id": "f0049"}
+{"status": "answer", "value": "223", "unit": "people", "citations": ["532568"], "pair": "view-dd5cb6478d8d8838-en-target-code", "id": "f0050"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532568", "530743"], "pair": "view-dd5cb6478d8d8838-en-target-name", "id": "f0051"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532568", "530743"], "pair": "view-dd5cb6478d8d8838-en-target-code", "id": "f0052"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532568"], "pair": "view-dd5cb6478d8d8838-en-anchor-name", "id": "f0053"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532568"], "pair": "view-dd5cb6478d8d8838-en-anchor-code", "id": "f0054"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-dd5cb6478d8d8838-en-anchor-name", "id": "f0055"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-dd5cb6478d8d8838-en-anchor-code", "id": "f0056"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-666cd41c277e873f-cs-target-name", "id": "f0057"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-666cd41c277e873f-cs-target-code", "id": "f0058"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532096"], "pair": "view-666cd41c277e873f-cs-target-name", "id": "f0059"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532096"], "pair": "view-666cd41c277e873f-cs-target-code", "id": "f0060"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "530743"], "pair": "view-666cd41c277e873f-cs-anchor-name", "id": "f0061"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "530743"], "pair": "view-666cd41c277e873f-cs-anchor-code", "id": "f0062"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0063"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0064"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0065"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0066"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0067"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0068"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-666cd41c277e873f-cs-anchor-name", "id": "f0069"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-666cd41c277e873f-cs-anchor-code", "id": "f0070"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-666cd41c277e873f-en-target-name", "id": "f0071"}
+{"status": "answer", "value": "225", "unit": "people", "citations": ["530743"], "pair": "view-666cd41c277e873f-en-target-code", "id": "f0072"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532096"], "pair": "view-666cd41c277e873f-en-target-name", "id": "f0073"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530743", "532096"], "pair": "view-666cd41c277e873f-en-target-code", "id": "f0074"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "530743"], "pair": "view-666cd41c277e873f-en-anchor-name", "id": "f0075"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "530743"], "pair": "view-666cd41c277e873f-en-anchor-code", "id": "f0076"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0077"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0078"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0079"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0080"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0081"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0082"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-666cd41c277e873f-en-anchor-name", "id": "f0083"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-666cd41c277e873f-en-anchor-code", "id": "f0084"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0085"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0086"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0087"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0088"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0089"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0090"}
+{"status": "answer", "value": "102", "unit": "people", "citations": ["532380"], "pair": "view-9b5cf49689b88b2e-cs-target-name", "id": "f0091"}
+{"status": "answer", "value": "102", "unit": "people", "citations": ["532380"], "pair": "view-9b5cf49689b88b2e-cs-target-code", "id": "f0092"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532380", "532096"], "pair": "view-9b5cf49689b88b2e-cs-target-name", "id": "f0093"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532380", "532096"], "pair": "view-9b5cf49689b88b2e-cs-target-code", "id": "f0094"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "532380"], "pair": "view-9b5cf49689b88b2e-cs-anchor-name", "id": "f0095"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "532380"], "pair": "view-9b5cf49689b88b2e-cs-anchor-code", "id": "f0096"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-9b5cf49689b88b2e-cs-anchor-name", "id": "f0097"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-9b5cf49689b88b2e-cs-anchor-code", "id": "f0098"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0099"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0100"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0101"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0102"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0103"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0104"}
+{"status": "answer", "value": "102", "unit": "people", "citations": ["532380"], "pair": "view-9b5cf49689b88b2e-en-target-name", "id": "f0105"}
+{"status": "answer", "value": "102", "unit": "people", "citations": ["532380"], "pair": "view-9b5cf49689b88b2e-en-target-code", "id": "f0106"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532380", "532096"], "pair": "view-9b5cf49689b88b2e-en-target-name", "id": "f0107"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532380", "532096"], "pair": "view-9b5cf49689b88b2e-en-target-code", "id": "f0108"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "532380"], "pair": "view-9b5cf49689b88b2e-en-anchor-name", "id": "f0109"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "532380"], "pair": "view-9b5cf49689b88b2e-en-anchor-code", "id": "f0110"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-9b5cf49689b88b2e-en-anchor-name", "id": "f0111"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-9b5cf49689b88b2e-en-anchor-code", "id": "f0112"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-92030fd6671fd5e6-cs-target-name", "id": "f0113"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-92030fd6671fd5e6-cs-target-code", "id": "f0114"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "529451"], "pair": "view-92030fd6671fd5e6-cs-target-name", "id": "f0115"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "529451"], "pair": "view-92030fd6671fd5e6-cs-target-code", "id": "f0116"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532096"], "pair": "view-92030fd6671fd5e6-cs-anchor-name", "id": "f0117"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532096"], "pair": "view-92030fd6671fd5e6-cs-anchor-code", "id": "f0118"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0119"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0120"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0121"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0122"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0123"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0124"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-92030fd6671fd5e6-cs-anchor-name", "id": "f0125"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-92030fd6671fd5e6-cs-anchor-code", "id": "f0126"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-92030fd6671fd5e6-en-target-name", "id": "f0127"}
+{"status": "answer", "value": "91", "unit": "people", "citations": ["532096"], "pair": "view-92030fd6671fd5e6-en-target-code", "id": "f0128"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "529451"], "pair": "view-92030fd6671fd5e6-en-target-name", "id": "f0129"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532096", "529451"], "pair": "view-92030fd6671fd5e6-en-target-code", "id": "f0130"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532096"], "pair": "view-92030fd6671fd5e6-en-anchor-name", "id": "f0131"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532096"], "pair": "view-92030fd6671fd5e6-en-anchor-code", "id": "f0132"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0133"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0134"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0135"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0136"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0137"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0138"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-92030fd6671fd5e6-en-anchor-name", "id": "f0139"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-92030fd6671fd5e6-en-anchor-code", "id": "f0140"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0141"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0142"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0143"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0144"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0145"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0146"}
+{"status": "answer", "value": "824", "unit": "people", "citations": ["532924"], "pair": "view-87740c0a389e747b-cs-target-name", "id": "f0147"}
+{"status": "answer", "value": "824", "unit": "people", "citations": ["532924"], "pair": "view-87740c0a389e747b-cs-target-code", "id": "f0148"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532924", "529451"], "pair": "view-87740c0a389e747b-cs-target-name", "id": "f0149"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532924", "529451"], "pair": "view-87740c0a389e747b-cs-target-code", "id": "f0150"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532924"], "pair": "view-87740c0a389e747b-cs-anchor-name", "id": "f0151"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532924"], "pair": "view-87740c0a389e747b-cs-anchor-code", "id": "f0152"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-87740c0a389e747b-cs-anchor-name", "id": "f0153"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-87740c0a389e747b-cs-anchor-code", "id": "f0154"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0155"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0156"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0157"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0158"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0159"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0160"}
+{"status": "answer", "value": "824", "unit": "people", "citations": ["532924"], "pair": "view-87740c0a389e747b-en-target-name", "id": "f0161"}
+{"status": "answer", "value": "824", "unit": "people", "citations": ["532924"], "pair": "view-87740c0a389e747b-en-target-code", "id": "f0162"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532924", "529451"], "pair": "view-87740c0a389e747b-en-target-name", "id": "f0163"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532924", "529451"], "pair": "view-87740c0a389e747b-en-target-code", "id": "f0164"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532924"], "pair": "view-87740c0a389e747b-en-anchor-name", "id": "f0165"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "532924"], "pair": "view-87740c0a389e747b-en-anchor-code", "id": "f0166"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-87740c0a389e747b-en-anchor-name", "id": "f0167"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-87740c0a389e747b-en-anchor-code", "id": "f0168"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-635c1d5b905e2b5d-cs-target-name", "id": "f0169"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-635c1d5b905e2b5d-cs-target-code", "id": "f0170"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "529478"], "pair": "view-635c1d5b905e2b5d-cs-target-name", "id": "f0171"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "529478"], "pair": "view-635c1d5b905e2b5d-cs-target-code", "id": "f0172"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529451"], "pair": "view-635c1d5b905e2b5d-cs-anchor-name", "id": "f0173"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529451"], "pair": "view-635c1d5b905e2b5d-cs-anchor-code", "id": "f0174"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0175"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0176"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0177"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0178"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0179"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0180"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-635c1d5b905e2b5d-cs-anchor-name", "id": "f0181"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-635c1d5b905e2b5d-cs-anchor-code", "id": "f0182"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-635c1d5b905e2b5d-en-target-name", "id": "f0183"}
+{"status": "answer", "value": "4698", "unit": "people", "citations": ["529451"], "pair": "view-635c1d5b905e2b5d-en-target-code", "id": "f0184"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "529478"], "pair": "view-635c1d5b905e2b5d-en-target-name", "id": "f0185"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529451", "529478"], "pair": "view-635c1d5b905e2b5d-en-target-code", "id": "f0186"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529451"], "pair": "view-635c1d5b905e2b5d-en-anchor-name", "id": "f0187"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529451"], "pair": "view-635c1d5b905e2b5d-en-anchor-code", "id": "f0188"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0189"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0190"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0191"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0192"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0193"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0194"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-635c1d5b905e2b5d-en-anchor-name", "id": "f0195"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-635c1d5b905e2b5d-en-anchor-code", "id": "f0196"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0197"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0198"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0199"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0200"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0201"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0202"}
+{"status": "answer", "value": "179", "unit": "people", "citations": ["532690"], "pair": "view-e6f6a962ad7ef94c-cs-target-name", "id": "f0203"}
+{"status": "answer", "value": "179", "unit": "people", "citations": ["532690"], "pair": "view-e6f6a962ad7ef94c-cs-target-code", "id": "f0204"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532690", "529478"], "pair": "view-e6f6a962ad7ef94c-cs-target-name", "id": "f0205"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532690", "529478"], "pair": "view-e6f6a962ad7ef94c-cs-target-code", "id": "f0206"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "532690"], "pair": "view-e6f6a962ad7ef94c-cs-anchor-name", "id": "f0207"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "532690"], "pair": "view-e6f6a962ad7ef94c-cs-anchor-code", "id": "f0208"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-e6f6a962ad7ef94c-cs-anchor-name", "id": "f0209"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-e6f6a962ad7ef94c-cs-anchor-code", "id": "f0210"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0211"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0212"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0213"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0214"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0215"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0216"}
+{"status": "answer", "value": "179", "unit": "people", "citations": ["532690"], "pair": "view-e6f6a962ad7ef94c-en-target-name", "id": "f0217"}
+{"status": "answer", "value": "179", "unit": "people", "citations": ["532690"], "pair": "view-e6f6a962ad7ef94c-en-target-code", "id": "f0218"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532690", "529478"], "pair": "view-e6f6a962ad7ef94c-en-target-name", "id": "f0219"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532690", "529478"], "pair": "view-e6f6a962ad7ef94c-en-target-code", "id": "f0220"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "532690"], "pair": "view-e6f6a962ad7ef94c-en-anchor-name", "id": "f0221"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "532690"], "pair": "view-e6f6a962ad7ef94c-en-anchor-code", "id": "f0222"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-e6f6a962ad7ef94c-en-anchor-name", "id": "f0223"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-e6f6a962ad7ef94c-en-anchor-code", "id": "f0224"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-b62e480b22ffc76c-cs-target-name", "id": "f0225"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-b62e480b22ffc76c-cs-target-code", "id": "f0226"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529516"], "pair": "view-b62e480b22ffc76c-cs-target-name", "id": "f0227"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529516"], "pair": "view-b62e480b22ffc76c-cs-target-code", "id": "f0228"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529478"], "pair": "view-b62e480b22ffc76c-cs-anchor-name", "id": "f0229"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529478"], "pair": "view-b62e480b22ffc76c-cs-anchor-code", "id": "f0230"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0231"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0232"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0233"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0234"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0235"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0236"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b62e480b22ffc76c-cs-anchor-name", "id": "f0237"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b62e480b22ffc76c-cs-anchor-code", "id": "f0238"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-b62e480b22ffc76c-en-target-name", "id": "f0239"}
+{"status": "answer", "value": "131", "unit": "people", "citations": ["529478"], "pair": "view-b62e480b22ffc76c-en-target-code", "id": "f0240"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529516"], "pair": "view-b62e480b22ffc76c-en-target-name", "id": "f0241"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529478", "529516"], "pair": "view-b62e480b22ffc76c-en-target-code", "id": "f0242"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529478"], "pair": "view-b62e480b22ffc76c-en-anchor-name", "id": "f0243"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529478"], "pair": "view-b62e480b22ffc76c-en-anchor-code", "id": "f0244"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0245"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0246"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0247"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0248"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0249"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0250"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b62e480b22ffc76c-en-anchor-name", "id": "f0251"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b62e480b22ffc76c-en-anchor-code", "id": "f0252"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0253"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0254"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0255"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0256"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0257"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0258"}
+{"status": "answer", "value": "1430", "unit": "people", "citations": ["529486"], "pair": "view-d2736aba694ec8c6-cs-target-name", "id": "f0259"}
+{"status": "answer", "value": "1430", "unit": "people", "citations": ["529486"], "pair": "view-d2736aba694ec8c6-cs-target-code", "id": "f0260"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529486", "529516"], "pair": "view-d2736aba694ec8c6-cs-target-name", "id": "f0261"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529486", "529516"], "pair": "view-d2736aba694ec8c6-cs-target-code", "id": "f0262"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529486"], "pair": "view-d2736aba694ec8c6-cs-anchor-name", "id": "f0263"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529486"], "pair": "view-d2736aba694ec8c6-cs-anchor-code", "id": "f0264"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-d2736aba694ec8c6-cs-anchor-name", "id": "f0265"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-d2736aba694ec8c6-cs-anchor-code", "id": "f0266"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0267"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0268"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0269"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0270"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0271"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0272"}
+{"status": "answer", "value": "1430", "unit": "people", "citations": ["529486"], "pair": "view-d2736aba694ec8c6-en-target-name", "id": "f0273"}
+{"status": "answer", "value": "1430", "unit": "people", "citations": ["529486"], "pair": "view-d2736aba694ec8c6-en-target-code", "id": "f0274"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529486", "529516"], "pair": "view-d2736aba694ec8c6-en-target-name", "id": "f0275"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529486", "529516"], "pair": "view-d2736aba694ec8c6-en-target-code", "id": "f0276"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529486"], "pair": "view-d2736aba694ec8c6-en-anchor-name", "id": "f0277"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529486"], "pair": "view-d2736aba694ec8c6-en-anchor-code", "id": "f0278"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-d2736aba694ec8c6-en-anchor-name", "id": "f0279"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-d2736aba694ec8c6-en-anchor-code", "id": "f0280"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b385b415e18f5136-cs-target-name", "id": "f0281"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b385b415e18f5136-cs-target-code", "id": "f0282"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529541"], "pair": "view-b385b415e18f5136-cs-target-name", "id": "f0283"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529541"], "pair": "view-b385b415e18f5136-cs-target-code", "id": "f0284"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529516"], "pair": "view-b385b415e18f5136-cs-anchor-name", "id": "f0285"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529516"], "pair": "view-b385b415e18f5136-cs-anchor-code", "id": "f0286"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0287"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0288"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0289"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0290"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0291"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0292"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-b385b415e18f5136-cs-anchor-name", "id": "f0293"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-b385b415e18f5136-cs-anchor-code", "id": "f0294"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b385b415e18f5136-en-target-name", "id": "f0295"}
+{"status": "answer", "value": "3133", "unit": "people", "citations": ["529516"], "pair": "view-b385b415e18f5136-en-target-code", "id": "f0296"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529541"], "pair": "view-b385b415e18f5136-en-target-name", "id": "f0297"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529516", "529541"], "pair": "view-b385b415e18f5136-en-target-code", "id": "f0298"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529516"], "pair": "view-b385b415e18f5136-en-anchor-name", "id": "f0299"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529516"], "pair": "view-b385b415e18f5136-en-anchor-code", "id": "f0300"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0301"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0302"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0303"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0304"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0305"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0306"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-b385b415e18f5136-en-anchor-name", "id": "f0307"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-b385b415e18f5136-en-anchor-code", "id": "f0308"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0309"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0310"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0311"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0312"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0313"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0314"}
+{"status": "answer", "value": "344", "unit": "people", "citations": ["529532"], "pair": "view-71bd84260d401b04-cs-target-name", "id": "f0315"}
+{"status": "answer", "value": "344", "unit": "people", "citations": ["529532"], "pair": "view-71bd84260d401b04-cs-target-code", "id": "f0316"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529532", "529541"], "pair": "view-71bd84260d401b04-cs-target-name", "id": "f0317"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529532", "529541"], "pair": "view-71bd84260d401b04-cs-target-code", "id": "f0318"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529532"], "pair": "view-71bd84260d401b04-cs-anchor-name", "id": "f0319"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529532"], "pair": "view-71bd84260d401b04-cs-anchor-code", "id": "f0320"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-71bd84260d401b04-cs-anchor-name", "id": "f0321"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-71bd84260d401b04-cs-anchor-code", "id": "f0322"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0323"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0324"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0325"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0326"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0327"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0328"}
+{"status": "answer", "value": "344", "unit": "people", "citations": ["529532"], "pair": "view-71bd84260d401b04-en-target-name", "id": "f0329"}
+{"status": "answer", "value": "344", "unit": "people", "citations": ["529532"], "pair": "view-71bd84260d401b04-en-target-code", "id": "f0330"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529532", "529541"], "pair": "view-71bd84260d401b04-en-target-name", "id": "f0331"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529532", "529541"], "pair": "view-71bd84260d401b04-en-target-code", "id": "f0332"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529532"], "pair": "view-71bd84260d401b04-en-anchor-name", "id": "f0333"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "529532"], "pair": "view-71bd84260d401b04-en-anchor-code", "id": "f0334"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-71bd84260d401b04-en-anchor-name", "id": "f0335"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-71bd84260d401b04-en-anchor-code", "id": "f0336"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-3bd899140e61a1c2-cs-target-name", "id": "f0337"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-3bd899140e61a1c2-cs-target-code", "id": "f0338"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "532746"], "pair": "view-3bd899140e61a1c2-cs-target-name", "id": "f0339"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "532746"], "pair": "view-3bd899140e61a1c2-cs-target-code", "id": "f0340"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529541"], "pair": "view-3bd899140e61a1c2-cs-anchor-name", "id": "f0341"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529541"], "pair": "view-3bd899140e61a1c2-cs-anchor-code", "id": "f0342"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0343"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0344"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0345"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0346"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0347"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0348"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-3bd899140e61a1c2-cs-anchor-name", "id": "f0349"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-3bd899140e61a1c2-cs-anchor-code", "id": "f0350"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-3bd899140e61a1c2-en-target-name", "id": "f0351"}
+{"status": "answer", "value": "184", "unit": "people", "citations": ["529541"], "pair": "view-3bd899140e61a1c2-en-target-code", "id": "f0352"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "532746"], "pair": "view-3bd899140e61a1c2-en-target-name", "id": "f0353"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529541", "532746"], "pair": "view-3bd899140e61a1c2-en-target-code", "id": "f0354"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529541"], "pair": "view-3bd899140e61a1c2-en-anchor-name", "id": "f0355"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529541"], "pair": "view-3bd899140e61a1c2-en-anchor-code", "id": "f0356"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0357"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0358"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0359"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0360"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0361"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0362"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-3bd899140e61a1c2-en-anchor-name", "id": "f0363"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-3bd899140e61a1c2-en-anchor-code", "id": "f0364"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0365"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0366"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0367"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0368"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0369"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0370"}
+{"status": "answer", "value": "800", "unit": "people", "citations": ["529567"], "pair": "view-e04d2704b0a2cb39-cs-target-name", "id": "f0371"}
+{"status": "answer", "value": "800", "unit": "people", "citations": ["529567"], "pair": "view-e04d2704b0a2cb39-cs-target-code", "id": "f0372"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529567", "532746"], "pair": "view-e04d2704b0a2cb39-cs-target-name", "id": "f0373"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529567", "532746"], "pair": "view-e04d2704b0a2cb39-cs-target-code", "id": "f0374"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529567"], "pair": "view-e04d2704b0a2cb39-cs-anchor-name", "id": "f0375"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529567"], "pair": "view-e04d2704b0a2cb39-cs-anchor-code", "id": "f0376"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-e04d2704b0a2cb39-cs-anchor-name", "id": "f0377"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-e04d2704b0a2cb39-cs-anchor-code", "id": "f0378"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0379"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0380"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0381"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0382"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0383"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0384"}
+{"status": "answer", "value": "800", "unit": "people", "citations": ["529567"], "pair": "view-e04d2704b0a2cb39-en-target-name", "id": "f0385"}
+{"status": "answer", "value": "800", "unit": "people", "citations": ["529567"], "pair": "view-e04d2704b0a2cb39-en-target-code", "id": "f0386"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529567", "532746"], "pair": "view-e04d2704b0a2cb39-en-target-name", "id": "f0387"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529567", "532746"], "pair": "view-e04d2704b0a2cb39-en-target-code", "id": "f0388"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529567"], "pair": "view-e04d2704b0a2cb39-en-anchor-name", "id": "f0389"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529567"], "pair": "view-e04d2704b0a2cb39-en-anchor-code", "id": "f0390"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-e04d2704b0a2cb39-en-anchor-name", "id": "f0391"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-e04d2704b0a2cb39-en-anchor-code", "id": "f0392"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-489d4be30aa11330-cs-target-name", "id": "f0393"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-489d4be30aa11330-cs-target-code", "id": "f0394"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529648"], "pair": "view-489d4be30aa11330-cs-target-name", "id": "f0395"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529648"], "pair": "view-489d4be30aa11330-cs-target-code", "id": "f0396"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532746"], "pair": "view-489d4be30aa11330-cs-anchor-name", "id": "f0397"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532746"], "pair": "view-489d4be30aa11330-cs-anchor-code", "id": "f0398"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0399"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0400"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0401"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0402"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0403"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0404"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-489d4be30aa11330-cs-anchor-name", "id": "f0405"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-489d4be30aa11330-cs-anchor-code", "id": "f0406"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-489d4be30aa11330-en-target-name", "id": "f0407"}
+{"status": "answer", "value": "62", "unit": "people", "citations": ["532746"], "pair": "view-489d4be30aa11330-en-target-code", "id": "f0408"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529648"], "pair": "view-489d4be30aa11330-en-target-name", "id": "f0409"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532746", "529648"], "pair": "view-489d4be30aa11330-en-target-code", "id": "f0410"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532746"], "pair": "view-489d4be30aa11330-en-anchor-name", "id": "f0411"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532746"], "pair": "view-489d4be30aa11330-en-anchor-code", "id": "f0412"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0413"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0414"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0415"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0416"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0417"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0418"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-489d4be30aa11330-en-anchor-name", "id": "f0419"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-489d4be30aa11330-en-anchor-code", "id": "f0420"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0421"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0422"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0423"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0424"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0425"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0426"}
+{"status": "answer", "value": "1831", "unit": "people", "citations": ["529621"], "pair": "view-4004135b79beed43-cs-target-name", "id": "f0427"}
+{"status": "answer", "value": "1831", "unit": "people", "citations": ["529621"], "pair": "view-4004135b79beed43-cs-target-code", "id": "f0428"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529621", "529648"], "pair": "view-4004135b79beed43-cs-target-name", "id": "f0429"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529621", "529648"], "pair": "view-4004135b79beed43-cs-target-code", "id": "f0430"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "529621"], "pair": "view-4004135b79beed43-cs-anchor-name", "id": "f0431"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "529621"], "pair": "view-4004135b79beed43-cs-anchor-code", "id": "f0432"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-4004135b79beed43-cs-anchor-name", "id": "f0433"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-4004135b79beed43-cs-anchor-code", "id": "f0434"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0435"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0436"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0437"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0438"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0439"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0440"}
+{"status": "answer", "value": "1831", "unit": "people", "citations": ["529621"], "pair": "view-4004135b79beed43-en-target-name", "id": "f0441"}
+{"status": "answer", "value": "1831", "unit": "people", "citations": ["529621"], "pair": "view-4004135b79beed43-en-target-code", "id": "f0442"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529621", "529648"], "pair": "view-4004135b79beed43-en-target-name", "id": "f0443"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529621", "529648"], "pair": "view-4004135b79beed43-en-target-code", "id": "f0444"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "529621"], "pair": "view-4004135b79beed43-en-anchor-name", "id": "f0445"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "529621"], "pair": "view-4004135b79beed43-en-anchor-code", "id": "f0446"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-4004135b79beed43-en-anchor-name", "id": "f0447"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-4004135b79beed43-en-anchor-code", "id": "f0448"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-85d9499a660e21a9-cs-target-name", "id": "f0449"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-85d9499a660e21a9-cs-target-code", "id": "f0450"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532843"], "pair": "view-85d9499a660e21a9-cs-target-name", "id": "f0451"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532843"], "pair": "view-85d9499a660e21a9-cs-target-code", "id": "f0452"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "529648"], "pair": "view-85d9499a660e21a9-cs-anchor-name", "id": "f0453"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "529648"], "pair": "view-85d9499a660e21a9-cs-anchor-code", "id": "f0454"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0455"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0456"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0457"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0458"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0459"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0460"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-85d9499a660e21a9-cs-anchor-name", "id": "f0461"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-85d9499a660e21a9-cs-anchor-code", "id": "f0462"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-85d9499a660e21a9-en-target-name", "id": "f0463"}
+{"status": "answer", "value": "907", "unit": "people", "citations": ["529648"], "pair": "view-85d9499a660e21a9-en-target-code", "id": "f0464"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532843"], "pair": "view-85d9499a660e21a9-en-target-name", "id": "f0465"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529648", "532843"], "pair": "view-85d9499a660e21a9-en-target-code", "id": "f0466"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "529648"], "pair": "view-85d9499a660e21a9-en-anchor-name", "id": "f0467"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "529648"], "pair": "view-85d9499a660e21a9-en-anchor-code", "id": "f0468"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0469"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0470"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0471"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0472"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0473"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0474"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-85d9499a660e21a9-en-anchor-name", "id": "f0475"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-85d9499a660e21a9-en-anchor-code", "id": "f0476"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0477"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0478"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0479"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0480"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0481"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0482"}
+{"status": "answer", "value": "111", "unit": "people", "citations": ["532151"], "pair": "view-a8f8aed1d6d077e4-cs-target-name", "id": "f0483"}
+{"status": "answer", "value": "111", "unit": "people", "citations": ["532151"], "pair": "view-a8f8aed1d6d077e4-cs-target-code", "id": "f0484"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532151", "532843"], "pair": "view-a8f8aed1d6d077e4-cs-target-name", "id": "f0485"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532151", "532843"], "pair": "view-a8f8aed1d6d077e4-cs-target-code", "id": "f0486"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532151"], "pair": "view-a8f8aed1d6d077e4-cs-anchor-name", "id": "f0487"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532151"], "pair": "view-a8f8aed1d6d077e4-cs-anchor-code", "id": "f0488"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-a8f8aed1d6d077e4-cs-anchor-name", "id": "f0489"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-a8f8aed1d6d077e4-cs-anchor-code", "id": "f0490"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0491"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0492"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0493"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0494"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0495"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0496"}
+{"status": "answer", "value": "111", "unit": "people", "citations": ["532151"], "pair": "view-a8f8aed1d6d077e4-en-target-name", "id": "f0497"}
+{"status": "answer", "value": "111", "unit": "people", "citations": ["532151"], "pair": "view-a8f8aed1d6d077e4-en-target-code", "id": "f0498"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532151", "532843"], "pair": "view-a8f8aed1d6d077e4-en-target-name", "id": "f0499"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532151", "532843"], "pair": "view-a8f8aed1d6d077e4-en-target-code", "id": "f0500"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532151"], "pair": "view-a8f8aed1d6d077e4-en-anchor-name", "id": "f0501"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532151"], "pair": "view-a8f8aed1d6d077e4-en-anchor-code", "id": "f0502"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-a8f8aed1d6d077e4-en-anchor-name", "id": "f0503"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-a8f8aed1d6d077e4-en-anchor-code", "id": "f0504"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-83c9a2eef09f7234-cs-target-name", "id": "f0505"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-83c9a2eef09f7234-cs-target-code", "id": "f0506"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532932"], "pair": "view-83c9a2eef09f7234-cs-target-name", "id": "f0507"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532932"], "pair": "view-83c9a2eef09f7234-cs-target-code", "id": "f0508"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "532843"], "pair": "view-83c9a2eef09f7234-cs-anchor-name", "id": "f0509"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "532843"], "pair": "view-83c9a2eef09f7234-cs-anchor-code", "id": "f0510"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0511"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0512"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0513"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0514"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0515"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0516"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-83c9a2eef09f7234-cs-anchor-name", "id": "f0517"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-83c9a2eef09f7234-cs-anchor-code", "id": "f0518"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-83c9a2eef09f7234-en-target-name", "id": "f0519"}
+{"status": "answer", "value": "66", "unit": "people", "citations": ["532843"], "pair": "view-83c9a2eef09f7234-en-target-code", "id": "f0520"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532932"], "pair": "view-83c9a2eef09f7234-en-target-name", "id": "f0521"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532843", "532932"], "pair": "view-83c9a2eef09f7234-en-target-code", "id": "f0522"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "532843"], "pair": "view-83c9a2eef09f7234-en-anchor-name", "id": "f0523"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "532843"], "pair": "view-83c9a2eef09f7234-en-anchor-code", "id": "f0524"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0525"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0526"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0527"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0528"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0529"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0530"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-83c9a2eef09f7234-en-anchor-name", "id": "f0531"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-83c9a2eef09f7234-en-anchor-code", "id": "f0532"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0533"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0534"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0535"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0536"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0537"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0538"}
+{"status": "answer", "value": "743", "unit": "people", "citations": ["529702"], "pair": "view-2ea8817ab6e0f14c-cs-target-name", "id": "f0539"}
+{"status": "answer", "value": "743", "unit": "people", "citations": ["529702"], "pair": "view-2ea8817ab6e0f14c-cs-target-code", "id": "f0540"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529702", "532932"], "pair": "view-2ea8817ab6e0f14c-cs-target-name", "id": "f0541"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529702", "532932"], "pair": "view-2ea8817ab6e0f14c-cs-target-code", "id": "f0542"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529702"], "pair": "view-2ea8817ab6e0f14c-cs-anchor-name", "id": "f0543"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529702"], "pair": "view-2ea8817ab6e0f14c-cs-anchor-code", "id": "f0544"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-2ea8817ab6e0f14c-cs-anchor-name", "id": "f0545"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-2ea8817ab6e0f14c-cs-anchor-code", "id": "f0546"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0547"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0548"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0549"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0550"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0551"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0552"}
+{"status": "answer", "value": "743", "unit": "people", "citations": ["529702"], "pair": "view-2ea8817ab6e0f14c-en-target-name", "id": "f0553"}
+{"status": "answer", "value": "743", "unit": "people", "citations": ["529702"], "pair": "view-2ea8817ab6e0f14c-en-target-code", "id": "f0554"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529702", "532932"], "pair": "view-2ea8817ab6e0f14c-en-target-name", "id": "f0555"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529702", "532932"], "pair": "view-2ea8817ab6e0f14c-en-target-code", "id": "f0556"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529702"], "pair": "view-2ea8817ab6e0f14c-en-anchor-name", "id": "f0557"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529702"], "pair": "view-2ea8817ab6e0f14c-en-anchor-code", "id": "f0558"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-2ea8817ab6e0f14c-en-anchor-name", "id": "f0559"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-2ea8817ab6e0f14c-en-anchor-code", "id": "f0560"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-a7584d4f2b7d171d-cs-target-name", "id": "f0561"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-a7584d4f2b7d171d-cs-target-code", "id": "f0562"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529745"], "pair": "view-a7584d4f2b7d171d-cs-target-name", "id": "f0563"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529745"], "pair": "view-a7584d4f2b7d171d-cs-target-code", "id": "f0564"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532932"], "pair": "view-a7584d4f2b7d171d-cs-anchor-name", "id": "f0565"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532932"], "pair": "view-a7584d4f2b7d171d-cs-anchor-code", "id": "f0566"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0567"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0568"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0569"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0570"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0571"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0572"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-a7584d4f2b7d171d-cs-anchor-name", "id": "f0573"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-a7584d4f2b7d171d-cs-anchor-code", "id": "f0574"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-a7584d4f2b7d171d-en-target-name", "id": "f0575"}
+{"status": "answer", "value": "35", "unit": "people", "citations": ["532932"], "pair": "view-a7584d4f2b7d171d-en-target-code", "id": "f0576"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529745"], "pair": "view-a7584d4f2b7d171d-en-target-name", "id": "f0577"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532932", "529745"], "pair": "view-a7584d4f2b7d171d-en-target-code", "id": "f0578"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532932"], "pair": "view-a7584d4f2b7d171d-en-anchor-name", "id": "f0579"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532932"], "pair": "view-a7584d4f2b7d171d-en-anchor-code", "id": "f0580"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0581"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0582"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0583"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0584"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0585"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0586"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-a7584d4f2b7d171d-en-anchor-name", "id": "f0587"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-a7584d4f2b7d171d-en-anchor-code", "id": "f0588"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0589"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0590"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0591"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0592"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0593"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0594"}
+{"status": "answer", "value": "277", "unit": "people", "citations": ["529737"], "pair": "view-008f0ba360e07fce-cs-target-name", "id": "f0595"}
+{"status": "answer", "value": "277", "unit": "people", "citations": ["529737"], "pair": "view-008f0ba360e07fce-cs-target-code", "id": "f0596"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529737", "529745"], "pair": "view-008f0ba360e07fce-cs-target-name", "id": "f0597"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529737", "529745"], "pair": "view-008f0ba360e07fce-cs-target-code", "id": "f0598"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "529737"], "pair": "view-008f0ba360e07fce-cs-anchor-name", "id": "f0599"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "529737"], "pair": "view-008f0ba360e07fce-cs-anchor-code", "id": "f0600"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-008f0ba360e07fce-cs-anchor-name", "id": "f0601"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-008f0ba360e07fce-cs-anchor-code", "id": "f0602"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0603"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0604"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0605"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0606"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0607"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0608"}
+{"status": "answer", "value": "277", "unit": "people", "citations": ["529737"], "pair": "view-008f0ba360e07fce-en-target-name", "id": "f0609"}
+{"status": "answer", "value": "277", "unit": "people", "citations": ["529737"], "pair": "view-008f0ba360e07fce-en-target-code", "id": "f0610"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529737", "529745"], "pair": "view-008f0ba360e07fce-en-target-name", "id": "f0611"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529737", "529745"], "pair": "view-008f0ba360e07fce-en-target-code", "id": "f0612"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "529737"], "pair": "view-008f0ba360e07fce-en-anchor-name", "id": "f0613"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "529737"], "pair": "view-008f0ba360e07fce-en-anchor-code", "id": "f0614"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-008f0ba360e07fce-en-anchor-name", "id": "f0615"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-008f0ba360e07fce-en-anchor-code", "id": "f0616"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-6233089378a9dfe9-cs-target-name", "id": "f0617"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-6233089378a9dfe9-cs-target-code", "id": "f0618"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532878"], "pair": "view-6233089378a9dfe9-cs-target-name", "id": "f0619"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532878"], "pair": "view-6233089378a9dfe9-cs-target-code", "id": "f0620"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529745"], "pair": "view-6233089378a9dfe9-cs-anchor-name", "id": "f0621"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529745"], "pair": "view-6233089378a9dfe9-cs-anchor-code", "id": "f0622"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0623"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0624"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0625"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0626"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0627"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0628"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-6233089378a9dfe9-cs-anchor-name", "id": "f0629"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-6233089378a9dfe9-cs-anchor-code", "id": "f0630"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-6233089378a9dfe9-en-target-name", "id": "f0631"}
+{"status": "answer", "value": "343", "unit": "people", "citations": ["529745"], "pair": "view-6233089378a9dfe9-en-target-code", "id": "f0632"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532878"], "pair": "view-6233089378a9dfe9-en-target-name", "id": "f0633"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529745", "532878"], "pair": "view-6233089378a9dfe9-en-target-code", "id": "f0634"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529745"], "pair": "view-6233089378a9dfe9-en-anchor-name", "id": "f0635"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529745"], "pair": "view-6233089378a9dfe9-en-anchor-code", "id": "f0636"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0637"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0638"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0639"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0640"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0641"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0642"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-6233089378a9dfe9-en-anchor-name", "id": "f0643"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-6233089378a9dfe9-en-anchor-code", "id": "f0644"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0645"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0646"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0647"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0648"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0649"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0650"}
+{"status": "answer", "value": "230", "unit": "people", "citations": ["532886"], "pair": "view-93fed34914bb4a86-cs-target-name", "id": "f0651"}
+{"status": "answer", "value": "230", "unit": "people", "citations": ["532886"], "pair": "view-93fed34914bb4a86-cs-target-code", "id": "f0652"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532886", "532878"], "pair": "view-93fed34914bb4a86-cs-target-name", "id": "f0653"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532886", "532878"], "pair": "view-93fed34914bb4a86-cs-target-code", "id": "f0654"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "532886"], "pair": "view-93fed34914bb4a86-cs-anchor-name", "id": "f0655"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "532886"], "pair": "view-93fed34914bb4a86-cs-anchor-code", "id": "f0656"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-93fed34914bb4a86-cs-anchor-name", "id": "f0657"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-93fed34914bb4a86-cs-anchor-code", "id": "f0658"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0659"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0660"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0661"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0662"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0663"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0664"}
+{"status": "answer", "value": "230", "unit": "people", "citations": ["532886"], "pair": "view-93fed34914bb4a86-en-target-name", "id": "f0665"}
+{"status": "answer", "value": "230", "unit": "people", "citations": ["532886"], "pair": "view-93fed34914bb4a86-en-target-code", "id": "f0666"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532886", "532878"], "pair": "view-93fed34914bb4a86-en-target-name", "id": "f0667"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532886", "532878"], "pair": "view-93fed34914bb4a86-en-target-code", "id": "f0668"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "532886"], "pair": "view-93fed34914bb4a86-en-anchor-name", "id": "f0669"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "532886"], "pair": "view-93fed34914bb4a86-en-anchor-code", "id": "f0670"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-93fed34914bb4a86-en-anchor-name", "id": "f0671"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-93fed34914bb4a86-en-anchor-code", "id": "f0672"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-b60790d7e6401dd1-cs-target-name", "id": "f0673"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-b60790d7e6401dd1-cs-target-code", "id": "f0674"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529770"], "pair": "view-b60790d7e6401dd1-cs-target-name", "id": "f0675"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529770"], "pair": "view-b60790d7e6401dd1-cs-target-code", "id": "f0676"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532878"], "pair": "view-b60790d7e6401dd1-cs-anchor-name", "id": "f0677"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532878"], "pair": "view-b60790d7e6401dd1-cs-anchor-code", "id": "f0678"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0679"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0680"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0681"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0682"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0683"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0684"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-b60790d7e6401dd1-cs-anchor-name", "id": "f0685"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-b60790d7e6401dd1-cs-anchor-code", "id": "f0686"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-b60790d7e6401dd1-en-target-name", "id": "f0687"}
+{"status": "answer", "value": "49", "unit": "people", "citations": ["532878"], "pair": "view-b60790d7e6401dd1-en-target-code", "id": "f0688"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529770"], "pair": "view-b60790d7e6401dd1-en-target-name", "id": "f0689"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532878", "529770"], "pair": "view-b60790d7e6401dd1-en-target-code", "id": "f0690"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532878"], "pair": "view-b60790d7e6401dd1-en-anchor-name", "id": "f0691"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532878"], "pair": "view-b60790d7e6401dd1-en-anchor-code", "id": "f0692"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0693"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0694"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0695"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0696"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0697"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0698"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-b60790d7e6401dd1-en-anchor-name", "id": "f0699"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-b60790d7e6401dd1-en-anchor-code", "id": "f0700"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0701"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0702"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0703"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0704"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0705"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0706"}
+{"status": "answer", "value": "463", "unit": "people", "citations": ["532045"], "pair": "view-9beba26c83decd38-cs-target-name", "id": "f0707"}
+{"status": "answer", "value": "463", "unit": "people", "citations": ["532045"], "pair": "view-9beba26c83decd38-cs-target-code", "id": "f0708"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532045", "529770"], "pair": "view-9beba26c83decd38-cs-target-name", "id": "f0709"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532045", "529770"], "pair": "view-9beba26c83decd38-cs-target-code", "id": "f0710"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532045"], "pair": "view-9beba26c83decd38-cs-anchor-name", "id": "f0711"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532045"], "pair": "view-9beba26c83decd38-cs-anchor-code", "id": "f0712"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-9beba26c83decd38-cs-anchor-name", "id": "f0713"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-9beba26c83decd38-cs-anchor-code", "id": "f0714"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0715"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0716"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0717"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0718"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0719"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0720"}
+{"status": "answer", "value": "463", "unit": "people", "citations": ["532045"], "pair": "view-9beba26c83decd38-en-target-name", "id": "f0721"}
+{"status": "answer", "value": "463", "unit": "people", "citations": ["532045"], "pair": "view-9beba26c83decd38-en-target-code", "id": "f0722"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532045", "529770"], "pair": "view-9beba26c83decd38-en-target-name", "id": "f0723"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532045", "529770"], "pair": "view-9beba26c83decd38-en-target-code", "id": "f0724"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532045"], "pair": "view-9beba26c83decd38-en-anchor-name", "id": "f0725"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "532045"], "pair": "view-9beba26c83decd38-en-anchor-code", "id": "f0726"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-9beba26c83decd38-en-anchor-name", "id": "f0727"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-9beba26c83decd38-en-anchor-code", "id": "f0728"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-197c6f96ac3e0a04-cs-target-name", "id": "f0729"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-197c6f96ac3e0a04-cs-target-code", "id": "f0730"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "529796"], "pair": "view-197c6f96ac3e0a04-cs-target-name", "id": "f0731"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "529796"], "pair": "view-197c6f96ac3e0a04-cs-target-code", "id": "f0732"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529770"], "pair": "view-197c6f96ac3e0a04-cs-anchor-name", "id": "f0733"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529770"], "pair": "view-197c6f96ac3e0a04-cs-anchor-code", "id": "f0734"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0735"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0736"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0737"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0738"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0739"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0740"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-197c6f96ac3e0a04-cs-anchor-name", "id": "f0741"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-197c6f96ac3e0a04-cs-anchor-code", "id": "f0742"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-197c6f96ac3e0a04-en-target-name", "id": "f0743"}
+{"status": "answer", "value": "123", "unit": "people", "citations": ["529770"], "pair": "view-197c6f96ac3e0a04-en-target-code", "id": "f0744"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "529796"], "pair": "view-197c6f96ac3e0a04-en-target-name", "id": "f0745"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529770", "529796"], "pair": "view-197c6f96ac3e0a04-en-target-code", "id": "f0746"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529770"], "pair": "view-197c6f96ac3e0a04-en-anchor-name", "id": "f0747"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529770"], "pair": "view-197c6f96ac3e0a04-en-anchor-code", "id": "f0748"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0749"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0750"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0751"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0752"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0753"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0754"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-197c6f96ac3e0a04-en-anchor-name", "id": "f0755"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-197c6f96ac3e0a04-en-anchor-code", "id": "f0756"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0757"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0758"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0759"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0760"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0761"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0762"}
+{"status": "answer", "value": "164", "unit": "people", "citations": ["529788"], "pair": "view-c6ba168388460d24-cs-target-name", "id": "f0763"}
+{"status": "answer", "value": "164", "unit": "people", "citations": ["529788"], "pair": "view-c6ba168388460d24-cs-target-code", "id": "f0764"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529788", "529796"], "pair": "view-c6ba168388460d24-cs-target-name", "id": "f0765"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529788", "529796"], "pair": "view-c6ba168388460d24-cs-target-code", "id": "f0766"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529788"], "pair": "view-c6ba168388460d24-cs-anchor-name", "id": "f0767"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529788"], "pair": "view-c6ba168388460d24-cs-anchor-code", "id": "f0768"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-c6ba168388460d24-cs-anchor-name", "id": "f0769"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-c6ba168388460d24-cs-anchor-code", "id": "f0770"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0771"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0772"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0773"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0774"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0775"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0776"}
+{"status": "answer", "value": "164", "unit": "people", "citations": ["529788"], "pair": "view-c6ba168388460d24-en-target-name", "id": "f0777"}
+{"status": "answer", "value": "164", "unit": "people", "citations": ["529788"], "pair": "view-c6ba168388460d24-en-target-code", "id": "f0778"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529788", "529796"], "pair": "view-c6ba168388460d24-en-target-name", "id": "f0779"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529788", "529796"], "pair": "view-c6ba168388460d24-en-target-code", "id": "f0780"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529788"], "pair": "view-c6ba168388460d24-en-anchor-name", "id": "f0781"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529788"], "pair": "view-c6ba168388460d24-en-anchor-code", "id": "f0782"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-c6ba168388460d24-en-anchor-name", "id": "f0783"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-c6ba168388460d24-en-anchor-code", "id": "f0784"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-ea164e5a5c9501ac-cs-target-name", "id": "f0785"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-ea164e5a5c9501ac-cs-target-code", "id": "f0786"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529818"], "pair": "view-ea164e5a5c9501ac-cs-target-name", "id": "f0787"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529818"], "pair": "view-ea164e5a5c9501ac-cs-target-code", "id": "f0788"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529796"], "pair": "view-ea164e5a5c9501ac-cs-anchor-name", "id": "f0789"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529796"], "pair": "view-ea164e5a5c9501ac-cs-anchor-code", "id": "f0790"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0791"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0792"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0793"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0794"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0795"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0796"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ea164e5a5c9501ac-cs-anchor-name", "id": "f0797"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ea164e5a5c9501ac-cs-anchor-code", "id": "f0798"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-ea164e5a5c9501ac-en-target-name", "id": "f0799"}
+{"status": "answer", "value": "1383", "unit": "people", "citations": ["529796"], "pair": "view-ea164e5a5c9501ac-en-target-code", "id": "f0800"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529818"], "pair": "view-ea164e5a5c9501ac-en-target-name", "id": "f0801"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529796", "529818"], "pair": "view-ea164e5a5c9501ac-en-target-code", "id": "f0802"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529796"], "pair": "view-ea164e5a5c9501ac-en-anchor-name", "id": "f0803"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529796"], "pair": "view-ea164e5a5c9501ac-en-anchor-code", "id": "f0804"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0805"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0806"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0807"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0808"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0809"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0810"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ea164e5a5c9501ac-en-anchor-name", "id": "f0811"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ea164e5a5c9501ac-en-anchor-code", "id": "f0812"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0813"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0814"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0815"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0816"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0817"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0818"}
+{"status": "answer", "value": "64", "unit": "people", "citations": ["532606"], "pair": "view-ded08c732083eb10-cs-target-name", "id": "f0819"}
+{"status": "answer", "value": "64", "unit": "people", "citations": ["532606"], "pair": "view-ded08c732083eb10-cs-target-code", "id": "f0820"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532606", "529818"], "pair": "view-ded08c732083eb10-cs-target-name", "id": "f0821"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532606", "529818"], "pair": "view-ded08c732083eb10-cs-target-code", "id": "f0822"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "532606"], "pair": "view-ded08c732083eb10-cs-anchor-name", "id": "f0823"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "532606"], "pair": "view-ded08c732083eb10-cs-anchor-code", "id": "f0824"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ded08c732083eb10-cs-anchor-name", "id": "f0825"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ded08c732083eb10-cs-anchor-code", "id": "f0826"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0827"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0828"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0829"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0830"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0831"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0832"}
+{"status": "answer", "value": "64", "unit": "people", "citations": ["532606"], "pair": "view-ded08c732083eb10-en-target-name", "id": "f0833"}
+{"status": "answer", "value": "64", "unit": "people", "citations": ["532606"], "pair": "view-ded08c732083eb10-en-target-code", "id": "f0834"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532606", "529818"], "pair": "view-ded08c732083eb10-en-target-name", "id": "f0835"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532606", "529818"], "pair": "view-ded08c732083eb10-en-target-code", "id": "f0836"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "532606"], "pair": "view-ded08c732083eb10-en-anchor-name", "id": "f0837"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "532606"], "pair": "view-ded08c732083eb10-en-anchor-code", "id": "f0838"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ded08c732083eb10-en-anchor-name", "id": "f0839"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-ded08c732083eb10-en-anchor-code", "id": "f0840"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-5fa8e5e57afef7c9-cs-target-name", "id": "f0841"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-5fa8e5e57afef7c9-cs-target-code", "id": "f0842"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529842"], "pair": "view-5fa8e5e57afef7c9-cs-target-name", "id": "f0843"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529842"], "pair": "view-5fa8e5e57afef7c9-cs-target-code", "id": "f0844"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "529818"], "pair": "view-5fa8e5e57afef7c9-cs-anchor-name", "id": "f0845"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "529818"], "pair": "view-5fa8e5e57afef7c9-cs-anchor-code", "id": "f0846"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0847"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0848"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0849"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0850"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0851"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0852"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-5fa8e5e57afef7c9-cs-anchor-name", "id": "f0853"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-5fa8e5e57afef7c9-cs-anchor-code", "id": "f0854"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-5fa8e5e57afef7c9-en-target-name", "id": "f0855"}
+{"status": "answer", "value": "670", "unit": "people", "citations": ["529818"], "pair": "view-5fa8e5e57afef7c9-en-target-code", "id": "f0856"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529842"], "pair": "view-5fa8e5e57afef7c9-en-target-name", "id": "f0857"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529818", "529842"], "pair": "view-5fa8e5e57afef7c9-en-target-code", "id": "f0858"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "529818"], "pair": "view-5fa8e5e57afef7c9-en-anchor-name", "id": "f0859"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "529818"], "pair": "view-5fa8e5e57afef7c9-en-anchor-code", "id": "f0860"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0861"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0862"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0863"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0864"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0865"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0866"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-5fa8e5e57afef7c9-en-anchor-name", "id": "f0867"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-5fa8e5e57afef7c9-en-anchor-code", "id": "f0868"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0869"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0870"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0871"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0872"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0873"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0874"}
+{"status": "answer", "value": "254", "unit": "people", "citations": ["532037"], "pair": "view-a72928f532ba86f8-cs-target-name", "id": "f0875"}
+{"status": "answer", "value": "254", "unit": "people", "citations": ["532037"], "pair": "view-a72928f532ba86f8-cs-target-code", "id": "f0876"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532037", "529842"], "pair": "view-a72928f532ba86f8-cs-target-name", "id": "f0877"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532037", "529842"], "pair": "view-a72928f532ba86f8-cs-target-code", "id": "f0878"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532037"], "pair": "view-a72928f532ba86f8-cs-anchor-name", "id": "f0879"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532037"], "pair": "view-a72928f532ba86f8-cs-anchor-code", "id": "f0880"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-a72928f532ba86f8-cs-anchor-name", "id": "f0881"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-a72928f532ba86f8-cs-anchor-code", "id": "f0882"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0883"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0884"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0885"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0886"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0887"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0888"}
+{"status": "answer", "value": "254", "unit": "people", "citations": ["532037"], "pair": "view-a72928f532ba86f8-en-target-name", "id": "f0889"}
+{"status": "answer", "value": "254", "unit": "people", "citations": ["532037"], "pair": "view-a72928f532ba86f8-en-target-code", "id": "f0890"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532037", "529842"], "pair": "view-a72928f532ba86f8-en-target-name", "id": "f0891"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532037", "529842"], "pair": "view-a72928f532ba86f8-en-target-code", "id": "f0892"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532037"], "pair": "view-a72928f532ba86f8-en-anchor-name", "id": "f0893"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532037"], "pair": "view-a72928f532ba86f8-en-anchor-code", "id": "f0894"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-a72928f532ba86f8-en-anchor-name", "id": "f0895"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-a72928f532ba86f8-en-anchor-code", "id": "f0896"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-c114ddf707aa6f5b-cs-target-name", "id": "f0897"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-c114ddf707aa6f5b-cs-target-code", "id": "f0898"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532134"], "pair": "view-c114ddf707aa6f5b-cs-target-name", "id": "f0899"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532134"], "pair": "view-c114ddf707aa6f5b-cs-target-code", "id": "f0900"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529842"], "pair": "view-c114ddf707aa6f5b-cs-anchor-name", "id": "f0901"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529842"], "pair": "view-c114ddf707aa6f5b-cs-anchor-code", "id": "f0902"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0903"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0904"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0905"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0906"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0907"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0908"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-c114ddf707aa6f5b-cs-anchor-name", "id": "f0909"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-c114ddf707aa6f5b-cs-anchor-code", "id": "f0910"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-c114ddf707aa6f5b-en-target-name", "id": "f0911"}
+{"status": "answer", "value": "914", "unit": "people", "citations": ["529842"], "pair": "view-c114ddf707aa6f5b-en-target-code", "id": "f0912"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532134"], "pair": "view-c114ddf707aa6f5b-en-target-name", "id": "f0913"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529842", "532134"], "pair": "view-c114ddf707aa6f5b-en-target-code", "id": "f0914"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529842"], "pair": "view-c114ddf707aa6f5b-en-anchor-name", "id": "f0915"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529842"], "pair": "view-c114ddf707aa6f5b-en-anchor-code", "id": "f0916"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0917"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0918"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0919"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0920"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0921"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0922"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-c114ddf707aa6f5b-en-anchor-name", "id": "f0923"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-c114ddf707aa6f5b-en-anchor-code", "id": "f0924"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0925"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0926"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0927"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0928"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0929"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0930"}
+{"status": "answer", "value": "147", "unit": "people", "citations": ["529851"], "pair": "view-f17b3d370cb0ef10-cs-target-name", "id": "f0931"}
+{"status": "answer", "value": "147", "unit": "people", "citations": ["529851"], "pair": "view-f17b3d370cb0ef10-cs-target-code", "id": "f0932"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529851", "532134"], "pair": "view-f17b3d370cb0ef10-cs-target-name", "id": "f0933"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529851", "532134"], "pair": "view-f17b3d370cb0ef10-cs-target-code", "id": "f0934"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529851"], "pair": "view-f17b3d370cb0ef10-cs-anchor-name", "id": "f0935"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529851"], "pair": "view-f17b3d370cb0ef10-cs-anchor-code", "id": "f0936"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-f17b3d370cb0ef10-cs-anchor-name", "id": "f0937"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-f17b3d370cb0ef10-cs-anchor-code", "id": "f0938"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0939"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0940"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0941"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0942"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0943"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0944"}
+{"status": "answer", "value": "147", "unit": "people", "citations": ["529851"], "pair": "view-f17b3d370cb0ef10-en-target-name", "id": "f0945"}
+{"status": "answer", "value": "147", "unit": "people", "citations": ["529851"], "pair": "view-f17b3d370cb0ef10-en-target-code", "id": "f0946"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529851", "532134"], "pair": "view-f17b3d370cb0ef10-en-target-name", "id": "f0947"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529851", "532134"], "pair": "view-f17b3d370cb0ef10-en-target-code", "id": "f0948"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529851"], "pair": "view-f17b3d370cb0ef10-en-anchor-name", "id": "f0949"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529851"], "pair": "view-f17b3d370cb0ef10-en-anchor-code", "id": "f0950"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-f17b3d370cb0ef10-en-anchor-name", "id": "f0951"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-f17b3d370cb0ef10-en-anchor-code", "id": "f0952"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-d92b9681b65be979-cs-target-name", "id": "f0953"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-d92b9681b65be979-cs-target-code", "id": "f0954"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529907"], "pair": "view-d92b9681b65be979-cs-target-name", "id": "f0955"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529907"], "pair": "view-d92b9681b65be979-cs-target-code", "id": "f0956"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "532134"], "pair": "view-d92b9681b65be979-cs-anchor-name", "id": "f0957"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "532134"], "pair": "view-d92b9681b65be979-cs-anchor-code", "id": "f0958"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0959"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0960"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0961"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0962"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0963"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0964"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-d92b9681b65be979-cs-anchor-name", "id": "f0965"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-d92b9681b65be979-cs-anchor-code", "id": "f0966"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-d92b9681b65be979-en-target-name", "id": "f0967"}
+{"status": "answer", "value": "124", "unit": "people", "citations": ["532134"], "pair": "view-d92b9681b65be979-en-target-code", "id": "f0968"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529907"], "pair": "view-d92b9681b65be979-en-target-name", "id": "f0969"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532134", "529907"], "pair": "view-d92b9681b65be979-en-target-code", "id": "f0970"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "532134"], "pair": "view-d92b9681b65be979-en-anchor-name", "id": "f0971"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "532134"], "pair": "view-d92b9681b65be979-en-anchor-code", "id": "f0972"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0973"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0974"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0975"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0976"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0977"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0978"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-d92b9681b65be979-en-anchor-name", "id": "f0979"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-d92b9681b65be979-en-anchor-code", "id": "f0980"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0981"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0982"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0983"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0984"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0985"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0986"}
+{"status": "answer", "value": "176", "unit": "people", "citations": ["531031"], "pair": "view-31c0b966a63075ed-cs-target-name", "id": "f0987"}
+{"status": "answer", "value": "176", "unit": "people", "citations": ["531031"], "pair": "view-31c0b966a63075ed-cs-target-code", "id": "f0988"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["531031", "529907"], "pair": "view-31c0b966a63075ed-cs-target-name", "id": "f0989"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["531031", "529907"], "pair": "view-31c0b966a63075ed-cs-target-code", "id": "f0990"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "531031"], "pair": "view-31c0b966a63075ed-cs-anchor-name", "id": "f0991"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "531031"], "pair": "view-31c0b966a63075ed-cs-anchor-code", "id": "f0992"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-31c0b966a63075ed-cs-anchor-name", "id": "f0993"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-31c0b966a63075ed-cs-anchor-code", "id": "f0994"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0995"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0996"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0997"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0998"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f0999"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1000"}
+{"status": "answer", "value": "176", "unit": "people", "citations": ["531031"], "pair": "view-31c0b966a63075ed-en-target-name", "id": "f1001"}
+{"status": "answer", "value": "176", "unit": "people", "citations": ["531031"], "pair": "view-31c0b966a63075ed-en-target-code", "id": "f1002"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["531031", "529907"], "pair": "view-31c0b966a63075ed-en-target-name", "id": "f1003"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["531031", "529907"], "pair": "view-31c0b966a63075ed-en-target-code", "id": "f1004"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "531031"], "pair": "view-31c0b966a63075ed-en-anchor-name", "id": "f1005"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "531031"], "pair": "view-31c0b966a63075ed-en-anchor-code", "id": "f1006"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-31c0b966a63075ed-en-anchor-name", "id": "f1007"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-31c0b966a63075ed-en-anchor-code", "id": "f1008"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-2b0d651578e3b857-cs-target-name", "id": "f1009"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-2b0d651578e3b857-cs-target-code", "id": "f1010"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "529931"], "pair": "view-2b0d651578e3b857-cs-target-name", "id": "f1011"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "529931"], "pair": "view-2b0d651578e3b857-cs-target-code", "id": "f1012"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529907"], "pair": "view-2b0d651578e3b857-cs-anchor-name", "id": "f1013"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529907"], "pair": "view-2b0d651578e3b857-cs-anchor-code", "id": "f1014"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1015"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1016"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1017"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1018"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1019"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1020"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-2b0d651578e3b857-cs-anchor-name", "id": "f1021"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-2b0d651578e3b857-cs-anchor-code", "id": "f1022"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-2b0d651578e3b857-en-target-name", "id": "f1023"}
+{"status": "answer", "value": "188", "unit": "people", "citations": ["529907"], "pair": "view-2b0d651578e3b857-en-target-code", "id": "f1024"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "529931"], "pair": "view-2b0d651578e3b857-en-target-name", "id": "f1025"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529907", "529931"], "pair": "view-2b0d651578e3b857-en-target-code", "id": "f1026"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529907"], "pair": "view-2b0d651578e3b857-en-anchor-name", "id": "f1027"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529907"], "pair": "view-2b0d651578e3b857-en-anchor-code", "id": "f1028"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1029"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1030"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1031"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1032"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1033"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1034"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-2b0d651578e3b857-en-anchor-name", "id": "f1035"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-2b0d651578e3b857-en-anchor-code", "id": "f1036"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1037"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1038"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1039"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1040"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1041"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1042"}
+{"status": "answer", "value": "288", "unit": "people", "citations": ["533084"], "pair": "view-01694fee7fd06fa2-cs-target-name", "id": "f1043"}
+{"status": "answer", "value": "288", "unit": "people", "citations": ["533084"], "pair": "view-01694fee7fd06fa2-cs-target-code", "id": "f1044"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["533084", "529931"], "pair": "view-01694fee7fd06fa2-cs-target-name", "id": "f1045"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["533084", "529931"], "pair": "view-01694fee7fd06fa2-cs-target-code", "id": "f1046"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "533084"], "pair": "view-01694fee7fd06fa2-cs-anchor-name", "id": "f1047"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "533084"], "pair": "view-01694fee7fd06fa2-cs-anchor-code", "id": "f1048"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-01694fee7fd06fa2-cs-anchor-name", "id": "f1049"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-01694fee7fd06fa2-cs-anchor-code", "id": "f1050"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1051"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1052"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1053"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1054"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1055"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1056"}
+{"status": "answer", "value": "288", "unit": "people", "citations": ["533084"], "pair": "view-01694fee7fd06fa2-en-target-name", "id": "f1057"}
+{"status": "answer", "value": "288", "unit": "people", "citations": ["533084"], "pair": "view-01694fee7fd06fa2-en-target-code", "id": "f1058"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["533084", "529931"], "pair": "view-01694fee7fd06fa2-en-target-name", "id": "f1059"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["533084", "529931"], "pair": "view-01694fee7fd06fa2-en-target-code", "id": "f1060"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "533084"], "pair": "view-01694fee7fd06fa2-en-anchor-name", "id": "f1061"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "533084"], "pair": "view-01694fee7fd06fa2-en-anchor-code", "id": "f1062"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-01694fee7fd06fa2-en-anchor-name", "id": "f1063"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-01694fee7fd06fa2-en-anchor-code", "id": "f1064"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-81f10d1e63778cde-cs-target-name", "id": "f1065"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-81f10d1e63778cde-cs-target-code", "id": "f1066"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529958"], "pair": "view-81f10d1e63778cde-cs-target-name", "id": "f1067"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529958"], "pair": "view-81f10d1e63778cde-cs-target-code", "id": "f1068"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529931"], "pair": "view-81f10d1e63778cde-cs-anchor-name", "id": "f1069"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529931"], "pair": "view-81f10d1e63778cde-cs-anchor-code", "id": "f1070"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1071"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1072"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1073"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1074"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1075"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1076"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-81f10d1e63778cde-cs-anchor-name", "id": "f1077"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-81f10d1e63778cde-cs-anchor-code", "id": "f1078"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-81f10d1e63778cde-en-target-name", "id": "f1079"}
+{"status": "answer", "value": "529", "unit": "people", "citations": ["529931"], "pair": "view-81f10d1e63778cde-en-target-code", "id": "f1080"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529958"], "pair": "view-81f10d1e63778cde-en-target-name", "id": "f1081"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529931", "529958"], "pair": "view-81f10d1e63778cde-en-target-code", "id": "f1082"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529931"], "pair": "view-81f10d1e63778cde-en-anchor-name", "id": "f1083"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529931"], "pair": "view-81f10d1e63778cde-en-anchor-code", "id": "f1084"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1085"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1086"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1087"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1088"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1089"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1090"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-81f10d1e63778cde-en-anchor-name", "id": "f1091"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-81f10d1e63778cde-en-anchor-code", "id": "f1092"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1093"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1094"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1095"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1096"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1097"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1098"}
+{"status": "answer", "value": "429", "unit": "people", "citations": ["529940"], "pair": "view-71a2d23bacbf5269-cs-target-name", "id": "f1099"}
+{"status": "answer", "value": "429", "unit": "people", "citations": ["529940"], "pair": "view-71a2d23bacbf5269-cs-target-code", "id": "f1100"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529940", "529958"], "pair": "view-71a2d23bacbf5269-cs-target-name", "id": "f1101"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529940", "529958"], "pair": "view-71a2d23bacbf5269-cs-target-code", "id": "f1102"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529940"], "pair": "view-71a2d23bacbf5269-cs-anchor-name", "id": "f1103"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529940"], "pair": "view-71a2d23bacbf5269-cs-anchor-code", "id": "f1104"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-71a2d23bacbf5269-cs-anchor-name", "id": "f1105"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-71a2d23bacbf5269-cs-anchor-code", "id": "f1106"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1107"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1108"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1109"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1110"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1111"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1112"}
+{"status": "answer", "value": "429", "unit": "people", "citations": ["529940"], "pair": "view-71a2d23bacbf5269-en-target-name", "id": "f1113"}
+{"status": "answer", "value": "429", "unit": "people", "citations": ["529940"], "pair": "view-71a2d23bacbf5269-en-target-code", "id": "f1114"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529940", "529958"], "pair": "view-71a2d23bacbf5269-en-target-name", "id": "f1115"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529940", "529958"], "pair": "view-71a2d23bacbf5269-en-target-code", "id": "f1116"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529940"], "pair": "view-71a2d23bacbf5269-en-anchor-name", "id": "f1117"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529940"], "pair": "view-71a2d23bacbf5269-en-anchor-code", "id": "f1118"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-71a2d23bacbf5269-en-anchor-name", "id": "f1119"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-71a2d23bacbf5269-en-anchor-code", "id": "f1120"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-f3150892cee56cd5-cs-target-name", "id": "f1121"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-f3150892cee56cd5-cs-target-code", "id": "f1122"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529991"], "pair": "view-f3150892cee56cd5-cs-target-name", "id": "f1123"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529991"], "pair": "view-f3150892cee56cd5-cs-target-code", "id": "f1124"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529958"], "pair": "view-f3150892cee56cd5-cs-anchor-name", "id": "f1125"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529958"], "pair": "view-f3150892cee56cd5-cs-anchor-code", "id": "f1126"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1127"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1128"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1129"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1130"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1131"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1132"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-f3150892cee56cd5-cs-anchor-name", "id": "f1133"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-f3150892cee56cd5-cs-anchor-code", "id": "f1134"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-f3150892cee56cd5-en-target-name", "id": "f1135"}
+{"status": "answer", "value": "1135", "unit": "people", "citations": ["529958"], "pair": "view-f3150892cee56cd5-en-target-code", "id": "f1136"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529991"], "pair": "view-f3150892cee56cd5-en-target-name", "id": "f1137"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529958", "529991"], "pair": "view-f3150892cee56cd5-en-target-code", "id": "f1138"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529958"], "pair": "view-f3150892cee56cd5-en-anchor-name", "id": "f1139"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529958"], "pair": "view-f3150892cee56cd5-en-anchor-code", "id": "f1140"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1141"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1142"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1143"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1144"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1145"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1146"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-f3150892cee56cd5-en-anchor-name", "id": "f1147"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-f3150892cee56cd5-en-anchor-code", "id": "f1148"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1149"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1150"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1151"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1152"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1153"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1154"}
+{"status": "answer", "value": "507", "unit": "people", "citations": ["529974"], "pair": "view-45b5ac7f83248730-cs-target-name", "id": "f1155"}
+{"status": "answer", "value": "507", "unit": "people", "citations": ["529974"], "pair": "view-45b5ac7f83248730-cs-target-code", "id": "f1156"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529974", "529991"], "pair": "view-45b5ac7f83248730-cs-target-name", "id": "f1157"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529974", "529991"], "pair": "view-45b5ac7f83248730-cs-target-code", "id": "f1158"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529974"], "pair": "view-45b5ac7f83248730-cs-anchor-name", "id": "f1159"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529974"], "pair": "view-45b5ac7f83248730-cs-anchor-code", "id": "f1160"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-45b5ac7f83248730-cs-anchor-name", "id": "f1161"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-45b5ac7f83248730-cs-anchor-code", "id": "f1162"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1163"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1164"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1165"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1166"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1167"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1168"}
+{"status": "answer", "value": "507", "unit": "people", "citations": ["529974"], "pair": "view-45b5ac7f83248730-en-target-name", "id": "f1169"}
+{"status": "answer", "value": "507", "unit": "people", "citations": ["529974"], "pair": "view-45b5ac7f83248730-en-target-code", "id": "f1170"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529974", "529991"], "pair": "view-45b5ac7f83248730-en-target-name", "id": "f1171"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529974", "529991"], "pair": "view-45b5ac7f83248730-en-target-code", "id": "f1172"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529974"], "pair": "view-45b5ac7f83248730-en-anchor-name", "id": "f1173"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "529974"], "pair": "view-45b5ac7f83248730-en-anchor-code", "id": "f1174"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-45b5ac7f83248730-en-anchor-name", "id": "f1175"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-45b5ac7f83248730-en-anchor-code", "id": "f1176"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-4d91fbe32f61f2cf-cs-target-name", "id": "f1177"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-4d91fbe32f61f2cf-cs-target-code", "id": "f1178"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "530026"], "pair": "view-4d91fbe32f61f2cf-cs-target-name", "id": "f1179"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "530026"], "pair": "view-4d91fbe32f61f2cf-cs-target-code", "id": "f1180"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "529991"], "pair": "view-4d91fbe32f61f2cf-cs-anchor-name", "id": "f1181"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "529991"], "pair": "view-4d91fbe32f61f2cf-cs-anchor-code", "id": "f1182"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1183"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1184"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1185"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1186"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1187"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1188"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-4d91fbe32f61f2cf-cs-anchor-name", "id": "f1189"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-4d91fbe32f61f2cf-cs-anchor-code", "id": "f1190"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-4d91fbe32f61f2cf-en-target-name", "id": "f1191"}
+{"status": "answer", "value": "815", "unit": "people", "citations": ["529991"], "pair": "view-4d91fbe32f61f2cf-en-target-code", "id": "f1192"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "530026"], "pair": "view-4d91fbe32f61f2cf-en-target-name", "id": "f1193"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["529991", "530026"], "pair": "view-4d91fbe32f61f2cf-en-target-code", "id": "f1194"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "529991"], "pair": "view-4d91fbe32f61f2cf-en-anchor-name", "id": "f1195"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "529991"], "pair": "view-4d91fbe32f61f2cf-en-anchor-code", "id": "f1196"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1197"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1198"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1199"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1200"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1201"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1202"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-4d91fbe32f61f2cf-en-anchor-name", "id": "f1203"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-4d91fbe32f61f2cf-en-anchor-code", "id": "f1204"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1205"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1206"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1207"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1208"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1209"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1210"}
+{"status": "answer", "value": "472", "unit": "people", "citations": ["530000"], "pair": "view-247a0046c9d1db69-cs-target-name", "id": "f1211"}
+{"status": "answer", "value": "472", "unit": "people", "citations": ["530000"], "pair": "view-247a0046c9d1db69-cs-target-code", "id": "f1212"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530000", "530026"], "pair": "view-247a0046c9d1db69-cs-target-name", "id": "f1213"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530000", "530026"], "pair": "view-247a0046c9d1db69-cs-target-code", "id": "f1214"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530000"], "pair": "view-247a0046c9d1db69-cs-anchor-name", "id": "f1215"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530000"], "pair": "view-247a0046c9d1db69-cs-anchor-code", "id": "f1216"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-247a0046c9d1db69-cs-anchor-name", "id": "f1217"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-247a0046c9d1db69-cs-anchor-code", "id": "f1218"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1219"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1220"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1221"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1222"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1223"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1224"}
+{"status": "answer", "value": "472", "unit": "people", "citations": ["530000"], "pair": "view-247a0046c9d1db69-en-target-name", "id": "f1225"}
+{"status": "answer", "value": "472", "unit": "people", "citations": ["530000"], "pair": "view-247a0046c9d1db69-en-target-code", "id": "f1226"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530000", "530026"], "pair": "view-247a0046c9d1db69-en-target-name", "id": "f1227"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530000", "530026"], "pair": "view-247a0046c9d1db69-en-target-code", "id": "f1228"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530000"], "pair": "view-247a0046c9d1db69-en-anchor-name", "id": "f1229"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530000"], "pair": "view-247a0046c9d1db69-en-anchor-code", "id": "f1230"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-247a0046c9d1db69-en-anchor-name", "id": "f1231"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-247a0046c9d1db69-en-anchor-code", "id": "f1232"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-1ef57e2af8174af7-cs-target-name", "id": "f1233"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-1ef57e2af8174af7-cs-target-code", "id": "f1234"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530069"], "pair": "view-1ef57e2af8174af7-cs-target-name", "id": "f1235"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530069"], "pair": "view-1ef57e2af8174af7-cs-target-code", "id": "f1236"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530026"], "pair": "view-1ef57e2af8174af7-cs-anchor-name", "id": "f1237"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530026"], "pair": "view-1ef57e2af8174af7-cs-anchor-code", "id": "f1238"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1239"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1240"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1241"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1242"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1243"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1244"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1ef57e2af8174af7-cs-anchor-name", "id": "f1245"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1ef57e2af8174af7-cs-anchor-code", "id": "f1246"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-1ef57e2af8174af7-en-target-name", "id": "f1247"}
+{"status": "answer", "value": "84", "unit": "people", "citations": ["530026"], "pair": "view-1ef57e2af8174af7-en-target-code", "id": "f1248"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530069"], "pair": "view-1ef57e2af8174af7-en-target-name", "id": "f1249"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530026", "530069"], "pair": "view-1ef57e2af8174af7-en-target-code", "id": "f1250"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530026"], "pair": "view-1ef57e2af8174af7-en-anchor-name", "id": "f1251"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530026"], "pair": "view-1ef57e2af8174af7-en-anchor-code", "id": "f1252"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1253"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1254"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1255"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1256"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1257"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1258"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1ef57e2af8174af7-en-anchor-name", "id": "f1259"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1ef57e2af8174af7-en-anchor-code", "id": "f1260"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1261"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1262"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1263"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1264"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1265"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1266"}
+{"status": "answer", "value": "905", "unit": "people", "citations": ["530051"], "pair": "view-adc696b7c2354a32-cs-target-name", "id": "f1267"}
+{"status": "answer", "value": "905", "unit": "people", "citations": ["530051"], "pair": "view-adc696b7c2354a32-cs-target-code", "id": "f1268"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530051", "530069"], "pair": "view-adc696b7c2354a32-cs-target-name", "id": "f1269"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530051", "530069"], "pair": "view-adc696b7c2354a32-cs-target-code", "id": "f1270"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530051"], "pair": "view-adc696b7c2354a32-cs-anchor-name", "id": "f1271"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530051"], "pair": "view-adc696b7c2354a32-cs-anchor-code", "id": "f1272"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-adc696b7c2354a32-cs-anchor-name", "id": "f1273"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-adc696b7c2354a32-cs-anchor-code", "id": "f1274"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1275"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1276"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1277"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1278"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1279"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1280"}
+{"status": "answer", "value": "905", "unit": "people", "citations": ["530051"], "pair": "view-adc696b7c2354a32-en-target-name", "id": "f1281"}
+{"status": "answer", "value": "905", "unit": "people", "citations": ["530051"], "pair": "view-adc696b7c2354a32-en-target-code", "id": "f1282"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530051", "530069"], "pair": "view-adc696b7c2354a32-en-target-name", "id": "f1283"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530051", "530069"], "pair": "view-adc696b7c2354a32-en-target-code", "id": "f1284"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530051"], "pair": "view-adc696b7c2354a32-en-anchor-name", "id": "f1285"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530051"], "pair": "view-adc696b7c2354a32-en-anchor-code", "id": "f1286"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-adc696b7c2354a32-en-anchor-name", "id": "f1287"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-adc696b7c2354a32-en-anchor-code", "id": "f1288"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1982e0dfc98665fe-cs-target-name", "id": "f1289"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1982e0dfc98665fe-cs-target-code", "id": "f1290"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530093"], "pair": "view-1982e0dfc98665fe-cs-target-name", "id": "f1291"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530093"], "pair": "view-1982e0dfc98665fe-cs-target-code", "id": "f1292"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "530069"], "pair": "view-1982e0dfc98665fe-cs-anchor-name", "id": "f1293"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "530069"], "pair": "view-1982e0dfc98665fe-cs-anchor-code", "id": "f1294"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1295"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1296"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1297"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1298"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1299"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1300"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-1982e0dfc98665fe-cs-anchor-name", "id": "f1301"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-1982e0dfc98665fe-cs-anchor-code", "id": "f1302"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1982e0dfc98665fe-en-target-name", "id": "f1303"}
+{"status": "answer", "value": "287", "unit": "people", "citations": ["530069"], "pair": "view-1982e0dfc98665fe-en-target-code", "id": "f1304"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530093"], "pair": "view-1982e0dfc98665fe-en-target-name", "id": "f1305"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530069", "530093"], "pair": "view-1982e0dfc98665fe-en-target-code", "id": "f1306"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "530069"], "pair": "view-1982e0dfc98665fe-en-anchor-name", "id": "f1307"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "530069"], "pair": "view-1982e0dfc98665fe-en-anchor-code", "id": "f1308"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1309"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1310"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1311"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1312"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1313"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1314"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-1982e0dfc98665fe-en-anchor-name", "id": "f1315"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-1982e0dfc98665fe-en-anchor-code", "id": "f1316"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1317"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1318"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1319"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1320"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1321"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1322"}
+{"status": "answer", "value": "75", "unit": "people", "citations": ["532258"], "pair": "view-5a8e933497500ee6-cs-target-name", "id": "f1323"}
+{"status": "answer", "value": "75", "unit": "people", "citations": ["532258"], "pair": "view-5a8e933497500ee6-cs-target-code", "id": "f1324"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532258", "530093"], "pair": "view-5a8e933497500ee6-cs-target-name", "id": "f1325"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532258", "530093"], "pair": "view-5a8e933497500ee6-cs-target-code", "id": "f1326"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532258"], "pair": "view-5a8e933497500ee6-cs-anchor-name", "id": "f1327"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532258"], "pair": "view-5a8e933497500ee6-cs-anchor-code", "id": "f1328"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-5a8e933497500ee6-cs-anchor-name", "id": "f1329"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-5a8e933497500ee6-cs-anchor-code", "id": "f1330"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1331"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1332"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1333"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1334"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1335"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1336"}
+{"status": "answer", "value": "75", "unit": "people", "citations": ["532258"], "pair": "view-5a8e933497500ee6-en-target-name", "id": "f1337"}
+{"status": "answer", "value": "75", "unit": "people", "citations": ["532258"], "pair": "view-5a8e933497500ee6-en-target-code", "id": "f1338"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532258", "530093"], "pair": "view-5a8e933497500ee6-en-target-name", "id": "f1339"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532258", "530093"], "pair": "view-5a8e933497500ee6-en-target-code", "id": "f1340"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532258"], "pair": "view-5a8e933497500ee6-en-anchor-name", "id": "f1341"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532258"], "pair": "view-5a8e933497500ee6-en-anchor-code", "id": "f1342"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-5a8e933497500ee6-en-anchor-name", "id": "f1343"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-5a8e933497500ee6-en-anchor-code", "id": "f1344"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-4163ea5586939665-cs-target-name", "id": "f1345"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-4163ea5586939665-cs-target-code", "id": "f1346"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532193"], "pair": "view-4163ea5586939665-cs-target-name", "id": "f1347"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532193"], "pair": "view-4163ea5586939665-cs-target-code", "id": "f1348"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530093"], "pair": "view-4163ea5586939665-cs-anchor-name", "id": "f1349"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530093"], "pair": "view-4163ea5586939665-cs-anchor-code", "id": "f1350"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1351"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1352"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1353"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1354"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1355"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1356"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-4163ea5586939665-cs-anchor-name", "id": "f1357"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-4163ea5586939665-cs-anchor-code", "id": "f1358"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-4163ea5586939665-en-target-name", "id": "f1359"}
+{"status": "answer", "value": "620", "unit": "people", "citations": ["530093"], "pair": "view-4163ea5586939665-en-target-code", "id": "f1360"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532193"], "pair": "view-4163ea5586939665-en-target-name", "id": "f1361"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530093", "532193"], "pair": "view-4163ea5586939665-en-target-code", "id": "f1362"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530093"], "pair": "view-4163ea5586939665-en-anchor-name", "id": "f1363"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530093"], "pair": "view-4163ea5586939665-en-anchor-code", "id": "f1364"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1365"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1366"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1367"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1368"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1369"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1370"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-4163ea5586939665-en-anchor-name", "id": "f1371"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-4163ea5586939665-en-anchor-code", "id": "f1372"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1373"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1374"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1375"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1376"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1377"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1378"}
+{"status": "answer", "value": "661", "unit": "people", "citations": ["530107"], "pair": "view-d39a91ae9a68217d-cs-target-name", "id": "f1379"}
+{"status": "answer", "value": "661", "unit": "people", "citations": ["530107"], "pair": "view-d39a91ae9a68217d-cs-target-code", "id": "f1380"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530107", "532193"], "pair": "view-d39a91ae9a68217d-cs-target-name", "id": "f1381"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530107", "532193"], "pair": "view-d39a91ae9a68217d-cs-target-code", "id": "f1382"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530107"], "pair": "view-d39a91ae9a68217d-cs-anchor-name", "id": "f1383"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530107"], "pair": "view-d39a91ae9a68217d-cs-anchor-code", "id": "f1384"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-d39a91ae9a68217d-cs-anchor-name", "id": "f1385"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-d39a91ae9a68217d-cs-anchor-code", "id": "f1386"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1387"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1388"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1389"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1390"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1391"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1392"}
+{"status": "answer", "value": "661", "unit": "people", "citations": ["530107"], "pair": "view-d39a91ae9a68217d-en-target-name", "id": "f1393"}
+{"status": "answer", "value": "661", "unit": "people", "citations": ["530107"], "pair": "view-d39a91ae9a68217d-en-target-code", "id": "f1394"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530107", "532193"], "pair": "view-d39a91ae9a68217d-en-target-name", "id": "f1395"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530107", "532193"], "pair": "view-d39a91ae9a68217d-en-target-code", "id": "f1396"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530107"], "pair": "view-d39a91ae9a68217d-en-anchor-name", "id": "f1397"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530107"], "pair": "view-d39a91ae9a68217d-en-anchor-code", "id": "f1398"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-d39a91ae9a68217d-en-anchor-name", "id": "f1399"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-d39a91ae9a68217d-en-anchor-code", "id": "f1400"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-274b02c9815cb365-cs-target-name", "id": "f1401"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-274b02c9815cb365-cs-target-code", "id": "f1402"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530158"], "pair": "view-274b02c9815cb365-cs-target-name", "id": "f1403"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530158"], "pair": "view-274b02c9815cb365-cs-target-code", "id": "f1404"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "532193"], "pair": "view-274b02c9815cb365-cs-anchor-name", "id": "f1405"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "532193"], "pair": "view-274b02c9815cb365-cs-anchor-code", "id": "f1406"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1407"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1408"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1409"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1410"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1411"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1412"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-274b02c9815cb365-cs-anchor-name", "id": "f1413"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-274b02c9815cb365-cs-anchor-code", "id": "f1414"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-274b02c9815cb365-en-target-name", "id": "f1415"}
+{"status": "answer", "value": "542", "unit": "people", "citations": ["532193"], "pair": "view-274b02c9815cb365-en-target-code", "id": "f1416"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530158"], "pair": "view-274b02c9815cb365-en-target-name", "id": "f1417"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["532193", "530158"], "pair": "view-274b02c9815cb365-en-target-code", "id": "f1418"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "532193"], "pair": "view-274b02c9815cb365-en-anchor-name", "id": "f1419"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "532193"], "pair": "view-274b02c9815cb365-en-anchor-code", "id": "f1420"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1421"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1422"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1423"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1424"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1425"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1426"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-274b02c9815cb365-en-anchor-name", "id": "f1427"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-274b02c9815cb365-en-anchor-code", "id": "f1428"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1429"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1430"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1431"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1432"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1433"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1434"}
+{"status": "answer", "value": "786", "unit": "people", "citations": ["530115"], "pair": "view-db157f41bc99364f-cs-target-name", "id": "f1435"}
+{"status": "answer", "value": "786", "unit": "people", "citations": ["530115"], "pair": "view-db157f41bc99364f-cs-target-code", "id": "f1436"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530115", "530158"], "pair": "view-db157f41bc99364f-cs-target-name", "id": "f1437"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530115", "530158"], "pair": "view-db157f41bc99364f-cs-target-code", "id": "f1438"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530115"], "pair": "view-db157f41bc99364f-cs-anchor-name", "id": "f1439"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530115"], "pair": "view-db157f41bc99364f-cs-anchor-code", "id": "f1440"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-db157f41bc99364f-cs-anchor-name", "id": "f1441"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-db157f41bc99364f-cs-anchor-code", "id": "f1442"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1443"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1444"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1445"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1446"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1447"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1448"}
+{"status": "answer", "value": "786", "unit": "people", "citations": ["530115"], "pair": "view-db157f41bc99364f-en-target-name", "id": "f1449"}
+{"status": "answer", "value": "786", "unit": "people", "citations": ["530115"], "pair": "view-db157f41bc99364f-en-target-code", "id": "f1450"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530115", "530158"], "pair": "view-db157f41bc99364f-en-target-name", "id": "f1451"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530115", "530158"], "pair": "view-db157f41bc99364f-en-target-code", "id": "f1452"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530115"], "pair": "view-db157f41bc99364f-en-anchor-name", "id": "f1453"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530115"], "pair": "view-db157f41bc99364f-en-anchor-code", "id": "f1454"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-db157f41bc99364f-en-anchor-name", "id": "f1455"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-db157f41bc99364f-en-anchor-code", "id": "f1456"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-ffa78eb4cbfebec4-cs-target-name", "id": "f1457"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-ffa78eb4cbfebec4-cs-target-code", "id": "f1458"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530174"], "pair": "view-ffa78eb4cbfebec4-cs-target-name", "id": "f1459"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530174"], "pair": "view-ffa78eb4cbfebec4-cs-target-code", "id": "f1460"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530158"], "pair": "view-ffa78eb4cbfebec4-cs-anchor-name", "id": "f1461"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530158"], "pair": "view-ffa78eb4cbfebec4-cs-anchor-code", "id": "f1462"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1463"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1464"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1465"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1466"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1467"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1468"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-ffa78eb4cbfebec4-cs-anchor-name", "id": "f1469"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-ffa78eb4cbfebec4-cs-anchor-code", "id": "f1470"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-ffa78eb4cbfebec4-en-target-name", "id": "f1471"}
+{"status": "answer", "value": "382", "unit": "people", "citations": ["530158"], "pair": "view-ffa78eb4cbfebec4-en-target-code", "id": "f1472"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530174"], "pair": "view-ffa78eb4cbfebec4-en-target-name", "id": "f1473"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530158", "530174"], "pair": "view-ffa78eb4cbfebec4-en-target-code", "id": "f1474"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530158"], "pair": "view-ffa78eb4cbfebec4-en-anchor-name", "id": "f1475"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530158"], "pair": "view-ffa78eb4cbfebec4-en-anchor-code", "id": "f1476"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1477"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1478"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1479"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1480"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1481"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1482"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-ffa78eb4cbfebec4-en-anchor-name", "id": "f1483"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-ffa78eb4cbfebec4-en-anchor-code", "id": "f1484"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1485"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1486"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1487"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1488"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1489"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1490"}
+{"status": "answer", "value": "885", "unit": "people", "citations": ["530166"], "pair": "view-91c107c5e508835f-cs-target-name", "id": "f1491"}
+{"status": "answer", "value": "885", "unit": "people", "citations": ["530166"], "pair": "view-91c107c5e508835f-cs-target-code", "id": "f1492"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530166", "530174"], "pair": "view-91c107c5e508835f-cs-target-name", "id": "f1493"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530166", "530174"], "pair": "view-91c107c5e508835f-cs-target-code", "id": "f1494"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530166"], "pair": "view-91c107c5e508835f-cs-anchor-name", "id": "f1495"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530166"], "pair": "view-91c107c5e508835f-cs-anchor-code", "id": "f1496"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-91c107c5e508835f-cs-anchor-name", "id": "f1497"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-91c107c5e508835f-cs-anchor-code", "id": "f1498"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1499"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1500"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1501"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1502"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1503"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "f1504"}
+{"status": "answer", "value": "885", "unit": "people", "citations": ["530166"], "pair": "view-91c107c5e508835f-en-target-name", "id": "f1505"}
+{"status": "answer", "value": "885", "unit": "people", "citations": ["530166"], "pair": "view-91c107c5e508835f-en-target-code", "id": "f1506"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530166", "530174"], "pair": "view-91c107c5e508835f-en-target-name", "id": "f1507"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530166", "530174"], "pair": "view-91c107c5e508835f-en-target-code", "id": "f1508"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530166"], "pair": "view-91c107c5e508835f-en-anchor-name", "id": "f1509"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["530174", "530166"], "pair": "view-91c107c5e508835f-en-anchor-code", "id": "f1510"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-91c107c5e508835f-en-anchor-name", "id": "f1511"}
+{"status": "answer", "value": "240", "unit": "people", "citations": ["530174"], "pair": "view-91c107c5e508835f-en-anchor-code", "id": "f1512"}

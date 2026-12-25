@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="$lang" data-practice="$practice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_hash'; style-src 'sha256-$style_hash'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>$title · Veritas</title>
+<style>$style</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30">
+    <rect width="30" height="30" rx="8" fill="#006657"/>
+    <path d="M7 8h7m-7 6h4m-4 6h3M14 17l3 3 6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg> Veritas <span>Table Bench</span></div>
+  <div class="toggle" role="group" aria-label="Language · Jazyk">
+    <button lang="cs" id="cs" aria-label="Česky">CS</button><button lang="en" id="en" aria-label="English">EN</button>
+  </div>
+</header>
+<main>
+  <noscript>Pro tento offline formulář povol JavaScript. Enable JavaScript to use this offline form.</noscript>
+  <section class="intro">
+    <div><p class="eyebrow" data-t="kicker"></p><h1 data-t="title">$title</h1></div>
+    <div class="progress"><div><strong id="count"></strong> <span id="concerns"></span></div>
+      <progress id="progress"></progress></div>
+  </section>
+  <p id="practice" hidden data-t="practice"></p>
+  <details id="help"><summary data-t="guide"></summary>
+    <ol><li data-t="rule1"></li><li data-t="rule2"></li><li data-t="rule3"></li><li data-t="rule4"></li></ol>
+    <p data-t="warning"></p>
+    <p><b data-t="packet"></b> <code id="digest"></code></p>
+    <p id="credit" hidden></p>
+  </details>
+  <div class="controls">
+    <button id="prev" data-t="previous"></button>
+    <label class="goto"><span data-t="item"></span><select id="jump"></select></label>
+    <button id="next" data-t="next"></button>
+    <button id="pending" data-t="pending"></button>
+  </div>
+  <article class="question" aria-labelledby="text">
+    <div class="meta"><span id="locale"></span> <bdi id="doc"></bdi><span id="state"></span></div>
+    <h2 tabindex="-1" id="text" dir="auto"></h2>
+  </article>
+  <div class="columns">
+    <section class="sheet">
+      <h2 data-t="decision"></h2>
+      <label><span data-t="choice"></span>
+        <select id="decision" autocomplete="off">
+          <option value="" data-t="choose"></option>
+          <option value="answer" data-t="answer"></option>
+          <option value="unknown" data-t="unknown"></option>
+          <option value="conflict" data-t="conflict"></option>
+          <option value="unclear" data-t="unclear"></option>
+          <option value="translation" data-t="translation"></option>
+          <option value="source" data-t="source"></option>
+        </select>
+      </label>
+      <div id="terms">
+        <p data-t="copy"></p>
+        <div class="pair">
+          <label><span data-t="code"></span><input id="code" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label><span data-t="label"></span><input id="label" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        </div>
+      </div>
+      <p class="hint" id="hint"></p>
+      <div class="actions"><button id="save" class="primary" data-t="record"></button>
+        <button id="discard" data-t="undo"></button></div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section class="table">
+      <h2 data-t="evidence"></h2>
+      <p data-t="rowsHelp"></p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="doc">
+        <table>
+          <thead><tr><th scope="col" data-t="cite"></th><th scope="col" data-t="code"></th>
+            <th scope="col" data-t="label"></th><th scope="col" data-t="value"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <section class="files">
+    <h2 data-t="files"></h2>
+    <p data-t="local"></p>
+    <div class="actions">
+      <button id="download" class="primary"></button>
+      <button id="resume" data-t="resume"></button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="show" data-t="show"></button>
+    </div>
+    <p role="status" id="notice"></p>
+    <label id="fallback" hidden><span data-t="manual"></span>
+      <textarea id="json" readonly rows="4" spellcheck="false"></textarea>
+    </label>
+  </section>
+</main>
+<script id="data" type="application/json">$data</script>
+<script>$script</script>
+</body>
+</html>

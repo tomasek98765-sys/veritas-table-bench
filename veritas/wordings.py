@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import __version__
+from . import STUDY_VERSION
 from .data import key
 from .languages import _differences
 from .protocol import Study, encoded
@@ -64,7 +64,7 @@ def _measure(group: dict, run: Submission, verdicts: dict) -> tuple[dict, Counte
 
 def analyze(study: Study, runs: list[Submission], cases: list[dict], index: dict) -> dict:
     """Use exact per-case verdicts. Invalid attempts fail and cannot demonstrate consistency."""
-    result = {"schema": "veritas-wordings-v1", "version": __version__,
+    result = {"schema": "veritas-wordings-v1", "version": STUDY_VERSION,
               "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
               "total": len(study.packet.records), **index, "runs": []}
     verdicts = defaultdict(dict)

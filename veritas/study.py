@@ -6,7 +6,7 @@ import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__
+from . import STUDY_VERSION
 from .baselines import predict
 from .protocol import Requests, Study, check_separation, encoded, suites, unpack
 from .study_files import inspect_workspace, split
@@ -104,7 +104,7 @@ def example_system(method: str) -> dict:
     return {"kind": "rule", "provider": "Veritas", "model": "ID only" if method == "id" else "ID and label",
             "interface": "local text lookup", "date": datetime.now(timezone.utc).date().isoformat(),
             "exposure": "public", "parameters": {"method": method}, "conditions": CONDITIONS,
-            "revision": __version__}
+            "revision": STUDY_VERSION}
 
 
 def example(packet: Requests, method: str) -> Submission:

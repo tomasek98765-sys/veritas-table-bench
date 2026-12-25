@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veritas · Olešná</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#075a50"/>
+<path d="M8 11h20M8 18h20M8 25h11" stroke="#90d5bf" stroke-width="2.3" stroke-linecap="round"/>
+<path d="m18 23 5 5 8-11" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Veritas<span>Table Bench</span></div>
+<div class="toggle" role="group" data-label="ui">
+<button id="cs" lang="cs" aria-label="České rozhraní">CS</button><button id="en" lang="en" aria-label="English interface">EN</button>
+</div></div></header>
+<noscript><p class="wrap">K zobrazení otázek povol JavaScript. Enable JavaScript to inspect the cases.</p></noscript>
+<main id="app" class="wrap" hidden>
+<section class="intro">
+  <div><p class="eyebrow">Names-240 <span aria-hidden="true"> / </span> <span data-t="kicker"></span></p>
+  <h1 data-t="title"></h1><p class="dek" data-t="intro"></p></div>
+  <div class="numbers"><strong>240</strong><span data-t="questions"></span><b>CS + EN</b></div>
+</section>
+<nav id="presets" data-label="presets">
+  <button id="collision" data-t="collision"></button>
+  <button id="before" data-t="before"></button>
+  <button id="after" data-t="after"></button>
+  <button id="diff"></button>
+</nav>
+<section class="sheet" aria-labelledby="question">
+  <div class="picker">
+    <div class="step"><button id="prev" data-label="prev">←</button><span id="counter"></span>
+      <button id="next" data-label="next">→</button></div>
+    <div class="scope"><label for="view" data-t="show"></label><select id="view"></select></div>
+    <div class="scope"><label for="language" data-t="language"></label><select id="language"></select></div>
+  </div>
+  <div id="work">
+    <div class="prompt">
+      <div class="mini"><span id="context"></span><span id="tag"></span></div>
+      <h2 id="question"></h2>
+      <details id="parallel" hidden><summary data-t="parallel"></summary>
+        <p id="translation"></p><small data-t="wording"></small></details>
+      <p class="rule" data-t="rule"></p>
+    </div>
+    <div class="source">
+      <table id="table">
+        <caption><span data-t="caption"></span> <span>· 1. 1. 2025</span></caption>
+        <thead><tr><th scope="col" data-t="label"></th><th scope="col" data-t="code"></th>
+          <th scope="col" data-t="residents"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="legend"></p>
+    </div>
+    <div class="controls">
+      <div class="choices" role="group" data-label="choice">
+        <button id="answer" data-t="answer"></button>
+        <button id="conflict" data-t="conflict"></button>
+        <button id="unknown" data-t="unknown"></button>
+      </div>
+      <button id="skip" class="link" data-t="skip"></button>
+      <div id="message" aria-live="polite" aria-atomic="true"></div>
+      <div id="pairInfo"><button id="pair"></button><span id="pairNote"></span></div>
+    </div>
+  </div>
+  <section id="reveal" hidden>
+    <div class="line"><h2 data-t="answers"></h2><button class="link" id="hide" data-t="hide"></button></div>
+    <div id="outcomes"></div>
+    <p id="note"></p>
+    <details id="raw"><summary data-t="raw"></summary><div id="transcripts"></div></details>
+    <details id="original"><summary data-t="original"></summary>
+      <p id="reference"></p><pre id="input"></pre><p id="hash"></p></details>
+  </section>
+  <details id="jump">
+    <summary data-t="jump"></summary>
+    <div class="jump"><label><span data-t="target"></span><select id="town"></select></label>
+      <label><span data-t="tableView"></span><select id="variant"></select></label>
+      <label><span data-t="selector"></span><select id="identity"></select></label></div>
+  </details>
+</section>
+<section class="report">
+  <div class="section-head"><p class="eyebrow" data-t="evidence"></p><h2 data-t="findings"></h2></div>
+  <div class="findings">
+    <article><h3 data-t="primary"></h3><div id="matchCounts"></div><p data-t="primaryNote"></p></article>
+    <article><h3 data-t="size"></h3><div id="sizeCounts"></div><p data-t="sizeNote"></p>
+      <button id="compare" class="link" data-t="compare"></button></article>
+  </div>
+  <h3 data-t="all"></h3>
+  <div class="results" id="results"></div>
+  <p id="overlap"></p><p data-t="limits"></p>
+  <details id="method"><summary data-t="method"></summary><p data-t="training"></p><p data-t="conditions"></p>
+    <p data-t="scope"></p><p class="mono" id="digest"></p></details>
+</section>
+<section class="download">
+  <h2 data-t="try"></h2><p data-t="outside"></p>
+  <div class="files"><a class="action" download="Names-240.zip" href="data:application/zip;base64,@@ZIP@@" data-t="reader"></a>
+    <button id="saveCredit" data-t="saveCredit"></button></div>
+  <details id="reproduce"><summary data-t="reproduce"></summary>
+    <p data-t="review"></p><pre>python -BS -m tools.review_run --task names-240 --submission runs/my-reader --out runs/names-review --html --evidence</pre>
+    <p data-t="check"></p><pre>python -BS -m experiments.names.verify --out runs/names-check</pre>
+    <p>requests.jsonl · SHA-256</p><pre>@@REQUESTS@@</pre>
+  </details>
+  <details id="credit"><summary data-t="source"></summary>
+    <p><span data-t="pages"></span> @@SOURCES@@ · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+    <pre id="notice">@@CREDIT@@</pre>
+  </details>
+</section>
+<footer>Veritas Table Bench <span>Names-240 · ČSÚ 2025</span></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@SCRIPTS@@</script>
+</body></html>

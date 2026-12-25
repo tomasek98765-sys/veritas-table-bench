@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veritas · Beroun</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#075a50"/>
+<path d="M8 11h20M8 18h20M8 25h11" stroke="#90d5bf" stroke-width="2.3" stroke-linecap="round"/>
+<path d="m18 23 5 5 8-11" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Veritas<span>Table Bench</span></div>
+<div class="toggle" role="group" data-label="ui">
+<button id="cs" lang="cs" aria-label="České rozhraní">CS</button><button id="en" lang="en" aria-label="English interface">EN</button>
+</div></div></header>
+<noscript><p class="wrap">K prohlížení odpovědí povol JavaScript. Enable JavaScript to inspect the replies.</p></noscript>
+<main class="wrap" id="app" hidden>
+<nav class="switch" data-label="tabs"><button id="move" data-t="move"></button><button id="cells" data-t="cells"></button></nav>
+<section id="lead" class="hero">
+<div><p class="over">PLACEMENT-768</p><h1 data-t="title"></h1><p data-t="intro"></p></div>
+<div class="overview">
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="legend" id="overlap"></div>
+<button id="compare" aria-controls="comparison" data-t="compare"></button></div>
+</section>
+<section id="practice" class="practice" hidden>
+<div><p class="over" data-t="exercise"></p><h1 data-t="teach"></h1>
+<p data-t="teachAsk"></p><p class="hint" data-t="teachHint"></p></div>
+<div class="training"><div id="choose"></div>
+<div id="feedback" aria-live="polite"></div></div>
+</section>
+<section class="explorer" aria-labelledby="studyTitle">
+<div class="topline"><div><p class="over" id="setHead"></p><h2 id="studyTitle"></h2></div>
+<button class="subtle" id="worked"></button></div>
+<div id="comparison" hidden>
+<div class="picker">
+<label><span data-t="group"></span><select id="group"></select></label>
+<div class="pick"><button id="back" data-label="back">‹</button>
+<strong id="counter" aria-live="polite"></strong><button id="forth" data-label="forth">›</button></div>
+<button id="inspect" data-t="inspect"></button>
+</div>
+<p class="q" id="single"></p>
+</div>
+<div id="filters"><div class="controls">
+<label><span data-t="reader"></span><select id="reader"></select></label>
+<label><span data-t="language"></span><select id="language"></select></label>
+<label><span data-t="type"></span><select id="type"></select></label>
+<label><span id="kind"></span><select id="treatment"></select></label>
+</div>
+<div class="band" id="strip" aria-live="polite" aria-atomic="true"></div>
+<div class="picker">
+<div class="pick"><button id="prev" data-label="prev">‹</button><select id="cell" data-label="cell"></select><button id="next" data-label="next">›</button></div>
+<button id="go"></button>
+</div></div>
+<p class="muted" id="position" aria-live="polite"></p>
+<div id="cases"></div>
+<div class="source" id="table"></div>
+<details id="raw"><summary data-t="raw"></summary><div id="log"></div></details>
+<details id="prompts"><summary data-t="prompts"></summary>
+<p data-t="promptHint" class="muted"></p><div id="messages"></div></details>
+</section>
+<section class="results">
+<p class="over" data-t="results"></p><h2 id="summaryTitle"></h2>
+<p id="narrative"></p><div id="breakdown"></div><p class="muted" id="limits"></p>
+</section>
+<details id="about">
+<summary data-t="method"></summary>
+<p data-t="methodBody"></p><p data-t="models"></p>
+<div id="hashes"></div>
+</details>
+<details id="credit"><summary data-t="credit"></summary>
+<p data-t="license"></p>
+<p class="links"><a href="https://csu.gov.cz/docs/107508/3e00574b-cd53-1cad-359c-b74df951754d/1300722403.pdf?version=1.0#page=3" referrerpolicy="no-referrer">ČSÚ 2024</a>
+<a href="https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0#page=3" referrerpolicy="no-referrer">ČSÚ 2025</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<pre>@@CREDIT@@</pre></details>
+<footer>Veritas Table Bench <span data-t="footer"></span></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@SCRIPTS@@</script>
+</body></html>

@@ -1,19 +1,36 @@
 # Veritas Table Bench
 
-[Česky](README.cs.md) · [Walkthrough](docs/walkthrough.md) · [Scoring](docs/scoring.md) · [Run your model](docs/submissions.md) · [Contribute](CONTRIBUTING.md)
+[Česky](README.cs.md) · [Run your model](docs/submissions.md) · [Scoring](docs/scoring.md) · [Contribute](CONTRIBUTING.md)
 
-**Does the cited row answer the question?** Test whether a table reader follows corrections, flags conflicts and recognizes missing data. Veritas checks the decision, number, unit and exact row citations. The browser demo and Python evaluator run offline.
+**Does the cited row answer the question?** Veritas checks the decision, value, unit and exact source rows. It tests corrections, conflicting selectors and missing data in English and Czech.
 
-**0.3.0** · **[Download the full ZIP · 5.7 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/veritas_table_bench-0.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/SHA256SUMS)
+**0.4.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/veritas_table_bench-0.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/SHA256SUMS)
 
-Extract **Veritas-0.3.0.zip** and open **index.html** for six reports and five reader tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
+Extract **Veritas-0.4.0.zip** and open **index.html**. Start with the two districts below, then try the six examples or download one of twelve tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
+
+**For existing users** · [Version 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) is still available. The study engine stays at 0.3.0 so the original plans and reports remain reproducible.
+
+[Open the Districts-576 example](docs/demo/Districts-576.html) · [Get started](docs/research.md) · [Check a saved batch](docs/batch-responses.md)
+
+![Both readers returned the correct age of 43.2 for Sokolov but cited Cheb. The published ages are identical.](docs/demo/overview.png)
+
+On 192 lookups in real [Czech Statistical Office data](experiments/districts/CREDIT.txt), two small locally trained models gave **40** and **20** correct measurements with incorrect citations. A value-and-unit check missed all of these. [See the first replies and reproduce the result](experiments/districts/README.md).
 
 ## Try it
 
+On GitHub, choose **Download raw file** on an HTML page and open the saved file in your browser. The pages run offline and contain the answer keys.
+
 | What you have | Where to start |
 | --- | --- |
-| Full ZIP for **0.3.0** | Extract everything and open **index.html**. Check the full table behind the example, then choose a report or a task ZIP. |
-| Standalone HTML | Open the downloaded page locally. Select **EN** and **At least one unsupported number**. |
+| [Districts-576](docs/demo/Districts-576.html) | Switch years, remove the exclusion or check your own reply against a table of 50 Czech districts. |
+| [Missing rows and word order](docs/demo/Filters.html) | The same 54 English questions with a missing name give Window **45 passes with the name first and 1 with the code first**. [Check both replies or test a CSV](docs/filters.md). |
+| [How scoring changes the result](docs/criteria.md) | GRU passed 31 more Districts cases. A check ignoring citations entirely would accept three more Window replies. Inspect all eight archived comparisons. |
+| [Shared errors](docs/demo/Agreement.html) | Inspect the **18 out of 157** matching, row-supported numbers that both models got wrong on Districts. [Run the same check](docs/agreement.md) on two submissions. |
+| [Signal-48](docs/demo/Signal-48.html) | Compare the first replies to 24 pairs of instrument questions. [Study and limitations](experiments/signal48/README.md) |
+| [Same score, different errors](docs/demo/Beroun.html) | Find the [28 disagreements](experiments/placement/README.md) or inspect the [Chrustenice citation](experiments/cells/README.md). |
+| [Five places called Olešná](docs/demo/Names.html) | Which row would you cite? Compare the [first replies and controls](experiments/names/README.md) on 240 questions. |
+| Full offline ZIP | Open **index.html** for English or **index.cs.html** for Czech. The **explore/reader-tasks/** folder contains the twelve task packets without answer keys. |
+| Verify the results | Run `python -BS -m tools.recheck` from the source root. [Rebuild the evidence](docs/research.md#verify-a-trusted-extraction) for 9,636 neural replies and 4,848 separate rule checks without a model service. |
 | Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for the full offline folder. |
 | Your own table | Open **START.html** or **Veritas.html** and choose **Build from CSV → Try an example**. [CSV and Excel guide](docs/usage.md#custom-tables) |
 
@@ -24,6 +41,10 @@ python -BS -m tools.portable --include-files --out runs/demo
 Open **runs/demo/index.html**. Use Python 3.10 or later in the project root and a new output directory. No account, model service or extra packages are needed.
 
 [Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally) · [MIT license](LICENSE)
+
+[Check the key independently](docs/key-review.md) · [Register a new test](docs/fresh-study.md) · [Give one planned assignment to a reader](docs/assignments.md) · [Check settings](docs/operator.md) · [Walkthrough](docs/walkthrough.md)
+
+The [proposed Qwen3 and SmolLM3 comparison](experiments/gguf/README.md) has no model results yet.
 
 ## A real citation to a cancelled request
 
@@ -41,6 +62,8 @@ python -IBS tools/audit_study.py --case 0035
 ~~~
 
 This [standalone check](docs/audit.md) recomputes both studies from the [tables](examples/study/evidence/tables.csv), [questions](examples/study/evidence/queries.csv) and first replies. It prints the twelve source rows and all six phrasings of the example.
+
+**What did a check of the answer miss?** In the Czech statistics pilot BernoulliNB flagged a conflict but cited the wrong district in two age questions. [Inspect the rows and repeat the citation audit](docs/citations.md) for four studies. To create a standalone review from this checkout run `python -BS -m tools.portable --include-files --out runs/demo`, then `python -BS -m tools.citation_review . --packets runs/demo/reader-tasks --out runs/citations.html`.
 
 ## What changes when the wording changes?
 

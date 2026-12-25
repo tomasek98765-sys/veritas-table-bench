@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import __version__
+from . import STUDY_VERSION
 from .protocol import PROTOCOL, Study, digest, encoded
 from .scoring import _decimal, evaluate
 from .study_plan import exposure_notes, check_exposure
@@ -102,7 +102,7 @@ def score(study: Study, runs: list[Submission]) -> tuple[dict, list[dict]]:
     if not runs or any(run.requests_sha256 != study.packet.sha256 for run in runs):
         raise ValueError("expected complete runs for the same requests")
     check_conditions([run.system for run in runs])
-    summary = {"schema": "veritas-study-results-v1", "version": __version__,
+    summary = {"schema": "veritas-study-results-v1", "version": STUDY_VERSION,
                "protocol": PROTOCOL, "requests_sha256": study.packet.sha256,
                "references_sha256": study.references_sha256,
                "runs": [], "changes": []}

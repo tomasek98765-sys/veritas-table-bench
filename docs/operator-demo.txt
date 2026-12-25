@@ -1,0 +1,34 @@
+Veritas Table Bench 0.3.0    /    Reader demo    /    Ukázka pro čtečku
+
+ENGLISH
+Extract the entire folder. Open a terminal there. Use Python 3.10 or newer.
+
+python -BS -m tools.assignment_demo
+
+The exercise uses 80 public questions in Czech and English. A local rule
+checks the requested code and name. It records seven replies, checks saved
+progress and resumes the remaining 73. No API calls, credentials, installation
+or network access are needed. "80 recorded" counts attempts. Only the separate
+evaluator can check correctness.
+
+Find the two files in practice-run/collection/submission. Keep the other
+files private. This practice run is for learning the format. Do not submit
+it as independent evidence. Choose a new folder with --work another-run
+if you want to rehearse again.
+
+ČESKY
+Rozbal celou složku. Otevři v ní terminál. Potřebuješ Python 3.10 nebo novější.
+
+python -BS -m tools.assignment_demo --cs
+
+Místní pravidlo přečte kód a název u 80 veřejných otázek v češtině
+a angličtině. Uloží sedm odpovědí, zkontroluje stav a dokončí zbývajících 73.
+Nepotřebuje instalaci balíčků, přihlášení, síť ani volání API.
+Uložených 80 pokusů je počet odpovědí. Správnost ověří až samostatný hodnotitel.
+
+Oba výstupní soubory jsou v practice-run/collection/submission. Ostatní
+soubory ponech soukromé. Ukázka slouží k vyzkoušení formátu. Nepřihlašuj
+ji jako nezávislé měření. Při opakování použij --work dalsi-zkouska.
+
+Source and license / Zdroj a licence    DATA.txt, LICENSE
+Operator guide / Návod pro obsluhu      README.md, README.cs.md

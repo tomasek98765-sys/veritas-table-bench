@@ -7,11 +7,21 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
 ## Contribute a measured result
 
+For a new study, [screen all twelve tasks before collection](docs/fresh-study.md) or follow the [Czech walkthrough](docs/fresh-study.cs.md). For a planned comparison, use the [assignment walkthrough](docs/assignments.md) and [operator guide](docs/operator.md) to check the task and one system definition before collection. The [Czech instructions](docs/assignments.cs.md) run the same example. Share the data-only assignment separately from trusted code. The practice ZIP is a local exercise.
+
+A [review sheet without the key](docs/key-review.md) ([česky](docs/key-review.cs.md)) lets another person check the active terms and supporting rows before collection. Retain the private review file and any identifying information outside the contribution. Describe unresolved items and exposure honestly. Include the review digest only where permitted.
+
+For a Responses batch, [prepare requests or check existing files offline](docs/batch-responses.md). Retain the preparation digest if you used the exporter. Save the input check and import digests separately and run **tools.batch_responses verify** against your private originals before sharing the two submission files. Disclose service failures and keep provider records private.
+
 Try the [single-turn submission guide](docs/submissions.md) or [connect a Python function](docs/python-reader.md) with the offline example first. For an actual run, preserve the first reply to every request, including malformed text and failures. Record the exact model revision and known settings, how the inputs reached it and any prior exposure. Score public replications separately from the [first test of the frozen classifiers](docs/study.md).
 
 Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
 
-Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate a trusted packet and write a receipt. Choose **public-500**, **depots-864**, **wordings-5184**, [**tables-576**](docs/tables.md#verify-it-locally) or [**territories-80**](docs/territories.md#review-a-new-submission). Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
+Use the [one-command reviewer](docs/submissions.md#recompute-a-contribution) to recreate a trusted packet and write a receipt. Choose **public-500**, **depots-864**, **wordings-5184**, [**tables-576**](docs/tables.md#verify-it-locally), [**territories-80**](docs/territories.md#review-a-new-submission), [**signal-48**](experiments/signal48/README.md), [**districts-576**](experiments/districts/README.md), [**filters-756** or **order-1512**](docs/filters.md). Include the [municipality credit](experiments/filters/CREDIT.txt) with either of those last two reader packets. Their matched-pair reports are generated automatically. For [**beroun-576**](experiments/cells/README.md) and [**placement-768**](experiments/placement/README.md), include the [Beroun credit](experiments/cells/CREDIT.txt). Placement groups four forms of each direct question. For [**names-240**](experiments/names/README.md), include the [Names credit](experiments/names/CREDIT.txt). The reviewer checks both the label change and the two-table comparison. Add [**--evidence**](docs/submissions.md#check-the-cited-rows) for a breakdown of correct measurements with incorrect sources. Run it from your trusted checkout with the two incoming files stored separately. Keep data-only and code changes in separate pull requests. A flag for identical response bytes can indicate a successful replication.
+
+For two comparable runs, [check how the citation rule affects their difference](docs/criteria.md) ([česky](docs/criteria.cs.md)). Keep the official exact grades and the exploratory counts separate.
+
+To see which failures a judge ignoring citations would accept, add **--fail-on-citation-gap**. The report distinguishes valid replies naming the wrong rows from otherwise correct replies rejected for the citation field alone. [Reproduce the 42 missed errors on Order-1512](docs/filters.md#what-does-an-answer-only-check-miss).
 
 To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
 
@@ -23,9 +33,11 @@ To inspect a contribution in a browser, add **--html** when regenerating the rep
 
 ## Run the checks
 
+The [research collection guide](docs/research.md#build-from-source) explains how to regenerate the five standalone demos, check the research tests and assemble the single ZIP. Keep the frozen studies and the original wheel intact.
+
 From the repository root, use Python 3.10 or later. The core tests need only
-the standard library. Tests for optional PDF or Excel imports skip when their
-reader is missing.
+the standard library. Discovery includes the research tests. Tests for optional
+PDF and Excel readers, NumPy or Node skip when their dependency is absent.
 
 ```sh
 python -m unittest discover -v
@@ -76,9 +88,9 @@ For an optional layout and download test, install Playwright in a separate devel
 
 The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
-From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. Everything runs locally in a temporary copy of the commit. The builder checks every non-hidden project file in a Python source distribution against the Git snapshot, then uses that archive to build the wheel. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
+In a clean Git checkout, place the [two 0.3.0 inputs](docs/collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**, then run **python -B -m tools.public_release --baseline ../frozen --out runs/dist**. Use an environment with pip, setuptools 77.0.3 or newer and wheel installed. The builder checks every non-hidden project file in the Python source distribution against the Git snapshot. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
 
-The builder recomputes the four studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with a bilingual index, six offline reports and five reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
+The builder regenerates the core dashboard and verifies the study collection from recorded outputs. It stages the full bilingual ZIP, a standalone dashboard, a Python wheel and SHA-256 checksums. The standalone dashboard carries the five original tasks. The ZIP carries all twelve. See the [rebuild guide](docs/research.md#build-from-source) for the version boundaries. To compare builds, use the same Python, compression and build tool versions.
 
 The builder runs **python -IBS tools/verify_release.py** before making the output directory available. To [verify the files again](docs/downloads.md) after copying them, run **python -IBS tools/verify_release.py runs/dist** from a trusted checkout. Record the manifest digest separately before distribution.
 

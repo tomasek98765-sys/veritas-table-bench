@@ -7,7 +7,7 @@ from importlib.resources import files
 import json
 from pathlib import Path
 
-from . import __version__
+from . import STUDY_VERSION
 from .protocol import (PROTOCOL, Study, check_separation, digest, encoded, object_from,
                        overlap_identity, overlap_text, read_file, row_and_query_identities, suites)
 from .submission import Submission, check_conditions, validate_system
@@ -194,7 +194,7 @@ def create(study: Study, systems: list[dict], development: list[str], required: 
     if readers[0]["exposure"] == "unseen":
         checked.add(_screen_public(study))
     plan = {
-        "schema": SCHEMA, "version": __version__, "protocol": PROTOCOL,
+        "schema": SCHEMA, "version": STUDY_VERSION, "protocol": PROTOCOL,
         "primary": "exact_on_all_requests", "baseline": 1,
         "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
         "questions": len(study.packet.records), "checked_development_sha256": sorted(checked),

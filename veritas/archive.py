@@ -25,6 +25,7 @@ REPORT_VERSIONS = (
     "0.2.0",
     *(f"0.3.0.dev{number}" for number in range(1, 18)),
     *(f"0.3.0rc{number}" for number in range(1, 8)),
+    "0.3.0",
     __version__,
 )
 

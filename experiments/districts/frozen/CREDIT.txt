@@ -1,0 +1,28 @@
+Districts • Data credit / Zdroj dat
+
+Czech Statistical Office (Český statistický úřad, ČSÚ)
+Population of Municipalities / Počet obyvatel v obcích, editions 130072-24
+and 130072-25. Table 1, PDF page 2, Average age / Total, on 1 January.
+2024 • version 1.0, published 17 May 2024
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-9vln2prayv
+https://csu.gov.cz/docs/107508/5a525c55-b2fb-c915-3305-ec5a23a32e90/1300722401.pdf?version=1.0#page=2
+2025 • version 1.1, published 16 May 2025, corrected edition 6 June 2025
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-rlm0s92pwn
+https://csu.gov.cz/docs/107508/7697943c-dedb-c8a1-4446-2864def14a14/1300722501.pdf?version=1.1#page=2
+
+Adapted data / Upravená data • CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu
+
+Veritas selected the 50 districts on page 2, retained the names, codes and
+published precision, replaced decimal commas with points and supplied the
+unit “years”. The questions and test conditions are our own. ČSÚ supplied
+the underlying statistics and has no role in the experiment. Keep this
+credit with copies and derivatives. Do not append the credit to prompts.
+
+Veritas převzal kódy a názvy všech 50 okresů na straně 2 a celkový průměrný
+věk k 1. lednu obou let. Zachoval přesnost na jednu desetinu, změnil
+desetinnou čárku na tečku a doplnil jednotku „years“ (roky). Otázky a
+podmínky testu vytvořil Veritas. ČSÚ dodal původní statistiky, na pokusu
+se nepodílel. Při šíření zachovej tento zdroj a popis úprav. Text atribuce
+nepřipojuj k otázkám.

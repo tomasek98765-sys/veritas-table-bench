@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import __version__
+from . import STUDY_VERSION
 from .batches import is_link
 from .cli import _new_output
 from .protocol import MAX_BYTES, PROTOCOL, Requests, digest, encoded, object_from, read_file
@@ -90,7 +90,7 @@ class _Session:
         self.system = object_from(encoded(system).decode(), "system")
         self.tasks = self.packet.records
         self.description = encoded({"schema": "veritas-reader-v1", "protocol": PROTOCOL,
-                                    "version": __version__, "system": self.system,
+                                    "version": STUDY_VERSION, "system": self.system,
                                     "requests_sha256": self.packet.sha256, "count": len(self.tasks)}) + b"\n"
         prospective = Submission(self.system, self.packet.sha256, dict.fromkeys(r["id"] for r in self.tasks))
         if len(self.description) > 16384 or len(encoded(prospective.manifest(b""))) + 1 > 16384:

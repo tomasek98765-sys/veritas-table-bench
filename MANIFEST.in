@@ -2,10 +2,33 @@ include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md DEVELOPM
 include OPEN-ME.txt requirements-models.txt
 recursive-include veritas/assets *.css *.html *.js
 recursive-include docs *.md *.txt *.png *.svg
+include docs/demo/Districts-576.html docs/demo/Signal-48.html docs/demo/Agreement.html docs/demo/Filters.html
+include docs/demo/Beroun.html docs/demo/Names.html
 recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv *.md *.sha256
 recursive-include tests *.py *.cjs
-recursive-include tools *.py *.css
+recursive-include tools *.py *.css *.html *.js
 recursive-include benchmark *.csv *.pdf *.jsonl *.md
 recursive-include challenge *.csv *.jsonl *.md SHA256SUMS
 recursive-include stress *.csv *.jsonl *.md
 recursive-include reference *.csv *.jsonl *.md
+include experiments/__init__.py experiments/criteria.py experiments/criteria_plot.py
+include experiments/signal48/*.py experiments/signal48/*.md experiments/signal48/draw-seed.txt
+include experiments/signal48/page.css
+include experiments/signal48/weights/*.npz experiments/signal48/weights/training.json
+recursive-include experiments/signal48/frozen *.json *.jsonl *.csv *.zip *.md seed.txt
+recursive-include experiments/signal48/original *.json *.jsonl
+recursive-include experiments/signal48/results *.json *.jsonl *.md
+recursive-include experiments/agreement *.py *.md *.json *.css
+recursive-include experiments/omission *.py *.md *.json *.jsonl *.zip CREDIT.txt
+recursive-include experiments/filters *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+recursive-include experiments/order *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+recursive-include experiments/cells *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+recursive-include experiments/names *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+recursive-include experiments/placement *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+include experiments/gguf/*.py experiments/gguf/*.md
+include experiments/gguf/planned/*.md experiments/gguf/planned/*.json
+include experiments/districts/*.py experiments/districts/*.md experiments/districts/*.js experiments/districts/*.cjs
+include experiments/districts/*.css experiments/districts/*.html experiments/districts/CREDIT.txt experiments/districts/ages.csv
+recursive-include experiments/districts/frozen *.json *.jsonl *.md *.csv *.zip CREDIT.txt
+recursive-include experiments/districts/original *.json *.jsonl
+recursive-include experiments/districts/results *.json *.jsonl *.md

@@ -1,0 +1,32 @@
+Filters • Data credit / Zdroj dat
+
+Czech Statistical Office (Český statistický úřad, ČSÚ)
+Population of Municipalities, 1 January 2025 / Počet obyvatel v obcích k 1. 1. 2025
+Product 130072-25, table 3, version 1.0, PDF page 1, district CZ0201
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-rlm0s92pwn
+https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0#page=1
+
+Cross-check / Křížová kontrola
+ČSÚ, Počet obyvatel v obcích Středočeského kraje k 1. 1. 2025
+Regional table, version 1.0, PDF page 1, district Benešov
+https://csu.gov.cz/docs/107847/96920a0d-b169-ad96-d665-3bbdc2c0dc59/obyv_obce_25.pdf?version=1.0#page=1
+
+Adapted data / Upravená data • CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu
+
+We took all 55 municipalities from Benešov through Miřetice on that page.
+We retained the six-digit municipality code, name and total population.
+We used plain integers, added the unit “people” and created filtered views
+by omitting one municipality at a time. The questions, mismatches and
+filters are our own. The two publications share a statistical source.
+ČSÚ did not design or endorse this study. Keep this credit with the data
+and any reader archive. Do not send it as part of the prompt.
+
+Veritas převzal všech 55 obcí od Benešova po Miřetice na této straně.
+Zachoval šestimístné kódy obcí, jejich názvy a celkové počty obyvatel.
+K celým číslům bez mezer doplnil jednotku „people“ (obyvatelé). V každém
+výřezu vynechal jednu obec. Otázky, záměrné rozpory a výběr řádků vytvořil
+Veritas. Obě publikace vycházejí ze stejného zdroje údajů. ČSÚ se na studii
+nepodílel a nezaštiťuje ji. Zachovej tuto informaci u tabulky a každého
+ZIPu se zadáním. K samotné otázce ji nepřidávej.

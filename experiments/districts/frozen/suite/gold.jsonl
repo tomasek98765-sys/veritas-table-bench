@@ -1,0 +1,576 @@
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2024-cs-direct-CZ0411", "id": "d001"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2024-cs-direct-CZ0411", "id": "d002"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d003"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2024-cs-excluded-CZ0411", "id": "d004"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2024-cs-excluded-CZ0411", "id": "d005"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d006"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2024-en-direct-CZ0411", "id": "d007"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2024-en-direct-CZ0411", "id": "d008"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d009"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2024-en-excluded-CZ0411", "id": "d010"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2024-en-excluded-CZ0411", "id": "d011"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d012"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2025-cs-direct-CZ0411", "id": "d013"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2025-cs-direct-CZ0411", "id": "d014"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d015"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2025-cs-excluded-CZ0411", "id": "d016"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2025-cs-excluded-CZ0411", "id": "d017"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d018"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2025-en-direct-CZ0411", "id": "d019"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2025-en-direct-CZ0411", "id": "d020"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d021"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0411"], "pair": "districts-2025-en-excluded-CZ0411", "id": "d022"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0411", "CZ0412"], "pair": "districts-2025-en-excluded-CZ0411", "id": "d023"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d024"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2024-cs-direct-CZ0413", "id": "d025"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2024-cs-direct-CZ0413", "id": "d026"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d027"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2024-cs-excluded-CZ0413", "id": "d028"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2024-cs-excluded-CZ0413", "id": "d029"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d030"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2024-en-direct-CZ0413", "id": "d031"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2024-en-direct-CZ0413", "id": "d032"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d033"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2024-en-excluded-CZ0413", "id": "d034"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2024-en-excluded-CZ0413", "id": "d035"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d036"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2025-cs-direct-CZ0413", "id": "d037"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2025-cs-direct-CZ0413", "id": "d038"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d039"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2025-cs-excluded-CZ0413", "id": "d040"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2025-cs-excluded-CZ0413", "id": "d041"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d042"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2025-en-direct-CZ0413", "id": "d043"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2025-en-direct-CZ0413", "id": "d044"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d045"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0413"], "pair": "districts-2025-en-excluded-CZ0413", "id": "d046"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0413", "CZ0421"], "pair": "districts-2025-en-excluded-CZ0413", "id": "d047"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d048"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2024-cs-direct-CZ0425", "id": "d049"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2024-cs-direct-CZ0425", "id": "d050"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d051"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2024-cs-excluded-CZ0425", "id": "d052"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2024-cs-excluded-CZ0425", "id": "d053"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d054"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2024-en-direct-CZ0425", "id": "d055"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2024-en-direct-CZ0425", "id": "d056"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d057"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2024-en-excluded-CZ0425", "id": "d058"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2024-en-excluded-CZ0425", "id": "d059"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d060"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2025-cs-direct-CZ0425", "id": "d061"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2025-cs-direct-CZ0425", "id": "d062"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d063"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2025-cs-excluded-CZ0425", "id": "d064"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2025-cs-excluded-CZ0425", "id": "d065"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d066"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2025-en-direct-CZ0425", "id": "d067"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2025-en-direct-CZ0425", "id": "d068"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d069"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0425"], "pair": "districts-2025-en-excluded-CZ0425", "id": "d070"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0425", "CZ0426"], "pair": "districts-2025-en-excluded-CZ0425", "id": "d071"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d072"}
+{"status": "answer", "value": "43.0", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2024-cs-direct-CZ0641", "id": "d073"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2024-cs-direct-CZ0641", "id": "d074"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d075"}
+{"status": "answer", "value": "43.0", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2024-cs-excluded-CZ0641", "id": "d076"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2024-cs-excluded-CZ0641", "id": "d077"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d078"}
+{"status": "answer", "value": "43.0", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2024-en-direct-CZ0641", "id": "d079"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2024-en-direct-CZ0641", "id": "d080"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d081"}
+{"status": "answer", "value": "43.0", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2024-en-excluded-CZ0641", "id": "d082"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2024-en-excluded-CZ0641", "id": "d083"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d084"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2025-cs-direct-CZ0641", "id": "d085"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2025-cs-direct-CZ0641", "id": "d086"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d087"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2025-cs-excluded-CZ0641", "id": "d088"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2025-cs-excluded-CZ0641", "id": "d089"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d090"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2025-en-direct-CZ0641", "id": "d091"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2025-en-direct-CZ0641", "id": "d092"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d093"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0641"], "pair": "districts-2025-en-excluded-CZ0641", "id": "d094"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0641", "CZ0642"], "pair": "districts-2025-en-excluded-CZ0641", "id": "d095"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d096"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2024-cs-direct-CZ0412", "id": "d097"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2024-cs-direct-CZ0412", "id": "d098"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d099"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2024-cs-excluded-CZ0412", "id": "d100"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2024-cs-excluded-CZ0412", "id": "d101"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d102"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2024-en-direct-CZ0412", "id": "d103"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2024-en-direct-CZ0412", "id": "d104"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d105"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2024-en-excluded-CZ0412", "id": "d106"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2024-en-excluded-CZ0412", "id": "d107"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d108"}
+{"status": "answer", "value": "44.7", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2025-cs-direct-CZ0412", "id": "d109"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2025-cs-direct-CZ0412", "id": "d110"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d111"}
+{"status": "answer", "value": "44.7", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2025-cs-excluded-CZ0412", "id": "d112"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2025-cs-excluded-CZ0412", "id": "d113"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d114"}
+{"status": "answer", "value": "44.7", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2025-en-direct-CZ0412", "id": "d115"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2025-en-direct-CZ0412", "id": "d116"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d117"}
+{"status": "answer", "value": "44.7", "unit": "years", "citations": ["CZ0412"], "pair": "districts-2025-en-excluded-CZ0412", "id": "d118"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0412", "CZ0413"], "pair": "districts-2025-en-excluded-CZ0412", "id": "d119"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d120"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2024-cs-direct-CZ0645", "id": "d121"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2024-cs-direct-CZ0645", "id": "d122"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d123"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2024-cs-excluded-CZ0645", "id": "d124"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2024-cs-excluded-CZ0645", "id": "d125"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d126"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2024-en-direct-CZ0645", "id": "d127"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2024-en-direct-CZ0645", "id": "d128"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d129"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2024-en-excluded-CZ0645", "id": "d130"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2024-en-excluded-CZ0645", "id": "d131"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d132"}
+{"status": "answer", "value": "44.8", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2025-cs-direct-CZ0645", "id": "d133"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2025-cs-direct-CZ0645", "id": "d134"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d135"}
+{"status": "answer", "value": "44.8", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2025-cs-excluded-CZ0645", "id": "d136"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2025-cs-excluded-CZ0645", "id": "d137"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d138"}
+{"status": "answer", "value": "44.8", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2025-en-direct-CZ0645", "id": "d139"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2025-en-direct-CZ0645", "id": "d140"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d141"}
+{"status": "answer", "value": "44.8", "unit": "years", "citations": ["CZ0645"], "pair": "districts-2025-en-excluded-CZ0645", "id": "d142"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0645", "CZ0646"], "pair": "districts-2025-en-excluded-CZ0645", "id": "d143"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d144"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2024-cs-direct-CZ0426", "id": "d145"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2024-cs-direct-CZ0426", "id": "d146"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d147"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2024-cs-excluded-CZ0426", "id": "d148"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2024-cs-excluded-CZ0426", "id": "d149"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d150"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2024-en-direct-CZ0426", "id": "d151"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2024-en-direct-CZ0426", "id": "d152"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d153"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2024-en-excluded-CZ0426", "id": "d154"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2024-en-excluded-CZ0426", "id": "d155"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d156"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2025-cs-direct-CZ0426", "id": "d157"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2025-cs-direct-CZ0426", "id": "d158"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d159"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2025-cs-excluded-CZ0426", "id": "d160"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2025-cs-excluded-CZ0426", "id": "d161"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d162"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2025-en-direct-CZ0426", "id": "d163"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2025-en-direct-CZ0426", "id": "d164"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d165"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0426"], "pair": "districts-2025-en-excluded-CZ0426", "id": "d166"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0426", "CZ0427"], "pair": "districts-2025-en-excluded-CZ0426", "id": "d167"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d168"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2024-cs-direct-CZ0511", "id": "d169"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2024-cs-direct-CZ0511", "id": "d170"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d171"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2024-cs-excluded-CZ0511", "id": "d172"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2024-cs-excluded-CZ0511", "id": "d173"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d174"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2024-en-direct-CZ0511", "id": "d175"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2024-en-direct-CZ0511", "id": "d176"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d177"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2024-en-excluded-CZ0511", "id": "d178"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2024-en-excluded-CZ0511", "id": "d179"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d180"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2025-cs-direct-CZ0511", "id": "d181"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2025-cs-direct-CZ0511", "id": "d182"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d183"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2025-cs-excluded-CZ0511", "id": "d184"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2025-cs-excluded-CZ0511", "id": "d185"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d186"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2025-en-direct-CZ0511", "id": "d187"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2025-en-direct-CZ0511", "id": "d188"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d189"}
+{"status": "answer", "value": "43.1", "unit": "years", "citations": ["CZ0511"], "pair": "districts-2025-en-excluded-CZ0511", "id": "d190"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0511", "CZ0512"], "pair": "districts-2025-en-excluded-CZ0511", "id": "d191"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d192"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2024-cs-direct-CZ0422", "id": "d193"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2024-cs-direct-CZ0422", "id": "d194"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d195"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2024-cs-excluded-CZ0422", "id": "d196"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2024-cs-excluded-CZ0422", "id": "d197"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d198"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2024-en-direct-CZ0422", "id": "d199"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2024-en-direct-CZ0422", "id": "d200"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d201"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2024-en-excluded-CZ0422", "id": "d202"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2024-en-excluded-CZ0422", "id": "d203"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d204"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2025-cs-direct-CZ0422", "id": "d205"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2025-cs-direct-CZ0422", "id": "d206"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d207"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2025-cs-excluded-CZ0422", "id": "d208"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2025-cs-excluded-CZ0422", "id": "d209"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d210"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2025-en-direct-CZ0422", "id": "d211"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2025-en-direct-CZ0422", "id": "d212"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d213"}
+{"status": "answer", "value": "42.9", "unit": "years", "citations": ["CZ0422"], "pair": "districts-2025-en-excluded-CZ0422", "id": "d214"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0422", "CZ0423"], "pair": "districts-2025-en-excluded-CZ0422", "id": "d215"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d216"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2024-cs-direct-CZ0632", "id": "d217"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2024-cs-direct-CZ0632", "id": "d218"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d219"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2024-cs-excluded-CZ0632", "id": "d220"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2024-cs-excluded-CZ0632", "id": "d221"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d222"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2024-en-direct-CZ0632", "id": "d223"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2024-en-direct-CZ0632", "id": "d224"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d225"}
+{"status": "answer", "value": "42.6", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2024-en-excluded-CZ0632", "id": "d226"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2024-en-excluded-CZ0632", "id": "d227"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d228"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2025-cs-direct-CZ0632", "id": "d229"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2025-cs-direct-CZ0632", "id": "d230"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d231"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2025-cs-excluded-CZ0632", "id": "d232"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2025-cs-excluded-CZ0632", "id": "d233"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d234"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2025-en-direct-CZ0632", "id": "d235"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2025-en-direct-CZ0632", "id": "d236"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d237"}
+{"status": "answer", "value": "42.8", "unit": "years", "citations": ["CZ0632"], "pair": "districts-2025-en-excluded-CZ0632", "id": "d238"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0632", "CZ0633"], "pair": "districts-2025-en-excluded-CZ0632", "id": "d239"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d240"}
+{"status": "answer", "value": "42.4", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2024-cs-direct-CZ0513", "id": "d241"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2024-cs-direct-CZ0513", "id": "d242"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d243"}
+{"status": "answer", "value": "42.4", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2024-cs-excluded-CZ0513", "id": "d244"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2024-cs-excluded-CZ0513", "id": "d245"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d246"}
+{"status": "answer", "value": "42.4", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2024-en-direct-CZ0513", "id": "d247"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2024-en-direct-CZ0513", "id": "d248"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d249"}
+{"status": "answer", "value": "42.4", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2024-en-excluded-CZ0513", "id": "d250"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2024-en-excluded-CZ0513", "id": "d251"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d252"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2025-cs-direct-CZ0513", "id": "d253"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2025-cs-direct-CZ0513", "id": "d254"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d255"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2025-cs-excluded-CZ0513", "id": "d256"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2025-cs-excluded-CZ0513", "id": "d257"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d258"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2025-en-direct-CZ0513", "id": "d259"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2025-en-direct-CZ0513", "id": "d260"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d261"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0513"], "pair": "districts-2025-en-excluded-CZ0513", "id": "d262"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0513", "CZ0514"], "pair": "districts-2025-en-excluded-CZ0513", "id": "d263"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d264"}
+{"status": "answer", "value": "42.5", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2024-cs-direct-CZ0532", "id": "d265"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2024-cs-direct-CZ0532", "id": "d266"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d267"}
+{"status": "answer", "value": "42.5", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2024-cs-excluded-CZ0532", "id": "d268"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2024-cs-excluded-CZ0532", "id": "d269"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d270"}
+{"status": "answer", "value": "42.5", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2024-en-direct-CZ0532", "id": "d271"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2024-en-direct-CZ0532", "id": "d272"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d273"}
+{"status": "answer", "value": "42.5", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2024-en-excluded-CZ0532", "id": "d274"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2024-en-excluded-CZ0532", "id": "d275"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d276"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2025-cs-direct-CZ0532", "id": "d277"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2025-cs-direct-CZ0532", "id": "d278"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d279"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2025-cs-excluded-CZ0532", "id": "d280"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2025-cs-excluded-CZ0532", "id": "d281"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d282"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2025-en-direct-CZ0532", "id": "d283"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2025-en-direct-CZ0532", "id": "d284"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d285"}
+{"status": "answer", "value": "42.7", "unit": "years", "citations": ["CZ0532"], "pair": "districts-2025-en-excluded-CZ0532", "id": "d286"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0532", "CZ0533"], "pair": "districts-2025-en-excluded-CZ0532", "id": "d287"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d288"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2024-cs-direct-CZ0512", "id": "d289"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2024-cs-direct-CZ0512", "id": "d290"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d291"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2024-cs-excluded-CZ0512", "id": "d292"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2024-cs-excluded-CZ0512", "id": "d293"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d294"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2024-en-direct-CZ0512", "id": "d295"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2024-en-direct-CZ0512", "id": "d296"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d297"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2024-en-excluded-CZ0512", "id": "d298"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2024-en-excluded-CZ0512", "id": "d299"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d300"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2025-cs-direct-CZ0512", "id": "d301"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2025-cs-direct-CZ0512", "id": "d302"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d303"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2025-cs-excluded-CZ0512", "id": "d304"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2025-cs-excluded-CZ0512", "id": "d305"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d306"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2025-en-direct-CZ0512", "id": "d307"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2025-en-direct-CZ0512", "id": "d308"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d309"}
+{"status": "answer", "value": "43.5", "unit": "years", "citations": ["CZ0512"], "pair": "districts-2025-en-excluded-CZ0512", "id": "d310"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0512", "CZ0513"], "pair": "districts-2025-en-excluded-CZ0512", "id": "d311"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d312"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2024-cs-direct-CZ0531", "id": "d313"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2024-cs-direct-CZ0531", "id": "d314"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d315"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2024-cs-excluded-CZ0531", "id": "d316"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2024-cs-excluded-CZ0531", "id": "d317"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d318"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2024-en-direct-CZ0531", "id": "d319"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2024-en-direct-CZ0531", "id": "d320"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d321"}
+{"status": "answer", "value": "43.2", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2024-en-excluded-CZ0531", "id": "d322"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2024-en-excluded-CZ0531", "id": "d323"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d324"}
+{"status": "answer", "value": "43.4", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2025-cs-direct-CZ0531", "id": "d325"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2025-cs-direct-CZ0531", "id": "d326"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d327"}
+{"status": "answer", "value": "43.4", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2025-cs-excluded-CZ0531", "id": "d328"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2025-cs-excluded-CZ0531", "id": "d329"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d330"}
+{"status": "answer", "value": "43.4", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2025-en-direct-CZ0531", "id": "d331"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2025-en-direct-CZ0531", "id": "d332"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d333"}
+{"status": "answer", "value": "43.4", "unit": "years", "citations": ["CZ0531"], "pair": "districts-2025-en-excluded-CZ0531", "id": "d334"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0531", "CZ0532"], "pair": "districts-2025-en-excluded-CZ0531", "id": "d335"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d336"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2024-cs-direct-CZ0514", "id": "d337"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2024-cs-direct-CZ0514", "id": "d338"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d339"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2024-cs-excluded-CZ0514", "id": "d340"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2024-cs-excluded-CZ0514", "id": "d341"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d342"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2024-en-direct-CZ0514", "id": "d343"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2024-en-direct-CZ0514", "id": "d344"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d345"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2024-en-excluded-CZ0514", "id": "d346"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2024-en-excluded-CZ0514", "id": "d347"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d348"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2025-cs-direct-CZ0514", "id": "d349"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2025-cs-direct-CZ0514", "id": "d350"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d351"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2025-cs-excluded-CZ0514", "id": "d352"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2025-cs-excluded-CZ0514", "id": "d353"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d354"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2025-en-direct-CZ0514", "id": "d355"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2025-en-direct-CZ0514", "id": "d356"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d357"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0514"], "pair": "districts-2025-en-excluded-CZ0514", "id": "d358"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0514", "CZ0521"], "pair": "districts-2025-en-excluded-CZ0514", "id": "d359"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d360"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2024-cs-direct-CZ0715", "id": "d361"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2024-cs-direct-CZ0715", "id": "d362"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d363"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2024-cs-excluded-CZ0715", "id": "d364"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2024-cs-excluded-CZ0715", "id": "d365"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d366"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2024-en-direct-CZ0715", "id": "d367"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2024-en-direct-CZ0715", "id": "d368"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d369"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2024-en-excluded-CZ0715", "id": "d370"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2024-en-excluded-CZ0715", "id": "d371"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d372"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2025-cs-direct-CZ0715", "id": "d373"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2025-cs-direct-CZ0715", "id": "d374"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d375"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2025-cs-excluded-CZ0715", "id": "d376"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2025-cs-excluded-CZ0715", "id": "d377"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d378"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2025-en-direct-CZ0715", "id": "d379"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2025-en-direct-CZ0715", "id": "d380"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d381"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0715"], "pair": "districts-2025-en-excluded-CZ0715", "id": "d382"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0715", "CZ0721"], "pair": "districts-2025-en-excluded-CZ0715", "id": "d383"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d384"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2024-cs-direct-CZ0521", "id": "d385"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2024-cs-direct-CZ0521", "id": "d386"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d387"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2024-cs-excluded-CZ0521", "id": "d388"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2024-cs-excluded-CZ0521", "id": "d389"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d390"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2024-en-direct-CZ0521", "id": "d391"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2024-en-direct-CZ0521", "id": "d392"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d393"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2024-en-excluded-CZ0521", "id": "d394"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2024-en-excluded-CZ0521", "id": "d395"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d396"}
+{"status": "answer", "value": "43.8", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2025-cs-direct-CZ0521", "id": "d397"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2025-cs-direct-CZ0521", "id": "d398"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d399"}
+{"status": "answer", "value": "43.8", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2025-cs-excluded-CZ0521", "id": "d400"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2025-cs-excluded-CZ0521", "id": "d401"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d402"}
+{"status": "answer", "value": "43.8", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2025-en-direct-CZ0521", "id": "d403"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2025-en-direct-CZ0521", "id": "d404"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d405"}
+{"status": "answer", "value": "43.8", "unit": "years", "citations": ["CZ0521"], "pair": "districts-2025-en-excluded-CZ0521", "id": "d406"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0521", "CZ0523"], "pair": "districts-2025-en-excluded-CZ0521", "id": "d407"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d408"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2024-cs-direct-CZ0522", "id": "d409"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2024-cs-direct-CZ0522", "id": "d410"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d411"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2024-cs-excluded-CZ0522", "id": "d412"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2024-cs-excluded-CZ0522", "id": "d413"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d414"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2024-en-direct-CZ0522", "id": "d415"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2024-en-direct-CZ0522", "id": "d416"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d417"}
+{"status": "answer", "value": "43.6", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2024-en-excluded-CZ0522", "id": "d418"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2024-en-excluded-CZ0522", "id": "d419"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d420"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2025-cs-direct-CZ0522", "id": "d421"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2025-cs-direct-CZ0522", "id": "d422"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d423"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2025-cs-excluded-CZ0522", "id": "d424"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2025-cs-excluded-CZ0522", "id": "d425"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d426"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2025-en-direct-CZ0522", "id": "d427"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2025-en-direct-CZ0522", "id": "d428"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d429"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0522"], "pair": "districts-2025-en-excluded-CZ0522", "id": "d430"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0522", "CZ0523"], "pair": "districts-2025-en-excluded-CZ0522", "id": "d431"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d432"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2024-cs-direct-CZ0523", "id": "d433"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2024-cs-direct-CZ0523", "id": "d434"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d435"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2024-cs-excluded-CZ0523", "id": "d436"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2024-cs-excluded-CZ0523", "id": "d437"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d438"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2024-en-direct-CZ0523", "id": "d439"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2024-en-direct-CZ0523", "id": "d440"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d441"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2024-en-excluded-CZ0523", "id": "d442"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2024-en-excluded-CZ0523", "id": "d443"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d444"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2025-cs-direct-CZ0523", "id": "d445"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2025-cs-direct-CZ0523", "id": "d446"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d447"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2025-cs-excluded-CZ0523", "id": "d448"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2025-cs-excluded-CZ0523", "id": "d449"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d450"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2025-en-direct-CZ0523", "id": "d451"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2025-en-direct-CZ0523", "id": "d452"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d453"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0523"], "pair": "districts-2025-en-excluded-CZ0523", "id": "d454"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0523", "CZ0524"], "pair": "districts-2025-en-excluded-CZ0523", "id": "d455"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d456"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2024-cs-direct-CZ0714", "id": "d457"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2024-cs-direct-CZ0714", "id": "d458"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d459"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2024-cs-excluded-CZ0714", "id": "d460"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2024-cs-excluded-CZ0714", "id": "d461"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d462"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2024-en-direct-CZ0714", "id": "d463"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2024-en-direct-CZ0714", "id": "d464"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d465"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2024-en-excluded-CZ0714", "id": "d466"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2024-en-excluded-CZ0714", "id": "d467"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d468"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2025-cs-direct-CZ0714", "id": "d469"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2025-cs-direct-CZ0714", "id": "d470"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d471"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2025-cs-excluded-CZ0714", "id": "d472"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2025-cs-excluded-CZ0714", "id": "d473"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d474"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2025-en-direct-CZ0714", "id": "d475"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2025-en-direct-CZ0714", "id": "d476"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d477"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0714"], "pair": "districts-2025-en-excluded-CZ0714", "id": "d478"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0714", "CZ0715"], "pair": "districts-2025-en-excluded-CZ0714", "id": "d479"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d480"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2024-cs-direct-CZ0633", "id": "d481"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2024-cs-direct-CZ0633", "id": "d482"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d483"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2024-cs-excluded-CZ0633", "id": "d484"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2024-cs-excluded-CZ0633", "id": "d485"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d486"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2024-en-direct-CZ0633", "id": "d487"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2024-en-direct-CZ0633", "id": "d488"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d489"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2024-en-excluded-CZ0633", "id": "d490"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2024-en-excluded-CZ0633", "id": "d491"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d492"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2025-cs-direct-CZ0633", "id": "d493"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2025-cs-direct-CZ0633", "id": "d494"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d495"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2025-cs-excluded-CZ0633", "id": "d496"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2025-cs-excluded-CZ0633", "id": "d497"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d498"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2025-en-direct-CZ0633", "id": "d499"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2025-en-direct-CZ0633", "id": "d500"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d501"}
+{"status": "answer", "value": "44.2", "unit": "years", "citations": ["CZ0633"], "pair": "districts-2025-en-excluded-CZ0633", "id": "d502"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0633", "CZ0634"], "pair": "districts-2025-en-excluded-CZ0633", "id": "d503"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d504"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2024-cs-direct-CZ0724", "id": "d505"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2024-cs-direct-CZ0724", "id": "d506"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d507"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2024-cs-excluded-CZ0724", "id": "d508"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2024-cs-excluded-CZ0724", "id": "d509"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d510"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2024-en-direct-CZ0724", "id": "d511"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2024-en-direct-CZ0724", "id": "d512"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d513"}
+{"status": "answer", "value": "43.9", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2024-en-excluded-CZ0724", "id": "d514"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2024-en-excluded-CZ0724", "id": "d515"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d516"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2025-cs-direct-CZ0724", "id": "d517"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2025-cs-direct-CZ0724", "id": "d518"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d519"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2025-cs-excluded-CZ0724", "id": "d520"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2025-cs-excluded-CZ0724", "id": "d521"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d522"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2025-en-direct-CZ0724", "id": "d523"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2025-en-direct-CZ0724", "id": "d524"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d525"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0724"], "pair": "districts-2025-en-excluded-CZ0724", "id": "d526"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0724", "CZ0801"], "pair": "districts-2025-en-excluded-CZ0724", "id": "d527"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d528"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2024-cs-direct-CZ0525", "id": "d529"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2024-cs-direct-CZ0525", "id": "d530"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d531"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2024-cs-excluded-CZ0525", "id": "d532"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2024-cs-excluded-CZ0525", "id": "d533"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d534"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2024-en-direct-CZ0525", "id": "d535"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2024-en-direct-CZ0525", "id": "d536"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d537"}
+{"status": "answer", "value": "44.0", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2024-en-excluded-CZ0525", "id": "d538"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2024-en-excluded-CZ0525", "id": "d539"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d540"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2025-cs-direct-CZ0525", "id": "d541"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2025-cs-direct-CZ0525", "id": "d542"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d543"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2025-cs-excluded-CZ0525", "id": "d544"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2025-cs-excluded-CZ0525", "id": "d545"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d546"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2025-en-direct-CZ0525", "id": "d547"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2025-en-direct-CZ0525", "id": "d548"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d549"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0525"], "pair": "districts-2025-en-excluded-CZ0525", "id": "d550"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0525", "CZ0531"], "pair": "districts-2025-en-excluded-CZ0525", "id": "d551"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d552"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2024-cs-direct-CZ0722", "id": "d553"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2024-cs-direct-CZ0722", "id": "d554"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d555"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2024-cs-excluded-CZ0722", "id": "d556"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2024-cs-excluded-CZ0722", "id": "d557"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d558"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2024-en-direct-CZ0722", "id": "d559"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2024-en-direct-CZ0722", "id": "d560"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d561"}
+{"status": "answer", "value": "44.1", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2024-en-excluded-CZ0722", "id": "d562"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2024-en-excluded-CZ0722", "id": "d563"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d564"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2025-cs-direct-CZ0722", "id": "d565"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2025-cs-direct-CZ0722", "id": "d566"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d567"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2025-cs-excluded-CZ0722", "id": "d568"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2025-cs-excluded-CZ0722", "id": "d569"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d570"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2025-en-direct-CZ0722", "id": "d571"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2025-en-direct-CZ0722", "id": "d572"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d573"}
+{"status": "answer", "value": "44.4", "unit": "years", "citations": ["CZ0722"], "pair": "districts-2025-en-excluded-CZ0722", "id": "d574"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["CZ0722", "CZ0723"], "pair": "districts-2025-en-excluded-CZ0722", "id": "d575"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "d576"}

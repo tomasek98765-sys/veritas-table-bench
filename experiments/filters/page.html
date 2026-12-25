@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veritas · Order-1512 &amp; Filters-756</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#075a50"/>
+<path d="M8 11h20M8 18h20M8 25h11" stroke="#90d5bf" stroke-width="2.3" stroke-linecap="round"/>
+<path d="m18 23 5 5 8-11" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Veritas<span data-t="section"></span></div>
+<div class="switch" role="group" data-label="interface">
+<button type="button" lang="cs" data-ui="cs" aria-label="České rozhraní">CS</button>
+<button type="button" lang="en" data-ui="en" aria-label="English interface">EN</button>
+</div></div></header>
+<noscript><p class="wrap">Open locally with JavaScript enabled. Pro tuto místní ukázku je potřeba JavaScript.</p></noscript>
+<main id="main" class="wrap">
+<section class="hero">
+<div><div class="tag" id="tag"></div><h1 id="title"></h1><p id="subtitle"></p></div>
+<div class="switch tabs" role="group" data-label="experiment">
+<button data-study="order" data-t="order"></button><button data-study="filters" data-t="filters"></button></div>
+</section>
+<section class="panel" data-label="settings">
+<div class="settings">
+<label><span data-t="reader"></span><select id="reader"></select></label>
+<label><span data-t="language"></span><select id="language"></select></label>
+<label><span data-t="condition"></span><select id="condition"></select></label>
+</div>
+<div class="band">
+<div class="numbers" id="numbers"></div>
+<div class="steps"><div id="matrix" aria-hidden="true"></div><div id="legend"></div></div>
+</div>
+</section>
+<div class="cases">
+<div class="pick">
+<button class="arrow" id="prev" data-label="prev">←</button>
+<label class="place"><span id="position"></span><select id="place"></select></label>
+<button class="arrow" id="next" data-label="next">→</button>
+</div>
+<button class="action" id="changed" data-t="nextChange"></button>
+<button class="action muted" id="reset" data-t="reset"></button>
+</div>
+<p class="sr" id="announce" role="status" aria-live="polite"></p>
+<section class="comparison" data-label="replies" id="comparison"></section>
+<section class="panel base"><h2 data-t="evidence"></h2>
+<p id="explain"></p>
+<div id="evidence"></div>
+<details id="tables"><summary data-t="tables"></summary><div id="full"></div></details>
+</section>
+<section class="method">
+<h2 data-t="scope"></h2>
+<div class="notes"><div><h3 data-t="taskTitle"></h3><p data-t="taskText"></p></div>
+<div><h3 data-t="readerTitle"></h3><p data-t="readerText"></p></div>
+<div><h3 data-t="scopeTitle"></h3><p data-t="scopeText"></p></div></div>
+<details><summary data-t="method"></summary>
+<p data-t="methodText"></p><div id="totals"></div><p data-t="hash"></p><pre id="pins"></pre></details>
+<details><summary data-t="credit"></summary><pre>@@CREDIT@@</pre></details>
+</section>
+</main>
+<footer><div class="bar wrap"><strong>Veritas Table Bench</strong><span data-t="footer"></span></div></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPTS@@</script>
+</body></html>

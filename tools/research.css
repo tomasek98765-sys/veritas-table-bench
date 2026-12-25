@@ -1,0 +1,87 @@
+body { overflow-wrap: anywhere; }
+nav { column-gap: 1.15rem; }
+.hero h1 span { color: var(--link); display: block; }
+.hero .proof { padding: clamp(1.05rem,2.4vw,1.9rem); }
+.hero .proof blockquote { line-height: 1.45; }
+.hero .proof .labelrow { color: var(--link); }
+.hero .proof td:nth-child(2) { white-space: nowrap; font-size: 1.07rem; font-weight: 720; }
+.hero .proof tbody th span { font-size: .88rem; font-variant-numeric: tabular-nums; }
+.proof caption { text-align: left; font-size: .86rem; padding-bottom: .2rem; color: var(--muted); }
+.proof th:first-child { width: 34%; }
+.proof th:nth-child(2) { width: 20%; }
+.proof td, .proof th { vertical-align: middle; }
+.proof .result { margin-top: 1.15rem; border-left: .25rem solid var(--red); padding-left: .85rem; }
+.proof .result b { color: var(--red); }
+.proof p { font-size: 1rem; }
+.tool h3 { margin-top: .35rem; }
+.tool .kicker { margin-bottom: .5rem; }
+.tool .links a { font-size: .94rem; }
+.figure { margin-top: 1.4rem; display: grid; gap: .95rem; }
+.measure { background: white; border: 1px solid var(--rule); border-radius: .6rem; padding: 1.2rem; }
+.measure .labelrow { color: var(--ink); font-size: 1rem; }
+.measure .labelrow strong { font-size: 1.1rem; }
+.bar { height: .85rem; border-radius: .24rem; overflow: hidden; background: #d7dfdc; display: flex; margin: .8rem 0; }
+.bar .match { background: #007060; }
+.bar .wrong { background: repeating-linear-gradient(110deg,#a64516 0 5px,#de7438 5px 8px); }
+.key { line-height: 1.6; display: flex; gap: .35rem 1.1rem; flex-wrap: wrap; font-size: .94rem; }
+.key b { font-size: 1rem; }
+.key span:nth-child(1) { color: #00584b; }
+.key span:nth-child(2) { color: #923a11; }
+.key span:nth-child(3) { color: var(--muted); }
+.reports { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; margin-top: 1.35rem; }
+.reports p { font-size: .98rem; }
+.order-note { background: white; border: 1px solid var(--rule); border-radius: .75rem; margin-top: 1.4rem;
+  padding: clamp(1rem, 3vw, 1.75rem); display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, .68fr); gap: 1.5rem; }
+.order-note h3 { margin-top: .55rem; font-size: 1.48rem; }
+.order-note .links { margin-top: 1rem; }
+.order-fig { background: #edf5f2; border-radius: .6rem; padding: 1rem 1.2rem; }
+.order-fig div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem;
+  padding-top: .5rem; margin-top: .5rem; border-top: 1px solid #cadeda; font-size: .94rem; }
+.order-fig p { margin: .28rem 0 .85rem; font-size: .9rem; }
+.order-fig b { font-variant-numeric: tabular-nums; white-space: nowrap; color: #075a50; }
+.reports a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 650; }
+#packets summary { font-size: 1.15rem; }
+.tasks { list-style: none; padding: 0; margin-top: .95rem; }
+.tasks li { display: flex; align-items: center; gap: .55rem 1.15rem; flex-wrap: wrap; padding: .8rem 0; border-top: 1px solid var(--rule); }
+.tasks li > a { font-weight: 640; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.tasks li span { flex: 1 1 12rem; }
+.tasks li > a:first-child { min-width: 13.5rem; }
+.tasks .credit { font-size: .95rem; }
+#develop { padding-bottom: 1rem; }
+#work { padding-top: 1.3rem; border-top: 0; }
+#work .kicker { display: none; }
+#work h2 { font-size: 1.5rem; }
+.paper pre, .paper pre code { overflow-wrap: anywhere; word-break: break-word; }
+@media (min-width: 54.01rem) {
+  .hero { padding-block: 3rem; }
+  .figure { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 57rem) {
+  .order-note { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .reports { grid-template-columns: 1fr; }
+  .reports .tool { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem 1rem; align-items: center; }
+  .reports .tool p { grid-column: 1 / -1; margin: 0; }
+}
+@media (max-width: 38rem) {
+  nav { gap: .25rem .95rem; }
+  .proof thead th:first-child { width: 37%; }
+  .proof thead th:nth-child(2) { width: 22%; }
+  .hero .proof td:nth-child(2), .hero .proof tbody th { font-size: .94rem; }
+  .proof p { font-size: .94rem; }
+  .hero .proof tbody th span { font-size: .79rem; }
+  .hero .proof .labelrow { font-size: .8rem; }
+  .hero .proof blockquote { font-size: 1.03rem; }
+  .hero .proof { padding: 1rem; }
+  .measure { padding: 1rem; }
+  .key { gap: .35rem .7rem; }
+  .reports .tool { display: block; }
+  .reports .tool p { margin-top: .5rem; }
+  .tasks li { display: block; }
+  .tasks li span { display: block; }
+}
+@media print {
+  .figure, .reports { display: block; }
+  .measure { break-inside: avoid; margin-bottom: .6rem; }
+  .bar { print-color-adjust: exact; }
+}

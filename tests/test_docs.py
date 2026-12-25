@@ -31,7 +31,9 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(statuses, {"answer": 202, "conflict": 202, "unknown": 96})
 
     def test_local_links(self):
-        for folder in ("", "docs", "challenge", "reference", "stress"):
+        for folder in ("", "docs", "challenge", "reference", "stress",
+                       "experiments/districts", "experiments/signal48", "experiments/gguf",
+                       "experiments/cells", "experiments/placement"):
             for md in (ROOT / folder).glob("*.md"):
                 for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", md.read_text(encoding="utf-8")):
                     if link.startswith(("https://", "#")):

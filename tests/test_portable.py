@@ -5,12 +5,14 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
 from tests.test_dashboard import Scripts
-from tools import portable, verify_release, welcome
+from tools import audit_citations, citation_review, portable, verify_release, welcome
 from tools.review_run import PUBLIC_REQUESTS
 from veritas.dashboard import Materials, render
 from veritas.protocol import Requests, digest
@@ -204,6 +206,112 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(len(data["info"]["versions"]["groups"]), 96)
         self.assertEqual(len(data["cases"]), 576)
         self.assertTrue(all(len(c["rows"]) == 8 for c in data["cases"]))
+
+    @classmethod
+    def citation_review(cls):
+        if not hasattr(cls, "citation_results"):
+            files = audit_citations.inputs(ROOT, cls.package / "reader-tasks")
+            summary, cases = audit_citations.audit(files)
+            page = citation_review.render(files, summary, cases)
+            cls.citation_results = (files, summary, cases, page)
+        return cls.citation_results
+
+    def test_independent_recount_reproduces_every_frozen_verdict(self):
+        files, summary, cases, _ = self.citation_review()
+        self.assertEqual(len(files), 32)
+        self.assertEqual(len(cases), 13408)
+        self.assertEqual(summary["originals_repeated_in_wordings"], 864)
+        gaps = [c for c in cases if c["answer_consistent"] and not c["exact"]]
+        self.assertEqual(len(gaps), 336)
+        self.assertEqual(len({(g["reader"], g["request"]) for g in gaps}), 288)
+        self.assertTrue(all(g["given"] == g["expected"] == "conflict" and
+                            g["reader"] == "bayes" and not g["equal_conflict"] for g in gaps))
+        for run in summary["runs"]:
+            for key in ("lang", "expected"):
+                for metric, n in run["counts"].items():
+                    self.assertEqual(n, sum(c[metric] for c in run[key].values()))
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "output"
+            audit_citations.write(folder, summary, cases)
+            expected = {
+                "summary.json": "81e950dcceb4f2d835c25c60cf8a66e741dfd5e8f793c45832b12f4e6702dba2",
+                "cases.jsonl": "8a1734b3d9e9e13b8d7cecf61b1ceef8a663025bd967fb451b69e10cf2acd3cc",
+                "wrong-evidence.jsonl": "fb23b8440e39b7b435e36124f7638a5e2bf315fa1471e5be642880efc8a36afe",
+            }
+            self.assertEqual({p.name: digest(p.read_bytes()) for p in folder.iterdir()}, expected)
+
+    def test_offline_citation_review_preserves_questions_rows_and_replies(self):
+        files, summary, cases, page = self.citation_review()
+        html = page.decode()
+        parsed = Scripts(html)
+        self.assertEqual(len(parsed.scripts), 2)
+        self.assertFalse(any("href" in attrs or "src" in attrs for _, attrs in parsed.tags))
+        data = json.loads(parsed.scripts[0])
+        code = parsed.scripts[1]
+        self.assertNotIn("innerHTML", code)
+        signature = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+        self.assertIn("script-src 'sha256-" + signature + "'", html)
+        self.assertIn("default-src 'none'", html)
+        self.assertIn("Data credit", html)
+        self.assertEqual(data["counts"], summary["runs"])
+        self.assertEqual(len(data["questions"]), 5840)
+        self.assertEqual(len(data["tables"]), 160)
+        by_key = {(c["task"], c["request"], c["reader"]): c for c in cases}
+        for task, folder in audit_citations.TASKS.items():
+            n = int(task.split("-")[-1])
+            raw = files[audit_citations.packet_root(task) + "requests.jsonl"]
+            prompts = audit_citations.by_id(raw, n)
+            self.assertEqual(sorted(prompts), data["tasks"][task])
+            for uid, record in prompts.items():
+                payload = json.loads(record["prompt"].splitlines()[-1])
+                item = data["questions"][uid]
+                for key, value in payload["questions"][0].items():
+                    self.assertEqual(item[key], value)
+                self.assertEqual(data["tables"][item["doc"]], payload["rows"])
+            for i, model in enumerate(audit_citations.MODELS):
+                source = files[f"examples/study/{folder}/{model}/responses.jsonl"]
+                for uid, reply in audit_citations.by_id(source, n).items():
+                    q = data["questions"][uid]
+                    expected = by_key.pop((task, uid, model))
+                    self.assertEqual(q["required"], expected["required"])
+                    self.assertEqual(q["expected"], expected["expected"])
+                    flags = ("row_consistent", "answer_consistent", "exact")
+                    self.assertEqual(q["attempts"][i], {"stage": sum(expected[k] for k in flags),
+                                                        "text": reply["output"]})
+        self.assertFalse(by_key)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for the simulated DOM")
+    def test_citation_controls_in_both_languages(self):
+        *_, page = self.citation_review()
+        test = Path(__file__).with_name("citation_review.cjs")
+        result = subprocess.run(["node", str(test)], input=page, capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertIn(b"13,408 records in each interface language", result.stdout)
+
+    def test_collection_quotes_the_exact_disputed_rows_and_all_scores(self):
+        from tools import collection as kit, collection_page as page
+        from tools.collection_links import Navigation
+
+        files, summary, cases, html = self.citation_review()
+        question, rows, scores = page.review_content(html)
+        self.assertIn("CZ0324", question)
+        self.assertIn("Leave out CZ0323", question)
+        self.assertEqual([r["value"] for r in rows], ["42.8", "42.9", "42.3"])
+        for lang in ("en", "cs"):
+            document = page.render(lang, (question, rows, scores), kit.WHEEL)
+            nav = Navigation(document)
+            self.assertEqual(nav.lang, lang)
+            self.assertEqual(nav.scripts, 0)
+            self.assertEqual(nav.ids, {"main", "studies", "develop"})
+            self.assertIn(question.encode(), document)
+            self.assertIn(("42,9" if lang == "cs" else "42.9").encode(), document)
+            self.assertIn(b'audit/review.html', document)
+            for run in summary["runs"]:
+                c = run["counts"]
+                self.assertIn(f'{c["exact"]} / {c["attempts"]}'.encode(), document)
+        changed = html.replace(b'"code":"CZ0324"', b'"code":"CZ0999"')
+        with self.assertRaisesRegex(ValueError, "supports the explanation"):
+            page.review_content(changed)
 
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'

@@ -1,0 +1,48 @@
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVL-166", "SVL-384"], "pair": "signal-level-direct-cs", "id": "s01"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s02"}
+{"status": "answer", "value": "17.19", "unit": "°C", "citations": ["SVT-317"], "pair": "signal-temperature-excluded-cs", "id": "s03"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVT-317", "SVT-569"], "pair": "signal-temperature-excluded-en", "id": "s04"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s05"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVL-166", "SVL-384"], "pair": "signal-level-excluded-cs", "id": "s06"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVP-861", "SVP-146"], "pair": "signal-pressure-direct-cs", "id": "s07"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVP-861", "SVP-146"], "pair": "signal-pressure-excluded-cs", "id": "s08"}
+{"status": "answer", "value": "99.32", "unit": "kPa", "citations": ["SVP-861"], "pair": "signal-pressure-excluded-cs", "id": "s09"}
+{"status": "answer", "value": "99.32", "unit": "kPa", "citations": ["SVP-861"], "pair": "signal-pressure-excluded-en", "id": "s10"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s11"}
+{"status": "answer", "value": "17.19", "unit": "°C", "citations": ["SVT-317"], "pair": "signal-temperature-direct-cs", "id": "s12"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVI-371", "SVI-677"], "pair": "signal-illuminance-excluded-en", "id": "s13"}
+{"status": "answer", "value": "99.32", "unit": "kPa", "citations": ["SVP-861"], "pair": "signal-pressure-direct-cs", "id": "s14"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVL-166", "SVL-384"], "pair": "signal-level-direct-en", "id": "s15"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVP-861", "SVP-146"], "pair": "signal-pressure-direct-en", "id": "s16"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s17"}
+{"status": "answer", "value": "-16.37", "unit": "cm", "citations": ["SVL-166"], "pair": "signal-level-direct-cs", "id": "s18"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s19"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s20"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVI-371", "SVI-677"], "pair": "signal-illuminance-direct-en", "id": "s21"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s22"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s23"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s24"}
+{"status": "answer", "value": "99.32", "unit": "kPa", "citations": ["SVP-861"], "pair": "signal-pressure-direct-en", "id": "s25"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVT-317", "SVT-569"], "pair": "signal-temperature-excluded-cs", "id": "s26"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s27"}
+{"status": "answer", "value": "732.77", "unit": "lx", "citations": ["SVI-371"], "pair": "signal-illuminance-excluded-cs", "id": "s28"}
+{"status": "answer", "value": "17.19", "unit": "°C", "citations": ["SVT-317"], "pair": "signal-temperature-direct-en", "id": "s29"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVT-317", "SVT-569"], "pair": "signal-temperature-direct-cs", "id": "s30"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVI-371", "SVI-677"], "pair": "signal-illuminance-excluded-cs", "id": "s31"}
+{"status": "answer", "value": "-16.37", "unit": "cm", "citations": ["SVL-166"], "pair": "signal-level-direct-en", "id": "s32"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s33"}
+{"status": "answer", "value": "-16.37", "unit": "cm", "citations": ["SVL-166"], "pair": "signal-level-excluded-en", "id": "s34"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVT-317", "SVT-569"], "pair": "signal-temperature-direct-en", "id": "s35"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s36"}
+{"status": "answer", "value": "-16.37", "unit": "cm", "citations": ["SVL-166"], "pair": "signal-level-excluded-cs", "id": "s37"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s38"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s39"}
+{"status": "answer", "value": "732.77", "unit": "lx", "citations": ["SVI-371"], "pair": "signal-illuminance-direct-cs", "id": "s40"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s41"}
+{"status": "answer", "value": "732.77", "unit": "lx", "citations": ["SVI-371"], "pair": "signal-illuminance-direct-en", "id": "s42"}
+{"status": "answer", "value": "17.19", "unit": "°C", "citations": ["SVT-317"], "pair": "signal-temperature-excluded-en", "id": "s43"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVI-371", "SVI-677"], "pair": "signal-illuminance-direct-cs", "id": "s44"}
+{"status": "answer", "value": "732.77", "unit": "lx", "citations": ["SVI-371"], "pair": "signal-illuminance-excluded-en", "id": "s45"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVL-166", "SVL-384"], "pair": "signal-level-excluded-en", "id": "s46"}
+{"status": "unknown", "value": null, "unit": null, "citations": [], "pair": null, "id": "s47"}
+{"status": "conflict", "value": null, "unit": null, "citations": ["SVP-861", "SVP-146"], "pair": "signal-pressure-excluded-en", "id": "s48"}

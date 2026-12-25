@@ -54,18 +54,22 @@ def read(path: Path, limit=MAX_BYTES) -> bytes:
     return data
 
 
-def contents(blob: bytes, prefix="") -> dict[str, bytes]:
+def contents(blob: bytes, prefix="", *, limit=MAX_BYTES) -> dict[str, bytes]:
     """Validate CRCs and keep bounded, uniquely named files in memory."""
     result = {}
     with ZipFile(BytesIO(blob)) as z:
         entries = z.infolist()
-        require(len(entries) <= 4096 and sum(e.file_size for e in entries) <= MAX_BYTES,
+        require(len(entries) <= 4096 and sum(e.file_size for e in entries) <= limit,
                 "unexpected archive size")
+        aliases = set()
         for item in entries:
             name = item.filename.removeprefix(prefix)
-            require(item.filename.startswith(prefix) and name not in result and "\\" not in name
+            require(item.filename.startswith(prefix) and name.casefold() not in aliases and "\\" not in name
+                    and ":" not in name and item.orig_filename == item.filename
+                    and (item.external_attr >> 16) & 0o170000 in (0, 0o100000)
                     and not {".", "..", ""}.intersection(name.split("/")),
                     "unexpected or repeated archive path")
+            aliases.add(name.casefold())
             result[name] = z.read(item)
     return result
 
@@ -189,6 +193,53 @@ def check_wheel(blob: bytes, version: str, source: dict[str, bytes] | None) -> N
                 "wheel code or datasets differ from the source ZIP")
 
 
+def inventory(files):
+    return "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items())).encode()
+
+
+def collection_source(files, version, wheel):
+    """Verify the 0.4.0 collection, then expose its classic pages to the original checks."""
+    require(version == "0.4.0", "unsupported collection version")
+    saved = files.get("SHA256SUMS")
+    require(saved == inventory({n: b for n, b in files.items() if n != "SHA256SUMS"}),
+            "collection manifest, paths or hashes differ")
+    demos = {f"explore/{name}{suffix}.html" for suffix in ("", ".cs")
+             for name in ("Districts-576", "Signal-48", "Agreement", "Filters", "Beroun", "Names")}
+    checks = (
+        ("evidence/", demos, "b33042ef10938303a54bdc6b5e939548b0e73287ff54d64fe22969002fa23072"),
+        ("audit/criteria/", set(), "8abd3c4ef90b47c696408bc3c10539080d7b605d8ad5535eb91db55bd6d0f676"),
+        ("explore/reader-tasks/", set(), "85164f2399a26359026a4d5ad81310af74b25bc1b9405714eb850951e60d5394"),
+    )
+    for folder, extra, fingerprint in checks:
+        subset = {n: b for n, b in files.items() if n.startswith(folder) or n in extra}
+        require(sha256(inventory(subset)).hexdigest() == fingerprint, "different registered content in " + folder)
+    for path, expected in (
+            ("audit/Veritas-0.3.0.zip", "93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a"),
+            ("share/veritas_table_bench-0.3.0-py3-none-any.whl",
+             "bea74e49e29ba543f7c4a4da4035e20f0f09d9876e04e5b73c628c54c61777ef")):
+        require(sha256(files.get(path, b"")).hexdigest() == expected, "altered original artifact " + path)
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        home = files.get("index" + suffix + ".html", b"")
+        require(f'<html lang="{lang}"'.encode() in home and b"<script" not in home.lower(),
+                "missing or invalid language menu")
+        for demo in (p for p in demos if p.endswith(".cs.html") == (lang == "cs")):
+            require(f'href="{demo}"'.encode() in home, "missing demonstration link " + demo)
+    source = {n.removeprefix("developer/"): b for n, b in files.items() if n.startswith("developer/")}
+    require(files.get("verify.py") and files["verify.py"] == source.get("tools/collection_verify.py"),
+            "the extracted verifier differs from its source")
+    packaged = files.get(f"share/veritas_table_bench-{version}-py3-none-any.whl")
+    require(packaged and (wheel is None or packaged == wheel), "missing or different packaged wheel")
+    check_wheel(packaged, version, source)
+    source["BUILD.txt"] = files.get("BUILD.txt", b"")
+    for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",
+                 "TABLES.html", "TERRITORIES.html", *(f"reader-tasks/{n}.zip" for n in PACKETS)):
+        require("explore/" + name in files, "missing page or task " + name)
+        if name in source:
+            require(source[name] == files["explore/" + name], "source and published page differ")
+        source[name] = files["explore/" + name]
+    return source
+
+
 def verify(folder: Path, *, only: str | None = None, expected: str | None = None,
            commit: str | None = None) -> dict:
     manifest = read(folder / "SHA256SUMS", 4096)
@@ -218,7 +269,9 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
     source = None
     revision = None
     if "zip" in data:
-        source = contents(data["zip"], base + "/")
+        source = contents(data["zip"], base + "/", limit=2 * MAX_BYTES if version == "0.4.0" else MAX_BYTES)
+        if any(n.startswith(("developer/", "evidence/", "explore/")) for n in source):
+            source = collection_source(source, version, data.get("wheel"))
         build = source.get("BUILD.txt", b"").decode("ascii")
         match = re.fullmatch(rf"Veritas Table Bench {re.escape(version)}\nGit commit ([a-f0-9]{{40}})\n", build)
         require(match, "source ZIP has an invalid BUILD.txt")

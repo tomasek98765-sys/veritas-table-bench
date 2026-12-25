@@ -1,0 +1,33 @@
+Veritas Table Bench 0.3.0    /    Complete offline collection    /    Úplný balíček
+
+ENGLISH
+Extract the whole ZIP. Open index.html in your browser.
+The first page works offline without scripts. The interactive reports need JavaScript.
+To see the original English district question, choose Inspect the first reply.
+
+ČESKY
+Rozbal celý ZIP. V prohlížeči otevři index.cs.html.
+Úvodní stránka funguje i bez skriptů. Interaktivní přehledy potřebují JavaScript.
+Vyber Prohlédnout první odpověď a pak Česky. Původní otázka je v angličtině.
+
+Folders / Složky
+  explore        Original reports and task ZIPs / Původní přehledy a zadání
+  guides         Bilingual instructions / Návody česky a anglicky
+  reader-demo    Public offline exercise / Veřejná ukázka bez připojení
+  developer      Full sources and tests / Úplné zdroje s testy
+  audit          Citation review and original ZIP / Kontrola citací a původní ZIP
+  share          Operator ZIP, practice ZIP and wheel / Balíčky pro obsluhu a wheel
+  audit/DATA.txt Czech statistical sources and license / Údaje ČSÚ a licence
+
+Quick offline check / Rychlá kontrola bez sítě
+From the top folder of a trusted copy / V hlavní složce důvěryhodné kopie
+Python 3.10+
+  python -IBS verify.py
+
+This collection includes solutions. Keep it away from blind readers.
+Send a reader only their task and approved configuration. Use the separate
+operator ZIP in share/ for collection. The Python wheel includes evaluator data.
+
+Složka obsahuje řešení. Nepředávej ji čtečce při slepém měření.
+Obsluze patří jen její zadání a schválené nastavení. Pro sběr slouží
+samostatný ZIP operator ve složce share/. Wheel obsahuje i data hodnotitele.

@@ -1,0 +1,37 @@
+Beroun • Adapted statistics / Upravené statistické údaje
+
+Czech Statistical Office (Český statistický úřad, ČSÚ)
+Population of Municipalities / Počet obyvatel v obcích k 1. lednu
+Table 3, Population of municipalities of the Czech Republic
+PDF page 3, District / Okres Beroun (CZ0202), Bavoryně to Otročiněves
+Population / Počet obyvatel → Total / celkem, Men / muži, Women / ženy
+
+1 January 2024 • product 130072-24, table 1300722403 v1.0
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-9vln2prayv
+https://csu.gov.cz/docs/107508/3e00574b-cd53-1cad-359c-b74df951754d/1300722403.pdf?version=1.0#page=3
+
+1 January 2025 • product 130072-25, table 1300722503 v1.0
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-rlm0s92pwn
+https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0#page=3
+
+Accessed / Ověřeno 25 December 2026 • CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu
+
+We matched municipal codes and names across two editions and kept the
+54 rows of CZ0202 on this page. The source totals check the two population
+columns. The test uses only men and women in the selected municipalities.
+We made one row per cell, added English and Czech labels, the unit “people”
+and local cell IDs. These IDs are not official municipal codes. The choice
+of municipalities, prompts and judgments belong to Veritas. The original
+PDFs are not included. ČSÚ did not design or endorse this test. Keep this
+credit with copies and reader packets, outside the model conversation.
+
+Z obou ročníků jsme převzali 54 obcí okresu Beroun na třetí straně tabulky.
+Záznamy jsme spojili podle kódu a názvu obce. Součet počtů mužů a žen jsme
+ověřili podle celkového počtu obyvatel. Pro vybrané obce jsme z každé buňky
+sloupců muži a ženy vytvořili jeden řádek a doplnili dvojjazyčný popis,
+jednotku „people“ a vlastní kód buňky. Kódy buněk nejsou úředními kódy obcí.
+Výběr, otázky a hodnocení vytvořil Veritas. Nejde o oficiální výstup ČSÚ.
+Původní PDF nepřikládáme. Uvedení zdroje zachovej u dat a zadání, mimo
+samotné dotazy předávané modelu.

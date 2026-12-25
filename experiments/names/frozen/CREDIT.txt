@@ -1,0 +1,32 @@
+Names-240 · Adapted statistics / Upravené statistické údaje
+Czech Statistical Office / Český statistický úřad (ČSÚ)
+Population of Municipalities / Počet obyvatel v obcích k 1. lednu 2025
+Product 130072-25 · Table 3 · 1300722503 v1.0 · 1 January 2025
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-rlm0s92pwn
+https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0
+PDF pages / Strany PDF    District / Okres     Municipality codes / Kódy obcí
+3                         CZ0202               531626, 531634
+20                        CZ020C               542199, 542202
+26                        CZ0314               562190, 549681
+71                        CZ0631               569216, 548359
+75                        CZ0633               561967, 537691
+
+Accessed / Ověřeno 25 December 2026 · CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu
+
+We selected five municipalities named exactly Olešná and the immediately
+following municipality in each district. The total population is the value
+in the task. The men and women columns are used to verify the transcription
+only. We added the unit “people”, qualified some labels with district codes
+and wrote the Czech and English questions. These are selected views of ten
+rows. The original PDF is not included. ČSÚ did not design or endorse this
+study. Keep this notice with the data, separate from the model input.
+
+Z každého z pěti okresů jsme vybrali obec s přesným názvem Olešná a obec
+hned pod ní v tabulce. Úloha používá celkový počet obyvatel. Sloupce muži
+a ženy slouží ke kontrole přepisu. Doplnili jsme jednotku „people“, některé
+názvy jsme rozšířili o kód okresu a vytvořili české a anglické otázky.
+Jde o výběr deseti řádků. Původní PDF nepřikládáme. ČSÚ není autorem
+studie a výsledky neschvaloval. Uvedení zdroje uchovej s daty, odděleně
+od textu předávaného modelu.

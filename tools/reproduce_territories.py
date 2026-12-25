@@ -13,7 +13,7 @@ from veritas.study_metrics import score, write_report
 from veritas.study_plan import create
 from veritas.study_review import write_review
 from veritas.submission import Submission
-from . import audit_territories, study_run, territory_metrics
+from . import audit_territories, engine_030, study_run, territory_metrics
 from .reproduce_study import _require, _verify_reader
 from .territories import ARCHIVE, prepare
 
@@ -37,7 +37,8 @@ def _check_archive() -> dict:
     _require(locked["plan_sha256"] == PLAN == digest((ARCHIVE / "plan.json").read_bytes()),
              "different original Territories-80 plan")
     for path, expected in locked["files"].items():
-        _require(digest((ARCHIVE.parents[2] / path).read_bytes()) == expected,
+        source = engine_030.original(path, (ARCHIVE.parents[2] / path).read_bytes())
+        _require(digest(source) == expected,
                  f"changed Territories-80 method or data in {path}")
     return locked
 

@@ -1,19 +1,36 @@
 # Veritas Table Bench
 
-[English](README.md) · [Podrobný návod](docs/walkthrough.cs.md) · [Vlastní CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Přispívání](CONTRIBUTING.md)
+[English](README.md) · [Vlastní měření](docs/fresh-study.cs.md) · [Návod](docs/walkthrough.cs.md) · [Přispívání](CONTRIBUTING.md)
 
-**Odpovídá citovaný řádek na otázku?** Veritas zkouší, zda asistent zohlední opravu zadání, upozorní na rozpor a pozná, kdy údaj v tabulce chybí. Ověří rozhodnutí, číslo, jednotku i všechny citované řádky. Ukázka i vyhodnocení fungují bez internetu.
+**Odpovídá citovaný řádek na otázku?** Veritas ověří rozhodnutí, hodnotu, jednotku i přesné zdrojové řádky. V češtině a angličtině zkouší opravy zadání, rozpory a chybějící údaje.
 
-**0.3.0** · **[Stáhnout celý ZIP · 5,7 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/Veritas-0.3.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/veritas_table_bench-0.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0/SHA256SUMS)
+**0.4.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/veritas_table_bench-0.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/SHA256SUMS)
 
-Rozbal celý **Veritas-0.3.0.zip**, otevři **index.html** a vyber **Česky**. Dostaneš šest přehledů a pět zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
+Rozbal celý **Veritas-0.4.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. K dispozici je šest ukázek a dvanáct sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
+
+**Pro stávající uživatele** · [Verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) zůstává ke stažení. Hodnoticí postup zůstal ve verzi 0.3.0, takže zachovává shodu s původními plány a výsledky.
+
+[Ukázka Districts-576](docs/demo/Districts-576.html) · [První kroky](docs/research.cs.md) · [Kontrola uložené dávky](docs/batch-responses.cs.md)
+
+![Oba modely uvedly pro Sokolov správný věk 43,2 roku, ale citovaly Cheb. Zveřejněné hodnoty jsou stejné.](docs/demo/overview.cs.png)
+
+Ve 192 otázkách nad skutečnými [údaji ČSÚ](experiments/districts/CREDIT.txt) měly dva malé místně trénované modely **40** a **20** správných hodnot s chybnými citacemi. Kontrola čísla a jednotky by všechny tyto chyby přehlédla. [Prohlédni si první odpovědi a zopakuj měření](experiments/districts/README.cs.md).
 
 ## Vyzkoušej si Veritas
 
+Na GitHubu u souboru HTML vyber **Download raw file** a staženou stránku otevři v prohlížeči. Přepni na češtinu. Ukázky fungují bez připojení a obsahují řešení.
+
 | Co máš k dispozici | Kde začít |
 | --- | --- |
-| Úplný ZIP pro **0.3.0** | Rozbal ho celý, otevři **index.html** a vyber **Česky**. Pod ukázkou najdeš odkazy na přehledy i zadání. |
-| Samostatný soubor HTML | Otevři staženou stránku v prohlížeči. Vyber **CS** a **Alespoň jednou nepodložené číslo**. |
+| [Districts-576](docs/demo/Districts-576.html) | Přepni rok, vypni větu o vynechání okresu nebo zkontroluj vlastní odpověď nad tabulkou s 50 okresy. |
+| [Řádky a pořadí slov](docs/demo/Filters.html) | Z 54 anglických dotazů s chybějícím názvem zvládl Window **45 s názvem na začátku a 1 s kódem na začátku**. [Ověř obě odpovědi nebo vyzkoušej vlastní CSV](docs/filters.cs.md). |
+| [Jak citace mění výsledek](docs/criteria.cs.md) | GRU zvládl o 31 případů Districts víc. Bez kontroly citací by naopak prošly o tři odpovědi víc modelu Window. Prohlédni si všech osm srovnání. |
+| [Společné chyby](docs/demo/Agreement.html) | V Districts se oba modely shodly na čísle i odpovídajícím řádku 157krát. **18krát se oba spletly.** [Ověř vlastní dvojici odpovědí](docs/agreement.cs.md). |
+| [Signal-48](docs/demo/Signal-48.html) | Porovnej první odpovědi u 24 dvojic otázek o měřidlech. [Postup a omezení](experiments/signal48/README.cs.md) |
+| [Stejné skóre, jiné chyby](docs/demo/Beroun.html) | Porovnej [28 rozdílných výsledků](experiments/placement/README.cs.md) nebo prozkoumej [citaci z Chrustenic](experiments/cells/README.cs.md). |
+| [Pět obcí jménem Olešná](docs/demo/Names.html) | Který řádek bys citoval? Porovnej [první odpovědi a pravidla](experiments/names/README.cs.md) u 240 otázek. |
+| Ověření výsledků | V hlavní složce zdrojů spusť `python -BS -m tools.recheck`. [Přepočítáš hodnocení](docs/research.cs.md#jak-zkontrolovat-důvěryhodnou-kopii) pro 9 636 odpovědí neuronových modelů a 4 848 samostatných kontrol pravidly bez připojení k modelu. |
+| Celý balíček pro práci bez připojení | V rozbaleném ZIPu otevři **index.cs.html**. Ve složce **explore/reader-tasks/** je dvanáct sad zadání bez řešení. |
 | Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Celou složku pro práci bez internetu sestavíš příkazem níže. |
 | Vlastní tabulku | V **START.html** nebo **Veritas.html** vyber **Vlastní CSV → Vyzkoušet vzor**. [Jak použít Excel](docs/walkthrough.cs.md#jak-použít-excel) |
 
@@ -24,6 +41,10 @@ python -BS -m tools.portable --include-files --out runs/demo
 Otevři **runs/demo/index.html** a vyber **Česky**. Příkaz spusť v kořenové složce projektu v Pythonu 3.10 nebo novějším. Výstupní složka musí být nová. Nepotřebuješ účet, připojení k modelu ani další balíčky.
 
 [Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally) · [Licence MIT](LICENSE)
+
+[Posuď otázky bez řešení](docs/key-review.cs.md) · [Připrav nový test](docs/fresh-study.cs.md) · [Předání zadání](docs/assignments.cs.md) · [Kontrola nastavení](docs/operator.cs.md)
+
+[Plán porovnání Qwen3 a SmolLM3](experiments/gguf/README.cs.md) zatím nemá výsledky měření.
 
 ## Správné číslo ze zrušeného požadavku
 
@@ -43,6 +64,8 @@ python -IBS tools/audit_study.py --case 0048
 ~~~
 
 [Samostatný kontrolní program](docs/audit.md) projde [tabulky](examples/study/evidence/tables.csv), [otázky](examples/study/evidence/queries.csv) a uložené odpovědi. Přepočítá obě měření a vypíše všech 12 řádků tabulky i šest formulací tohoto dotazu.
+
+**Co samotná kontrola odpovědi přehlédla?** V pilotu z údajů ČSÚ BernoulliNB u dvou otázek na věk ohlásil rozpor, ale citoval jiný okres. [Prohlédni si řádky a zopakuj kontrolu citací](docs/citations.cs.md) ve čtyřech studiích. Pro vytvoření samostatného přehledu ze zdrojů spusť `python -BS -m tools.portable --include-files --out runs/demo` a poté `python -BS -m tools.citation_review . --packets runs/demo/reader-tasks --out runs/citations.html`.
 
 ## Co změní jiné znění otázky?
 

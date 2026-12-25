@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import __version__
+from . import STUDY_VERSION
 from .data import key
 from .protocol import Study, digest, encoded
 from .study_plan import exposure_notes
@@ -70,7 +70,7 @@ class Evidence:
             for doc, rows in suite.documents.items():
                 self.tables[slug, doc] = ({row["id"]: (i, row) for i, row in enumerate(rows)},
                                           {key(row["label"]): row["id"] for row in rows})
-        self.info = {"version": __version__, "requests_sha256": study.packet.sha256,
+        self.info = {"version": STUDY_VERSION, "requests_sha256": study.packet.sha256,
                      "references_sha256": study.references_sha256,
                      "checked_development_sha256": report.get("checked_development_sha256", []),
                      "plan": report.get("plan"), "readers": [_reader(row) for row in report["runs"]]}

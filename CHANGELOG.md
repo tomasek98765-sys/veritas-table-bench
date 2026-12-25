@@ -1,5 +1,21 @@
 # Change log
 
+## 0.4.0
+
+- Open the complete [offline collection](docs/research.md) in English or Czech. It includes twelve task packets, six interactive demonstrations and an offline verifier.
+- The toolkit and dashboard are version 0.4.0. The study engine stays at 0.3.0 so the same plans, first attempts and reports can be checked byte for byte. The dashboard also imports 0.3.0 reports.
+
+- [Names-240](experiments/names/README.md) checks five municipalities named Olešná and five other municipalities. [Compare the first replies](docs/demo/Names.html) and inspect the effect of adding a district or changing table size. Contributions now include a matched study report.
+- Prepare Responses batch files offline from an existing assignment and reconcile each returned request ID. The reader runtime used for earlier measurements stays unchanged.
+- [Beroun-576](experiments/cells/README.md) checks year and column evidence. [Placement-768](experiments/placement/README.md) reuses the direct questions with different sentence orders. The [offline explorer](docs/demo/Beroun.html) compares all 28 cases where only one model passed and exposes the exact first replies and inputs.
+- Register new studies against 12 known packets. Beroun and Names retain their original screens of nine and eleven tasks. Rebuild 200 evidence and demo files with `python -BS -m tools.recheck`. This preserves the previous 173 files byte for byte.
+
+- [Signal-48](experiments/signal48/README.md) preserves the first outputs and weights of two small conditional language models. [Districts-576](experiments/districts/README.md) checks those frozen models on paired questions about real Czech district data.
+- Explore wrong citations offline, compare the two years and check a pasted answer in Czech or English. [Review a contribution](docs/submissions.md#check-the-cited-rows) with optional checks for wrong source rows and unsupported numbers.
+- [Register a new study](docs/fresh-study.md) with checks against twelve tasks, identical packets and a separate assignment digest for each planned reader.
+- [Check existing Responses batch files offline](docs/batch-responses.md). This adapter has local format tests. It has no provider-side test or API client.
+- The 0.3.0 evaluator, its original studies and wheel stay unchanged. The [GGUF comparison](experiments/gguf/README.md) is a plan with no measurements yet.
+
 ## 0.3.0
 
 Open **index.html** after extracting the full ZIP. Choose English or Czech, inspect the twelve rows behind a failed answer and follow the links to the six reports or five task ZIPs. The index works without JavaScript. The reports use JavaScript for interactive features.
