@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev13
+
+On Linux, CPython 3.12.14 passed 281 tests with the optional readers and training libraries. CPython 3.12.14 and 3.13.5 each passed 256 tests with 25 skips without site packages. All 247 dev12 tests remain in the suite. The 12 historical prediction files matched byte for byte, and four report JSON files matched apart from the version. Node.js 24 checked 3,000 starter, 8,328 extended and 3,456 study views in a simulated DOM. Browser layout for this revision still needs a separate check.
+
+The complete output directories of **python -BS -m tools.reproduce_study --rerun --out runs/study** matched across both Python versions on the same source. All 1,728 replies matched the archived bytes. A separate standard-library calculation from the staged prompts, CSVs, query annotations and raw replies checked 18 aggregate counts per classifier and the four paired changes. This was a project cross-check, with no independent external review. See [the study](docs/study.md) for the limits and [the contributor guide](CONTRIBUTING.md) for the release checks.
+
 ## 0.3.0.dev12
 
 Linux and Python 3.12.14 passed 247 tests with both optional readers, or 223 with 24 skips using only the standard library and Node.js. The 12 original predictions matched byte for byte and the four JSON reports matched except for the version. Node.js 24 checked 3,000 views in the starter and 8,328 in the extended replay, including the bilingual CSV controls in a simulated DOM. This revision has no separate browser layout check.
