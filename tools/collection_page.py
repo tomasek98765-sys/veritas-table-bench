@@ -125,7 +125,7 @@ def render(lang, content, wheel):
     main = f"""
 <section class="hero">
   <div>
-    <p class="kicker">{tr("Table reading · Offline edition", "Čtení tabulek · Offline verze")} 0.3.0</p>
+    <p class="kicker">{tr("Table reading · Study engine", "Čtení tabulek · Hodnoticí postup")} 0.3.0</p>
     <h1>{heading}</h1>
     <p class="intro">{tr("BernoulliNB spotted a conflict between a district code and a name. Both cited rows exist. One of them belongs to the district the question explicitly excludes.", "BernoulliNB rozpoznal rozpor mezi kódem a názvem okresu. Oba citované řádky existují. Jeden z nich patří okresu, který otázka výslovně vylučuje.")}</p>
     <div class="actions">

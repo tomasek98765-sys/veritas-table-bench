@@ -1,6 +1,6 @@
 # Complete offline collection for Veritas 0.3.0
 
-This page describes the earlier five-task package. The [research collection](research.md) adds two language model studies and seven individually verified task downloads in total. [Český návod](research.cs.md)
+This page describes the earlier five-task package. The [0.4.0 download](research.md) has twelve task packets and six interactive examples. [Český návod](research.cs.md)
 
 The collection combines the unchanged 0.3.0 evaluation package, a retrospective [citation review](citations.md), [assignment checks](assignments.md) and operator tools. The companion checkout has its own commit. The nested ZIP and wheel retain their original version and content.
 
