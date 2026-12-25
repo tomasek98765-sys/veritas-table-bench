@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev11
+
+On Linux, Python 3.12.14 passed 236 tests with both optional readers and 213 with 23 skips without site packages. All 12 fixed predictions matched the dev10 snapshot byte for byte. The four report JSON files matched after removing only the version field. The seven-suite replay passed 8,328 simulated case views with Node.js 24. The two examples in CS-EN.html passed 480 views.
+
+The revision check found one new price difference, one resolved difference and five persistent differences despite identical scores. The JUnit export had one failure among 30 candidate pair tests. Reversing the comparison in offline Chromium changed the selected new disagreement from C19 to A12. Checks at seven widths from 320 to 1280 CSS pixels verified that changing the displayed baseline keeps the download relative to run 1. Physical devices and other engines remain untested.
+
 ## 0.3.0.dev10
 
 The starting snapshot passed all 217 tests on Linux with Python 3.12.14, pdfplumber 0.11.9 and openpyxl 3.1.5. After adding bilingual coverage all 228 tests passed. The standard-library run passed 205 with 23 skips. The 12 prediction files and four report JSON files from the fixed suites matched the starting snapshot byte for byte. PDF extraction matched all five tables. [CI for the implementation](https://github.com/tomasek98765-sys/veritas-table-bench/actions/runs/51702803084) also passed on Linux with Python 3.10 and 3.12 and Windows with Python 3.13.

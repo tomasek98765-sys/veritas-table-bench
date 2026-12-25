@@ -310,7 +310,7 @@ This example fixes 55 cases and introduces no new failures. The names become **1
 
 ## Compare Czech and English responses
 
-To reproduce the example from the Veritas download, run these commands from the source tree.
+To reproduce the first exercise from the Veritas download, run these commands from the source tree.
 
 ~~~sh
 python -m tools.language_demo --out runs/pairs
@@ -352,9 +352,32 @@ python -m veritas restore runs/pairs --suite runs/pairs/suite --fail-on-language
 
 This example intentionally exits **1** and writes 60 JUnit tests with six failures. **--fail-on-language-difference** implies **--languages** and checks every run including the baseline. It returns **2** without writing a result when no pair can be compared. Identical wrong answers can pass the consistency check. Combine it with **--fail-on-errors** if both sides must be correct.
 
+### Detect new disagreements between revisions
+
+**--fail-on-new-language-difference** on **score**, **compare** or **restore** checks each candidate against the first run. Only a pair that agreed before and now disagrees can trigger this check. The two language checks are mutually exclusive. You can combine either one with **--fail-on-errors**, **--fail-on-regression** or **--fail-on-new-unsafe**.
+
+~~~sh
+python -m tools.language_demo --both --out runs/two-revisions
+python -m veritas restore runs/two-revisions/revisions --suite runs/two-revisions/revisions/suite --fail-on-new-language-difference --junit --out runs/review-pairs
+~~~
+
+The second command intentionally returns **1**. It writes a single failing JUnit case among 30. Both runs pass 51/60 questions and disagree on six pairs. One disagreement disappears, one appears and five persist. The English answer to the January C19 question changes from 349.50 Kč to the February price of 329.50 Kč. The Czech answer stays at 349.50 Kč. Open **runs/two-revisions/CS-EN.html → Before and after → Decision matrix → New differences** to inspect the questions and citations. Select **Now consistent** for the A12 change.
+
+Each entry in **languages.json → changes** identifies the **base** and **candidate**. A pair contributes to at most one of these counts.
+
+| Count | Earlier CS/EN responses | Candidate CS/EN responses |
+| --- | --- | --- |
+| new_differences | Agree | Differ |
+| resolved_differences | Differ | Agree |
+| persistent_differences | Differ | Differ, possibly in different fields |
+
+**transitions** lists only the pairs that moved between agreement and disagreement. Each entry has **cs** and **en** case IDs and two lists of differing fields, **before** and **after**. This is an additive field in the v1 report. Older files may lack **changes**. **--summary-only** keeps counts and numbered names, omitting **transitions**. Changing the baseline in the browser updates the visible counts and filters. Its download always uses the original first run.
+
+Two or more complete runs and at least one matched pair are required for the new-difference check. Otherwise the command returns **2** without creating the destination. With **--junit**, only candidates contribute pair tests. The failure code is **new_language_difference**. A previously inconsistent pair can become consistent when both replies are wrong. Use a correctness check as well.
+
 ### CI and JUnit XML
 
-Add **--junit** to `score`, `compare` or `restore` to generate **junit.xml** in the output directory. The language check writes one test per aligned pair per run. Used alone, it writes only these pair tests. When combined with a case check, it adds the pair tests to the first matching row below. The informational **--languages** option alone keeps the ordinary case tests.
+Add **--junit** to `score`, `compare` or `restore` to generate **junit.xml** in the output directory. A language check writes one test per aligned pair for every checked run. Used alone, it writes only these pair tests. When combined with a case check, it adds the pair tests to the first matching row below. The informational **--languages** option alone keeps the ordinary case tests.
 
 | Selected check | Test cases included in XML | Cases marked as failures | Exit on any such failure |
 | --- | --- | --- | --- |

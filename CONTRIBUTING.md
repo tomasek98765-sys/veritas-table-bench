@@ -52,7 +52,7 @@ Run **python -m tools.prices --out runs/months** and **node tests/dashboard.cjs 
 
 For reader and batch changes, try **python -m tools.recovery_demo --out runs/recovery**. This command checks original packet integrity and compares every batch and score output after two interruptions. Add **--lines 500 --batch-size 257** for the larger exercise.
 
-For bilingual diagnostics, run **python -m tools.language_demo --out runs/pairs** and **node tests/dashboard.cjs --stdin < runs/pairs/report.html**. The exercise has 30 matched queries and six deliberate differences. See [the expected results](docs/usage.md#compare-czech-and-english-responses).
+For bilingual diagnostics, run **python -m tools.language_demo --both --out runs/pairs** and **node tests/dashboard.cjs --stdin < runs/pairs/CS-EN.html**. Both exercises use the same 30 matched queries. The second moves one disagreement between questions without changing total accuracy. See [the expected results](docs/usage.md#compare-czech-and-english-responses).
 
 For an optional layout and download test, install Playwright in a separate development environment with its Chromium browser. Run **python -m tools.browser_check** or supply **--chromium /path/to/chromium**. Add **--screenshots runs/screens** to capture the two example pages at desktop and mobile widths. Only run the tool on trusted code. The browser uses a fresh offline context.
 

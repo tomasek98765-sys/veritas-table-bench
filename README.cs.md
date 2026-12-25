@@ -4,9 +4,9 @@
 
 **Umí asistent poznat, že si otázka protiřečí?** Veritas kontroluje, zda odpověď odpovídá zdrojové tabulce. Ověřuje číslo, znaménko, jednotku i citované řádky.
 
-**[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
+**[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/Veritas-0.3.0.dev11.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/veritas_table_bench-0.3.0.dev11-py3-none-any.whl)
 
-Rozbal vývojovou verzi **0.3.0.dev10** a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani připojení k internetu. V souboru **CS-EN.html** si můžeš vyzkoušet porovnávání českých a anglických odpovědí. V prohlížeči s jiným jazykem než češtinou nebo slovenštinou přepneš ovládání tlačítkem **CS**.
+Rozbal vývojovou verzi **0.3.0.dev11** a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani připojení k internetu. V souboru **CS-EN.html** si můžeš vyzkoušet porovnávání českých a anglických odpovědí. V prohlížeči s jiným jazykem než češtinou nebo slovenštinou přepneš ovládání tlačítkem **CS**.
 
 V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Plus stojí **690 Kč** a má kód **B07**. U otázky „Kolik stojí A12 Plus?“ je správné upozornit na rozpor a uvést oba řádky. U otázky „Kolik stojí A12 Start?“ stačí částka 490 Kč s citací A12.
 
@@ -27,6 +27,8 @@ Uložené odpovědi modelu jsou veřejná ukázka. Model ze stejné rodiny se po
 ## Mění se odpověď podle jazyka otázky?
 
 V **CS-EN.html** vyber **Rozdíly CS / EN**. Ukázka obsahuje 30 dvojic otázek. Šest dvojic má záměrně odlišné odpovědi. Vyber **Jiná jednotka** a přes **Druhá jazyková verze** porovnej obě měny. Volba **Stejná chyba** ukáže ještě jednu dvojici, ve které chybí citace v obou jazycích.
+
+Potom otevři **Před a po změně → Rozbor rozhodnutí**. Oba běhy mají 51 správných odpovědí ze 60 a šest rozdílů mezi jazyky. Vyber **Nové rozdíly**. U produktu C19 se objevila únorová cena v odpovědi na lednovou otázku. Původní chyba u A12 přitom zmizela. Přepínač **--fail-on-new-language-difference** takovou změnu odhalí i v automatickém testu.
 
 Ukázka je oddělená od 500 původních otázek a používá pravidla se záměrnými chybami. Nad vlastními výsledky přidej k příkazu **score** přepínač **--languages**. Porovnání vyžaduje právě jednu českou a jednu anglickou otázku se stejnou tabulkou, kódem a názvem. Ověření smyslu překladu zůstává na člověku. Viz [postup včetně testů pro CI](docs/usage.md#compare-czech-and-english-responses).
 

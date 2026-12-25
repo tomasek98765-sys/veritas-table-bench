@@ -4,9 +4,9 @@
 
 **Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations on 500 Czech and English questions. Bring your own CSV or test an assistant with an answer-key-free task packet. The browser and Python scorer work offline.
 
-**[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
+**[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/Veritas-0.3.0.dev11.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/veritas_table_bench-0.3.0.dev11-py3-none-any.whl) · [MIT license](LICENSE)
 
-Extract the development preview **0.3.0.dev10** and open **START.html** in a browser. No installation or API key is required. For a focused exercise, open **CS-EN.html** in the same folder. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
+Extract the development preview **0.3.0.dev11** and open **START.html** in a browser. No installation or API key is required. For a focused exercise, open **CS-EN.html** in the same folder. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
 
 ## A price can be genuine and still be wrong
 
@@ -27,7 +27,9 @@ The saved model run is a public, non-blind illustration. The [evaluation notes](
 
 Open **CS-EN.html** from the Veritas ZIP and select **CS / EN differences**. Six of 30 paired queries differ by design. Try **Unit differs** and follow **Other language** to compare the two replies. Then select **Same mistake** to find a missing citation in both languages.
 
-![Six scripted differences include one unsafe response only in Czech and one only in English.](docs/languages.png)
+Next, open **Before and after → Decision matrix**. Both runs pass 51 of 60 questions and both disagree across languages on six pairs. **New differences** reveals a February price on a January question for C19. The earlier mistake for A12 disappeared. Checking only the scores would miss the change.
+
+![Two revisions with six differences each. One disagreement is new, one is gone and five remain.](docs/languages.png)
 
 This exercise uses two local rules with deliberate errors and stays separate from the 500 benchmark questions. [Rebuild it, check your own runs or add the bilingual check to CI](docs/usage.md#compare-czech-and-english-responses).
 
@@ -112,6 +114,8 @@ python -m veritas score --track text --run "old=runs/rules/predictions-1.jsonl" 
 The first run is the baseline. Every later run is compared against it by case ID. The command exits with **1** for any previously passing case that now fails or any new unsupported answer, even when total accuracy improves. The report retains the affected IDs. Select the candidate run in the HTML report and choose **Regressed** or **Fixed** to inspect them.
 
 To test a new abstention policy, replace **--fail-on-regression** with **--fail-on-new-unsafe**. New abstentions still count as failed cases. The command exits with **1** only if a candidate gives an answer on a conflict or unknown case where the baseline gave none. Use **--fail-on-errors** for a zero-failure requirement. Input and usage errors exit with **2**.
+
+For a bilingual suite, **--fail-on-new-language-difference** checks whether a previously consistent Czech/English pair now disagrees. Combine it with a correctness check. Two identical wrong answers are still consistent. Try the [equal-score regression example](docs/usage.md#detect-new-disagreements-between-revisions).
 
 ## Compare saved reports
 

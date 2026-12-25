@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev11 · Development preview
+
+- Compare each matched Czech/English pair to its baseline in the offline report and in **languages.json**. Distinguish new, resolved and persistent differences. Select a count to inspect both questions.
+- Use **--fail-on-new-language-difference** in **score**, **compare** or **restore** to flag previously consistent pairs. Report candidate-only pair tests in JUnit and omit case identifiers with **--summary-only**.
+- Try **Before and after** in **CS-EN.html**. Both scripted runs pass 51 of 60 cases. A previously correct price changes and an older error disappears. [Reproduce both exercises](docs/usage.md#detect-new-disagreements-between-revisions) from the source. Continue reading dev10 reports.
+
 ## 0.3.0.dev10 · Development preview
 
 - Compare responses to matching Czech and English questions with **--languages**. Inspect changes to decisions, values, units and citations, plus unsupported numeric answers in a single language. Skip ambiguous matches.
