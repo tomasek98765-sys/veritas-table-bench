@@ -7,7 +7,7 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
 ## Contribute a measured result
 
-Try the [single-turn submission guide](docs/submissions.md) with the local rule first. For an actual run, preserve the first reply to every request, including malformed text and failures. Record the exact model revision and known settings, how the inputs reached it and any prior exposure. Score public replications separately from the [first test of the frozen classifiers](docs/study.md).
+Try the [single-turn submission guide](docs/submissions.md) or [connect a Python function](docs/python-reader.md) with the offline example first. For an actual run, preserve the first reply to every request, including malformed text and failures. Record the exact model revision and known settings, how the inputs reached it and any prior exposure. Score public replications separately from the [first test of the frozen classifiers](docs/study.md).
 
 Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
 

@@ -101,6 +101,8 @@ V **study.json** najdeš u běhů označených **unseen** položku **exposure_ch
 
 ## Jak navázat po přerušení
 
+Pokud model přijímá jeden dotaz a vrací text, [připoj vlastní funkci v Pythonu](python-reader.cs.md). V místní ukázce nejdřív uložíš prvních 13 pokusů, pak zbývajících 67. Žádná otázka se nepoloží dvakrát.
+
 Při práci s jednotlivými soubory rozděl zadání příkazem **study split**. V následujícím cvičení místní pravidlo zodpoví prvních sedm otázek z dvaceti. Příkaz **study progress** vypíše 13 chybějících odpovědí a záměrně vrátí kód 1. Spouštěj proto jednotlivé řádky postupně z kořenové složky projektu.
 
 ~~~sh

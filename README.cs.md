@@ -62,7 +62,7 @@ Otevři **TABLES.html** nebo [zopakuj pokus se šesti tabulkami](docs/tables.cs.
 ## Jak zapojit vlastní model
 
 1. [Vyber sadu](docs/submissions.md#choose-a-task) nebo [napiš vlastní otázky](docs/walkthrough.cs.md#piš-otázky-vlastními-slovy). Modelu předej pouze jedno zadání ze složky **reader-tasks**. Stránky HTML obsahují řešení.
-2. [Zaznamenej plán](docs/walkthrough.cs.md#zaznamenej-plán-před-první-odpovědí). Ulož každou první odpověď i neúspěšné pokusy. [Jak navázat po přerušení](docs/walkthrough.cs.md#jak-navázat-po-přerušení).
+2. [Zaznamenej plán](docs/walkthrough.cs.md#zaznamenej-plán-před-první-odpovědí). První odpovědi i neúspěšné pokusy ukládej [přímo z Pythonu](docs/python-reader.cs.md) nebo [po jednotlivých souborech](docs/walkthrough.cs.md#jak-navázat-po-přerušení).
 3. [Porovnej dvě verze](docs/study-checks.md). Citované řádky zkontroluj [v prohlížeči](docs/explain.md#výsledky-v-prohlížeči) nebo příkazem [study explain](docs/explain.md#vysvětlení-v-terminálu). Potom [připrav výsledky ke kontrole](docs/submissions.md#submit-for-review).
 
 [Kontroly vývoje](DEVELOPMENT.md) · [Změny](CHANGELOG.md) · [Bezpečnost](SECURITY.md) · [Licence MIT](LICENSE) · [Původ dat](NOTICE.md)

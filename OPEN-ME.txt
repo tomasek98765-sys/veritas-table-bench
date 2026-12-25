@@ -24,6 +24,7 @@ python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 Open TERRITORIES.html to see a correct conflict with the wrong evidence.
 Try the two years and both measures in the Czech Statistical Office data.
 Give a reader only reader-tasks/Territories-80.zip. See docs/territories.md.
+To collect replies from a Python function, follow docs/python-reader.md.
 python -BS -m tools.reproduce_territories --rerun --out runs/czech
 python -IBS tools/audit_territories.py
 
@@ -76,6 +77,7 @@ python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 V TERRITORIES.html prozkoumej správně rozpoznaný rozpor s chybnou citací.
 Vyzkoušej oba roky i ukazatele z tabulek ČSÚ. Čtečce dej pouze
 reader-tasks/Territories-80.zip. Návod najdeš v docs/territories.cs.md.
+Pro sběr odpovědí z vlastní funkce v Pythonu otevři docs/python-reader.cs.md.
 python -BS -m tools.reproduce_territories --rerun --out runs/czech
 python -IBS tools/audit_territories.py
 

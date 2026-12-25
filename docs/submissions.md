@@ -61,6 +61,8 @@ Use [study plan](plans.md) to record the task, answer key fingerprint, exact set
 
 ## Run once per question
 
+For a Python reader, [collect one raw result at a time](python-reader.md) with `run_reader`. The example stops after 13 prompts, resumes and exports the two files below. The [Czech guide](python-reader.cs.md) covers the same workflow.
+
 1. Decode each JSON line as UTF-8. The only message to the reader is the verbatim **prompt** string, including the final newline. Send one prompt per fresh context. Do not add examples, system or developer instructions, model tools, web access, structured-output enforcement or information from earlier requests. Check that the interface supports these conditions first.
 2. Keep one attempt for every outer **id** and its **prompt_sha256**. Record the full reply text without editing, extracting code blocks or correcting the answer ID. Do not discard failures or repeat them to improve a score.
 3. Write **raw.jsonl**, one outer JSON object per request. The following is an actual line from the [saved Bayes run](../examples/study/depots/bayes/responses.jsonl). The **output** field is a string so even an invalid reply can be preserved.

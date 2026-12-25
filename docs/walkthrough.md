@@ -114,6 +114,8 @@ The four-row CSV gives 12 matched queries. [Check coverage before testing](usage
 
 ## Test your own assistant
 
+If your model takes one prompt and returns text, [connect a Python function](python-reader.md). The offline example records the first 13 attempts and resumes the remaining 67 without submitting any question twice.
+
 For a reproducible study, [use one prompt per file](submissions.md#use-one-prompt-per-file). A 20-question example shows how to pause after seven replies, list pending requests and finish once. It preserves the first output even when a reader returns malformed text.
 
 **Without installing Python**, open START.html, switch to EN and choose **Test your answers**. Download the task ZIP for the selected suite. Give only that packet to your reader. Select the returned JSONL files together, name the run and choose **Score answers**. To try the workflow using a known result, save the selected run’s answers and import them under a new name. The page processes files locally and forgets added runs on reload. Keep the original JSONL files.

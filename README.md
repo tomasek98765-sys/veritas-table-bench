@@ -60,7 +60,7 @@ Open **TABLES.html** or [reproduce the six-table test](docs/tables.md). The ques
 ## Evaluate a reader
 
 1. [Choose a task](docs/submissions.md#choose-a-task) or [write your own questions](docs/usage.md#write-your-own-questions). Keep the HTML and answer keys with the evaluator. Give the reader only one packet from **reader-tasks/**.
-2. [Record a plan](docs/plans.md) before collection. Save each first reply, including failures. [Resume an interrupted run](docs/submissions.md#use-one-prompt-per-file) without silently repeating a request.
+2. [Record a plan](docs/plans.md) before collection. Collect first replies and failures [from a Python function](docs/python-reader.md) or [one file at a time](docs/submissions.md#use-one-prompt-per-file).
 3. [Compare revisions in CI](docs/study-checks.md). Inspect the cited rows [in a browser](docs/explain.md#review-in-a-browser) or with [study explain](docs/explain.md), then [submit the data for review](docs/submissions.md#submit-for-review).
 
 [Install the CLI](docs/walkthrough.md#install-or-develop) · [Development checks](DEVELOPMENT.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Data credits](NOTICE.md)

@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0rc7 · Release candidate
+
+- [Connect a Python function](docs/python-reader.md) to a reader packet. The [Czech guide](docs/python-reader.cs.md) includes the same offline example. No provider or model client is required.
+- Check the input digest before collection, keep the exact first text or a confirmed no-text outcome and export the two review files after the last request.
+- Pause and resume the same run. A pending attempt blocks further calls until its original outcome is recovered. Never repeat a request to fill the gap.
+
 ## 0.3.0rc6 · Release candidate
 
 - [Check 80 Czech and English requests on real public statistics](docs/territories.md). Compare the first attempts of two local classifiers, reproduce the scores offline and inspect the original source references. The [Czech guide](docs/territories.cs.md) includes the same commands.
