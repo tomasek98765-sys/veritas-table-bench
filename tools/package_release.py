@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -41,6 +42,31 @@ def reader_download(packet, path, count):
     return path.read_bytes()
 
 
+def check_source_archive(path: Path, snapshot: dict[str, bytes]) -> int:
+    """Require the same input files for Python source installs and a Git checkout."""
+    expected = {name for name in snapshot if not name.startswith(".")}
+    root = f"veritas_table_bench-{__version__}/"
+    seen = set()
+    with tarfile.open(path, "r:gz") as archive:
+        for member in archive:
+            if member.isdir():
+                continue
+            name = member.name.removeprefix(root)
+            if name == member.name or not member.isfile() or name in seen:
+                raise ValueError(f"unexpected source distribution member: {member.name}")
+            seen.add(name)
+            if name in snapshot:
+                with archive.extractfile(member) as item:
+                    if snapshot[name] != item.read():
+                        raise ValueError(f"source distribution changed {name}")
+            elif name not in ("PKG-INFO", "setup.cfg") and not name.startswith("veritas_table_bench.egg-info/"):
+                raise ValueError(f"extra file in source distribution: {name}")
+    missing = sorted(expected - seen)
+    if missing:
+        raise ValueError("source distribution is missing " + ", ".join(missing))
+    return len(expected)
+
+
 def build(target):
     if git("status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("commit or set aside local changes first")
@@ -57,6 +83,14 @@ def build(target):
         def run(*args):
             subprocess.run([sys.executable, *map(str, args)], cwd=source, env=env, check=True)
 
+        # Build inside the committed snapshot. The intermediate sdist contains
+        # timestamps and generated metadata, so only ship the reproducible outputs.
+        sdist = Path(tmp) / "sdist"
+        sdist.mkdir()
+        run("-B", "-c", "import sys, setuptools.build_meta as backend; backend.build_sdist(sys.argv[1])", sdist)
+        archive = sdist / f"veritas_table_bench-{__version__}.tar.gz"
+        checked = check_source_archive(archive, files)
+        print(f"Verified {checked} files in the Python source distribution.")
         replay, portable = Path(tmp) / "replay", Path(tmp) / "portable"
         run("-IBS", "tools/audit_study.py")
         run("-BS", "-m", "tools.replay", "--out", replay)
@@ -72,7 +106,7 @@ def build(target):
         write_zip(out / f"Veritas-{__version__}.zip", files)
         (out / f"Veritas-{__version__}.html").write_bytes(files["Veritas.html"])
         run("-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",
-            "--wheel-dir", out, ".")
+            "--wheel-dir", out, archive)
         wheel = out / f"veritas_table_bench-{__version__}-py3-none-any.whl"
         if not wheel.is_file():
             raise ValueError("wheel name does not match the version being packaged")
@@ -88,7 +122,7 @@ def main():
     args = parser.parse_args()
     try:
         commit = build(args.out)
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError, tarfile.TarError) as exc:
         parser.error(str(exc))
     print(f"Built {__version__} from {commit} in {args.out}")
 

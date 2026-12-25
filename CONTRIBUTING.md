@@ -74,7 +74,9 @@ For an optional layout and download test, install Playwright in a separate devel
 
 The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
-From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report from the committed source, checks its bytes, regenerates CS-EN.html and reruns both classifiers on the original and expanded packets. It creates the full source ZIP with four offline pages and three separate reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
+From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. Everything runs locally in a temporary copy of the commit. The builder checks every non-hidden project file in a Python source distribution against the Git snapshot, then uses that archive to build the wheel. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
+
+The builder recomputes both studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with four offline pages and three reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
 
 ## Propose a change
 

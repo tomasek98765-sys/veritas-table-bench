@@ -1,8 +1,8 @@
 include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md DEVELOPMENT.md START.html requirements-pdf.txt
-include OPEN-ME.txt
+include OPEN-ME.txt requirements-models.txt
 recursive-include veritas/assets *.css *.html *.js
-recursive-include docs *.md *.txt *.png
-recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv
+recursive-include docs *.md *.txt *.png *.svg
+recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv *.md *.sha256
 recursive-include tests *.py *.cjs
 recursive-include tools *.py
 recursive-include benchmark *.csv *.pdf *.jsonl *.md

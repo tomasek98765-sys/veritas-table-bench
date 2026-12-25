@@ -13,12 +13,16 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE.md", "docs/font-notice.txt"]
 keywords = ["evaluation", "grounding", "citations", "tables", "benchmark"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Testing",
     "Natural Language :: Czech",
     "Natural Language :: English",
 ]
+
+[project.urls]
+Repository = "https://github.com/tomasek98765-sys/veritas-table-bench"
+Issues = "https://github.com/tomasek98765-sys/veritas-table-bench/issues"
 
 [project.optional-dependencies]
 pdf = ["pdfplumber==0.11.9"]
