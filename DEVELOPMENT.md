@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev15
+
+Linux and CPython 3.12.14 passed 313 tests, including all 301 from dev14. With site packages disabled, CPython 3.12.14 and 3.13.5 each passed 288 and skipped 25 optional tests. Both interpreters produced byte-identical Veritas.html on this host. Node.js 24 exercised 6,936 combined, 3,456 wording, 3,000 starter and 8,328 extended case views in a simulated DOM. The tests compare every wording card with its raw output and verify the three embedded task archives. Browser layout and actual download clicks for this version still need testing.
+
+The [wording replay](docs/wordings.md#reproduce-both-readers) reproduced all 10,368 recorded replies, including the 1,728 original replies. Running **study score --require-wordings 6** separately wrote the same five score files. Both two-file submissions matched after collection from raw JSONL. The data-only reviewer verified both classifiers without running them. Requesting groups of five rejected all 864 groups of six before writing a packet. All 12 earlier prediction files still match byte for byte. The four earlier reports differ only in version.
+
 ## 0.3.0.dev14
 
 Linux and CPython 3.12.14 passed all 301 tests, retaining the 281 dev13 tests. With site packages disabled both CPython 3.12.14 and 3.13.5 passed 276 and skipped 25 optional tests. The portable HTML matched byte for byte between these interpreters on this machine. Node.js 24 checked 6,936 views in the combined report, 3,000 in the starter and 8,328 in the extended replay. These tests simulate the DOM. Real browser layout and download behavior for the combined viewer still need verification.
