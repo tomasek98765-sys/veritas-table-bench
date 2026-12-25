@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev16
+
+Linux and CPython 3.12.14 passed 325 tests, retaining all 313 from dev15. With site packages disabled CPython 3.12.14 and 3.13.5 each passed 300 and skipped 25 optional tests. The portable page and standalone JSON audit output were byte-identical across these interpreters on this host. Node.js 24 checked 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Browser layout and actual download clicks still need verification.
+
+The isolated checker recomputed 27 counts for each reader, overall and per language, using plain CSV and the original replies. It rejected a changed table value, a changed Czech pass count, substituted replies and an altered histogram. Running the two CI checks on the original wording submissions produced 77 new unsupported replies and 70 newly affected queries. Reversing the runs gave 197 and 0. Every failed test ID matched the corresponding changes list and case verdicts. Recovered all four dev15 starter reports, preserving the twelve prediction files, and verified the one deliberately introduced disagreement among 30 translated pairs in the revision exercise.
+
 ## 0.3.0.dev15
 
 Linux and CPython 3.12.14 passed 313 tests, including all 301 from dev14. With site packages disabled, CPython 3.12.14 and 3.13.5 each passed 288 and skipped 25 optional tests. Both interpreters produced byte-identical Veritas.html on this host. Node.js 24 exercised 6,936 combined, 3,456 wording, 3,000 starter and 8,328 extended case views in a simulated DOM. The tests compare every wording card with its raw output and verify the three embedded task archives. Browser layout and actual download clicks for this version still need testing.
