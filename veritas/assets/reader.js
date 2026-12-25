@@ -110,6 +110,10 @@ $("summaryDownload").onclick = () => {
   const text = JSON.stringify(VeritasScore.aggregate(data),null,2)+"\n";
   saveLocal("veritas-summary.json",text,"application/json");
 };
+$("languageDownload").onclick = () => {
+  const text = JSON.stringify(VeritasLanguages.aggregate(data,aligned),null,2)+"\n";
+  saveLocal("veritas-languages.json",text,"application/json");
+};
 $("readerSubmit").onclick = async () => {
   const name = $("readerName").value;
   if (!VeritasScore.printable(name)) return readerError("name");

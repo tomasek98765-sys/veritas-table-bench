@@ -1,14 +1,17 @@
 """Export Veritas verdicts to JUnit XML without embedding benchmark data."""
 
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def write_junit(path: Path, payload: dict, *, regression: bool = False,
-                new_unsafe: bool = False, errors: bool = False, anonymous: bool = False) -> None:
+                new_unsafe: bool = False, errors: bool = False, anonymous: bool = False,
+                languages: dict | None = None) -> None:
     """Report all failures unless only comparison gates are active."""
     compare = (regression or new_unsafe) and not errors
     runs = payload["runs"][1:] if compare else payload["runs"]
+    if languages is not None and not (compare or errors):
+        runs = []
     root = ET.Element("testsuites", errors="0", skipped="0")
     total = failed = 0
     for index, run in enumerate(runs):
@@ -37,6 +40,20 @@ def write_junit(path: Path, payload: dict, *, regression: bool = False,
         suite.set("failures", str(failures))
         total += len(items)
         failed += failures
+
+    if languages is not None:
+        for index, run in enumerate(languages["runs"], 1):
+            name = f"run-{index}" if anonymous else run["name"]
+            label = f"CS/EN · {name}"
+            suite = ET.SubElement(root, "testsuite", name=label, tests=str(len(run["pairs"])),
+                                  errors="0", skipped="0", failures=str(run["different"]))
+            for number, pair in enumerate(run["pairs"], 1):
+                title = f"pair-{number:05d}" if anonymous else f"{pair['cs']} / {pair['en']}"
+                case = ET.SubElement(suite, "testcase", classname=label, name=title)
+                if pair["differences"]:
+                    ET.SubElement(case, "failure", type="language_difference", message=", ".join(pair["differences"]))
+            total += len(run["pairs"])
+            failed += run["different"]
 
     root.set("tests", str(total))
     root.set("failures", str(failed))

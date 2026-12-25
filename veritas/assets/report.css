@@ -49,6 +49,18 @@ h3{font-size:16px;letter-spacing:-.015em}
 #analysis .subtle{margin-top:6px;max-width:50ch}
 #summaryDownload{margin-top:5px}
 #analysis #summaryNote{margin:0;font-size:12px}
+#languageReview{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.8fr;gap:12px 24px;align-items:center;
+  padding-top:16px;border-top:1px solid var(--line);margin-top:5px}
+#languageDownload{margin-top:5px}
+#languageCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#languageCounts button{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;line-height:1.3;min-height:64px;gap:4px;padding:8px 4px;font-size:13px;overflow-wrap:anywhere}
+#languageCounts button b{font-size:19px}
+#languageCounts .both_passed{color:var(--teal);background:var(--mint)}
+#languageCounts .different,#languageCounts .same_failed{grid-column:span 2;flex-direction:row;gap:10px;min-height:43px;background:var(--paper)}
+#languageCounts .same_failed b{color:var(--amber)}
+#languageCounts button[aria-pressed=true],#languageCounts button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#languageCounts button:disabled{opacity:.68}
 #matrix{border-spacing:4px;border-collapse:separate;table-layout:fixed}
 #matrix th,#matrix td{text-align:center;border:0;padding:0;width:20%;background:none;overflow-wrap:anywhere}
 #matrix th{line-height:1.25;padding:3px}
@@ -70,6 +82,7 @@ h3{font-size:16px;letter-spacing:-.015em}
 #switch button{min-height:40px;padding:7px 12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
 #switch [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 #switch:empty{display:none}
+#suiteSelect{display:none}
 .suite-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px}
 .import-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 #openBuilder{min-height:40px;color:var(--teal)}
@@ -229,9 +242,10 @@ td:first-child{font-family:var(--mono)}
 td.warn{font-weight:600}
 #legend{margin-top:9px;display:flex;align-items:center;gap:7px}
 #legend:before{content:"";width:11px;height:11px;background:#d3f0e7;border-radius:2px}
-#pairBox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+#pairBox,#parallelBox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .link{text-align:left;padding-block:5px;overflow-wrap:anywhere}
-#pair span{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+#pair span,#parallel span{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+#parallelResult{margin-top:5px;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
 .empty{padding:28px 20px;text-align:center}
 footer{padding:22px 0 40px}
 dialog{max-width:min(92vw,600px);padding:25px;color:var(--ink);overflow-wrap:anywhere}
@@ -246,6 +260,11 @@ dialog p{margin-top:13px}
   article{padding:17px}
 }
 @media(max-width:840px){
+  #switch{display:none}
+  #suiteSelect{display:block;max-width:100%;margin:0 0 14px;padding:8px 12px;min-height:40px;
+    font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+  #languageReview{display:block;margin-top:14px}
+  #languageCounts{margin-top:10px}
   #analysis{display:block;padding:15px}
   #matrix{margin-top:10px}
   .summary-bar{margin:9px 0 0;gap:7px;justify-content:space-between}
@@ -270,7 +289,8 @@ dialog p{margin-top:13px}
   .tools{gap:3px}
   .head .icon{padding:8px}
   #print span,#help span{display:none}
-  #switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px;width:100%}
+  #suiteSelect{width:100%;margin:0 0 9px}
+  #languageCounts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .import-actions{width:100%}
   .import-actions button{flex:1 1 124px;padding:7px}
   #reader,#builder,#files,#chat{padding:17px}
@@ -284,9 +304,7 @@ dialog p{margin-top:13px}
   #csvPreview{padding-inline:6px}
   #csvPreview td,#csvPreview th{padding-inline:2px;font-size:12px}
   .reader-buttons button{flex:1 1 100%}
-  #switch button{margin:0;font-size:13px;padding:7px;justify-content:space-between}
   .intro .flex{gap:6px}
-  #switch button:last-child:nth-child(odd){grid-column:span 2}
   #subtitle{font-size:14px}
   #scope{font-size:11px}
   .panel{border-radius:12px}
@@ -310,8 +328,6 @@ dialog p{margin-top:13px}
   #matrix button{min-height:42px}
   #matrix th{font-size:11px;padding:3px 0}
   #matrix td{font-size:13px}
-  #switch button{gap:4px;line-height:1.3}
-  #switch small{font-size:11px;padding:3px 4px}
   .result{padding:12px 9px}
   .value{font-size:18px}
   .result .eyebrow,.cites{font-size:12px}
@@ -336,6 +352,8 @@ dialog p{margin-top:13px}
   #matrix th{font-size:10px}
 }
 @media print{
+  #switch{display:flex}
+  #suiteSelect,#parallelBox,#languageDownload{display:none!important}
   .import-actions,#summaryDownload,#summaryNote{display:none}
   :root{background:white}
   .head>.tools,article .tools,#questions,#showList,.evidence button,#pairBox,#switch [aria-pressed=false],dialog,#analyze,#baseChoice{display:none!important}

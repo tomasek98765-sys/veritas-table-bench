@@ -133,7 +133,7 @@
       current=cases.find(c=>c.id===selection.id) || cases.find(c=>!run.items[c.id].passed) || cases[0];
       setup();
       reset();
-      $("switch").lastChild.focus();
+      focusSuite();
     } catch (e) {
       if (ticket===id && dialog.open) error(e.code);
     }

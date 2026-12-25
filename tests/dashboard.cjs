@@ -52,8 +52,10 @@ function boot(json){
       .replaceAll("&quot;",'"').replaceAll("&#x27;","'").replaceAll("&lt;","<")
       .replaceAll("&gt;",">").replaceAll("&amp;","&");
   document.getElementById("scopeData").setAttribute("data-versions",source.match(/data-versions="([^"]+)"/)[1]);
-  if(json===packet)
+  if(json===packet) {
+    document.getElementById("scopeData").setAttribute("data-languages",source.match(/data-languages="([\d,[\]]+)"/)[1]);
     document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
+  }
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
   const sandbox = vm.createContext({document,getComputedStyle,TextDecoder,TextEncoder,
     crypto:require("node:crypto").webcrypto});
@@ -523,6 +525,55 @@ big("showRows").onclick();
 assert.ok(big("rowsPages").hidden);
 assert.equal(big("rows").children.length,2);
 selected(1199);
+function languageTest(){
+  const {$:ui}=boot(packet);
+  const select=ui("suiteSelect");
+  assert.equal(select.hidden,suites.length<2);
+  if(suites.length>1) assert.equal(select.children.length,suites.length);
+  const idx=JSON.parse(ui("scopeData").getAttribute("data-languages"));
+  ui("analyze").onclick();
+  for(const [i,suite] of suites.entries()) {
+    select.value=String(i);
+    select.onchange();
+    if(suites.length>1) assert.ok(pressed(ui("switch").children[i]));
+    const [pairs,unmatched,ambiguous]=idx[i];
+    assert.equal(pairs.length*2+unmatched+ambiguous,suite.cases.length);
+    assert.equal(ui("languageReview").hidden,!pairs.length);
+    if(!pairs.length) continue;
+    for (const [j,entry] of suite.runs.entries()) {
+      ui("report").children[j+1].onclick();
+      const outcomes=[0,0,0,0];
+      for (const [a,b] of pairs) {
+        const cs=suite.cases[a],en=suite.cases[b];
+        assert.equal(cs.lang,"cs");
+        assert.equal(en.lang,"en");
+        assert.equal(cs.doc,en.doc);
+        assert.equal(cs.query.id,en.query.id);
+        const pos=(entry.items[cs.id].passed ? 0 : 2)+(entry.items[en.id].passed ? 0 : 1);
+        outcomes[pos]++;
+      }
+      const counts=ui("languageCounts");
+      assert.deepEqual(counts.children.slice(0,4).map(b=>Number(b.lastChild.textContent)),outcomes);
+      const group=outcomes.findIndex(n=>n>0);
+      counts.children[group].onclick();
+      assert.equal(ui("quantity").textContent,outcomes[group]*2+" z "+suite.cases.length);
+      assert.equal(ui("parallelBox").hidden,false);
+      const original=ui("case").textContent;
+      ui("parallel").onclick();
+      assert.notEqual(ui("case").textContent,original);
+      assert.equal(ui("quantity").textContent,outcomes[group]*2+" z "+suite.cases.length);
+      ui("en").onclick();
+      assert.ok(pressed(counts.children[group]));
+      assert.equal(select.value,String(i));
+      ui("parallel").onclick();
+      assert.equal(ui("case").textContent,original);
+      ui("cs").onclick();
+      counts.children[group].onclick();
+      assert.equal(ui("issueFilter").value,"");
+    }
+  }
+}
+languageTest();
 async function readerTest(){
   const {$:ui}=boot(packet);
   ui("en").onclick();

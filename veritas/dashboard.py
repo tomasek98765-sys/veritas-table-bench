@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZipInfo
 from .archive import REPORT_VERSIONS
 from .data import FIELDS, SLUG
 from .datasets import packet_guide
+from .languages import alignment
 from .prompts import instructions
 from .scope import browser_index
 
@@ -93,6 +94,16 @@ def _fallback(reports: list[dict]) -> str:
     return "".join(blocks)
 
 
+def _language_index(report: dict) -> list:
+    """Keep the static summary available for legacy payloads without selectors."""
+    cases = report.get("cases", [])
+    if any(not isinstance(c, dict) or not isinstance(c.get("query"), dict) or
+           not {"doc", "lang"} <= c.keys() or not {"id", "label"} <= c["query"].keys() for c in cases):
+        return [[], len(cases), 0]
+    index = alignment(cases)
+    return [index["pairs"], index["unmatched_cases"], index["ambiguous_cases"]]
+
+
 def render(payload: dict, *other: dict) -> str:
     """Embed a complete evaluation in an offline, deterministic HTML document."""
     reports = [payload, *other]
@@ -102,6 +113,7 @@ def render(payload: dict, *other: dict) -> str:
     # A JSON script is still a raw-text HTML element. Escape every possible
     # closing tag and HTML comment opener, even inside a quoted JSON value.
     safe = raw.translate({60: r"\u003c", 62: r"\u003e", 38: r"\u0026"})
+    matches = [_language_index(r) for r in reports]
     digest = base64.b64encode(hashlib.sha256(_JS.encode()).digest()).decode()
     return (
         _HTML.replace("SCRIPT_HASH", digest)
@@ -112,6 +124,7 @@ def render(payload: dict, *other: dict) -> str:
         .replace("GUIDE_TEXT", escape(packet_guide("text", "csv")))
         .replace("GUIDE_STRUCTURED", escape(packet_guide("structured", "csv")))
         .replace("SCOPE_INDEX", json.dumps([browser_index(r) for r in reports], separators=(",", ":")))
+        .replace("LANGUAGE_INDEX", json.dumps(matches, separators=(",", ":")))
         .replace("READER_ZIPS", ",".join(_reader_zip(report) for report in reports))
         .replace("STATIC_SUMMARY", _fallback(reports))
         + '<script type="application/json" id="data">'
@@ -128,5 +141,5 @@ def _asset(name: str) -> str:
 
 _HTML = _asset("report.html").replace("DASHBOARD_CSS", _asset("report.css"))
 _JS = "\n".join(_asset(name) for name in (
-    "score.js", "csv.js", "packet.js", "build.js", "archive.js", "prompts.js", "report.js",
+    "score.js", "csv.js", "packet.js", "build.js", "archive.js", "prompts.js", "languages.js", "report.js",
     "reader.js", "builder.js", "files.js", "chat.js"))

@@ -112,6 +112,8 @@ def _parser() -> argparse.ArgumentParser:
                              help="write counts by language or document to breakdown.json")
             cmd.add_argument("--scope", action="store_true",
                              help="identify failed answers supported by another table in scope.json")
+            cmd.add_argument("--languages", action="store_true",
+                             help="compare Czech and English answers to the same selectors in languages.json")
         if name in ("demo", "export"):
             cmd.add_argument("--track", choices=["text", "structured"], default="text",
                              help="text excludes annotated selectors (default)")
@@ -141,6 +143,8 @@ def _parser() -> argparse.ArgumentParser:
                              help="exit 1 for any new unsafe answer vs first run")
             cmd.add_argument("--fail-on-errors", action="store_true",
                              help="exit 1 for any failed case after writing results")
+            cmd.add_argument("--fail-on-language-difference", action="store_true",
+                             help="exit 1 if matched CS and EN responses differ, implies --languages")
     return parser
 
 
@@ -352,6 +356,19 @@ def main(argv: list[str] | None = None) -> int:
                                            counts_only=args.summary_only)
                 if (args.fail_on_regression or args.fail_on_new_unsafe) and len(report["runs"]) < 2:
                     raise ValueError("comparison checks require at least two saved runs")
+            language_gate = args.command != "demo" and args.fail_on_language_difference
+            language_failed = False
+            if args.languages or language_gate:
+                from .languages import counts_only
+                from .languages import diagnose as compare_languages
+
+                languages = compare_languages(report)
+                if language_gate and not languages["aligned"]:
+                    raise ValueError("--fail-on-language-difference needs at least one matched CS/EN query")
+                language_failed = language_gate and any(entry["different"] for entry in languages["runs"])
+                public = counts_only(languages) if args.summary_only else languages
+                (folder / "languages.json").write_text(json.dumps(public, indent=2, ensure_ascii=False) + "\n",
+                                                        encoding="utf-8", newline="\n")
             if args.summary_only:
                 from .summary import grouped_counts, write_counts
 
@@ -379,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
 
                 write_junit(folder / "junit.xml", report, regression=args.fail_on_regression,
                             new_unsafe=args.fail_on_new_unsafe, errors=args.fail_on_errors,
-                            anonymous=args.summary_only)
+                            anonymous=args.summary_only, languages=languages if language_gate else None)
         print(table)
         if args.summary_only:
             print("Counts only: summary.json")
@@ -387,6 +404,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Report: {args.out / 'report.html'}")
             if args.command == "restore":
                 print(f'Restored all runs. Use --suite "{original or (args.out / "suite").resolve()}"')
+        if args.languages or language_gate:
+            print(f"CS/EN: {public['aligned']} matched queries, {public['unmatched_cases']} unmatched cases, "
+                  f"{public['ambiguous_cases']} ambiguous cases. See languages.json")
+            for entry in public["runs"]:
+                print(f"  {entry['name']} | {entry['both_passed']} pass in both languages | "
+                      f"{entry['different']} responses differ | {entry['same_failed']} identical failures")
         if args.scope:
             print(f"Scope: {scope['with_alternative']} of {scope['total']} cases have an alternative in another table")
             for entry in scope["runs"]:
@@ -404,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.junit:
             print("JUnit: junit.xml" if args.summary_only else f"JUnit: {args.out / 'junit.xml'}")
-        return _exit_status(args, report)
+        return int(language_failed or _exit_status(args, report))
     except (OSError, ValueError, csv.Error) as exc:
         print(f"veritas: {exc}", file=sys.stderr)
         return 2

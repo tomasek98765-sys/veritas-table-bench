@@ -259,7 +259,7 @@
       dialog.close();
       language(lang);
       choose(report);
-      $("switch").lastChild.focus();
+      focusSuite();
     } catch (error) {
       if (ticket===generation && dialog.open) fail(error);
     }

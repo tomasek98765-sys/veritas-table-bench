@@ -35,6 +35,7 @@ DASHBOARD_CSS</style>
   </div>
   <div class="suite-bar">
     <nav id="switch"></nav>
+    <select id="suiteSelect" hidden></select>
     <div class="import-actions">
       <button class="icon border" id="openFiles" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v11H3Zm0-8h18"/></svg>
@@ -67,6 +68,14 @@ DASHBOARD_CSS</style>
       <p class="subtle" id="summaryNote"></p>
     </div>
     <table id="matrix" aria-labelledby="analysisTitle" aria-describedby="analysisNote"></table>
+    <section id="languageReview" aria-labelledby="languageTitle" hidden>
+      <div>
+        <h2 id="languageTitle"></h2>
+        <p id="languageNote" class="subtle"></p>
+        <button id="languageDownload" class="link"></button>
+      </div>
+      <div id="languageCounts"></div>
+    </section>
   </section>
   <div class="grid">
     <button id="showList" class="border icon" aria-expanded="false" aria-controls="questions"><span id="listLabel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -129,13 +138,17 @@ DASHBOARD_CSS</style>
       <div id="legend" class="subtle"></div>
       <p id="missing" class="subtle"></p>
       <div id="pairBox"><button class="link" id="pair"></button></div>
+      <div id="parallelBox" hidden>
+        <button class="link" id="parallel"></button>
+        <div id="parallelResult"></div>
+      </div>
     </article>
     <div id="empty" class="empty panel" hidden><h3 id="none"></h3><button class="link" id="reset"></button></div>
   </div>
   <footer class="subtle" id="footer"></footer>
 </main>
 <div id="packets" data-zips="READER_ZIPS" hidden></div>
-<div id="scopeData" data-index="SCOPE_INDEX" data-versions="VALID_VERSIONS" hidden></div>
+<div id="scopeData" data-index="SCOPE_INDEX" data-languages="LANGUAGE_INDEX" data-versions="VALID_VERSIONS" hidden></div>
 <div id="textGuide" hidden>GUIDE_TEXT</div>
 <div id="structuredGuide" hidden>GUIDE_STRUCTURED</div>
 <div id="chatInstructions" hidden>CHAT_INSTRUCTIONS</div>

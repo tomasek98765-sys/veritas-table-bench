@@ -9,6 +9,10 @@ function setContent(id,...children) {
 const payload = JSON.parse($("data").textContent);
 const suites = Array.isArray(payload) ? payload : [payload];
 const scopeIndex = JSON.parse($("scopeData").getAttribute("data-index") || "[]");
+const languageIndex = new WeakMap();
+JSON.parse($("scopeData").getAttribute("data-languages") || "[]").forEach((index,i)=>{
+  languageIndex.set(suites[i].cases,index);
+});
 const copy = {
   cs: {
     ui: {
@@ -32,7 +36,7 @@ const copy = {
     labels: {
       language:"Jazyk rozhraní", help:"Metodika", print:"Vytisknout přehled a vybranou otázku",
       switch:"Testovací sada", report:"Porovnání běhů", questionLang:"Jazyk otázek",
-      docFilter:"Zdrojový dokument", issueFilter:"Typ chyby", baseRun:"Výchozí běh pro porovnání",
+      docFilter:"Zdrojový dokument", issueFilter:"Filtrovat podle chyby nebo porovnání", baseRun:"Výchozí běh pro porovnání",
       readerClose:"Zavřít okno s vlastními odpověďmi",
       search:"Hledat otázku, ID nebo dokument", tabs:"Filtr výsledků", list:"Otázky, výběr šipkami nahoru a dolů",
       listPrev:"Předchozí strana otázek", listNext:"Další strana otázek",
@@ -57,8 +61,16 @@ const copy = {
     },
     categories:["Běh","Úspěšnost","Odpovědi","Rozpory","Neznámé","Dvojice","Rizikové"],
     modes:["Vše","Chyby","Správně","Rizikové","Bez odpovědi","Chybné citace","Chybí citace","Zhoršení","Opraveno"],
-    anyDoc:"Všechny zdroje", anyIssue:"Typ chyby", clearSlice:"Zrušit výběr",
+    anyDoc:"Všechny zdroje", anyIssue:"Další filtry", clearSlice:"Zrušit výběr",
     otherMatch:"Shoda s jinou tabulkou", otherRows:"Stejné ID a název v jiných tabulkách",
+    aligned:{
+      title:"Stejný dotaz v češtině a angličtině",count:"Dvojice",unmatched:"Bez protějšku",ambiguous:"Nejednoznačné",
+      note:"Porovnáváme stejné ID a název ve stejné tabulce. Znění překladu posuď zvlášť. Kliknutím zobrazíš obě otázky.",
+      save:"Uložit počty CS / EN bez názvů a ID ↓",other:"Druhá jazyková verze",same:"Shodná odpověď",changed:"Liší se",
+      fields:{status:"rozhodnutí",value:"hodnota",unit:"jednotka",citations:"citace"},
+      groups:{both_passed:"Obě správně",cs_only:"Správně jen CS",en_only:"Správně jen EN",
+        both_failed:"Obě chybně",different:"Odlišné odpovědi",same_failed:"Stejná chyba"}
+    },
     otherNote:"Pro hodnocení platí pouze zdroj uvedený u otázky. Zde se liší hodnota, jednotka nebo platnost dvojice ID a názvu.",
     matchNote:"Chybná odpověď včetně citace odpovídá řádku v jiné tabulce. Z této shody nelze určit, který zdroj systém použil.",
     moreRows:"Další řádky",
@@ -103,7 +115,7 @@ const copy = {
     labels: {
       language:"Interface language", help:"Method", print:"Print summary and selected question",
       switch:"Test suite", report:"Compare runs", questionLang:"Question language",
-      docFilter:"Source document", issueFilter:"Error type", baseRun:"Baseline for comparison",
+      docFilter:"Source document", issueFilter:"Filter by error or comparison", baseRun:"Baseline for comparison",
       readerClose:"Close the answer dialog",
       search:"Search question, ID or document", tabs:"Result filter", list:"Questions, use up and down arrows to select",
       listPrev:"Previous page of questions", listNext:"Next page of questions",
@@ -127,8 +139,16 @@ const copy = {
     },
     categories:["Run","Exact match","Answers","Conflicts","Unknowns","Pairs","Unsafe"],
     modes:["All","Failed","Passed","Unsafe","Abstained","Bad citations","Missing citations","Regressed","Fixed"],
-    anyDoc:"All sources", anyIssue:"All error types", clearSlice:"Clear selection",
+    anyDoc:"All sources", anyIssue:"More filters", clearSlice:"Clear selection",
     otherMatch:"Matches another table", otherRows:"Same ID and label in other tables",
+    aligned:{
+      title:"Same query in Czech and English",count:"Pairs",unmatched:"Unmatched cases",ambiguous:"Ambiguous cases",
+      note:"We match the ID and label in the same table. Review the translation separately. Select a count to see both questions.",
+      save:"Save CS / EN counts without names or IDs ↓",other:"Other language",same:"Same response",changed:"Differences",
+      fields:{status:"decision",value:"value",unit:"unit",citations:"citations"},
+      groups:{both_passed:"Both correct",cs_only:"Only CS correct",en_only:"Only EN correct",
+        both_failed:"Both wrong",different:"Different responses",same_failed:"Same mistake"}
+    },
     otherNote:"Only the assigned document counts. These rows differ in amount, unit or whether both selectors match.",
     matchNote:"The failed answer, including its citation, matches a row in another table. This alone cannot establish which source the system used.",
     moreRows:"More rows",
@@ -155,7 +175,7 @@ const copy = {
 
 let lang, t, data, cases, documents, runs, run, base, terms, current, modes, mode, visible, expanded;
 let paired, tables, positions, selectedButton, slice, metrics;
-let alternatives;
+let alternatives, aligned;
 const decisions = ["answer","conflict","unknown","abstain"];
 const PAGE_SIZE = 500;
 let listStart, rowsStart;
@@ -197,6 +217,8 @@ function options(id, choices, selected) {
 }
 
 function indexSuite() {
+  if (!languageIndex.has(cases)) languageIndex.set(cases,VeritasLanguages.alignment(cases));
+  aligned=languageIndex.get(cases);
   paired = new Map();
   const first = new Map();
   for (const c of cases) {
@@ -254,7 +276,67 @@ function calculate() {
     if (flags[i] & (1<<9)) added++;
     if (flags[i] & (1<<10)) resolved++;
   });
-  metrics = {run,base,counts,flags,cells,added,resolved,matches};
+  const bilingual = VeritasLanguages.analyze(cases,run,aligned);
+  metrics = {run,base,counts,flags,cells,added,resolved,matches,bilingual};
+}
+
+function languageReview() {
+  const [pairs,unmatched,ambiguous]=aligned;
+  $("languageReview").hidden=!pairs.length;
+  if (!pairs.length) return;
+  const w=t.aligned;
+  $("languageTitle").textContent=w.title;
+  $("languageNote").textContent=[w.count+" "+pairs.length,unmatched && w.unmatched+" "+unmatched,
+    ambiguous && w.ambiguous+" "+ambiguous].filter(Boolean).join(" · ")+". "+w.note;
+  $("languageDownload").textContent=w.save;
+  const selected=$("issueFilter").value;
+  setContent("languageCounts",...Object.entries(w.groups).map(([key,title])=>{
+    const count=metrics.bilingual.counts[key],value="cs-en-"+key;
+    const button=el("button",key);
+    button.append(el("span","",title),el("b","",count));
+    button.disabled=!count;
+    button.setAttribute("aria-label",title+" "+count);
+    button.setAttribute("aria-pressed",selected===value);
+    button.onclick=()=>{
+      reset(null,0,selected===value ? "" : value);
+      if (!$("detail").hidden) $("detail").focus();
+    };
+    return button;
+  }));
+}
+
+function matchesIssue(c,issue) {
+  if (issue==="other-doc") return metrics.matches.has(c);
+  if (!issue.startsWith("cs-en-")) return run.items[c.id].errors.includes(issue);
+  const match=metrics.bilingual.byCase.get(c);
+  if (!match) return false;
+  const key=issue.slice(6);
+  if (key==="different") return match.changes.length>0;
+  if (key==="same_failed") return !match.changes.length && match.outcome==="both_failed";
+  return key===match.outcome;
+}
+
+function showParallel(c) {
+  const match=metrics.bilingual.byCase.get(c), w=t.aligned;
+  $("parallelBox").hidden=!match;
+  if (!match) return;
+  const {other,changes}=match, item=run.items[other.id];
+  const text=el("span","",other.question);
+  text.lang=other.lang;
+  setContent("parallel",w.other+" · "+other.lang.toUpperCase()+" · "+other.id+" →",text);
+  $("parallel").onclick=()=>{
+    current=other;
+    expanded=false;
+    rowsStart=0;
+    const issue=$("issueFilter").value;
+    reset(null,0,issue.startsWith("cs-en-") ? issue : "");
+    $("detail").focus();
+  };
+  const diff=changes.length ? w.changed+" · "+changes.map(k=>w.fields[k]).join(", ") : w.same;
+  const pred=item.prediction;
+  const value=pred.status==="answer" ? pred.value+" "+pred.unit : t.status[pred.status];
+  setContent("parallelResult",badge(item.passed),el("span","",value+" · "+t.ui.rowCites+" "+
+    (pred.citations.join(", ") || t.noCites)),el("span","subtle",diff));
 }
 
 function cellName(index) {
@@ -293,6 +375,7 @@ function matrix() {
   const head = el("thead");
   head.append(heading);
   setContent("matrix",head,body);
+  languageReview();
 }
 
 function language(code) {
@@ -311,7 +394,11 @@ function language(code) {
     p.append(el("b","",title + ". "),text);
     return p;
   }));
+  $("suiteSelect").hidden=suites.length<2;
   if (suites.length > 1) {
+    $("suiteSelect").setAttribute("aria-label",t.labels.switch);
+    options("suiteSelect",suites.map((entry,i)=>[String(i),
+      (label(entry,"title") || t.suite+" "+(i+1))+" · "+entry.cases.length]),String(suites.indexOf(data)));
     setContent("switch",...suites.map((entry,i) => {
       const button = el("button","icon border");
       button.append(el("span","suite-title",label(entry,"title") || t.suite + " " + (i+1)));
@@ -324,6 +411,11 @@ function language(code) {
     setup();
     filter();
   }
+}
+
+function focusSuite() {
+  if (getComputedStyle($("suiteSelect")).display!=="none") $("suiteSelect").focus();
+  else $("switch").lastChild.focus();
 }
 
 function choose(entry) {
@@ -367,6 +459,7 @@ function setup() {
   $("footer").textContent = ["Veritas Table Bench",t.local,track].filter(Boolean).join("  ·  ");
   Array.from($("switch").children).forEach((button,i) =>
     button.setAttribute("aria-pressed",suites[i]===data));
+  $("suiteSelect").value=String(suites.indexOf(data));
   const headings = el("div","run headings");
   for (const title of t.categories) headings.append(el("span","",title));
   setContent("report",headings);
@@ -396,6 +489,8 @@ function setup() {
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
+  if (aligned[0].length) for (const [key,label] of Object.entries(t.aligned.groups))
+    issues.push(["cs-en-"+key,"CS / EN · "+label]);
   options("issueFilter",issues,$("issueFilter").value);
   modes = runs.length>1 ? [...t.modes,t.newUnsafe,t.resolvedUnsafe] : t.modes;
   setContent("tabs",...modes.map((name,index) => {
@@ -445,7 +540,7 @@ function filter() {
   cases.forEach((c,i) => {
     if ((target && target!==c.lang) || (doc && doc!==c.doc) ||
         (slice!==null && slice!==metrics.cells[i]) || (query && !terms[i].includes(query)) ||
-        (issue==="other-doc" ? !metrics.matches.has(c) : issue && !run.items[c.id].errors.includes(issue))) return;
+        (issue && !matchesIssue(c,issue))) return;
     const flags = metrics.flags[i];
     for (let j=0;j<counts.length;j++) counts[j] += (flags>>j)&1;
     if (flags & (1<<mode)) {
@@ -543,6 +638,7 @@ function inspect(c) {
   $("compare").setAttribute("data-baseline",showBoth);
   setContent("compare",...cards);
   showAlternatives(c);
+  showParallel(c);
   const pair = paired.get(c);
   $("pairBox").hidden = !pair;
   if (pair) {
@@ -666,6 +762,7 @@ $("en").onclick = () => language("en");
 $("search").oninput = filter;
 $("questionLang").onchange = filter;
 $("docFilter").onchange = filter;
+$("suiteSelect").onchange = () => choose(suites[Number($("suiteSelect").value)]);
 $("issueFilter").onchange = filter;
 $("baseRun").onchange = () => { base = runs[Number($("baseRun").value)]; filter(); };
 $("slice").onclick = () => { slice = null; filter(); $("search").focus(); };
