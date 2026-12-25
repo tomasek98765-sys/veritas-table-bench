@@ -6,7 +6,7 @@ Use Python 3.10 or later. Run the module from the repository root or install wit
 
 | Command | Purpose |
 | --- | --- |
-| build | Generate a deterministic test suite and answer key from a CSV or an XLSX worksheet |
+| build | Generate a deterministic test suite and answer key from one or more CSV or XLSX files |
 | check | Verify schemas, documents, pair alignment, numbers and citations |
 | export | Make a reader packet with TASK.txt, documents and questions |
 | progress | Validate partial batch responses using just the exported question files |
@@ -39,6 +39,35 @@ The generator creates three questions per row for **--lang cs** or **--lang en**
 
 The full suite includes gold.jsonl and selector annotations. Give your reader only the exported directory. The CSV or PDF inside still contains the original data. Use files you have permission to share.
 
+### Several documents
+
+Use the two [January](../examples/ceny-leden.csv) and [February](../examples/ceny-unor.csv) files to build 72 bilingual questions. Both use decimal commas. Their header order differs and the final note column is unnecessary.
+
+~~~sh
+python -m veritas build --table examples/ceny-leden.csv --table examples/ceny-unor.csv --columns Kód Název Cena Měna --delimiter semicolon --decimal-comma --lang both --out runs/month-suite
+python -m veritas demo --suite runs/month-suite --breakdown doc --scope --out runs/month-result
+python -m veritas export --suite runs/month-suite --out runs/month-packet
+~~~
+
+One input keeps **custom.csv** and the earlier case IDs. With multiple inputs, the first becomes **table-01**, the second **table-02** and so on. The source filenames stay out of the suite. IDs and labels can recur across documents. Each question names one document, and each pair stays inside that document. Keep input order fixed for repeat comparisons. Exchanging distinct inputs or editing a selected value changes the generated case IDs.
+
+| CSV option | Behaviour |
+| --- | --- |
+| --columns ID LABEL VALUE UNIT | Supply four distinct, exact header names, in that semantic order. Quote names containing spaces. Extra columns are discarded. Every header must be unique and nonempty. Every data row must have the header's width. |
+| --delimiter | Choose comma (default), semicolon or tab. Quote embedded delimiters as usual. |
+| --decimal-comma | Read values such as -12,50 as -12.50, preserving all digits. A dot in the value column is then an error. When using a comma delimiter, quote each fractional value. No grouping separators are supported. |
+| --encoding | Choose utf-8 (default, optional BOM) or cp1250 for older Central European Windows exports. |
+
+These settings apply to every CSV in the command. XLSX files keep the four fixed columns and use the same optional **--sheet** name across workbooks. Imported documents are canonical UTF-8 CSV. Dropping columns does not anonymize the retained cells. Check their contents before sharing.
+
+### Matches in other documents
+
+Run **python -m tools.prices --out runs/months** to reproduce a reader that always uses January, even for February. **report.html** highlights eight of its fourteen errors in **Matches another table**. Six are incorrect amounts or units. Two give a number where the assigned document has conflicting selectors. The second reader always looks in the assigned document. Neither reader has access to the key.
+
+The HTML view shows alternatives for any case where the active ID and normalized label select a row elsewhere and that row would change the amount, unit or decision. It displays up to four examples. A failed numerical answer is flagged only when its value, unit and single cited ID match such a row. Equal values with different decimal precision count as equal. An answer with a missing or extra citation does not qualify. A match cannot tell you which source a system actually read.
+
+Use **--scope** with demo, score or compare to write **scope.json**. The **with_alternative** count is independent of the predictions. Each run lists the number of matches by expected decision, plus case IDs and matching documents in suite order. A match in two other documents still counts once. Add **--summary-only** to keep just counts, numbered run labels and general metadata. This diagnostic leaves scores, comparisons and exit codes unchanged.
+
 ### Excel worksheets
 
 Install the XLSX extra once in a virtual environment. The following example makes its own fictional input with 200 rows and runs both rules on 1,200 questions. The last two commands show how to rebuild and score the same table separately. You can substitute your own file.
@@ -57,7 +86,7 @@ Use trusted local **.xlsx** workbooks only. Without **--sheet**, the workbook mu
 - For exact values such as **19.90**, use text with a decimal point. Numeric cells must have at most 15 digits of stored precision and use **General** or a fixed pattern such as **0.00**, up to 30 decimal places. Rounding is rejected. Some writers store more digits than they display. Convert such values to the intended decimal text in your source file.
 - The reader rejects formulas, text starting with an equals sign, dates, booleans, errors, merged cells intersecting the table and hidden rows or columns within it. Choose CSV if the workbook uses ambiguous text escapes.
 
-The builder copies the selected rows into **documents/custom.csv**. Later checks, exports, comparisons and reports use this copy with the default CSV source. They need no Excel reader. Only the selected table is exported. Its contents can still be sensitive.
+With a single workbook the builder copies the selected rows into **documents/custom.csv**. Later checks, exports, comparisons and reports use this copy with the default CSV source. They need no Excel reader. Only the selected table is exported. Its contents can still be sensitive.
 
 To run the same fictional train exercise with only the Python standard library, use **python -m tools.scale_demo --out runs/train-csv** from the source checkout. Both local rules see the question text. Each platform pair has two similar names with opposite signed offsets. This generated exercise is separate from the four fixed suites.
 

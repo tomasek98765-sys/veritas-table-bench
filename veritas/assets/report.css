@@ -159,6 +159,11 @@ article h2{font-size:clamp(21px,2.1vw,27px);line-height:1.25;margin:14px 0 18px;
 #reason{margin:14px 0 0;line-height:1.55}
 #issues,#missing{font-size:14px;margin-top:6px;color:var(--amber)}
 #issues:empty,#missing:empty{display:none}
+#otherRows{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}
+#otherRows.matched{background:var(--sand);border-color:#e9ceb2}
+#otherRows h3{font-size:14px}
+#alternatives{display:grid;gap:4px;margin-top:4px;font-size:14px}
+#otherNote{margin-top:5px;font-size:13px}
 .evidence{margin-top:21px;margin-bottom:8px;flex-wrap:wrap}
 .evidence .icon,.link{color:var(--teal);font-size:14px;font-weight:600}
 table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:14px}

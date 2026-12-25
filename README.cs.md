@@ -36,7 +36,22 @@ python -m veritas build --table examples/tiny.csv --lang cs --out runs/vlastni
 python -m veritas demo --suite runs/vlastni --out runs/vysledek
 ~~~
 
-Otevři soubor **runs/vysledek/report.html**. Příklad pracuje se čtyřmi řádky a vygeneruje dvanáct otázek. Vlastní tabulka musí mít přesně sloupce **id,label,value,unit**. Podrobnosti najdeš v [návodu](docs/usage.md).
+Otevři soubor **runs/vysledek/report.html**. Příklad pracuje se čtyřmi řádky a vygeneruje dvanáct otázek. Ve výchozím nastavení Veritas očekává sloupce **id,label,value,unit**.
+
+## Odhal cenu z jiného měsíce
+
+V [lednovém ceníku](examples/ceny-leden.csv) stojí Start Mini 349,50 Kč, v [únorovém](examples/ceny-unor.csv) 329,50 Kč. Kód C19 i název zůstaly stejné. Spusť **python -m tools.prices --out runs/mesice** a otevři **runs/mesice/report.html**. U běhu **Vždy leden** klikni na **Shoda s jinou tabulkou 8**. Uvidíš osm chybných odpovědí včetně citace, které by v jiném dokumentu platily. Dvě z nich přehlédly rozpor. Shoda sama o sobě neprokazuje, kterou tabulku asistent četl.
+
+Vlastní sadu ze dvou CSV vytvoříš přímo z příkazové řádky.
+
+~~~sh
+python -m veritas build --table examples/ceny-leden.csv --table examples/ceny-unor.csv --columns Kód Název Cena Měna --delimiter semicolon --decimal-comma --lang both --out runs/ceniky
+python -m veritas demo --suite runs/ceniky --breakdown doc --scope --out runs/ceniky-test
+~~~
+
+Volba **--columns** vybírá přesné názvy čtyř sloupců v pořadí kód, název, hodnota a jednotka. Sloupec Poznámka se vynechá. **--delimiter tab** čte soubory oddělené tabulátorem, **--encoding cp1250** starší české soubory z Windows. Žádné oddělovače ani kódování se neodhadují.
+
+První soubor dostane označení **table-01**, druhý **table-02**. Každá otázka se hodnotí pouze proti určené tabulce. Podrobnosti o shodách najdeš v **scope.json**. Pro sdílení pouhých počtů přidej **--summary-only**. [Podrobný postup](docs/usage.md#several-documents)
 
 ## Vyzkoušej češtinu i angličtinu
 

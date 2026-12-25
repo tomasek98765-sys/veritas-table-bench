@@ -173,5 +173,6 @@ const VeritasScore = (() => {
     return {schema:"veritas-summary-v1",version:data.version,source:data.source,
       track:data.track,runs,changes};
   }
-  return Object.freeze({score,printable,aggregate});
+  const amountKey = row => JSON.stringify([decimal(row.value),strip(row.unit)]);
+  return Object.freeze({score,printable,aggregate,amountKey});
 })();

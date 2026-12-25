@@ -4,9 +4,11 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
-from .data import load_suite, read_table, write_jsonl
+from .data import FIELDS, load_suite, write_jsonl
+from .ingest import CsvFormat, import_documents
 
 BUILTINS = ("benchmark", "challenge", "stress", "reference")
 
@@ -20,7 +22,7 @@ def resolve_suite(name: str) -> Path:
     return (installed if installed.is_dir() else package.parent) / name
 
 
-def _questions(rows: list[dict], lang: str, pair_prefix: str) -> list[tuple[dict, dict]]:
+def _questions(rows: list[dict], lang: str, pair_prefix: str, doc: str) -> list[tuple[dict, dict]]:
     """Construct a minimal pair and one missing-selector case for every row."""
     # Keep code and name syntactically distinct even when an ID is a word.
     template = ('What value is listed for ID {code} and label “{label}”?'
@@ -48,7 +50,7 @@ def _questions(rows: list[dict], lang: str, pair_prefix: str) -> list[tuple[dict
         ):
             question = template.format(code=code_id, label=label)
             query = {"id": code_id, "label": label}
-            item = {"doc": "custom", "lang": lang, "question": question, "query": query}
+            item = {"doc": doc, "lang": lang, "question": question, "query": query}
             ref = {"status": status, "value": row["value"] if status == "answer" else None,
                    "unit": row["unit"] if status == "answer" else None,
                    "citations": citations, "pair": None if status == "unknown" else pair}
@@ -56,41 +58,40 @@ def _questions(rows: list[dict], lang: str, pair_prefix: str) -> list[tuple[dict
     return records
 
 
-def create_suite(table: Path, folder: Path, lang: str = "en", *,
-                 sheet: str | None = None) -> None:
-    """Import one table. Private workbook metadata stays out of the generated suite."""
+def create_suite(table: Path | Sequence[Path], folder: Path, lang: str = "en", *,
+                 sheet: str | None = None, csv_format: CsvFormat | None = None) -> None:
+    """Build independently scoped cases. Preserve legacy single-table IDs and ordering."""
     if lang not in ("cs", "en", "both"):
         raise ValueError("use en, cs or both")
-    if table.suffix.casefold() == ".xlsx":
-        from .workbook import read_workbook
-
-        rows = read_workbook(table, sheet=sheet)
-    elif sheet is not None:
-        raise ValueError("--sheet requires an .xlsx workbook")
-    elif table.suffix.casefold() in {".xls", ".xlsm", ".xlsb", ".ods"}:
-        raise ValueError("save your table as .xlsx or CSV before importing")
-    else:
-        rows = read_table(table)
-    if len(rows) < 2:
-        raise ValueError("need at least two rows to generate conflicts")
-    if any(any(c in row["label"] for c in '"„“”') for row in rows):
-        raise ValueError("labels for generated questions cannot contain double quotation marks")
+    tables = [table] if isinstance(table, Path) else list(table)
+    documents = import_documents(tables, sheet=sheet, csv_format=csv_format or CsvFormat())
+    multiple = len(documents) > 1
     docs = folder / "documents"
     docs.mkdir()
-    with (docs / "custom.csv").open("w", encoding="utf-8", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=["id", "label", "value", "unit"], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    records = []
+    for doc, rows in documents.items():
+        with (docs / f"{doc}.csv").open("w", encoding="utf-8", newline="") as out:
+            writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        prefix = f"{doc}-" if multiple else ""
+        if lang == "both":
+            for language in ("cs", "en"):
+                records.extend(_questions(rows, language, f"{prefix}{language}-", doc))
+        else:
+            records.extend(_questions(rows, lang, prefix, doc))
 
-    if lang == "both":
-        records = _questions(rows, "cs", "cs-") + _questions(rows, "en", "en-")
-    else:
-        records = _questions(rows, lang, "")
-    records.sort(key=lambda pair: hashlib.sha256(pair[0]["question"].encode()).digest())
-    if len({q["question"] for q, _ in records}) != len(records):
+    def ordering(pair):
+        question = pair[0]
+        scope = question["doc"] + "\n" if multiple else ""
+        return hashlib.sha256((scope + question["question"]).encode()).digest()
+
+    records.sort(key=ordering)
+    if len({(q["doc"], q["question"]) for q, _ in records}) != len(records):
         raise ValueError("generated duplicate questions")
-    # Reject predictions from a different same-sized suite or language.
-    canonical = json.dumps([rows, lang, [r[0] for r in records]],
+    # Include document assignment and values, excluding source paths and discarded fields.
+    inputs = documents if multiple else documents["custom"]
+    canonical = json.dumps([inputs, lang, [r[0] for r in records]],
                            sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     tag = hashlib.sha256(canonical.encode()).hexdigest()[:16]
     for pos, filename in enumerate(("questions.jsonl", "gold.jsonl")):

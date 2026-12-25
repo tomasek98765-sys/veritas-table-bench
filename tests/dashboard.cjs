@@ -46,8 +46,10 @@ function boot(json){
   };
   const getComputedStyle = ()=>({display:"block"});
   document.getElementById("data").textContent = json;
+  if(json===packet)
+    document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
-  const sandbox = vm.createContext({document,getComputedStyle});
+  const sandbox = vm.createContext({document,getComputedStyle,TextDecoder});
   vm.runInContext("delete Object.hasOwn",sandbox);
   vm.runInContext(client,sandbox,{timeout:3000});
   return {document,$:document.getElementById};
@@ -315,6 +317,42 @@ for(const [i,suite] of suites.entries()){
   assert.equal($("analysis").hidden,true);
 }
 
+// The price exercise includes equal prices with different precision, a changed
+// currency, two price changes and a pair of swapped labels.
+const prices = suites.findIndex(s=>s.title_en==="Two price lists");
+if(prices>=0){
+  choose(prices);
+  $("en").onclick();
+  run(0).onclick();
+  const jump=$("runDetail").children.find(x=>x.textContent==="Matches another table 8");
+  assert.ok(jump);
+  jump.onclick();
+  assert.equal($("quantity").textContent,"8 of 72");
+  assert.equal($("issueFilter").value,"other-doc");
+  let currency=0,conflicts=0;
+  for(const button of allQuestions(8)){
+    button.onclick();
+    assert.equal($("otherRows").hidden,false);
+    assert.match($("otherTitle").textContent,/Matches another table/);
+    assert.match($("alternatives").textContent,/table-01/);
+    assert.match($("case").textContent,/table-02/);
+    if($("issues").textContent.includes("Wrong unit")){
+      currency++;
+      assert.match($("alternatives").textContent,/19.90 EUR/);
+      assert.match($("rows").textContent,/19.90 USD/);
+    }
+    if($("issues").textContent.includes("Missed conflict")) conflicts++;
+  }
+  assert.deepEqual([currency,conflicts],[2,2]);
+  $("cs").onclick();
+  assert.equal($("quantity").textContent,"8 z 72");
+  assert.equal($("otherTitle").textContent,"Shoda s jinou tabulkou");
+  run(1).onclick();
+  assert.equal($("quantity").textContent,"0 z 72");
+  $("reset").onclick();
+  assert.equal($("quantity").textContent,"72 z 72");
+}
+
 // A standalone report may omit translated titles, descriptions and names.
 const single = JSON.parse(JSON.stringify(suites[0]));
 delete single.note;
@@ -478,4 +516,43 @@ big("showRows").onclick();
 assert.ok(big("rowsPages").hidden);
 assert.equal(big("rows").children.length,2);
 selected(1199);
-console.log(checked,"cases inspected in simulated DOM across both interface languages.");
+async function readerTest(){
+  const {$:ui}=boot(packet);
+  ui("en").onclick();
+  ui("openReader").onclick();
+  const file=ui("readerFile"), submit=ui("readerSubmit"), status=ui("readerStatus");
+  const rows=suites[0].cases.map(c=>JSON.stringify(suites[0].runs[0].items[c.id].prediction));
+  const part=(name,lines)=>{
+    const bytes=Buffer.from(lines.join("\n")+"\n","utf8");
+    return {name,size:bytes.length,arrayBuffer:async()=>bytes};
+  };
+  file.files=[part("a.jsonl",rows),part("b.jsonl",rows)];
+  await submit.onclick();
+  assert.match(status.textContent,/b.jsonl · Line 1 · Duplicate ID/);
+  assert.ok(ui("reader").open);
+  const before=ui("report").children.length;
+  file.onchange();
+  assert.equal(status.textContent,"");
+  assert.ok(status.hidden);
+  let resolve;
+  file.files=[{size:10,arrayBuffer:()=>new Promise(r=>{resolve=r;})}];
+  const obsolete=submit.onclick();
+  assert.ok(submit.disabled);
+  ui("readerName").value="Fresh file";
+  ui("readerName").oninput();
+  assert.equal(submit.disabled,false);
+  resolve(Buffer.from("invalid"));
+  await obsolete;
+  assert.ok(status.hidden);
+  assert.equal(ui("report").children.length,before);
+  const mid=Math.ceil(rows.length/2);
+  file.files=[part("b.jsonl",rows.slice(mid)),part("a.jsonl",rows.slice(0,mid))].filter(f=>f.size>1);
+  file.onchange();
+  await submit.onclick();
+  assert.equal(ui("reader").open,false,status.textContent);
+  assert.equal(ui("report").children.length,before+1);
+  assert.match(ui("report").lastChild.textContent,/Fresh file/);
+  assert.ok(pressed(ui("report").lastChild));
+}
+readerTest().then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
+  .catch(error=>{console.error(error);process.exitCode=1;});

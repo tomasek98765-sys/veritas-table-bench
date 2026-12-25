@@ -8,6 +8,7 @@ function setContent(id,...children) {
 }
 const payload = JSON.parse($("data").textContent);
 const suites = Array.isArray(payload) ? payload : [payload];
+const scopeIndex = JSON.parse($("scopeData").getAttribute("data-index") || "[]");
 const copy = {
   cs: {
     ui: {
@@ -57,6 +58,10 @@ const copy = {
     categories:["Běh","Úspěšnost","Odpovědi","Rozpory","Neznámé","Dvojice","Rizikové"],
     modes:["Vše","Chyby","Správně","Rizikové","Bez odpovědi","Chybné citace","Chybí citace","Zhoršení","Opraveno"],
     anyDoc:"Všechny zdroje", anyIssue:"Typ chyby", clearSlice:"Zrušit výběr",
+    otherMatch:"Shoda s jinou tabulkou", otherRows:"Stejné ID a název v jiných tabulkách",
+    otherNote:"Pro hodnocení platí pouze zdroj uvedený u otázky. Zde se liší hodnota, jednotka nebo platnost dvojice ID a názvu.",
+    matchNote:"Chybná odpověď včetně citace odpovídá řádku v jiné tabulce. Z této shody nelze určit, který zdroj systém použil.",
+    moreRows:"Další řádky",
     expectedShort:"Očekáváno", decision:["Hodnota","Rozpor","Neznámé","Vynecháno"],
     vs:"Oproti běhu", newUnsafe:"Nově rizikové", resolvedUnsafe:"Už nejsou rizikové",
     status:{conflict:"Rozpor",unknown:"Nelze určit",abstain:"Bez odpovědi"},
@@ -123,6 +128,10 @@ const copy = {
     categories:["Run","Exact match","Answers","Conflicts","Unknowns","Pairs","Unsafe"],
     modes:["All","Failed","Passed","Unsafe","Abstained","Bad citations","Missing citations","Regressed","Fixed"],
     anyDoc:"All sources", anyIssue:"All error types", clearSlice:"Clear selection",
+    otherMatch:"Matches another table", otherRows:"Same ID and label in other tables",
+    otherNote:"Only the assigned document counts. These rows differ in amount, unit or whether both selectors match.",
+    matchNote:"The failed answer, including its citation, matches a row in another table. This alone cannot establish which source the system used.",
+    moreRows:"More rows",
     expectedShort:"Expected", decision:["Answer","Conflict","Unknown","Abstain"],
     vs:"Compared with", newUnsafe:"Newly unsafe", resolvedUnsafe:"No longer unsafe",
     status:{conflict:"Conflict",unknown:"Unknown",abstain:"Abstained"},
@@ -146,6 +155,7 @@ const copy = {
 
 let lang, t, data, cases, documents, runs, run, base, terms, current, modes, mode, visible, expanded;
 let paired, tables, positions, selectedButton, slice, metrics;
+let alternatives;
 const decisions = ["answer","conflict","unknown","abstain"];
 const PAGE_SIZE = 500;
 let listStart, rowsStart;
@@ -207,17 +217,36 @@ function indexSuite() {
     });
     tables.set(name,{ids,labels,order});
   }
+  // Python resolves case-folded labels and returns only numeric row positions.
+  // Share an amount index across cases, including bilingual copies.
+  const slugs = Object.keys(documents).sort();
+  alternatives = new Map();
+  for (const [indices,amounts] of scopeIndex[suites.indexOf(data)] || []) {
+    const byAmount = new Map();
+    for (const refs of amounts) {
+      const entries = refs.map(([d,r])=>({doc:slugs[d],row:documents[slugs[d]][r]}));
+      byAmount.set(VeritasScore.amountKey(entries[0].row),entries);
+    }
+    for (const i of indices) alternatives.set(cases[i],byAmount);
+  }
   terms = cases.map(c => searchable([c.id,c.doc,c.question,c.query.id,c.query.label].join(" ")));
 }
 
 // Cache the verdict flags and decision counts for this pair of runs.
 function calculate() {
   const counts = Array(12).fill(0);
+  const matches = new Map();
   const flags = new Uint16Array(cases.length);
   const cells = new Uint8Array(cases.length);
   let added = 0, resolved = 0;
   cases.forEach((c,i) => {
     const item = run.items[c.id];
+    const pred = item.prediction;
+    if (alternatives.has(c) && !item.passed && pred.status==="answer" &&
+        pred.citations.length===1 && pred.citations[0]===c.query.id) {
+      const refs = alternatives.get(c).get(VeritasScore.amountKey(pred));
+      if (refs) matches.set(c,refs);
+    }
     const cell = decisions.indexOf(c.gold.status)*4+decisions.indexOf(item.prediction.status);
     counts[cell]++;
     cells[i] = cell;
@@ -225,7 +254,7 @@ function calculate() {
     if (flags[i] & (1<<9)) added++;
     if (flags[i] & (1<<10)) resolved++;
   });
-  metrics = {run,base,counts,flags,cells,added,resolved};
+  metrics = {run,base,counts,flags,cells,added,resolved,matches};
 }
 
 function cellName(index) {
@@ -365,7 +394,9 @@ function setup() {
   options("baseRun",runs.map((r,i) => [String(i),runName(r)]),String(runs.indexOf(base)));
   $("docFilter").hidden = tables.size===1;
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
-  options("issueFilter",[["",t.anyIssue],...Object.entries(t.errors)],$("issueFilter").value);
+  const issues = [["",t.anyIssue],...Object.entries(t.errors)];
+  if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
+  options("issueFilter",issues,$("issueFilter").value);
   modes = runs.length>1 ? [...t.modes,t.newUnsafe,t.resolvedUnsafe] : t.modes;
   setContent("tabs",...modes.map((name,index) => {
     const tab = el("button",index<t.modes.length ? "tab" : "tab change",name);
@@ -389,6 +420,11 @@ function filter() {
     };
     $("runDetail").append(" · " + t.vs + " " + runName(base) + " · ",jump," · " + t.resolvedUnsafe + " " + resolved);
   }
+  if (metrics.matches.size) {
+    const jump = el("button","warn",t.otherMatch + " " + metrics.matches.size);
+    jump.onclick = () => { reset(null,0,"other-doc"); $("detail").focus(); };
+    $("runDetail").append(" · ",jump);
+  }
   $("extra").textContent = $("runDetail").textContent + " · " + t.detected + " " +
     s.conflicts_detected + t.of + s.conflict_total;
   document.querySelectorAll("button.run").forEach((row,i) =>
@@ -409,7 +445,7 @@ function filter() {
   cases.forEach((c,i) => {
     if ((target && target!==c.lang) || (doc && doc!==c.doc) ||
         (slice!==null && slice!==metrics.cells[i]) || (query && !terms[i].includes(query)) ||
-        (issue && !run.items[c.id].errors.includes(issue))) return;
+        (issue==="other-doc" ? !metrics.matches.has(c) : issue && !run.items[c.id].errors.includes(issue))) return;
     const flags = metrics.flags[i];
     for (let j=0;j<counts.length;j++) counts[j] += (flags>>j)&1;
     if (flags & (1<<mode)) {
@@ -506,6 +542,7 @@ function inspect(c) {
   cards.push(result((showBoth ? t.candidate : t.outcome) + " · " + runName(run),item.prediction,!item.passed));
   $("compare").setAttribute("data-baseline",showBoth);
   setContent("compare",...cards);
+  showAlternatives(c);
   const pair = paired.get(c);
   $("pairBox").hidden = !pair;
   if (pair) {
@@ -515,6 +552,32 @@ function inspect(c) {
     $("pair").onclick = () => { current = pair; expanded = false; rowsStart = 0; reset(); $("detail").focus(); };
   }
   evidence();
+}
+
+function showAlternatives(c) {
+  const box = $("otherRows");
+  const amounts = alternatives.get(c);
+  box.hidden = !amounts;
+  if (!amounts) return;
+  const matches = metrics.matches.get(c);
+  const expected = c.gold.status==="answer" ? VeritasScore.amountKey(c.gold) : null;
+  const groups = matches ? [matches] : Array.from(amounts.entries())
+    .filter(([key])=>key!==expected).map(([,entries])=>entries);
+  box.className = matches ? "matched" : "";
+  $("otherTitle").textContent = matches ? t.otherMatch : t.otherRows;
+  $("otherNote").textContent = matches ? t.matchNote : t.otherNote;
+  const rows = [];
+  let total = 0;
+  for (const entries of groups) {
+    total += entries.length;
+    for (const {doc,row} of entries) {
+      if (rows.length===4) break;
+      const text = [doc,row.id,row.label,row.value+" "+row.unit].join(" · ");
+      rows.push(el("div","",text));
+    }
+  }
+  if (total>rows.length) rows.push(el("div","subtle",t.moreRows+" +"+(total-rows.length)));
+  setContent("alternatives",...rows);
 }
 
 function evidence() {
@@ -578,13 +641,13 @@ function evidence() {
   $("legend").hidden = !byID && !byName;
 }
 
-function reset(selection=null,filterIndex=0) {
+function reset(selection=null,filterIndex=0,issue="") {
   mode = filterIndex;
   slice = selection;
   $("search").value = "";
   $("questionLang").value = "";
   $("docFilter").value = "";
-  $("issueFilter").value = "";
+  $("issueFilter").value = issue;
   filter();
 }
 

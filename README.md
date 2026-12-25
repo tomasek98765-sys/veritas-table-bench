@@ -97,7 +97,7 @@ python -m veritas build --table examples/tiny.csv --lang en --out runs/custom
 python -m veritas demo --suite runs/custom --out runs/custom-report
 ~~~
 
-Use the exact header **id,label,value,unit**. For a trusted Excel workbook, install the optional reader and substitute your file and visible sheet name below. Keep IDs as text to preserve leading zeros. Store exact decimals as text with a dot.
+The default header is **id,label,value,unit**. For a trusted Excel workbook, install the optional reader and substitute your file and visible sheet name below. Keep IDs as text to preserve leading zeros. Store exact decimals as text with a dot.
 
 ~~~sh
 python -m pip install ".[xlsx]"
@@ -106,6 +106,12 @@ python -m veritas demo --suite runs/prices --breakdown lang --out runs/prices-re
 ~~~
 
 **--lang both** generates six questions per row across Czech and English. Open **report.html** to inspect the answers and **breakdown.json** to compare languages. Select **--breakdown doc** for counts by document. See the [input limits and report guide](docs/usage.md#excel-worksheets).
+
+### Catch a price from a different month
+
+Start Mini costs 349.50 Kč in January and 329.50 Kč in February. Both tables use the same code C19. Try **python -m tools.prices --out runs/months** and open **runs/months/report.html**. Switch to EN and select **Matches another table 8**. Each of these eight failed answers would be supported by a different table, including the citation. The rule that always looks in January gets 58/72 correct. The rule that uses the assigned month gets 72/72. Both are local demonstrations on fictional data.
+
+Repeat **--table** to build a multi-document suite. Map exact CSV header names with **--columns**, choose a delimiter and enable decimal commas where needed. Use **--scope** with demo, score or compare to write a separate diagnostic. See the [two-file example and matching rules](docs/usage.md#several-documents). Include both exercises in one report with **python -m tools.replay --with-prices --with-trains --out runs/all-examples**.
 
 ### Try a larger example
 

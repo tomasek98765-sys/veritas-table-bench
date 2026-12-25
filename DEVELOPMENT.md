@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0.dev5
+
+On Windows, 185 of 187 Python tests passed with both optional readers. The two filesystem tests for FIFOs and symbolic links skipped. Python 3.10 and 3.13 with site packages disabled passed 164 tests and skipped 23. All three builds reproduced START.html. Node.js 22 exercised 8,088 case views across the four published suites and two separate examples.
+
+The price example checks two CSV header orders, Czech column names, decimal commas, independent case IDs and repeated labels. The January-only rule made 14 errors, eight of which matched a different table, including two conflicts. The assigned-month rule made none. These are deterministic rule results. On the original 500 questions, 18 have alternative rows and none of the 12 historical runs has a failed answer satisfying the diagnostic.
+
+In the browser, the eight matches remained selected when switching languages. At a 320-pixel viewport, the changed currency, source label and evidence fit without horizontal page scrolling. An overlapping submission produced a file and line number. Changing the selection now clears the message and cancels outstanding reads.
+
 ## 0.3.0.dev4
 
 This preview includes the earlier 0.3 development work. See the [usage guide](docs/usage.md) for all commands and [contributor checks](CONTRIBUTING.md) to reproduce them. The 500 fixed questions and the recorded assistant responses remain unchanged.

@@ -48,6 +48,8 @@ Node.js 22 using `node tests/dashboard.cjs`. The test simulates the DOM.
 For layout changes, also open the page in a browser and try switching suites,
 filtering cases and expanding the source table on a narrow screen.
 
+Run **python -m tools.prices --out runs/months** and **node tests/dashboard.cjs --stdin < runs/months/report.html** for the separate cross-document exercise. In the first run, eight failed answers match January, including two conflicts in February. Selecting the second run with that filter should leave zero cases. The unfiltered score for that run is 72/72.
+
 For reader and batch changes, try **python -m tools.recovery_demo --out runs/recovery**. This command checks original packet integrity and compares every batch and score output after two interruptions. Add **--lines 500 --batch-size 257** for the larger exercise.
 
 ## Propose a change

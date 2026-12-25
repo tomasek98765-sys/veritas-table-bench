@@ -1,5 +1,12 @@
 # Change log
 
+## 0.3.0.dev5 · Development preview
+
+- Build a suite from several CSV and Excel documents with independent IDs, labels and minimal pairs. Preserve single-table case IDs. Add explicit CSV column mapping, delimiter selection, decimal commas and Windows-1250 input.
+- Inspect failed answers that match another document in the offline report or with `--scope`. Include counts only with `--summary-only`. Retain support for dev4 reports.
+- Try a separate two-month exercise with `python -m tools.prices` or include it with `tools.replay --with-prices`. Keep the original 500 questions and recorded results unchanged.
+- Discard obsolete reads and clear validation messages when the user changes a selected file or run name.
+
 ## 0.3.0.dev4 · Development preview
 
 - Write counts and decision matrices with `--summary-only` or download them from the dashboard. Use numbered run, document and case identifiers in optional summary-mode breakdowns and JUnit output.

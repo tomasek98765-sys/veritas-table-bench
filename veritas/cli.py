@@ -16,6 +16,7 @@ from .baselines import demo_runs
 from .batches import progress, read_batches, write_batches
 from .data import Suite, load_suite, read_jsonl, write_jsonl
 from .datasets import BUILTINS, create_suite, packet_guide, resolve_suite
+from .ingest import DELIMITERS, ENCODINGS, CsvFormat
 from .report import breakdown, build_report, summary_table, write_report
 
 
@@ -37,9 +38,17 @@ def _parser() -> argparse.ArgumentParser:
         prog="veritas", description="Offline benchmark for citations in tabular documents")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="make a test suite from a CSV or Excel worksheet")
-    build.add_argument("--table", type=Path, required=True, help="CSV or XLSX with id,label,value,unit")
-    build.add_argument("--sheet", help="exact name of the worksheet to read from an XLSX file")
+    build = commands.add_parser("build", help="make a test suite from CSV or Excel tables")
+    build.add_argument("--table", type=Path, action="append", required=True,
+                       help="CSV or XLSX file, repeat for separately scoped documents")
+    build.add_argument("--sheet", help="exact name of the worksheet in each XLSX input")
+    csv_group = build.add_argument_group("CSV inputs (same options for all CSV files)")
+    csv_group.add_argument("--columns", nargs=4, metavar=("ID", "LABEL", "VALUE", "UNIT"),
+                           help="select these four header names and omit all other columns")
+    csv_group.add_argument("--delimiter", choices=DELIMITERS, default="comma")
+    csv_group.add_argument("--encoding", choices=ENCODINGS, default="utf-8")
+    csv_group.add_argument("--decimal-comma", action="store_true",
+                           help="read fractions with a comma, reject decimal points")
     build.add_argument("--lang", choices=["en", "cs", "both"], default="en")
     build.add_argument("--out", type=Path, required=True, help="new suite directory")
     check_progress = commands.add_parser("progress", help="check for missing batch answers without grading")
@@ -87,6 +96,8 @@ def _parser() -> argparse.ArgumentParser:
                              help="write counts to summary.json without source rows, IDs or run names")
             cmd.add_argument("--breakdown", choices=["lang", "doc"],
                              help="write counts by language or document to breakdown.json")
+            cmd.add_argument("--scope", action="store_true",
+                             help="identify failed answers supported by another table in scope.json")
         if name in ("demo", "export"):
             cmd.add_argument("--track", choices=["text", "structured"], default="text",
                              help="text excludes annotated selectors (default)")
@@ -233,7 +244,10 @@ def main(argv: list[str] | None = None) -> int:
             return _packet_command(args)
         if args.command == "build":
             with _new_output(args.out) as folder:
-                create_suite(args.table, folder, args.lang, sheet=args.sheet)
+                csv_format = CsvFormat(delimiter=args.delimiter, encoding=args.encoding,
+                                       decimal_comma=args.decimal_comma,
+                                       columns=tuple(args.columns) if args.columns else None)
+                create_suite(args.table, folder, args.lang, sheet=args.sheet, csv_format=csv_format)
             print(f'Created suite. Use --suite "{args.out.resolve()}"')
             return 0
         if args.command == "check" and args.packet is not None:
@@ -295,6 +309,12 @@ def main(argv: list[str] | None = None) -> int:
                 (folder / "breakdown.json").write_text(
                     json.dumps(details, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8", newline="\n")
+            if args.scope:
+                from .scope import diagnose
+
+                scope = diagnose(report, anonymous=args.summary_only)
+                (folder / "scope.json").write_text(json.dumps(scope, ensure_ascii=False, indent=2) + "\n",
+                                                   encoding="utf-8", newline="\n")
             if args.command != "demo" and args.junit:
                 from .junit import write_junit
 
@@ -306,6 +326,10 @@ def main(argv: list[str] | None = None) -> int:
             print("Counts only: summary.json")
         else:
             print(f"Report: {args.out / 'report.html'}")
+        if args.scope:
+            print(f"Scope: {scope['with_alternative']} of {scope['total']} cases have an alternative in another table")
+            for entry in scope["runs"]:
+                print(f"  {entry['name']} | {entry['matched']} failed answers match another document")
         if args.breakdown:
             print("Breakdown: breakdown.json" if args.summary_only else f"Breakdown: {args.out / 'breakdown.json'}")
             for group in details["groups"]:

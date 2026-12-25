@@ -58,6 +58,10 @@ jobs:
           cmp START.html "$RUNNER_TEMP/replay/START.html"
       - name: Exercise dashboard controls in a simulated DOM
         run: node tests/dashboard.cjs
+      - name: Check document selection in the bilingual price exercise
+        run: |
+          python -m tools.prices --out "$RUNNER_TEMP/months"
+          node tests/dashboard.cjs --stdin < "$RUNNER_TEMP/months/report.html"
       - name: Verify the bilingual demo from Excel against CSV
         run: |
           python -m tools.scale_demo --xlsx --out "$RUNNER_TEMP/excel"

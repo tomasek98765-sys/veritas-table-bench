@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZipInfo
 
 from .data import FIELDS, SLUG
 from .datasets import packet_guide
+from .scope import browser_index
 
 
 def _reader_zip(report: dict) -> str:
@@ -52,8 +53,8 @@ def _reader_zip(report: dict) -> str:
 
 def _fallback(reports: list[dict]) -> str:
     """Keep summary counts readable in previews that suppress scripts."""
-    blocks = ['<section id="fallback" class="panel"><h2>Výsledky ověření · '
-              '<span lang="en">Verification results</span></h2>']
+    blocks = [('<section id="fallback" class="panel"><h2>Výsledky ověření · '
+               '<span lang="en">Verification results</span></h2>')]
     for report in reports:
         for field, tag in [("title", "h3"), ("note", "p")]:
             labels = []
@@ -102,6 +103,7 @@ def render(payload: dict, *other: dict) -> str:
     digest = base64.b64encode(hashlib.sha256(_JS.encode()).digest()).decode()
     return (
         _HTML.replace("SCRIPT_HASH", digest)
+        .replace("SCOPE_INDEX", json.dumps([browser_index(r) for r in reports], separators=(",", ":")))
         .replace("READER_ZIPS", ",".join(_reader_zip(report) for report in reports))
         .replace("STATIC_SUMMARY", _fallback(reports))
         + '<script type="application/json" id="data">'

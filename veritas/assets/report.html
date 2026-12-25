@@ -98,6 +98,11 @@ DASHBOARD_CSS</style>
       <div class="compare" id="compare"></div>
       <p id="reason"></p>
       <p id="issues"></p>
+      <section id="otherRows" aria-labelledby="otherTitle" hidden>
+        <h3 id="otherTitle"></h3>
+        <div id="alternatives"></div>
+        <p id="otherNote" class="subtle"></p>
+      </section>
       <div class="flex evidence">
         <h3 id="source"></h3>
         <button class="icon" id="showRows" aria-controls="rows"></button>
@@ -120,6 +125,7 @@ DASHBOARD_CSS</style>
   <footer class="subtle" id="footer"></footer>
 </main>
 <div id="packets" data-zips="READER_ZIPS" hidden></div>
+<div id="scopeData" data-index="SCOPE_INDEX" hidden></div>
 <dialog id="reader" aria-labelledby="readerTitle">
   <div class="flex"><h2 id="readerTitle"></h2><button class="icon border" id="readerClose">✕</button></div>
   <p id="readerScope"></p>

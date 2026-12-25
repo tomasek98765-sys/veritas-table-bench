@@ -66,15 +66,21 @@ function readerError(code,line,detail,file) {
 }
 
 let readerTicket = 0;
-$("openReader").onclick = () => {
+function invalidateRead() {
+  // A changed file or name invalidates the displayed error and any pending read.
   readerTicket++;
+  $("readerSubmit").disabled = false;
+  $("readerStatus").hidden = true;
+  $("readerStatus").textContent = "";
+}
+$("readerName").oninput = $("readerFile").onchange = invalidateRead;
+$("openReader").onclick = () => {
+  invalidateRead();
   const words = readerCopy[lang], name = words.own;
   let index = 1;
   while (nameExists(name+" "+index)) index++;
   $("readerName").value = name+" "+index;
   $("readerFile").value = "";
-  $("readerStatus").hidden = true;
-  $("readerSubmit").disabled = false;
   $("packetDownload").hidden = !packetBytes();
   const scope = label(data,"title") || t.suite+" "+(suites.indexOf(data)+1);
   $("readerScope").textContent = [scope,t.ui.questionsTitle+" "+cases.length,words.track[data.track],
@@ -83,9 +89,8 @@ $("openReader").onclick = () => {
 };
 $("readerClose").onclick = $("readerCancel").onclick = () => $("reader").close();
 $("reader").onclose = () => {
-  readerTicket++;
+  invalidateRead();
   $("readerFile").value = "";
-  $("readerStatus").textContent = "";
 };
 $("packetDownload").onclick = () => {
   const zip = packetBytes();
