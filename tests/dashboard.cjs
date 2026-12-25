@@ -101,6 +101,41 @@ $("close").onclick();
 assert.equal($("guide").open,false);
 
 const bundledRules = s => s.view!=="comparison" && s.runs[0].name==="Pouze ID" && s.runs[1]?.name==="ID i název";
+if(suites[0].study?.wordings){
+  for(const locale of ["cs","en"]){
+    const {$:ui}=boot(packet,locale);
+    assert.equal(ui("wordingOverview").hidden,false);
+    assert.match(ui("wordingPassed").textContent,/^6 \/ 864/);
+    assert.match(ui("wordingUnsafe").textContent,/^72 \/ 576/);
+    ui("wordingPassed").onclick();
+    assert.equal(ui("list").children.length,6);
+    assert.equal(ui("wordingBox").open,true);
+    assert.match(ui("wordingSummary").textContent,/6 \/ 6/);
+    ui("wordingUnsafe").onclick();
+    assert.equal(ui("list").children.length,72);
+    assert.match(ui("case").textContent,locale==="cs"?/-0049 /:/-0010 /);
+    assert.equal(ui("wordingList").children.length,6);
+    assert.match(ui("wordingList").textContent,locale==="cs"?/366\.04 kWh/:/241\.97 USD/);
+    assert.match(ui("wordingList").textContent,locale==="cs"?/Původní znění/:/Original wording/);
+    ui("wordingUnsafe").onclick();
+    ui("report").children[2].onclick();
+    assert.equal(ui("wordingPassed").disabled,true);
+    ui("wordingUnsafe").onclick();
+    assert.equal(ui("list").children.length,142);
+    assert.match(ui("wordingSummary").textContent,/4 \/ 6/);
+    const before=ui("question").textContent;
+    assert.match(ui("wordingList").children[3].textContent,locale==="cs"?/228\.98 USD/ : /-22\.36 °C/);
+    ui(locale==="cs"?"en":"cs").onclick();
+    assert.equal(ui("question").textContent,before);
+    assert.equal(ui("issueFilter").value,"wording-unsafe");
+    assert.ok(pressed(ui("wordingUnsafe")));
+    if(suites.length>1){
+      ui("switch").children[1].onclick();
+      assert.equal(ui("wordingOverview").hidden,true);
+      assert.equal(ui("wordingBox").hidden,true);
+    }
+  }
+}
 if(suites[0].study){
   for(const locale of ["cs","en"]){
     const {$:ui}=boot(packet,locale);

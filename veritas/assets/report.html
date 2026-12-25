@@ -64,6 +64,11 @@ DASHBOARD_CSS</style>
     <div class="flex"><h2 id="studyTitle"></h2><span id="studyRun"></span></div>
     <div id="studyChecks"></div>
     <p id="studyHelp" class="subtle"></p>
+    <div id="wordingOverview" hidden>
+      <div><h3 id="wordingHeading"></h3><p id="wordingNote"></p></div>
+      <button id="wordingPassed" aria-controls="wordingBox"></button>
+      <button id="wordingUnsafe" aria-controls="wordingBox"></button>
+    </div>
   </section>
   <section id="analysis" class="panel" aria-labelledby="analysisTitle" hidden>
     <div>
@@ -122,6 +127,11 @@ DASHBOARD_CSS</style>
       <div class="compare" id="compare"></div>
       <p id="reason"></p>
       <p id="issues"></p>
+      <details id="wordingBox" hidden>
+        <summary id="wordingSummary"></summary>
+        <p class="subtle" id="wordingAbout"></p>
+        <ol id="wordingList"></ol>
+      </details>
       <section id="otherRows" aria-labelledby="otherTitle" hidden>
         <h3 id="otherTitle"></h3>
         <div id="alternatives"></div>

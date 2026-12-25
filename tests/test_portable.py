@@ -32,6 +32,9 @@ class PortableTests(unittest.TestCase):
     def test_study_four_development_panels_and_exercises_stay_separate(self):
         reports = json.loads(self.parsed.scripts[0])
         self.assertEqual([len(r["cases"]) for r in reports], [864, 120, 20, 320, 40, 60, 60])
+        detail = reports[0]["study"].pop("wordings")
+        self.assertEqual(len(detail["cases"]), 864)
+        self.assertEqual([r["unsafe"] for r in detail["runs"]], [72, 142])
         for name, expected in (("STUDY.html", reports[0]), ("CS-EN.html", reports[-2:]),
                                ("START.html", reports[1:5])):
             path = (ROOT if name == "START.html" else self.package) / name
@@ -74,6 +77,34 @@ class PortableTests(unittest.TestCase):
             self.assertEqual((len(packet.records), packet.sha256), (count, fingerprint))
             self.assertEqual(digest((self.root / folder / "requests.jsonl").read_bytes()), fingerprint)
         self.assertFalse(expected)
+
+    def test_each_wording_card_matches_its_raw_response_and_the_original_question(self):
+        source = ROOT / "examples/study/wording"
+        runs = []
+        for reader in ("bayes", "tree"):
+            replies = (source / reader / "responses.jsonl").read_bytes().splitlines()
+            runs.append({r["id"]: json.loads(r["output"]) for r in map(json.loads, replies)})
+        data = json.loads(self.parsed.scripts[0])[0]
+        view = data["study"]["wordings"]
+        used = set()
+        for case in data["cases"]:
+            group = view["cases"][case["id"]]
+            self.assertEqual(group["questions"][group["original"]], case["question"])
+            self.assertEqual(len(set(group["questions"])), 6)
+            self.assertEqual(len(group["requests"]), 6)
+            used.update(group["requests"])
+            gold = {k: case["gold"][k] for k in ("status", "value", "unit", "citations")}
+            for n, answers in enumerate(group["runs"]):
+                for index, uid in enumerate(group["requests"]):
+                    raw = runs[n][uid]
+                    card = view["replies"][answers["replies"][index]]
+                    self.assertEqual(dict(card, id=uid), raw)
+                    passes = (all(gold[k] == card[k] for k in ("status", "value", "unit"))
+                              and set(card["citations"]) == set(gold["citations"]))
+                    self.assertEqual(answers["passed"][index], passes)
+        self.assertEqual(len(used), 5184)
+        self.assertEqual(used, set(runs[0]))
+        self.assertEqual(used, set(runs[1]))
 
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'

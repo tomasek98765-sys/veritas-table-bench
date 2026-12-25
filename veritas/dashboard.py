@@ -160,5 +160,6 @@ def _asset(name: str) -> str:
 _HTML = _asset("report.html")
 _CSS = _asset("report.css")
 _JS = "\n".join(_asset(name) for name in (
-    "score.js", "csv.js", "packet.js", "build.js", "archive.js", "prompts.js", "languages.js", "report.js",
+    "score.js", "csv.js", "packet.js", "build.js", "archive.js", "prompts.js", "languages.js",
+    "wordings.js", "report.js",
     "reader.js", "builder.js", "files.js", "chat.js"))

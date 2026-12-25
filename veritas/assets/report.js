@@ -317,6 +317,7 @@ function calculate() {
 
 function studyChecks(issue) {
   $("study").hidden=!data.study;
+  wordingOverview(issue);
   if (!data.study) return;
   const w=t.study;
   $("studyTitle").textContent=w.title;
@@ -374,6 +375,7 @@ function languageReview() {
 }
 
 function matchesIssue(c,issue) {
+  if (issue==="wording-unsafe" || issue==="wording-all") return wordingMatch(c,issue);
   if (issue==="cited-value" || issue==="right-decision") return metrics.weak[issue].has(c);
   if (issue==="other-doc") return metrics.matches.has(c);
   if (!issue.startsWith("cs-en-")) return run.items[c.id].errors.includes(issue);
@@ -564,6 +566,10 @@ function setup() {
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
   issues.push(["cited-value",t.study.filterCited],["right-decision",t.study.filterDecision]);
+  if (data.study?.wordings) {
+    const w=wordingText[lang];
+    issues.push(["wording-all",w.filterAll],["wording-unsafe",w.filterUnsafe]);
+  }
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
   if (aligned[0].length) {
     const {groups,reasons,transitions}=t.aligned;
@@ -581,6 +587,13 @@ function setup() {
 }
 
 function filter() {
+  if (data.study?.wordings) {
+    const enabled=!!wordingRun();
+    for (const option of $("issueFilter").children) {
+      if (option.value.startsWith("wording-")) option.disabled=option.hidden=!enabled;
+    }
+    if (!enabled && $("issueFilter").value.startsWith("wording-")) $("issueFilter").value="";
+  }
   if (!metrics || metrics.run!==run || metrics.base!==base) calculate();
   const s = run.summary;
   $("runDetail").textContent = [runName(run),t.correct + " " + s.passed + t.of + s.total,
@@ -726,6 +739,7 @@ function inspect(c) {
   cards.push(result((showBoth ? t.candidate : t.outcome) + " · " + runName(run),item.prediction,!item.passed));
   $("compare").setAttribute("data-baseline",showBoth);
   setContent("compare",...cards);
+  showWordings(c);
   showAlternatives(c);
   showParallel(c);
   const pair = paired.get(c);

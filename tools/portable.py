@@ -17,6 +17,7 @@ from .language_demo import showcase
 from .package_release import reader_download
 from .replay import PANELS, comparison
 from .reproduce_study import reproduce
+from .reproduce_wording import reproduce as reproduce_wording
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +40,7 @@ def build(folder: Path, *, include_files: bool = False) -> None:
             license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
         )
         reports = [
-            json.loads((study / "report.json").read_bytes()),
+            reproduce_wording(work / "wordings", primary=study, rerun=include_files),
             *(comparison(name) for name in PANELS),
             *(json.loads((languages / name / "report.json").read_bytes()) for name in ("example", "revisions")),
         ]
