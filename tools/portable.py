@@ -20,6 +20,7 @@ from .reproduce_study import reproduce
 from .reproduce_tables import reproduce as reproduce_tables
 from .reproduce_territories import reproduce as reproduce_territories
 from .reproduce_wording import reproduce as reproduce_wording
+from .welcome import render as welcome_page
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -65,12 +66,14 @@ def build(folder: Path, *, include_files: bool = False) -> None:
             shutil.copyfile(tables / "review.html", output / "TABLES.html")
             shutil.copyfile(study / "STUDY.html", output / "STUDY.html")
             shutil.copyfile(languages / "CS-EN.html", output / "CS-EN.html")
+            shutil.copyfile(ROOT / "START.html", output / "START.html")
+            (output / "index.html").write_bytes(welcome_page(follow_up))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="new folder for Veritas.html")
-    parser.add_argument("--include-files", action="store_true", help="also keep separate study, exercise and task files")
+    parser.add_argument("--include-files", action="store_true", help="add index.html, reports and separate task ZIPs")
     args = parser.parse_args()
     try:
         build(args.out, include_files=args.include_files)

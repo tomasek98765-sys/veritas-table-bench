@@ -8,19 +8,20 @@
 
 | What you have | Where to start |
 | --- | --- |
-| Full ZIP for **0.3.0rc7** | Extract it and open **Veritas.html** in a browser. Select **EN** and **At least one unsupported number**. |
-| Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for all seven panels. |
-| Your own table | In either HTML file choose **Build from CSV → Try an example**. [CSV and Excel guide](docs/usage.md#custom-tables) |
+| Full ZIP for **0.3.0** | Extract everything and open **index.html**. Check the full table behind the example, then choose a report or a task ZIP. |
+| Standalone HTML | Open the downloaded page locally. Select **EN** and **At least one unsupported number**. |
+| Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for the full offline folder. |
+| Your own table | Open **START.html** or **Veritas.html** and choose **Build from CSV → Try an example**. [CSV and Excel guide](docs/usage.md#custom-tables) |
 
 ~~~sh
 python -BS -m tools.portable --include-files --out runs/demo
 ~~~
 
-Open **runs/demo/Veritas.html**. Use Python 3.10 or later in the project root and a new output directory. No account, model service or extra packages are needed.
+Open **runs/demo/index.html**. Use Python 3.10 or later in the project root and a new output directory. No account, model service or extra packages are needed.
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-The public dev10 download contains the starter and a bilingual exercise. The studies below are in the newer release candidate. [Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally)
+The public dev10 download contains the starter and a bilingual exercise. Use the 0.3.0 source or full ZIP for the studies below. [Check a download](docs/downloads.md) · [Build the full ZIP from source](CONTRIBUTING.md#build-the-download-locally)
 
 ## A real citation to a cancelled request
 

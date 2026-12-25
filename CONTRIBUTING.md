@@ -78,7 +78,7 @@ The version in the guides describes the current source. Keep the public ZIP, whe
 
 From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. Everything runs locally in a temporary copy of the commit. The builder checks every non-hidden project file in a Python source distribution against the Git snapshot, then uses that archive to build the wheel. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
 
-The builder recomputes the four studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with six offline pages and five reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
+The builder recomputes the four studies, rebuilds the starter, checks its bytes and regenerates the bilingual exercise. The output includes the full ZIP with a bilingual index, six offline reports and five reader packets, the same Veritas.html as a standalone file, a Python wheel and SHA-256 checksums. The intermediate Python source archive is temporary. To compare builds, use the same Python, compression and build tool versions.
 
 The builder runs **python -IBS tools/verify_release.py** before making the output directory available. To [verify the files again](docs/downloads.md) after copying them, run **python -IBS tools/verify_release.py runs/dist** from a trusted checkout. Record the manifest digest separately before distribution.
 

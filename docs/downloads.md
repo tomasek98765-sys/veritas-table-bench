@@ -2,7 +2,7 @@
 
 [Česky](#jak-ověřit-stažený-soubor) · [First run](../README.md) · [Build the release](../CONTRIBUTING.md#build-the-download-locally)
 
-For a quick look, use the portable HTML. For source, studies and reader tasks, choose the full Veritas ZIP. The wheel is for installing the command line with the four development suites. The public dev10 starter has a ZIP and a wheel. Its ZIP contains **START.html** and **CS-EN.html**. The newer candidate also has **STUDY.html**, [**TABLES.html**](tables.md), [**TERRITORIES.html**](territories.md), five reader packets and the combined **Veritas.html**.
+For a quick look, use the portable HTML. For source, studies and reader tasks, choose the full Veritas ZIP. In version 0.3.0, extract it before opening **index.html**. The wheel is for installing the command line with the four development suites. The public dev10 starter has a ZIP and a wheel. Its ZIP contains **START.html** and **CS-EN.html**. The newer candidate also has **STUDY.html**, [**TABLES.html**](tables.md), [**TERRITORIES.html**](territories.md), five reader packets and the combined **Veritas.html**.
 
 ## One file
 
@@ -42,7 +42,7 @@ A matching checksum confirms consistency with the manifest. Anyone able to repla
 
 ## Jak ověřit stažený soubor
 
-Pro ukázku stačí jediná stránka HTML. Pro vlastní pokusy se zdrojovým kódem zvol úplný ZIP. Balíček **wheel** slouží k instalaci příkazové řádky. Veřejná verze dev10 má jen ZIP a wheel. Prohlížečovou ukázku spustíš otevřením **START.html** po rozbalení. Novější ZIP přidává **STUDY.html**, [**TABLES.html**](tables.cs.md), [**TERRITORIES.html**](territories.cs.md), pět zadání bez řešení a souhrnný **Veritas.html**.
+Pro ukázku stačí jediná stránka HTML. Pro vlastní pokusy se zdrojovým kódem zvol úplný ZIP. Ve verzi 0.3.0 ho rozbal, otevři **index.html** a vyber **Česky**. Balíček **wheel** slouží k instalaci příkazové řádky. Veřejná verze dev10 má jen ZIP a wheel. Prohlížečovou ukázku spustíš otevřením **START.html** po rozbalení. Novější ZIP přidává **STUDY.html**, [**TABLES.html**](tables.cs.md), [**TERRITORIES.html**](territories.cs.md), pět zadání bez řešení a souhrnný **Veritas.html**.
 
 1. Do složky **downloads/** ulož soubor s číslem verze a soubor **SHA256SUMS** ze stejné složky dané verze. Ponech původní názvy. Automaticky vytvořený ZIP se zdrojovým kódem z GitHubu se od připraveného balíčku liší.
 2. Použij [příkaz pro svůj systém](#one-file) a porovnej všech 64 znaků kontrolního součtu s důvěryhodným záznamem pro svůj soubor. Pokud už máš důvěryhodnou kopii aktuálního kontrolního programu, můžeš použít i Python 3.10 nebo novější.

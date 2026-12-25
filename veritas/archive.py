@@ -24,7 +24,7 @@ from .report import build_report
 REPORT_VERSIONS = (
     "0.2.0",
     *(f"0.3.0.dev{number}" for number in range(1, 18)),
-    *(f"0.3.0rc{number}" for number in range(1, 7)),
+    *(f"0.3.0rc{number}" for number in range(1, 8)),
     __version__,
 )
 

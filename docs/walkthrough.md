@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Česky](walkthrough.cs.md) · [Command guide](usage.md) · [Record a run](submissions.md)
 
-From the full ZIP, extract all files. From a source checkout, run the Python examples in the project root. Each output directory must be new.
+Extract the full ZIP and open **index.html**. Expand **Check the full table** to see why the decision tree's citation fails. Choose a report below it or give a reader one task ZIP. From a source checkout, run the Python examples in the project root. Each output directory must be new.
 
 | To do this | Use this file in the current source ZIP |
 | --- | --- |
@@ -15,7 +15,7 @@ From the full ZIP, extract all files. From a source checkout, run the Python exa
 | See how two revisions can score equally and fail differently | **CS-EN.html** |
 | Give the same tasks to a new reader | **reader-tasks/**, or expand **How to read the results and download tasks** in Veritas.html |
 
-The HTML files include the answers. Share only a reader packet with the system under test. To create the portable edition from source, run **python -BS -m tools.portable --out runs/portable** with Python 3.10 or later.
+The HTML files include the answers. Share only a reader packet with the system under test. To create the single-page edition from source, run **python -BS -m tools.portable --out runs/portable** with Python 3.10 or later. Add **--include-files** to get the index, reports and separate task ZIPs.
 
 ## Two classifiers, one set of questions
 

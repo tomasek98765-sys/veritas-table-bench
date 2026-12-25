@@ -99,7 +99,7 @@ def build(target):
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
         run("-BS", "-m", "tools.portable", "--include-files", "--out", portable)
-        for name in ("Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "TERRITORIES.html",
+        for name in ("index.html", "Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "TERRITORIES.html",
                      "reader-tasks/Public-500.zip", "reader-tasks/Depots-864.zip", "reader-tasks/Wordings-5184.zip",
                      "reader-tasks/Tables-576.zip", "reader-tasks/Territories-80.zip"):
             if name in files:

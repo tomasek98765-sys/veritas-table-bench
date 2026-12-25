@@ -13,7 +13,7 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE.md", "docs/font-notice.txt"]
 keywords = ["evaluation", "grounding", "citations", "tables", "benchmark"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Testing",
     "Natural Language :: Czech",

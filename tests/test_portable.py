@@ -10,7 +10,7 @@ import unittest
 from zipfile import ZipFile
 
 from tests.test_dashboard import Scripts
-from tools import portable
+from tools import portable, verify_release, welcome
 from tools.review_run import PUBLIC_REQUESTS
 from veritas.dashboard import Materials, render
 from veritas.protocol import Requests, digest
@@ -56,6 +56,54 @@ class PortableTests(unittest.TestCase):
         self.assertIn("default-src 'none'", self.html)
         ids = [attrs["id"] for _, attrs in self.parsed.tags if "id" in attrs]
         self.assertEqual(len(set(ids)), len(ids))
+
+    def test_welcome_page_lists_each_local_task_and_report_in_both_languages(self):
+        page = (self.package / "index.html").read_bytes()
+        panels = {"Veritas.html", "START.html", "STUDY.html", "CS-EN.html", "TERRITORIES.html", "TABLES.html"}
+        verify_release.check_index(page, panels, set(verify_release.PACKETS))
+        self.assertEqual((self.package / "START.html").read_bytes(), (ROOT / "START.html").read_bytes())
+        parsed = Scripts(page.decode())
+        self.assertEqual(parsed.scripts, [])
+        self.assertIn(b"default-src 'none'", page)
+        self.assertLess(len(page), 32768)
+        self.assertEqual({a["id"] for _, a in parsed.tags if "id" in a}, {"en", "cs"})
+        for tag, attrs in parsed.tags:
+            self.assertNotIn("src", attrs)
+            self.assertFalse(any(name.startswith("on") for name in attrs))
+            if tag == "a" and not attrs["href"].startswith("#"):
+                self.assertTrue((self.package / attrs["href"]).is_file(), attrs)
+
+    def test_welcome_quotes_two_distinct_saved_replies_and_all_their_rows(self):
+        report = json.loads(self.parsed.scripts[0])[0]
+        page = (self.package / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(welcome.render(report).decode(), page)
+        for lang, query, number, uid in (("cs", "Jižní točna", "228,98 USD", "DP11-120"),
+                                         ("en", "High Depot", "−22.36 °C", "DP07-100")):
+            part = page.split(f'<article id="{lang}"', 1)[1].split("</article>", 1)[0]
+            self.assertIn(query, part)
+            self.assertIn(number + " &nbsp; · &nbsp; " + uid, part)
+            self.assertIn("<code>unknown</code>", part)
+            self.assertEqual(part.count('scope="row"'), 14)
+            full = part.split("<details>", 1)[1]
+            self.assertEqual(full.count('scope="row"'), 12)
+            self.assertNotIn(query, full)
+            for row in report["documents"]["table-" + uid[2:4]]:
+                self.assertEqual(full.count(row["id"]), 1)
+
+    def test_changed_example_cannot_be_published_with_the_old_explanation(self):
+        report = json.loads(self.parsed.scripts[0])[0]
+        source = report["documents"]["table-11"]
+        cited, = (row for row in source if row["id"] == "DP11-120")
+        cited["value"] = "99.00"
+        with self.assertRaisesRegex(ValueError, "replacement request"):
+            welcome.render(report)
+
+    def test_welcome_escapes_displayed_source_text(self):
+        report = json.loads(self.parsed.scripts[0])[0]
+        report["documents"]["table-07"][0]["label"] = '<b>quoted & "new"</b>'
+        page = welcome.render(report).decode()
+        self.assertNotIn("<b>quoted", page)
+        self.assertIn("&lt;b&gt;quoted &amp; &quot;new&quot;&lt;/b&gt;", page)
 
     def test_every_link_is_a_download_and_matches_the_original_packet_bytes(self):
         links = [(tag, attrs) for tag, attrs in self.parsed.tags if "href" in attrs]

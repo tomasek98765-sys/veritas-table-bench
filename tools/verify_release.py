@@ -70,6 +70,44 @@ def contents(blob: bytes, prefix="") -> dict[str, bytes]:
     return result
 
 
+class IndexLinks(HTMLParser):
+    """Check both menus without following any link or opening a browser."""
+
+    def __init__(self):
+        super().__init__()
+        self.language = None
+        self.links = {}
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        require(tag not in {"base", "script"}, "unexpected index.html content")
+        if tag == "article":
+            lang = values.get("lang")
+            require(self.language is None and lang in {"en", "cs"} and values.get("id") == lang
+                    and lang not in self.links, "invalid index.html language")
+            self.language = lang
+            self.links[lang] = {}
+        elif tag == "a":
+            href = values.get("href")
+            require(self.language and href and len(values) == len(attrs)
+                    and href not in self.links[self.language], "invalid or repeated index.html link")
+            self.links[self.language][href] = values.get("download", False)
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.language = None
+
+
+def check_index(data: bytes, pages: set[str], tasks: set[str]) -> None:
+    parser = IndexLinks()
+    parser.feed(data.decode("utf-8"))
+    parser.close()
+    expected = {name: False for name in pages | {"#cs", "#en"}}
+    expected.update({f"reader-tasks/{name}.zip": f"{name}.zip" for name in tasks})
+    require(parser.language is None and parser.links == {"en": expected, "cs": expected},
+            "index.html must link each report and reader task in both languages")
+
+
 class Downloads(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -196,6 +234,8 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
         extras = {"TABLES.html": "Tables-576", "TERRITORIES.html": "Territories-80"}
         pages.update(page for page, task in extras.items() if task in task_names(version))
         require(all(source.get(page) for page in pages), f"missing offline page for {version}")
+        if not re.fullmatch(r"0\.3\.0(?:\.dev1[0-7]|rc[1-7])", version):
+            check_index(source.get("index.html", b""), pages, task_names(version))
         require("html" not in data or data["html"] == source.get("Veritas.html"), "standalone page and ZIP differ")
         check_packets(version, source.get("Veritas.html"), source)
         for page, task in extras.items():

@@ -1,5 +1,13 @@
 # Change log
 
+## 0.3.0
+
+Open **index.html** after extracting the full ZIP. Choose English or Czech, inspect the twelve rows behind a failed answer and follow the links to the six reports or five task ZIPs. The index works without JavaScript. The reports use JavaScript for interactive features.
+
+- Compare two frozen classifiers on [new synthetic tables](docs/study.md), [six wordings](docs/wordings.md), [changing table data](docs/tables.md) and [Czech public statistics](docs/territories.md). The sets overlap. Keep the results separate.
+- [Register a plan](docs/plans.md), [collect first attempts](docs/python-reader.md) and [review a submission](docs/submissions.md). Record failures, compare changes in CI and check citations offline.
+- [Verify a download](docs/downloads.md) before use. The verifier now checks both language menus against the reports and task ZIPs. Prediction recovery supports reports from 0.2.0 and every 0.3.0 preview through rc7.
+
 ## 0.3.0rc7 · Release candidate
 
 - [Connect a Python function](docs/python-reader.md) to a reader packet. The [Czech guide](docs/python-reader.cs.md) includes the same offline example. No provider or model client is required.

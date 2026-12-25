@@ -2,7 +2,7 @@
 
 [Přehled](../README.cs.md) · [English](walkthrough.md) · [Ovládání v prohlížeči](#začni-v-prohlížeči) · [Vlastní CSV](#vytvoř-test-z-vlastního-csv-bez-instalace) · [Vlastní model](#jak-vyhodnotit-odpovědi-ai)
 
-Nejdřív rozbal celý ZIP. Příkazy spouštěj v kořenové složce projektu. Pro každé spuštění zvol novou výstupní složku.
+Rozbal celý ZIP, otevři **index.html** a vyber **Česky**. V části **Zkontroluj celou tabulku** ověř, proč je citace rozhodovacího stromu chybná. Pod příkladem si vyber přehled nebo zadání pro model. Příkazy spouštěj v kořenové složce projektu. Pro každé spuštění zvol novou výstupní složku.
 
 Malý ZIP se zadáním pro model můžeš použít rovnou. Příkaz **study prepare --zip** vytvoří jen instrukce, zadání a kontrolní údaje. Všechny volby **--packet** v příkazech **study** přijmou složku i ZIP. Pro krátký pokus s 20 opravami zadání spusť následující příkazy a otevři **runs/results/review.html**.
 
@@ -23,7 +23,7 @@ python -BS -m veritas study score --suite challenge --packet runs/task.zip --run
 | Dvě jazyková cvičení se záměrnými chybami | **CS-EN.html** |
 | Pět sad zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
 
-Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším.
+Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším. Přidej **--include-files** pro úvodní stránku, přehledy a samostatná zadání v ZIPu.
 
 ## Dva klasifikátory a stejných 864 otázek
 

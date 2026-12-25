@@ -8,19 +8,20 @@
 
 | Co máš k dispozici | Kde začít |
 | --- | --- |
-| Úplný ZIP pro **0.3.0rc7** | Rozbal ho a otevři **Veritas.html** v prohlížeči. Vyber **CS** a **Alespoň jednou nepodložené číslo**. |
-| Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Všech sedm panelů sestavíš příkazem níže. |
-| Vlastní tabulku | V obou stránkách vyber **Vlastní CSV → Vyzkoušet vzor**. [Jak použít Excel](docs/walkthrough.cs.md#jak-použít-excel) |
+| Úplný ZIP pro **0.3.0** | Rozbal ho celý, otevři **index.html** a vyber **Česky**. Pod ukázkou najdeš odkazy na přehledy i zadání. |
+| Samostatný soubor HTML | Otevři staženou stránku v prohlížeči. Vyber **CS** a **Alespoň jednou nepodložené číslo**. |
+| Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Celou složku pro práci bez internetu sestavíš příkazem níže. |
+| Vlastní tabulku | V **START.html** nebo **Veritas.html** vyber **Vlastní CSV → Vyzkoušet vzor**. [Jak použít Excel](docs/walkthrough.cs.md#jak-použít-excel) |
 
 ~~~sh
 python -BS -m tools.portable --include-files --out runs/demo
 ~~~
 
-Otevři **runs/demo/Veritas.html**. Příkaz spusť v kořenové složce projektu v Pythonu 3.10 nebo novějším. Výstupní složka musí být nová. Nepotřebuješ účet, připojení k modelu ani další balíčky.
+Otevři **runs/demo/index.html** a vyber **Česky**. Příkaz spusť v kořenové složce projektu v Pythonu 3.10 nebo novějším. Výstupní složka musí být nová. Nepotřebuješ účet, připojení k modelu ani další balíčky.
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Veřejná verze dev10 obsahuje původní otázky a dvojjazyčnou ukázku. Měření popsaná níže najdeš v novějším kandidátovi na vydání. [Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally)
+Veřejná verze dev10 obsahuje původní otázky a dvojjazyčnou ukázku. Pro měření popsaná níže použij zdrojový kód nebo úplný ZIP verze 0.3.0. [Kontrola stažených souborů](docs/downloads.md#jak-ověřit-stažený-soubor) · [Sestavení úplného ZIPu](CONTRIBUTING.md#build-the-download-locally)
 
 ## Správné číslo ze zrušeného požadavku
 

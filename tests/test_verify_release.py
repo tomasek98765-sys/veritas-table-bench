@@ -56,7 +56,15 @@ class DownloadVerification(unittest.TestCase):
         self.data = {"packet.json": json.dumps(manifest, separators=(",", ":")).encode() + b"\n",
                      "requests.jsonl": self.body, "TASK.txt": TASK.encode()}
 
-    def build(self, *, current=True, changed_wheel=b"", valid_wheel=True, different_page=False):
+    @staticmethod
+    def welcome():
+        links = "".join(f'<a href="{item}">{item}</a>' for item in
+                        ("#cs", "#en", "Veritas.html", "START.html", "CS-EN.html", "STUDY.html"))
+        links += '<a href="reader-tasks/Example-1.zip" download="Example-1.zip">Example</a>'
+        return "".join(f'<article id="{lang}" lang="{lang}">{links}</article>'
+                       for lang in ("cs", "en")).encode()
+
+    def build(self, *, current=True, changed_wheel=b"", valid_wheel=True, different_page=False, index=None):
         v = self.version if current else "0.3.0.dev10"
         base = "Veritas-" + v
         code = self.code if current else f'__version__ = "{v}"\n'.encode()
@@ -70,6 +78,7 @@ class DownloadVerification(unittest.TestCase):
             source["reader-tasks/Example-1.zip"] = packet
             source["STUDY.html"] = b"study"
             source["Veritas.html"] = page
+            source["index.html"] = self.welcome() if index is None else index
             files[base + ".html"] = page + (b" " if different_page else b"")
         files[base + ".zip"] = archive(source, base + "/")
         lines = []
@@ -78,6 +87,16 @@ class DownloadVerification(unittest.TestCase):
             lines.append(f"{sha256(data).hexdigest()}  {name}\n")
         self.manifest.write_bytes("".join(lines).encode())
         return sha256(self.manifest.read_bytes()).hexdigest()
+
+    def test_local_index_is_checked_in_each_language_before_any_link_is_opened(self):
+        good = self.welcome()
+        for altered in (b"", good.replace(b"STUDY.html", b"missing.html", 1),
+                        good.replace(b"reader-tasks/", b"../../", 1),
+                        good.replace(b'download="Example-1.zip"', b'download="answers.zip"', 1),
+                        good.replace(b'lang="cs"', b'lang="en"'),
+                        good + b'<base href="https://example.invalid/">', good + b"<script></script>"):
+            with self.subTest(index=altered), self.assertRaisesRegex(ValueError, "index.html"):
+                checker.verify(self.folder, expected=self.build(index=altered))
 
     def test_all_downloads_checked_without_executing_archived_code(self):
         pin = self.build()

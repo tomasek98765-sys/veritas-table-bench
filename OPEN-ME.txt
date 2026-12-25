@@ -1,8 +1,11 @@
 Veritas Table Bench
 ===================
 
-Open Veritas.html for all seven panels in one offline page.
-Otevři Veritas.html pro všech sedm ukázek v jedné stránce.
+Extract everything. Open index.html to choose a report or a reader task.
+Rozbal celou složku. Otevři index.html a vyber Česky.
+
+The single-page edition is Veritas.html.
+Všech sedm ukázek na jedné stránce najdeš ve Veritas.html.
 
 Reader tasks only / Zadání bez řešení  →  reader-tasks/
 HTML includes answers / HTML obsahuje i správné odpovědi.
