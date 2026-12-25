@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from tools.replay import comparison
-from veritas.archive import read_run
+from veritas.archive import REPORT_VERSIONS, read_run
 from veritas.data import load_suite
 from veritas.report import build_report
 
@@ -64,8 +64,20 @@ class ArchiveTests(unittest.TestCase):
                     self.read(dict(self.report, **{field: value}))
 
     def test_reads_all_prior_development_snapshots(self):
-        for version in (f"0.3.0.dev{n}" for n in range(1, 15)):
+        for version in (f"0.3.0.dev{n}" for n in range(1, 18)):
             self.assertEqual(self.read(dict(self.report, version=version))[2], self.predictions)
+
+    def test_restore_versions_cover_the_changelog_since_0_2(self):
+        changes = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        versions = [line.split()[1] for line in changes.splitlines() if line.startswith("## 0.")]
+        supported = versions[:versions.index("0.2.0") + 1]
+        self.assertEqual(tuple(reversed(supported)), REPORT_VERSIONS)
+        for version in supported:
+            with self.subTest(version=version):
+                self.assertEqual(self.read(dict(self.report, version=version))[2], self.predictions)
+        for other in ("0.1.0", "0.3.0rc99", "0.3.0.dev99", "0.3.0rc6 "):
+            with self.subTest(version=other), self.assertRaisesRegex(ValueError, "report version"):
+                self.read(dict(self.report, version=other))
 
     def test_invalid_run_names_are_never_inferred(self):
         run = self.report["runs"][0]
