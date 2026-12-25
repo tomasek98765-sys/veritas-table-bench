@@ -18,6 +18,7 @@ PACKETS = {
     "Public-500": "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5",
     "Depots-864": "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586",
     "Wordings-5184": "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552",
+    "Tables-576": "31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f",
 }
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
@@ -31,6 +32,8 @@ def task_names(version: str) -> set[str]:
         return set()
     if version in ("0.3.0.dev13", "0.3.0.dev14"):
         return {"Public-500", "Depots-864"}
+    if re.fullmatch(r"0\.3\.0(?:\.dev1[5-7]|rc[1-4])", version):
+        return set(PACKETS) - {"Tables-576"}
     return set(PACKETS)
 
 

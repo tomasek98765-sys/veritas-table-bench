@@ -17,6 +17,7 @@ from .language_demo import showcase
 from .package_release import reader_download
 from .replay import PANELS, comparison
 from .reproduce_study import reproduce
+from .reproduce_tables import reproduce as reproduce_tables
 from .reproduce_wording import reproduce as reproduce_wording
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,10 +37,13 @@ def build(folder: Path, *, include_files: bool = False) -> None:
         tasks.mkdir()
         wordings = work / "wordings"
         follow_up = reproduce_wording(wordings, primary=study, rerun=include_files)
+        tables = work / "tables"
+        reproduce_tables(tables, rerun=include_files)
         materials = Materials(
             depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
             public=reader_download(public, tasks / "Public-500.zip", 500),
             wordings=reader_download(wordings / "draw/packet", tasks / "Wordings-5184.zip", 5184),
+            tables=reader_download(tables / "draw/packet", tasks / "Tables-576.zip", 576),
             license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
         )
         reports = [

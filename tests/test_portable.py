@@ -1,4 +1,4 @@
-"""The portable study is one offline page with three downloadable, task-only ZIPs."""
+"""The portable study is one offline page with four downloadable, task-only ZIPs."""
 
 import base64
 import hashlib
@@ -14,6 +14,7 @@ from tools import portable
 from tools.review_run import PUBLIC_REQUESTS
 from veritas.dashboard import Materials, render
 from veritas.protocol import Requests, digest
+from veritas.study_plan import TABLES_PACKET
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,6 +59,7 @@ class PortableTests(unittest.TestCase):
         links = [(tag, attrs) for tag, attrs in self.parsed.tags if "href" in attrs]
         draw = json.loads((ROOT / "examples/study/wording/draw.json").read_bytes())
         expected = {"Public-500.zip": (500, PUBLIC_REQUESTS),
+                    "Tables-576.zip": (576, TABLES_PACKET),
                     "Wordings-5184.zip": (5184, draw["requests_sha256"]),
                     "Depots-864.zip": (864, json.loads(self.parsed.scripts[0])[0]["study"]["requests_sha256"])}
         self.assertEqual(len(links), len(expected))
@@ -86,6 +88,9 @@ class PortableTests(unittest.TestCase):
         self.assertTrue(set(original) < set(expanded))
         self.assertTrue(all(original[uid] == expanded[uid] for uid in original))
         self.assertTrue(set(expanded).isdisjoint(packets["Public-500"]))
+        self.assertTrue(set(packets["Tables-576"]).isdisjoint(set(expanded) | set(packets["Public-500"])))
+        self.assertEqual(sum(map(len, packets.values())), 7124)
+        self.assertEqual(len(set().union(*packets.values())), 6260)
 
     def test_each_wording_card_matches_its_raw_response_and_the_original_question(self):
         source = ROOT / "examples/study/wording"
@@ -118,7 +123,7 @@ class PortableTests(unittest.TestCase):
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'
         minimal = {"runs": [{"name": "reader"}]}
-        page = render(minimal, materials=Materials(b"", b"", b"", hostile))
+        page = render(minimal, materials=Materials(b"", b"", b"", hostile, b""))
         self.assertNotIn(hostile, page)
         self.assertIn("&lt;/pre&gt;&lt;script&gt;bad()", page)
         self.assertEqual(len(Scripts(page).scripts), 2)

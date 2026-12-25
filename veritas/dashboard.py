@@ -113,12 +113,14 @@ class Materials:
     public: bytes
     wordings: bytes
     license_text: str
+    tables: bytes
 
     def html(self) -> str:
         return (_asset("portable.html")
                 .replace("DEPOT_ARCHIVE", base64.b64encode(self.depots).decode("ascii"))
                 .replace("PUBLIC_ARCHIVE", base64.b64encode(self.public).decode("ascii"))
                 .replace("WORDINGS_ARCHIVE", base64.b64encode(self.wordings).decode("ascii"))
+                .replace("TABLES_ARCHIVE", base64.b64encode(self.tables).decode("ascii"))
                 .replace("LICENSE_TEXT", escape(self.license_text)))
 
 
