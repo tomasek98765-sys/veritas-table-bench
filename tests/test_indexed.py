@@ -1,8 +1,10 @@
 """Cross-check indexed lookup against independent literal searches."""
+import random
 import re
 import unittest
 
 from veritas.baselines import Lookup, predict
+from veritas.data import _mentions
 
 
 def literal_matches(text, terms):
@@ -16,6 +18,20 @@ def literal_matches(text, terms):
 
 
 class IndexedTests(unittest.TestCase):
+    def test_audit_spans_match_literal_regex_including_overlaps_and_unicode(self):
+        self.assertEqual(list(_mentions("...", "")), [])
+        cases = [("a...", ".."), ("....", "..."), ("C++ C++x C++", "C++"),
+                 ("A_ A² ΔA A\u0301 %A%", "A"), ("Ž-9 „Ž-9“ Ž-99", "Ž-9")]
+        rng = random.Random(2003)
+        chars = "AЖΩ中ßž9²_ .-$+()🙂\u0301"
+        for _ in range(1000):
+            term = "".join(rng.choices(chars, k=rng.randrange(1, 9)))
+            text = term.join(rng.choice(("", " ", term, rng.choice(chars))) for _ in range(5))
+            cases.append((text, term))
+        for text, term in cases:
+            expected = [m.span() for m in re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text)]
+            self.assertEqual(list(_mentions(text, term)), expected, (text, term))
+
     def test_literal_id_boundaries_and_overlaps(self):
         terms = ["K", "K-3", "K-3-S", "3", "3-S", "S-X", "A-B-B", "B-B",
                  "Ž", "Ω", "[č+]", "C++", ".?", "Χ_2", "χ_2"]

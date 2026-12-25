@@ -6,13 +6,14 @@ import csv
 import json
 import re
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 FIELDS = ["id", "label", "value", "unit"]
 DECIMAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
+_WORD = re.compile(r"\w")
 
 
 def _no_duplicates(fields):
@@ -146,8 +147,19 @@ def _index(items: list[dict], origin: str) -> dict[str, dict]:
     return index
 
 
-def _mentions(text: str, term: str):
-    return re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text)
+def _mentions(text: str, term: str) -> Iterator[tuple[int, int]]:
+    """Literal spans with Unicode word boundaries, without compiling a pattern per row."""
+    if not term:
+        return
+    offset = 0
+    while (start := text.find(term, offset)) != -1:
+        end = start + len(term)
+        if (start and _WORD.match(text, start - 1)) or _WORD.match(text, end):
+            # A rejected candidate may overlap the next valid occurrence.
+            offset = start + 1
+        else:
+            yield start, end
+            offset = end
 
 
 def _audit_question(q: dict) -> None:
@@ -201,8 +213,8 @@ def _audit_references(suite: Suite) -> None:
             raise ValueError(f"{name}: expected one changed selector in the same scope")
         selector = changed[0]
         text = a["question"]
-        if not any(text[:m.start()] + b["query"][selector] + text[m.end():] == b["question"]
-                   for m in _mentions(text, a["query"][selector])):
+        if not any(text[:start] + b["query"][selector] + text[end:] == b["question"]
+                   for start, end in _mentions(text, a["query"][selector])):
             raise ValueError(f"{name}: wording changed outside the target selector")
 
 
