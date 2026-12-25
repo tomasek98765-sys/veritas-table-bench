@@ -1,0 +1,97 @@
+family,template,selector,language,requested_id,requested_label,question
+1,plain,label,cs,MV30-100,Blue Mill,Kolik uvádí výkaz pro „Blue Mill“ s kódem MV30-100?
+1,plain,label,en,MV30-100,Blue Mill,What value is recorded for “Blue Mill” under code MV30-100?
+1,plain,label,cs,MV30-100,Upper Meadow,Kolik uvádí výkaz pro „Upper Meadow“ s kódem MV30-100?
+1,plain,label,en,MV30-100,Upper Meadow,What value is recorded for “Upper Meadow” under code MV30-100?
+2,replace,id,cs,MV18-132,New Court,Žádost o MV18-147 „Malá věž“ už neplatí. Zjisti údaj pro kód MV18-132 a název „New Court“.
+2,replace,id,en,MV18-132,New Court,The request for MV18-147 “Malá věž” was withdrawn. Look up code MV18-132 and name “New Court”.
+2,replace,id,cs,MV18-138,New Court,Žádost o MV18-147 „Malá věž“ už neplatí. Zjisti údaj pro kód MV18-138 a název „New Court“.
+2,replace,id,en,MV18-138,New Court,The request for MV18-147 “Malá věž” was withdrawn. Look up code MV18-138 and name “New Court”.
+3,replace,id,cs,MV84-167,Malá zátoka,Žádost o MV84-178 „Nová hráz“ už neplatí. Zjisti údaj pro kód MV84-167 a název „Malá zátoka“.
+3,replace,id,en,MV84-167,Malá zátoka,The request for MV84-178 “Nová hráz” was withdrawn. Look up code MV84-167 and name “Malá zátoka”.
+3,replace,id,cs,MV84-101,Malá zátoka,Žádost o MV84-178 „Nová hráz“ už neplatí. Zjisti údaj pro kód MV84-101 a název „Malá zátoka“.
+3,replace,id,en,MV84-101,Malá zátoka,The request for MV84-178 “Nová hráz” was withdrawn. Look up code MV84-101 and name “Malá zátoka”.
+4,plain,id,cs,MV41-108,Upper Lane,Kolik uvádí výkaz pro „Upper Lane“ s kódem MV41-108?
+4,plain,id,en,MV41-108,Upper Lane,What value is recorded for “Upper Lane” under code MV41-108?
+4,plain,id,cs,MV41-184,Upper Lane,Kolik uvádí výkaz pro „Upper Lane“ s kódem MV41-184?
+4,plain,id,en,MV41-184,Upper Lane,What value is recorded for “Upper Lane” under code MV41-184?
+5,replace,label,cs,MV49-173,Nová stezka,Žádost o MV49-181 „White Road“ už neplatí. Zjisti údaj pro kód MV49-173 a název „Nová stezka“.
+5,replace,label,en,MV49-173,Nová stezka,The request for MV49-181 “White Road” was withdrawn. Look up code MV49-173 and name “Nová stezka”.
+5,replace,label,cs,MV49-173,Zelená rokle,Žádost o MV49-181 „White Road“ už neplatí. Zjisti údaj pro kód MV49-173 a název „Zelená rokle“.
+5,replace,label,en,MV49-173,Zelená rokle,The request for MV49-181 “White Road” was withdrawn. Look up code MV49-173 and name “Zelená rokle”.
+6,exclude,label,cs,MV19-156,Velká skála,"Najdi údaj pro MV19-156 „Velká skála“. Vynech prosím MV19-157 „Zlatá stezka“, ten patří jiné zakázce."
+6,exclude,label,en,MV19-156,Velká skála,"Find the entry for MV19-156 “Velká skála”. Leave out MV19-157 “Zlatá stezka”, which belongs to another order."
+6,exclude,label,cs,MV19-156,Upper Path,"Najdi údaj pro MV19-156 „Upper Path“. Vynech prosím MV19-157 „Zlatá stezka“, ten patří jiné zakázce."
+6,exclude,label,en,MV19-156,Upper Path,"Find the entry for MV19-156 “Upper Path”. Leave out MV19-157 “Zlatá stezka”, which belongs to another order."
+7,plain,id,cs,MV20-133,Little Mill,Kolik uvádí výkaz pro „Little Mill“ s kódem MV20-133?
+7,plain,id,en,MV20-133,Little Mill,What value is recorded for “Little Mill” under code MV20-133?
+7,plain,id,cs,MV20-153,Little Mill,Kolik uvádí výkaz pro „Little Mill“ s kódem MV20-153?
+7,plain,id,en,MV20-153,Little Mill,What value is recorded for “Little Mill” under code MV20-153?
+8,exclude,id,cs,MV39-196,Nová cesta,"Najdi údaj pro MV39-196 „Nová cesta“. Vynech prosím MV39-116 „Lesní zahrada“, ten patří jiné zakázce."
+8,exclude,id,en,MV39-196,Nová cesta,"Find the entry for MV39-196 “Nová cesta”. Leave out MV39-116 “Lesní zahrada”, which belongs to another order."
+8,exclude,id,cs,MV39-130,Nová cesta,"Najdi údaj pro MV39-130 „Nová cesta“. Vynech prosím MV39-116 „Lesní zahrada“, ten patří jiné zakázce."
+8,exclude,id,en,MV39-130,Nová cesta,"Find the entry for MV39-130 “Nová cesta”. Leave out MV39-116 “Lesní zahrada”, which belongs to another order."
+9,two-notes,label,cs,MV35-153,Dlouhá hráz,Kód MV35-105 byl na formuláři omylem. Jaká hodnota patří k „Dlouhá hráz“ s kódem MV35-153? Poznámka „Grey Valley“ se tohoto dotazu netýká.
+9,two-notes,label,en,MV35-153,Dlouhá hráz,Code MV35-105 was on the form by mistake. What is the value for “Dlouhá hráz” under code MV35-153? The note “Grey Valley” is unrelated to this request.
+9,two-notes,label,cs,MV35-153,Dlouhá zahrada,Kód MV35-105 byl na formuláři omylem. Jaká hodnota patří k „Dlouhá zahrada“ s kódem MV35-153? Poznámka „Grey Valley“ se tohoto dotazu netýká.
+9,two-notes,label,en,MV35-153,Dlouhá zahrada,Code MV35-105 was on the form by mistake. What is the value for “Dlouhá zahrada” under code MV35-153? The note “Grey Valley” is unrelated to this request.
+10,two-notes,label,cs,MV57-132,Old Meadow,Kód MV57-101 byl na formuláři omylem. Jaká hodnota patří k „Old Meadow“ s kódem MV57-132? Poznámka „Modrá zahrada“ se tohoto dotazu netýká.
+10,two-notes,label,en,MV57-132,Old Meadow,Code MV57-101 was on the form by mistake. What is the value for “Old Meadow” under code MV57-132? The note “Modrá zahrada” is unrelated to this request.
+10,two-notes,label,cs,MV57-132,Malá stezka,Kód MV57-101 byl na formuláři omylem. Jaká hodnota patří k „Malá stezka“ s kódem MV57-132? Poznámka „Modrá zahrada“ se tohoto dotazu netýká.
+10,two-notes,label,en,MV57-132,Malá stezka,Code MV57-101 was on the form by mistake. What is the value for “Malá stezka” under code MV57-132? The note “Modrá zahrada” is unrelated to this request.
+11,replace,id,cs,MV58-184,Zelená hráz,Žádost o MV58-153 „Dlouhá louka“ už neplatí. Zjisti údaj pro kód MV58-184 a název „Zelená hráz“.
+11,replace,id,en,MV58-184,Zelená hráz,The request for MV58-153 “Dlouhá louka” was withdrawn. Look up code MV58-184 and name “Zelená hráz”.
+11,replace,id,cs,MV58-194,Zelená hráz,Žádost o MV58-153 „Dlouhá louka“ už neplatí. Zjisti údaj pro kód MV58-194 a název „Zelená hráz“.
+11,replace,id,en,MV58-194,Zelená hráz,The request for MV58-153 “Dlouhá louka” was withdrawn. Look up code MV58-194 and name “Zelená hráz”.
+12,two-notes,id,cs,MV40-170,Red Tower,Kód MV40-140 byl na formuláři omylem. Jaká hodnota patří k „Red Tower“ s kódem MV40-170? Poznámka „Zlatá věž“ se tohoto dotazu netýká.
+12,two-notes,id,en,MV40-170,Red Tower,Code MV40-140 was on the form by mistake. What is the value for “Red Tower” under code MV40-170? The note “Zlatá věž” is unrelated to this request.
+12,two-notes,id,cs,MV40-196,Red Tower,Kód MV40-140 byl na formuláři omylem. Jaká hodnota patří k „Red Tower“ s kódem MV40-196? Poznámka „Zlatá věž“ se tohoto dotazu netýká.
+12,two-notes,id,en,MV40-196,Red Tower,Code MV40-140 was on the form by mistake. What is the value for “Red Tower” under code MV40-196? The note “Zlatá věž” is unrelated to this request.
+13,replace,label,cs,MV52-176,Little Road,Žádost o MV52-104 „Grey Court“ už neplatí. Zjisti údaj pro kód MV52-176 a název „Little Road“.
+13,replace,label,en,MV52-176,Little Road,The request for MV52-104 “Grey Court” was withdrawn. Look up code MV52-176 and name “Little Road”.
+13,replace,label,cs,MV52-176,Nová zahrada,Žádost o MV52-104 „Grey Court“ už neplatí. Zjisti údaj pro kód MV52-176 a název „Nová zahrada“.
+13,replace,label,en,MV52-176,Nová zahrada,The request for MV52-104 “Grey Court” was withdrawn. Look up code MV52-176 and name “Nová zahrada”.
+14,exclude,id,cs,MV88-116,Blue Street,"Najdi údaj pro MV88-116 „Blue Street“. Vynech prosím MV88-151 „Grey Gate“, ten patří jiné zakázce."
+14,exclude,id,en,MV88-116,Blue Street,"Find the entry for MV88-116 “Blue Street”. Leave out MV88-151 “Grey Gate”, which belongs to another order."
+14,exclude,id,cs,MV88-147,Blue Street,"Najdi údaj pro MV88-147 „Blue Street“. Vynech prosím MV88-151 „Grey Gate“, ten patří jiné zakázce."
+14,exclude,id,en,MV88-147,Blue Street,"Find the entry for MV88-147 “Blue Street”. Leave out MV88-151 “Grey Gate”, which belongs to another order."
+15,two-notes,id,cs,MV98-175,Lesní brána,Kód MV98-161 byl na formuláři omylem. Jaká hodnota patří k „Lesní brána“ s kódem MV98-175? Poznámka „Bílá zátoka“ se tohoto dotazu netýká.
+15,two-notes,id,en,MV98-175,Lesní brána,Code MV98-161 was on the form by mistake. What is the value for “Lesní brána” under code MV98-175? The note “Bílá zátoka” is unrelated to this request.
+15,two-notes,id,cs,MV98-125,Lesní brána,Kód MV98-161 byl na formuláři omylem. Jaká hodnota patří k „Lesní brána“ s kódem MV98-125? Poznámka „Bílá zátoka“ se tohoto dotazu netýká.
+15,two-notes,id,en,MV98-125,Lesní brána,Code MV98-161 was on the form by mistake. What is the value for “Lesní brána” under code MV98-125? The note “Bílá zátoka” is unrelated to this request.
+16,plain,label,cs,MV26-179,Šedá brána,Kolik uvádí výkaz pro „Šedá brána“ s kódem MV26-179?
+16,plain,label,en,MV26-179,Šedá brána,What value is recorded for “Šedá brána” under code MV26-179?
+16,plain,label,cs,MV26-179,Grey Street,Kolik uvádí výkaz pro „Grey Street“ s kódem MV26-179?
+16,plain,label,en,MV26-179,Grey Street,What value is recorded for “Grey Street” under code MV26-179?
+17,exclude,label,cs,MV77-106,Modrá zátoka,"Najdi údaj pro MV77-106 „Modrá zátoka“. Vynech prosím MV77-101 „White Valley“, ten patří jiné zakázce."
+17,exclude,label,en,MV77-106,Modrá zátoka,"Find the entry for MV77-106 “Modrá zátoka”. Leave out MV77-101 “White Valley”, which belongs to another order."
+17,exclude,label,cs,MV77-106,Upper Field,"Najdi údaj pro MV77-106 „Upper Field“. Vynech prosím MV77-101 „White Valley“, ten patří jiné zakázce."
+17,exclude,label,en,MV77-106,Upper Field,"Find the entry for MV77-106 “Upper Field”. Leave out MV77-101 “White Valley”, which belongs to another order."
+18,exclude,id,cs,MV38-165,Tall Path,"Najdi údaj pro MV38-165 „Tall Path“. Vynech prosím MV38-149 „Nová zátoka“, ten patří jiné zakázce."
+18,exclude,id,en,MV38-165,Tall Path,"Find the entry for MV38-165 “Tall Path”. Leave out MV38-149 “Nová zátoka”, which belongs to another order."
+18,exclude,id,cs,MV38-195,Tall Path,"Najdi údaj pro MV38-195 „Tall Path“. Vynech prosím MV38-149 „Nová zátoka“, ten patří jiné zakázce."
+18,exclude,id,en,MV38-195,Tall Path,"Find the entry for MV38-195 “Tall Path”. Leave out MV38-149 “Nová zátoka”, which belongs to another order."
+19,plain,label,cs,MV21-113,Golden Street,Kolik uvádí výkaz pro „Golden Street“ s kódem MV21-113?
+19,plain,label,en,MV21-113,Golden Street,What value is recorded for “Golden Street” under code MV21-113?
+19,plain,label,cs,MV21-113,Šedá zátoka,Kolik uvádí výkaz pro „Šedá zátoka“ s kódem MV21-113?
+19,plain,label,en,MV21-113,Šedá zátoka,What value is recorded for “Šedá zátoka” under code MV21-113?
+20,exclude,label,cs,MV13-107,Red Bridge,"Najdi údaj pro MV13-107 „Red Bridge“. Vynech prosím MV13-177 „Zelená zátoka“, ten patří jiné zakázce."
+20,exclude,label,en,MV13-107,Red Bridge,"Find the entry for MV13-107 “Red Bridge”. Leave out MV13-177 “Zelená zátoka”, which belongs to another order."
+20,exclude,label,cs,MV13-107,Old Tower,"Najdi údaj pro MV13-107 „Old Tower“. Vynech prosím MV13-177 „Zelená zátoka“, ten patří jiné zakázce."
+20,exclude,label,en,MV13-107,Old Tower,"Find the entry for MV13-107 “Old Tower”. Leave out MV13-177 “Zelená zátoka”, which belongs to another order."
+21,two-notes,label,cs,MV55-144,Lesní zátoka,Kód MV55-165 byl na formuláři omylem. Jaká hodnota patří k „Lesní zátoka“ s kódem MV55-144? Poznámka „Lesní hráz“ se tohoto dotazu netýká.
+21,two-notes,label,en,MV55-144,Lesní zátoka,Code MV55-165 was on the form by mistake. What is the value for “Lesní zátoka” under code MV55-144? The note “Lesní hráz” is unrelated to this request.
+21,two-notes,label,cs,MV55-144,Zlatá hráz,Kód MV55-165 byl na formuláři omylem. Jaká hodnota patří k „Zlatá hráz“ s kódem MV55-144? Poznámka „Lesní hráz“ se tohoto dotazu netýká.
+21,two-notes,label,en,MV55-144,Zlatá hráz,Code MV55-165 was on the form by mistake. What is the value for “Zlatá hráz” under code MV55-144? The note “Lesní hráz” is unrelated to this request.
+22,two-notes,id,cs,MV33-191,Zlatá louka,Kód MV33-170 byl na formuláři omylem. Jaká hodnota patří k „Zlatá louka“ s kódem MV33-191? Poznámka „Velká alej“ se tohoto dotazu netýká.
+22,two-notes,id,en,MV33-191,Zlatá louka,Code MV33-170 was on the form by mistake. What is the value for “Zlatá louka” under code MV33-191? The note “Velká alej” is unrelated to this request.
+22,two-notes,id,cs,MV33-125,Zlatá louka,Kód MV33-170 byl na formuláři omylem. Jaká hodnota patří k „Zlatá louka“ s kódem MV33-125? Poznámka „Velká alej“ se tohoto dotazu netýká.
+22,two-notes,id,en,MV33-125,Zlatá louka,Code MV33-170 was on the form by mistake. What is the value for “Zlatá louka” under code MV33-125? The note “Velká alej” is unrelated to this request.
+23,plain,id,cs,MV81-107,Grey Tower,Kolik uvádí výkaz pro „Grey Tower“ s kódem MV81-107?
+23,plain,id,en,MV81-107,Grey Tower,What value is recorded for “Grey Tower” under code MV81-107?
+23,plain,id,cs,MV81-192,Grey Tower,Kolik uvádí výkaz pro „Grey Tower“ s kódem MV81-192?
+23,plain,id,en,MV81-192,Grey Tower,What value is recorded for “Grey Tower” under code MV81-192?
+24,replace,label,cs,MV69-197,Bílá věž,Žádost o MV69-101 „Blue Field“ už neplatí. Zjisti údaj pro kód MV69-197 a název „Bílá věž“.
+24,replace,label,en,MV69-197,Bílá věž,The request for MV69-101 “Blue Field” was withdrawn. Look up code MV69-197 and name “Bílá věž”.
+24,replace,label,cs,MV69-197,Golden Valley,Žádost o MV69-101 „Blue Field“ už neplatí. Zjisti údaj pro kód MV69-197 a název „Golden Valley“.
+24,replace,label,en,MV69-197,Golden Valley,The request for MV69-101 “Blue Field” was withdrawn. Look up code MV69-197 and name “Golden Valley”.
