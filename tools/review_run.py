@@ -15,10 +15,10 @@ from veritas.protocol import Study, digest, encoded, suites
 from veritas.study import example
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
-from . import holdout, wording
+from . import holdout, registered_tables, table_results, wording
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "examples" / "study" / "depots"
-TASKS = ("public-500", "depots-864", "wordings-5184")
+TASKS = ("public-500", "depots-864", "wordings-5184", "tables-576")
 PUBLIC_REQUESTS = "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5"
 PUBLIC_REFERENCES = "1a4fdce6b2d995b633240c7c8a4a962d703b1f0ddabd72e79fdc5aa9e18e2102"
 WORDING_REQUESTS = "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552"
@@ -33,6 +33,9 @@ def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, st
     if task == "public-500":
         baselines = {method: digest(example(public.packet, method).bytes()) for method in ("id", "both")}
         return public, [], baselines
+    if task == "tables-576":
+        study, _ = registered_tables.prepare(work / "draw")
+        return study, [public.references_sha256], dict(registered_tables.OUTPUTS)
     if task == "wordings-5184":
         record = wording.RECORD
         draw = json.loads((record / "draw.json").read_bytes())
@@ -63,7 +66,12 @@ def review(task: str, submission: Path, out: Path, *, html: bool = False) -> dic
         system = run.system
         if system["exposure"] == "unseen":
             raise ValueError("these tasks are public. Review fresh withheld tests under a separate protocol.")
-        report, cases = score(study, [run])
+        tables = None
+        if task == "tables-576":
+            families = json.loads((Path(tmp) / "draw" / "families.json").read_bytes())
+            tables, report, cases = table_results.evaluate(study, families, [run])
+        else:
+            report, cases = score(study, [run])
         report["checked_development_sha256"] = development
         index = analysis = None
         if task == "wordings-5184":
@@ -96,8 +104,14 @@ def review(task: str, submission: Path, out: Path, *, html: bool = False) -> dic
         "matches": matches, "flags": flags, "requires_human_review": True,
     }
     with _new_output(out) as folder:
-        write_report(folder, report, cases)
         files = ["study.json", "SUMMARY.md", "cases.jsonl"]
+        if tables is not None:
+            table_results.write(folder, tables, report, cases)
+            receipt["tables"] = tables["runs"][0]["counts"]
+            receipt["complete_families"] = tables["runs"][0]["complete_families"]
+            files.extend(["tables.json", "TABLES.md"])
+        else:
+            write_report(folder, report, cases)
         if analysis is not None:
             wordings.write(folder, analysis)
             receipt["wordings"] = analysis["runs"][0]["counts"]
@@ -130,6 +144,10 @@ def main():
         groups = receipt["wordings"]
         print(f"{groups['all_passed']}/{groups['groups']} correct under all six wordings | "
               f"{groups['any_unsupported']}/{groups['non_answer']} groups with an unsupported number")
+    if "tables" in receipt:
+        groups = receipt["tables"]
+        print(f"{groups['all_six']}/{groups['groups']} correct across all six tables | "
+              f"{groups['affected']}/{groups['groups']} questions with an unsupported number")
     if receipt["flags"]:
         print("Review flags: " + ", ".join(receipt["flags"]))
     if receipt["matches"]:
