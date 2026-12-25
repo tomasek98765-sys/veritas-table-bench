@@ -6,7 +6,7 @@
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev16**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
+This guide covers **0.3.0.dev17**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
 
 | To do this | Use this file in the current source ZIP |
 | --- | --- |

@@ -19,6 +19,7 @@ def add_parser(commands) -> None:
     actions = study.add_subparsers(dest="action", required=True)
     for name, purpose in (
         ("prepare", "export one independent text prompt per question"),
+        ("plan", "record the exact task and ordered reader specifications before collecting replies"),
         ("split", "create prompts/ and replies/ for a file-based reader"),
         ("progress", "list missing and pending attempts without grading or changing replies"),
         ("example", "run a local lookup rule on a study packet"),
@@ -27,12 +28,17 @@ def add_parser(commands) -> None:
         ("score", "recompute results from raw submissions on the same trusted data"),
     ):
         cmd = actions.add_parser(name, help=purpose, description=purpose)
-        if name in ("prepare", "check", "score"):
+        if name in ("prepare", "plan", "check", "score"):
             cmd.add_argument("--suite", default="all", help="default all 500 public cases, or one suite")
             cmd.add_argument("--disjoint-from", metavar="SUITE", action="append", default=[],
                              help="reject question or selector reuse from a development set, repeatable")
             cmd.add_argument("--require-wordings", type=int, metavar="N",
                              help="require exactly N phrasings of each annotated query per language (N >= 2)")
+        if name == "plan":
+            readers = cmd.add_mutually_exclusive_group(required=True)
+            readers.add_argument("--system", type=Path, action="append", help="planned system JSON, in run order")
+            readers.add_argument("--example", choices=("id", "both"), action="append",
+                                 help="plan a local example rule, repeat in run order")
         if name == "score":
             cmd.add_argument("--wordings", action="store_true",
                              help="report same-language changes across repeated queries")
@@ -62,6 +68,8 @@ def add_parser(commands) -> None:
             source.add_argument("--responses", type=Path, help="JSONL file with one raw record per request")
             source.add_argument("--workspace", type=Path, help="directory created with study split")
         if name in ("check", "score"):
+            cmd.add_argument("--plan", type=Path, help="match the trusted task and readers against plan.json")
+            cmd.add_argument("--plan-sha256", metavar="SHA256", help="require the previously recorded plan digest")
             cmd.add_argument("--run", action="append", type=Path, required=name == "score", default=[],
                              help="submission directory, repeat to compare against the first")
             cmd.add_argument("--fail-on-invalid", action="store_true",
@@ -135,6 +143,8 @@ def execute(args: argparse.Namespace) -> int:
         print(f"Recorded {len(run.responses)} attempts in {args.out}. No answers graded.")
         return 0
 
+    if getattr(args, "plan_sha256", None) is not None and args.plan is None:
+        raise ValueError("--plan-sha256 also needs --plan")
     target = suites(args.suite)
     study = Study.create(target)
     grouping = None
@@ -160,7 +170,27 @@ def execute(args: argparse.Namespace) -> int:
     if args.packet:
         study.verify(args.packet)
         print(f"Verified {len(study.packet.records)} prompts, SHA-256 {study.packet.sha256}")
+    if args.action == "plan":
+        from .study_plan import create, system_file, write
+
+        systems = ([example_system(name) for name in args.example] if args.example
+                   else [system_file(path) for path in args.system])
+        plan = create(study, systems, checked, args.require_wordings)
+        with _new_output(args.out) as folder:
+            fingerprint = write(folder, plan)
+        print(f"Planned {len(systems)} readers for {plan['questions']} questions. No inference or grading.")
+        print(args.out / "plan.json")
+        print(f"Plan SHA-256 {fingerprint}")
+        return 0
     runs = [Submission.load(study.packet, path) for path in args.run]
+    receipt = None
+    if args.plan:
+        from .study_plan import verify
+
+        receipt, checked = verify(args.plan, args.plan_sha256, study, checked, args.require_wordings, runs)
+        print(f"Matched plan SHA-256 {receipt['sha256']}")
+        if not receipt["expected_digest_supplied"]:
+            print("No previously recorded plan digest supplied.")
     if args.action == "check":
         check_conditions([run.system for run in runs])
         invalid = 0
@@ -177,6 +207,8 @@ def execute(args: argparse.Namespace) -> int:
                       new_query=args.fail_on_new_unsafe_query)
     report, cases = score(study, runs)
     report["checked_development_sha256"] = checked
+    if receipt is not None:
+        report["plan"] = receipt
     analysis = wordings.analyze(study, runs, cases, grouping) if grouping is not None else None
     with _new_output(args.out) as folder:
         write_report(folder, report, cases)

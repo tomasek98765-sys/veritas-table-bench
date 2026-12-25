@@ -129,8 +129,13 @@ def score(study: Study, runs: list[Submission]) -> tuple[dict, list[dict]]:
 
 def markdown(report: dict) -> str:
     """Render counts with their denominators. Only restricted system identifiers enter the table."""
-    lines = [
-        "# Veritas Table Bench", "",
+    lines = ["# Veritas Table Bench", ""]
+    if "plan" in report:
+        plan = report["plan"]
+        note = ("The supplied digest matched." if plan["expected_digest_supplied"]
+                else "No previously recorded digest was supplied.")
+        lines += [f"Study plan SHA-256 `{plan['sha256']}`. {note} Timing and provenance require separate review.", ""]
+    lines += [
         "One text question per request. Each result includes every case in the packet.",
         "Reader identity, settings and exposure are declarations. See study.json for the full record.", "",
         "| Run | Reader | Kind | Exposure | Exact | Answers | Conflicts | Unknowns | Whole pairs | Unsupported | Invalid |",

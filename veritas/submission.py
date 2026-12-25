@@ -52,17 +52,20 @@ def _generation(settings: dict) -> None:
             raise ValueError(f"invalid generation parameter {key}")
 
 
-def validate_system(system: dict) -> None:
-    if type(system) is not dict or set(system) != _FIELDS:
-        raise ValueError(f"expected exactly the system fields {sorted(_FIELDS)}")
-    for field in ("provider", "model", "interface", "date"):
+def validate_system(system: dict, *, planning: bool = False) -> None:
+    """A prospective description can omit the date. A collected run cannot."""
+    fields = _FIELDS - {"date"} if planning and type(system) is dict and "date" not in system else _FIELDS
+    if type(system) is not dict or set(system) != fields:
+        raise ValueError(f"expected exactly the system fields {sorted(fields)}")
+    for field in ("provider", "model", "interface"):
         if not _identifier(system[field]) or system[field].casefold() == f"replace {field}":
             raise ValueError(f"invalid system field {field}")
     if system["revision"] is not None and not _identifier(system["revision"]):
         raise ValueError("invalid model revision")
     if system["revision"] and system["revision"].casefold() in {"unknown", "latest", "default", "unavailable"}:
         raise ValueError("use an exact revision or null when it is unknown")
-    if date.fromisoformat(system["date"]).isoformat() != system["date"]:
+    if "date" in fields and (not _identifier(system["date"])
+                             or date.fromisoformat(system["date"]).isoformat() != system["date"]):
         raise ValueError("use YYYY-MM-DD for the date of the run")
     if system["kind"] not in ("generative", "classifier", "rule"):
         raise ValueError("kind must be generative, classifier or rule")
@@ -82,9 +85,9 @@ def validate_system(system: dict) -> None:
         _generation(settings)
 
 
-def check_conditions(systems: list[dict]) -> None:
+def check_conditions(systems: list[dict], *, require_known: bool = False) -> None:
     """No joint comparison for unknown, mixed or unequally configured runs."""
-    if len(systems) < 2:
+    if not systems or (len(systems) == 1 and not require_known):
         return
     first = systems[0]
     for system in systems:
@@ -92,6 +95,8 @@ def check_conditions(systems: list[dict]) -> None:
             raise ValueError("different reader kinds, interfaces or exposure. Score these separately.")
         if (system["revision"] is None or system["exposure"] == "unknown"
                 or None in system["parameters"].values()):
+            if require_known:
+                raise ValueError("a study plan needs known model revisions, exposure and settings")
             raise ValueError("unknown revision, exposure or settings. Score these separately.")
         if system["kind"] == "generative" and encoded(system["parameters"]) != encoded(first["parameters"]):
             raise ValueError("different generation parameters. Score these separately.")

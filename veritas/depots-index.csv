@@ -1,0 +1,433 @@
+id,label
+DP01-100,Granite Arch
+DP01-102,Granite Arch II
+DP01-102,Věž pod lesem
+DP01-103,Březový dvůr
+DP01-104,Severní rampa
+DP01-104,Severní rampa C
+DP01-104,Věž pod lesem II
+DP01-105,Věž pod lesem
+DP01-106,Věž pod lesem
+DP01-107,Březový dvůr II
+DP01-108,Březový dvůr
+DP01-108,Březový dvůr II
+DP01-109,Granite Arch
+DP01-109,Mlýnská cesta
+DP01-113,Mlýnská cesta
+DP01-114,Granite Arch II
+DP01-117,Bell Point II
+DP01-117,Fox Lane
+DP01-117,Věž pod lesem
+DP01-118,Bell Point
+DP01-118,Bell Point C
+DP01-118,Bell Point II
+DP01-119,Nový sklad
+DP01-119,Severní rampa
+DP01-119,Severní rampa II
+DP01-120,Březový dvůr II
+DP01-120,Mlýnská cesta II
+DP01-120,Mlýnská cesta II C
+DP01-120,Severní rampa II
+DP01-121,Březový dvůr
+DP01-121,Granite Arch
+DP01-122,Bell Point
+DP01-122,Věž pod lesem II
+DP01-122,Říční dok
+DP01-123,Granite Arch II
+DP01-123,Mlýnská cesta
+DP02-101,Fern Wharf
+DP02-102,Javorový sad II
+DP02-104,Javorový sad
+DP02-104,Javorový sad C
+DP02-104,Middle Park II
+DP02-105,Fern Wharf II
+DP02-105,Javorový sad II
+DP02-106,High Depot
+DP02-106,Middle Park
+DP02-107,High Depot II
+DP02-107,Věž pod lesem II
+DP02-108,Fern Wharf II
+DP02-109,Javorový sad II
+DP02-109,Věž pod lesem II
+DP02-110,Cedar Works
+DP02-110,Cedar Works II
+DP02-110,Severní rampa
+DP02-111,Věž pod lesem II
+DP02-112,Cedar Works II
+DP02-112,Cedar Works II C
+DP02-112,Věž pod lesem
+DP02-113,High Depot
+DP02-117,High Depot II
+DP02-117,High Depot II C
+DP02-118,Cedar Works
+DP02-118,Fern Wharf
+DP02-118,High Depot
+DP02-120,Javorový sad
+DP02-120,Outer Quay
+DP02-120,Věž pod lesem
+DP02-121,Fern Wharf II
+DP02-121,Middle Park
+DP02-122,High Depot II
+DP02-122,Jižní točna
+DP02-122,Middle Park II
+DP02-123,Middle Park
+DP03-101,Stone Fork II
+DP03-102,Bell Point
+DP03-102,Severní rampa II
+DP03-102,Upper Terminal
+DP03-103,Granite Arch
+DP03-104,Granite Arch
+DP03-105,Mlýnská cesta
+DP03-105,Stone Fork II
+DP03-106,Granite Arch
+DP03-106,Západní hala II
+DP03-107,Severní rampa
+DP03-107,Západní hala
+DP03-107,Západní hala C
+DP03-108,Mlýnská cesta
+DP03-109,Západní hala II
+DP03-110,Granite Arch II
+DP03-110,Middle Park
+DP03-110,Západní hala
+DP03-111,Severní rampa II
+DP03-111,Stone Fork
+DP03-111,Stone Fork C
+DP03-111,Stone Fork II
+DP03-112,Upper Terminal II
+DP03-113,Granite Arch II
+DP03-113,Upper Terminal
+DP03-113,Upper Terminal C
+DP03-115,Cedar Works
+DP03-115,Granite Arch
+DP03-115,Severní rampa
+DP03-117,Mlýnská cesta II
+DP03-117,Západní hala II
+DP03-119,Mlýnská cesta II
+DP03-119,Upper Terminal II
+DP03-120,Mlýnská cesta
+DP03-120,Upper Terminal II
+DP03-123,Mlýnská cesta II
+DP04-100,Stone Fork II
+DP04-101,Jižní točna II
+DP04-101,Černý lom II
+DP04-102,Bell Point
+DP04-103,Černý lom II
+DP04-103,Černý lom II C
+DP04-104,Stone Fork
+DP04-105,Jižní točna II
+DP04-106,Middle Park
+DP04-106,Černý lom
+DP04-106,Černý lom C
+DP04-107,Cedar Works
+DP04-107,Tovární blok
+DP04-107,Černý lom
+DP04-108,High Depot
+DP04-108,Jižní točna
+DP04-108,Černý lom II
+DP04-110,Cedar Works II
+DP04-110,Stone Fork
+DP04-111,Cedar Works II
+DP04-112,Cedar Works II
+DP04-112,Jižní točna II
+DP04-113,Bell Point
+DP04-113,Bell Point II
+DP04-118,Jižní točna
+DP04-118,Middle Park II
+DP04-118,Middle Park II C
+DP04-119,Bell Point II
+DP04-120,Middle Park
+DP04-120,Middle Park II
+DP04-120,Solná brána
+DP04-121,Bell Point II
+DP04-121,Cedar Works
+DP04-121,Stone Fork II
+DP04-123,Bell Point
+DP04-123,Stone Fork
+DP05-101,Cedar Works
+DP05-101,Severní rampa II
+DP05-102,Amber Steps II
+DP05-103,Říční dok
+DP05-104,Severní rampa II
+DP05-105,Severní rampa
+DP05-105,Stone Fork II
+DP05-105,Stone Fork II C
+DP05-106,Amber Steps II
+DP05-107,Outer Quay
+DP05-107,Stone Fork
+DP05-107,Stone Fork II
+DP05-108,Cedar Works II
+DP05-108,Cedar Works II C
+DP05-108,Severní rampa II
+DP05-108,Říční dok II
+DP05-110,Amber Steps
+DP05-110,Amber Steps C
+DP05-110,Stone Fork
+DP05-112,Cedar Works
+DP05-112,High Depot II
+DP05-113,High Depot
+DP05-113,High Depot II
+DP05-114,High Depot
+DP05-115,High Depot II
+DP05-116,Amber Steps II
+DP05-116,Říční dok
+DP05-117,Amber Steps
+DP05-117,Černý lom
+DP05-117,Říční dok II
+DP05-119,Amber Steps II
+DP05-119,Březový dvůr
+DP05-119,Severní rampa
+DP05-120,High Depot
+DP05-120,Říční dok
+DP05-122,Cedar Works
+DP06-100,Javorový sad
+DP06-101,High Depot
+DP06-101,High Depot C
+DP06-101,Západní hala II
+DP06-102,High Depot II
+DP06-102,Jižní točna
+DP06-102,Jižní točna II
+DP06-103,Nový sklad II
+DP06-104,Javorový sad II
+DP06-104,Nový sklad II
+DP06-106,Nový sklad II
+DP06-106,Západní hala
+DP06-107,Fox Lane
+DP06-107,Západní hala
+DP06-107,Západní hala II
+DP06-109,Jižní točna
+DP06-109,Upper Terminal II
+DP06-112,Javorový sad
+DP06-112,Javorový sad II
+DP06-114,Jižní točna
+DP06-115,Upper Terminal II
+DP06-116,Javorový sad II
+DP06-117,Západní hala
+DP06-117,Západní hala C
+DP06-119,Jižní točna II
+DP06-120,Javorový sad
+DP06-120,Upper Terminal II
+DP06-121,High Depot
+DP06-121,Nový sklad
+DP06-121,Věž pod lesem
+DP06-122,High Depot II
+DP06-122,Outer Quay
+DP06-122,Upper Terminal
+DP06-123,Nový sklad
+DP06-123,Upper Terminal
+DP06-123,Upper Terminal C
+DP07-100,Severní rampa
+DP07-100,Černý lom
+DP07-101,Tovární blok II
+DP07-101,Černý lom II
+DP07-102,Černý lom II
+DP07-103,Upper Terminal II
+DP07-103,Černý lom
+DP07-104,Fox Lane
+DP07-104,Upper Terminal II
+DP07-105,Fox Lane II
+DP07-105,High Depot
+DP07-105,Upper Terminal
+DP07-106,Fox Lane
+DP07-106,Černý lom II
+DP07-108,Outer Quay II
+DP07-108,Outer Quay II C
+DP07-108,Upper Terminal
+DP07-109,Outer Quay
+DP07-109,Severní rampa II
+DP07-109,Severní rampa II C
+DP07-109,Tovární blok II
+DP07-111,Upper Terminal II
+DP07-113,Černý lom
+DP07-115,Nový sklad
+DP07-115,Outer Quay
+DP07-115,Outer Quay II
+DP07-116,Fox Lane II
+DP07-116,Fox Lane II C
+DP07-116,Tovární blok
+DP07-117,Fox Lane
+DP07-120,Severní rampa
+DP07-121,Fern Wharf
+DP07-121,Severní rampa
+DP07-121,Tovární blok
+DP07-122,Tovární blok II
+DP07-123,Severní rampa
+DP08-100,High Depot II
+DP08-100,Solná brána II
+DP08-101,Fox Lane II
+DP08-102,Severní rampa
+DP08-102,Severní rampa II
+DP08-103,Solná brána II
+DP08-105,Severní rampa
+DP08-105,Severní rampa C
+DP08-106,Jižní točna
+DP08-106,Outer Quay II
+DP08-106,Solná brána
+DP08-107,Solná brána
+DP08-107,Solná brána C
+DP08-107,Věž pod lesem II
+DP08-109,Fox Lane
+DP08-109,Middle Park
+DP08-109,Věž pod lesem II
+DP08-111,Nový sklad
+DP08-111,Severní rampa
+DP08-111,Věž pod lesem
+DP08-112,High Depot II
+DP08-113,High Depot
+DP08-113,Solná brána II
+DP08-115,High Depot
+DP08-117,High Depot
+DP08-117,Outer Quay
+DP08-118,Fox Lane
+DP08-118,Fox Lane C
+DP08-118,Věž pod lesem
+DP08-119,High Depot II
+DP08-119,Severní rampa II
+DP08-120,Fox Lane II
+DP08-120,Outer Quay
+DP08-120,Outer Quay II
+DP08-121,Outer Quay
+DP08-123,Severní rampa II
+DP09-100,Mlýnská cesta II
+DP09-100,Říční dok
+DP09-101,Bell Point
+DP09-101,Severní rampa II
+DP09-101,Solná brána
+DP09-102,Severní rampa
+DP09-102,Upper Terminal
+DP09-102,Věž pod lesem
+DP09-103,Věž pod lesem
+DP09-103,Říční dok II
+DP09-103,Říční dok II C
+DP09-105,Bell Point II
+DP09-105,Říční dok
+DP09-106,Bell Point II
+DP09-106,Outer Quay II
+DP09-107,Outer Quay II
+DP09-108,Říční dok
+DP09-109,Outer Quay
+DP09-111,Jižní točna
+DP09-111,Věž pod lesem II
+DP09-111,Říční dok II
+DP09-114,Bell Point
+DP09-114,Outer Quay
+DP09-116,Mlýnská cesta
+DP09-116,Mlýnská cesta C
+DP09-116,Mlýnská cesta II
+DP09-116,Věž pod lesem II
+DP09-117,Bell Point
+DP09-118,Outer Quay
+DP09-118,Outer Quay II
+DP09-119,Severní rampa
+DP09-119,Severní rampa C
+DP09-119,Severní rampa II
+DP09-121,Bell Point II
+DP09-122,Bell Point
+DP09-123,Mlýnská cesta II
+DP10-101,Severní rampa II
+DP10-101,Věž pod lesem
+DP10-102,Stone Fork
+DP10-102,Věž pod lesem II
+DP10-103,Outer Quay II
+DP10-103,Věž pod lesem
+DP10-104,Outer Quay
+DP10-104,Severní rampa
+DP10-104,Západní hala
+DP10-105,Věž pod lesem
+DP10-107,Severní rampa II
+DP10-107,Stone Fork
+DP10-109,Severní rampa II
+DP10-110,Stone Fork
+DP10-111,Věž pod lesem II
+DP10-112,Fern Wharf
+DP10-112,Granite Arch
+DP10-112,Outer Quay II
+DP10-113,Bell Point
+DP10-113,Bell Point II
+DP10-113,Fern Wharf II
+DP10-114,Bell Point II
+DP10-114,Stone Fork II
+DP10-114,Černý lom
+DP10-115,Outer Quay II
+DP10-115,Outer Quay II C
+DP10-118,Bell Point
+DP10-119,Fern Wharf II
+DP10-120,Outer Quay
+DP10-120,Stone Fork II
+DP10-120,Stone Fork II C
+DP10-121,Fern Wharf
+DP10-121,Severní rampa
+DP10-121,Severní rampa C
+DP10-123,Fern Wharf II
+DP10-123,Věž pod lesem II
+DP11-100,Fox Lane II
+DP11-100,High Depot
+DP11-101,Fox Lane
+DP11-101,Věž pod lesem
+DP11-101,Západní hala II
+DP11-102,Březový dvůr II
+DP11-102,Březový dvůr II C
+DP11-102,Fox Lane
+DP11-102,Říční dok
+DP11-103,Březový dvůr
+DP11-103,Říční dok II
+DP11-104,Západní hala
+DP11-104,Západní hala II
+DP11-104,Západní hala II C
+DP11-106,Březový dvůr
+DP11-108,Bell Point II
+DP11-108,High Depot II
+DP11-108,High Depot II C
+DP11-111,High Depot
+DP11-112,Bell Point
+DP11-113,Březový dvůr
+DP11-113,Říční dok
+DP11-114,Fox Lane II
+DP11-115,Bell Point
+DP11-115,Bell Point II
+DP11-115,Jižní točna
+DP11-116,Říční dok II
+DP11-117,Bell Point
+DP11-117,Fox Lane II
+DP11-119,High Depot II
+DP11-119,Middle Park
+DP11-119,Západní hala
+DP11-120,High Depot
+DP11-120,Říční dok II
+DP11-121,Bell Point
+DP11-122,Říční dok
+DP12-100,Západní hala II
+DP12-100,Říční dok II
+DP12-101,Middle Park
+DP12-101,Říční dok
+DP12-102,Říční dok II
+DP12-104,Fern Wharf II
+DP12-104,Říční dok II
+DP12-105,Fern Wharf
+DP12-105,Fern Wharf II
+DP12-107,High Depot
+DP12-107,Middle Park
+DP12-107,Černý lom
+DP12-108,Outer Quay
+DP12-108,Tovární blok
+DP12-108,Černý lom II
+DP12-110,Tovární blok
+DP12-110,Tovární blok C
+DP12-110,Západní hala
+DP12-111,Fern Wharf II
+DP12-112,Říční dok
+DP12-113,Middle Park
+DP12-113,Middle Park C
+DP12-115,Middle Park II
+DP12-115,Solná brána
+DP12-115,Západní hala
+DP12-116,Fern Wharf
+DP12-116,Tovární blok II
+DP12-116,Černý lom II
+DP12-117,Západní hala II
+DP12-119,Tovární blok II
+DP12-120,Západní hala II
+DP12-120,Říční dok
+DP12-122,Fern Wharf
+DP12-123,Middle Park II
+DP12-123,Middle Park II C
+DP12-123,Černý lom

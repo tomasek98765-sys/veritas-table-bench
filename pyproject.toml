@@ -47,5 +47,5 @@ packages = [
 "veritas._suites.reference" = "reference"
 
 [tool.setuptools.package-data]
-veritas = ["assets/*.css", "assets/*.html", "assets/*.js"]
+veritas = ["assets/*.css", "assets/*.html", "assets/*.js", "depots-index.csv"]
 "*" = ["questions.jsonl", "gold.jsonl", "documents/*.csv", "documents/*.pdf", "README.md"]
