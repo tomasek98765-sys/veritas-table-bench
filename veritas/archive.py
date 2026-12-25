@@ -22,7 +22,7 @@ from .report import build_report
 REPORT_VERSIONS = ("0.2.0", "0.3.0.dev1", "0.3.0.dev2", "0.3.0.dev3",
                    "0.3.0.dev4", "0.3.0.dev5", "0.3.0.dev6", "0.3.0.dev7", "0.3.0.dev8", "0.3.0.dev9",
                    "0.3.0.dev10", "0.3.0.dev11", "0.3.0.dev12", "0.3.0.dev13", "0.3.0.dev14",
-                   "0.3.0.dev15", "0.3.0.dev16", "0.3.0.dev17", "0.3.0rc1", "0.3.0rc2", __version__)
+                   "0.3.0.dev15", "0.3.0.dev16", "0.3.0.dev17", "0.3.0rc1", "0.3.0rc2", "0.3.0rc3", __version__)
 
 
 def _named(runs: object) -> dict[str, dict]:

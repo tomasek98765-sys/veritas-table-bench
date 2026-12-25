@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+from unicodedata import normalize
 
 from .batches import is_link
 from .data import FIELDS, Suite, _text, key, load_suite, parse_jsonl, validate_rows
@@ -60,18 +61,23 @@ def suites(name: str) -> dict[str, Suite]:
             for slug in names}
 
 
+def overlap_identity(row: dict) -> tuple[str, str]:
+    """Canonical equivalence only for overlap checks. ID case and prompt bytes stay intact."""
+    return normalize("NFC", row["id"]), key(normalize("NFC", row["label"]))
+
+
 def row_and_query_identities(collection: dict[str, Suite]) -> set[tuple[str, str]]:
     """An absent selector in one set may appear as an actual row in another."""
     identities = set()
     for suite in collection.values():
-        identities.update((q["query"]["id"], key(q["query"]["label"])) for q in suite.questions)
+        identities.update(overlap_identity(q["query"]) for q in suite.questions)
         for rows in suite.documents.values():
-            identities.update((r["id"], key(r["label"])) for r in rows)
+            identities.update(overlap_identity(row) for row in rows)
     return identities
 
 
 def _footprint(collection: dict[str, Suite]) -> dict[str, set]:
-    questions = {key(q["question"]) for suite in collection.values() for q in suite.questions}
+    questions = {key(normalize("NFC", q["question"])) for suite in collection.values() for q in suite.questions}
     return {"question text": questions, "row or query identity": row_and_query_identities(collection)}
 
 

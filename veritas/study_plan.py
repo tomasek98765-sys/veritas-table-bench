@@ -8,9 +8,8 @@ import json
 from pathlib import Path
 
 from . import __version__
-from .data import key
 from .protocol import (PROTOCOL, Study, check_separation, digest, encoded, object_from,
-                       read_file, row_and_query_identities, suites)
+                       overlap_identity, read_file, row_and_query_identities, suites)
 from .submission import Submission, check_conditions, validate_system
 
 SCHEMA = "veritas-study-plan-v1"
@@ -61,7 +60,7 @@ def _check_depots(study: Study) -> None:
     data = files("veritas").joinpath("depots-index.csv").read_bytes()
     if digest(data) != DEPOTS_INDEX:
         raise ValueError("different archived Depots lookup index")
-    known = {(r["id"], key(r["label"])) for r in csv.DictReader(data.decode().splitlines())}
+    known = {overlap_identity(row) for row in csv.DictReader(data.decode().splitlines())}
     if known & row_and_query_identities(study.collection):
         raise ValueError("the unseen task reuses an archived Depots row or query identity")
 

@@ -6,13 +6,14 @@ import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unicodedata import normalize
 import unittest
 
 from tests.test_wordings import RepeatedFixture
 from tools import holdout
 from veritas import study_plan
 from veritas.cli import main
-from veritas.protocol import Study, digest, encoded, suites
+from veritas.protocol import Study, check_separation, digest, encoded, suites
 from veritas.study import example
 from veritas.study_metrics import score
 from veritas.submission import Submission
@@ -52,12 +53,49 @@ class ExposureTests(RepeatedFixture, unittest.TestCase):
     def test_identity_alone_on_a_new_table_is_checked_without_a_plan(self):
         data = deepcopy(self.study.collection)
         table = data["custom"].documents["custom"]
-        table[0].update(id="DP11-115", label="  Jižní   Točna ".strip())
+        table[0].update(id="DP11-115", label="Jižní   Točna")
         altered = Study.create(data)
         run = example(altered.packet, "both")
         run.system["exposure"] = "unseen"
         with self.assertRaisesRegex(ValueError, "Depots row or query"):
             score(altered, [run])
+
+    def test_decomposed_czech_labels_cannot_hide_a_published_identity(self):
+        data = deepcopy(self.study.collection)
+        row = data["custom"].documents["custom"][0]
+        name = normalize("NFD", "Jižní točna")
+        row.update(id="DP11-115", label=name)
+        task = Study.create(data)
+        self.assertNotEqual(name, "Jižní točna")
+        self.assertIn(name, task.packet.records[0]["prompt"])
+        run = example(task.packet, "both")
+        run.system["exposure"] = "unseen"
+        with self.assertRaisesRegex(ValueError, "Depots row or query"):
+            score(task, [run])
+        with self.assertRaisesRegex(ValueError, "Depots row or query"):
+            study_plan.create(task, [run.system], [], None)
+        self.assertIn(name, task.packet.records[0]["prompt"])
+
+    def test_development_checks_compose_accents_but_keep_code_case(self):
+        left = deepcopy(self.study.collection)
+        right = deepcopy(self.study.collection)
+        entry = left["custom"].questions[0]
+        entry["question"] = "Které číslo?"
+        entry["query"] = {"id": "Á2", "label": "Zelená"}
+        other = right["custom"].questions[0]
+        other["question"] = normalize("NFD", "KTERÉ   ČÍSLO?")
+        other["query"] = {"id": "other", "label": "Elsewhere"}
+        for data in (left, right):
+            data["custom"].documents.clear()
+            del data["custom"].questions[1:]
+        with self.assertRaisesRegex(ValueError, "question text"):
+            check_separation(left, right)
+        other["question"] = "Different question"
+        other["query"] = {"id": normalize("NFD", "Á2"), "label": normalize("NFD", "ZELENÁ")}
+        with self.assertRaisesRegex(ValueError, "row or query identity"):
+            check_separation(left, right)
+        other["query"]["id"] = "á2"
+        check_separation(left, right)
 
     def test_distinct_unseen_runs_get_the_same_checks_with_or_without_a_plan(self):
         self.run.system["exposure"] = "unseen"
