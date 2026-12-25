@@ -59,6 +59,9 @@ h3{font-size:16px;letter-spacing:-.015em}
 #languageCounts .both_passed{color:var(--teal);background:var(--mint)}
 #languageCounts .different,#languageCounts .same_failed{grid-column:span 2;flex-direction:row;gap:10px;min-height:43px;background:var(--paper)}
 #languageCounts .same_failed b{color:var(--amber)}
+#languageCounts [class$="_changed"]{min-height:54px}
+#languageCounts [class^="unsafe_only_"]{grid-column:span 2;flex-direction:row;gap:10px;min-height:43px}
+#languageCounts [class^="unsafe_only_"]:not(:disabled){background:var(--sand);color:var(--amber)}
 #languageCounts button[aria-pressed=true],#languageCounts button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--ink)}
 #languageCounts button:disabled{opacity:.68}
 #matrix{border-spacing:4px;border-collapse:separate;table-layout:fixed}

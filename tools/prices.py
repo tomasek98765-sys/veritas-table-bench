@@ -7,7 +7,7 @@ from pathlib import Path
 from veritas.author import create_authored
 from veritas.baselines import Lookup, demo_runs
 from veritas.cli import _new_output
-from veritas.data import load_suite
+from veritas.data import Suite, load_suite
 from veritas.datasets import create_suite
 from veritas.ingest import CsvFormat, import_documents
 from veritas.report import build_report, summary_table, write_report
@@ -45,14 +45,18 @@ def generate(folder: Path) -> dict:
     return report
 
 
+def order_suite(folder: Path) -> Suite:
+    """Create the same authored questions for the text and structured exercises."""
+    folder.mkdir()
+    documents = import_documents(list(PRICES), sheet=None, csv_format=FORMAT, automatic=False)
+    create_authored(folder, documents, ORDERS)
+    return load_suite(folder)
+
+
 def orders(folder: Path) -> dict:
     """Rehearse free-form bilingual orders with the two existing lookup policies."""
     with _new_output(folder) as out:
-        suite_dir = out / "suite"
-        suite_dir.mkdir()
-        documents = import_documents(list(PRICES), sheet=None, csv_format=FORMAT, automatic=False)
-        create_authored(suite_dir, documents, ORDERS)
-        suite = load_suite(suite_dir)
+        suite = order_suite(out / "suite")
         report = build_report(suite, demo_runs(suite, "text"), track="text", demo=True)
         report.update(
             title="Opravy objednávek", title_en="Order corrections",

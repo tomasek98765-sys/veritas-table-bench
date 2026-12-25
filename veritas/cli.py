@@ -359,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
             language_gate = args.command != "demo" and args.fail_on_language_difference
             language_failed = False
             if args.languages or language_gate:
-                from .languages import counts_only
+                from .languages import counts_only, summary as language_summary
                 from .languages import diagnose as compare_languages
 
                 languages = compare_languages(report)
@@ -405,11 +405,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "restore":
                 print(f'Restored all runs. Use --suite "{original or (args.out / "suite").resolve()}"')
         if args.languages or language_gate:
-            print(f"CS/EN: {public['aligned']} matched queries, {public['unmatched_cases']} unmatched cases, "
-                  f"{public['ambiguous_cases']} ambiguous cases. See languages.json")
-            for entry in public["runs"]:
-                print(f"  {entry['name']} | {entry['both_passed']} pass in both languages | "
-                      f"{entry['different']} responses differ | {entry['same_failed']} identical failures")
+            print(language_summary(public))
         if args.scope:
             print(f"Scope: {scope['with_alternative']} of {scope['total']} cases have an alternative in another table")
             for entry in scope["runs"]:

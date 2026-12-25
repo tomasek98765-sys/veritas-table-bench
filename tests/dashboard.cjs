@@ -30,7 +30,7 @@ class Element {
   close(){this.open=false;}
 }
 
-function boot(json){
+function boot(json,locale){
   const nodes = new Map;
   const document = {
     documentElement:new Element("html"),
@@ -57,7 +57,7 @@ function boot(json){
     document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
   }
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
-  const sandbox = vm.createContext({document,getComputedStyle,TextDecoder,TextEncoder,
+  const sandbox = vm.createContext({document,getComputedStyle,TextDecoder,TextEncoder,navigator:{language:locale},
     crypto:require("node:crypto").webcrypto});
   vm.runInContext("delete Object.hasOwn",sandbox);
   vm.runInContext(client,sandbox,{timeout:3000});
@@ -67,6 +67,11 @@ function boot(json){
 const reports = JSON.parse(packet);
 const suites = Array.isArray(reports) ? reports : [reports];
 const {document,$} = boot(packet);
+for (const [locale,expected] of [["cs-CZ","cs"],["sk","cs"],["en-US","en"],["de","en"]]) {
+  const page=boot(packet,locale);
+  assert.equal(page.document.documentElement.lang,expected);
+  assert.equal(page.$("question").textContent,$("question").textContent);
+}
 const choose = i => {if(suites.length>1) $("switch").children[i].onclick();};
 const pressed = button => button.getAttribute("aria-pressed")==="true";
 const tab = i => $("tabs").children[i];
@@ -570,6 +575,36 @@ function languageTest(){
       ui("cs").onclick();
       counts.children[group].onclick();
       assert.equal(ui("issueFilter").value,"");
+      const byKey=key=>counts.children.find(button=>button.className===key);
+      const differences=Number(byKey("different").lastChild.textContent);
+      const jump=ui("runDetail").children.find(x=>x.textContent==="Rozdíly CS / EN "+differences);
+      assert.equal(!!jump,differences>0);
+      if (jump) {
+        ui("analyze").onclick();
+        assert.ok(ui("analysis").hidden);
+        jump.onclick();
+        assert.equal(ui("analysis").hidden,false);
+        assert.ok(byKey("different").focused);
+        assert.ok(pressed(byKey("different")));
+        assert.equal(ui("quantity").textContent,2*differences+" z "+suite.cases.length);
+        byKey("different").onclick();
+      }
+      for (const button of counts.children.slice(4)) {
+        const key=button.className, n=Number(button.lastChild.textContent);
+        assert.equal(button.disabled,!n);
+        if (!n) continue;
+        byKey(key).onclick();
+        assert.equal(ui("issueFilter").value,"cs-en-"+key);
+        assert.ok(pressed(byKey(key)));
+        assert.equal(ui("quantity").textContent,2*n+" z "+suite.cases.length);
+        ui("parallel").onclick();
+        ui("en").onclick();
+        assert.ok(pressed(byKey(key)));
+        assert.equal(ui("quantity").textContent,2*n+" of "+suite.cases.length);
+        ui("cs").onclick();
+        byKey(key).onclick();
+        assert.equal(ui("issueFilter").value,"");
+      }
     }
   }
 }

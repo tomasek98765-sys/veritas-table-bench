@@ -14,7 +14,8 @@ process.stdout.write(JSON.stringify(reports.map(report => {
       const match = byCase.get(cases[i]);
       if (match.other!==cases[j] || byCase.get(cases[j]).other!==cases[i])
         throw new Error("Missing reverse link");
-      return {cs:cases[i].id, en:match.other.id, outcome:match.outcome, differences:match.changes};
+      return {cs:cases[i].id, en:match.other.id, outcome:match.outcome,
+              differences:match.changes, unsafe_only:match.unsafeOnly};
     });
   });
   return {index, counts:aggregate(report, index), runs};

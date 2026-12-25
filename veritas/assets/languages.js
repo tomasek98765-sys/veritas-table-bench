@@ -47,11 +47,14 @@ const VeritasLanguages=(()=>{
       if (changes.length) counts.different++;
       else if (outcome==="both_failed") counts.same_failed++;
       for (const field of changes) counts[field+"_changed"]++;
-      if (cs.gold.status!=="answer" && (a.status==="answer")!==(b.status==="answer"))
-        counts[a.status==="answer" ? "unsafe_only_cs" : "unsafe_only_en"]++;
+      let unsafeOnly=null;
+      if (cs.gold.status!=="answer" && (a.status==="answer")!==(b.status==="answer")) {
+        unsafeOnly=a.status==="answer" ? "cs" : "en";
+        counts["unsafe_only_"+unsafeOnly]++;
+      }
       if (details) {
-        byCase.set(cs,{other:en,outcome,changes});
-        byCase.set(en,{other:cs,outcome,changes});
+        byCase.set(cs,{other:en,outcome,changes,unsafeOnly});
+        byCase.set(en,{other:cs,outcome,changes,unsafeOnly});
       }
     }
     return {counts,byCase};

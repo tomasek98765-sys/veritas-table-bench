@@ -13,12 +13,13 @@ import tempfile
 import unittest
 from xml.etree import ElementTree
 
+from tools.language_demo import generate
 from tools.prices import orders
 from tools.replay import PANELS, comparison
 from veritas.baselines import demo_runs
 from veritas.cli import main
 from veritas.data import load_suite, write_jsonl
-from veritas.languages import alignment, counts_only, diagnose
+from veritas.languages import alignment, counts_only, diagnose, summary
 from veritas.report import build_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,8 +129,31 @@ class LanguageTests(unittest.TestCase):
                                               result["unmatched_cases"], result["ambiguous_cases"]])
             self.assertEqual(actual["counts"], counts_only(result))
             for pairs, run in zip(actual["runs"], result["runs"], strict=True):
-                self.assertEqual(pairs, [{k: v for k, v in p.items() if k != "unsafe_only"}
-                                         for p in run["pairs"]])
+                self.assertEqual(pairs, run["pairs"])
+
+    def test_walkthrough_is_reproducible_and_returns_actionable_examples(self):
+        out = self.root / "walkthrough"
+        result = generate(out)
+        self.assertEqual(result, json.loads((out / "languages.json").read_text(encoding="utf-8")))
+        raw = json.loads((out / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(diagnose(raw), result)
+        self.assertEqual([sum(item["passed"] for item in r["items"].values()) for r in raw["runs"]], [60, 51])
+        left, right = result["runs"]
+        self.assertEqual((left["both_passed"], left["different"]), (30, 0))
+        expected = dict(both_passed=23, cs_only=3, en_only=2, both_failed=2, same_failed=1,
+                        different=6, unsafe_only_cs=1, unsafe_only_en=1, status_changed=3,
+                        value_changed=1, unit_changed=1, citations_changed=3)
+        self.assertEqual(counts_only(result)["runs"][1], {"name": "run-2", **expected})
+        brief = summary(result)
+        self.assertIn("status 3, value 1, unit 1, citations 3", brief)
+        self.assertIn("(+1 more)", brief)
+        changed = [p for p in right["pairs"] if p["differences"]]
+        for pair in changed[:5]:
+            self.assertIn(f'{pair["cs"]} / {pair["en"]}', brief)
+        self.assertNotIn(changed[-1]["cs"], brief)
+        self.assertNotIn(changed[0]["en"], summary(counts_only(result)))
+        self.assertEqual(generate(self.root / "repeat"), result)
+        self.assertEqual((out / "report.html").read_bytes(), (self.root / "repeat/report.html").read_bytes())
 
     def score(self, name, *options, status=0):
         out = self.root / name
@@ -181,7 +205,7 @@ class LanguageTests(unittest.TestCase):
 
     def test_no_matches_fail_closed_for_gate_but_allow_informational_reports(self):
         out = self.root / "empty"
-        self.cli("demo", "--languages", "--out", out)
+        self.assertIn("No comparable responses", self.cli("demo", "--languages", "--out", out))
         result = json.loads((out / "languages.json").read_text(encoding="utf-8"))
         self.assertEqual((result["aligned"], result["unmatched_cases"]), (0, 120))
         dest = self.root / "no-pairs"

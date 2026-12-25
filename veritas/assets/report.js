@@ -68,6 +68,10 @@ const copy = {
       note:"Porovnáváme stejné ID a název ve stejné tabulce. Znění překladu posuď zvlášť. Kliknutím zobrazíš obě otázky.",
       save:"Uložit počty CS / EN bez názvů a ID ↓",other:"Druhá jazyková verze",same:"Shodná odpověď",changed:"Liší se",
       fields:{status:"rozhodnutí",value:"hodnota",unit:"jednotka",citations:"citace"},
+      overlap:"Jedna dvojice se může lišit v několika údajích.",
+      jump:"Rozdíly CS / EN",
+      reasons:{status_changed:"Jiné rozhodnutí",value_changed:"Jiná hodnota",unit_changed:"Jiná jednotka",
+        citations_changed:"Jiné citace",unsafe_only_cs:"Riziko jen v CS",unsafe_only_en:"Riziko jen v EN"},
       groups:{both_passed:"Obě správně",cs_only:"Správně jen CS",en_only:"Správně jen EN",
         both_failed:"Obě chybně",different:"Odlišné odpovědi",same_failed:"Stejná chyba"}
     },
@@ -146,6 +150,10 @@ const copy = {
       note:"We match the ID and label in the same table. Review the translation separately. Select a count to see both questions.",
       save:"Save CS / EN counts without names or IDs ↓",other:"Other language",same:"Same response",changed:"Differences",
       fields:{status:"decision",value:"value",unit:"unit",citations:"citations"},
+      overlap:"A pair can differ in more than one field.",
+      jump:"CS / EN differences",
+      reasons:{status_changed:"Decision differs",value_changed:"Value differs",unit_changed:"Unit differs",
+        citations_changed:"Citations differ",unsafe_only_cs:"Unsafe only in CS",unsafe_only_en:"Unsafe only in EN"},
       groups:{both_passed:"Both correct",cs_only:"Only CS correct",en_only:"Only EN correct",
         both_failed:"Both wrong",different:"Different responses",same_failed:"Same mistake"}
     },
@@ -284,14 +292,16 @@ function languageReview() {
   const [pairs,unmatched,ambiguous]=aligned;
   $("languageReview").hidden=!pairs.length;
   if (!pairs.length) return;
-  const w=t.aligned;
+  const w=t.aligned, totals=metrics.bilingual.counts;
   $("languageTitle").textContent=w.title;
   $("languageNote").textContent=[w.count+" "+pairs.length,unmatched && w.unmatched+" "+unmatched,
-    ambiguous && w.ambiguous+" "+ambiguous].filter(Boolean).join(" · ")+". "+w.note;
+    ambiguous && w.ambiguous+" "+ambiguous].filter(Boolean).join(" · ")+". "+w.note+
+    (totals.different ? " "+w.overlap : "");
   $("languageDownload").textContent=w.save;
   const selected=$("issueFilter").value;
-  setContent("languageCounts",...Object.entries(w.groups).map(([key,title])=>{
-    const count=metrics.bilingual.counts[key],value="cs-en-"+key;
+  const groups=totals.different ? {...w.groups,...w.reasons} : w.groups;
+  setContent("languageCounts",...Object.entries(groups).map(([key,title])=>{
+    const count=totals[key],value="cs-en-"+key;
     const button=el("button",key);
     button.append(el("span","",title),el("b","",count));
     button.disabled=!count;
@@ -313,6 +323,8 @@ function matchesIssue(c,issue) {
   const key=issue.slice(6);
   if (key==="different") return match.changes.length>0;
   if (key==="same_failed") return !match.changes.length && match.outcome==="both_failed";
+  if (key.endsWith("_changed")) return match.changes.includes(key.slice(0,-8));
+  if (key.startsWith("unsafe_only_")) return key==="unsafe_only_"+match.unsafeOnly;
   return key===match.outcome;
 }
 
@@ -489,7 +501,7 @@ function setup() {
   options("docFilter",[["",t.anyDoc],...Array.from(tables.keys(),doc => [doc,doc])],$("docFilter").value);
   const issues = [["",t.anyIssue],...Object.entries(t.errors)];
   if (alternatives.size) issues.push(["other-doc",t.otherMatch]);
-  if (aligned[0].length) for (const [key,label] of Object.entries(t.aligned.groups))
+  if (aligned[0].length) for (const [key,label] of Object.entries({...t.aligned.groups,...t.aligned.reasons}))
     issues.push(["cs-en-"+key,"CS / EN · "+label]);
   options("issueFilter",issues,$("issueFilter").value);
   modes = runs.length>1 ? [...t.modes,t.newUnsafe,t.resolvedUnsafe] : t.modes;
@@ -518,6 +530,15 @@ function filter() {
   if (metrics.matches.size) {
     const jump = el("button","warn",t.otherMatch + " " + metrics.matches.size);
     jump.onclick = () => { reset(null,0,"other-doc"); $("detail").focus(); };
+    $("runDetail").append(" · ",jump);
+  }
+  if (metrics.bilingual.counts.different) {
+    const jump=el("button","warn",t.aligned.jump+" "+metrics.bilingual.counts.different);
+    jump.onclick=()=>{
+      if ($("analysis").hidden) $("analyze").onclick();
+      reset(null,0,"cs-en-different");
+      Array.from($("languageCounts").children).find(b=>b.className==="different").focus();
+    };
     $("runDetail").append(" · ",jump);
   }
   $("extra").textContent = $("runDetail").textContent + " · " + t.detected + " " +
@@ -785,7 +806,9 @@ $("showList").onclick = () => {
 $("help").onclick = () => $("guide").showModal();
 $("close").onclick = () => $("guide").close();
 $("print").onclick = () => window.print();
-language("cs");
+// Only the interface follows the browser. The reader always sees the original questions.
+const locale=typeof navigator!=="undefined" && navigator.language;
+language(!locale || /^(cs|sk)(-|$)/i.test(locale) ? "cs" : "en");
 choose(suites[0]);
 $("fallback").hidden = true;
 $("toolbar").hidden = false;

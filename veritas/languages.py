@@ -85,3 +85,33 @@ def counts_only(result: dict) -> dict:
     return {**{k: result[k] for k in keys},
             "runs": [{"name": f"run-{i}", **{k: run[k] for k in _COUNTS}}
                      for i, run in enumerate(result["runs"], 1)]}
+
+
+def summary(result: dict) -> str:
+    """Use only the supplied view so anonymous output cannot disclose pair IDs."""
+    lines = [f"CS/EN: {result['aligned']} matched queries, {result['unmatched_cases']} unmatched cases, "
+             f"{result['ambiguous_cases']} ambiguous cases. See languages.json"]
+    if not result["aligned"]:
+        lines.append("  No comparable responses. Match one CS and one EN question by table, ID and label.")
+        return "\n".join(lines)
+    for run in result["runs"]:
+        n = run["different"]
+        differences = "1 response differs" if n == 1 else f"{n} responses differ"
+        lines.append(f"  {run['name']} | correct in both {run['both_passed']} | "
+                     f"{differences} | identical failures {run['same_failed']}")
+        if not run["different"]:
+            continue
+        fields = ", ".join(f"{field} {run[field + '_changed']}" for field in _FIELDS)
+        lines.append(f"    Changes: {fields} | unsafe only in CS {run['unsafe_only_cs']}, "
+                     f"only in EN {run['unsafe_only_en']}")
+        if "pairs" in run:
+            shown = 0
+            for pair in run["pairs"]:
+                if pair["differences"]:
+                    lines.append(f"    {pair['cs']} / {pair['en']} · {', '.join(pair['differences'])}")
+                    shown += 1
+                    if shown == 5:
+                        break
+            if run["different"] > shown:
+                lines.append(f"    (+{run['different'] - shown} more)")
+    return "\n".join(lines)
