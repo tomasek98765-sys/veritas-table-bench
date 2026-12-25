@@ -18,9 +18,30 @@ MAX_PLAN = 1024 * 1024
 DEPOTS_INDEX = "9d338f9bdf45cb3b643136f7e140c0501cc5f0595b4464182cd16ee1a2f805ab"
 # The two archived tasks are now available with their first responses. The
 # original unseen classification remains part of the historical record.
+FIRST_PACKET = "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586"
+FIRST_REFERENCES = "58b9ae7628c84e44496dbe189587aa134f50e35d57b078b8bba66eb1cc90eabb"
+# Canonical manifests bind the two original first attempts, including all
+# response bytes. An identical copy is always identified as a historical replay.
+FIRST_RUNS = {
+    "7c553062c539b129cccf27e879471a4b217e05f07a52133b5187c362646b6fb1",
+    "50e5f7b6a3ee434fb6a80be5da756a96d7b6186a0da635c965c7e1cb3f8c1eef",
+}
 ARCHIVED = {
-    "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586",
+    FIRST_PACKET,
     "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552",
+}
+EXPOSURE_NOTES = {
+    "archived_replay": (
+        "Historical replay of Depots-864. The recorded unseen label applies only to the original test. "
+        "These questions are now public.",
+        "Historické opakování Depots-864. Označení unseen platí jen pro původní test. Otázky jsou nyní veřejné.",
+    ),
+    "no_known_overlap": (
+        "No known overlap with the development questions or published Depots identities. "
+        "Prior exposure and independence still need human review.",
+        "Žádná zjištěná shoda s vývojovými otázkami ani veřejnými dvojicemi kódů a názvů z dep. "
+        "Předchozí znalost dat a nezávislost musí ověřit člověk.",
+    ),
 }
 
 
@@ -45,6 +66,33 @@ def _check_depots(study: Study) -> None:
         raise ValueError("the unseen task reuses an archived Depots row or query identity")
 
 
+def _screen_public(study: Study, *, replay: bool = False) -> str:
+    if not replay:
+        _check_depots(study)
+    public = suites("all")
+    check_separation(study.collection, public)
+    return Study.create(public).references_sha256
+
+
+def check_exposure(study: Study, runs: list[Submission]) -> dict | None:
+    """Check an unseen declaration on comparable runs, with or without a plan."""
+    if not runs or runs[0].system["exposure"] != "unseen":
+        return None
+    hashes = [digest(encoded(run.manifest(run.bytes())) + b"\n") for run in runs]
+    replay = (study.packet.sha256 == FIRST_PACKET and study.references_sha256 == FIRST_REFERENCES
+              and all(value in FIRST_RUNS for value in hashes))
+    checked = _screen_public(study, replay=replay)
+    receipt = {
+        "status": "archived_replay" if replay else "no_known_overlap",
+        "requires_human_review": True, "run_sha256": hashes,
+        "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
+        "checked_development_sha256": [checked],
+    }
+    if not replay:
+        receipt["checked_depots_index_sha256"] = DEPOTS_INDEX
+    return receipt
+
+
 def create(study: Study, systems: list[dict], development: list[str], required: int | None) -> dict:
     if type(systems) is not list or not systems:
         raise ValueError("a study plan needs at least one reader")
@@ -58,10 +106,7 @@ def create(study: Study, systems: list[dict], development: list[str], required: 
         raise ValueError("duplicate reader in the study plan")
     checked = set(development)
     if readers[0]["exposure"] == "unseen":
-        _check_depots(study)
-        public = suites("all")
-        check_separation(study.collection, public)
-        checked.add(Study.create(public).references_sha256)
+        checked.add(_screen_public(study))
     plan = {
         "schema": SCHEMA, "version": __version__, "protocol": PROTOCOL,
         "primary": "exact_on_all_requests", "baseline": 1,

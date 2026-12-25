@@ -115,6 +115,10 @@
     document.documentElement.lang=lang;
     for (const id of ["cs","en"]) el(id).setAttribute("aria-pressed",String(id===lang));
     set("title",words("Review reader responses","Kontrola odpovědí"));
+    if (info.exposure_note){
+      set("exposure",words(...info.exposure_note));
+      el("exposure").hidden=false;
+    }
     document.title=el("title").textContent+" · Veritas Table Bench";
     set("version",info.version+" · "+cases.length+words(" requests"," otázek"));
     set("metaLabel",words("Readers, data and SHA-256 checksums","Systémy, data a kontrolní součty SHA-256"));

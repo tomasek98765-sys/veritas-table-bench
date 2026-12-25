@@ -5,6 +5,7 @@ from __future__ import annotations
 from . import __version__
 from .data import key
 from .protocol import Study, digest, encoded
+from .study_plan import EXPOSURE_NOTES
 from .submission import Submission, parse_reply
 
 FINDINGS = ("failed", "invalid", "unsupported", "cited-number", "regressed", "new-unsupported")
@@ -73,6 +74,8 @@ class Evidence:
                      "references_sha256": study.references_sha256,
                      "checked_development_sha256": report.get("checked_development_sha256", []),
                      "plan": report.get("plan"), "readers": [_reader(row) for row in report["runs"]]}
+        if "exposure_check" in report:
+            self.info["exposure_check"] = report["exposure_check"]
 
     def _form(self, member: str, rows: dict, needed: set) -> dict:
         question, gold = self.questions[member]
@@ -167,6 +170,8 @@ def render(result: dict, language: str) -> str:
         for reader in result["readers"]:
             revision = reader["revision"] or tr("unknown revision", "neznámá verze")
             lines.append(f"{reader['run']}  {reader['provider']} / {reader['model']}  ·  {revision}")
+    if "exposure_check" in result:
+        lines.extend(["", tr(*EXPOSURE_NOTES[result["exposure_check"]["status"]])])
     if result["plan"]:
         plan = result["plan"]
         status = (tr("saved digest matched", "uložený otisk souhlasí") if plan["expected_digest_supplied"]

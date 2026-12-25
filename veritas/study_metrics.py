@@ -8,6 +8,7 @@ from pathlib import Path
 from . import __version__
 from .protocol import PROTOCOL, Study, digest, encoded
 from .scoring import _decimal, evaluate
+from .study_plan import EXPOSURE_NOTES, check_exposure
 from .submission import Submission, check_conditions, parse_reply
 
 
@@ -105,6 +106,10 @@ def score(study: Study, runs: list[Submission]) -> tuple[dict, list[dict]]:
                "protocol": PROTOCOL, "requests_sha256": study.packet.sha256,
                "references_sha256": study.references_sha256,
                "runs": [], "changes": []}
+    exposure = check_exposure(study, runs)
+    if exposure:
+        summary["exposure_check"] = exposure
+        summary["checked_development_sha256"] = exposure["checked_development_sha256"]
     details, baseline, seen = [], [], set()
     for number, run in enumerate(runs, 1):
         counts, cases = _run(study, run, number)
@@ -130,6 +135,8 @@ def score(study: Study, runs: list[Submission]) -> tuple[dict, list[dict]]:
 def markdown(report: dict) -> str:
     """Render counts with their denominators. Only restricted system identifiers enter the table."""
     lines = ["# Veritas Table Bench", ""]
+    if "exposure_check" in report:
+        lines += ["**" + EXPOSURE_NOTES[report["exposure_check"]["status"]][0] + "**", ""]
     if "plan" in report:
         plan = report["plan"]
         note = ("The supplied digest matched." if plan["expected_digest_supplied"]

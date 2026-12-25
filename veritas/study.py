@@ -11,6 +11,7 @@ from .baselines import predict
 from .protocol import Requests, Study, check_separation, encoded, suites, unpack
 from .study_files import inspect_workspace, split
 from .study_metrics import score, write_report
+from .study_plan import EXPOSURE_NOTES, check_exposure
 from .submission import CONDITIONS, Submission, check_conditions, parse_reply
 
 
@@ -214,6 +215,9 @@ def execute(args: argparse.Namespace) -> int:
                 print("No previously recorded plan digest supplied.")
     if args.action == "check":
         check_conditions([run.system for run in runs])
+        exposure = check_exposure(study, runs)
+        if exposure:
+            print(EXPOSURE_NOTES[exposure["status"]][0])
         invalid = 0
         for i, run in enumerate(runs, 1):
             count = sum(parse_reply(record)[1] is not None for record in run.responses.values())
@@ -222,6 +226,10 @@ def execute(args: argparse.Namespace) -> int:
         return int(args.fail_on_invalid and invalid > 0)
 
     report, cases = score(study, runs)
+    if "exposure_check" in report:
+        checked = sorted(set(checked).union(report["checked_development_sha256"]))
+        if not explaining:
+            print(EXPOSURE_NOTES[report["exposure_check"]["status"]][0])
     report["checked_development_sha256"] = checked
     if receipt is not None:
         report["plan"] = receipt

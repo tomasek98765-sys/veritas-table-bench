@@ -105,6 +105,11 @@ def reproduce(out: Path, *, rerun: bool = False) -> dict:
         for name, run in zip(study_run.READERS, runs, strict=True):
             _verify_reader(name, draw / "packet", run)
         findings, details = score(study, runs)
+        # Preserve the original history byte for byte. Record the modern
+        # evaluator's identification of the two archived submissions separately.
+        receipt = findings.pop("exposure_check")
+        _require(receipt["status"] == "archived_replay", "expected the original archived submissions")
+        (folder / "exposure.json").write_bytes(encoded(receipt) + b"\n")
         findings["checked_development_sha256"] = [Study.create(suites("all")).references_sha256]
         recorded = _object(ARCHIVE / "study.json")
         _require(encoded(dict(findings, version=recorded["version"])) == encoded(recorded),

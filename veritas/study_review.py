@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .protocol import MAX_BYTES, Study, encoded
 from .study_explain import Evidence, MESSAGES
+from .study_plan import EXPOSURE_NOTES
 from .submission import Submission
 
 
@@ -35,7 +36,11 @@ def _summary(report: dict) -> str:
         lines.append(f"<li><b>{item['run']} · {name}</b> · {c['passed']}/{c['total']} exact / správně"
                      f" · {c['unsupported_number']} unsupported / nepodložených čísel"
                      f" · {c['invalid']} invalid / nepoužitelných</li>")
-    return "<ul>" + "".join(lines) + "</ul>"
+    notice = ""
+    if "exposure_check" in report:
+        en, cs = EXPOSURE_NOTES[report["exposure_check"]["status"]]
+        notice = f'<p>{escape(en)}</p><p lang="cs">{escape(cs)}</p>'
+    return notice + "<ul>" + "".join(lines) + "</ul>"
 
 
 def write_review(folder: Path, study: Study, runs: list[Submission], report: dict, cases: list[dict],
@@ -48,6 +53,8 @@ def write_review(folder: Path, study: Study, runs: list[Submission], report: dic
             "by_language": [entry["by_language"] for entry in report["runs"]],
             "sets": [group["requests"] for group in grouping["groups"]] if grouping else [],
             "wordings": [row["counts"] for row in analysis["runs"]] if analysis is not None else []}
+    if "exposure_check" in info:
+        info["exposure_note"] = EXPOSURE_NOTES[info["exposure_check"]["status"]]
     for reader, run in zip(info["readers"], runs, strict=True):
         reader.update(date=run.system["date"], interface=run.system["interface"])
     script, styles = _asset("js"), _asset("css")
