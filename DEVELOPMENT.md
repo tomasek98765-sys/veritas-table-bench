@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc1
+
+On Linux with CPython 3.12.14 all 344 tests passed, including every dev17 test. Without site packages CPython 3.12.14 and 3.13.5 each passed 319 and skipped 25 optional tests. Both built identical portable pages. Node.js 24 exercised 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. This does not check browser layout, real download clicks or mobile file handling. The four dev17 reports restored all 12 prediction files byte for byte and retained every score.
+
+Both study replay commands failed in a separately built dev17 Python source distribution. Its first missing input was **examples/study/depots/CASES.sha256**. The full Veritas ZIP had all the inputs. The corrected manifest restores all 11 missing project files. In a fresh extraction of the candidate Python source distribution, both replays, 27 focused tests and the combined page build passed. The [download verifier](docs/downloads.md) checked the 20 files kept locally for dev10 through dev17 and the three trial build files. No remote availability check is implied.
+
+The Czech and English introduction examples are checked against the archived question text, decision and cited source rows. For the classifier replay we verified a recorded six-wording plan, regenerated all 10,368 replies and matched every archived case verdict. The repeated public experiment uses the same frozen weights and data.
+
 ## 0.3.0.dev17
 
 On Linux, CPython 3.12.14 passed all 335 tests including the 325 from dev16. With site packages disabled CPython 3.12.14 and 3.13.5 each passed 310 and skipped 25 optional tests. Their portable HTML files matched byte for byte. Node.js 24 checked 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Real browser layout and download clicks remain unverified for this version. Restoring all four dev16 starter reports recovered all 12 prediction files and every score. Only the version and presentation labels differed.
