@@ -1,6 +1,6 @@
 # Explain one answer
 
-[Česky](#jak-vysvětlit-jednu-odpověď) · [Collect replies](submissions.md) · [Find changes](study-checks.md) · [Verify a plan](plans.md)
+[Česky](#jak-vysvětlit-jednu-odpověď) · [Browser review](#review-in-a-browser) · [Collect replies](submissions.md) · [Find changes](study-checks.md) · [Verify a plan](plans.md)
 
 A failure in CI gives you a request ID. **study explain** joins that ID to the question, the relevant rows, the expected decision and each reader's reply. It checks and grades the original submission again. It never calls a model or writes a report directory.
 
@@ -24,6 +24,22 @@ python -BS -m veritas study explain --run runs/by-name --request q-cf0e6d4abc318
 ~~~
 
 The record shows a real zero in B60. The question explicitly crossed out B60 and asked about B61, which is missing. The correct reply is **unknown**. A zero and a missing value are different decisions.
+
+## Review in a browser
+
+Use the three setup commands in [Try a real failure](#try-a-real-failure) above, then generate an offline page from the original submissions.
+
+~~~sh
+python -BS -m veritas study score --packet runs/trace-task --run runs/by-name --run runs/by-id --html --changes --junit --out runs/inspection
+~~~
+
+Open **runs/inspection/review.html**. Choose **New unsupported vs 1** and look at **v002**. The expected result and both replies appear above the two source rows. Use **Clear** and paste a full request ID from **junit.xml** or **changes.json** to open one request. Switch the interface between EN and CS without translating the recorded question. Expand **Scores by decision and language** to check the denominators.
+
+The score cards always cover the full task. A filter changes the list of matching requests. With several readers, selecting a reader filters on that reader and leaves the others visible beside it. Relative filters compare each later reader with reader 1. A request that stopped receiving an unsupported number may still be wrong.
+
+Add **--wordings** to step through other formulations of the same query. Each button opens the original verdict with its own cited rows. Choosing a wording outside the filtered list clears the filters. For a full example, add **--html** to the [six-wording CI exercise](study-checks.md#reproduce-a-failing-ci-check).
+
+Keep this page with the evaluator. It contains reference answers, relevant table rows and parsed predictions. Unusable replies show only a failure reason. A preview without JavaScript shows the totals. Use a browser for the interactive view. If the page would exceed 64 MiB, run without **--html** and inspect cases with **study explain** instead.
 
 ## Find a case
 
@@ -62,6 +78,16 @@ Each reader's `run_sha256` covers its canonical run.json including the final new
 Exit **0** means an explanation was printed, including for an incorrect answer. Exit **2** means invalid inputs or no matching request. Unusable raw outputs are omitted. The evidence includes original data, expected answers and parsed predictions. Keep it private when working with restricted data. Never feed it to the reader being evaluated.
 
 ## Jak vysvětlit jednu odpověď
+
+### Výsledky v prohlížeči
+
+Spusť první tři příkazy z [úvodní ukázky](#try-a-real-failure) a pak [příkaz s volbou --html](#review-in-a-browser). V souboru **runs/inspection/review.html** vyber **CS → Nově nepodložené oproti 1**. V případu **v002** uvidíš vedle sebe správné řešení, obě odpovědi a pod nimi řádky A12 a B07. Pro konkrétní chybu zvol **Zrušit filtry** a vlož celé ID zadání z **junit.xml** nebo **changes.json**.
+
+Souhrn nahoře vždy platí pro celou sadu. Volbou systému zúžíš seznam otázek a vedle sebe stále uvidíš odpovědi všech systémů. Přepínač **--wordings** při vytváření přehledu zapne tlačítka pro další znění téhož dotazu. Přechod mimo vyfiltrovaný seznam filtry zruší.
+
+Stránka obsahuje řešení, související řádky a platné odpovědi. Neposílej ji měřenému systému. U nepoužitelných odpovědí se zobrazí důvod chyby. Pokud náhled ukazuje jen součty, otevři důvěryhodnou kopii v prohlížeči s povoleným JavaScriptem. Nad 64 MiB použij příkazovou řádku.
+
+### Vysvětlení v terminálu
 
 Příkaz **study explain** znovu ověří původní záznam a vypíše otázku, odpovídající řádky, očekávané řešení i chyby. Pro první pokus spusť tři příkazy z [úvodní ukázky](#try-a-real-failure), které vytvoří zadání a obě sady odpovědí. Pak vyber konkrétní otázku.
 

@@ -12,10 +12,10 @@ From a checkout with Python 3.10 or later, use new folders for all outputs.
 python -m veritas study prepare --out runs/public
 python -m veritas study example --packet runs/public --method both --out runs/local
 python -m veritas study check --packet runs/public --run runs/local --fail-on-invalid
-python -m veritas study score --run runs/local --out runs/score
+python -m veritas study score --run runs/local --html --out runs/score
 ~~~
 
-Open **runs/score/SUMMARY.md**. The included ID-and-name rule gets 213/500 exact, with one unsupported number and 275 abstentions. It is a deterministic worked example. A second example with `--method id` gets 162/500. Review the actual submission files in `runs/local` before integrating a reader.
+Open **runs/score/review.html** or **runs/score/SUMMARY.md**. The included ID-and-name rule gets 213/500 exact, with one unsupported number and 275 abstentions. It is a deterministic worked example. A second example with `--method id` gets 162/500. Review the actual submission files in `runs/local` before integrating a reader.
 
 ## Choose a task
 
@@ -117,6 +117,8 @@ Share the two data files, packet name and digest, source revision, collection me
 For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/** or **contributions/wordings-5184/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
 
 ## Recompute a contribution
+
+Add **--html** to the command below for a [bilingual browser review](explain.md#review-in-a-browser). The receipt includes the digest of **review.html** when requested. Generate this page yourself from the submitted data. Only the two data files belong in a contribution.
 
 Work in a trusted copy of this project. Place only the two regular input files in a separate folder. Inspect them as untrusted text in an isolated environment without credentials. Use Python 3.10 or later from the trusted project root. The following command also works on **runs/local** from the [offline exercise](#try-a-complete-run).
 

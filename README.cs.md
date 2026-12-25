@@ -55,6 +55,6 @@ Dva místní klasifikátory jsme natrénovali na 500 vývojových otázkách. Te
 
 1. [Vyber sadu](docs/submissions.md#choose-a-task) nebo [napiš vlastní otázky](docs/walkthrough.cs.md#piš-otázky-vlastními-slovy). Modelu předej pouze jedno zadání ze složky **reader-tasks**. Stránky HTML obsahují řešení.
 2. [Zaznamenej plán](docs/walkthrough.cs.md#zaznamenej-plán-před-první-odpovědí). Ulož každou první odpověď i neúspěšné pokusy. [Jak navázat po přerušení](docs/walkthrough.cs.md#jak-navázat-po-přerušení).
-3. [Porovnej dvě verze](docs/study-checks.md). Příkaz [study explain](docs/explain.md#jak-vysvětlit-jednu-odpověď) ti ukáže, které řádky vedly k chybě. Potom [připrav výsledky ke kontrole](docs/submissions.md#submit-for-review).
+3. [Porovnej dvě verze](docs/study-checks.md). Citované řádky zkontroluj [v prohlížeči](docs/explain.md#výsledky-v-prohlížeči) nebo příkazem [study explain](docs/explain.md#vysvětlení-v-terminálu). Potom [připrav výsledky ke kontrole](docs/submissions.md#submit-for-review).
 
 [Kontroly vývoje](DEVELOPMENT.md) · [Změny](CHANGELOG.md) · [Bezpečnost](SECURITY.md) · [Licence MIT](LICENSE) · [Původ dat](NOTICE.md)

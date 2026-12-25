@@ -1,5 +1,10 @@
 # Change log
 
+## 0.3.0rc3 · Release candidate
+
+- Create a [Czech and English review page](docs/explain.md#review-in-a-browser) for your own submissions with **study score --html**. Search by request ID, check a reader's errors, step through alternate wordings and compare row citations. The page includes the expected answers. Keep it with the evaluator.
+- Add **--html** to **tools.review_run** to include that page in the local review receipt. Unusable attempts retain their failure codes without embedding their raw text. The two-file submission format and default scoring outputs are unchanged. The viewer can still open rc2 reports.
+
 ## 0.3.0rc2 · Release candidate
 
 - [Explain a single reader response](docs/explain.md) in English or Czech. Select a case or a request from CI, find a newly unsupported answer or inspect every wording of a query. Use **--json** for a machine-readable record. The command validates the original submissions, reuses the scorer and omits unusable reply text.

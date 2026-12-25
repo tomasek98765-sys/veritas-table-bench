@@ -19,6 +19,8 @@ Check the counts a second way with **python -IBS tools/audit_study.py**. The [st
 
 For a prospective comparison, [record the plan](docs/plans.md) before collecting answers. Retain the digest and evaluator commit separately. Explain how a reviewer can recover them. Keep public replays separate from any newly held-out task.
 
+To inspect a contribution in a browser, add **--html** when regenerating the report. Open only a page you built from a trusted checkout. The [answer review](docs/explain.md#review-in-a-browser) contains reference data. Keep it separate from the model input and submission.
+
 ## Run the checks
 
 From the repository root, use Python 3.10 or later. The core tests need only
