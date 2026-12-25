@@ -37,6 +37,8 @@ The third packet includes all 864 requests in the second. Select a task before c
 
 The original Depots sample is now public. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
 
+The [overlap check](plans.md#check-prior-exposure) also applies to unplanned runs. An exact replay of the historical first attempts is identified separately. A changed date, output or answer key cannot inherit that status.
+
 For a new test, record the study plan, reader revision and settings before collecting results. Store the new trusted suite separately. Use `study prepare --suite PATH --disjoint-from all --out runs/new` to reject exact reuse of questions or (ID, full label) combinations from the four development suites. Repeat `--disjoint-from` for other known sets. This cannot check training history, near duplicates or authorship. Record the digests before inference.
 
 ## Record the intended comparison

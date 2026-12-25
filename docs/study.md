@@ -26,6 +26,7 @@ Use a new output directory each time. A successful run reconstructs the register
 | --- | --- |
 | `STUDY.html` | Interactive case viewer in English and Czech |
 | `SUMMARY.md` and `study.json` | Denominators, model settings, exposure and paired changes |
+| `exposure.json` | Current evaluator's identification of the original archived submissions. The replication keeps the original summary text. See [how exposure is checked](plans.md#check-prior-exposure). |
 | `cases.jsonl` | One verdict per run and question, including original and opaque request IDs |
 | `languages.json` and `styles.json` | Matched language pairs and descriptive breakdown by wording |
 | `draw/packet/` | The only task files intended for a reader |

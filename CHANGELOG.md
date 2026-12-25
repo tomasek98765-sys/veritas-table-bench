@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0rc4 · Release candidate
+
+- [Check for public data in runs declared unseen](docs/plans.md#check-prior-exposure) when checking, scoring or explaining submissions, even without a saved plan. In rc3 these commands could accept a false declaration on the 500 public questions. A new plan and the public contribution reviewer already refused that example.
+- Check all 5,184 Depots question texts as well as ID and label combinations. Detect reused questions with altered selectors and equivalent Unicode spellings of Czech names. These overlap checks do not change the original request bytes or scoring rules.
+- Identify the exact historical Depots-864 records as replays. Preserve the original study summary and store the new assessment in **exposure.json** when reproducing the archive. Continue reading rc3 reports.
+
 ## 0.3.0rc3 · Release candidate
 
 - Create a [Czech and English review page](docs/explain.md#review-in-a-browser) for your own submissions with **study score --html**. Search by request ID, check a reader's errors, step through alternate wordings and compare row citations. The page includes the expected answers. Keep it with the evaluator.

@@ -83,6 +83,12 @@ python -BS -m veritas study score --packet runs/input500 --plan runs/plan/plan.j
 
 V **runs/compared/SUMMARY.md** najdeš 162 a 213 správných odpovědí. V **changes.json** uvidíš 101 oprav i 50 zhoršení. [Podrobný postup](plans.md) vysvětluje, jak zapojit vlastní modely a oddělit vývojová data. Samotný otisk nedokazuje, kdy plán vznikl ani zda model úlohy znal.
 
+### Jak poznat dříve použité zadání
+
+Označení **unseen** patří jen doloženému prvnímu měření na dosud neveřejných datech. Příkazy **study check** se zadaným během, **study score** a **study explain** kontrolují překryv i bez plánu. Porovnají texty všech 500 vývojových otázek a 5 184 znění o depech. Ověří i dvojice kódů a názvů v řádcích a zadáních včetně chybějících údajů. Zápis české diakritiky se při kontrole sjednotí. Velká a malá písmena v kódech mají stále různý význam.
+
+V **study.json** najdeš u běhů označených **unseen** položku **exposure_check**. Stav **no_known_overlap** znamená, že kontrola nenašla přesnou shodu. Nezávislost a dřívější přístup k úlohám musí ověřit člověk. Stav **archived_replay** znamená přesnou kopii uloženého původního pokusu. Pro nové opakování veřejné studie zvol **public**, při trénování na těchto datech **trained**. Pokud předchozí znalost nelze doložit, použij **unknown** a výsledky vyhodnoť samostatně.
+
 ## Jak navázat po přerušení
 
 Při práci s jednotlivými soubory rozděl zadání příkazem **study split**. V následujícím cvičení místní pravidlo zodpoví prvních sedm otázek z dvaceti. Příkaz **study progress** vypíše 13 chybějících odpovědí a záměrně vrátí kód 1. Spouštěj proto jednotlivé řádky postupně z kořenové složky projektu.
