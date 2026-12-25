@@ -12,6 +12,7 @@ from .protocol import MAX_BYTES, Study, encoded
 from .study_explain import Evidence, MESSAGES
 from .study_plan import exposure_notes
 from .submission import Submission
+from . import territories
 
 
 def _asset(name: str) -> str:
@@ -71,6 +72,12 @@ def write_review(folder: Path, study: Study, runs: list[Submission], report: dic
             "original_plan": report.get("original_plan_sha256"),
             "focus": next((r["first_unsupported"] for r in table_versions["runs"] if r["first_unsupported"]), None),
         }
+    pilot = (study.packet.sha256, study.references_sha256) == (territories.PACKET, territories.REFERENCES)
+    if pilot:
+        from .territory_review import navigation
+
+        info["territories"], reader_zip = navigation(study, cases, len(runs))
+        info["territories"]["original_plan"] = report.get("original_plan_sha256")
     for reader, run in zip(info["readers"], runs, strict=True):
         reader.update(date=run.system["date"], interface=run.system["interface"])
     script, styles = _asset("js"), _asset("css")
@@ -79,8 +86,15 @@ def write_review(folder: Path, study: Study, runs: list[Submission], report: dic
     if table_task is not None:
         if table_versions is None or report.get("exposure_check", {}).get("archive") != "tables-576":
             raise ValueError("only the public Tables-576 replay may embed its task")
-        link = ('<a id="tableDownload" download="Tables-576.zip" href="data:application/zip;base64,'
-                + b64encode(table_task).decode("ascii") + '"><span lang="en">Task only</span>'
+        reader_zip = table_task
+    if pilot:
+        notice = ('<details id="sourceCredit"><summary>ČSÚ · 2024 &amp; 2025 · CC BY 4.0 · '
+                  'Sources / Zdroje</summary><div>' + escape(territories.CREDIT.strip()) + '</div></details>')
+        head = head.replace("<!--DATA_CREDIT-->", notice, 1)
+    if pilot or table_task is not None:
+        name = "Territories-80.zip" if pilot else "Tables-576.zip"
+        link = (f'<a id="tableDownload" download="{name}" href="data:application/zip;base64,'
+                + b64encode(reader_zip).decode("ascii") + '"><span lang="en">Task only</span>'
                 '<span lang="cs">Jen zadání</span><span>· ZIP ↓</span></a>')
         head = head.replace("<!--TABLE_DOWNLOAD-->", link, 1)
     with (folder / "review.html").open("xb") as stream:
@@ -97,9 +111,8 @@ def write_review(folder: Path, study: Study, runs: list[Submission], report: dic
             if number:
                 put(b",")
             record = evidence.record(uid)
-            if table_versions is not None:
-                # These six versions of a public table have eight rows each.
-                # Seeing every row makes it possible to check an absence directly.
+            if table_versions is not None or pilot:
+                # Show every row to make absences independently checkable.
                 record["rows"] = study.collection[record["suite"]].documents[record["document"]]
             form, = record.pop("forms")
             del record["selected"]

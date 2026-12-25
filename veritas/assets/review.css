@@ -48,6 +48,9 @@ html[lang=en] #tableDownload [lang=cs],html[lang=cs] #tableDownload [lang=en]{di
 #translation{background:transparent;padding:5px 10px;min-height:36px;font-size:.86rem;color:var(--accent)}
 #translation:hover{background:white}
 #versionButtons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#versionButtons.pilot{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sourceCredit{border-top:1px solid var(--line);padding:8px 0 26px}
+#sourceCredit div{white-space:pre-wrap;max-width:90ch}
 #versionButtons button{text-align:left;display:grid;align-content:space-between;gap:6px;
   font-size:.9rem;line-height:1.25;padding:11px 10px;min-height:74px}
 #versionButtons small{font-size:.77rem;font-weight:500}
@@ -111,6 +114,7 @@ footer{padding:19px 0 34px}
 }
 @media (max-width:485px){#versionButtons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){
+  #versionButtons.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
   #filters{gap:8px;grid-template-columns:1fr 1fr;margin-top:8px;padding-top:12px}
   #filters label:nth-child(-n+2){grid-column:1/-1}
   .brand{font-size:1.1rem;gap:5px}.brand svg{width:26px}
@@ -129,6 +133,7 @@ footer{padding:19px 0 34px}
   :root{font-size:10pt;background:white}
   .wrap{width:100%}
   #filters,.tools,#languages,#wordings,details,#tableDownload,#versionIntro button,#translation{display:none}
+  #sourceCredit{display:block}
   .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .cards>*,tr,h2{break-inside:avoid}
   #case{padding:8px 0;border:0}

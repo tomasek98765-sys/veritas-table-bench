@@ -50,10 +50,8 @@ def read(path: Path) -> dict[str, bytes]:
         raise ValueError("could not read the study packet ZIP") from exc
 
 
-def write(path: Path, files: dict[str, bytes]) -> None:
-    """No path or timestamp from the local machine goes into the ZIP."""
-    if path.suffix.lower() != ".zip":
-        raise ValueError("use a .zip filename with study prepare --zip")
+def pack(files: dict[str, bytes]) -> bytes:
+    """Keep the same three files, paths and timestamps on disk and in an offline review."""
     if set(files) != set(LIMITS) or any(len(files[name]) > limit for name, limit in LIMITS.items()):
         raise ValueError("invalid reader ZIP files or size")
     output = BytesIO()
@@ -63,6 +61,13 @@ def write(path: Path, files: dict[str, bytes]) -> None:
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             archive.writestr(item, content, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return output.getvalue()
+
+
+def write(path: Path, files: dict[str, bytes]) -> None:
+    if path.suffix.lower() != ".zip":
+        raise ValueError("use a .zip filename with study prepare --zip")
+    data = pack(files)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:
-        stream.write(output.getbuffer())
+        stream.write(data)

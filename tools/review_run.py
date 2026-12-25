@@ -15,10 +15,14 @@ from veritas.protocol import Study, digest, encoded, suites
 from veritas.study import example
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
-from . import holdout, registered_tables, table_results, wording
+from . import holdout, registered_tables, table_results, territories, territory_metrics, wording
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "examples" / "study" / "depots"
-TASKS = ("public-500", "depots-864", "wordings-5184", "tables-576")
+TASKS = ("public-500", "depots-864", "wordings-5184", "tables-576", "territories-80")
+PILOT_OUTPUTS = {
+    "bayes": "5097bcc20c9c07a3292ae6f8495abcc79880ef59ef7cb4899c5718edfe28a448",
+    "tree": "853d7c218237aeade2a32162d5634b3db1655c8adeaa9bc4409df1bfadbfc322",
+}
 PUBLIC_REQUESTS = "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5"
 PUBLIC_REFERENCES = "1a4fdce6b2d995b633240c7c8a4a962d703b1f0ddabd72e79fdc5aa9e18e2102"
 WORDING_REQUESTS = "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552"
@@ -36,6 +40,9 @@ def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, st
     if task == "tables-576":
         study, _ = registered_tables.prepare(work / "draw")
         return study, [public.references_sha256], dict(registered_tables.OUTPUTS)
+    if task == "territories-80":
+        study = territories.prepare(work / "draw")
+        return study, [public.references_sha256], dict(PILOT_OUTPUTS)
     if task == "wordings-5184":
         record = wording.RECORD
         draw = json.loads((record / "draw.json").read_bytes())
@@ -112,6 +119,11 @@ def review(task: str, submission: Path, out: Path, *, html: bool = False) -> dic
             files.extend(["tables.json", "TABLES.md"])
         else:
             write_report(folder, report, cases)
+        if task == "territories-80":
+            pilot = territory_metrics.analyze(study, cases, 1)
+            territory_metrics.write(folder, pilot)
+            receipt["territories"] = pilot["runs"][0]["counts"]
+            files.extend(["territories.json", "TERRITORIES.md"])
         if analysis is not None:
             wordings.write(folder, analysis)
             receipt["wordings"] = analysis["runs"][0]["counts"]
@@ -148,6 +160,10 @@ def main():
         groups = receipt["tables"]
         print(f"{groups['all_six']}/{groups['groups']} correct across all six tables | "
               f"{groups['affected']}/{groups['groups']} questions with an unsupported number")
+    if "territories" in receipt:
+        pilot = receipt["territories"]
+        print(f"{pilot['all_four']}/20 complete across dates and measures | "
+              f"{pilot['equal_conflicts']}/16 equal-value conflicts")
     if receipt["flags"]:
         print("Review flags: " + ", ".join(receipt["flags"]))
     if receipt["matches"]:

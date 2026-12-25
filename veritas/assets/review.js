@@ -5,6 +5,19 @@
   const {readers,counts}=info;
   const entries=new Map(cases.map(row=>[row.request,row]));
   const designs=new Map(),translations=new Map();
+  const pilot=info.territories;
+  const equal=new Set(pilot?.equal);
+  if (pilot){
+    for (const group of pilot.groups){
+      for (const lang of ["en","cs"]){
+        const ids=group[lang];
+        for (const [i,id] of ids.entries()){
+          designs.set(id,{ids,group});
+          translations.set(id,group[lang==="cs"?"en":"cs"][i]);
+        }
+      }
+    }
+  }
   const tableKeys=["value","updated","split","split_updated","no_id","no_label"];
   if (info.versions){
     const paired=new Map();
@@ -81,8 +94,13 @@
       const versions=info.versions?.scores[i];
       if (versions) add(words("All six tables","Všech šest tabulek"),fraction(versions.all_six,versions.groups));
       add(words("Exact","Správně"), fraction(c.passed,c.total));
+      if (pilot){
+        const scores=pilot.scores[i];
+        add(words("Equal-value conflicts","Rozpory se stejnou hodnotou"),fraction(scores.equal_conflicts,equal.size));
+        add(words("All four extracts","Všechny čtyři výběry"),fraction(scores.all_four,pilot.groups.length*2));
+      }
       add(words("Unsupported numbers","Nepodložená čísla"), fraction(c.unsupported_number,c.unknown_total+c.conflict_total));
-      if (!versions || c.invalid) add(words("Invalid","Nepoužitelné"),c.invalid);
+      if ((!versions && !pilot) || c.invalid) add(words("Invalid","Nepoužitelné"),c.invalid);
       block.append(node("h3",full(i)),metrics);
       if (versions){
         block.className="scale";
@@ -117,8 +135,8 @@
     if (info.plan){
       data.push([words("Plan","Plán"),info.plan.sha256],[words("Digest supplied","Zadaný otisk"),
         info.plan.expected_digest_supplied ? words("Yes","Ano") : words("No","Ne")]);
-    } else if (info.versions?.original_plan){
-      data.push([words("Archived plan","Původní plán"),info.versions.original_plan]);
+    } else if (info.versions?.original_plan || pilot?.original_plan){
+      data.push([words("Archived plan","Původní plán"),(info.versions||pilot).original_plan]);
     } else data.push([words("Plan","Plán"),words("No plan supplied","Plán nebyl zadán")]);
     line(target,data);
     readers.forEach((reader,i)=>{
@@ -165,6 +183,21 @@
         el("versionIntro").append(example);
       }
     }
+    if (pilot){
+      set("title",words("When two rows share a value","Když mají dva řádky stejnou hodnotu"));
+      el("versionIntro").hidden=false;
+      set("versionIntro",words(
+        "Territories-80 · Public pilot using Czech Statistical Office data. Check which territorial code and name the reader used. Even when the values match, conflicting selectors require both rows. Each query appears on two dates and two measures.",
+        "Territories-80 · Veřejný pilot s údaji ČSÚ. Zkontroluj použitý kód a název území. I když jsou hodnoty stejné, při rozporu je potřeba uvést oba řádky. Každý dotaz se opakuje pro dva roky a dva ukazatele."));
+      if (pilot.focus){
+        const example=node("button",words("Inspect a citation error","Ukázat chybu v citaci"));
+        example.addEventListener("click",()=>{
+          selectRequest(pilot.focus);
+          el("question").focus();
+        });
+        el("versionIntro").append(example);
+      }
+    }
     if (info.exposure_note){
       set("exposure",words(...info.exposure_note));
       el("exposure").hidden=false;
@@ -184,6 +217,10 @@
       ["six-pass",words("All six tables correct","Všech šest tabulek správně")],
       ["six-mixed",words("Some tables correct","Jen část tabulek správně")],
       ["six-fail",words("No table correct","Žádná tabulka správně")]);
+    if (pilot) modes.push(
+      ["equal",words("Conflicts with equal values","Rozpory se stejnou hodnotou")],
+      ["equal-failed",words("Missed equal-value conflicts","Chyby u shodných hodnot")],
+      ["citation",words("Right decision, wrong rows","Správné rozhodnutí, chybné řádky")]);
     if (readers.length>1) modes.push(["new-unsupported",words("New unsupported vs 1","Nově nepodložené oproti 1")],
       ["resolved-unsupported",words("No longer unsupported vs 1","Už nepodložené číslo nevrací")],
       ["regressed",words("Lost passes vs 1","Zhoršení oproti 1")],["fixed",words("Fixed vs 1","Opravené oproti 1")]);
@@ -235,12 +272,16 @@
     if (!design) return;
     const {ids,group}=design;
     const position=ids.indexOf(entry.request);
-    const labels=[words("First value","První hodnota"),words("New value","Nová hodnota"),
+    const labels=pilot ? [words("Population","Obyvatelé")+" 2024",words("Population","Obyvatelé")+" 2025",
+      words("Mean age","Průměrný věk")+" 2024",words("Mean age","Průměrný věk")+" 2025"]
+      : [words("First value","První hodnota"),words("New value","Nová hodnota"),
       words("Conflict","Rozpor"),words("Conflict after edit","Rozpor po změně"),
       words("Missing code","Chybí kód"),words("Missing name","Chybí název")];
     const bar=el("versionButtons");
     bar.replaceChildren();
-    set("versionLabel",words("Table family ","Skupina tabulek ")+group.family+
+    bar.className=pilot?"pilot":"";
+    set("versionLabel",pilot ? words("Switch date or measure","Změnit rok nebo ukazatel")
+      : words("Table family ","Skupina tabulek ")+group.family+
       " · "+words("Choose a version","Vyber verzi"));
     set("translation",entry.language==="en" ? words("Czech question","Česká otázka")
       : words("English question","Anglická otázka"));
@@ -254,6 +295,16 @@
         bar.children[i].focus();
       });
       bar.append(button);
+    }
+    if (pilot){
+      const note=equal.has(entry.request) ? words(
+        "The two required rows have the same printed value. They describe different territorial levels.",
+        "Oba požadované řádky mají stejnou hodnotu. Označují různé územní úrovně.")
+        : words("Use only the eight rows below. A missing match here may exist in the full publication.",
+          "Použij jen osm řádků níže. Chybějící údaj může být v úplné publikaci.");
+      set("versionNote",note+" "+words("Counts show how many readers passed.",
+        "Počty ukazují, kolik systémů odpovědělo správně."));
+      return;
     }
     set("versionNote",position ? words(
       "Highlighted cells show their previous content in the first table. Counts show how many readers passed.",
@@ -271,7 +322,7 @@
 
   function source(entry){
     const design=designs.get(entry.request);
-    const original=design ? entries.get(design.ids[0]).rows : null;
+    const original=design && !pilot ? entries.get(design.ids[0]).rows : null;
     const title=design ? words("Source table","Zdrojová tabulka") : words("Relevant rows","Související řádky");
     set("rowsLabel",title+" · "+entry.rows.length+" / "+entry.row_count);
     const absent=words("absent","chybí");
@@ -368,6 +419,10 @@
         if (reader!=="all" && reader!==String(reply.run)) return false;
         if (relative && reply.run===1) return false;
         switch(mode){
+          case "equal": return equal.has(row.request);
+          case "equal-failed": return equal.has(row.request) && !reply.passed;
+          case "citation": return reply.weak_checks_passed.includes("decision_correct")
+            && reply.errors.some(error=>["missing_citations","bad_citations"].includes(error));
           case "six-pass": case "six-mixed": case "six-fail": {
             const peers=designs.get(row.request).ids;
             const n=peers.filter(uid=>entries.get(uid).replies[reply.run-1].passed).length;
@@ -409,6 +464,7 @@
   reset();
   offset=Math.max(0,cases.findIndex(row=>row.replies.some(r=>!r.passed)));
   if (info.versions?.focus && entries.has(info.versions.focus)) offset=order.get(info.versions.focus);
+  if (pilot?.focus && entries.has(pilot.focus)) offset=order.get(pilot.focus);
   draw();
   el("languages").hidden=false;
   el("app").hidden=false;

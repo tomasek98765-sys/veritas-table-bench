@@ -195,6 +195,75 @@ if (info.versions){
   e("clear").click();
   console.log(visited,"table switches and translation round trips verified, including changed cells and group filters.");
 }
+if (info.territories){
+  const pilot=info.territories;
+  const index=new Map(cases.map(c=>[c.request,c]));
+  const docs=["czso-2024-people","czso-2025-people","czso-2024-years","czso-2025-years"];
+  assert.equal(pilot.groups.length,10);
+  assert.equal(new Set(pilot.groups.flatMap(g=>[...g.cs,...g.en])).size,80);
+  assert.equal(pilot.equal.length,16);
+  let switches=0;
+  for(const language of ["en","cs"]){
+    e(language).click();
+    e("clear").click();
+    if (pilot.focus){
+      e("versionIntro").children[0].click();
+      assert.equal(current(),pilot.focus);
+    }
+    for(const group of pilot.groups){
+      for(const lang of ["cs","en"]){
+        choose("find",group[lang][0]);
+        for (const [i,id] of group[lang].entries()){
+          const row=index.get(id);
+          const pair=index.get(group[lang==="cs"?"en":"cs"][i]);
+          const strip=e("versionButtons");
+          assert.equal(strip.children.length,4);
+          strip.children[i].click();
+          assert.equal(strip.children[i].attrs["aria-pressed"],"true");
+          assert(strip.children[i].textContent.includes(docs[i].split("-")[1]));
+          inspect(row);
+          assert.equal(row.document,docs[i]);
+          assert.equal(row.language,lang);
+          assert.deepEqual(row.requested,index.get(group[lang][0]).requested);
+          assert.equal(row.rows.length,8);
+          const rows=e("rows").children[0].children[1].children;
+          assert.equal(rows.length,8);
+          for(const [k,r] of row.rows.entries()){
+            if(row.expected.citations.includes(r.id)) assert.equal(rows[k].className,"match");
+            else if(row.replies.some(x=>x.answer?.citations.includes(r.id))) assert.equal(rows[k].className,"wrong-row");
+            assert(!rows[k].children.some(cell=>cell.className==="changed"));
+          }
+          e("translation").click();
+          inspect(pair);
+          assert.deepEqual(pair.requested,row.requested);
+          assert.equal(pair.document,row.document);
+          assert.notEqual(pair.language,row.language);
+          e("translation").click();
+          inspect(row);
+          switches++;
+        }
+      }
+    }
+    for (const [i,counts] of pilot.scores.entries()){
+      e("clear").click();
+      choose("reader",String(i+1));
+      choose("mode","equal");
+      assert.equal(visible(),16);
+      choose("mode","equal-failed");
+      assert.equal(visible(),16-counts.equal_conflicts);
+      choose("mode","citation");
+      const selected=cases.filter(row=>{
+        const a=row.replies[i].answer;
+        return a?.status===row.expected.status &&
+          [...a.citations].sort().join("/")!==[...row.expected.citations].sort().join("/");
+      });
+      assert.equal(visible(),selected.length);
+      if(selected.length) inspect(selected[0]);
+    }
+    e("clear").click();
+  }
+  console.log(switches,"territory switches and translation round trips verified with evidence and filters.");
+}
 if (info.sets.length){
   const ids=info.sets[0];
   choose("find",ids[0]);
