@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev6 · Development preview
+
+- Build a local test from CSV or TSV directly in START.html. Map four columns, preview normalized values, order the files and generate text or structured tasks in Czech, English or both languages.
+- Download a reader-only ZIP for a newly created suite. Generate case IDs and suite fingerprints compatible with Python. Compare both template rules against the same key used for submitted JSONL answers.
+- Exercise the builder, mapping errors, cancelled reads, packet inventory and Python parity with Node.js. Continue reading dev5 reports.
+
 ## 0.3.0.dev5 · Development preview
 
 - Build a suite from several CSV and Excel documents with independent IDs, labels and minimal pairs. Preserve single-table case IDs. Add explicit CSV column mapping, delimiter selection, decimal commas and Windows-1250 input.

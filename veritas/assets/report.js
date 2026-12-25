@@ -15,7 +15,7 @@ const copy = {
       heading:"Ověření odpovědí", helpLabel:"Metodika", printLabel:"Tisk",
       questionsTitle:"Otázky", onlyCs:"Česky", onlyEn:"Anglicky",
       baseChoiceLabel:"Porovnat s", clearFilters:"Zrušit všechny filtry",
-      openReaderText:"Vlastní odpovědi", readerTitle:"Otestuj svého asistenta",
+      openBuilderText:"Vlastní CSV", openReaderText:"Vlastní odpovědi", readerTitle:"Otestuj svého asistenta",
       readerNotice:"Asistentovi předej jen zadání. Tento přehled obsahuje i řešení. Soubor se vyhodnotí v prohlížeči a po obnovení stránky se přidané běhy ztratí.",
       packetDownload:"Stáhnout zadání ZIP", predictionDownload:"Uložit odpovědi vybraného běhu",
       readerNameLabel:"Název nového běhu", readerFileLabel:"Odpovědi v jednom nebo více souborech",
@@ -86,7 +86,7 @@ const copy = {
       heading:"Answer verification", helpLabel:"Method", printLabel:"Print",
       questionsTitle:"Questions", onlyCs:"Czech", onlyEn:"English",
       baseChoiceLabel:"Compare with", clearFilters:"Clear all filters",
-      openReaderText:"Test your answers", readerTitle:"Test your assistant",
+      openBuilderText:"Build from CSV", openReaderText:"Test your answers", readerTitle:"Test your assistant",
       readerNotice:"Give the assistant only the task packet. This page includes the key. Scoring stays in this browser and reloading the page clears added runs.",
       packetDownload:"Download task ZIP", predictionDownload:"Save selected run’s answers",
       readerNameLabel:"New run name", readerFileLabel:"One or more answer files",
@@ -212,7 +212,7 @@ function indexSuite() {
     const ids = new Map(), labels = new Map(), order = new Map();
     rows.forEach((row,i) => {
       ids.set(row.id,row);
-      labels.set(norm(row.label),row);
+      labels.set(VeritasCSV.key(row.label),row);
       order.set(row,i);
     });
     tables.set(name,{ids,labels,order});
@@ -591,7 +591,7 @@ function evidence() {
   // Known labels are resolved by the audited row IDs, even if spelling differs.
   const byName = gold.status==="answer" ? byID : gold.status==="conflict"
     ? ids.get(gold.citations.find(ref => ref!==q.id))
-    : byID ? undefined : labels.get(norm(q.label));
+    : byID ? undefined : labels.get(VeritasCSV.key(q.label));
   const why = [];
   if (gold.status==="conflict" && byID && byName) {
     why.push(t.conflict(q.id,byID.label,q.label,byName.id));

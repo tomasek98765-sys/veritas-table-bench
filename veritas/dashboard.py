@@ -103,6 +103,8 @@ def render(payload: dict, *other: dict) -> str:
     digest = base64.b64encode(hashlib.sha256(_JS.encode()).digest()).decode()
     return (
         _HTML.replace("SCRIPT_HASH", digest)
+        .replace("GUIDE_TEXT", escape(packet_guide("text", "csv")))
+        .replace("GUIDE_STRUCTURED", escape(packet_guide("structured", "csv")))
         .replace("SCOPE_INDEX", json.dumps([browser_index(r) for r in reports], separators=(",", ":")))
         .replace("READER_ZIPS", ",".join(_reader_zip(report) for report in reports))
         .replace("STATIC_SUMMARY", _fallback(reports))
@@ -119,4 +121,5 @@ def _asset(name: str) -> str:
 
 
 _HTML = _asset("report.html").replace("DASHBOARD_CSS", _asset("report.css"))
-_JS = "\n".join(_asset(name) for name in ("score.js", "report.js", "reader.js"))
+_JS = "\n".join(_asset(name) for name in (
+    "score.js", "csv.js", "packet.js", "build.js", "report.js", "reader.js", "builder.js"))

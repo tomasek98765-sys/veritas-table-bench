@@ -35,10 +35,16 @@ DASHBOARD_CSS</style>
   </div>
   <div class="suite-bar">
     <nav id="switch"></nav>
-    <button class="icon" id="openReader" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>
-      <span id="openReaderText"></span>
-    </button>
+    <div class="import-actions">
+      <button class="icon border" id="openBuilder" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>
+        <span id="openBuilderText"></span>
+      </button>
+      <button class="icon" id="openReader" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>
+        <span id="openReaderText"></span>
+      </button>
+    </div>
   </div>
   <section id="report" class="panel"></section>
   <div class="summary-bar">
@@ -126,6 +132,65 @@ DASHBOARD_CSS</style>
 </main>
 <div id="packets" data-zips="READER_ZIPS" hidden></div>
 <div id="scopeData" data-index="SCOPE_INDEX" hidden></div>
+<div id="textGuide" hidden>GUIDE_TEXT</div>
+<div id="structuredGuide" hidden>GUIDE_STRUCTURED</div>
+<dialog id="builder" aria-labelledby="builderTitle">
+  <div class="flex">
+    <h2 id="builderTitle"></h2>
+    <button class="icon border" id="builderClose">✕</button>
+  </div>
+  <p id="buildNotice" class="subtle"></p>
+  <div class="build-tools">
+    <label id="csvLabel" for="csvFile"></label>
+    <button class="link" id="csvSample"></button>
+  </div>
+  <input id="csvFile" type="file" accept=".csv,.tsv,.txt" multiple aria-describedby="csvLimit">
+  <p id="csvLimit" class="subtle"></p>
+  <div id="csvFiles"></div>
+  <div class="build-options">
+    <div><label id="delimiterLabel" for="csvSep"></label>
+      <select id="csvSep"><option value="comma" id="sepComma"></option><option value="semicolon" id="sepSemi"></option><option value="tab" id="sepTab"></option></select>
+    </div>
+    <div><label id="encodingLabel" for="csvEncoding"></label>
+      <select id="csvEncoding"><option value="utf-8">UTF-8</option><option value="cp1250">Windows-1250</option></select>
+    </div>
+    <div><label id="decimalLabel" for="csvDecimal"></label>
+      <select id="csvDecimal"><option value="dot">12.50</option><option value="comma">12,50</option></select>
+    </div>
+  </div>
+  <section id="csvMapping" aria-labelledby="mapTitle" hidden>
+    <h3 id="mapTitle"></h3>
+    <div class="build-options">
+      <div><label id="idColumn" for="mapId"></label><select id="mapId"></select></div>
+      <div><label id="labelColumn" for="mapLabel"></label><select id="mapLabel"></select></div>
+      <div><label id="valueColumn" for="mapValue"></label><select id="mapValue"></select></div>
+      <div><label id="unitColumn" for="mapUnit"></label><select id="mapUnit"></select></div>
+    </div>
+    <p id="mappingNote" class="subtle"></p>
+  </section>
+  <div id="buildStatus" role="alert" hidden></div>
+  <section id="csvPreview" hidden>
+    <h3 id="previewTitle"></h3>
+    <table aria-labelledby="previewTitle">
+      <thead><tr id="previewHead"></tr></thead>
+      <tbody id="previewRows"></tbody>
+    </table>
+  </section>
+  <div class="build-options">
+    <div><label id="suiteLabel" for="suiteName"></label><input id="suiteName" type="text" autocomplete="off" maxlength="60"></div>
+    <div><label id="buildLangLabel" for="buildLang"></label>
+      <select id="buildLang"><option value="both">CS + EN</option><option value="cs">CS</option><option value="en">EN</option></select>
+    </div>
+    <div><label id="trackLabel" for="buildTrack"></label>
+      <select id="buildTrack"><option value="text" id="buildText"></option><option value="structured" id="buildStructured"></option></select>
+    </div>
+  </div>
+  <p id="buildCount" aria-live="polite"></p>
+  <div class="reader-buttons">
+    <button id="buildSubmit" class="icon" disabled></button>
+    <button id="buildCancel" class="icon border"></button>
+  </div>
+</dialog>
 <dialog id="reader" aria-labelledby="readerTitle">
   <div class="flex"><h2 id="readerTitle"></h2><button class="icon border" id="readerClose">✕</button></div>
   <p id="readerScope"></p>

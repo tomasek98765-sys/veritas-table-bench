@@ -49,7 +49,8 @@ function boot(json){
   if(json===packet)
     document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
-  const sandbox = vm.createContext({document,getComputedStyle,TextDecoder});
+  const sandbox = vm.createContext({document,getComputedStyle,TextDecoder,TextEncoder,
+    crypto:require("node:crypto").webcrypto});
   vm.runInContext("delete Object.hasOwn",sandbox);
   vm.runInContext(client,sandbox,{timeout:3000});
   return {document,$:document.getElementById};
@@ -554,5 +555,73 @@ async function readerTest(){
   assert.match(ui("report").lastChild.textContent,/Fresh file/);
   assert.ok(pressed(ui("report").lastChild));
 }
-readerTest().then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
+async function builderTest(){
+  const {$:ui}=boot(packet);
+  ui("openBuilder").onclick();
+  assert.ok(ui("builder").open && ui("buildSubmit").disabled);
+  await ui("csvSample").onclick();
+  assert.equal(ui("buildCount").textContent,"Tabulky 1 · Řádky 3 · Otázky 18");
+  assert.equal(ui("mapId").value,"Kód");
+  assert.equal(ui("mapValue").value,"Cena");
+  assert.match(ui("previewRows").textContent,/001Start490.00Kč/);
+  assert.doesNotMatch(ui("previewRows").textContent,/Poznámka/);
+  ui("mapValue").value="Kód";
+  ui("mapValue").onchange();
+  assert.match(ui("buildStatus").textContent,/čtyři různé/);
+  assert.equal(ui("buildSubmit").disabled,true);
+  ui("mapValue").value="Cena";
+  ui("mapValue").onchange();
+  ui("suiteName").value="  ";
+  ui("suiteName").oninput();
+  assert.equal(ui("buildSubmit").disabled,true);
+  ui("suiteName").value="CSV & <script>";
+  ui("suiteName").oninput();
+  assert.equal(ui("buildStatus").hidden,true);
+  ui("buildLang").value="cs";
+  ui("buildLang").onchange();
+  assert.match(ui("buildCount").textContent,/Otázky 9/);
+  const pending=ui("buildSubmit").onclick();
+  ui("buildTrack").value="structured";
+  ui("buildTrack").onchange();
+  await pending;
+  assert.ok(ui("builder").open);
+  await ui("buildSubmit").onclick();
+  assert.equal(ui("builder").open,false,ui("buildStatus").textContent);
+  assert.ok(pressed(ui("switch").lastChild));
+  assert.ok(ui("switch").lastChild.textContent.includes("CSV & <script>"));
+  assert.equal(ui("quantity").textContent,"9 z 9");
+  assert.match(ui("report").lastChild.textContent,/9 \/ 9/);
+  ui("en").onclick();
+  assert.ok(ui("subtitle").textContent.includes("supplied ID"));
+  ui("openReader").onclick();
+  assert.equal(ui("packetDownload").hidden,false);
+  assert.match(ui("readerScope").textContent,/Includes the query field/);
+  ui("readerCancel").onclick();
+  ui("openBuilder").onclick();
+  assert.equal(ui("csvMapping").hidden,true);
+  assert.equal(ui("previewRows").textContent,"");
+  assert.equal(ui("buildSubmit").disabled,true);
+  ui("csvFile").files=[{size:2097153}];
+  await ui("csvFile").onchange();
+  assert.match(ui("buildStatus").textContent,/browser limits/);
+  const selectFile=(name,value)=>({name,size:60,arrayBuffer:async()=>Buffer.from(
+    "id,label,value,unit\nX,One,"+value+",kg\nY,Two,8,kg\n")});
+  ui("csvFile").files=[selectFile("january",1),selectFile("february",2)];
+  await ui("csvFile").onchange();
+  assert.match(ui("previewRows").textContent,/XOne1kg.*XOne2kg/);
+  await ui("csvFiles").firstChild.lastChild.onclick();
+  assert.match(ui("previewRows").textContent,/XOne2kg.*XOne1kg/);
+  assert.ok(ui("buildStatus").hidden);
+  await ui("buildSubmit").onclick();
+  assert.equal(ui("builder").open,false,ui("buildStatus").textContent);
+  assert.equal(ui("quantity").textContent,"24 of 24");
+  assert.match(ui("issueFilter").textContent,/Matches another table/);
+  ui("openBuilder").onclick();
+  ui("csvFile").files=[selectFile("valid",3),selectFile("bad","1.2.3")];
+  await ui("csvFile").onchange();
+  assert.match(ui("buildStatus").textContent,/bad · Row 2 · Invalid value/);
+  assert.ok(ui("buildSubmit").disabled && ui("csvPreview").hidden);
+  assert.equal(ui("quantity").textContent,"24 of 24");
+}
+Promise.all([readerTest(),builderTest()]).then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
   .catch(error=>{console.error(error);process.exitCode=1;});

@@ -12,10 +12,18 @@ V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Pl
 2. V základní sadě vyber „Pouze ID“ a vyhledej **v002**. Pod tabulkou můžeš přejít na druhou otázku v páru.
 3. V sadě „Opravené údaje“ zkus otázku **c017**. Původní kód B60 byl odvolán a nový B61 v tabulce chybí. Pravidlo vrátí hodnotu 0,000 m, i když jde o chybný řádek.
 4. Přepínej mezi postupy, zobraz si jednotlivé citace a porovnej rizikové odpovědi s případy, kdy se systém odpovědi zdržel. Ovládání lze přepnout do angličtiny. Text otázky zůstane v původním jazyce.
-
 5. V **Zátěžové sadě** vyber řádek **Pouze ID** a v nabídce **Porovnat s** nastav **ID i název**. V **Rozboru rozhodnutí** uvidíš 57 číselných odpovědí místo rozporu a dalších 33 místo přiznání chybějících dat. Klikni na 57 a vyber zdroj **trams**. Zůstane deset otázek.
 
 Čtyři sady obsahují **270 českých a 230 anglických otázek** nad 16 tabulkami. Celkem 202 dvojic se liší v jednom údaji. U dalších 96 otázek chybí kód, název nebo obojí. Dvě tabulky vycházejí ze skutečných údajů o obyvatelstvu z let 2010 a 2020. Všechny otázky vytvořil projekt.
+
+## Vytvoř test z vlastního CSV bez instalace
+
+1. Otevři místní **START.html** a zvol **Vlastní CSV → Vyzkoušet vzor**. V náhledu uvidíš tři tarify. Zkontroluj, že ID **001** zůstalo textem a že se **349,50** převedlo na **349.50**.
+2. Pro vlastní test vyber místo vzoru své soubory CSV. Nastav oddělovač, kódování a desetinný formát. Vyber sloupce ID, název, hodnota a jednotka. Při výběru více souborů zkontroluj pořadí podle náhledu. Šipky ho změní.
+3. Zvol jazyk otázek a rozsah zadání. **Otázka a tabulka** je běžná varianta. **Navíc ID a název** prozradí asistentovi oba hledané údaje. Výsledky obou variant porovnávej odděleně.
+4. Stiskni **Vytvořit sadu**. Ve vzoru při volbě CS + EN vznikne 18 otázek. Pravidlo čtoucí jen ID uspěje 9krát. Pravidlo pro oba údaje přečte přesnou šablonu a uspěje 18krát. Výsledek modelu získáš až po vložení jeho odpovědí.
+
+Zpracování probíhá v prohlížeči. Po obnovení stránky se přidané sady i odpovědi ztratí. Ponech si zdrojové soubory, jejich pořadí, volby importu a soubory s odpověďmi. Prohlížeč zvládne až 20 CSV, celkem 2 MiB vstupních dat a 5 000 otázek. Pro větší sady a sešity Excel použij Python.
 
 ## Vyhodnoť vlastní odpovědi bez instalace
 

@@ -90,6 +90,18 @@ With a single workbook the builder copies the selected rows into **documents/cus
 
 To run the same fictional train exercise with only the Python standard library, use **python -m tools.scale_demo --out runs/train-csv** from the source checkout. Both local rules see the question text. Each platform pair has two similar names with opposite signed offsets. This generated exercise is separate from the four fixed suites.
 
+### Build from CSV in the browser
+
+Open a trusted local copy of START.html in a modern browser with JavaScript and Web Crypto enabled. Switch to **EN**. Choose **Build from CSV**, then **Try an example** or select local files. The example uses Czech headers, semicolons and decimal commas. For the two [price lists](#several-documents), select both files and set the separator to **Semicolon** and decimals to **12,50**. The preview should show 490.00 for the first row in January and 540.00 in February. Use the arrows to put January first.
+
+The builder recognizes the exact sets **id, label, value, unit** and **Kód, Název, Cena, Měna** in the header. Check or change all four selections. Other headers require manual selection. Apply one set of names across all files. The preview shows the first three rows of a single table or the first row of each document. Keep only data you intend to give the reader.
+
+Select **Question and table** for ordinary text input. **Include ID and label** creates a structured task. The two example readers understand the generated template. They extract the ID alone or both selectors, then look in the assigned table. They differ from the general-purpose CLI rules on text that has several possible interpretations. A perfect result on this fixed template does not demonstrate general reading ability.
+
+The browser accepts up to 20 files, 2 MiB of input in total, 5,000 questions and an 8 MiB uncompressed task ZIP. Each file can have at most 256 columns, 120,000 cells and 1,666 data rows. Headers allow 256 UTF-16 code units per name, selected fields 4,096 per value. Use standard CSV quoting. The browser rejects unescaped double quotes inside unquoted fields. Use Python for XLSX, larger tasks and batch exports.
+
+The suite stays in memory. Keep the sources in their original order and save the selected run’s responses from **Test your answers**. To reproduce it with Python, use **build** with the same tables, column names, import options and question language. Specify the same **--track** when exporting or scoring. The suite name is only a display label. Case IDs are determined by the selected data and generated questions. The Python **check --packet** command can verify an extracted task ZIP against that suite.
+
 ### Score answers in the browser
 
 Open the trusted local HTML file, choose the correct suite and use **Test your answers**. The download contains TASK.txt, one questions.jsonl file and the referenced CSV tables. It uses the report’s track, so structured packets include the active selectors. The HTML file itself includes the answer key. Keep it separate from the reader.

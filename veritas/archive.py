@@ -35,7 +35,7 @@ def _extract(report: dict, suite: Suite, track: str | None,
     if not isinstance(report, dict):
         raise ValueError("expected a JSON report object")
     if report.get("version") not in ("0.2.0", "0.3.0.dev1", "0.3.0.dev2", "0.3.0.dev3",
-                                     "0.3.0.dev4", __version__):
+                                     "0.3.0.dev4", "0.3.0.dev5", __version__):
         raise ValueError("missing or unsupported report version")
     declared = report.get("track")
     if declared not in ("text", "structured", "external"):

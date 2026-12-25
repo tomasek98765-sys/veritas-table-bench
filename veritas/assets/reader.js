@@ -38,7 +38,9 @@ const readerCopy = {
   }
 };
 
+const localPackets = new WeakMap();
 function packetBytes() {
+  if (localPackets.has(data)) return localPackets.get(data);
   const values = $("packets").getAttribute("data-zips") || "";
   return values.split(",")[suites.indexOf(data)];
 }
@@ -95,7 +97,7 @@ $("reader").onclose = () => {
 $("packetDownload").onclick = () => {
   const zip = packetBytes();
   if (!zip) return;
-  const bytes = Uint8Array.from(atob(zip),c=>c.charCodeAt(0));
+  const bytes = typeof zip==="string" ? Uint8Array.from(atob(zip),c=>c.charCodeAt(0)) : zip;
   saveLocal("veritas-"+data.suite_sha256.slice(0,12)+"-"+data.track+".zip",bytes,"application/zip");
 };
 $("predictionDownload").onclick = () => {

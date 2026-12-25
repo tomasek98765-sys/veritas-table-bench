@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0.dev6
+
+Python 3.12 with the optional readers passed 189 of 191 tests on Windows, with the same two filesystem skips. Core-only Python 3.10 and 3.13 passed 168 with 23 skips each. Replays matched START.html on all three versions. Node.js 22 exercised 8,088 case views and the sample builder.
+
+The browser code produced the same questions, references, IDs and suite digest as Python on 30 valid input combinations. The tests verify each generated ZIP with the Python packet checker. Additional local runs compared 4,998 cases each, using 833 bilingual rows and 1,666 Czech rows.
+
+In the Windows browser, the two CSV files were selected together, reordered and restored. At a 360-pixel viewport, the page and dialog fit without horizontal scrolling. Python verified the downloaded 72-question ZIP. The browser accepted the Python predictions for the January-only rule and reproduced its 58 passes and eight source matches. A duplicate upload was rejected and reselecting a file cleared the message. These checks used a local HTTP preview, without a physical phone.
+
 ## 0.3.0.dev5
 
 On Windows, 185 of 187 Python tests passed with both optional readers. The two filesystem tests for FIFOs and symbolic links skipped. Python 3.10 and 3.13 with site packages disabled passed 164 tests and skipped 23. All three builds reproduced START.html. Node.js 22 exercised 8,088 case views across the four published suites and two separate examples.

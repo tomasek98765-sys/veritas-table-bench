@@ -26,6 +26,12 @@ Open **runs/first/report.html** and inspect **c017**. The question cancels B60 a
 
 The bundled **START.html** lets you explore all four suites and the saved reader responses. Download it and open it locally with JavaScript enabled for filtering. A static summary is included. Each run writes to a new directory to preserve earlier results.
 
+## Turn a CSV into a test in your browser
+
+Open the downloaded **START.html**, select **EN → Build from CSV → Try an example** and choose **Create suite**. The three-row example gives 18 bilingual questions. A template reader using only the ID gets 9 right. The reader using both selectors gets all 18. These rules parse the fixed wording and illustrate scoring before you try an assistant.
+
+For your own data, select one or more files, set the format and choose four columns. Review the rows and document order, select the language and create the suite. Only selected columns enter the task. Everything runs locally. Keep the CSV files, import settings and returned answers so you can recreate the suite after reloading. See [browser limits and Python compatibility](docs/usage.md#build-from-csv-in-the-browser).
+
 ## Test your own assistant
 
 **Without installing Python**, open START.html, switch to EN and choose **Test your answers**. Download the task ZIP for the selected suite. Give only that packet to your reader. Select the returned JSONL files together, name the run and choose **Score answers**. To try the workflow using a known result, save the selected run’s answers and import them under a new name. The page processes files locally and forgets added runs on reload. Keep the original JSONL files.
