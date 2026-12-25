@@ -1,0 +1,21 @@
+{
+  "conditions": {
+    "attempts": 1,
+    "edited": false,
+    "extra_instructions": false,
+    "fresh_context": true,
+    "tools": false
+  },
+  "exposure": "public",
+  "interface": "literal mentions v1",
+  "kind": "classifier",
+  "model": "DecisionTreeClassifier",
+  "parameters": {
+    "criterion": "gini",
+    "max_depth": 5,
+    "min_samples_leaf": 5,
+    "random_state": 1729
+  },
+  "provider": "Veritas",
+  "revision": "26e9559ac3e5eea86a125d3bad81b3e39af874877080b550940c18c12367cd57"
+}

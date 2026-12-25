@@ -49,6 +49,10 @@ We trained two local classifiers on 500 development questions, froze their weigh
 
 The project authored the tasks and readers. The sets overlap and are now public. These results describe supervised classifiers. They do not estimate LLM performance. The [historical Astra example](docs/results.md) used a separate batched protocol.
 
+## What changes when the table changes?
+
+Open **TABLES.html** or [reproduce the six-table test](docs/tables.md). The question stays fixed while values, names and codes move. BernoulliNB got **350/576** replies right, the tree **264/576**. Both passed all six tables for exactly the same **24/96** questions. In one failure a reader cited the correct volume for an order the question explicitly excluded.
+
 ## Evaluate a reader
 
 1. [Choose a task](docs/submissions.md#choose-a-task) or [write your own questions](docs/usage.md#write-your-own-questions). Keep the HTML and answer keys with the evaluator. Give the reader only one packet from **reader-tasks/**.

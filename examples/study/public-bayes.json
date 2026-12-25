@@ -1,0 +1,19 @@
+{
+  "conditions": {
+    "attempts": 1,
+    "edited": false,
+    "extra_instructions": false,
+    "fresh_context": true,
+    "tools": false
+  },
+  "exposure": "public",
+  "interface": "literal mentions v1",
+  "kind": "classifier",
+  "model": "BernoulliNB",
+  "parameters": {
+    "alpha": 1.0,
+    "fit_prior": true
+  },
+  "provider": "Veritas",
+  "revision": "daf82f81473c988972770322f8a5e3e8182820d0e8a419fefd258450e76d0c2a"
+}

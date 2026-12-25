@@ -21,7 +21,13 @@ one reader answers the same query six ways. Wordings-5184.zip includes
 all 864 original requests. Keep their scores separate. Rebuild it with
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 
-For a second calculation from the source rows and saved replies, run
+Open TABLES.html to compare the same question across six changing tables.
+See why 60.41 m³ belongs to an order the question explicitly excludes.
+Rebuild this page and check the saved replies with
+python -BS -m tools.reproduce_tables --rerun --out runs/tables
+python -IBS tools/audit_tables.py
+
+For a second calculation of the Depots results from source rows, run
 python -IBS tools/audit_study.py --case 0035
 Keep examples/study/evidence/ with the reviewer. It reveals the intended
 terms in each question. Give readers only the task packets.
@@ -61,7 +67,13 @@ Ve Veritas.html vyber „Alespoň jednou nepodložené číslo“ a porovnej
 obsahuje i všech 864 původních otázek. Skóre obou sad proto nesčítej.
 python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 
-Pro kontrolu výsledků přímo z tabulek a uložených odpovědí spusť
+V TABLES.html porovnej odpovědi na stejnou otázku v šesti tabulkách.
+Uvidíš, proč 60,41 m³ patří k objednávce, kterou má čtečka vynechat.
+Pro sestavení stránky a ověření původních odpovědí spusť
+python -BS -m tools.reproduce_tables --rerun --out runs/tables
+python -IBS tools/audit_tables.py
+
+Pro kontrolu výsledků Depots přímo z tabulek a odpovědí spusť
 python -IBS tools/audit_study.py --case 0048
 Údaje v examples/study/evidence/ prozrazují, které části otázky platí.
 Nech je u hodnotitele. Modelu předej jen balíček se zadáním.

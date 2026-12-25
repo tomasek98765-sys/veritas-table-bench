@@ -55,7 +55,7 @@ The primary score counts exact passes over **every request**. It requires the ri
 | Protocol | Veritas version, protocol identifier, primary metric, baseline, required number of wordings and checked development sets. Keep the source commit separately to identify the exact code. |
 | Systems | All declared settings and identities, including order. A valid collection date is required on the submission and excluded from the plan. |
 | Overlap | `--disjoint-from` rejects repeated question text or the same ID and full label anywhere among rows and selectors. Text and labels ignore case and whitespace differences. IDs are case-sensitive. Overlap checks apply Unicode NFC to all three fields. Prompts and grading retain the original text. |
-| Unseen | Plans and completed submissions marked `unseen` are checked against 500 development questions, 5,184 public Depots wordings and 432 published Depots ID and label combinations, including absent selectors. |
+| Unseen | Plans and completed submissions marked `unseen` are checked against 500 development questions, 5,184 public Depots wordings, 432 Depots ID and label combinations, 96 Tables-576 questions and 312 Tables-576 ID and label combinations. The checks include absent selectors. |
 
 The evaluator reconstructs the canonical plan from local data. The result in **study.json** records the plan digest and `expected_digest_supplied`. Without `--plan-sha256` the local match has no separately supplied digest. A mismatch fails with exit 2 before writing results. A successful check without runs only validates the setup.
 
@@ -63,7 +63,7 @@ These checks cannot establish when a plan was made, who authored a dataset, whet
 
 ## Check prior exposure
 
-The 864 original Depots requests occur again in the six-wording task. The overlap check covers **5,684 distinct public questions** in total. It checks the question even if a contributor has attached different rows or annotated a different target. For example, removing “II” from a selector while retaining the original “High Depot II” question still reuses the text.
+The 864 original Depots requests occur again in the six-wording task. [Tables-576](tables.md) adds 96 questions, each repeated across six tables. The overlap check covers **5,780 distinct public questions** in total. It checks the question even if a contributor has attached different rows or annotated a different target. For example, removing “II” from a selector while retaining the original “High Depot II” question still reuses the text.
 
 **study collect** preserves the attempt data and checks its format. Use **study check** with the trusted suite, packet and each **--run** to check exposure. **study score** and **study explain** perform the same check, even without a plan. An overlapping `unseen` declaration exits 2 before writing results. Preserve the original files, investigate and correct the declaration if necessary. Use `public` for a replication, `trained` for data used in training or tuning, or `unknown` when exposure cannot be established.
 
@@ -72,6 +72,6 @@ For a submission marked `unseen`, inspect **exposure_check** in **study.json**.
 | Status | Meaning |
 | --- | --- |
 | `no_known_overlap` | No exact match against the registered data under the comparison rules above. Verify authorship, independence and any prior access separately. |
-| `archived_replay` | The entire task, references and supplied run files match the original Depots-864 records. The historical label describes those first attempts. These data are public now. |
+| `archived_replay` | The entire task, references and supplied run files match the original Depots-864 or Tables-576 records. See `archive` to identify the task. The historical label describes those first attempts. These data are public now. |
 
-Both statuses require human review. Only the two exact archived records can be replayed with their original declaration. A new plan or a contribution to the public task cannot claim that exception. A new evaluation with the same systems should use the public setting and a fresh run record.
+Both statuses require human review. Only the two exact archived records per original task can be replayed with their original declaration. A new plan or a contribution to the public task cannot claim that exception. A new evaluation with the same systems should use the public setting and a fresh run record.

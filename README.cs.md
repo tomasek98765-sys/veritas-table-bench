@@ -51,6 +51,10 @@ Dva místní klasifikátory jsme natrénovali na 500 vývojových otázkách. Te
 
 Úlohy i modely pocházejí ze stejného projektu. Sady se překrývají a jsou nyní veřejné. Ze skóre klasifikátorů nelze usuzovat na výkon jazykových modelů. [Historická ukázka s Astrou](docs/results.md) proběhla po dávkách za jiných podmínek.
 
+## Co když se změní tabulka?
+
+Otevři **TABLES.html** nebo [zopakuj pokus se šesti tabulkami](docs/tables.cs.md). Otázka zůstává stejná, mění se čísla, názvy a kódy. BernoulliNB uspěl u **350 z 576** odpovědí, strom u **264 z 576**. Všech šest verzí zvládly oba modely u stejných **24 z 96** otázek. V jedné z ukázek čtečka správně citovala objem objednávky, kterou měla výslovně vynechat.
+
 ## Jak zapojit vlastní model
 
 1. [Vyber sadu](docs/submissions.md#choose-a-task) nebo [napiš vlastní otázky](docs/walkthrough.cs.md#piš-otázky-vlastními-slovy). Modelu předej pouze jedno zadání ze složky **reader-tasks**. Stránky HTML obsahují řešení.

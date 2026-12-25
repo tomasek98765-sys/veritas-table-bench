@@ -9,9 +9,10 @@ Nejdřív rozbal celý ZIP. Příkazy spouštěj v kořenové složce projektu. 
 | Všech sedm ukázek pohromadě | **Veritas.html** |
 | Porovnání šesti formulací stejného dotazu | **Veritas.html** → **Alespoň jednou nepodložené číslo** |
 | Výsledky obou klasifikátorů a konkrétní chyby | **STUDY.html** |
+| [Stejná otázka a šest různých tabulek](tables.cs.md) | **TABLES.html** |
 | Původních 500 otázek nebo vlastní tabulku CSV | **START.html** |
 | Dvě jazyková cvičení se záměrnými chybami | **CS-EN.html** |
-| Tři sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
+| Čtyři sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
 
 Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším.
 

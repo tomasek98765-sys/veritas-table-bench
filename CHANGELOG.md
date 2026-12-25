@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0rc5 · Release candidate
+
+- [Test whether an answer follows a changed table](docs/tables.md). Check six versions of each of 96 questions, from the original data and both local classifiers. The archive includes the plan, first attempts and a standalone scorer.
+- Open **TABLES.html** for the Czech and English review. Share only **Tables-576.zip** with a reader. The new task is available in the complete ZIP and the task downloads in **Veritas.html**.
+- Review two-file contributions with **tools.review_run --task tables-576**. Check new claims of unseen data against the public table rows and questions. Preserve the exact original records as historical replays.
+
 ## 0.3.0rc4 · Release candidate
 
 - [Check for public data in runs declared unseen](docs/plans.md#check-prior-exposure) when checking, scoring or explaining submissions, even without a saved plan. In rc3 these commands could accept a false declaration on the 500 public questions. A new plan and the public contribution reviewer already refused that example.

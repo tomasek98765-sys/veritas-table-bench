@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from tools import audit_tables, registered_tables, reproduce_tables, review_run
+from tools import audit_tables, registered_tables, reproduce_tables, review_run, table_trial
+from veritas import study_plan
 from veritas.protocol import digest
 from veritas.submission import Submission
 
@@ -27,6 +28,47 @@ class RegisteredTableTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
         self.out = self.work / "review"
+
+    def test_public_example_plan_reproduces_every_verdict_in_declared_order(self):
+        study, groups = table_trial.load(self.root / "replay" / "draw")
+        names = ("bayes", "tree")
+        systems = [study_plan.system_file(registered_tables.ARCHIVE.parent / f"public-{name}.json")
+                   for name in names]
+        self.assertTrue(all(s["exposure"] == "public" and "date" not in s for s in systems))
+        saved = table_trial.plan(study, groups, systems, self.work / "plan")
+        self.assertNotEqual(saved, registered_tables.PLAN)
+        path = self.work / "plan/tables-plan.json"
+        runs = [Submission.load(study.packet, self.source / name) for name in names]
+        with self.assertRaisesRegex(ValueError, "order"):
+            table_trial.compare(study, groups, runs[::-1], path, saved, self.out)
+        self.assertFalse(self.out.exists())
+        table_trial.compare(study, groups, runs, path, saved, self.out)
+        for name in ("TABLES.md", "cases.jsonl"):
+            self.assertEqual((self.out / name).read_bytes(), (self.root / "replay" / name).read_bytes())
+
+    def test_both_guides_quote_original_failures_and_the_recomputed_count_table(self):
+        data = audit_tables.audit(registered_tables.ARCHIVE)
+        rows = data["readers"]
+        expected = []
+        for field, total in (("all_six", 96), ("passed", 576), ("values_both", 96),
+                             ("split_both", 96), ("missing_both", 96), ("unsupported", 384)):
+            expected.append([f"{r['counts'][field]}/{total}" for r in rows])
+        expected.append([f"{r['complete_families']}/24" for r in rows])
+        docs = registered_tables.ARCHIVE.parents[2] / "docs"
+        for guide in ("tables.md", "tables.cs.md"):
+            with self.subTest(guide=guide):
+                text = (docs / guide).read_text(encoding="utf-8")
+                for item in data["examples"]:
+                    self.assertIn(item["source"]["id"], text)
+                results = [[c.replace("**", "").strip() for c in line.split("|")[2:4]]
+                           for line in text.splitlines() if line.startswith("|") and line.count("|") == 4
+                           and "/" in line]
+                self.assertEqual(results, expected)
+                if guide == "tables.md":
+                    self.assertIn(data["requests_sha256"], text)
+                    self.assertIn(registered_tables.PLAN, text)
+                    example = next(e["source"] for e in data["examples"] if e["event"] == "first_unsupported")
+                    self.assertIn(example["question"], text)
 
     def test_compare_originals_and_public_replications(self):
         scores = [(r["counts"]["all_six"], r["counts"]["passed"], r["counts"]["unsupported"])

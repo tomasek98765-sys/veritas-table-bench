@@ -24,6 +24,7 @@ Open **runs/score/review.html** or **runs/score/SUMMARY.md**. The included ID-an
 | Public development suites | 500 | `ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5` |
 | Depots replication | 864 | `4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586` |
 | Six wordings of each Depots query | 5,184 | `0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552` |
+| [Six tables for each question](tables.md) | 576 | `31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f` |
 
 Choose one file from **reader-tasks/** in the full ZIP or use the download controls in **Veritas.html**. Only **TASK.txt**, **packet.json** and **requests.jsonl** go to the reader. Keep the checkout, HTML, annotations, answers, scores and other runs separate.
 
@@ -32,10 +33,11 @@ Choose one file from **reader-tasks/** in the full ZIP or use the download contr
 | Public-500.zip | `python -BS -m veritas study prepare --out runs/public` | runs/public/ |
 | Depots-864.zip | `python -BS -m tools.reproduce_study --out runs/depots` | runs/depots/draw/packet/ |
 | Wordings-5184.zip | `python -BS -m tools.wording --out runs/forms` | runs/forms/packet/ |
+| Tables-576.zip | `python -BS -m tools.reproduce_tables --out runs/tables` | runs/tables/draw/packet/ |
 
 The third packet includes all 864 requests in the second. Select a task before collection and keep their totals separate. [Score the six wordings](wordings.md#score-a-new-reader) to see how many distinct queries failed at least once.
 
-The original Depots sample is now public. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
+Both original samples, Depots and Tables-576, are now public. Choose `public` for repeat tests and `trained` for any use in training or tuning. Reserve `unseen` for a documented first run on fresh withheld data. If exposure cannot be established, choose `unknown` and present the result separately.
 
 The [overlap check](plans.md#check-prior-exposure) also applies to unplanned runs. An exact replay of the historical first attempts is identified separately. A changed date, output or answer key cannot inherit that status.
 
@@ -102,7 +104,7 @@ python -m veritas study check --packet runs/public --run runs/submission
 python -m veritas study score --packet runs/public --run runs/submission --out runs/review
 ~~~
 
-For Depots, substitute `runs/depots/draw/packet` wherever `runs/public` appears. Add `--suite runs/depots/draw/suite --disjoint-from all` to **check** and **score**. Both commands rebuild the task against the trusted suite. The collector only checks the envelope and metadata. It writes canonical UTF-8, sorts by request ID and preserves the raw **output** strings. The submission consists of exactly **run.json** and **responses.jsonl**. Limits are 16 KiB for the manifest and 64 MiB for the response file.
+For Tables-576 use [the six-table workflow](tables.md#verify-it-locally) to get grouped results. For Depots, substitute `runs/depots/draw/packet` wherever `runs/public` appears. Add `--suite runs/depots/draw/suite --disjoint-from all` to **check** and **score**. Both commands rebuild the task against the trusted suite. The collector only checks the envelope and metadata. It writes canonical UTF-8, sorts by request ID and preserves the raw **output** strings. The submission consists of exactly **run.json** and **responses.jsonl**. Limits are 16 KiB for the manifest and 64 MiB for the response file.
 
 A normal check or score returns 0 for a complete run, even if some answers were unusable. Add **--fail-on-invalid** for exit 1 on unusable replies after all attempts have been counted. Exit 2 indicates an invalid input or command. A valid wrong answer affects the score without invalidating the file.
 
@@ -116,7 +118,7 @@ Use [study explain](explain.md) to inspect a single failure with its question an
 
 Share the two data files, packet name and digest, source revision, collection method, exposure rationale and the exact reproduction command in a pull request. Include the numbers of invalid outputs and abstentions. Identify known limitations and anyone involved in authoring or tuning the data. Reviewers should run **check** and **score** from a trusted checkout with the original packet. They do not need to execute contributor code. File hashes establish consistency with the supplied record. They do not authenticate the provider or prove the reported settings.
 
-For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/** or **contributions/wordings-5184/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
+For a data-only contribution, place **run.json** and **responses.jsonl** together in a new directory under **contributions/public-500/**, **contributions/depots-864/**, **contributions/wordings-5184/** or **contributions/tables-576/**. Give it a short unique name such as the reader and revision. Put the explanation and reproduction steps in the pull request. Keep scripts, model weights, generated reports and the rest of the workspace out of the contribution. Continue to store incomplete runs privately.
 
 ## Recompute a contribution
 
@@ -128,8 +130,8 @@ Work in a trusted copy of this project. Place only the two regular input files i
 python -EBS -m tools.review_run --task public-500 --submission runs/local --out runs/rechecked
 ~~~
 
-For the 864-case study, choose **--task depots-864**. For the larger follow-up, choose **--task wordings-5184**. The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The follow-up also produces **wordings.json** and **WORDINGS.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
+For the 864-case study, choose **--task depots-864**. For the six wordings, choose **--task wordings-5184**. For the six table versions, choose **--task tables-576**. The reviewer regenerates the trusted data, checks the task digests, validates every attempt and writes **study.json**, **cases.jsonl**, **SUMMARY.md** and **review.json**. The wording test adds **wordings.json** and **WORDINGS.md**. The table test adds **tables.json** and **TABLES.md**. It needs no contributor code, model weights, network access or supplied answer key. It refuses a different task, modified records, an extra file in the submission folder or a claim that a new run on a public packet was unseen.
 
-The receipt hashes both original files and all regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the two archived classifiers on each Depots task. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
+The receipt hashes both original files and all regenerated score files. Its flags distinguish runs on training data, unknown exposure or settings, unusable attempts and byte-for-byte matches to the two local rule outputs on Public-500 or the two archived classifiers on the other three tasks. A deterministic replication can legitimately match. This limited check cannot detect every duplicate, verify identity or establish how the run was obtained.
 
 **Human review remains necessary.** Confirm the model revision, interface, acquisition procedure, prior exposure, comparability and rights before accepting a result. Do not rank runs just because a command succeeded. Unknown conditions warrant a standalone report, and training results belong in a separate development section. Add **--fail-on-invalid** to return 1 after writing a review with unusable attempts. Validation failures return 2 without a partial report.
