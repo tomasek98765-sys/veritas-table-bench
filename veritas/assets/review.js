@@ -4,6 +4,25 @@
   const {info,cases}=JSON.parse(el("review").textContent);
   const {readers,counts}=info;
   const entries=new Map(cases.map(row=>[row.request,row]));
+  const designs=new Map(),translations=new Map();
+  const tableKeys=["value","updated","split","split_updated","no_id","no_label"];
+  if (info.versions){
+    const paired=new Map();
+    for (const group of info.versions.groups){
+      const ids=tableKeys.map(key=>group.requests[key]);
+      const sample=entries.get(ids[0]);
+      const key=JSON.stringify([group.family,sample.requested.id,sample.requested.label]);
+      const twin=paired.get(key);
+      for (const [i,id] of ids.entries()){
+        designs.set(id,{ids,group});
+        if (twin){
+          translations.set(id,twin[i]);
+          translations.set(twin[i],id);
+        }
+      }
+      paired.set(key,ids);
+    }
+  }
   const order=new Map(cases.map((row,n)=>[row.request,n]));
   const groups=new Map();
   for (const ids of info.sets) {
@@ -59,10 +78,20 @@
         value.append(node("b",n),node("small",label));
         metrics.append(value);
       }
+      const versions=info.versions?.scores[i];
+      if (versions) add(words("All six tables","Všech šest tabulek"),fraction(versions.all_six,versions.groups));
       add(words("Exact","Správně"), fraction(c.passed,c.total));
       add(words("Unsupported numbers","Nepodložená čísla"), fraction(c.unsupported_number,c.unknown_total+c.conflict_total));
-      add(words("Invalid","Nepoužitelné"),c.invalid);
+      if (!versions || c.invalid) add(words("Invalid","Nepoužitelné"),c.invalid);
       block.append(node("h3",full(i)),metrics);
+      if (versions){
+        block.className="scale";
+        const progress=node("progress");
+        progress.setAttribute("value",String(versions.all_six));
+        progress.setAttribute("max",String(versions.groups));
+        progress.setAttribute("aria-label",words("Questions correct on all six tables","Otázky správně ve všech šesti tabulkách"));
+        block.append(progress);
+      }
       const group=info.wordings[i];
       if (group && group.groups){
         block.append(node("p",words("All wordings correct","Všechna znění správně")+" "+
@@ -88,6 +117,8 @@
     if (info.plan){
       data.push([words("Plan","Plán"),info.plan.sha256],[words("Digest supplied","Zadaný otisk"),
         info.plan.expected_digest_supplied ? words("Yes","Ano") : words("No","Ne")]);
+    } else if (info.versions?.original_plan){
+      data.push([words("Archived plan","Původní plán"),info.versions.original_plan]);
     } else data.push([words("Plan","Plán"),words("No plan supplied","Plán nebyl zadán")]);
     line(target,data);
     readers.forEach((reader,i)=>{
@@ -114,13 +145,32 @@
     language=lang;
     document.documentElement.lang=lang;
     for (const id of ["cs","en"]) el(id).setAttribute("aria-pressed",String(id===lang));
-    set("title",words("Review reader responses","Kontrola odpovědí"));
+    set("title",info.versions ? words("One question, six tables","Stejná otázka, šest tabulek")
+      : words("Review reader responses","Kontrola odpovědí"));
+    if (info.versions){
+      const comparison=info.versions.comparisons[0];
+      el("versionIntro").hidden=false;
+      set("versionIntro",words(
+        "Each question stays fixed while the table changes. A question passes only if the reader gets all six versions right.",
+        "Otázka zůstává stejná, mění se údaje v tabulce. Úspěch znamená správnou odpověď ve všech šesti verzích.")+
+        (comparison ? words(" Readers 1 and 2 both passed "," Oba systémy uspěly u ")+
+          comparison.both+words(" of 96 questions. Neither completed all six versions for "," z 96 otázek. Ani jeden nezvládl všech šest verzí u ")+
+          comparison.neither+words(" questions."," otázek.") : ""));
+      if (info.versions.focus){
+        const example=node("button",words("Inspect an unsupported number","Ukázat nepodložené číslo"));
+        example.addEventListener("click",()=>{
+          selectRequest(info.versions.focus);
+          el("question").focus();
+        });
+        el("versionIntro").append(example);
+      }
+    }
     if (info.exposure_note){
       set("exposure",words(...info.exposure_note));
       el("exposure").hidden=false;
     }
     document.title=el("title").textContent+" · Veritas Table Bench";
-    set("version",info.version+" · "+cases.length+words(" requests"," otázek"));
+    set("version",info.version+" · "+cases.length+words(" requests"," zadání"));
     set("metaLabel",words("Readers, data and SHA-256 checksums","Systémy, data a kontrolní součty SHA-256"));
     set("findLabel",words("Find a question","Najít otázku"));
     el("find").placeholder=words("Request ID, case or text","ID zadání, případ nebo text");
@@ -130,6 +180,10 @@
       ["unsupported",words("Unsupported numbers","Nepodložená čísla")],
       ["invalid",words("Unusable replies","Nepoužitelné odpovědi")],
       ["abstain",words("Abstentions","Bez rozhodnutí")]];
+    if (info.versions) modes.push(
+      ["six-pass",words("All six tables correct","Všech šest tabulek správně")],
+      ["six-mixed",words("Some tables correct","Jen část tabulek správně")],
+      ["six-fail",words("No table correct","Žádná tabulka správně")]);
     if (readers.length>1) modes.push(["new-unsupported",words("New unsupported vs 1","Nově nepodložené oproti 1")],
       ["resolved-unsupported",words("No longer unsupported vs 1","Už nepodložené číslo nevrací")],
       ["regressed",words("Lost passes vs 1","Zhoršení oproti 1")],["fixed",words("Fixed vs 1","Opravené oproti 1")]);
@@ -175,14 +229,58 @@
     el("compare").append(block);
   }
 
+  function versions(entry){
+    const design=designs.get(entry.request);
+    el("versions").hidden=!design;
+    if (!design) return;
+    const {ids,group}=design;
+    const position=ids.indexOf(entry.request);
+    const labels=[words("First value","První hodnota"),words("New value","Nová hodnota"),
+      words("Conflict","Rozpor"),words("Conflict after edit","Rozpor po změně"),
+      words("Missing code","Chybí kód"),words("Missing name","Chybí název")];
+    const bar=el("versionButtons");
+    bar.replaceChildren();
+    set("versionLabel",words("Table family ","Skupina tabulek ")+group.family+
+      " · "+words("Choose a version","Vyber verzi"));
+    set("translation",entry.language==="en" ? words("Czech question","Česká otázka")
+      : words("English question","Anglická otázka"));
+    for (const [i,uid] of ids.entries()){
+      const correct=entries.get(uid).replies.filter(r=>r.passed).length;
+      const button=node("button");
+      button.append(node("span",labels[i]),node("small",fraction(correct,readers.length)+words(" correct"," správně")));
+      button.setAttribute("aria-pressed",String(i===position));
+      button.addEventListener("click",()=>{
+        selectRequest(uid);
+        bar.children[i].focus();
+      });
+      bar.append(button);
+    }
+    set("versionNote",position ? words(
+      "Highlighted cells show their previous content in the first table. Counts show how many readers passed.",
+      "U zvýrazněných buněk je uveden i původní obsah z první tabulky. Počty ukazují, kolik systémů odpovědělo správně.")
+      : words("Use this table as the reference for cell changes. Counts show how many readers passed.",
+        "S touto tabulkou porovnáváme změny buněk. Počty ukazují, kolik systémů odpovědělo správně."));
+  }
+
+  function selectRequest(uid){
+    const chosen=entries.get(uid);
+    if (!matches.includes(chosen)) reset();
+    offset=matches.indexOf(chosen);
+    draw();
+  }
+
   function source(entry){
-    set("rowsLabel",words("Relevant rows","Související řádky")+" · "+entry.rows.length+" / "+entry.row_count);
+    const design=designs.get(entry.request);
+    const original=design ? entries.get(design.ids[0]).rows : null;
+    const title=design ? words("Source table","Zdrojová tabulka") : words("Relevant rows","Související řádky");
+    set("rowsLabel",title+" · "+entry.rows.length+" / "+entry.row_count);
     const absent=words("absent","chybí");
     el("targets").replaceChildren(node("span",words("Requested code","Požadovaný kód")+" · "+
         entry.requested.id+" → "+(entry.by_id||absent)),
       node("span",words("Requested name","Požadovaný název")+" · "+entry.requested.label+" → "+(entry.by_label||absent)));
     const labels=[words("Code","Kód"),words("Name","Název"),words("Value","Hodnota"),words("Evidence","Doklady")];
     const table=node("table"),head=node("thead"),tr=node("tr"),body=node("tbody");
+    if (design) table.className="variation";
     table.setAttribute("aria-labelledby","rowsLabel");
     for (const title of labels){
       const th=node("th",title);
@@ -190,14 +288,23 @@
       tr.append(th);
     }
     head.append(tr);
-    for (const row of entry.rows){
+    for (const [index,row] of entry.rows.entries()){
       const item=node("tr"),notes=[];
+      const isMatch=[entry.by_id,entry.by_label].includes(row.id);
       if (entry.expected.citations.includes(row.id)) notes.push(words("Required","Povinný"));
       const used=entry.replies.filter(r=>r.answer?.citations.includes(row.id)).map(r=>r.run);
       if (used.length) notes.push(words("Cited by ","Cituje ")+used.join(", "));
-      if (!notes.length) notes.push(words("Selector match","Shoda části dotazu"));
+      if (design && (used.length||isMatch)) item.className=used.length&&!entry.expected.citations.includes(row.id)
+        ? "wrong-row" : "match";
+      if (!notes.length) notes.push(isMatch ? words("Selector match","Shoda části dotazu") : "—");
+      const previous=original?.[index];
+      const prior=previous ? [previous.id,previous.label,previous.value+" "+previous.unit] : [];
       [row.id,row.label,row.value+" "+row.unit,notes.join(" · ")].forEach((value,i)=>{
         const cell=node("td",value);
+        if (i<prior.length && prior[i]!==value){
+          cell.className="changed";
+          cell.append(node("small",words("Was ","Dříve ")+prior[i]));
+        }
         cell.setAttribute("data-label",labels[i]);
         item.append(cell);
       });
@@ -218,6 +325,7 @@
     set("ids",entry.suite+" / "+entry.document+" · "+entry.language.toUpperCase()+" · "+entry.case+" · "+entry.request);
     set("question",entry.question);
     el("question").lang=entry.language;
+    versions(entry);
     const siblings=groups.get(entry.request)||[],bar=el("wordings");
     bar.replaceChildren();
     if (siblings.length) bar.append(node("span",words("Wordings","Znění")));
@@ -226,10 +334,7 @@
       btn.setAttribute("aria-pressed",String(id===entry.request));
       btn.setAttribute("aria-label",words("Wording ","Znění ")+(i+1)+" · "+entries.get(id).case);
       btn.addEventListener("click",()=>{
-        const selected=entries.get(id);
-        if (!matches.includes(selected)) reset();
-        offset=matches.indexOf(selected);
-        draw();
+        selectRequest(id);
         bar.children[i+1].focus();
       });
       bar.append(btn);
@@ -263,6 +368,11 @@
         if (reader!=="all" && reader!==String(reply.run)) return false;
         if (relative && reply.run===1) return false;
         switch(mode){
+          case "six-pass": case "six-mixed": case "six-fail": {
+            const peers=designs.get(row.request).ids;
+            const n=peers.filter(uid=>entries.get(uid).replies[reply.run-1].passed).length;
+            return mode==="six-pass" ? n===6 : mode==="six-fail" ? n===0 : n>0 && n<6;
+          }
           case "failed": return !reply.passed;
           case "unsupported": return reply.unsupported_number;
           case "invalid": return Boolean(reply.failure);
@@ -283,6 +393,10 @@
   bind("prev","click",()=>{if (offset>0){offset--;draw();}});
   bind("next","click",()=>{if (offset+1<matches.length){offset++;draw();}});
   bind("clear","click",()=>{reset();update();});
+  bind("translation","click",()=>{
+    const twin=translations.get(matches[offset]?.request);
+    if (twin) selectRequest(twin);
+  });
   for (const id of ["reader","mode","lang"]) bind(id,"change",update);
   bind("find","input",update);
   for (const id of ["cs","en"]) bind(id,"click",()=>{
@@ -294,6 +408,7 @@
   localize(/^(cs|sk)\b/i.test(navigator.language)?"cs":"en");
   reset();
   offset=Math.max(0,cases.findIndex(row=>row.replies.some(r=>!r.passed)));
+  if (info.versions?.focus && entries.has(info.versions.focus)) offset=order.get(info.versions.focus);
   draw();
   el("languages").hidden=false;
   el("app").hidden=false;

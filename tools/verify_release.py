@@ -187,9 +187,17 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
             pages.add("STUDY.html")
         if version not in NO_PORTABLE_PAGE:
             pages.add("Veritas.html")
+        if "Tables-576" in task_names(version):
+            pages.add("TABLES.html")
         require(all(source.get(page) for page in pages), f"missing offline page for {version}")
         require("html" not in data or data["html"] == source.get("Veritas.html"), "standalone page and ZIP differ")
         check_packets(version, source.get("Veritas.html"), source)
+        if "TABLES.html" in pages:
+            links = Downloads()
+            links.feed(source["TABLES.html"].decode("utf-8"))
+            links.close()
+            require(links.packets == {"Tables-576.zip": source["reader-tasks/Tables-576.zip"]},
+                    "Tables-576 page has a different reader task")
     elif "html" in data:
         check_packets(version, data["html"], None)
     if "wheel" in data:

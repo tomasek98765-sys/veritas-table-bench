@@ -120,6 +120,25 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(used, set(runs[0]))
         self.assertEqual(used, set(runs[1]))
 
+    def test_standalone_table_comparison_offers_only_the_reader_zip(self):
+        page = (self.package / "TABLES.html").read_text(encoding="utf-8")
+        inspector = Scripts(page)
+        self.assertEqual(len(inspector.scripts), 2)
+        self.assertTrue(all("src" not in attrs for _, attrs in inspector.tags))
+        task, = [attrs for _, attrs in inspector.tags if "href" in attrs]
+        self.assertEqual(task["download"], "Tables-576.zip")
+        raw = base64.b64decode(task["href"].split(",", 1)[1], validate=True)
+        self.assertEqual(raw, (self.package / "reader-tasks/Tables-576.zip").read_bytes())
+        self.assertIn("24/96 all six tables", page)
+        self.assertIn("Historické opakování Tables-576", page)
+        self.assertIn("script-src 'sha256-" + base64.b64encode(
+            hashlib.sha256(inspector.scripts[1].encode()).digest()).decode() + "'", page)
+        data = json.loads(inspector.scripts[0])
+        self.assertEqual(data["info"]["requests_sha256"], TABLES_PACKET)
+        self.assertEqual(len(data["info"]["versions"]["groups"]), 96)
+        self.assertEqual(len(data["cases"]), 576)
+        self.assertTrue(all(len(c["rows"]) == 8 for c in data["cases"]))
+
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'
         minimal = {"runs": [{"name": "reader"}]}

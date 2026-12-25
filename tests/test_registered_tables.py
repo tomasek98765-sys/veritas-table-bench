@@ -63,6 +63,7 @@ class RegisteredTableTests(unittest.TestCase):
             self.assertEqual(digest((self.out / name).read_bytes()), fingerprint)
         self.assertEqual(receipt["flags"], ["matching_archived_or_example_output"])
         self.assertTrue(receipt["requires_human_review"])
+        self.assertNotIn(b"href=", (self.out / "review.html").read_bytes())
 
     def test_no_new_unseen_contribution_or_wrong_task(self):
         with self.assertRaisesRegex(ValueError, "public"):

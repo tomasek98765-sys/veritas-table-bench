@@ -43,7 +43,7 @@ def build(folder: Path, *, include_files: bool = False) -> None:
             depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
             public=reader_download(public, tasks / "Public-500.zip", 500),
             wordings=reader_download(wordings / "draw/packet", tasks / "Wordings-5184.zip", 5184),
-            tables=reader_download(tables / "draw/packet", tasks / "Tables-576.zip", 576),
+            tables=(tables / "Tables-576.zip").read_bytes(),
             license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
         )
         reports = [
@@ -53,7 +53,9 @@ def build(folder: Path, *, include_files: bool = False) -> None:
         ]
         (output / "Veritas.html").write_bytes(render(*reports, materials=materials).encode("utf-8"))
         if include_files:
+            shutil.copyfile(tables / "Tables-576.zip", tasks / "Tables-576.zip")
             shutil.copytree(tasks, output / "reader-tasks")
+            shutil.copyfile(tables / "review.html", output / "TABLES.html")
             shutil.copyfile(study / "STUDY.html", output / "STUDY.html")
             shutil.copyfile(languages / "CS-EN.html", output / "CS-EN.html")
 

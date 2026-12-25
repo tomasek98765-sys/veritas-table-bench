@@ -12,6 +12,7 @@ from veritas.protocol import digest, encoded
 from veritas.study_review import write_review
 from veritas.submission import Submission
 from . import audit_tables, study_run, table_evidence, table_results
+from .package_release import reader_download
 from .registered_tables import ARCHIVE, OUTPUTS, PLAN, prepare
 from .reproduce_study import _require, _verify_reader
 
@@ -81,7 +82,8 @@ def reproduce(out: Path, *, rerun: bool = False) -> dict:
         # registering a new run on public data.
         report["original_plan_sha256"] = standard["original_plan_sha256"] = PLAN
         table_results.write(folder, report, standard, cases)
-        write_review(folder, study, runs, standard, cases, None, None)
+        task = reader_download(packet, folder / "Tables-576.zip", 576)
+        write_review(folder, study, runs, standard, cases, None, None, table_versions=report, table_task=task)
         if rerun:
             study_run.run(packet, folder / "rerun", exposure="public")
             for name in study_run.READERS:

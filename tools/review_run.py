@@ -119,7 +119,7 @@ def review(task: str, submission: Path, out: Path, *, html: bool = False) -> dic
         if html:
             from veritas.study_review import write_review
 
-            write_review(folder, study, [run], report, cases, index, analysis)
+            write_review(folder, study, [run], report, cases, index, analysis, table_versions=tables)
             files.append("review.html")
         receipt["files"] = {name: digest((folder / name).read_bytes()) for name in files}
         (folder / "review.json").write_bytes(encoded(receipt) + b"\n")

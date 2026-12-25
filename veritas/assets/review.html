@@ -29,14 +29,18 @@
     <h1>Study results · <span lang="cs">Výsledky měření</span></h1>
     STATIC_SUMMARY
     <p>Open this trusted file in a browser with JavaScript enabled to inspect the questions.</p>
+    <p>Keep the HTML with the evaluator. A reader should only receive the task packet.</p>
     <p lang="cs">Otázky zobrazíš otevřením důvěryhodné kopie v prohlížeči s povoleným JavaScriptem.</p>
+    <p lang="cs">Soubor HTML ponech hodnotiteli. Čtečka má dostat jen zadání.</p>
   </section>
   <div id="app" hidden>
     <div class="line">
       <h1 id="title"></h1>
       <span id="version" class="mono"></span>
+      <!--TABLE_DOWNLOAD-->
     </div>
     <p id="exposure" hidden></p>
+    <p id="versionIntro" hidden></p>
     <section id="totals" class="cards" aria-labelledby="title"></section>
     <details id="meta">
       <summary id="metaLabel"></summary>
@@ -59,8 +63,16 @@
     <section id="case" aria-labelledby="question" hidden>
       <div class="question">
         <div id="ids" class="mono"></div>
-        <h2 id="question"></h2>
+        <h2 id="question" tabindex="-1"></h2>
         <div id="wordings"></div>
+        <section id="versions" hidden aria-labelledby="versionLabel">
+          <div class="line">
+            <h3 id="versionLabel"></h3>
+            <button id="translation"></button>
+          </div>
+          <div id="versionButtons" role="group" aria-labelledby="versionLabel"></div>
+          <p id="versionNote" class="fine"></p>
+        </section>
       </div>
       <div id="compare" class="cards"></div>
       <h3 id="rowsLabel"></h3>

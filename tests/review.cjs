@@ -107,6 +107,94 @@ for (const language of ["en","cs"]){
     e("clear").click();
   }
 }
+if (info.versions){
+  const index=new Map(cases.map(c=>[c.request,c]));
+  const keys=["value","updated","split","split_updated","no_id","no_label"];
+  const parts=info.versions.groups;
+  assert.equal(parts.length,96);
+  if(info.versions.focus) assert.equal(boot("cs").element("ids").textContent.split(" · ").at(-1),info.versions.focus);
+  let visited=0;
+  for(const uiLang of ["en","cs"]){
+    const keptMode=e("mode").value,keptReader=e("reader").value;
+    e(uiLang).click();
+    assert.equal(e("mode").value,keptMode);
+    assert.equal(e("reader").value,keptReader);
+    e("clear").click();
+    if (info.versions.focus){
+      choose("find","__no_matches__");
+      e("versionIntro").children[0].click();
+      assert.equal(current(),info.versions.focus);
+      assert.equal(e("question").focused,true);
+    }
+    for(const group of parts){
+      const ids=keys.map(key=>group.requests[key]);
+      choose("find",ids[0]);
+      assert.equal(visible(),1,JSON.stringify([uiLang,group.family,e("reader").value,e("mode").value,current(),ids[0]]));
+      const base=index.get(ids[0]);
+      for(const [i,uid] of ids.entries()){
+        const entry=index.get(uid);
+        const controls=e("versionButtons");
+        assert.equal(controls.children.length,6);
+        const button=controls.children[i];
+        assert(button.textContent.includes(entry.replies.filter(r=>r.passed).length+" / "+info.readers.length));
+        button.click();
+        assert.equal(controls.children[i].attrs["aria-pressed"],"true");
+        assert.equal(controls.children[i].focused,true);
+        assert.equal(entry.question,base.question);
+        inspect(entry);
+        const table=e("rows").children[0];
+        assert.equal(table.className,"variation");
+        const rows=table.children[1].children;
+        assert.equal(rows.length,8);
+        for(const [k,row] of entry.rows.entries()){
+          const old=base.rows[k];
+          for(const [j,key] of ["id","label","value"].entries()){
+            const td=rows[k].children[j];
+            const changed=old[key]!==row[key];
+            assert.equal(td.className==="changed",changed);
+            if(changed) assert(td.children[0].textContent.includes(old[key]));
+          }
+          if(!entry.expected.citations.includes(row.id) && entry.replies.some(r=>r.answer?.citations.includes(row.id))){
+            assert.equal(rows[k].className,"wrong-row");
+          }
+        }
+        e("translation").click();
+        const twin=index.get(current());
+        assert.notEqual(twin.language,entry.language);
+        for (const key of ["document","requested","expected","rows"]) assert.deepEqual(twin[key],entry[key]);
+        assert.equal(e("versionButtons").children[i].attrs["aria-pressed"],"true");
+        e("translation").click();
+        assert.equal(current(),uid);
+        visited++;
+      }
+    }
+    for (const [i,counts] of info.versions.scores.entries()){
+      const scale=e("totals").children[i].children.find(x=>x.tag==="progress");
+      assert.equal(Number(scale.attrs.value),counts.all_six);
+      assert.equal(Number(scale.attrs.max),counts.groups);
+      e("clear").click();
+      choose("reader",String(i+1));
+      let total=0;
+      for (const [key,test] of [["six-pass",n=>n===6],["six-mixed",n=>n>0 && n<6],["six-fail",n=>n===0]]){
+        choose("mode",key);
+        const matching=parts.filter(group=>test(Object.values(group.requests).filter(
+          id=>index.get(id).replies[i].passed).length));
+        if(key==="six-pass") assert.equal(matching.length,counts.all_six);
+        assert.equal(visible(),matching.length*6);
+        const expected=new Set(matching.flatMap(g=>Object.values(g.requests)));
+        for(let j=0;j<visible();j++){
+          if(j)e("next").click();
+          assert(expected.delete(current()));
+        }
+        assert.equal(expected.size,0);
+        total+=visible();
+      }
+      assert.equal(total,cases.length);
+    }
+  }
+  e("clear").click();
+  console.log(visited,"table switches and translation round trips verified, including changed cells and group filters.");
+}
 if (info.sets.length){
   const ids=info.sets[0];
   choose("find",ids[0]);
