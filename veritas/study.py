@@ -31,6 +31,11 @@ def add_parser(commands) -> None:
             cmd.add_argument("--suite", default="all", help="default all 500 public cases, or one suite")
             cmd.add_argument("--disjoint-from", metavar="SUITE", action="append", default=[],
                              help="reject question or selector reuse from a development set, repeatable")
+            cmd.add_argument("--require-wordings", type=int, metavar="N",
+                             help="require exactly N phrasings of each annotated query per language (N >= 2)")
+        if name == "score":
+            cmd.add_argument("--wordings", action="store_true",
+                             help="report same-language changes across repeated queries")
         if name != "prepare":
             cmd.add_argument("--packet", type=Path, required=name != "score",
                              help="directory created with study prepare")
@@ -120,6 +125,12 @@ def execute(args: argparse.Namespace) -> int:
 
     target = suites(args.suite)
     study = Study.create(target)
+    grouping = None
+    if args.require_wordings is not None or getattr(args, "wordings", False):
+        from . import wordings
+
+        grouping = wordings.group_requests(study, args.require_wordings)
+        print(f"Wordings: {len(grouping['groups'])} repeated queries, {grouping['singletons']} singletons.")
     checked = []
     for name in args.disjoint_from:
         development = suites(name)
@@ -149,6 +160,8 @@ def execute(args: argparse.Namespace) -> int:
         report["checked_development_sha256"] = checked
         with _new_output(args.out) as folder:
             write_report(folder, report, cases)
+            if grouping is not None:
+                wordings.write(folder, wordings.analyze(study, runs, cases, grouping))
         invalid = 0
         for run in report["runs"]:
             c = run["counts"]
