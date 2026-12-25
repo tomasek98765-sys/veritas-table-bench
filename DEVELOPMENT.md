@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc3
+
+On Linux, CPython 3.12.14 passed all 357 tests including the 350 from rc2. Without site packages CPython 3.12.14 and 3.13.5 each passed 332 and skipped 25 optional tests. Both versions produced identical portable pages and identical files for the planned six-wording comparison with **--html**. We recovered all 12 prediction files and all scores from the four rc2 starter reports. Both classifier replays, the portable page build and 34 targeted tests passed in a clean Python source archive.
+
+For the [bilingual review](docs/explain.md#review-in-a-browser), a separate CSV and JSON check matched every question, cited row, requested selector, decision and reply for all 5,184 requests. In a simulated DOM we checked 10,368 views of the comparison, another 10,368 of a single contribution and 1,000 views of the public development rules. Every request ID in all four change filters matched **changes.json**. To repeat the controls check on trusted, locally generated output, add **--html** to the [CI example](docs/study-checks.md#reproduce-a-failing-ci-check) and run **node tests/review.cjs path/to/changes.json < path/to/review.html** in a shell that supports input redirection.
+
+Node.js 24 also exercised 6,936 combined, 3,000 starter and 8,328 extended views. These tests check the data and interactions. Browser layout, download clicks and mobile file handling need separate verification.
+
 ## 0.3.0rc2
 
 On Linux, CPython 3.12.14 passed all 350 tests, including all 344 from rc1. With site packages disabled, CPython 3.12.14 and 3.13.5 each passed 325 and skipped 25 optional tests. The two portable pages matched byte for byte. Node.js 24 exercised 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Browser layout, download clicks and mobile file handling still need a separate check. Restoring all four rc1 starter reports preserved the 12 prediction files and every score.
