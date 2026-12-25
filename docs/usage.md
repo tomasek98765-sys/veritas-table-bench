@@ -113,6 +113,35 @@ Choose a unique run name and select one or more JSONL files with up to 16 MiB of
 
 Files stay in memory. Refreshing clears imported results. Use **Save selected run’s answers** to write the predictions in suite order. For an auditable release or CI, score these predictions with the Python evaluator and declare the track and source actually shown to the reader. A matching set of IDs alone cannot prove which materials the reader saw.
 
+### Test through chat
+
+Use **Test your answers → Test through chat** for a text or structured CSV suite. Choose the instruction language and a batch size. A larger table can force smaller groups. Each prompt ends in a JSON object with the assigned document ID, all its rows and the public questions for that group. The structured track also includes each query. Choosing English instructions leaves Czech questions unchanged.
+
+Review the rows before sending anything. Keep the HTML, report JSON and reference files private. Use a fresh conversation per batch. Copy just the prompt or save its TXT file. Return the reader's JSONL in the answer box. One Markdown code block is accepted when pasting. Each answer must have exactly the five [prediction fields](scoring.md). The page checks the entire submission before accepting any of it. It rejects duplicate or out-of-batch IDs. It shows only missing questions next and reveals scores after completion.
+
+**Undo last step** removes the most recent accepted paste or group of files. Closing the dialog preserves work in that page. Reloading the page clears it. Use **Download accepted answers as JSONL** to save progress before leaving, then choose the same suite and load that file to continue. The private report JSON contains completed runs only. Keep the total below 16 MiB of UTF-8 JSONL in the browser. Use Python for larger files.
+
+Run this example with the bundled offline lookup rule to rehearse the workflow without using a model.
+
+~~~sh
+python -m veritas export --prompts en --out runs/chat
+python -m veritas check --packet runs/chat --prompts en --batch-size 8 --prompt-bytes 24576
+python -m veritas demo --out runs/rules
+python -m veritas collect --packet runs/chat --input runs/rules/predictions-2.jsonl --out runs/collected
+python -m veritas progress --packet runs/chat --answers runs/collected
+python -m veritas score --track text --run "reader=runs/collected" --out runs/chat-score
+~~~
+
+For an actual run, send one file at a time from **runs/chat/prompts/** and substitute your own saved replies for the demonstration file. Use **--prompts cs** for Czech. The default 120 questions produce 15 prompts. Both the browser and CLI group by document ID in ascending order, preserving question order within each document. The default caps are eight questions and 24,576 bytes per prompt, including all instructions, JSON and the final LF. Bytes do not measure model tokens. If even one question and the full table exceed the cap, increase **--prompt-bytes**. No rows are truncated. PDF tasks require the original PDF export.
+
+The original packet includes **prompts.json**, numbered prompts and matching numbered question batches. Use **check --packet** against the trusted suite before sharing. Add **--prompts**, **--batch-size** and **--prompt-bytes** to require specific settings. For the structured track, set **--track structured** on export, check and score.
+
+**collect** also works with ordinary batched packets. Repeat **--input** for multiple UTF-8 files. Each can contain plain JSONL or one complete code block. Set **--answers** to preserve an earlier answer directory and choose a fresh **--out**. The command matches IDs to the original batch files and orders the replies, even if they arrived out of order. It cannot verify the origin of a prediction. Never combine different suites or readers just because their IDs match.
+
+- Exit 0 means every ID has a reply. This step checks format and coverage only.
+- Exit 1 writes the valid partial answers. Continue with new files or [retry missing questions](#resume-an-interrupted-run). A retry also regenerates the prompt files.
+- Exit 2 reports invalid input, including a duplicate ID within or across submissions. No new answer directory is published.
+
 ### Evaluate an external system
 
 ~~~sh

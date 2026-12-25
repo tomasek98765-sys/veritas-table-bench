@@ -81,6 +81,10 @@ jobs:
           env/bin/veritas-table-bench check --suite reference
           env/bin/veritas-table-bench check --suite challenge
           env/bin/veritas-table-bench demo --batch-size 25 --out rules
+          env/bin/veritas-table-bench export --prompts cs --out chat
+          env/bin/veritas-table-bench check --packet chat --prompts cs --prompt-bytes 24576
+          env/bin/veritas-table-bench collect --packet chat --input rules/predictions-2.jsonl --out answers
+          env/bin/veritas-table-bench progress --packet chat --answers answers
           env/bin/veritas-table-bench export --batch-size 25 --out packet
           env/bin/veritas-table-bench progress --packet packet --answers rules/predictions-1 --json
           env/bin/veritas-table-bench score --track text --run reader=rules/predictions-1 --out scored

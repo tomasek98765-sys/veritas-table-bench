@@ -36,6 +36,14 @@ For your own data, select one or more files, set the format and choose four colu
 
 **Without installing Python**, open START.html, switch to EN and choose **Test your answers**. Download the task ZIP for the selected suite. Give only that packet to your reader. Select the returned JSONL files together, name the run and choose **Score answers**. To try the workflow using a known result, save the selected run’s answers and import them under a new name. The page processes files locally and forgets added runs on reload. Keep the original JSONL files.
 
+### Test through chat
+
+In the English interface, open **Test your answers → Test through chat**. Start with the short corrections suite. Review the full table, then copy only the prompt into a fresh chat. The HTML and saved reports contain solutions. Only send data you may share. Veritas makes no model calls.
+
+Paste the JSONL reply and choose **Accept answers**. The next prompt omits accepted IDs, even if the reply was partial. Undo the last submission if needed. Save accepted answers as JSONL before reloading the page. Return to the same suite to resume. Score the run after the final batch.
+
+For matching text files use **python -m veritas export --prompts en --out runs/chat**. See [prompt sizes, verification and collecting replies](docs/usage.md#test-through-chat).
+
 ### Save your work and reopen it
 
 Use **Save and open → Save full suite as JSON**. Keep this readable file private. It contains every completed run in the current suite, the source tables, questions and answer key. Choose **Verify and open** to resume at the selected case with the previous baseline and candidate. You can also open a Python report.json. The page checks the evidence and recomputes scores first.

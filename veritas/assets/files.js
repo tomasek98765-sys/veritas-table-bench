@@ -4,7 +4,7 @@
     cs:{
       labels:{
         filesTitle:"Uložit a otevřít sadu",saveFile:"Uložit celou sadu v JSON",
-        privateNotice:"Soubor obsahuje tabulky, řešení a všechny odpovědi v čitelné podobě. Uchovej ho pro sebe. Zadání pro asistenta stáhneš přes Vlastní odpovědi.",
+        privateNotice:"Soubor obsahuje tabulky, řešení a odpovědi z dokončených běhů v čitelné podobě. Uchovej ho pro sebe. Rozpracovaný test přes chat ulož zvlášť ve Vlastních odpovědích.",
         loadTitle:"Otevřít uložené výsledky",fileLabel:"Soubor s výsledky",
         loadNote:"Vyber celý report.json z Pythonu nebo uloženou sadu do 32 MiB. Po kontrole otázek a přepočtu odpovědí se otevře nová sada.",
         loadFile:"Ověřit a otevřít",filesCancel:"Zrušit"
@@ -27,7 +27,7 @@
     en:{
       labels:{
         filesTitle:"Save and open a suite",saveFile:"Save full suite as JSON",
-        privateNotice:"This readable file contains the tables, key and all predictions. Keep it private. Get the reader task from Test your answers.",
+        privateNotice:"This readable file contains the tables, key and completed runs. Keep it private. Save unfinished chat replies separately in Test your answers.",
         loadTitle:"Open saved results",fileLabel:"Results file",
         loadNote:"Select a full report.json from Python or a saved suite up to 32 MiB. A new suite opens after verification and rescoring.",
         loadFile:"Verify and open",filesCancel:"Cancel"

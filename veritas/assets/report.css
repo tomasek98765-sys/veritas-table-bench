@@ -112,6 +112,30 @@ dialog input::file-selector-button{border:0;border-radius:5px;padding:7px;backgr
 #csvPreview td,#csvPreview th{padding:5px;overflow-wrap:anywhere;width:auto}
 #csvPreview th:nth-child(2){width:34%}
 #buildCount{font-weight:600;font-size:14px;color:var(--teal)}
+#chat{width:min(94vw,730px);max-width:94vw;max-height:92vh;overflow:auto}
+#chatOpen{background:var(--mint);color:var(--teal)}
+#chat .subtle{font-size:13px;margin-top:8px}
+.chat-progress{display:flex;gap:8px 18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+#chatCount{font-weight:600;font-size:14px}
+#chatProgress{flex:1;min-width:80px;max-width:100%;height:9px}
+#chatSettings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#chat select{width:100%;height:36px;margin-top:4px}
+#chat label:not(#chatCount){display:block;font-weight:600;font-size:13px;margin-top:12px}
+.chat-caption{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin:8px 0}
+.chat-caption .tools{flex-wrap:wrap;gap:6px 12px}
+#chatCopy{color:var(--teal)}
+#chat textarea,#chat input{display:block;width:100%;font:13px/1.5 var(--mono);border:1px solid #9db1b5;border-radius:8px;resize:vertical;padding:9px 10px;margin:5px 0 0;outline-offset:1px}
+#chat input:focus-visible{outline:2px solid var(--teal)!important}
+#chatPrompt{background:var(--paper);color:#25434a;min-height:84px}
+#chatAnswer{min-height:76px;color:var(--ink)}
+#chatError,#chatPlanError{background:var(--sand);color:var(--amber);padding:10px;border-radius:8px;font-size:14px;margin-top:12px}
+#chatMessage{font-size:14px;color:var(--teal);margin-top:9px}
+#chatAccept,#chatGrade{background:var(--teal);color:white;padding-inline:14px}
+#chatAccept:not(:disabled):hover,#chatGrade:not(:disabled):hover{background:#005b52}
+#chatAccept:focus-visible,#chatGrade:focus-visible{outline:2px solid white;outline-offset:-4px}
+#chatTransfer{padding-top:12px;margin-top:16px;border-top:1px solid var(--line);font-size:14px}
+#chatTransfer summary{font-weight:600;cursor:pointer}
+#chatSave{margin-top:7px}
 .reader-buttons{margin-top:16px;display:flex;gap:9px;flex-wrap:wrap}
 .reader-buttons button{font-size:14px;min-height:40px}
 #switch button:focus-visible{outline-offset:2px}
@@ -249,7 +273,11 @@ dialog p{margin-top:13px}
   #switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px;width:100%}
   .import-actions{width:100%}
   .import-actions button{flex:1 1 124px;padding:7px}
-  #reader,#builder,#files{padding:17px}
+  #reader,#builder,#files,#chat{padding:17px}
+  #chatSettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #chatSettings>div:last-child{grid-column:span 2}
+  #chat .chat-caption{margin-top:0}
+  #chat input,#chat textarea{font-size:14px}
   .import-actions button:last-child{flex-basis:100%}
   #builder .build-options,#builder #csvMapping .build-options{grid-template-columns:repeat(2,minmax(0,1fr))}
   #builder .build-options>div:last-child:nth-child(odd){grid-column:span 2}

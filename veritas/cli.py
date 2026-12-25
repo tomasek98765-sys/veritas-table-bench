@@ -57,6 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     check_progress.add_argument("--json", action="store_true", help="print counts and all missing IDs as JSON")
     for action, description in (
         ("read", "run an offline lookup rule on a batched reader packet"),
+        ("collect", "assign saved chat replies to their original response batches"),
         ("retry", "make a packet containing only unanswered questions"),
         ("merge", "combine partial replies and a retry in original batch order"),
     ):
@@ -67,6 +68,10 @@ def _parser() -> argparse.ArgumentParser:
             cmd.add_argument("--method", choices=("id", "both"), default="both",
                              help="use only the ID or both the ID and label (default)")
             cmd.add_argument("--limit", type=int, help="stop after N replies to simulate interruption")
+        elif action == "collect":
+            cmd.add_argument("--input", type=Path, action="append", required=True,
+                             help="standalone JSONL or one fenced chat reply, repeat for more files")
+            cmd.add_argument("--answers", type=Path, help="existing partial response directory to keep")
         else:
             cmd.add_argument("--answers", type=Path, required=True, help="original partial replies")
         if action == "merge":
@@ -93,6 +98,8 @@ def _parser() -> argparse.ArgumentParser:
             cmd.add_argument("--packet", type=Path, help="verify an original export against the suite")
             cmd.add_argument("--track", choices=["text", "structured"], help="expected packet track (text by default)")
             cmd.add_argument("--batch-size", type=int, help="require the original export batch size")
+            cmd.add_argument("--prompts", choices=("cs", "en"), help="require prompts in this language")
+            cmd.add_argument("--prompt-bytes", type=int, help="require this prompt byte limit")
         else:
             cmd.add_argument("--out", type=Path, required=True, help="new output directory")
         if name in ("demo", "score", "compare", "restore"):
@@ -113,6 +120,10 @@ def _parser() -> argparse.ArgumentParser:
                              default="external", help="declare the input given to all runs")
             cmd.add_argument("--run", action="append", required=True, metavar="NAME=PATH",
                              help="JSONL file or batch directory, repeat to compare systems")
+        if name == "export":
+            cmd.add_argument("--prompts", choices=("cs", "en"),
+                             help="add one-table chat prompts in this language, 8 questions per batch by default")
+            cmd.add_argument("--prompt-bytes", type=int, help="cap each UTF-8 prompt, default 24576 bytes")
         if name == "compare":
             cmd.add_argument("baseline", type=Path, help="first report.json or its directory")
             cmd.add_argument("candidate", type=Path, help="second report.json or its directory")
@@ -158,7 +169,7 @@ def _progress(args: argparse.Namespace) -> int:
 
 
 def _packet_command(args: argparse.Namespace) -> int:
-    from .packets import Packet, merge, read_packet
+    from .packets import Packet, collect, merge, read_packet
 
     for key in ("packet", "answers", "retry_packet", "retry_answers"):
         source = getattr(args, key, None)
@@ -178,16 +189,33 @@ def _packet_command(args: argparse.Namespace) -> int:
     with _new_output(args.out) as folder:
         if args.command == "read":
             count = read_packet(packet, folder, method=args.method, limit=args.limit)
+        elif args.command == "collect":
+            count = collect(packet, args.input, folder, answers=args.answers)
         else:
             count = merge(packet, args.answers, args.retry_packet, args.retry_answers, folder)
     print(f"{count}/{packet.total} responses at {args.out}. No answers graded.")
     if count < packet.total:
         print(f"{packet.total - count} still missing. Use retry with the original packet "
               "and this response directory.")
-    return int(args.command == "merge" and count < packet.total)
+    return int(args.command in ("collect", "merge") and count < packet.total)
 
 
 def _export(args: argparse.Namespace, suite: Suite) -> None:
+    if args.prompts:
+        from .packets import Packet
+        from .prompts import DEFAULT_BYTES, DEFAULT_SIZE, PromptOptions
+
+        options = PromptOptions(args.prompts, args.batch_size or DEFAULT_SIZE,
+                                DEFAULT_BYTES if args.prompt_bytes is None else args.prompt_bytes)
+        groups = options.partition(suite.inputs(args.track), suite.documents, args.track)
+        paths = {doc: suite.root / "documents" / f"{doc}.csv" for doc in suite.documents}
+        with _new_output(args.out) as folder:
+            Packet(groups, paths, "csv", args.track, options).write(folder)
+        print(f"Exported {len(groups)} {args.prompts} prompts to {args.out / 'prompts'}. "
+              f"At most {options.batch_size} questions and {options.max_bytes} bytes each.")
+        return
+    if args.prompt_bytes is not None:
+        raise ValueError("--prompt-bytes requires --prompts")
     with _new_output(args.out) as folder:
         (folder / "documents").mkdir()
         for slug in suite.documents:
@@ -244,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "progress":
             return _progress(args)
-        if args.command in ("read", "retry", "merge"):
+        if args.command in ("read", "retry", "merge", "collect"):
             return _packet_command(args)
         if args.command == "build":
             with _new_output(args.out) as folder:
@@ -260,12 +288,14 @@ def main(argv: list[str] | None = None) -> int:
             if args.suite == "all":
                 raise ValueError("--packet needs a single suite")
             suite = load_suite(resolve_suite(args.suite), args.source)
-            verify_export(args.packet, suite, args.track or "text", args.batch_size)
+            verify_export(args.packet, suite, args.track or "text", args.batch_size,
+                          prompt_language=args.prompts, prompt_bytes=args.prompt_bytes)
             print(f"Verified packet: {len(suite.questions)} cases, {len(suite.documents)} documents, "
                   f"{args.track or 'text'} track, {args.source.upper()} source.")
             return 0
-        if args.command == "check" and (args.track or args.batch_size is not None):
-            raise ValueError("--track and --batch-size on check require --packet")
+        if args.command == "check" and (args.track or args.batch_size is not None
+                                        or args.prompts or args.prompt_bytes is not None):
+            raise ValueError("--track, --batch-size, --prompts and --prompt-bytes on check require --packet")
         if args.command == "check" and args.suite == "all":
             if args.source != "csv":
                 raise ValueError("use --suite benchmark for the PDF fixtures")
@@ -277,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command in ("export", "demo") and args.batch_size is not None and args.batch_size < 1:
             raise ValueError("--batch-size must be a positive integer")
+        if args.command == "export" and args.prompts and args.source != "csv":
+            raise ValueError("--prompts requires --source csv")
         if args.command == "demo" and args.summary_only and args.batch_size:
             raise ValueError("--summary-only cannot write --batch-size predictions")
         if args.command != "restore":

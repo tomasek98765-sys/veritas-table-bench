@@ -30,21 +30,25 @@ def _not_finite(text):
 
 def read_jsonl(path: Path) -> list[dict]:
     """Expect one UTF-8 object per line. Fail closed on ambiguous JSON."""
-    records = []
     with path.open(encoding="utf-8-sig") as file:
-        for i, line in enumerate(file, 1):
-            try:
-                obj = json.loads(line, object_pairs_hook=_no_duplicates,
-                                 parse_constant=_not_finite)
-                if type(obj) is not dict:
-                    raise ValueError("expected a JSON object")
-                # Reject escaped lone surrogate code points, even in keys.
-                json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
-            except (ValueError, RecursionError) as exc:
-                raise ValueError(f"{path}:{i}: {exc}") from exc
-            records.append(obj)
+        return parse_jsonl(file, str(path))
+
+
+def parse_jsonl(lines: Iterable[str], origin: str) -> list[dict]:
+    records = []
+    for i, line in enumerate(lines, 1):
+        try:
+            obj = json.loads(line, object_pairs_hook=_no_duplicates,
+                             parse_constant=_not_finite)
+            if type(obj) is not dict:
+                raise ValueError("expected a JSON object")
+            # Reject escaped lone surrogate code points, even in keys.
+            json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        except (ValueError, RecursionError) as exc:
+            raise ValueError(f"{origin}:{i}: {exc}") from exc
+        records.append(obj)
     if not records:
-        raise ValueError(f"{path}: empty file")
+        raise ValueError(f"{origin}: empty file")
     return records
 
 

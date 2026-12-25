@@ -33,6 +33,15 @@ Jakmile dostaneš odpovědi, otevři stejné okno, pojmenuj běh a vyber jeden n
 
 Pro rychlou zkoušku použij **Uložit odpovědi vybraného běhu** a vyber stažený soubor. Uvidíš přepočet stejného výsledku.
 
+## Otestuj asistenta přes chat
+
+1. Zvol **Vlastní odpovědi → Test přes chat**. Na první pokus doporučujeme krátkou sadu **Opravené údaje**. Jazyk pokynů můžeš změnit nezávisle na jazyce otázek.
+2. Zkontroluj tabulku a přes **Kopírovat zadání** nebo **Uložit TXT** přenes jen zadání do nového chatu. Obsahuje celou příslušnou tabulku. U soukromých dat nejdřív zvaž, co smíš sdílet. Přehled HTML a uložený přehled JSON obsahují správná řešení.
+3. Vlož odpověď a klikni na **Přijmout odpovědi**. Veritas si pamatuje i část dávky a znovu nabídne jen nezodpovězené otázky. Při chybě můžeš vrátit poslední krok. Každou další dávku začni v novém chatu.
+4. Před obnovením stránky ulož přijaté odpovědi jako JSONL. Pak můžeš ve stejné sadě načíst soubor a pokračovat. Po poslední dávce pojmenuj běh a zvol **Vyhodnotit běh**.
+
+Z příkazové řádky vytvoříš stejná zadání přes **python -m veritas export --prompts cs --out runs/chat**. Základní sada má při výchozím nastavení 15 zadání po osmi otázkách. Příkaz **collect** umí ze souborů s odpověďmi sestavit dávky pro kontrolu a obnovu. Viz [návod a příklady](docs/usage.md#test-through-chat).
+
 ## Ulož si výsledky na později
 
 Zvol **Uložit a otevřít → Uložit celou sadu v JSON**. Soubor obsahuje vybranou sadu, všechny dokončené běhy, zdrojová data i řešení v čitelné podobě. Uchovávej ho soukromě. Pro asistenta je určený ZIP v nabídce **Vlastní odpovědi**.

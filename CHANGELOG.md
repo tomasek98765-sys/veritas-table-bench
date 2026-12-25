@@ -1,5 +1,12 @@
 # Change log
 
+## 0.3.0.dev8 · Development preview
+
+- Prepare Czech or English chat prompts for text and structured CSV tasks. Each prompt includes one full table. Bound both the question count and UTF-8 bytes. Verify all prompt files against the suite with `check --packet`.
+- In the local HTML report, copy or save a prompt, paste a partial reply, undo a submission, save and resume with JSONL files, and score a completed run. No model or account is required to prepare tasks or inspect answers.
+- Use `collect` to sort loose JSONL replies into numbered files and preserve earlier submissions. Regenerate prompts for missing questions with `retry` and check settings on `merge`.
+- Match browser and Python prompt bytes across five suites. Preserve report compatibility through dev7.
+
 ## 0.3.0.dev7 · Development preview
 
 - Save the selected suite and its completed runs as a private JSON file. Reopen it in the browser, verify the evidence, recompute scores and resume at the previous case, run and baseline.

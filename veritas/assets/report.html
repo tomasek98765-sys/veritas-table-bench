@@ -138,6 +138,60 @@ DASHBOARD_CSS</style>
 <div id="scopeData" data-index="SCOPE_INDEX" data-versions="VALID_VERSIONS" hidden></div>
 <div id="textGuide" hidden>GUIDE_TEXT</div>
 <div id="structuredGuide" hidden>GUIDE_STRUCTURED</div>
+<div id="chatInstructions" hidden>CHAT_INSTRUCTIONS</div>
+<dialog id="chat" aria-labelledby="chatTitle">
+  <div class="flex">
+    <h2 id="chatTitle"></h2>
+    <button class="icon border" id="chatClose">✕</button>
+  </div>
+  <p id="chatHelp" class="subtle"></p>
+  <div class="chat-progress">
+    <label for="chatProgress" id="chatCount"></label>
+    <progress id="chatProgress"></progress>
+  </div>
+  <div id="chatSettings">
+    <div><label for="chatLanguage" id="chatLanguageLabel"></label>
+      <select id="chatLanguage"><option value="cs">CS</option><option value="en">EN</option></select>
+    </div>
+    <div><label for="chatSize" id="chatSizeLabel"></label>
+      <select id="chatSize"><option>1</option><option>4</option><option>8</option><option>16</option><option>32</option></select>
+    </div>
+    <div><label for="chatLimit" id="chatLimitLabel"></label>
+      <select id="chatLimit"><option value="24576">24 KiB</option><option value="65536">64 KiB</option><option value="262144">256 KiB</option></select>
+    </div>
+  </div>
+  <div id="chatPlanError" role="alert" hidden></div>
+  <section id="chatBatch" aria-labelledby="chatBatchLabel" hidden>
+    <div class="chat-caption">
+      <label id="chatBatchLabel" for="chatPrompt"></label>
+      <div class="tools">
+        <button id="chatDownload" class="link"></button>
+        <button id="chatCopy" class="icon border"></button>
+      </div>
+    </div>
+    <textarea id="chatPrompt" rows="5" readonly spellcheck="false"></textarea>
+    <label id="chatAnswerLabel" for="chatAnswer"></label>
+    <textarea id="chatAnswer" rows="4" spellcheck="false" autocomplete="off"></textarea>
+  </section>
+  <div id="chatComplete" hidden>
+    <label for="chatName" id="chatNameLabel"></label>
+    <input id="chatName" type="text" maxlength="80" autocomplete="off">
+  </div>
+  <div id="chatError" role="alert" hidden></div>
+  <p id="chatMessage" aria-live="polite"></p>
+  <div class="reader-buttons">
+    <button id="chatAccept" class="icon"></button>
+    <button id="chatGrade" class="icon" hidden></button>
+    <button id="chatUndo" class="icon border"></button>
+  </div>
+  <details id="chatTransfer">
+    <summary id="chatTransferLabel"></summary>
+    <p id="chatTransferNote" class="subtle"></p>
+    <button class="link" id="chatSave"></button>
+    <label id="chatFileLabel" for="chatFile"></label>
+    <input type="file" id="chatFile" accept=".jsonl,.ndjson,.txt" multiple>
+  </details>
+</dialog>
 <dialog id="files" aria-labelledby="filesTitle">
   <div class="flex">
     <h2 id="filesTitle"></h2>
@@ -221,6 +275,7 @@ DASHBOARD_CSS</style>
   <p id="readerScope"></p>
   <p class="subtle" id="readerNotice"></p>
   <div class="reader-buttons">
+    <button class="icon border" id="chatOpen"></button>
     <button id="packetDownload" class="icon border"></button>
     <button id="predictionDownload" class="icon border"></button>
   </div>

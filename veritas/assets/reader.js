@@ -84,6 +84,7 @@ $("openReader").onclick = () => {
   $("readerName").value = name+" "+index;
   $("readerFile").value = "";
   $("packetDownload").hidden = !packetBytes();
+  $("chatOpen").hidden = data.source!=="csv" || !["text","structured"].includes(data.track);
   const scope = label(data,"title") || t.suite+" "+(suites.indexOf(data)+1);
   $("readerScope").textContent = [scope,t.ui.questionsTitle+" "+cases.length,words.track[data.track],
     data.source && data.source.toUpperCase()].filter(Boolean).join(" · ");
@@ -142,15 +143,19 @@ $("readerSubmit").onclick = async () => {
     readerError(error.code,error.line,error.detail,files[error.part]);
     return;
   }
+  addRun(fresh);
+};
+
+function addRun(fresh) {
   runs.push(fresh);
   run = fresh;
   current = cases.find(c=>newUnsafe(run.items[c.id],c)) ||
     cases.find(c=>!run.items[c.id].passed) || cases[0];
   expanded = false;
   rowsStart = 0;
-  $("reader").close();
+  if ($("reader").open) $("reader").close();
   $("showList").setAttribute("aria-expanded",false);
   setup();
   reset();
   $("report").lastChild.focus();
-};
+}

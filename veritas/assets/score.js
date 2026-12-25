@@ -87,8 +87,7 @@ const VeritasScore = (() => {
     return {prediction:actual,passed:!errors.length,errors};
   }
 
-  function score(cases,files,name) {
-    if (!printable(name)) throw new InputError("name");
+  function responses(cases,files) {
     const expected = new Set(cases.map(c=>c.id)), submitted = new Map();
     if (typeof files==="string") files = [files];
     for (const [part,text] of files.entries()) {
@@ -113,7 +112,13 @@ const VeritasScore = (() => {
         throw error;
       }
     }
-    if (submitted.size!==expected.size) {
+    return submitted;
+  }
+
+  function score(cases,files,name) {
+    if (!printable(name)) throw new InputError("name");
+    const submitted = responses(cases,files);
+    if (submitted.size!==cases.length) {
       const missing = cases.filter(c=>!submitted.has(c.id));
       throw new InputError("missing",0,missing.length+" ("+missing.slice(0,3).map(c=>c.id).join(", ")+")");
     }
@@ -174,5 +179,5 @@ const VeritasScore = (() => {
       track:data.track,runs,changes};
   }
   const amountKey = row => JSON.stringify([decimal(row.value),strip(row.unit)]);
-  return Object.freeze({score,printable,aggregate,amountKey});
+  return Object.freeze({score,printable,aggregate,amountKey,responses});
 })();

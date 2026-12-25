@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev8
+
+On Windows, 207 of 209 tests passed on Python 3.12 with the optional readers. The two filesystem tests skipped. Core Python 3.10 and 3.13 passed 185 with 24 skips. All three builds reproduced START.html. The Excel and CSV exercises generated identical HTML. Node.js 22 compared every prompt byte with Python across the four fixed suites and the two-month exercise in both tracks and both instruction languages.
+
+The local browser preview at 320 pixels accepted one fenced response, rejected an overlapping import, accepted 119 more, undid the file import, and retained the first answer after closing and reopening the dialog. Importing the remaining replies again gave the same 120/120 as the offline two-field rule. The saved first TXT and partial JSONL matched Python. These are local workflow checks using deterministic replies. No external model was tested. The clipboard fallback was checked in a simulated DOM.
+
 ## 0.3.0.dev7
 
 On Windows, 197 of 199 tests passed on Python 3.12 with the optional readers. The same two filesystem tests skipped. Core-only Python 3.10 and 3.13 passed 175 with 24 skips. All three builds reproduced START.html. Node.js 22 checked the four historical reports and the generated two-month exercise through a Python → browser → Python round trip, including changed stored scores.

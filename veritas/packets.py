@@ -2,14 +2,26 @@
 
 from __future__ import annotations
 
+import re
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
-import shutil
 
 from .baselines import Lookup
 from .batches import _name, is_link, questions, responses
-from .data import FIELDS, Suite, extract_pdf, read_jsonl, read_table, validate_rows, write_jsonl
+from .data import (
+    FIELDS,
+    Suite,
+    extract_pdf,
+    parse_jsonl,
+    read_jsonl,
+    read_table,
+    validate_rows,
+    write_jsonl,
+)
 from .datasets import packet_guide
+from .prompts import PromptOptions
+from .scoring import validate_prediction
 
 # Both dicts preserve input order. The outer key is a filename, the inner a case ID.
 Groups = dict[str, dict[str, dict]]
@@ -25,17 +37,23 @@ def _inventory(path: Path, expected: set[str]) -> None:
         raise ValueError(f"{path}: packet inventory differs, {problem}")
     for name in sorted(expected):
         entry = path / name
-        is_directory = name in ("batches", "documents")
+        is_directory = name in ("batches", "documents", "prompts")
         if is_link(entry) or not (entry.is_dir() if is_directory else entry.is_file()):
             raise ValueError(f"{entry}: unexpected file type or link")
 
 
-def verify_export(root: Path, suite: Suite, track: str, batch_size: int | None) -> None:
+def verify_export(root: Path, suite: Suite, track: str, batch_size: int | None, *,
+                  prompt_language: str | None = None, prompt_bytes: int | None = None) -> None:
     """Audit the original export against trusted local data before sharing or grading."""
     if batch_size is not None and batch_size < 1:
         raise ValueError("--batch-size must be a positive integer")
     batched = batch_size is not None or (root / "batches").exists()
-    _inventory(root, {"TASK.txt", "documents", "batches" if batched else "questions.jsonl"})
+    entries = {"TASK.txt", "documents", "batches" if batched else "questions.jsonl"}
+    if batched and (root / "prompts.json").exists():
+        entries.update({"prompts", "prompts.json"})
+    elif prompt_language is not None or prompt_bytes is not None:
+        raise ValueError(f"{root}: expected a packet with chat prompts")
+    _inventory(root, entries)
     guide = packet_guide(track, suite.source, batched=batched)
     if (root / "TASK.txt").read_bytes() != guide.encode("utf-8"):
         raise ValueError(f"{root}: TASK.txt does not match the requested track and source")
@@ -51,6 +69,17 @@ def verify_export(root: Path, suite: Suite, track: str, batch_size: int | None) 
             raise ValueError("questions.jsonl: unexpected questions or order")
         return
     packet = Packet.load(root)
+    if packet.options is not None:
+        if batch_size is not None and batch_size != packet.options.batch_size:
+            raise ValueError(f"{root}: prompt batch size differs")
+        if prompt_language is not None and prompt_language != packet.options.language:
+            raise ValueError(f"{root}: prompt instruction language differs")
+        if prompt_bytes is not None and prompt_bytes != packet.options.max_bytes:
+            raise ValueError(f"{root}: prompt byte limit differs")
+        groups = packet.options.partition(expected, suite.documents, track)
+        if packet.groups != groups or any(list(packet.groups[k]) != list(group) for k, group in groups.items()):
+            raise ValueError(f"{root}: prompt questions or order do not match the suite")
+        return
     size = batch_size or len(packet.groups[_name(1)])
     starts = range(0, len(expected), size)
     if len(packet.groups) != len(starts):
@@ -68,6 +97,7 @@ class Packet:
     documents: dict[str, Path]
     source: str
     track: str
+    options: PromptOptions | None = None
 
     @classmethod
     def load(cls, root: Path) -> Packet:
@@ -92,7 +122,29 @@ class Packet:
         if len(sources) != 1:
             raise ValueError(f"{docs}: mixed CSV and PDF documents")
         first = next(iter(groups[_name(1)].values()))
-        return cls(groups, documents, sources.pop(), "structured" if "query" in first else "text")
+        packet = cls(groups, documents, sources.pop(), "structured" if "query" in first else "text")
+        if any((root / p).exists() or is_link(root / p) for p in ("prompts.json", "prompts")):
+            packet._verify_prompts(root)
+        return packet
+
+    def _prompts(self):
+        if self.options is None or self.source != "csv":
+            raise ValueError("chat prompts require a CSV source")
+        tables = {doc: read_table(path) for doc, path in self.documents.items()}
+        return self.options.prompts(self.groups, tables, self.track)
+
+    def _verify_prompts(self, root: Path) -> None:
+        _inventory(root, {"TASK.txt", "batches", "documents", "prompts", "prompts.json"})
+        guide = packet_guide(self.track, self.source, batched=True)
+        if (root / "TASK.txt").read_bytes() != guide.encode("utf-8"):
+            raise ValueError(f"{root}: TASK.txt does not match the packet")
+        _inventory(root / "batches", set(self.groups))
+        _inventory(root / "documents", {p.name for p in self.documents.values()})
+        _inventory(root / "prompts", {n.removesuffix(".jsonl") + ".txt" for n in self.groups})
+        self.options = PromptOptions.load(root / "prompts.json")
+        for name, text in self._prompts():
+            if (root / "prompts" / name).read_bytes() != text:
+                raise ValueError(f"{name}: prompt differs from the packet")
 
     @property
     def total(self) -> int:
@@ -112,7 +164,7 @@ class Packet:
                 for question in pending.values():
                     slug = question["doc"]
                     docs[slug] = self.documents[slug]
-        return Packet(groups, docs, self.source, self.track)
+        return Packet(groups, docs, self.source, self.track, self.options)
 
     def write(self, folder: Path) -> None:
         """Construct a reader packet from an allowlist, never copy the input tree."""
@@ -128,9 +180,16 @@ class Packet:
         batches.mkdir()
         for name, batch in self.groups.items():
             write_jsonl(batches / name, batch.values())
+        if self.options is not None:
+            (folder / "prompts.json").write_bytes(self.options.metadata())
+            (folder / "prompts").mkdir()
+            for name, text in self._prompts():
+                (folder / "prompts" / name).write_bytes(text)
 
     def check_against(self, expected: Packet) -> None:
         """Reject a stale retry, including edited questions with unchanged IDs."""
+        if self.options != expected.options:
+            raise ValueError("packet prompt settings changed")
         if (self.track, self.source) != (expected.track, expected.source):
             raise ValueError("packet track or source changed")
         if self.groups.keys() != expected.groups.keys():
@@ -148,6 +207,31 @@ class Packet:
             rows = [received[uid] for uid in batch if uid in received]
             if rows:
                 write_jsonl(folder / name, rows)
+
+
+def collect(packet: Packet, files: list[Path], folder: Path, *, answers: Path | None = None) -> int:
+    """Bind standalone chat replies to their original batches using only case IDs."""
+    received = {} if answers is None else packet.received(answers)
+    expected = {uid for group in packet.groups.values() for uid in group}
+    for path in files:
+        if is_link(path) or not path.is_file():
+            raise ValueError(f"{path}: expected a regular response file")
+        text = path.read_text(encoding="utf-8-sig").strip()
+        # Permit one complete code block for manually copied chat replies only.
+        fence = re.fullmatch(r"\x60{3}(?:jsonl|ndjson|json)?[ \t]*\n(.+)\n\x60{3}", text,
+                             re.IGNORECASE | re.DOTALL)
+        if fence:
+            text = fence[1]
+        for i, row in enumerate(parse_jsonl(text.split("\n"), str(path)), 1):
+            validate_prediction(row, f"{path}:{i}")
+            uid = row["id"]
+            if uid not in expected:
+                raise ValueError(f"{path}:{i}: case {uid!r} is outside this packet")
+            if uid in received:
+                raise ValueError(f"{path}:{i}: duplicate response for {uid!r}")
+            received[uid] = row
+    packet.write_responses(received, folder)
+    return len(received)
 
 
 def merge(packet: Packet, answers: Path, retry: Path, replies: Path, folder: Path) -> int:

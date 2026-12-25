@@ -25,6 +25,7 @@ class Element {
   getAttribute(n){return this.attrs[n];}
   getBoundingClientRect(){return {top:0,bottom:0};}
   focus(){this.focused=true;}
+  select(){this.selected=true;}
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
@@ -46,6 +47,10 @@ function boot(json){
   };
   const getComputedStyle = ()=>({display:"block"});
   document.getElementById("data").textContent = json;
+  document.getElementById("chatInstructions").textContent =
+    source.match(/<div id="chatInstructions" hidden>([\s\S]+?)<\/div>/)[1]
+      .replaceAll("&quot;",'"').replaceAll("&#x27;","'").replaceAll("&lt;","<")
+      .replaceAll("&gt;",">").replaceAll("&amp;","&");
   document.getElementById("scopeData").setAttribute("data-versions",source.match(/data-versions="([^"]+)"/)[1]);
   if(json===packet)
     document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
@@ -661,5 +666,92 @@ async function restoreTest(){
   assert.ok(ui("case").textContent.startsWith(saved.selection.id));
   assert.ok(ui("report").children[1].textContent.includes(suites[0].runs[0].summary.passed+" / "));
 }
-Promise.all([readerTest(),builderTest(),restoreTest()]).then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
+async function chatTest(){
+  const {$:ui}=boot(packet);
+  const data=suites[0];
+  const open=()=>{ui("openReader").onclick();ui("chatOpen").onclick();};
+  ui("openReader").onclick();
+  if(data.source!=="csv" || data.track==="external") {
+    assert.ok(ui("chatOpen").hidden);
+    return;
+  }
+  assert.equal(ui("chatOpen").hidden,false);
+  ui("chatOpen").onclick();
+  const prompt=ui("chatPrompt"),draft=ui("chatAnswer"),submit=ui("chatAccept"),progress=ui("chatProgress");
+  assert.ok(ui("chat").open && !ui("reader").open);
+  assert.equal(ui("chatPlanError").hidden,true,ui("chatPlanError").textContent);
+  assert.equal(progress.value,0);
+  assert.ok(ui("chatUndo").disabled && ui("chatSave").disabled && ui("chatGrade").disabled);
+  assert.match(prompt.value,/^Vyřeš/);
+  ui("chatLanguage").value="en";
+  ui("chatLanguage").onchange();
+  assert.match(prompt.value,/^Resolve/);
+  ui("chatSize").value="4";
+  ui("chatSize").onchange();
+  const body=()=>JSON.parse(prompt.value.trimEnd().split("\n").at(-1));
+  const {document,rows,questions}=body();
+  assert.deepEqual(rows,data.documents[document]);
+  assert.ok(questions.length>0 && questions.length<=4);
+  assert.ok(questions.every(q=>q.doc===document && !("gold" in q) && ("query" in q)===(data.track==="structured")));
+  await ui("chatCopy").onclick();
+  assert.ok(prompt.selected && prompt.focused);
+  const answer=id=>JSON.stringify(data.runs[0].items[id].prediction);
+  const id=questions[0].id,first=answer(id);
+  const type=text=>{draft.value=text;draft.oninput();};
+  type("prose");
+  assert.ok(ui("chatLanguage").disabled && ui("chatFile").disabled);
+  submit.onclick();
+  assert.equal(ui("chatError").hidden,false);
+  assert.equal(progress.value,0);
+  ui("chatClose").onclick();
+  ui("chat").onclose();
+  open();
+  assert.equal(draft.value,"prose");
+  const fence="\x60".repeat(3);
+  type(fence+"jsonl\n"+first+"\n"+fence);
+  submit.onclick();
+  assert.equal(progress.value,1,ui("chatError").textContent);
+  assert.equal(draft.value,"");
+  assert.equal(ui("chatUndo").disabled,false);
+  assert.equal(ui("chatSave").disabled,false);
+  const rest=data.cases.filter(c=>c.id!==id).map(c=>answer(c.id));
+  const upload=async lines=>{
+    const bytes=Buffer.from(lines.join("\n")+"\n");
+    ui("chatFile").files=[{name:"chat.jsonl",size:bytes.length,arrayBuffer:async()=>bytes}];
+    await ui("chatFile").onchange();
+  };
+  if(rest.length) {
+    assert.ok(body().questions.every(q=>q.id!==id));
+    await upload([...rest,first]);
+    assert.equal(progress.value,1);
+    assert.equal(ui("chatError").hidden,false);
+    await upload(rest);
+    assert.equal(progress.value,data.cases.length);
+    ui("chatUndo").onclick();
+    assert.equal(progress.value,1);
+    let finish;
+    ui("chatFile").files=[{size:2,arrayBuffer:()=>new Promise(r=>{finish=r;})}];
+    const read=ui("chatFile").onchange();
+    ui("chatClose").onclick();
+    ui("chat").onclose();
+    open();
+    finish(Buffer.from(rest.join("\n")));
+    await read;
+    assert.equal(progress.value,1);
+    await upload(rest);
+  }
+  assert.ok(ui("chatBatch").hidden && !ui("chatGrade").disabled);
+  const before=ui("report").children.length;
+  ui("chatName").value=data.runs[0].name;
+  ui("chatGrade").onclick();
+  assert.equal(ui("chatError").hidden,false);
+  ui("chatName").value="My chat";
+  ui("chatGrade").onclick();
+  assert.equal(ui("chat").open,false,ui("chatError").textContent);
+  assert.equal(ui("report").children.length,before+1);
+  assert.ok(ui("report").lastChild.textContent.includes(data.runs[0].summary.passed+" / "+data.cases.length));
+  open();
+  assert.equal(progress.value,0);
+}
+Promise.all([readerTest(),builderTest(),restoreTest(),chatTest()]).then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
   .catch(error=>{console.error(error);process.exitCode=1;});
