@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc5
+
+The [six-table study](docs/tables.md) kept both fitted classifiers and their decoder fixed. The original plan and first attempts were recorded with rc4. The independent standard-library calculation recovered all 576 requests from CSV. Repeating both readers on the now public data reproduced all 1,152 raw replies. The public plan example gave the same case verdicts. Versions and exposure declarations distinguish this replay from the original experiment.
+
+On Linux, CPython 3.12.14 passed 396 tests including all 368 from rc4. With site packages disabled, both 3.12.14 and 3.13.5 passed 371 and skipped 25 optional tests. Restoring the four rc4 reports preserved their scores and all 12 prediction files. The extracted Python source distribution passed 72 targeted tests, all three study reproductions and the portable page build.
+
+Each Python version generated the same combined HTML. We matched all four reader downloads to their packet files, verified all 7,124 records and found 864 identical requests shared by Depots and the wording study. A separate comparison checked every table review question, all 4,608 displayed rows and both sets of decisions and citations against the evidence. Node.js exercised 1,152 table changes and translation round trips in a simulated DOM. These checks do not establish browser layout, mobile behavior, anonymous downloads or hosted CI status.
+
 ## 0.3.0rc4
 
 We used temporary copies of genuine rule outputs to test a false **unseen** declaration. On rc3, planning and contribution review rejected it, but **study check**, **study score** and **study explain** accepted all 500 public prompts without a plan. All five now reject it. Additional controls cover Czech names written with decomposed accents and a public question reused with different annotations and rows. The [overlap check](docs/plans.md) can flag known reuse. It cannot establish the provenance of a new run.
