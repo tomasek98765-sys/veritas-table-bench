@@ -1,0 +1,70 @@
+{
+  "checked_files": {
+    "docs/table-change-plan.md": "5b4328ac57223e48ceaf4da8ad02b289924923e33840d903d70c3a0c3f7a0d97",
+    "examples/study/models/bayes.json": "daf82f81473c988972770322f8a5e3e8182820d0e8a419fefd258450e76d0c2a",
+    "examples/study/models/training-ids.txt": "5ec94eaefad681f9daf6628b009c23108790c7eb4ec86d4a8e114ae23ab7e23a",
+    "examples/study/models/tree.json": "26e9559ac3e5eea86a125d3bad81b3e39af874877080b550940c18c12367cd57",
+    "tools/audit_tables.py": "2fbf4de7eb85f4aa4c743f26851a882ce1878b6a12d77e517cc8d97cb5d7b20a",
+    "tools/learned_reader.py": "d7fd3c60b67f8d36883518947b02c74a7fa696cd9e5a50056aab1e871f9e33dd",
+    "tools/study_run.py": "72360a89e5374fe7afe717e57c4291d4d0015ce8c550530711d4a8a82c122aef",
+    "tools/table_changes.py": "62805e95df7bcda7a9a2c8d7f6268e20a67c2ba0363f98101b98219839df1f93",
+    "tools/table_design.py": "9e70bec38a5bd9847aca621c8bb9c45b4b16bf61d042064311352bb6bed3cebb",
+    "tools/table_evidence.py": "aa5026c3b7ab3400d99acfbdb42062fd9e11b430cf806837845d7b911a5d287e",
+    "tools/table_results.py": "6901bac6ebe09e3f457f6d603d248620003ddb515e59af2c747a81ac5146ccc6",
+    "tools/table_trial.py": "8ac80a16ef4e863a4ffd22deeb415a62686a2e830e0ca93ce6d1aecdde71506e",
+    "veritas/protocol.py": "dad4332c6cd883eacc691ba8dd6ae989e8fa6b314bed3d8a86e8152fd391072a",
+    "veritas/scoring.py": "37a21b184ac34a36d327947aa78ea421003790de17608e429fe26bfdae45a6ab",
+    "veritas/study_metrics.py": "af76618225a82a74b46fd00a2ca459ac058d16c0b0d624d0a43bccf729b75c5e",
+    "veritas/study_plan.py": "c4cd93640b09dc9491c180e497e101b06181124968936c3da252ee604fb8e5c3",
+    "veritas/submission.py": "3aef10a2b827c642fb4bf51531692741959cb7a4f4d7283bed985e29f24080bd"
+  },
+  "design_commit": "0dd3dcee9c00fd18a0abbef91e93cfdd329c8bb9",
+  "development_fixtures": [
+    "00000000000000000000000000000000",
+    "11111111111111111111111111111111"
+  ],
+  "evaluator_commit": "c691e682be6164021cc69c56efa011e7d713fc3a",
+  "generator_commit": "d6f4daf36ece76cb5d64462bd94db0e1fbe4abaf",
+  "systems": [
+    {
+      "conditions": {
+        "attempts": 1,
+        "edited": false,
+        "extra_instructions": false,
+        "fresh_context": true,
+        "tools": false
+      },
+      "exposure": "unseen",
+      "interface": "literal mentions v1",
+      "kind": "classifier",
+      "model": "BernoulliNB",
+      "parameters": {
+        "alpha": 1.0,
+        "fit_prior": true
+      },
+      "provider": "Veritas",
+      "revision": "daf82f81473c988972770322f8a5e3e8182820d0e8a419fefd258450e76d0c2a"
+    },
+    {
+      "conditions": {
+        "attempts": 1,
+        "edited": false,
+        "extra_instructions": false,
+        "fresh_context": true,
+        "tools": false
+      },
+      "exposure": "unseen",
+      "interface": "literal mentions v1",
+      "kind": "classifier",
+      "model": "DecisionTreeClassifier",
+      "parameters": {
+        "criterion": "gini",
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "random_state": 1729
+      },
+      "provider": "Veritas",
+      "revision": "26e9559ac3e5eea86a125d3bad81b3e39af874877080b550940c18c12367cd57"
+    }
+  ]
+}
