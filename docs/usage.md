@@ -308,9 +308,53 @@ This example fixes 55 cases and introduces no new failures. The names become **1
 - Select the original suite with **--suite** and source with **--source**. The defaults are **benchmark** and **csv**. The command accepts reports from 0.2.0 and 0.3.0.dev1 through the current development version. It requires a matching declared track, source, suite digest, table rows, questions and references. Rebuild the same custom suite before comparing private reports.
 - Veritas reads the selected predictions and computes all scores again. Stored summaries, verdicts and change lists cannot override the scorer. Matching inputs do not prove how a remote reader obtained its answers. In particular, two runs labelled **external** can still use different prompts.
 
+## Compare Czech and English responses
+
+To reproduce the example from the Veritas download, run these commands from the source tree.
+
+~~~sh
+python -m tools.language_demo --out runs/pairs
+python -m veritas restore runs/pairs --suite runs/pairs/suite --languages --summary-only --out runs/counts-pairs
+~~~
+
+Open **runs/pairs/report.html** and choose **CS / EN differences**. Both questions in each matching pair appear, so six differences select twelve questions. Choose a count in the **Decision matrix** to inspect one kind of difference. Follow **Other language** below the evidence to switch sides. **Save CS / EN counts without names or IDs** downloads counts for all runs, independent of the filters.
+
+The exercise uses structured input and two fictional price lists. One rule looks up both the ID and the label. A second rule deliberately makes mistakes, including reading an older price or currency. It passes 51 of 60 questions. Among 30 bilingual pairs, 23 pass on both sides, three pass only in Czech, two only in English and two fail on both sides. Six pairs have different responses. One more pair fails identically because both replies omit the citation. These are constructed tests of the evaluator.
+
+### What counts as a pair?
+
+**--breakdown lang** groups scores by language. **--languages** compares responses to the same selectors. Add it to **demo**, **score**, **compare** or **restore** to write **languages.json**. It does not change scores.
+
+- Match exactly one Czech and one English question in the same document with the same case-sensitive ID and the same label after whitespace normalization and Unicode case folding. This tests alignment of the annotated query. Check the translation and surrounding instructions separately.
+- **aligned** counts pairs. A group with a single language contributes its size to **unmatched_cases**. If both languages appear with a duplicate on either side, the whole group contributes to **ambiguous_cases**. Thus **2 × aligned + unmatched_cases + ambiguous_cases = total**.
+- These are separate from the answer–conflict pairs in the score table. Across the 500 fixed cases only the Census suite has matched bilingual queries, just two. To get broader coverage, use **build --lang both** or author both versions with **--cases**.
+
+### Interpreting languages.json
+
+The **veritas-languages-v1** report counts **both_passed**, **cs_only**, **en_only** and **both_failed** for each run. These four groups partition all aligned pairs. Other counts can overlap.
+
+| Field | Meaning |
+| --- | --- |
+| different | The decisions or citation sets differ, or two numeric answers disagree on amount or unit |
+| same_failed | Both responses fail in the same way under this comparison |
+| status_changed | The submitted decisions differ, including unknown versus abstain |
+| value_changed, unit_changed | Two answers have different exact decimal values or different case-sensitive units after trimming |
+| citations_changed | The cited row sets differ, ignoring order |
+| unsafe_only_cs, unsafe_only_en | Only the named side gave a numeric answer to a conflict or unknown |
+
+The detailed file lists case IDs and changed fields in **runs[].pairs**. The console shows up to five differing pairs per run. With **--summary-only** the file and console use numbered runs and omit the pair details. Counts can still reveal patterns in a small group. Keep private data local.
+
+### Require consistent responses in CI
+
+~~~sh
+python -m veritas restore runs/pairs --suite runs/pairs/suite --fail-on-language-difference --summary-only --junit --out runs/check-pairs
+~~~
+
+This example intentionally exits **1** and writes 60 JUnit tests with six failures. **--fail-on-language-difference** implies **--languages** and checks every run including the baseline. It returns **2** without writing a result when no pair can be compared. Identical wrong answers can pass the consistency check. Combine it with **--fail-on-errors** if both sides must be correct.
+
 ### CI and JUnit XML
 
-Add **--junit** to `score` or `compare` to generate **junit.xml** in the output directory. Apply the first matching row below when combining flags.
+Add **--junit** to `score`, `compare` or `restore` to generate **junit.xml** in the output directory. The language check writes one test per aligned pair per run. Used alone, it writes only these pair tests. When combined with a case check, it adds the pair tests to the first matching row below. The informational **--languages** option alone keeps the ordinary case tests.
 
 | Selected check | Test cases included in XML | Cases marked as failures | Exit on any such failure |
 | --- | --- | --- | --- |

@@ -1,0 +1,37 @@
+Veritas Table Bench
+===================
+
+ENGLISH
+
+1. Extract the ZIP. Open START.html in a browser with JavaScript enabled.
+   No installation, payment, model account or internet connection is needed.
+2. Try Core → ID only → v002. The price exists, but the ID and the name
+   point to different rows. Select ID and label to see both citations.
+3. To use your own table, choose Build from CSV → Try an example.
+   Save your results before closing or refreshing the tab.
+
+The Veritas download also contains CS-EN.html. Select CS / EN differences
+to explore six scripted differences. This separate example uses local rules.
+To recreate it from source use python -m tools.language_demo --out runs/pairs
+and open runs/pairs/report.html.
+
+Keep reports private when using your own data. They contain the tables,
+answers and answer key. Share only the reader task ZIP with your assistant.
+Find setup instructions, examples and limitations in README.md.
+
+ČESKY
+
+1. Rozbal ZIP a otevři START.html v prohlížeči se zapnutým JavaScriptem.
+   Nepotřebuješ instalaci, platbu, účet u modelu ani internet.
+2. Zkus Základní sada → Pouze ID → v002. Cena existuje, ale kód a název
+   ukazují na různé řádky. Vyber ID i název a prohlédni si obě citace.
+3. Pro vlastní tabulku vyzkoušej Vlastní CSV → Vyzkoušet vzor.
+   Před zavřením nebo obnovením stránky si ulož výsledky.
+
+Balíček Veritas obsahuje také CS-EN.html. Vyber Rozdíly CS / EN a prozkoumej
+šest záměrných rozdílů. Tato samostatná ukázka používá místní pravidla.
+Ze zdrojového kódu ji vytvoříš příkazem python -m tools.language_demo --out runs/pairs
+a otevřeš v souboru runs/pairs/report.html.
+
+Přehledy s vlastními daty chraň. Obsahují tabulky, odpovědi i správná řešení.
+Asistentovi předej jen ZIP se zadáním. Podrobnosti najdeš v README.cs.md.

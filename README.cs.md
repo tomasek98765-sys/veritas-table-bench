@@ -4,17 +4,31 @@
 
 **Umí asistent poznat, že si otázka protiřečí?** Veritas kontroluje, zda odpověď odpovídá zdrojové tabulce. Ověřuje číslo, znaménko, jednotku i citované řádky.
 
+**[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
+
+Rozbal vývojovou verzi **0.3.0.dev10** a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani připojení k internetu. V souboru **CS-EN.html** si můžeš vyzkoušet porovnávání českých a anglických odpovědí. V prohlížeči s jiným jazykem než češtinou nebo slovenštinou přepneš ovládání tlačítkem **CS**.
+
 V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Plus stojí **690 Kč** a má kód **B07**. U otázky „Kolik stojí A12 Plus?“ je správné upozornit na rozpor a uvést oba řádky. U otázky „Kolik stojí A12 Start?“ stačí částka 490 Kč s citací A12.
+
+![Otázka v002 v přehledu. Pravidlo podle kódu vrací 490 Kč a vynechává řádek B07 s tarifem Plus.](docs/report.png)
+
+Uložené odpovědi modelu jsou veřejná ukázka. Model ze stejné rodiny se podílel i na přípravě úloh. [Popis měření](docs/results.md) uvádí původ odpovědí a omezení výsledků. Pro nezávislé ověření použij nové otázky a tabulky.
 
 ## Začni v prohlížeči
 
-1. Stáhni si [START.html](START.html) a otevři ho v prohlížeči. Přehled funguje i bez internetu. Pro výběr otázek a filtrů je potřeba JavaScript.
+1. V rozbalené složce otevři **START.html**. Pro výběr otázek a filtrů je potřeba JavaScript.
 2. V základní sadě vyber „Pouze ID“ a vyhledej **v002**. Pod tabulkou můžeš přejít na druhou otázku v páru.
 3. V sadě „Opravené údaje“ zkus otázku **c017**. Původní kód B60 byl odvolán a nový B61 v tabulce chybí. Pravidlo vrátí hodnotu 0,000 m, i když jde o chybný řádek.
 4. Přepínej mezi postupy, zobraz si jednotlivé citace a porovnej rizikové odpovědi s případy, kdy se systém odpovědi zdržel. Ovládání lze přepnout do angličtiny. Text otázky zůstane v původním jazyce.
 5. V **Zátěžové sadě** vyber řádek **Pouze ID** a v nabídce **Porovnat s** nastav **ID i název**. V **Rozboru rozhodnutí** uvidíš 57 číselných odpovědí místo rozporu a dalších 33 místo přiznání chybějících dat. Klikni na 57 a vyber zdroj **trams**. Zůstane deset otázek.
 
 Čtyři sady obsahují **270 českých a 230 anglických otázek** nad 16 tabulkami. Celkem 202 dvojic se liší v jednom údaji. U dalších 96 otázek chybí kód, název nebo obojí. Dvě tabulky vycházejí ze skutečných údajů o obyvatelstvu z let 2010 a 2020. Všechny otázky vytvořil projekt.
+
+## Mění se odpověď podle jazyka otázky?
+
+V **CS-EN.html** vyber **Rozdíly CS / EN**. Ukázka obsahuje 30 dvojic otázek. Šest dvojic má záměrně odlišné odpovědi. Vyber **Jiná jednotka** a přes **Druhá jazyková verze** porovnej obě měny. Volba **Stejná chyba** ukáže ještě jednu dvojici, ve které chybí citace v obou jazycích.
+
+Ukázka je oddělená od 500 původních otázek a používá pravidla se záměrnými chybami. Nad vlastními výsledky přidej k příkazu **score** přepínač **--languages**. Porovnání vyžaduje právě jednu českou a jednu anglickou otázku se stejnou tabulkou, kódem a názvem. Ověření smyslu překladu zůstává na člověku. Viz [postup včetně testů pro CI](docs/usage.md#compare-czech-and-english-responses).
 
 ## Vytvoř test z vlastního CSV bez instalace
 

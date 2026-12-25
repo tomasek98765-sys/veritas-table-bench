@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0.dev10
+
+The starting snapshot passed all 217 tests on Linux with Python 3.12.14, pdfplumber 0.11.9 and openpyxl 3.1.5. After adding bilingual coverage all 228 tests passed. The standard-library run passed 205 with 23 skips. The 12 prediction files and four report JSON files from the fixed suites matched the starting snapshot byte for byte. PDF extraction matched all five tables. [CI for the implementation](https://github.com/tomasek98765-sys/veritas-table-bench/actions/runs/51702803084) also passed on Linux with Python 3.10 and 3.12 and Windows with Python 3.13.
+
+Node.js 24 exercised 3,000 case views in the standard page, 8,328 in the seven-suite replay and 240 in the separate language exercise. The recovery example matched 48 batches and five scoring files. In the language example, the deliberate consistency failure produced 60 JUnit tests and six failures with exit status 1.
+
+The optional browser check ran offline in Chromium 156 at 320, 390, 768, 840, 841, 1024 and 1280 CSS pixels. It checked switching suites, filtering to c017, expanding evidence, navigating both sides of each kind of difference and downloading the same counts as Python. It loaded trusted HTML in memory. This test does not cover physical phones, OS file handlers or other browser engines.
+
 ## 0.3.0.dev9
 
 Windows checks passed on Python 3.10, 3.12 and 3.13. Of 217 tests, the two filesystem checks skipped on 3.12 with the optional readers and 25 skipped on each core-only interpreter. All three builds reproduced START.html. The extended seven-suite page passed 8,328 case inspections in a simulated DOM using Node.js 22.

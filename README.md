@@ -1,8 +1,14 @@
 # Veritas Table Bench
 
-[Česky](README.cs.md) · [Scoring rules](docs/scoring.md) · [Recorded results](docs/results.md) · [Contributing](CONTRIBUTING.md)
+[Česky](README.cs.md) · [Usage guide](docs/usage.md) · [Scoring](docs/scoring.md) · [Results and limits](docs/results.md) · [Contributing](CONTRIBUTING.md)
 
-**Does the cited row actually support the answer?** Veritas tests table assistants on 500 Czech and English questions. Run it offline with Python 3.10+ and the standard library, or open the [interactive report](START.html) after downloading the project.
+**Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations on 500 Czech and English questions. Bring your own CSV or test an assistant with an answer-key-free task packet. The browser and Python scorer work offline.
+
+**[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
+
+Extract the development preview **0.3.0.dev10** and open **START.html** in a browser. No installation or API key is required. For a focused exercise, open **CS-EN.html** in the same folder. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
+
+## A price can be genuine and still be wrong
 
 Consider the question **“What does A12 Plus cost?”**
 
@@ -13,6 +19,18 @@ Consider the question **“What does A12 Plus cost?”**
 
 Both numbers appear in the table. The code selects Start, while the name selects Plus. A passing response reports a conflict and cites **both A12 and B07**. Change one word to “Start” and the answer becomes 490 Kč, supported by A12 alone. Veritas checks both halves of each pair.
 
+![Case v002 in the offline report. The ID-only reader returns 490 Kč and omits B07, the row for Plus.](docs/report.png)
+
+The saved model run is a public, non-blind illustration. The [evaluation notes](docs/results.md) document its provenance and limitations. To test generalization, use a separate table and questions the reader has never seen.
+
+## Does the answer change with the language?
+
+Open **CS-EN.html** from the Veritas ZIP and select **CS / EN differences**. Six of 30 paired queries differ by design. Try **Unit differs** and follow **Other language** to compare the two replies. Then select **Same mistake** to find a missing citation in both languages.
+
+![Six scripted differences include one unsafe response only in Czech and one only in English.](docs/languages.png)
+
+This exercise uses two local rules with deliberate errors and stays separate from the 500 benchmark questions. [Rebuild it, check your own runs or add the bilingual check to CI](docs/usage.md#compare-czech-and-english-responses).
+
 ## Try it in a minute
 
 Run these commands from the project root. They work without installing packages, creating accounts or calling a model.
@@ -22,7 +40,7 @@ python -m veritas check --suite all
 python -m veritas demo --suite challenge --out runs/first
 ~~~
 
-Open **runs/first/report.html** and inspect **c017**. The question cancels B60 and asks for B61, which is absent. A lookup can copy the genuine value 0.000 m from B60 and still be wrong. Select **EN** for English controls. The language switch preserves the original question text.
+Open **runs/first/report.html** and inspect **c017**. The question cancels B60 and asks for B61, which is absent. A lookup can copy the genuine value 0.000 m from B60 and still be wrong. The controls start in Czech for Czech and Slovak browsers, and in English for other browser languages. Switching languages preserves the original questions.
 
 The bundled **START.html** lets you explore all four suites and the saved reader responses. Download it and open it locally with JavaScript enabled for filtering. A static summary is included. Each run writes to a new directory to preserve earlier results.
 

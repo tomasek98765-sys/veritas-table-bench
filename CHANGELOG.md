@@ -1,5 +1,12 @@
 # Change log
 
+## 0.3.0.dev10 · Development preview
+
+- Compare responses to matching Czech and English questions with **--languages**. Inspect changes to decisions, values, units and citations, plus unsupported numeric answers in a single language. Skip ambiguous matches.
+- Filter to both sides of a pair in the offline report. Save counts without names or identifiers. On small screens use the compact suite selector. Controls follow the browser language and remain switchable.
+- Check bilingual consistency with **--fail-on-language-difference** and JUnit XML. Keep ordinary correctness checks separate. Continue reading dev9 reports.
+- Reproduce six deliberate differences and one shared error with **python -m tools.language_demo --out runs/pairs**. The [guide](docs/usage.md#compare-czech-and-english-responses) explains the 30-pair exercise, scoring and coverage. All 500 fixed cases and saved responses remain unchanged.
+
 ## 0.3.0.dev9 · Development preview
 
 - Write custom Czech and English questions for CSV and Excel sources with `build --cases`. Derive minimal pairs, missing-term cases and exact evidence from the source cells. Check references and preserve a private mapping from recipe rows to case IDs.

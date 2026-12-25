@@ -52,6 +52,14 @@ Run **python -m tools.prices --out runs/months** and **node tests/dashboard.cjs 
 
 For reader and batch changes, try **python -m tools.recovery_demo --out runs/recovery**. This command checks original packet integrity and compares every batch and score output after two interruptions. Add **--lines 500 --batch-size 257** for the larger exercise.
 
+For bilingual diagnostics, run **python -m tools.language_demo --out runs/pairs** and **node tests/dashboard.cjs --stdin < runs/pairs/report.html**. The exercise has 30 matched queries and six deliberate differences. See [the expected results](docs/usage.md#compare-czech-and-english-responses).
+
+For an optional layout and download test, install Playwright in a separate development environment with its Chromium browser. Run **python -m tools.browser_check** or supply **--chromium /path/to/chromium**. Add **--screenshots runs/screens** to capture the two example pages at desktop and mobile widths. Only run the tool on trusted code. The browser uses a fresh offline context.
+
+## Build the download locally
+
+From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report using only the committed source, checks its bytes and generates a separate CS-EN.html. It packages the source, both offline pages, a standalone wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
+
 ## Propose a change
 
 - Add a regression test for a bug fix. Include the commands you ran and their
