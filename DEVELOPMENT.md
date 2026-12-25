@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0rc2
+
+On Linux, CPython 3.12.14 passed all 350 tests, including all 344 from rc1. With site packages disabled, CPython 3.12.14 and 3.13.5 each passed 325 and skipped 25 optional tests. The two portable pages matched byte for byte. Node.js 24 exercised 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Browser layout, download clicks and mobile file handling still need a separate check. Restoring all four rc1 starter reports preserved the 12 prediction files and every score.
+
+The [case explanations](docs/explain.md) matched the original table rows, prompts, raw replies and archived verdicts across 864 groups, 5,184 requests and 10,368 classifier outputs. We checked text and JSON in both interface languages. The two saved comparison plans reproduced the public rule scores and every archived classifier reply. These are local reproductions on public data. Both classifier replays, the portable page build and 27 focused tests also passed in a fresh extraction of the Python source distribution.
+
 ## 0.3.0rc1
 
 On Linux with CPython 3.12.14 all 344 tests passed, including every dev17 test. Without site packages CPython 3.12.14 and 3.13.5 each passed 319 and skipped 25 optional tests. Both built identical portable pages. Node.js 24 exercised 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. This does not check browser layout, real download clicks or mobile file handling. The four dev17 reports restored all 12 prediction files byte for byte and retained every score.
