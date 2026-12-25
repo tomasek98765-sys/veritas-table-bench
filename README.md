@@ -1,13 +1,25 @@
-# Veritas Table Bench · Downloads
+# Veritas Table Bench
 
-**[Download Veritas 0.3.0.dev10 · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Source](https://github.com/tomasek98765-sys/veritas-table-bench/tree/94fbdc5e17de41f3905300e2bfb57d6b65279d5f) · [Releases](https://github.com/tomasek98765-sys/veritas-table-bench/releases)
+**[Download the full ZIP](Veritas.zip?raw=1)** · [Single offline HTML](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
-Extract the ZIP and open **START.html** in your browser. The offline pages contain the data, evidence and answer key. Never send them to a reader. Use **Test your answers → Download task ZIP** for a reader-only packet.
+Extract the entire ZIP and open **index.html**. Check the twelve rows behind an incorrect citation or choose one of six reports. To evaluate a reader, share only a ZIP from **reader-tasks/**. The reports and source include answers.
 
-Rozbal ZIP a otevři **START.html** v prohlížeči. Stránky obsahují i řešení. Asistentovi předej pouze zadání přes **Vlastní odpovědi → Stáhnout zadání ZIP**.
+**[Stáhnout celý ZIP](Veritas.zip?raw=1)** · [Samostatná stránka HTML](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
-## Versions
+Rozbal celý ZIP, otevři **index.html** a vyber **Česky**. Prohlédni si dvanáct řádků za chybnou citací nebo vyber jeden ze šesti přehledů. Modelu předej jen ZIP ze složky **reader-tasks/**. Přehledy a zdrojové soubory obsahují řešení.
 
-| Version | Download | Python 3.10+ | Integrity | Source |
-| --- | --- | --- | --- | --- |
-| 0.3.0.dev10 · CS / EN | [ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip) | [Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) | [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) | [94fbdc5](https://github.com/tomasek98765-sys/veritas-table-bench/commit/94fbdc5e17de41f3905300e2bfb57d6b65279d5f) |
+## 0.3.0
+
+[ZIP](v0.3.0/Veritas-0.3.0.zip?raw=1) · [HTML](v0.3.0/Veritas-0.3.0.html?raw=1) · [Python 3.10+ wheel](v0.3.0/veritas_table_bench-0.3.0-py3-none-any.whl?raw=1) · [SHA-256](v0.3.0/SHA256SUMS)
+
+Source commit `8987f4a8a0368ae62cac5292fee4246539041774`
+
+Two local classifiers ran on four public studies. The studies overlap. Keep the scores separate. The Czech public data task includes credit to the Czech Statistical Office.
+
+Oba místní klasifikátory jsme vyhodnotili ve čtyřech veřejných studiích. Sady se překrývají, proto jejich výsledky nesčítej. U českých veřejných dat najdeš uvedený zdroj ČSÚ.
+
+## 0.3.0.dev10
+
+[ZIP](v0.3.0.dev10/Veritas-0.3.0.dev10.zip?raw=1) · [Python wheel](v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl?raw=1) · [SHA-256](v0.3.0.dev10/SHA256SUMS)
+
+Earlier preview · Open **START.html**. Dřívější ukázka · Otevři **START.html**.
