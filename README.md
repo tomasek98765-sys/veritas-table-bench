@@ -6,7 +6,17 @@
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev14**. Open **STUDY.html** in the extracted ZIP for the new comparison, **START.html** to explore the original questions and **CS-EN.html** for two bilingual exercises. No installation or API key is required. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
+This guide covers **0.3.0.dev14**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
+
+| To do this | Use this file in the dev14 ZIP |
+| --- | --- |
+| Try everything without installing anything | **Veritas.html** in a browser with JavaScript enabled |
+| Check the two classifiers, including row evidence | **STUDY.html** |
+| Explore the original 500 tasks or build your own CSV test | **START.html** |
+| See how two revisions can score equally and fail differently | **CS-EN.html** |
+| Give the same tasks to a new reader | **reader-tasks/**, or expand **How to read the results and download tasks** in Veritas.html |
+
+The HTML files include the answers. Share only a reader packet with the system under test. To create the portable edition from source, run **python -BS -m tools.portable --out runs/portable** with Python 3.10 or later.
 
 ## Two classifiers, one set of questions
 
@@ -68,7 +78,7 @@ Open the downloaded **START.html**, select **EN → Build from CSV → Try an ex
 
 For your own data, select one or more files, set the format and choose four columns. Review the rows and document order, select the language and create the suite. Only selected columns enter the task. Everything runs locally. Use **Save and open** before reloading. See [browser limits and Python compatibility](docs/usage.md#build-from-csv-in-the-browser).
 
-For a like-for-like comparison, select **CS + EN · pair all** in dev12. The sample produces nine comparable queries, including three about absent IDs or labels. The original **CS + EN** option localizes missing terms, so only six of the nine queries can be matched.
+For a like-for-like comparison, select **CS + EN · pair all**. The sample produces nine comparable queries, including three about absent IDs or labels. The original **CS + EN** option localizes missing terms, so only six of the nine queries can be matched.
 
 ~~~sh
 python -m veritas build --table examples/tiny.csv --lang paired --out runs/paired

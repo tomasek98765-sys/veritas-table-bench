@@ -6,7 +6,17 @@
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Tento návod popisuje **0.3.0.dev14**. Rozbal ZIP a otevři **STUDY.html** pro nové srovnání, **START.html** pro původních 500 otázek nebo **CS-EN.html** pro dvě jazyková cvičení. Nepotřebuješ instalaci, účet ani internet. Jazyk ovládání přepneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
+Tento návod popisuje **0.3.0.dev14**. **Rozbal ZIP a otevři Veritas.html** v prohlížeči s povoleným JavaScriptem. Stejný obsah má samostatný soubor HTML pro tuto verzi. Nepotřebuješ instalaci, účet ani internet. Češtinu zapneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
+
+| Co chceš vyzkoušet | Soubor v ZIPu dev14 |
+| --- | --- |
+| Všech sedm ukázek pohromadě | **Veritas.html** |
+| Výsledky obou klasifikátorů a konkrétní chyby | **STUDY.html** |
+| Původních 500 otázek nebo vlastní tabulku CSV | **START.html** |
+| Dvě jazyková cvičení se záměrnými chybami | **CS-EN.html** |
+| Obě sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
+
+Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším.
 
 ## Dva klasifikátory a stejných 864 otázek
 

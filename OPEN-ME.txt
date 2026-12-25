@@ -1,6 +1,12 @@
 Veritas Table Bench
 ===================
 
+Open Veritas.html for all seven panels in one offline page.
+Otevři Veritas.html pro všech sedm ukázek v jedné stránce.
+
+Reader tasks only / Zadání bez řešení  →  reader-tasks/
+HTML includes answers / HTML obsahuje i správné odpovědi.
+
 ENGLISH
 
 Extract the full ZIP. Open STUDY.html and choose EN. Select the first

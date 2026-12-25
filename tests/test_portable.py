@@ -1,0 +1,87 @@
+"""The portable study is one offline page with two downloadable, task-only ZIPs."""
+
+import base64
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from tests.test_dashboard import Scripts
+from tools import portable
+from tools.review_run import PUBLIC_REQUESTS
+from veritas.dashboard import Materials, render
+from veritas.protocol import Requests, digest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PortableTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.root = Path(tmp.name)
+        cls.package = cls.root / "portable"
+        portable.build(cls.package, include_files=True)
+        cls.html = (cls.package / "Veritas.html").read_text(encoding="utf-8")
+        cls.parsed = Scripts(cls.html)
+
+    def test_study_four_development_panels_and_exercises_stay_separate(self):
+        reports = json.loads(self.parsed.scripts[0])
+        self.assertEqual([len(r["cases"]) for r in reports], [864, 120, 20, 320, 40, 60, 60])
+        for name, expected in (("STUDY.html", reports[0]), ("CS-EN.html", reports[-2:]),
+                               ("START.html", reports[1:5])):
+            path = (ROOT if name == "START.html" else self.package) / name
+            self.assertEqual(json.loads(Scripts(path.read_text(encoding="utf-8")).scripts[0]), expected)
+        self.assertEqual([r["summary"]["passed"] for r in reports[0]["runs"]], [574, 524])
+
+    def test_offline_script_policy_and_bilingual_license_section(self):
+        self.assertIn("Jak číst výsledky", self.html)
+        self.assertIn("How to read the results", self.html)
+        self.assertIn("Veritas Table Bench contributors", self.html)
+        self.assertIn("U.S. Census Bureau", self.html)
+        self.assertFalse(any("src" in attrs for _, attrs in self.parsed.tags))
+        self.assertEqual(len(self.parsed.scripts), 2)
+        sha = base64.b64encode(hashlib.sha256(self.parsed.scripts[1].encode()).digest()).decode()
+        self.assertIn(f"script-src 'sha256-{sha}'", self.html)
+        self.assertIn("default-src 'none'", self.html)
+        ids = [attrs["id"] for _, attrs in self.parsed.tags if "id" in attrs]
+        self.assertEqual(len(set(ids)), len(ids))
+
+    def test_every_link_is_a_download_and_matches_the_original_packet_bytes(self):
+        links = [(tag, attrs) for tag, attrs in self.parsed.tags if "href" in attrs]
+        expected = {"Public-500.zip": (500, PUBLIC_REQUESTS),
+                    "Depots-864.zip": (864, json.loads(self.parsed.scripts[0])[0]["study"]["requests_sha256"])}
+        self.assertEqual(len(links), 2)
+        for tag, attrs in links:
+            self.assertEqual(tag, "a")
+            name = attrs["download"]
+            count, fingerprint = expected.pop(name)
+            prefix, data = attrs["href"].split(",", 1)
+            self.assertEqual(prefix, "data:application/zip;base64")
+            raw = base64.b64decode(data, validate=True)
+            self.assertEqual(raw, (self.package / "reader-tasks" / name).read_bytes())
+            folder = Path(name).stem
+            with ZipFile(BytesIO(raw)) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertEqual(set(archive.namelist()),
+                                 {folder + "/" + f for f in ("TASK.txt", "packet.json", "requests.jsonl")})
+                archive.extractall(self.root)
+            packet = Requests.load(self.root / folder)
+            self.assertEqual((len(packet.records), packet.sha256), (count, fingerprint))
+            self.assertEqual(digest((self.root / folder / "requests.jsonl").read_bytes()), fingerprint)
+        self.assertFalse(expected)
+
+    def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
+        hostile = '</pre><script>bad()</script>STATIC_SUMMARY'
+        minimal = {"runs": [{"name": "reader"}]}
+        page = render(minimal, materials=Materials(b"", b"", hostile))
+        self.assertNotIn(hostile, page)
+        self.assertIn("&lt;/pre&gt;&lt;script&gt;bad()", page)
+        self.assertEqual(len(Scripts(page).scripts), 2)
+        plain = render(minimal)
+        self.assertNotIn('id="materials"', plain)
+        self.assertFalse(any("href" in attrs for _, attrs in Scripts(plain).tags))

@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev14 · Development preview
+
+- Open **Veritas.html** for all seven panels and both downloadable task ZIPs in one file. Rebuild it offline with **python -BS -m tools.portable --out runs/portable**. The source archive keeps the three focused viewers as well.
+- [Collect replies one file at a time](docs/submissions.md#use-one-prompt-per-file). Resume the example reader after a pause, distinguish missing from pending requests and preserve the unedited first attempt. Continue reading dev13 reports.
+- [Recompute public submissions](docs/submissions.md#recompute-a-contribution) using a trusted checkout. Verify input and output hashes, flag identical replications, unknown settings and unusable attempts, and reserve the provenance decision for a human reviewer.
+
 ## 0.3.0.dev13 · Development preview
 
 - [Reproduce a comparison](docs/study.md) of two frozen local classifiers on 864 new questions. Inspect every raw output, per-case verdict, failure with a real cited value and repeated error across translations. The single-command replay uses only the Python standard library.

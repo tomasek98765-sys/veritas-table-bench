@@ -1,4 +1,4 @@
-"""Build a ZIP and wheel from a clean Veritas commit, without publishing anything."""
+"""Build a standalone page, ZIP and wheel from a clean commit without publishing anything."""
 
 import argparse
 from hashlib import sha256
@@ -57,20 +57,19 @@ def build(target):
         def run(*args):
             subprocess.run([sys.executable, *map(str, args)], cwd=source, env=env, check=True)
 
-        replay, example = Path(tmp) / "replay", Path(tmp) / "example"
+        replay, portable = Path(tmp) / "replay", Path(tmp) / "portable"
         run("-BS", "-m", "tools.replay", "--out", replay)
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
-        run("-BS", "-m", "tools.language_demo", "--both", "--out", example)
-        files["CS-EN.html"] = (example / "CS-EN.html").read_bytes()
-        study, public = Path(tmp) / "study", Path(tmp) / "public"
-        run("-BS", "-m", "tools.reproduce_study", "--rerun", "--out", study)
-        files["STUDY.html"] = (study / "STUDY.html").read_bytes()
-        run("-BS", "-m", "veritas", "study", "prepare", "--out", public)
-        for name, packet, count in (("Public-500", public, 500), ("Depots-864", study / "draw/packet", 864)):
-            files[f"reader-tasks/{name}.zip"] = reader_download(packet, Path(tmp) / f"{name}.zip", count)
+        run("-BS", "-m", "tools.portable", "--include-files", "--out", portable)
+        for name in ("Veritas.html", "CS-EN.html", "STUDY.html", "reader-tasks/Public-500.zip",
+                     "reader-tasks/Depots-864.zip"):
+            if name in files:
+                raise ValueError(f"generated file would replace committed source: {name}")
+            files[name] = (portable / name).read_bytes()
         files["BUILD.txt"] = f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode()
         write_zip(out / f"Veritas-{__version__}.zip", files)
+        (out / f"Veritas-{__version__}.html").write_bytes(files["Veritas.html"])
         run("-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",
             "--wheel-dir", out, ".")
         wheel = out / f"veritas_table_bench-{__version__}-py3-none-any.whl"

@@ -1,0 +1,66 @@
+"""Build one offline HTML file with the study, original tasks and bilingual exercises."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from veritas.cli import _new_output
+from veritas.dashboard import Materials, render
+from veritas.protocol import Study, suites
+from .language_demo import showcase
+from .package_release import reader_download
+from .replay import PANELS, comparison
+from .reproduce_study import reproduce
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build(folder: Path, *, include_files: bool = False) -> None:
+    """Keep each experiment's runs, references and denominators independent."""
+    with _new_output(folder) as output, TemporaryDirectory() as temporary:
+        work = Path(temporary)
+        study, languages, public = work / "study", work / "languages", work / "public"
+        reproduce(study, rerun=True)
+        showcase(languages)
+        public.mkdir()
+        Study.create(suites("all")).packet.write(public)
+
+        tasks = work / "reader-tasks"
+        tasks.mkdir()
+        materials = Materials(
+            depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
+            public=reader_download(public, tasks / "Public-500.zip", 500),
+            license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
+        )
+        reports = [
+            json.loads((study / "report.json").read_bytes()),
+            *(comparison(name) for name in PANELS),
+            *(json.loads((languages / name / "report.json").read_bytes()) for name in ("example", "revisions")),
+        ]
+        (output / "Veritas.html").write_bytes(render(*reports, materials=materials).encode("utf-8"))
+        if include_files:
+            shutil.copytree(tasks, output / "reader-tasks")
+            shutil.copyfile(study / "STUDY.html", output / "STUDY.html")
+            shutil.copyfile(languages / "CS-EN.html", output / "CS-EN.html")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path, help="new folder for Veritas.html")
+    parser.add_argument("--include-files", action="store_true", help="also keep separate study, exercise and task files")
+    args = parser.parse_args()
+    try:
+        build(args.out, include_files=args.include_files)
+    except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+    print(args.out / "Veritas.html")
+
+
+if __name__ == "__main__":
+    main()

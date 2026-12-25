@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+from dataclasses import dataclass
 from html import escape
 from importlib.resources import files
 from zipfile import ZipFile, ZipInfo
@@ -104,7 +105,22 @@ def _language_index(report: dict) -> list:
     return [index["pairs"], index["unmatched_cases"], index["ambiguous_cases"]]
 
 
-def render(payload: dict, *other: dict) -> str:
+@dataclass(frozen=True)
+class Materials:
+    """Fixed downloadable task files and plain license text for the portable edition."""
+
+    depots: bytes
+    public: bytes
+    license_text: str
+
+    def html(self) -> str:
+        return (_asset("portable.html")
+                .replace("DEPOT_ARCHIVE", base64.b64encode(self.depots).decode("ascii"))
+                .replace("PUBLIC_ARCHIVE", base64.b64encode(self.public).decode("ascii"))
+                .replace("LICENSE_TEXT", escape(self.license_text)))
+
+
+def render(payload: dict, *other: dict, materials: Materials | None = None) -> str:
     """Embed a complete evaluation in an offline, deterministic HTML document."""
     reports = [payload, *other]
     if any(not entry.get("runs") for entry in reports):
@@ -117,6 +133,7 @@ def render(payload: dict, *other: dict) -> str:
     digest = base64.b64encode(hashlib.sha256(_JS.encode()).digest()).decode()
     return (
         _HTML.replace("SCRIPT_HASH", digest)
+        .replace("DASHBOARD_CSS", _CSS + (_asset("portable.css") if materials else ""))
         .replace("VALID_VERSIONS", ",".join(REPORT_VERSIONS))
         .replace("CHAT_INSTRUCTIONS", escape(json.dumps(
             {lang: {track: instructions(lang, track) for track in ("text", "structured")}
@@ -126,7 +143,8 @@ def render(payload: dict, *other: dict) -> str:
         .replace("SCOPE_INDEX", json.dumps([browser_index(r) for r in reports], separators=(",", ":")))
         .replace("LANGUAGE_INDEX", json.dumps(matches, separators=(",", ":")))
         .replace("READER_ZIPS", ",".join(_reader_zip(report) for report in reports))
-        .replace("STATIC_SUMMARY", _fallback(reports))
+        .replace("EXTRA_MATERIALS", materials.html() if materials else "")
+        .replace("STATIC_SUMMARY", _fallback(reports), 1)
         + '<script type="application/json" id="data">'
         + safe
         + "</script>\n<script>"
@@ -139,7 +157,8 @@ def _asset(name: str) -> str:
     return files("veritas").joinpath("assets").joinpath(name).read_text(encoding="utf-8")
 
 
-_HTML = _asset("report.html").replace("DASHBOARD_CSS", _asset("report.css"))
+_HTML = _asset("report.html")
+_CSS = _asset("report.css")
 _JS = "\n".join(_asset(name) for name in (
     "score.js", "csv.js", "packet.js", "build.js", "archive.js", "prompts.js", "languages.js", "report.js",
     "reader.js", "builder.js", "files.js", "chat.js"))

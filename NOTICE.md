@@ -4,5 +4,6 @@ The MIT license in LICENSE covers the project code, original wording and origina
 
 - The five generated PDFs in benchmark/documents embed subsets of DejaVu Sans. See [the font license](docs/font-notice.txt).
 - The resident counts in reference/documents come from the U.S. Census Bureau, 2020 Census Apportionment Results, Table A. The [source record](reference/README.md) explains the column selection, derived CSVs and transformations. The original source PDF is not distributed.
-- The seven response batches in examples/astra were generated with GPT-6.3 Astra Ultra. The project is independently maintained. Model labels identify recorded runs. The offline package includes neither model weights nor hosted service access.
+- The seven response batches in examples/astra were generated with GPT-6.3 Astra Ultra. The project is independently maintained. Model labels identify recorded runs. No hosted service or Astra weights are included.
+- The separate Depots study includes two small classifiers fitted to the project's public development data. Their JSON parameters are distributed with the source and can be evaluated without scikit-learn. The optional training tool uses scikit-learn and its dependencies under their respective licenses.
 - The questions, example documents, code and tests were developed with AI assistance. Treat the cases as inspectable test material. Report disputed expected answers with a case ID and supporting rows.

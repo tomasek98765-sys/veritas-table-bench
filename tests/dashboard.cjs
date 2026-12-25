@@ -137,6 +137,21 @@ if(suites[0].study){
     assert.equal(ui("case").textContent,before);
     ui("clearFilters").onclick();
     assert.equal(ui("issueFilter").value,"");
+    if (suites.length>1) {
+      ui("switch").children[1].onclick();
+      assert.equal(ui("study").hidden,true);
+      assert.match(ui("case").textContent,/^v002/);
+      const select=ui("suiteSelect");
+      select.value=String(suites.length-1);
+      select.onchange();
+      assert.equal(ui("study").hidden,true);
+      assert.match(ui("subtitle").textContent,/51/);
+      select.value="0";
+      select.onchange();
+      assert.equal(ui("study").hidden,false);
+      assert.deepEqual(values(),[48,48,145]);
+      assert.equal(ui("issueFilter").value,"");
+    }
   }
 } else assert.equal($("study").hidden,true);
 if(suites[0].cases.some(c=>c.id==="v002") && bundledRules(suites[0])){
