@@ -18,10 +18,14 @@ const VeritasBuild = (() => {
     return Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("");
   }
 
-  function generate(rows,lang,doc,prefix,records) {
+  function generate(rows,lang,doc,prefix,records,shared=false) {
     const ids = new Set(rows.map(r=>r.id));
     const labels = new Set(rows.map(r=>VeritasCSV.key(r.label)));
     let missing = lang==="cs" ? "NEUVEDENO" : "UNLISTED";
+    if (shared) {
+      missing="QX";
+      for (const code of ids) labels.add(VeritasCSV.key(code));
+    }
     while (rows.some((_,i)=>ids.has(missing+i) || labels.has(VeritasCSV.key(missing+i)))) missing+="X";
     rows.forEach((row,i)=>{
       const other = rows[(i+1)%rows.length], swap = i%2 && rows.length>2;
@@ -84,17 +88,18 @@ const VeritasBuild = (() => {
   }
 
   async function build(tables,lang,track,version) {
-    if (!["cs","en","both"].includes(lang) || !["text","structured"].includes(track))
+    if (!["cs","en","both","paired"].includes(lang) || !["text","structured"].includes(track))
       throw new VeritasCSV.Problem("template");
-    if (!tables.length || tables.length>20 || tables.reduce((n,r)=>n+r.length,0)*(lang==="both"?6:3)>5000)
+    const shared=lang==="paired", bilingual=lang==="both" || shared;
+    if (!tables.length || tables.length>20 || tables.reduce((n,r)=>n+r.length,0)*(bilingual?6:3)>5000)
       throw new VeritasCSV.Problem("large");
     const records = [], documents = {};
     const multiple = tables.length>1;
     tables.forEach((rows,i)=>{
       const doc = VeritasCSV.docName(tables.length,i), prefix = multiple ? doc+"-" : "";
       documents[doc] = rows;
-      if (lang==="both") {
-        for (const code of ["cs","en"]) generate(rows,code,doc,prefix+code+"-",records);
+      if (bilingual) {
+        for (const code of ["cs","en"]) generate(rows,code,doc,prefix+code+"-",records,shared);
       } else generate(rows,lang,doc,prefix,records);
     });
     const ordering = entry=>(multiple ? entry.input.doc+"\n" : "")+entry.input.question;
@@ -106,7 +111,7 @@ const VeritasBuild = (() => {
     const rows = multiple ? documents : documents.custom;
     const tag = (await digest(canonical([rows,lang,records.map(r=>r.input)]))).slice(0,16);
     const cases = records.map(({input,gold},i)=>{
-      const id = "x"+tag+"-"+String(i+1).padStart(4,"0");
+      const id = (shared ? "b" : "x")+tag+"-"+String(i+1).padStart(4,"0");
       return {id,...input,gold:{id,...gold}};
     });
     const inputs = cases.map(({id,doc,lang,question,query})=>track==="structured"

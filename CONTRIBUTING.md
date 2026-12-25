@@ -58,6 +58,8 @@ For an optional layout and download test, install Playwright in a separate devel
 
 ## Build the download locally
 
+The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
+
 From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report using only the committed source, checks its bytes and generates a separate CS-EN.html. It packages the source, both offline pages, a standalone wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
 
 ## Propose a change

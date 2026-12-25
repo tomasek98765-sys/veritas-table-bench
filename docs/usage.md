@@ -41,6 +41,29 @@ The generator creates three questions per row for **--lang cs** or **--lang en**
 
 The full suite includes gold.jsonl and selector annotations. Give your reader only the exported directory. The CSV or PDF inside still contains the original data. Use files you have permission to share.
 
+### Check bilingual coverage
+
+Choose the comparison you want **before** creating the reader packet. Both bilingual modes generate six questions per row. They use different case IDs, so keep the suite that produced each packet.
+
+| Browser | Python build option | Missing ID or label | Comparable queries per row |
+| --- | --- | --- | ---: |
+| CS + EN | **--lang both** | Localized, e.g. NEUVEDENO0 and UNLISTED0 | 2 |
+| CS + EN · pair all | **--lang paired** | Shared, e.g. QX0 in both languages | 3 |
+
+The generated missing selectors are deliberately artificial. Veritas extends the QX prefix to avoid collisions with existing IDs and labels in that document. A reader might learn the pattern. For a stronger evaluation, include realistic missing terms in [authored questions](#write-your-own-questions) and review each translation. Pairing checks the document and selectors only.
+
+~~~sh
+python -m veritas build --table examples/tiny.csv --lang paired --out runs/paired
+python -m veritas check --suite runs/paired --languages
+python -m veritas export --suite runs/paired --out runs/paired-task
+python -m veritas check --suite runs/paired --packet runs/paired-task --require-full-pairing
+python -m veritas demo --suite runs/paired --require-full-pairing --out runs/paired-demo
+~~~
+
+The four rows produce 24 cases and 12 matched queries. Four are answerable, four conflict and four have missing information. **check --languages** shows counts without requiring predictions or saving files. Add **--require-full-pairing** to **check**, **demo**, **score**, **compare** or **restore** to require at least one pair and zero unmatched or ambiguous cases. It implies **--languages**. Incomplete coverage exits **2** and creates no report. The option does not require correct or identical answers. Combine it with [a consistency check](#compare-czech-and-english-responses) to enforce both coverage and agreement.
+
+For a larger offline test, run **python -m tools.recovery_demo --paired --lines 500 --batch-size 257 --out runs/recovery-paired**. It creates 60,000 synthetic questions, interrupts a local rule twice, and checks that every recovered batch and score file is identical to an uninterrupted run. Start with **--lines 1** for 120 questions. The large example writes several hundred megabytes.
+
 ### Write your own questions
 
 Use **build --cases FILE** to replace the automatic generator with your own wording. Use only material you can share with your intended readers. The separate recipe is UTF-8 CSV with a comma, semicolon or tab separator. Keep the following header in this order. The separator is detected from the header independently of **--delimiter** for the source tables.
@@ -327,7 +350,7 @@ The exercise uses structured input and two fictional price lists. One rule looks
 
 - Match exactly one Czech and one English question in the same document with the same case-sensitive ID and the same label after whitespace normalization and Unicode case folding. This tests alignment of the annotated query. Check the translation and surrounding instructions separately.
 - **aligned** counts pairs. A group with a single language contributes its size to **unmatched_cases**. If both languages appear with a duplicate on either side, the whole group contributes to **ambiguous_cases**. Thus **2 × aligned + unmatched_cases + ambiguous_cases = total**.
-- These are separate from the answer–conflict pairs in the score table. Across the 500 fixed cases only the Census suite has matched bilingual queries, just two. To get broader coverage, use **build --lang both** or author both versions with **--cases**.
+- These are separate from the answer–conflict pairs in the score table. Across the 500 fixed cases only the Census suite has matched bilingual queries, just two. For full coverage use **build --lang paired** or author both versions with **--cases** and [verify the result](#check-bilingual-coverage).
 
 ### Interpreting languages.json
 

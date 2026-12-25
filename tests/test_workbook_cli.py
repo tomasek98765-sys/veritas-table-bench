@@ -55,6 +55,17 @@ class WorkbookCLITests(unittest.TestCase):
         self.rejected(self.csv, "--sheet", "Data")
 
     @unittest.skipUnless(Workbook, "requires openpyxl")
+    def test_paired_workbook_is_portable_and_identical_to_csv(self):
+        workbook().save(self.xlsx)
+        for table, folder in ((self.xlsx, "sheet"), (self.csv, "csv")):
+            target = self.root / folder
+            self.cli("build", "--table", table, "--lang", "paired", "--out", target)
+            text = self.cli("check", "--suite", target, "--require-full-pairing")
+            self.assertIn("6 matched queries (answer 2, conflict 2, unknown 2)", text)
+        for name in ("questions.jsonl", "gold.jsonl", "documents/custom.csv"):
+            self.assertEqual((self.root / "sheet" / name).read_bytes(), (self.root / "csv" / name).read_bytes())
+
+    @unittest.skipUnless(Workbook, "requires openpyxl")
     def test_single_sheet_matches_csv_through_demo(self):
         workbook().save(self.xlsx)
         csv_suite, xlsx_suite = self.root / "csv", self.root / "xlsx"

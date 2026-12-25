@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev12 · Development preview
+
+- Match missing IDs and labels across Czech and English with **build --lang paired** or **CS + EN · pair all** in the offline CSV builder. Existing generators keep their original questions, IDs and references. Both interfaces can restore the new format and still read dev11 reports.
+- [Check bilingual coverage](docs/usage.md#check-bilingual-coverage) by expected decision before a reader run. Use **--require-full-pairing** to stop on missing or ambiguous counterparts. Add **--paired** to the recovery exercise to verify all 30,000 pairs at its largest size.
+- Avoid per-selector regular expression compilation during question and reference checks. Keep the same Unicode boundary rules.
+
 ## 0.3.0.dev11 · Development preview
 
 - Compare each matched Czech/English pair to its baseline in the offline report and in **languages.json**. Distinguish new, resolved and persistent differences. Select a count to inspect both questions.

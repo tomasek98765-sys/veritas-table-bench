@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0.dev12
+
+Linux and Python 3.12.14 passed 247 tests with both optional readers, or 223 with 24 skips using only the standard library and Node.js. The 12 original predictions matched byte for byte and the four JSON reports matched except for the version. Node.js 24 checked 3,000 views in the starter and 8,328 in the extended replay, including the bilingual CSV controls in a simulated DOM. This revision has no separate browser layout check.
+
+The largest **tools.recovery_demo --paired** exercise interrupted a local lookup rule after 40,002 and 50,001 of 60,000 replies. The recovered 234 batches and six scoring files matched the uninterrupted run byte for byte. Its 30,000 CS/EN matches comprised 10,000 answers, 10,000 conflicts and 10,000 missing terms. The original **--lang both** matched 20,000 queries on the same rows. Its 20,000 localized missing-term questions remained unmatched as expected.
+
+On this machine, three runs of **check --require-full-pairing** on the same 60,000 cases took a median of 10.69 seconds before and 5.62 seconds after changing the literal search. These timings include interpreter startup. They describe one environment and provide no general speed guarantee.
+
 ## 0.3.0.dev11
 
 On Linux, Python 3.12.14 passed 236 tests with both optional readers and 213 with 23 skips without site packages. All 12 fixed predictions matched the dev10 snapshot byte for byte. The four report JSON files matched after removing only the version field. The seven-suite replay passed 8,328 simulated case views with Node.js 24. The two examples in CS-EN.html passed 480 views.

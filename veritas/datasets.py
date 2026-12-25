@@ -11,6 +11,7 @@ from .data import FIELDS, Suite, load_suite, write_jsonl
 from .ingest import CsvFormat, document_names, import_documents
 
 BUILTINS = ("benchmark", "challenge", "stress", "reference")
+LANGUAGES = ("en", "cs", "both", "paired")
 
 
 def resolve_suite(name: str) -> Path:
@@ -22,7 +23,8 @@ def resolve_suite(name: str) -> Path:
     return (installed if installed.is_dir() else package.parent) / name
 
 
-def _questions(rows: list[dict], lang: str, pair_prefix: str, doc: str) -> list[tuple[dict, dict]]:
+def _questions(rows: list[dict], lang: str, pair_prefix: str, doc: str, *,
+               shared: bool = False) -> list[tuple[dict, dict]]:
     """Construct a minimal pair and one missing-selector case for every row."""
     # Keep code and name syntactically distinct even when an ID is a word.
     template = ('What value is listed for ID {code} and label “{label}”?'
@@ -31,6 +33,11 @@ def _questions(rows: list[dict], lang: str, pair_prefix: str, doc: str) -> list[
     labels = {row["label"].casefold() for row in rows}
     # Use absent terms guaranteed to differ from every entry of the same kind.
     missing = "UNLISTED" if lang == "en" else "NEUVEDENO"
+    if shared:
+        # Keep the absent selector identical in both languages. Also avoid an
+        # existing ID that differs only in case, for case-insensitive readers.
+        missing = "QX"
+        labels.update(code.casefold() for code in ids)
     while any((missing + str(i)) in ids or (missing + str(i)).casefold() in labels
               for i in range(len(rows))):
         missing += "X"
@@ -61,8 +68,8 @@ def _questions(rows: list[dict], lang: str, pair_prefix: str, doc: str) -> list[
 def create_suite(table: Path | Sequence[Path], folder: Path, lang: str = "en", *,
                  sheet: str | None = None, csv_format: CsvFormat | None = None) -> None:
     """Build independently scoped cases. Preserve legacy single-table IDs and ordering."""
-    if lang not in ("cs", "en", "both"):
-        raise ValueError("use en, cs or both")
+    if lang not in LANGUAGES:
+        raise ValueError("use en, cs, both or paired")
     tables = [table] if isinstance(table, Path) else list(table)
     documents = import_documents(tables, sheet=sheet, csv_format=csv_format or CsvFormat())
     write_generated(generated_suite(folder, documents, lang))
@@ -70,13 +77,16 @@ def create_suite(table: Path | Sequence[Path], folder: Path, lang: str = "en", *
 
 def generated_suite(folder: Path, documents: dict[str, list[dict]], lang: str) -> Suite:
     """Derive cases and references in memory from validated table rows."""
+    if lang not in LANGUAGES:
+        raise ValueError("use en, cs, both or paired")
     multiple = len(documents) > 1
+    shared = lang == "paired"
     records = []
     for doc, rows in documents.items():
         prefix = f"{doc}-" if multiple else ""
-        if lang == "both":
+        if lang in ("both", "paired"):
             for language in ("cs", "en"):
-                records.extend(_questions(rows, language, f"{prefix}{language}-", doc))
+                records.extend(_questions(rows, language, f"{prefix}{language}-", doc, shared=shared))
         else:
             records.extend(_questions(rows, lang, prefix, doc))
 
@@ -93,9 +103,10 @@ def generated_suite(folder: Path, documents: dict[str, list[dict]], lang: str) -
     canonical = json.dumps([inputs, lang, [r[0] for r in records]],
                            sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     tag = hashlib.sha256(canonical.encode()).hexdigest()[:16]
+    kind = "b" if shared else "x"
     questions, gold = [], []
     for i, (q, g) in enumerate(records, 1):
-        uid = f"x{tag}-{i:04d}"
+        uid = f"{kind}{tag}-{i:04d}"
         questions.append(dict(id=uid, **q))
         gold.append(dict(id=uid, **g))
     return Suite(folder, documents, questions, gold, "csv")

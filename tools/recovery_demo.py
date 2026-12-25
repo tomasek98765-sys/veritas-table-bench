@@ -34,7 +34,7 @@ def _same_files(first: Path, second: Path) -> int:
     return len(names)
 
 
-def generate(output: Path, *, lines: int = 10, batch_size: int = 25) -> dict:
+def generate(output: Path, *, lines: int = 10, batch_size: int = 25, paired: bool = False) -> dict:
     if not 1 <= lines <= 500 or batch_size < 1:
         raise ValueError("choose 1 to 500 lines and a positive batch size")
     total = lines * len(STOPS) * 2 * 6
@@ -44,10 +44,11 @@ def generate(output: Path, *, lines: int = 10, batch_size: int = 25) -> dict:
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(FIELDS)
             writer.writerows(readings(lines))
-        _call(work, "build", "--table", table, "--lang", "both", "--out", suite)
+        _call(work, "build", "--table", table, "--lang", "paired" if paired else "both", "--out", suite)
         flags = ["--suite", suite, "--track", "text", "--batch-size", batch_size]
+        policy = ["--require-full-pairing"] if paired else []
         _call(work, "export", *flags, "--out", packet)
-        _call(work, "check", *flags, "--packet", packet)
+        _call(work, "check", *flags, "--packet", packet, *policy)
         full = work / "continuous"
         _call(work, "read", "--packet", packet, "--out", full)
         partial = work / "partial"
@@ -72,10 +73,15 @@ def generate(output: Path, *, lines: int = 10, batch_size: int = 25) -> dict:
         batches = _same_files(full, partial)
         for folder, name in [(full, "control"), (partial, "recovered")]:
             _call(work, "score", "--suite", suite, "--track", "text", "--run", f"reader={folder}",
-                  "--breakdown", "lang", "--junit", "--out", work / name)
+                  "--breakdown", "lang", "--junit", "--out", work / name, *policy)
         files = _same_files(work / "control", work / "recovered")
         result = {"table_rows": total // 6, "questions": total, "received": [*received, total],
                   "batch_size": batch_size, "identical_batches": batches, "identical_score_files": files}
+        if paired:
+            diagnostic = json.loads((work / "recovered" / "languages.json").read_bytes())
+            if diagnostic["aligned"] * 2 != total or diagnostic["runs"][0]["both_passed"] * 2 != total:
+                raise ValueError("expected a passing response in both languages for every query")
+            result["paired_queries"] = diagnostic["aligned"]
         (work / "verification.json").write_text(json.dumps(result, indent=2) + "\n",
                                                 encoding="utf-8", newline="\n")
     return result
@@ -86,9 +92,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="new directory")
     parser.add_argument("--lines", type=int, default=10, help="train lines, 20 rows per line (1 to 500)")
     parser.add_argument("--batch-size", type=int, default=25)
+    parser.add_argument("--paired", action="store_true",
+                        help="match all CS/EN queries and verify both replies after recovery")
     args = parser.parse_args()
     try:
-        result = generate(args.out, lines=args.lines, batch_size=args.batch_size)
+        result = generate(args.out, lines=args.lines, batch_size=args.batch_size, paired=args.paired)
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

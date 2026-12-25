@@ -4,9 +4,9 @@
 
 **Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations on 500 Czech and English questions. Bring your own CSV or test an assistant with an answer-key-free task packet. The browser and Python scorer work offline.
 
-**[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/Veritas-0.3.0.dev11.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/veritas_table_bench-0.3.0.dev11-py3-none-any.whl) · [MIT license](LICENSE)
+Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-Extract the development preview **0.3.0.dev11** and open **START.html** in a browser. No installation or API key is required. For a focused exercise, open **CS-EN.html** in the same folder. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
+This guide covers **0.3.0.dev12**. If you already have the ZIP, extract it and open **START.html** in a browser. No installation or API key is required. For the two bilingual exercises open **CS-EN.html** in the same folder. The public dev10 ZIP contains the first exercise. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
 
 ## A price can be genuine and still be wrong
 
@@ -51,6 +51,15 @@ The bundled **START.html** lets you explore all four suites and the saved reader
 Open the downloaded **START.html**, select **EN → Build from CSV → Try an example** and choose **Create suite**. The three-row example gives 18 bilingual questions. A template reader using only the ID gets 10 of 18 right, including six prices and four absent IDs. The reader using both selectors gets all 18. These rules parse the fixed wording and illustrate scoring before you try an assistant.
 
 For your own data, select one or more files, set the format and choose four columns. Review the rows and document order, select the language and create the suite. Only selected columns enter the task. Everything runs locally. Use **Save and open** before reloading. See [browser limits and Python compatibility](docs/usage.md#build-from-csv-in-the-browser).
+
+For a like-for-like comparison, select **CS + EN · pair all** in dev12. The sample produces nine comparable queries, including three about absent IDs or labels. The original **CS + EN** option localizes missing terms, so only six of the nine queries can be matched.
+
+~~~sh
+python -m veritas build --table examples/tiny.csv --lang paired --out runs/paired
+python -m veritas check --suite runs/paired --require-full-pairing
+~~~
+
+The four-row CSV gives 12 matched queries. [Check coverage before testing](docs/usage.md#check-bilingual-coverage) to catch missing or duplicated counterparts.
 
 ## Test your own assistant
 

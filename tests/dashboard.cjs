@@ -648,6 +648,23 @@ async function readerTest(){
   assert.ok(pressed(ui("report").lastChild));
 }
 async function builderTest(){
+  for (const english of [false,true]) {
+    const {$:ui}=boot(packet);
+    if (english) ui("en").onclick();
+    ui("openBuilder").onclick();
+    await ui("csvSample").onclick();
+    assert.equal(ui("buildLang").value,"both");
+    assert.match(ui("buildPaired").textContent,english ? /pair all/ : /párovat vše/);
+    ui("buildLang").value="paired";
+    ui("buildLang").onchange();
+    assert.match(ui("buildCount").textContent,english ? /Questions 18 · CS \/ EN pairs 9/ : /Otázky 18 · Dvojice CS \/ EN 9/);
+    await ui("buildSubmit").onclick();
+    assert.equal(ui("builder").open,false,ui("buildStatus").textContent);
+    if(ui("analyze").getAttribute("aria-expanded")!=="true") ui("analyze").onclick();
+    assert.equal(ui("languageReview").hidden,false);
+    assert.match(ui("languageNote").textContent,english ? /^Pairs 9\./ : /^Dvojice 9\./);
+    assert.match(ui("report").children[2].textContent,/18 \/ 18/);
+  }
   const {$:ui}=boot(packet);
   ui("openBuilder").onclick();
   assert.ok(ui("builder").open && ui("buildSubmit").disabled);

@@ -13,11 +13,13 @@
         idColumn:"ID", labelColumn:"Název", valueColumn:"Hodnota", unitColumn:"Jednotka",
         mappingNote:"Ostatní sloupce se do sady ani do zadání nepřenesou. Zkontroluj výběr u všech souborů.",
         previewTitle:"Náhled vybraných dat", suiteLabel:"Název sady", buildLangLabel:"Jazyk otázek",
+        buildPaired:"CS + EN · párovat vše",
         trackLabel:"Zadání", buildText:"Otázka a tabulka", buildStructured:"Navíc ID a název",
         buildSubmit:"Vytvořit sadu", buildCancel:"Zrušit"
       },
       own:"Moje sada", close:"Zavřít tvorbu sady", row:"Řádek", choose:"Vyber sloupec",
       rows:"Řádky", questions:"Otázky", sources:"Tabulky", up:"Přesunout výš", down:"Přesunout níž",
+      paired:"Dvojice CS / EN",shared:"Shodné kódy a názvy i u chybějících údajů.",
       loading:"Načítám tabulky…", creating:"Připravuji otázky a zadání…",
       sampleName:"Vzorový ceník bez vlastního souboru", note:"Místní sada z CSV. Pravidla čtou přesnou šablonu otázky. Přes tlačítko Vlastní odpovědi stáhneš zadání a vyhodnotíš další běh.",
       structured:"Místní sada z CSV. Pravidla využívají zadané ID a název. Zadání včetně obou údajů najdeš pod tlačítkem Vlastní odpovědi.",
@@ -50,11 +52,13 @@
         idColumn:"ID", labelColumn:"Label", valueColumn:"Value", unitColumn:"Unit",
         mappingNote:"All other columns are left out of the suite and task packet. Check each file before continuing.",
         previewTitle:"Selected data preview", suiteLabel:"Suite name", buildLangLabel:"Question language",
+        buildPaired:"CS + EN · pair all",
         trackLabel:"Task", buildText:"Question and table", buildStructured:"Include ID and label",
         buildSubmit:"Create suite", buildCancel:"Cancel"
       },
       own:"My suite", close:"Close CSV builder", row:"Row", choose:"Choose column",
       rows:"Rows", questions:"Questions", sources:"Tables", up:"Move up", down:"Move down",
+      paired:"CS / EN pairs",shared:"Both languages use the same missing IDs and labels.",
       loading:"Reading tables…", creating:"Preparing questions and task packet…",
       sampleName:"Built-in example price list", note:"Local CSV suite. The rules parse the fixed question template. Choose Test your answers to download the task or score another run.",
       structured:"Local CSV suite. The rules use the supplied ID and label. Choose Test your answers to get the task with both fields included.",
@@ -110,7 +114,8 @@
         return csv.select(source,columns,$("csvDecimal").value==="comma");
       });
       const total = selected.reduce((n,rows)=>n+rows.length,0);
-      const count = total*($("buildLang").value==="both" ? 6 : 3);
+      const paired=$("buildLang").value==="paired";
+      const count = total*($("buildLang").value==="both" || paired ? 6 : 3);
       if (count>5000) throw new csv.Problem("large");
       const heads = [w.ui.idColumn,w.ui.labelColumn,w.ui.valueColumn,w.ui.unitColumn];
       setContent("previewHead",...heads.map(title=>el("th","",title)));
@@ -133,7 +138,9 @@
       const name=$("suiteName").value;
       if (!VeritasScore.printable(name) || suites.some(s=>s.title===name || s.title_en===name))
         return fail(new csv.Problem("name"));
-      $("buildCount").textContent=[w.sources+" "+selected.length,w.rows+" "+total,w.questions+" "+count].join(" · ");
+      const counts=[w.sources+" "+selected.length,w.rows+" "+total,w.questions+" "+count];
+      if (paired) counts.push(w.paired+" "+count/2+". "+w.shared);
+      $("buildCount").textContent=counts.join(" · ");
       tables=selected;
       $("buildSubmit").disabled=false;
     } catch (error) { fail(error,sources[at]); }

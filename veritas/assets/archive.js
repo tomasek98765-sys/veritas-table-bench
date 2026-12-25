@@ -77,7 +77,9 @@ const VeritasArchive = (() => {
       });
       return csv.select({header:csv.fields,values},csv.fields,false);
     });
-    const lang=langs.size===2 ? "both" : [...langs][0];
+    // The prefix selects the generator. open() still verifies all evidence.
+    const paired=typeof saved.cases[0]?.id==="string" && saved.cases[0].id.startsWith("b");
+    const lang=langs.size===2 ? (paired ? "paired" : "both") : [...langs][0];
     requireValue(tables.reduce((n,t)=>n+t.length,0)*3*langs.size===saved.cases.length,"evidence");
     return (await VeritasBuild.build(tables,lang,saved.track==="structured" ? "structured" : "text",version)).report;
   }

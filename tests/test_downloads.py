@@ -9,6 +9,9 @@ from tools.package_release import write_zip
 from veritas import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
+# Keep the current public links usable while a newer build is tested locally.
+PUBLISHED = "0.3.0.dev10"
+BASE = f"https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v{PUBLISHED}/"
 
 
 class DownloadTests(unittest.TestCase):
@@ -16,9 +19,13 @@ class DownloadTests(unittest.TestCase):
         for name in ("README.md", "README.cs.md"):
             with self.subTest(guide=name):
                 guide = (ROOT / name).read_text(encoding="utf-8")
-                for file in (f"Veritas-{__version__}.zip", "SHA256SUMS",
-                             f"veritas_table_bench-{__version__}-py3-none-any.whl"):
-                    self.assertIn(f"/downloads/v{__version__}/{file})", guide)
+                self.assertIn(f"**{__version__}**", guide)
+                line, = [row for row in guide.splitlines() if "/heads/downloads/" in row]
+                self.assertIn(f"· {PUBLISHED} ·", line)
+                self.assertEqual(line.count("/heads/downloads/"), 3)
+                for file in (f"Veritas-{PUBLISHED}.zip", "SHA256SUMS",
+                             f"veritas_table_bench-{PUBLISHED}-py3-none-any.whl"):
+                    self.assertIn(f"]({BASE}{file})", line)
 
     def test_the_zip_is_portable_and_independent_of_file_order_and_location(self):
         files = {"START.html": b"<html>demo</html>", "CS-EN.html": "Příklady".encode(),

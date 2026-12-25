@@ -15,7 +15,7 @@ from . import __version__
 from .baselines import demo_runs
 from .batches import progress, read_batches, write_batches
 from .data import Suite, load_suite, read_jsonl, write_jsonl
-from .datasets import BUILTINS, create_suite, packet_guide, resolve_suite
+from .datasets import BUILTINS, LANGUAGES, create_suite, packet_guide, resolve_suite
 from .ingest import DELIMITERS, ENCODINGS, CsvFormat
 from .report import breakdown, build_report, summary_table, write_report
 
@@ -49,8 +49,9 @@ def _parser() -> argparse.ArgumentParser:
     csv_group.add_argument("--encoding", choices=ENCODINGS, default="utf-8")
     csv_group.add_argument("--decimal-comma", action="store_true",
                            help="read fractions with a comma, reject decimal points")
-    build.add_argument("--lang", choices=["en", "cs", "both"],
-                       help="automatic questions only, default en")
+    build.add_argument("--lang", choices=LANGUAGES,
+                       help="automatic questions only, default en. Use paired for identical CS/EN "
+                            "selectors including missing IDs and labels, both for localized missing terms")
     build.add_argument("--cases", type=Path,
                        help="author questions from a separate UTF-8 CSV with one pair or unknown per row")
     build.add_argument("--out", type=Path, required=True, help="new suite directory")
@@ -97,7 +98,12 @@ def _parser() -> argparse.ArgumentParser:
                          + (" (default: match a built-in or regenerate a CSV suite)" if name == "restore" else ""))
         cmd.add_argument("--source", choices=["csv", "pdf"], default="csv",
                          help="PDF mode extracts and checks every cell against CSV")
+        if name != "export":
+            cmd.add_argument("--require-full-pairing", action="store_true",
+                             help="require every question to have one CS/EN counterpart, implies --languages")
         if name == "check":
+            cmd.add_argument("--languages", action="store_true",
+                             help="show CS/EN query coverage by expected decision before scoring")
             cmd.add_argument("--packet", type=Path, help="verify an original export against the suite")
             cmd.add_argument("--track", choices=["text", "structured"], help="expected packet track (text by default)")
             cmd.add_argument("--batch-size", type=int, help="require the original export batch size")
@@ -272,10 +278,18 @@ def _exit_status(args: argparse.Namespace, report: dict) -> int:
 
 def _verify(name: str, source: str):
     suite = load_suite(resolve_suite(name), source)
-    print(f"Verified {len(suite.documents)} {source.upper()} tables, "
+    tables = len(suite.documents)
+    print(f"Verified {tables} {source.upper()} table{'s' if tables != 1 else ''}, "
           f"{sum(map(len, suite.documents.values()))} rows, "
           f"{len(suite.questions)} cases.")
     return suite
+
+
+def _check_pairing(args: argparse.Namespace, suite: Suite) -> None:
+    if args.languages or args.require_full_pairing:
+        from .languages import coverage
+
+        print(coverage(suite.questions, suite.gold, require_all=args.require_full_pairing))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -313,7 +327,9 @@ def main(argv: list[str] | None = None) -> int:
             suite = load_suite(resolve_suite(args.suite), args.source)
             verify_export(args.packet, suite, args.track or "text", args.batch_size,
                           prompt_language=args.prompts, prompt_bytes=args.prompt_bytes)
-            print(f"Verified packet: {len(suite.questions)} cases, {len(suite.documents)} documents, "
+            _check_pairing(args, suite)
+            docs = len(suite.documents)
+            print(f"Verified packet: {len(suite.questions)} cases, {docs} document{'s' if docs != 1 else ''}, "
                   f"{args.track or 'text'} track, {args.source.upper()} source.")
             return 0
         if args.command == "check" and (args.track or args.batch_size is not None
@@ -325,7 +341,9 @@ def main(argv: list[str] | None = None) -> int:
             total = 0
             for name in BUILTINS:
                 print(name, end=": ")
-                total += len(_verify(name, args.source).questions)
+                part = _verify(name, args.source)
+                _check_pairing(args, part)
+                total += len(part.questions)
             print(f"Total: {total} cases")
             return 0
         if args.command in ("export", "demo") and args.batch_size is not None and args.batch_size < 1:
@@ -337,6 +355,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command != "restore":
             suite = _verify(args.suite, args.source)
         if args.command == "check":
+            _check_pairing(args, suite)
             return 0
         if args.command == "export":
             _export(args, suite)
@@ -366,11 +385,15 @@ def main(argv: list[str] | None = None) -> int:
             new_only = args.command != "demo" and args.fail_on_new_language_difference
             language_gate = new_only or (args.command != "demo" and args.fail_on_language_difference)
             language_failed = False
-            if args.languages or language_gate:
-                from .languages import counts_only, summary as language_summary
+            include_languages = args.languages or language_gate or args.require_full_pairing
+            if include_languages:
+                from .languages import counts_only, require_full_pairing, summary as language_summary
                 from .languages import diagnose as compare_languages
 
                 languages = compare_languages(report)
+                if args.require_full_pairing:
+                    require_full_pairing(languages["aligned"], languages["unmatched_cases"],
+                                         languages["ambiguous_cases"])
                 if language_gate and not languages["aligned"]:
                     option = "--fail-on-new-language-difference" if new_only else "--fail-on-language-difference"
                     raise ValueError(f"{option} needs at least one matched CS/EN query")
@@ -417,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Report: {args.out / 'report.html'}")
             if args.command == "restore":
                 print(f'Restored all runs. Use --suite "{original or (args.out / "suite").resolve()}"')
-        if args.languages or language_gate:
+        if include_languages:
             print(language_summary(public))
         if args.scope:
             print(f"Scope: {scope['with_alternative']} of {scope['total']} cases have an alternative in another table")

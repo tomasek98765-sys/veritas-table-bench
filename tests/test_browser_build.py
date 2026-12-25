@@ -86,10 +86,16 @@ class BrowserBuildTests(unittest.TestCase):
     def test_identical_czech_months_and_all_language_options(self):
         tiny = (ROOT / "examples/tiny.csv").read_bytes()
         entries = [request(tiny, lang=lang, track=track)
-                   for lang in ("cs", "en", "both") for track in ("text", "structured")]
+                   for lang in ("cs", "en", "both", "paired") for track in ("text", "structured")]
         entries.extend(request(*(p.read_bytes() for p in PRICES), fmt=FORMAT, track=track)
                        for track in ("text", "structured"))
         self.compare(entries)
+
+    def test_shared_unknowns_avoid_ids_and_labels_in_each_document(self):
+        table = b"id,label,value,unit\nQX0,qxx1,1,m\nqxxx2,Dva,2,m\nOther,Tri,3,m\n"
+        other = table.replace(b"qxx1", b"One").replace(b"QX0", b"First")
+        self.compare([request(table, other, lang="paired", track=track)
+                      for track in ("text", "structured")])
 
     def test_encodings_escaped_data_casefold_and_absent_term_collisions(self):
         windows = ('Kód;Název;Cena;Měna;Poznámka\r\n001;"Čaj; s medem";-0,50;Kč;"SECRET_IGNORED\r\n'
@@ -140,5 +146,7 @@ class BrowserBuildTests(unittest.TestCase):
             (request(*([normal]*21)), "large"),
             (request(normal.replace(b"Tea", b"a"*4097)), "large"),
             (request(b"id,label,value,unit\n"+b"".join(f"{i},Item {i},1,m\n".encode() for i in range(834))), "large"),
+            (request(b"id,label,value,unit\n"+b"".join(f"{i},Item {i},1,m\n".encode() for i in range(834)),
+                     lang="paired"), "large"),
         ]
         self.assertEqual([r.get("error") for r in browser([v[0] for v in variants])], [v[1] for v in variants])

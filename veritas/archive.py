@@ -21,7 +21,7 @@ from .report import build_report
 
 REPORT_VERSIONS = ("0.2.0", "0.3.0.dev1", "0.3.0.dev2", "0.3.0.dev3",
                    "0.3.0.dev4", "0.3.0.dev5", "0.3.0.dev6", "0.3.0.dev7", "0.3.0.dev8", "0.3.0.dev9",
-                   "0.3.0.dev10", __version__)
+                   "0.3.0.dev10", "0.3.0.dev11", __version__)
 
 
 def _named(runs: object) -> dict[str, dict]:
@@ -130,6 +130,9 @@ def _regenerate(report: dict, folder: Path) -> Suite:
             raise ValueError("invalid case language in report")
         languages.add(case["lang"])
     lang = "both" if len(languages) == 2 else next(iter(languages))
+    # A prefix only selects the generator. _rebuild checks every field and the digest.
+    if lang == "both" and str(cases[0].get("id", "")).startswith("b"):
+        lang = "paired"
     documents = {}
     for name in names:
         rows = docs[name]

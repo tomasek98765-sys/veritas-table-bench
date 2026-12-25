@@ -4,9 +4,9 @@
 
 **Umí asistent poznat, že si otázka protiřečí?** Veritas kontroluje, zda odpověď odpovídá zdrojové tabulce. Ověřuje číslo, znaménko, jednotku i citované řádky.
 
-**[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/Veritas-0.3.0.dev11.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev11/veritas_table_bench-0.3.0.dev11-py3-none-any.whl)
+Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Rozbal vývojovou verzi **0.3.0.dev11** a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani připojení k internetu. V souboru **CS-EN.html** si můžeš vyzkoušet porovnávání českých a anglických odpovědí. V prohlížeči s jiným jazykem než češtinou nebo slovenštinou přepneš ovládání tlačítkem **CS**.
+Tento návod popisuje **0.3.0.dev12**. Pokud už máš ZIP, rozbal ho a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani internet. V **CS-EN.html** si můžeš vyzkoušet dvě porovnání českých a anglických odpovědí. Veřejný ZIP dev10 obsahuje první ukázku. Jazyk ovládání přepneš tlačítkem **CS**.
 
 V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Plus stojí **690 Kč** a má kód **B07**. U otázky „Kolik stojí A12 Plus?“ je správné upozornit na rozpor a uvést oba řádky. U otázky „Kolik stojí A12 Start?“ stačí částka 490 Kč s citací A12.
 
@@ -40,6 +40,15 @@ Ukázka je oddělená od 500 původních otázek a používá pravidla se zámě
 4. Stiskni **Vytvořit sadu**. Ve vzoru při volbě CS + EN vznikne 18 otázek. Pravidlo čtoucí jen ID uspěje v 10 z 18 případů. Správně vrátí šest cen a ve čtyřech otázkách pozná, že kód chybí. Pravidlo pro oba údaje přečte přesnou šablonu a uspěje ve všech 18 případech. Výsledek modelu získáš až po vložení jeho odpovědí.
 
 Zpracování probíhá v prohlížeči. Před obnovením stránky si ulož výsledky. Prohlížeč zvládne až 20 CSV, celkem 2 MiB vstupních dat a 5 000 otázek. Pro větší sady a sešity Excel použij Python.
+
+Ve verzi dev12 použij **CS + EN · párovat vše** pro přímé srovnání jazyků. U vzoru tak porovnáš devět dvojic včetně tří dotazů na chybějící údaj. Původní volba **CS + EN** pro ně používá v každém jazyce jiné označení, takže zůstane šest srovnatelných dvojic.
+
+~~~sh
+python -m veritas build --table examples/tiny.csv --lang paired --out runs/dvojice
+python -m veritas check --suite runs/dvojice --require-full-pairing
+~~~
+
+Čtyřřádkové CSV v tomto příkazu dá 12 dvojic. Kontrola odhalí chybějící i nejednoznačné protějšky ještě před zkouškou asistenta.
 
 ## Vyhodnoť vlastní odpovědi bez instalace
 

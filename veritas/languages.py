@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from .data import key
 from .scoring import _decimal
@@ -30,6 +30,27 @@ def alignment(cases: list[dict]) -> dict:
         else:
             pairs.append(sorted(indices, key=lambda i: cases[i]["lang"]))
     return {"pairs": pairs, "unmatched_cases": unmatched, "ambiguous_cases": ambiguous}
+
+
+def require_full_pairing(aligned: int, unmatched: int, ambiguous: int) -> None:
+    """A coverage policy must never turn partial or absent coverage into a pass."""
+    if not aligned or unmatched or ambiguous:
+        raise ValueError(f"--require-full-pairing needs exactly one CS and one EN question per query. "
+                         f"Found {aligned} pairs, {unmatched} unmatched cases and {ambiguous} ambiguous cases. "
+                         "Use build --lang paired or review the authored questions.")
+
+
+def coverage(questions: list[dict], gold: list[dict], *, require_all: bool = False) -> str:
+    """Show usable paired coverage before a reader has produced predictions."""
+    index = alignment(questions)
+    pairs = index["pairs"]
+    by_status = Counter(gold[i]["status"] for i, _ in pairs)
+    unmatched, ambiguous = index["unmatched_cases"], index["ambiguous_cases"]
+    if require_all:
+        require_full_pairing(len(pairs), unmatched, ambiguous)
+    return (f"CS/EN: {len(pairs)} matched queries (answer {by_status['answer']}, "
+            f"conflict {by_status['conflict']}, unknown {by_status['unknown']}), "
+            f"{unmatched} unmatched cases, {ambiguous} ambiguous cases.")
 
 
 def _differences(a: dict, b: dict) -> list[str]:
