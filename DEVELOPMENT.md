@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0rc7
+
+The first rc7 build rejected rc6 reports and still bundled the rc6 starter page. We reproduced both failures, restored the missing version and rebuilt the page. A regression test now checks every compatible change log entry since 0.2.0. Restoring four genuine rc6 reports preserved all scores and all 12 original prediction files byte for byte.
+
+We ran both [English](docs/python-reader.md) and [Czech](docs/python-reader.cs.md) collection examples on Linux with CPython 3.12.14 and 3.13.5. They gave the same 80 records after a pause, a simulated interruption with recovery and a normal run. With the new Python interface, both frozen classifiers reproduced all 13,408 archived responses across four overlapping public studies. These checks used no external model or paid service.
+
+CPython 3.12.14 passed all 441 tests, including the 420 from rc6. Without site packages, 3.12.14 and 3.13.5 each passed 416 and skipped 25 optional checks. The portable HTML was identical across these interpreters. The Python source archive passed 115 targeted tests and reproduced the four studies. Node.js verified 5,184 visible prompts and 10,368 replies in the bilingual review using a simulated DOM. These checks leave browser layout, device downloads and hosted CI unverified.
+
 ## 0.3.0rc6
 
 The [Czech pilot](docs/territories.md) uses 16 rows from two Czech Statistical Office publications. We checked the projected totals, ages, codes and names against the two page images and their text layers. A second implementation rebuilt the 80 prompts and answer keys from the selected data. It agreed on all 160 first-attempt verdicts. Repeated inference with the two archived classifiers matched every original response byte for byte. Neither a generative model nor a paid service was used for these measurements.
