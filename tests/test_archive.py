@@ -64,7 +64,7 @@ class ArchiveTests(unittest.TestCase):
                     self.read(dict(self.report, **{field: value}))
 
     def test_reads_all_prior_development_snapshots(self):
-        for version in (f"0.3.0.dev{n}" for n in range(1, 12)):
+        for version in (f"0.3.0.dev{n}" for n in range(1, 13)):
             self.assertEqual(self.read(dict(self.report, version=version))[2], self.predictions)
 
     def test_invalid_run_names_are_never_inferred(self):

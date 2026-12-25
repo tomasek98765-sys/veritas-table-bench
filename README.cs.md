@@ -6,7 +6,7 @@
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Tento návod popisuje **0.3.0.dev12**. Pokud už máš ZIP, rozbal ho a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani internet. V **CS-EN.html** si můžeš vyzkoušet dvě porovnání českých a anglických odpovědí. Veřejný ZIP dev10 obsahuje první ukázku. Jazyk ovládání přepneš tlačítkem **CS**.
+Tento návod popisuje **0.3.0.dev13**. Pokud už máš ZIP, rozbal ho a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani internet. V **CS-EN.html** si můžeš vyzkoušet dvě porovnání českých a anglických odpovědí. Veřejný ZIP dev10 obsahuje první ukázku. Jazyk ovládání přepneš tlačítkem **CS**.
 
 V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Plus stojí **690 Kč** a má kód **B07**. U otázky „Kolik stojí A12 Plus?“ je správné upozornit na rozpor a uvést oba řádky. U otázky „Kolik stojí A12 Start?“ stačí částka 490 Kč s citací A12.
 

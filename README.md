@@ -6,7 +6,7 @@
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev12**. If you already have the ZIP, extract it and open **START.html** in a browser. No installation or API key is required. For the two bilingual exercises open **CS-EN.html** in the same folder. The public dev10 ZIP contains the first exercise. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
+This guide covers **0.3.0.dev13**. If you already have the ZIP, extract it and open **START.html** in a browser. No installation or API key is required. For the two bilingual exercises open **CS-EN.html** in the same folder. The public dev10 ZIP contains the first exercise. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
 
 ## A price can be genuine and still be wrong
 

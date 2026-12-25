@@ -34,10 +34,13 @@ def _new_output(path: Path):
 
 
 def _parser() -> argparse.ArgumentParser:
+    from .study import add_parser as add_study
+
     parser = argparse.ArgumentParser(
         prog="veritas", description="Offline benchmark for citations in tabular documents")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
+    add_study(commands)
     build = commands.add_parser("build", help="make a test suite from CSV or Excel tables")
     build.add_argument("--table", type=Path, action="append", required=True,
                        help="CSV or XLSX file, repeat for separately scoped documents")
@@ -295,6 +298,10 @@ def _check_pairing(args: argparse.Namespace, suite: Suite) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "study":
+            from .study import execute
+
+            return execute(args)
         if args.command == "progress":
             return _progress(args)
         if args.command in ("read", "retry", "merge", "collect"):
