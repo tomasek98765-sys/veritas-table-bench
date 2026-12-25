@@ -61,9 +61,14 @@ def suites(name: str) -> dict[str, Suite]:
             for slug in names}
 
 
+def overlap_text(text: str) -> str:
+    """Only for comparing datasets, never for changing prompts or scoring answers."""
+    return key(normalize("NFC", text))
+
+
 def overlap_identity(row: dict) -> tuple[str, str]:
     """Canonical equivalence only for overlap checks. ID case and prompt bytes stay intact."""
-    return normalize("NFC", row["id"]), key(normalize("NFC", row["label"]))
+    return normalize("NFC", row["id"]), overlap_text(row["label"])
 
 
 def row_and_query_identities(collection: dict[str, Suite]) -> set[tuple[str, str]]:
@@ -77,7 +82,7 @@ def row_and_query_identities(collection: dict[str, Suite]) -> set[tuple[str, str
 
 
 def _footprint(collection: dict[str, Suite]) -> dict[str, set]:
-    questions = {key(normalize("NFC", q["question"])) for suite in collection.values() for q in suite.questions}
+    questions = {overlap_text(q["question"]) for suite in collection.values() for q in suite.questions}
     return {"question text": questions, "row or query identity": row_and_query_identities(collection)}
 
 

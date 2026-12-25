@@ -23,9 +23,11 @@ def archive(files, prefix=""):
     return output.getvalue()
 
 
-def wheel(version, code, valid=True):
+def wheel(version, code, valid=True, *, queries=None):
     info = f"veritas_table_bench-{version}.dist-info/"
     files = {"veritas/__init__.py": code, info + "METADATA": f"Version: {version}\n".encode()}
+    if queries is not None:
+        files["veritas/_depots/queries.csv"] = queries
     record = ""
     for name, body in files.items():
         digest = base64.urlsafe_b64encode(sha256(body).digest()).decode().rstrip("=")
@@ -125,6 +127,18 @@ class DownloadVerification(unittest.TestCase):
             self.build(**opts)
             with self.subTest(opts=opts), self.assertRaisesRegex(ValueError, reason):
                 checker.verify(self.folder)
+
+    def test_wheel_has_the_exact_public_wordings_declared_in_the_source(self):
+        package = {"veritas/__init__.py": self.code,
+                   "pyproject.toml": b'"veritas._depots" = ["queries.csv"]'}
+        wheel_data = wheel(self.version, self.code, queries=b"example wording\n")
+        with self.assertRaisesRegex(ValueError, "missing Depots"):
+            checker.check_wheel(wheel_data, self.version, package)
+        package["examples/study/evidence/queries.csv"] = b"example wording\n"
+        checker.check_wheel(wheel_data, self.version, package)
+        for missing in (None, b"different wording\n"):
+            with self.subTest(queries=missing), self.assertRaisesRegex(ValueError, "datasets differ"):
+                checker.check_wheel(wheel(self.version, self.code, queries=missing), self.version, package)
 
     def test_changed_question_instructions_metadata_or_extra_answer_file_are_detected(self):
         for key, reason in (("requests.jsonl", "published requests"), ("TASK.txt", "instructions"),

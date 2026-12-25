@@ -33,6 +33,10 @@ class StudyRecordTests(unittest.TestCase):
 
     def test_new_processes_reproduce_the_unedited_raw_results(self):
         self.assertEqual((self.output / "SUMMARY.md").read_bytes(), (ARCHIVE / "SUMMARY.md").read_bytes())
+        receipt = json.loads((self.output / "exposure.json").read_bytes())
+        self.assertEqual(receipt["status"], "archived_replay")
+        self.assertEqual(receipt["run_sha256"], [digest((ARCHIVE / name / "run.json").read_bytes())
+                                                  for name in ("bayes", "tree")])
         for i, name in enumerate(("bayes", "tree")):
             raw = (self.output / "rerun" / name / "responses.jsonl").read_bytes()
             saved = (ARCHIVE / name / "responses.jsonl").read_bytes()

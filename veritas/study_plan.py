@@ -9,12 +9,13 @@ from pathlib import Path
 
 from . import __version__
 from .protocol import (PROTOCOL, Study, check_separation, digest, encoded, object_from,
-                       overlap_identity, read_file, row_and_query_identities, suites)
+                       overlap_identity, overlap_text, read_file, row_and_query_identities, suites)
 from .submission import Submission, check_conditions, validate_system
 
 SCHEMA = "veritas-study-plan-v1"
 MAX_PLAN = 1024 * 1024
 DEPOTS_INDEX = "9d338f9bdf45cb3b643136f7e140c0501cc5f0595b4464182cd16ee1a2f805ab"
+DEPOTS_QUESTIONS = "fa2cd1c93c0682b5b7b16566afe7a591c7162755c03039c2dc1071da9fa8d9ee"
 # The two archived tasks are now available with their first responses. The
 # original unseen classification remains part of the historical record.
 FIRST_PACKET = "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586"
@@ -36,9 +37,9 @@ EXPOSURE_NOTES = {
         "Historické opakování Depots-864. Označení unseen platí jen pro původní test. Otázky jsou nyní veřejné.",
     ),
     "no_known_overlap": (
-        "No known overlap with the development questions or published Depots identities. "
+        "No known overlap. The development and Depots checks found no repeated questions or ID/name pairs. "
         "Prior exposure and independence still need human review.",
-        "Žádná zjištěná shoda s vývojovými otázkami ani veřejnými dvojicemi kódů a názvů z dep. "
+        "V sadách pro vývoj a ve veřejných záznamech z dep nebyly nalezeny stejné otázky ani dvojice kódů a názvů. "
         "Předchozí znalost dat a nezávislost musí ověřit člověk.",
     ),
 }
@@ -53,6 +54,18 @@ def system_file(path: Path) -> dict:
     return _spec(object_from(read_file(path, 16384).decode(), "planned system"))
 
 
+def depot_questions() -> set[str]:
+    """Read exactly the public evidence CSV used for the six-wording comparison."""
+    package = Path(__file__).resolve().parent
+    folder = (package / "_depots" if (package / "_suites").is_dir()
+              else package.parent / "examples" / "study" / "evidence")
+    data = read_file(folder / "queries.csv", 1024 * 1024)
+    if digest(data) != DEPOTS_QUESTIONS:
+        raise ValueError("different archived Depots questions")
+    fields = ("direct", "earlier-code", "later-name", "replacement", "full-name", "other-record")
+    return {overlap_text(row[field]) for row in csv.DictReader(data.decode().splitlines()) for field in fields}
+
+
 def _check_depots(study: Study) -> None:
     """Reject partial reuse too, including absent terms now present as table rows."""
     if study.packet.sha256 in ARCHIVED:
@@ -63,6 +76,9 @@ def _check_depots(study: Study) -> None:
     known = {overlap_identity(row) for row in csv.DictReader(data.decode().splitlines())}
     if known & row_and_query_identities(study.collection):
         raise ValueError("the unseen task reuses an archived Depots row or query identity")
+    questions = depot_questions()
+    if any(overlap_text(q["question"]) in questions for s in study.collection.values() for q in s.questions):
+        raise ValueError("the unseen task reuses archived Depots question text")
 
 
 def _screen_public(study: Study, *, replay: bool = False) -> str:
@@ -89,6 +105,7 @@ def check_exposure(study: Study, runs: list[Submission]) -> dict | None:
     }
     if not replay:
         receipt["checked_depots_index_sha256"] = DEPOTS_INDEX
+        receipt["checked_depots_questions_sha256"] = DEPOTS_QUESTIONS
     return receipt
 
 
@@ -115,6 +132,7 @@ def create(study: Study, systems: list[dict], development: list[str], required: 
     }
     if readers[0]["exposure"] == "unseen":
         plan["checked_depots_index_sha256"] = DEPOTS_INDEX
+        plan["checked_depots_questions_sha256"] = DEPOTS_QUESTIONS
     return plan
 
 
@@ -142,6 +160,7 @@ def write(folder: Path, plan: dict) -> str:
         lines.extend([f"Checked development references SHA-256  `{fingerprint_checked}`", ""])
     if "checked_depots_index_sha256" in plan:
         lines.extend([f"Checked archived Depots ID and name combinations SHA-256  `{DEPOTS_INDEX}`", ""])
+        lines.extend([f"Checked all 5,184 Depots questions from queries.csv SHA-256  `{DEPOTS_QUESTIONS}`", ""])
     if not plan["checked_development_sha256"]:
         lines.extend(["No development set was checked for exact overlap.", ""])
     for i, system in enumerate(plan["systems"], 1):

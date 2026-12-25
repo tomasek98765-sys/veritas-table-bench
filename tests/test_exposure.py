@@ -2,14 +2,17 @@
 
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
+import csv
 import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unicodedata import normalize
 import unittest
+from unittest.mock import patch
 
 from tests.test_wordings import RepeatedFixture
+from veritas.author import COLUMNS, create_authored
 from tools import holdout
 from veritas import study_plan
 from veritas.cli import main
@@ -97,6 +100,37 @@ class ExposureTests(RepeatedFixture, unittest.TestCase):
         other["query"]["id"] = "á2"
         check_separation(left, right)
 
+    def test_public_wording_with_new_annotations_and_new_rows_is_not_unseen(self):
+        # The annotation stops at "Depot" even though the original question says "Depot II".
+        folder = self.root / "reuse"
+        folder.mkdir()
+        with (self.root / "altered.csv").open("w", newline="", encoding="utf8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(COLUMNS)
+            writer.writerow([1, "cs", "Jaká hodnota je uvedena pro kód {id} a název „{label} II“?",
+                             "DP02-117", "High Depot", "", ""])
+        rows = [{"id": "ABC1", "label": "Nepoužitá", "unit": "m", "value": "3"},
+                {"id": "ABC2", "label": "Jiná", "unit": "m", "value": "6"}]
+        create_authored(folder, {"custom": rows}, self.root / "altered.csv")
+        study = Study.create(suites(str(folder)))
+        run = example(study.packet, "both")
+        run.system["exposure"] = "unseen"
+        with self.assertRaisesRegex(ValueError, "Depots question text"):
+            study_plan.create(study, [run.system], [], None)
+        with self.assertRaisesRegex(ValueError, "Depots question text"):
+            score(study, [run])
+        run.system["exposure"] = "public"
+        self.assertEqual(len(score(study, [run])[1]), 1)
+
+    def test_every_known_wording_is_covered_and_an_altered_index_is_rejected(self):
+        known = study_plan.depot_questions()
+        self.assertEqual(len(known), 5184)
+        self.assertIn("jaká hodnota je uvedena pro kód dp02-117 a název „high depot ii“?", known)
+        self.run.system["exposure"] = "unseen"
+        with patch.object(study_plan, "DEPOTS_QUESTIONS", "0" * 64):
+            with self.assertRaisesRegex(ValueError, "different archived Depots questions"):
+                score(self.study, [self.run])
+
     def test_distinct_unseen_runs_get_the_same_checks_with_or_without_a_plan(self):
         self.run.system["exposure"] = "unseen"
         system = self.root / "system.json"
@@ -118,6 +152,8 @@ class ExposureTests(RepeatedFixture, unittest.TestCase):
         check = locked["exposure_check"]
         self.assertEqual(check["status"], "no_known_overlap")
         self.assertEqual(check["checked_depots_index_sha256"], study_plan.DEPOTS_INDEX)
+        self.assertEqual(check["checked_depots_questions_sha256"], study_plan.DEPOTS_QUESTIONS)
+        self.assertEqual(plan["checked_depots_questions_sha256"], study_plan.DEPOTS_QUESTIONS)
         self.assertTrue(check["requires_human_review"])
         result = json.loads(self.cli("explain", *args, "--request", next(iter(self.study.ids.values())), "--json"))
         self.assertEqual(result["exposure_check"], check)

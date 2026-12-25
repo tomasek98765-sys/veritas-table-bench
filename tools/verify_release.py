@@ -126,6 +126,10 @@ def check_wheel(blob: bytes, version: str, source: dict[str, bytes] | None) -> N
     require(actual == sorted(expected), "wheel RECORD, file sizes or hashes differ")
     if source is not None:
         modules = {name: body for name, body in source.items() if name.startswith("veritas/")}
+        if b'"veritas._depots"' in source.get("pyproject.toml", b""):
+            questions = "examples/study/evidence/queries.csv"
+            require(questions in source, "missing Depots questions in source ZIP")
+            modules["veritas/_depots/queries.csv"] = source[questions]
         for name, body in source.items():
             if name.startswith(("benchmark/", "challenge/", "reference/", "stress/")) and name != "challenge/SHA256SUMS":
                 modules["veritas/_suites/" + name] = body
