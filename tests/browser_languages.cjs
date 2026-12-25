@@ -1,0 +1,21 @@
+// Exercise the same offline assets as the report, without a DOM or a network.
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const scripts = ["score.js", "csv.js", "languages.js"].map(file =>
+  fs.readFileSync(path.join(__dirname, "..", "veritas", "assets", file), "utf8"));
+const {alignment, aggregate, analyze} = vm.runInNewContext(scripts.join("\n")+"\nVeritasLanguages");
+const reports = JSON.parse(fs.readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(reports.map(report => {
+  const cases = report.cases, index = alignment(cases);
+  const runs = report.runs.map(run => {
+    const {byCase} = analyze(cases, run, index);
+    return index[0].map(([i,j]) => {
+      const match = byCase.get(cases[i]);
+      if (match.other!==cases[j] || byCase.get(cases[j]).other!==cases[i])
+        throw new Error("Missing reverse link");
+      return {cs:cases[i].id, en:match.other.id, outcome:match.outcome, differences:match.changes};
+    });
+  });
+  return {index, counts:aggregate(report, index), runs};
+})));
