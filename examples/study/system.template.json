@@ -1,0 +1,23 @@
+{
+  "provider": "REPLACE PROVIDER",
+  "model": "REPLACE MODEL",
+  "revision": null,
+  "interface": "REPLACE INTERFACE",
+  "kind": "generative",
+  "date": "YYYY-MM-DD",
+  "exposure": "public",
+  "parameters": {
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "max_output_tokens": null,
+    "reasoning_effort": null
+  },
+  "conditions": {
+    "fresh_context": true,
+    "attempts": 1,
+    "tools": false,
+    "extra_instructions": false,
+    "edited": false
+  }
+}

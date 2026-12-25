@@ -3,6 +3,15 @@ Veritas Table Bench
 
 ENGLISH
 
+Extract the full ZIP. Open STUDY.html and choose EN. Select the first
+count under “Failures a simple check would miss”. A real number from a
+cited row can still refer to the wrong place. Switch readers to see a
+cancelled request. This study uses two local classifiers and 864 questions.
+Reproduce it with Python 3.10+ from this folder, without installing packages.
+python -BS -m tools.reproduce_study --rerun --out runs/study
+
+For the original 500 questions and your own data, start here.
+
 1. Extract the ZIP. Open START.html in a browser with JavaScript enabled.
    No installation, payment, model account or internet connection is needed.
 2. Try Core → ID only → v002. The price exists, but the ID and the name
@@ -23,6 +32,15 @@ answers and answer key. Share only the reader task ZIP with your assistant.
 Find setup instructions, examples and limitations in README.md.
 
 ČESKY
+
+Rozbal celý ZIP. Otevři STUDY.html a vyber CS. V části „Co jednoduchá
+kontrola přehlédne“ vyber první počet. Porovnej název „Západní hala C“
+s citovaným řádkem. Přepnutím modelu uvidíš příklad zrušeného požadavku.
+Celé srovnání dvou klasifikátorů na 864 otázkách lze zopakovat z této
+složky v Pythonu 3.10 nebo novějším bez instalace balíčků.
+python -BS -m tools.reproduce_study --rerun --out runs/study
+
+Pro původních 500 otázek a vlastní tabulky začni zde.
 
 1. Rozbal ZIP a otevři START.html v prohlížeči se zapnutým JavaScriptem.
    Nepotřebuješ instalaci, platbu, účet u modelu ani internet.

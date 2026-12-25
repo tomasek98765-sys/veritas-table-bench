@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev13 · Development preview
+
+- [Reproduce a comparison](docs/study.md) of two frozen local classifiers on 864 new questions. Inspect every raw output, per-case verdict, failure with a real cited value and repeated error across translations. The single-command replay uses only the Python standard library.
+- [Prepare, collect, check and score one-question runs](docs/submissions.md) with explicit conditions, prompt hashes and a record of every attempt. Check for exact overlap with development data and reject incomplete runs or incompatible comparisons.
+- Open **STUDY.html** in the ZIP to inspect the findings in Czech or English. Extract just one of the two **reader-tasks** archives to give a reader the complete questions and tables without the references. Continue reading dev12 reports.
+
 ## 0.3.0.dev12 · Development preview
 
 - Match missing IDs and labels across Czech and English with **build --lang paired** or **CS + EN · pair all** in the offline CSV builder. Existing generators keep their original questions, IDs and references. Both interfaces can restore the new format and still read dev11 reports.

@@ -6,13 +6,33 @@
 
 Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [Kontrolní součty SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Balíček pro Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl)
 
-Tento návod popisuje **0.3.0.dev13**. Pokud už máš ZIP, rozbal ho a otevři **START.html** v prohlížeči. Nepotřebuješ instalaci, účet ani internet. V **CS-EN.html** si můžeš vyzkoušet dvě porovnání českých a anglických odpovědí. Veřejný ZIP dev10 obsahuje první ukázku. Jazyk ovládání přepneš tlačítkem **CS**.
+Tento návod popisuje **0.3.0.dev13**. Rozbal ZIP a otevři **STUDY.html** pro nové srovnání, **START.html** pro původních 500 otázek nebo **CS-EN.html** pro dvě jazyková cvičení. Nepotřebuješ instalaci, účet ani internet. Jazyk ovládání přepneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
+
+## Dva klasifikátory a stejných 864 otázek
+
+V **STUDY.html** vyber BernoulliNB a první počet v části **Co jednoduchá kontrola přehlédne**. Odpověď **599,35 min** přesně odpovídá řádku DP03-107. V tabulce se ale jmenuje „Západní hala“. Dotaz výslovně požaduje „Západní hala C“. Takový název chybí, a proto má model uvést, že údaj nelze určit.
+
+Oba klasifikátory jsme natrénovali na původních 500 otázkách. Teprve po uložení modelů vzniklo 864 nových syntetických otázek. U **48 odpovědí** prvního modelu a **50 odpovědí** druhého sedělo číslo i jednotka v citovaném řádku, přesto chyběl požadovaný údaj. V obou jazycích se navíc první model shodl u všech 432 dvojic. U 145 z nich se dvakrát spletl stejně.
+
+![BernoulliNB vyřešil 574 z 864 otázek, rozhodovací strom 524. Strom lépe poznával chybějící údaje.](docs/depots-cs.svg)
+
+Celé měření zopakuješ bez sítě v Pythonu 3.10 nebo novějším. V kořenové složce projektu spusť následující příkaz.
+
+~~~sh
+python -BS -m tools.reproduce_study --rerun --out runs/study
+~~~
+
+Otevři **runs/study/STUDY.html**. Program ověří zadání, uložené modely, všechny výsledky a shodu nových odpovědí s původními po jednotlivých bajtech. Při opakování zvol novou cílovou složku.
+
+Úlohy i klasifikátory vytvořil jeden projekt. Výsledky platí pro tuto sadu, která je nyní veřejná. [Metodika a omezení](docs/study.md) i [postup pro další modely](docs/submissions.md) jsou anglicky. Vlastnímu modelu předej jen příslušný ZIP ze složky **reader-tasks**. Plné přehledy obsahují řešení.
+
+## Co ověřuje základní sada
 
 V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Plus stojí **690 Kč** a má kód **B07**. U otázky „Kolik stojí A12 Plus?“ je správné upozornit na rozpor a uvést oba řádky. U otázky „Kolik stojí A12 Start?“ stačí částka 490 Kč s citací A12.
 
 ![Otázka v002 v přehledu. Pravidlo podle kódu vrací 490 Kč a vynechává řádek B07 s tarifem Plus.](docs/report.png)
 
-Uložené odpovědi modelu jsou veřejná ukázka. Model ze stejné rodiny se podílel i na přípravě úloh. [Popis měření](docs/results.md) uvádí původ odpovědí a omezení výsledků. Pro nezávislé ověření použij nové otázky a tabulky.
+Dřívější odpovědi modelu Astra v **START.html** jsou veřejná ukázka. Model ze stejné rodiny se podílel i na přípravě úloh. [Popis měření](docs/results.md) uvádí původ odpovědí a omezení výsledků. Tento běh používal jiný postup, proto ho hodnotíme odděleně.
 
 ## Začni v prohlížeči
 

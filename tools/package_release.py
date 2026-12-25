@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from veritas import __version__
 from veritas.cli import _new_output
+from veritas.protocol import Requests
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,6 +29,16 @@ def write_zip(path, files):
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             archive.writestr(item, content, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
+def reader_download(packet, path, count):
+    """Only distribute a validated, key-free, single-turn packet to readers."""
+    checked = Requests.load(packet)
+    if len(checked.records) != count:
+        raise ValueError(f"expected {count} requests")
+    names = ("TASK.txt", "packet.json", "requests.jsonl")
+    write_zip(path, {name: (packet / name).read_bytes() for name in names})
+    return path.read_bytes()
 
 
 def build(target):
@@ -52,6 +63,12 @@ def build(target):
             raise ValueError("START.html does not match the committed sources")
         run("-BS", "-m", "tools.language_demo", "--both", "--out", example)
         files["CS-EN.html"] = (example / "CS-EN.html").read_bytes()
+        study, public = Path(tmp) / "study", Path(tmp) / "public"
+        run("-BS", "-m", "tools.reproduce_study", "--rerun", "--out", study)
+        files["STUDY.html"] = (study / "STUDY.html").read_bytes()
+        run("-BS", "-m", "veritas", "study", "prepare", "--out", public)
+        for name, packet, count in (("Public-500", public, 500), ("Depots-864", study / "draw/packet", 864)):
+            files[f"reader-tasks/{name}.zip"] = reader_download(packet, Path(tmp) / f"{name}.zip", count)
         files["BUILD.txt"] = f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode()
         write_zip(out / f"Veritas-{__version__}.zip", files)
         run("-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",

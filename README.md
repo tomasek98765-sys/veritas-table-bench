@@ -2,11 +2,27 @@
 
 [Česky](README.cs.md) · [Usage guide](docs/usage.md) · [Scoring](docs/scoring.md) · [Results and limits](docs/results.md) · [Contributing](CONTRIBUTING.md)
 
-**Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations on 500 Czech and English questions. Bring your own CSV or test an assistant with an answer-key-free task packet. The browser and Python scorer work offline.
+**Does the cited row actually support the answer?** Veritas checks numeric answers, conflicting instructions and row citations. Explore 500 Czech and English development questions, reproduce a separate 864-question evaluation or bring your own CSV. The browser and Python scorer work offline.
 
 Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/Veritas-0.3.0.dev10.zip)** · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/SHA256SUMS) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.3.0.dev10/veritas_table_bench-0.3.0.dev10-py3-none-any.whl) · [MIT license](LICENSE)
 
-This guide covers **0.3.0.dev13**. If you already have the ZIP, extract it and open **START.html** in a browser. No installation or API key is required. For the two bilingual exercises open **CS-EN.html** in the same folder. The public dev10 ZIP contains the first exercise. The optional CLI requires Python 3.10+ and has no runtime dependencies for CSV tasks.
+This guide covers **0.3.0.dev13**. Open **STUDY.html** in the extracted dev13 ZIP for the new comparison, **START.html** to explore the original questions and **CS-EN.html** for two bilingual exercises. No installation or API key is required. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires the newer source or package.
+
+## Two classifiers, one set of questions
+
+The decision tree copied **152.60 CZK** from the exact row the user had just cancelled. Its number, unit and citation all matched the table. The replacement request named a missing depot. The correct response was **unknown**.
+
+We trained two local classifiers on the 500 development questions, froze the weights and drew 864 new synthetic questions. **48** numeric answers from BernoulliNB and **50** from the tree matched a cited row while answering a request with missing data. Choose the first count in **STUDY.html** to see why each failed.
+
+![BernoulliNB passed 574 of 864 questions and DecisionTreeClassifier passed 524. The tree handled more missing terms.](docs/depots-en.svg)
+
+Reproduce both readers, raw replies and scores offline with Python 3.10+ from the project root.
+
+~~~sh
+python -BS -m tools.reproduce_study --rerun --out runs/study
+~~~
+
+The new questions were held out from both fits and are now public. The same project designed the questions and the classifiers. The [study and evidence](docs/study.md) explain the limits, per-case changes and exact citation scores. [Test your reader](docs/submissions.md) with the same prompts, including failed attempts. No external model service is required.
 
 ## A price can be genuine and still be wrong
 
@@ -21,7 +37,7 @@ Both numbers appear in the table. The code selects Start, while the name selects
 
 ![Case v002 in the offline report. The ID-only reader returns 490 Kč and omits B07, the row for Plus.](docs/report.png)
 
-The saved model run is a public, non-blind illustration. The [evaluation notes](docs/results.md) document its provenance and limitations. To test generalization, use a separate table and questions the reader has never seen.
+The earlier Astra run in **START.html** is a public, non-blind illustration. The [evaluation notes](docs/results.md) document its provenance and limitations. It uses a different protocol from the two classifiers.
 
 ## Does the answer change with the language?
 

@@ -1,5 +1,7 @@
 # Recorded evaluation · 0.2.0
 
+For the later comparison of two frozen classifiers on 864 new questions, see [the Depots study](study.md). The historical results here use different inputs and conditions.
+
 **The decision to give a number matters as much as the number itself.** On the 320 stress cases, checking both the code and label reduced unsupported answers from 90 to zero. The same change lost 47 previously passing cases and fixed 27. The stricter rule often declined to decide when it encountered an explicitly withdrawn term.
 
 ## Text input results

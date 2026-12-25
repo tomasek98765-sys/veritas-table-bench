@@ -5,6 +5,14 @@ relevant words in the question and identify the source rows that justify your
 answer. For a software bug, include the smallest command or sequence of clicks
 that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
+## Contribute a measured result
+
+Try the [single-turn submission guide](docs/submissions.md) with the local rule first. For an actual run, preserve the first reply to every request, including malformed text and failures. Record the exact model revision and known settings, how the inputs reached it and any prior exposure. Score public replications separately from the [first test of the frozen classifiers](docs/study.md).
+
+Reviewers should use a trusted checkout and the original packet to verify the two submitted data files, **run.json** and **responses.jsonl**. Recompute the summary and inspect failures. No scripts, serialized Python objects, accounts, API access or contributor-supplied score tables are needed. Reject personal data or credentials. Ask the author about missing disclosures before comparing results.
+
+To check the existing study, run **python -BS -m tools.reproduce_study --rerun --out runs/review-study**. Both sets of raw responses must match the archived bytes. Changes to the scoring contract or reader inputs need a separate record. Keep the original materials available for replication.
+
 ## Run the checks
 
 From the repository root, use Python 3.10 or later. The core tests need only
@@ -60,7 +68,7 @@ For an optional layout and download test, install Playwright in a separate devel
 
 The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
-From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report using only the committed source, checks its bytes and generates a separate CS-EN.html. It packages the source, both offline pages, a standalone wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
+From a clean Git checkout, run **python -m tools.package_release --out runs/dist**. Use a Python environment with pip, setuptools 77.0.3 or newer and wheel already installed. The tool rebuilds the main report from the committed source, checks its bytes, regenerates CS-EN.html and reproduces both study runs for STUDY.html. It creates the full source ZIP with three offline pages and two separate reader packets, a standalone wheel and SHA-256 checksums. It makes no upload or repository changes. To compare builds, use the same Python, compression and build tool versions.
 
 ## Propose a change
 

@@ -8,10 +8,12 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 from tests.test_dashboard import Scripts
 from tools import reproduce_study
 from tools.reproduce_study import ARCHIVE, reproduce
+from tools.study_figures import figure
 from veritas.data import read_jsonl
 from veritas.protocol import digest
 
@@ -44,6 +46,20 @@ class StudyRecordTests(unittest.TestCase):
             self.assertEqual(sum(record[name + "_passed"] for record in styles), total)
             self.assertEqual({record[name + "_total"] for record in styles}, {144})
         self.assertEqual(len(read_jsonl(self.output / "cases.jsonl")), 1728)
+
+    def test_bilingual_charts_reproduce_the_verified_counts(self):
+        for lang in ("cs", "en"):
+            svg = (ROOT / "docs" / f"depots-{lang}.svg").read_bytes()
+            self.assertEqual(svg, figure(self.results, lang).encode())
+            root = ET.fromstring(svg)
+            desc = root.find("{*}desc").text
+            bars = [float(r.get("width")) for r in root.findall(".//{*}rect")
+                    if r.get("height") == "15" and r.get("fill") != "#e7eeed"]
+            rates = [(574, 864), (524, 864), (190, 288), (154, 288),
+                     (192, 288), (156, 288), (192, 288), (214, 288)]
+            for (num, denom), bar in zip(rates, bars, strict=True):
+                self.assertIn(f"{num}/{denom}", desc)
+                self.assertAlmostEqual(484 * num / denom, bar, places=2)
 
     def test_examples_link_to_actual_failures_and_cited_rows(self):
         report = json.loads((self.output / "report.json").read_bytes())
