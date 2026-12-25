@@ -1,5 +1,13 @@
 # Development checks
 
+## 0.3.0
+
+Run **python -BS -m tools.portable --include-files --out runs/demo** from a clean source tree. Open **runs/demo/index.html** to follow both example questions, inspect the twelve rows in each table and choose a task. The English example is request `q-82d2bc99f590860184f7c866` and the Czech example is `q-8deba411817802fbe8958f97`. Both are the **replacement** wording. The Czech query used a different wording in the original 864-request study.
+
+We checked both quotations against the actual reader ZIP, the two first replies against the saved decision tree outputs, and all 24 source rows against the tables and input prompts. The index has 13 links per language, including two language links. We checked the destinations and tested rejection of missing, replaced and duplicate links. The six reports remain separate from the five reader tasks.
+
+On Linux, CPython 3.12.14 passed all 446 tests including all 441 from rc7. With site packages disabled, 3.12.14 and 3.13.5 each passed 421 tests and skipped 25 optional checks. Both built identical portable HTML. An extracted Python source distribution passed 127 targeted tests, reproduced the four public studies and had no unresolved links among 426 relative documentation links. Restoring the four rc7 starter reports preserved all scores and the 12 original prediction files. The browser checks used a simulated DOM with Node.js 24.22.3. These local checks do not establish other operating systems, real browser layout, download clicks, anonymous availability or hosted CI results.
+
 ## 0.3.0rc7
 
 The first rc7 build rejected rc6 reports and still bundled the rc6 starter page. We reproduced both failures, restored the missing version and rebuilt the page. A regression test now checks every compatible change log entry since 0.2.0. Restoring four genuine rc6 reports preserved all scores and all 12 original prediction files byte for byte.
