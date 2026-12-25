@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0.dev15 · Development preview
+
+- [Compare six wordings per query](docs/wordings.md) on the same 12 synthetic depot tables. The two frozen classifiers each processed 5,184 prompts. The public follow-up repeats all 864 original prompts and keeps both sets of scores separate.
+- Select **At least one unsupported number** in **Veritas.html** to inspect wording changes, original prompts, replies and citations in Czech or English. A third downloadable task packet provides the same 5,184 prompts without solutions.
+- Use **study score --wordings** to inspect repeated queries or **--require-wordings N** to require complete groups. Review data-only contributions using **python -EBS -m tools.review_run --task wordings-5184** with the [submission and output paths](docs/wordings.md#score-a-new-reader). Continue reading dev14 reports.
+
 ## 0.3.0.dev14 · Development preview
 
 - Open **Veritas.html** for all seven panels and both downloadable task ZIPs in one file. Rebuild it offline with **python -BS -m tools.portable --out runs/portable**. The source archive keeps the three focused viewers as well.

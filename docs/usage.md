@@ -2,6 +2,8 @@
 
 For the 864-question comparison, [reproduce the study](study.md) and open **STUDY.html**. For a new run with one text request per question, use [the study submission guide](submissions.md). The batched export and chat exercises below use a different format.
 
+To [test several wordings per query](wordings.md#score-a-new-reader), use **study score --wordings** for a mixed set or **--require-wordings N** for a balanced one. The **Wordings-5184.zip** single-turn packet contains six styles for each of the 864 depot queries. Process this packet with **study** commands. The separate browser CSV builder has its own size limit and task format.
+
 ## Inputs and outputs
 
 Use Python 3.10 or later. Run the module from the repository root or install with **python -m pip install .** in an isolated environment. The installed command **veritas-table-bench** and **python -m veritas** accept the same arguments. All four suites ship in the wheel. The recorded model responses and the tools for rebuilding START.html are in the source distribution.

@@ -8,13 +8,14 @@ Veřejná verze · 0.3.0.dev10 · **[Stáhnout Veritas v ZIPu](https://raw.githu
 
 Tento návod popisuje **0.3.0.dev15**. **Rozbal ZIP a otevři Veritas.html** v prohlížeči s povoleným JavaScriptem. Stejný obsah má samostatný soubor HTML pro tuto verzi. Nepotřebuješ instalaci, účet ani internet. Češtinu zapneš tlačítkem **CS**. Veřejný ZIP dev10 nabízí původní otázky a první jazykové cvičení. Novou studii obsahuje až dev13.
 
-| Co chceš vyzkoušet | Soubor v ZIPu dev14 |
+| Co chceš vyzkoušet | Soubor v ZIPu této verze |
 | --- | --- |
 | Všech sedm ukázek pohromadě | **Veritas.html** |
+| Porovnání šesti formulací stejného dotazu | **Veritas.html** → **Alespoň jednou nepodložené číslo** |
 | Výsledky obou klasifikátorů a konkrétní chyby | **STUDY.html** |
 | Původních 500 otázek nebo vlastní tabulku CSV | **START.html** |
 | Dvě jazyková cvičení se záměrnými chybami | **CS-EN.html** |
-| Obě sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
+| Tři sady zadání bez řešení | Složka **reader-tasks** nebo volba **Jak číst výsledky a stáhnout zadání** ve Veritas.html |
 
 Vlastní kopii **Veritas.html** vytvoříš ze zdrojů příkazem **python -BS -m tools.portable --out runs/portable** v Pythonu 3.10 nebo novějším.
 
@@ -35,6 +36,22 @@ python -BS -m tools.reproduce_study --rerun --out runs/study
 Otevři **runs/study/STUDY.html**. Program ověří zadání, uložené modely, všechny výsledky a shodu nových odpovědí s původními po jednotlivých bajtech. Při opakování zvol novou cílovou složku.
 
 Úlohy i klasifikátory vytvořil jeden projekt. Výsledky platí pro tuto sadu, která je nyní veřejná. [Metodika a omezení](docs/study.md) i [postup pro další modely](docs/submissions.md) jsou anglicky. Vlastnímu modelu předej jen příslušný ZIP ze složky **reader-tasks**. Plné přehledy obsahují řešení.
+
+## Co změní jiné znění otázky?
+
+Oba klasifikátory správně vyřešily **792 z 864** přímých dotazů. Potom jsme nad stejnými tabulkami porovnali šest formulací každého dotazu. Lišily se například opravou kódu, zrušením předchozí žádosti nebo poznámkou pro jinou směnu. Všech šest znění zvládl BernoulliNB u **6 dotazů z 864**, rozhodovací strom u **žádného**.
+
+![Rozhodovací strom odpověděl nepodloženým číslem méněkrát než BernoulliNB, ale chyba zasáhla více různých dotazů.](docs/wordings-cs.svg)
+
+Ve **Veritas.html** vyber **CS**, rozhodovací strom a **Alespoň jednou nepodložené číslo**. V přímé otázce model správně poznal, že název „Jižní točna“ chybí. Když uživatel nejdřív zrušil žádost o „Říční dok II“, model opsal **228,98 USD** z právě zrušeného řádku DP11-120.
+
+V [navazujícím měření](docs/wordings.md) je všech 864 původních otázek i 4 320 dalších variant. Výsledky obou měření proto nesčítej. Jde o dva místní klasifikátory. Z jejich skóre nelze usuzovat na výkon GPT ani jiných jazykových modelů.
+
+~~~sh
+python -BS -m tools.reproduce_wording --rerun --out runs/wordings
+~~~
+
+Otevři **runs/wordings/WORDINGS.html**. Pro nový model použij jen **Wordings-5184.zip** ze složky **reader-tasks**. Cizí výsledky lze ověřit ze souborů **run.json** a **responses.jsonl** podle [návodu pro přispěvatele](docs/submissions.md#recompute-a-contribution).
 
 ## Jak navázat po přerušení
 

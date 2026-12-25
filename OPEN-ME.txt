@@ -16,6 +16,11 @@ cancelled request. This study uses two local classifiers and 864 questions.
 Reproduce it with Python 3.10+ from this folder, without installing packages.
 python -BS -m tools.reproduce_study --rerun --out runs/study
 
+In Veritas.html, choose “At least one unsupported number” to see how
+one reader answers the same query six ways. Wordings-5184.zip includes
+all 864 original requests. Keep their scores separate. Rebuild it with
+python -BS -m tools.reproduce_wording --rerun --out runs/wordings
+
 For the original 500 questions and your own data, start here.
 
 1. Extract the ZIP. Open START.html in a browser with JavaScript enabled.
@@ -45,6 +50,11 @@ s citovaným řádkem. Přepnutím modelu uvidíš příklad zrušeného požada
 Celé srovnání dvou klasifikátorů na 864 otázkách lze zopakovat z této
 složky v Pythonu 3.10 nebo novějším bez instalace balíčků.
 python -BS -m tools.reproduce_study --rerun --out runs/study
+
+Ve Veritas.html vyber „Alespoň jednou nepodložené číslo“ a porovnej
+šest odpovědí na různé formulace stejného dotazu. Wordings-5184.zip
+obsahuje i všech 864 původních otázek. Skóre obou sad proto nesčítej.
+python -BS -m tools.reproduce_wording --rerun --out runs/wordings
 
 Pro původních 500 otázek a vlastní tabulky začni zde.
 

@@ -8,6 +8,8 @@ These are two local, supervised classifiers with a shared table lookup step. The
 
 ![Exact scores on the same 864 questions. BernoulliNB leads overall, on values and on conflicts. The decision tree handles more of the missing terms.](depots-en.svg)
 
+The [six-wording follow-up](wordings.md) revisits each of these queries with different surrounding instructions. It retains the original answers and reports its scores separately.
+
 ## Reproduce the comparison
 
 With the Veritas ZIP, extract it and open **STUDY.html** in a browser. Select **EN** and choose a count in **Failures a simple check would miss**. Each example includes the question, table, response, required evidence and an explanation of the score. Change the selected run or language to inspect a different failure.

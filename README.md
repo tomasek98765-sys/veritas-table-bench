@@ -8,9 +8,10 @@ Public download · 0.3.0.dev10 · **[Download Veritas · ZIP](https://raw.github
 
 This guide covers **0.3.0.dev15**. **Open Veritas.html** in the extracted ZIP to explore all seven panels offline. The standalone HTML download for this version has the same content. The public dev10 ZIP includes the starter and first bilingual exercise. The study requires dev13 or later.
 
-| To do this | Use this file in the dev14 ZIP |
+| To do this | Use this file in the current source ZIP |
 | --- | --- |
 | Try everything without installing anything | **Veritas.html** in a browser with JavaScript enabled |
+| Compare six wordings of one request | **Veritas.html** → **At least one unsupported number** |
 | Check the two classifiers, including row evidence | **STUDY.html** |
 | Explore the original 500 tasks or build your own CSV test | **START.html** |
 | See how two revisions can score equally and fail differently | **CS-EN.html** |
@@ -33,6 +34,18 @@ python -BS -m tools.reproduce_study --rerun --out runs/study
 ~~~
 
 The new questions were held out from both fits and are now public. The same project designed the questions and the classifiers. The [study and evidence](docs/study.md) explain the limits, per-case changes and exact citation scores. [Test your reader](docs/submissions.md) with the same prompts, including failed attempts. No external model service is required.
+
+## What changes when the wording changes?
+
+The same two classifiers each answered **792 of 864** direct questions correctly. On the same tables we then compared six ways to ask each question, including a correction, a cancellation and a note about another shift. BernoulliNB got all six right on **6** queries. The tree got all six right on **0**.
+
+![The decision tree produced fewer unsupported replies but affected more distinct queries than BernoulliNB.](docs/wordings-en.svg)
+
+Open **Veritas.html** and select **At least one unsupported number** to compare the replies and cited rows. The [public follow-up](docs/wordings.md) includes the original questions. Keep the two sets of scores separate. These results describe local classifiers and provide no estimate of language model performance.
+
+~~~sh
+python -BS -m tools.reproduce_wording --rerun --out runs/wordings
+~~~
 
 ## A price can be genuine and still be wrong
 
