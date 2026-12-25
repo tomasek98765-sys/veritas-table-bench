@@ -1,12 +1,13 @@
 """Mechanics only. The all-ones seed is a development fixture for the study code."""
 
 from copy import deepcopy
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools import table_changes, table_design, table_results
-from veritas.protocol import Study, suites
+from tools import table_changes, table_design, table_results, table_trial
+from veritas.protocol import Study, digest, encoded, suites
 from veritas.study import example
 
 
@@ -100,3 +101,40 @@ class TableDesignTests(unittest.TestCase):
         run.responses.pop(uid)
         with self.assertRaises(ValueError):
             type(run).create(self.study.packet, run.system, list(run.responses.values()))
+
+    def test_plan_binds_group_metric_reader_order_and_versions(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            systems = [{k: v for k, v in r.system.items() if k != "date"} for r in self.readers]
+            pin = table_trial.plan(self.study, self.families, systems, out / "planned")
+            path = out / "planned/tables-plan.json"
+            doc = json.loads(path.read_bytes())
+            self.assertEqual(doc["primary"], "exact_on_all_six_table_versions")
+            self.assertEqual(doc["request_measure"], "exact_on_all_requests")
+            self.assertEqual(doc["groups_sha256"], digest(encoded(self.index) + b"\n"))
+            args = self.study, self.families
+            report = table_trial.compare(*args, self.readers, path, pin, out / "results", html=True)
+            self.assertEqual(report["plan"]["sha256"], pin)
+            self.assertEqual(json.loads((out / "results/tables.json").read_bytes()), report)
+            self.assertTrue((out / "results/review.html").is_file())
+            invalid = out / "bad"
+            with self.assertRaisesRegex(ValueError, "separately"):
+                table_trial.compare(*args, self.readers, path, "f"*64, invalid)
+            with self.assertRaisesRegex(ValueError, "order"):
+                table_trial.compare(*args, self.readers[::-1], path, pin, invalid)
+            doc["primary"] = "exact_on_all_requests"
+            path.write_bytes(encoded(doc) + b"\n")
+            with self.assertRaisesRegex(ValueError, "plan differs"):
+                table_trial.compare(*args, self.readers, path, digest(path.read_bytes()), invalid)
+            self.assertFalse(invalid.exists())
+
+    def test_rebuild_rejects_changed_design_outside_the_packet(self):
+        from shutil import copytree
+        with TemporaryDirectory() as tmp:
+            clone = copytree(self.root, Path(tmp) / "draw")
+            study, families = table_trial.load(clone)
+            self.assertEqual(study.packet.sha256, self.study.packet.sha256)
+            families[0]["selector"] = "label"
+            (clone / "families.json").write_bytes(encoded(families) + b"\n")
+            with self.assertRaisesRegex(ValueError, "families.json"):
+                table_trial.load(clone)
