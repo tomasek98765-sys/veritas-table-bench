@@ -19,7 +19,9 @@ PACKETS = {
     "Depots-864": "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586",
     "Wordings-5184": "0f89342783508c563b5bec89c039522c9173818857aa1aab77a622641a4fb552",
     "Tables-576": "31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f",
+    "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
+PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -33,7 +35,9 @@ def task_names(version: str) -> set[str]:
     if version in ("0.3.0.dev13", "0.3.0.dev14"):
         return {"Public-500", "Depots-864"}
     if re.fullmatch(r"0\.3\.0(?:\.dev1[5-7]|rc[1-4])", version):
-        return set(PACKETS) - {"Tables-576"}
+        return set(PACKETS) - {"Tables-576", "Territories-80"}
+    if version == "0.3.0rc5":
+        return set(PACKETS) - {"Territories-80"}
     return set(PACKETS)
 
 
@@ -99,7 +103,8 @@ def check_packets(version: str, html: bytes | None, source: dict[str, bytes] | N
     for task in sorted(tasks):
         fingerprint = PACKETS[task]
         name = task + ".zip"
-        files = contents(packets[name], task + "/")
+        pilot = task == "Territories-80"
+        files = contents(packets[name], "Reader/" if pilot else task + "/")
         require(set(files) == {"TASK.txt", "packet.json", "requests.jsonl"}, f"{name} has unexpected files")
         requests = files["requests.jsonl"]
         count = int(task.split("-")[1])
@@ -108,7 +113,8 @@ def check_packets(version: str, html: bytes | None, source: dict[str, bytes] | N
         meta = {"count": count, "protocol": "veritas-single-turn-v1", "requests_sha256": fingerprint}
         require(files["packet.json"] == json.dumps(meta, sort_keys=True, separators=(",", ":")).encode() + b"\n",
                 f"invalid {name} metadata")
-        require(sha256(files["TASK.txt"]).hexdigest() == TASK_SHA256, f"unexpected instructions in {name}")
+        instructions = PILOT_TASK if pilot else TASK_SHA256
+        require(sha256(files["TASK.txt"]).hexdigest() == instructions, f"unexpected instructions in {name}")
 
 
 def check_wheel(blob: bytes, version: str, source: dict[str, bytes] | None) -> None:
@@ -187,17 +193,19 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
             pages.add("STUDY.html")
         if version not in NO_PORTABLE_PAGE:
             pages.add("Veritas.html")
-        if "Tables-576" in task_names(version):
-            pages.add("TABLES.html")
+        extras = {"TABLES.html": "Tables-576", "TERRITORIES.html": "Territories-80"}
+        pages.update(page for page, task in extras.items() if task in task_names(version))
         require(all(source.get(page) for page in pages), f"missing offline page for {version}")
         require("html" not in data or data["html"] == source.get("Veritas.html"), "standalone page and ZIP differ")
         check_packets(version, source.get("Veritas.html"), source)
-        if "TABLES.html" in pages:
+        for page, task in extras.items():
+            if page not in pages:
+                continue
             links = Downloads()
-            links.feed(source["TABLES.html"].decode("utf-8"))
+            links.feed(source[page].decode("utf-8"))
             links.close()
-            require(links.packets == {"Tables-576.zip": source["reader-tasks/Tables-576.zip"]},
-                    "Tables-576 page has a different reader task")
+            require(links.packets == {task + ".zip": source[f"reader-tasks/{task}.zip"]},
+                    f"{task} page has a different reader task")
     elif "html" in data:
         check_packets(version, data["html"], None)
     if "wheel" in data:

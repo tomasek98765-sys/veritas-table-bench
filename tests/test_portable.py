@@ -1,4 +1,4 @@
-"""The portable study is one offline page with four downloadable, task-only ZIPs."""
+"""The portable study is one offline page with five downloadable, task-only ZIPs."""
 
 import base64
 import hashlib
@@ -15,6 +15,7 @@ from tools.review_run import PUBLIC_REQUESTS
 from veritas.dashboard import Materials, render
 from veritas.protocol import Requests, digest
 from veritas.study_plan import TABLES_PACKET
+from veritas.territories import CREDIT, PACKET
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,6 +48,7 @@ class PortableTests(unittest.TestCase):
         self.assertIn("How to read the results", self.html)
         self.assertIn("Veritas Table Bench contributors", self.html)
         self.assertIn("U.S. Census Bureau", self.html)
+        self.assertIn(CREDIT.strip(), self.html)
         self.assertFalse(any("src" in attrs for _, attrs in self.parsed.tags))
         self.assertEqual(len(self.parsed.scripts), 2)
         sha = base64.b64encode(hashlib.sha256(self.parsed.scripts[1].encode()).digest()).decode()
@@ -59,6 +61,7 @@ class PortableTests(unittest.TestCase):
         links = [(tag, attrs) for tag, attrs in self.parsed.tags if "href" in attrs]
         draw = json.loads((ROOT / "examples/study/wording/draw.json").read_bytes())
         expected = {"Public-500.zip": (500, PUBLIC_REQUESTS),
+                    "Territories-80.zip": (80, PACKET),
                     "Tables-576.zip": (576, TABLES_PACKET),
                     "Wordings-5184.zip": (5184, draw["requests_sha256"]),
                     "Depots-864.zip": (864, json.loads(self.parsed.scripts[0])[0]["study"]["requests_sha256"])}
@@ -72,14 +75,14 @@ class PortableTests(unittest.TestCase):
             self.assertEqual(prefix, "data:application/zip;base64")
             raw = base64.b64decode(data, validate=True)
             self.assertEqual(raw, (self.package / "reader-tasks" / name).read_bytes())
-            folder = Path(name).stem
+            folder = "Reader" if name == "Territories-80.zip" else Path(name).stem
             with ZipFile(BytesIO(raw)) as archive:
                 self.assertIsNone(archive.testzip())
                 self.assertEqual(set(archive.namelist()),
                                  {folder + "/" + f for f in ("TASK.txt", "packet.json", "requests.jsonl")})
                 archive.extractall(self.root)
             packet = Requests.load(self.root / folder)
-            packets[folder] = {record["id"]: record for record in packet.records}
+            packets[Path(name).stem] = {record["id"]: record for record in packet.records}
             self.assertEqual((len(packet.records), packet.sha256), (count, fingerprint))
             self.assertEqual(digest((self.root / folder / "requests.jsonl").read_bytes()), fingerprint)
         self.assertFalse(expected)
@@ -89,8 +92,23 @@ class PortableTests(unittest.TestCase):
         self.assertTrue(all(original[uid] == expanded[uid] for uid in original))
         self.assertTrue(set(expanded).isdisjoint(packets["Public-500"]))
         self.assertTrue(set(packets["Tables-576"]).isdisjoint(set(expanded) | set(packets["Public-500"])))
-        self.assertEqual(sum(map(len, packets.values())), 7124)
-        self.assertEqual(len(set().union(*packets.values())), 6260)
+        pilot = set(packets.pop("Territories-80"))
+        prior = set().union(*packets.values())
+        self.assertTrue(pilot.isdisjoint(prior))
+        self.assertEqual(sum(map(len, packets.values())) + len(pilot), 7204)
+        self.assertEqual(len(prior | pilot), 6340)
+
+    def test_portable_pilot_matches_the_standalone_reader_task_and_credits(self):
+        page = (self.package / "TERRITORIES.html").read_text(encoding="utf-8")
+        self.assertIn(CREDIT.strip(), page)
+        inspector = Scripts(page)
+        task, = [attrs for _, attrs in inspector.tags if "href" in attrs]
+        self.assertEqual(task["download"], "Territories-80.zip")
+        raw = base64.b64decode(task["href"].split(",", 1)[1], validate=True)
+        self.assertEqual(raw, (self.package / "reader-tasks/Territories-80.zip").read_bytes())
+        view = json.loads(inspector.scripts[0])
+        self.assertEqual([r["passed"] for r in view["info"]["counts"]], [52, 48])
+        self.assertEqual(len(view["cases"]), 80)
 
     def test_each_wording_card_matches_its_raw_response_and_the_original_question(self):
         source = ROOT / "examples/study/wording"
@@ -142,7 +160,7 @@ class PortableTests(unittest.TestCase):
     def test_license_is_plain_text_and_plain_report_has_no_extra_links(self):
         hostile = '</pre><script>bad()</script>STATIC_SUMMARY'
         minimal = {"runs": [{"name": "reader"}]}
-        page = render(minimal, materials=Materials(b"", b"", b"", hostile, b""))
+        page = render(minimal, materials=Materials(b"", b"", b"", hostile, b"", b""))
         self.assertNotIn(hostile, page)
         self.assertIn("&lt;/pre&gt;&lt;script&gt;bad()", page)
         self.assertEqual(len(Scripts(page).scripts), 2)

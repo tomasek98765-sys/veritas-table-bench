@@ -18,6 +18,7 @@ from .package_release import reader_download
 from .replay import PANELS, comparison
 from .reproduce_study import reproduce
 from .reproduce_tables import reproduce as reproduce_tables
+from .reproduce_territories import reproduce as reproduce_territories
 from .reproduce_wording import reproduce as reproduce_wording
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,11 +40,15 @@ def build(folder: Path, *, include_files: bool = False) -> None:
         follow_up = reproduce_wording(wordings, primary=study, rerun=include_files)
         tables = work / "tables"
         reproduce_tables(tables, rerun=include_files)
+        territories = work / "territories"
+        reproduce_territories(territories, rerun=include_files)
+        pilot = territories / "draw/Territories-80.zip"
         materials = Materials(
             depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
             public=reader_download(public, tasks / "Public-500.zip", 500),
             wordings=reader_download(wordings / "draw/packet", tasks / "Wordings-5184.zip", 5184),
             tables=(tables / "Tables-576.zip").read_bytes(),
+            territories=pilot.read_bytes(),
             license_text=(ROOT / "LICENSE").read_text(encoding="utf-8"),
         )
         reports = [
@@ -54,7 +59,9 @@ def build(folder: Path, *, include_files: bool = False) -> None:
         (output / "Veritas.html").write_bytes(render(*reports, materials=materials).encode("utf-8"))
         if include_files:
             shutil.copyfile(tables / "Tables-576.zip", tasks / "Tables-576.zip")
+            shutil.copyfile(pilot, tasks / "Territories-80.zip")
             shutil.copytree(tasks, output / "reader-tasks")
+            shutil.copyfile(territories / "review.html", output / "TERRITORIES.html")
             shutil.copyfile(tables / "review.html", output / "TABLES.html")
             shutil.copyfile(study / "STUDY.html", output / "STUDY.html")
             shutil.copyfile(languages / "CS-EN.html", output / "CS-EN.html")

@@ -94,12 +94,14 @@ def build(target):
         replay, portable = Path(tmp) / "replay", Path(tmp) / "portable"
         run("-IBS", "tools/audit_study.py")
         run("-IBS", "tools/audit_tables.py")
+        run("-IBS", "tools/audit_territories.py")
         run("-BS", "-m", "tools.replay", "--out", replay)
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
         run("-BS", "-m", "tools.portable", "--include-files", "--out", portable)
-        for name in ("Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "reader-tasks/Public-500.zip",
-                     "reader-tasks/Depots-864.zip", "reader-tasks/Wordings-5184.zip", "reader-tasks/Tables-576.zip"):
+        for name in ("Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "TERRITORIES.html",
+                     "reader-tasks/Public-500.zip", "reader-tasks/Depots-864.zip", "reader-tasks/Wordings-5184.zip",
+                     "reader-tasks/Tables-576.zip", "reader-tasks/Territories-80.zip"):
             if name in files:
                 raise ValueError(f"generated file would replace committed source: {name}")
             files[name] = (portable / name).read_bytes()

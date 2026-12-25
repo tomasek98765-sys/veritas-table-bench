@@ -16,6 +16,7 @@ from .datasets import packet_guide
 from .languages import alignment
 from .prompts import instructions
 from .scope import browser_index
+from .territories import CREDIT
 
 
 def _reader_zip(report: dict) -> str:
@@ -114,6 +115,7 @@ class Materials:
     wordings: bytes
     license_text: str
     tables: bytes
+    territories: bytes
 
     def html(self) -> str:
         return (_asset("portable.html")
@@ -121,6 +123,8 @@ class Materials:
                 .replace("PUBLIC_ARCHIVE", base64.b64encode(self.public).decode("ascii"))
                 .replace("WORDINGS_ARCHIVE", base64.b64encode(self.wordings).decode("ascii"))
                 .replace("TABLES_ARCHIVE", base64.b64encode(self.tables).decode("ascii"))
+                .replace("TERRITORIES_ARCHIVE", base64.b64encode(self.territories).decode("ascii"))
+                .replace("TERRITORIES_CREDIT", escape(CREDIT.strip()))
                 .replace("LICENSE_TEXT", escape(self.license_text)))
 
 

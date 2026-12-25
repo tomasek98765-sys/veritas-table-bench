@@ -14,8 +14,9 @@ from unittest.mock import patch
 from tests.test_study_review import data
 from tools import audit_territories as audit
 from tools import reproduce_territories as replay
-from tools import review_run, territories, territory_metrics
-from veritas.protocol import Requests, digest, encoded
+from tools import review_run, territories, territory_metrics, verify_release
+from veritas.protocol import Requests, TASK, digest, encoded
+from veritas.study_zip import pack, read
 from veritas.study_metrics import score
 from veritas.submission import Submission
 from veritas.territories import CREDIT, PACKET, REFERENCES
@@ -138,6 +139,19 @@ class TerritoryPilotTests(unittest.TestCase):
             (copy / "RUNS.sha256").write_text("unexpected", encoding="ascii")
             with self.assertRaisesRegex(ValueError, "changed RUNS"):
                 replay._check_archive()
+
+    def test_pilot_release_requires_a_credited_packet_and_preserves_earlier_versions(self):
+        first = {"Depots-864", "Public-500", "Wordings-5184"}
+        self.assertEqual(verify_release.task_names("0.3.0rc4"), first)
+        self.assertEqual(verify_release.task_names("0.3.0rc5"), first | {"Tables-576"})
+        self.assertEqual(verify_release.task_names("0.3.0rc6"), first | {"Tables-576", "Territories-80"})
+        task = self.root / "study/Territories-80.zip"
+        key = "reader-tasks/Territories-80.zip"
+        with patch.dict(verify_release.PACKETS, {"Territories-80": PACKET}, clear=True):
+            verify_release.check_packets("0.3.0rc6", None, {key: task.read_bytes()})
+            stripped = pack({**read(task), "TASK.txt": TASK.encode()})
+            with self.assertRaisesRegex(ValueError, "instructions"):
+                verify_release.check_packets("0.3.0rc6", None, {key: stripped})
 
     def test_review_carries_credits_all_rows_and_only_the_registered_packet(self):
         page = self.out / "review.html"
