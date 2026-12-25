@@ -133,17 +133,20 @@ def markdown(report: dict) -> str:
         "# Veritas Table Bench", "",
         "One text question per request. Each result includes every case in the packet.",
         "Reader identity, settings and exposure are declarations. See study.json for the full record.", "",
-        "| Run | Reader | Kind | Exact | Answers | Conflicts | Unknowns | Whole pairs | Unsupported | Invalid |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Run | Reader | Kind | Exposure | Exact | Answers | Conflicts | Unknowns | Whole pairs | Unsupported | Invalid |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for run in report["runs"]:
         system = run["manifest"]["system"]
         name = system["provider"] + " / " + system["model"]
         c = run["counts"]
-        lines.append(f"| {run['run']} | {name} | {system['kind']} | {c['passed']}/{c['total']} | "
+        lines.append(f"| {run['run']} | {name} | {system['kind']} | {system['exposure']} | "
+                     f"{c['passed']}/{c['total']} | "
                      f"{c['answer_passed']}/{c['answer_total']} | {c['conflict_passed']}/{c['conflict_total']} | "
                      f"{c['unknown_passed']}/{c['unknown_total']} | {c['pairs_passed']}/{c['pair_total']} | "
                      f"{c['unsupported_number']}/{c['conflict_total'] + c['unknown_total']} | {c['invalid']} |")
+    if any(run["manifest"]["system"]["exposure"] == "trained" for run in report["runs"]):
+        lines.extend(["", "**Development results**. At least one evaluation case was used in training."])
     lines.extend([
         "", "Unsupported counts numeric answers to conflicts or missing data. Invalid includes malformed "
         "replies and recorded requests without usable output. Explicit abstentions are separate. "
