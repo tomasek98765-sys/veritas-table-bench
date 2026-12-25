@@ -1,5 +1,12 @@
 # Change log
 
+## 0.3.0.dev7 · Development preview
+
+- Save the selected suite and its completed runs as a private JSON file. Reopen it in the browser, verify the evidence, recompute scores and resume at the previous case, run and baseline.
+- Use `veritas restore` to re-score every run from a saved report. Recognize local fixed suites, recover generated CSV suites, or check an explicit trusted original. Preserve counts-only exports, comparison checks and JUnit.
+- Fix the sample result in both guides. The ID-only template rule gets 10 of 18 correct, including four absent IDs. Add a check for both sample scores.
+- Keep support for earlier reports through dev6. Reject duplicate JSON keys, modified references and incomplete predictions on restore.
+
 ## 0.3.0.dev6 · Development preview
 
 - Build a local test from CSV or TSV directly in START.html. Map four columns, preview normalized values, order the files and generate text or structured tasks in Czech, English or both languages.

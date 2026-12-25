@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev7
+
+On Windows, 197 of 199 tests passed on Python 3.12 with the optional readers. The same two filesystem tests skipped. Core-only Python 3.10 and 3.13 passed 175 with 24 skips. All three builds reproduced START.html. Node.js 22 checked the four historical reports and the generated two-month exercise through a Python → browser → Python round trip, including changed stored scores.
+
+The browser rejected a changed reference and recomputed 58/72 from a report claiming 72/72. Saving a generated 18-question suite, reloading the page and reopening that JSON restored the third case and the selected second run at 320 pixels. The command-line restore reproduced all items and changes from that file. These browser checks used a local HTTP preview.
+
 ## 0.3.0.dev6
 
 Python 3.12 with the optional readers passed 189 of 191 tests on Windows, with the same two filesystem skips. Core-only Python 3.10 and 3.13 passed 168 with 23 skips each. Replays matched START.html on all three versions. Node.js 22 exercised 8,088 case views and the sample builder.

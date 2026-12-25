@@ -78,11 +78,15 @@ def _parser() -> argparse.ArgumentParser:
         ("demo", "compare two local deterministic baselines"),
         ("score", "evaluate JSONL predictions from files or batch directories"),
         ("compare", "re-score two saved reports against the same local suite"),
+        ("restore", "verify a full report, recover every run and re-score the predictions"),
     ):
         cmd = commands.add_parser(name, help=help_text, description=help_text)
-        cmd.add_argument("--suite", default="benchmark",
+        if name == "restore":
+            cmd.add_argument("archive", type=Path, help="saved report JSON or its directory")
+        cmd.add_argument("--suite", default=None if name == "restore" else "benchmark",
                          help="directory or built-in name: " + ", ".join(BUILTINS)
-                         + (" or all" if name == "check" else ""))
+                         + (" or all" if name == "check" else "")
+                         + (" (default: match a built-in or regenerate a CSV suite)" if name == "restore" else ""))
         cmd.add_argument("--source", choices=["csv", "pdf"], default="csv",
                          help="PDF mode extracts and checks every cell against CSV")
         if name == "check":
@@ -91,7 +95,7 @@ def _parser() -> argparse.ArgumentParser:
             cmd.add_argument("--batch-size", type=int, help="require the original export batch size")
         else:
             cmd.add_argument("--out", type=Path, required=True, help="new output directory")
-        if name in ("demo", "score", "compare"):
+        if name in ("demo", "score", "compare", "restore"):
             cmd.add_argument("--summary-only", action="store_true",
                              help="write counts to summary.json without source rows, IDs or run names")
             cmd.add_argument("--breakdown", choices=["lang", "doc"],
@@ -114,7 +118,7 @@ def _parser() -> argparse.ArgumentParser:
             cmd.add_argument("candidate", type=Path, help="second report.json or its directory")
             cmd.add_argument("--base-run", metavar="NAME", help="run name in the first report")
             cmd.add_argument("--candidate-run", metavar="NAME", help="run name in the second report")
-        if name in ("score", "compare"):
+        if name in ("score", "compare", "restore"):
             cmd.add_argument("--junit", action="store_true",
                              help="write junit.xml for the selected checks or all cases by default")
             cmd.add_argument("--fail-on-regression", action="store_true",
@@ -275,7 +279,8 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("--batch-size must be a positive integer")
         if args.command == "demo" and args.summary_only and args.batch_size:
             raise ValueError("--summary-only cannot write --batch-size predictions")
-        suite = _verify(args.suite, args.source)
+        if args.command != "restore":
+            suite = _verify(args.suite, args.source)
         if args.command == "check":
             return 0
         if args.command == "export":
@@ -286,13 +291,20 @@ def main(argv: list[str] | None = None) -> int:
             report = build_report(suite, runs, track=args.track, demo=True)
         elif args.command == "compare":
             report = _compare(args, suite)
-        else:
+        elif args.command == "score":
             if args.fail_on_regression and len(args.run) < 2:
                 raise ValueError("--fail-on-regression requires at least two --run arguments")
             if args.fail_on_new_unsafe and len(args.run) < 2:
                 raise ValueError("--fail-on-new-unsafe requires at least two --run arguments")
             report = build_report(suite, [_run_input(arg) for arg in args.run], track=args.track)
         with _new_output(args.out) as folder:
+            if args.command == "restore":
+                from .archive import restore
+
+                report, original = restore(args.archive, folder, source=args.source, original=args.suite,
+                                           counts_only=args.summary_only)
+                if (args.fail_on_regression or args.fail_on_new_unsafe) and len(report["runs"]) < 2:
+                    raise ValueError("comparison checks require at least two saved runs")
             if args.summary_only:
                 from .summary import grouped_counts, write_counts
 
@@ -326,6 +338,8 @@ def main(argv: list[str] | None = None) -> int:
             print("Counts only: summary.json")
         else:
             print(f"Report: {args.out / 'report.html'}")
+            if args.command == "restore":
+                print(f'Restored all runs. Use --suite "{original or (args.out / "suite").resolve()}"')
         if args.scope:
             print(f"Scope: {scope['with_alternative']} of {scope['total']} cases have an alternative in another table")
             for entry in scope["runs"]:

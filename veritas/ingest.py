@@ -60,6 +60,20 @@ class CsvFormat:
             raise ValueError(f"{path}: invalid CSV record near line {reader.line_num}: {exc}") from exc
 
 
+def document_names(count: int) -> list[str]:
+    if count == 1:
+        return ["custom"]
+    width = max(2, len(str(count)))
+    return [f"table-{i:0{width}d}" for i in range(1, count+1)]
+
+
+def check_for_generation(rows: list[dict], origin: str) -> None:
+    if len(rows) < 2:
+        raise ValueError(f"{origin}: need at least two rows to generate conflicts")
+    if any(any(c in row["label"] for c in '"„“”') for row in rows):
+        raise ValueError(f"{origin}: labels for generated questions cannot contain double quotation marks")
+
+
 def import_documents(tables: list[Path], *, sheet: str | None,
                      csv_format: CsvFormat) -> dict[str, list[dict]]:
     """Read each source once, assigning portable document names in input order."""
@@ -74,18 +88,13 @@ def import_documents(tables: list[Path], *, sheet: str | None,
         raise ValueError("CSV import options require a CSV input")
 
     documents = {}
-    width = max(2, len(str(len(tables))))
-    for i, path in enumerate(tables, 1):
+    for doc, path in zip(document_names(len(tables)), tables, strict=True):
         if path.suffix.casefold() == ".xlsx":
             from .workbook import read_workbook
 
             rows = read_workbook(path, sheet=sheet)
         else:
             rows = csv_format.read(path)
-        if len(rows) < 2:
-            raise ValueError(f"{path}: need at least two rows to generate conflicts")
-        if any(any(c in row["label"] for c in '"„“”') for row in rows):
-            raise ValueError(f"{path}: labels for generated questions cannot contain double quotation marks")
-        doc = "custom" if len(tables) == 1 else f"table-{i:0{width}d}"
+        check_for_generation(rows, str(path))
         documents[doc] = rows
     return documents

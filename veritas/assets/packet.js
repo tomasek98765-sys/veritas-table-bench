@@ -47,7 +47,7 @@ const VeritasPacket = (() => {
     const names = new Set();
     const questions = data.cases.map(c=>{
       const {id,doc,lang,question} = c;
-      if (!/^(custom|table-[0-9]{2})$/.test(doc)) throw new VeritasCSV.Problem("document");
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(doc) || doc.length>180) throw new VeritasCSV.Problem("document");
       names.add(doc);
       const item = {id,doc,lang,question};
       if (data.track==="structured") item.query = {id:c.query.id,label:c.query.label};

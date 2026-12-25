@@ -46,6 +46,7 @@ function boot(json){
   };
   const getComputedStyle = ()=>({display:"block"});
   document.getElementById("data").textContent = json;
+  document.getElementById("scopeData").setAttribute("data-versions",source.match(/data-versions="([^"]+)"/)[1]);
   if(json===packet)
     document.getElementById("scopeData").setAttribute("data-index",source.match(/data-index="([\d,[\]]+)"/)[1]);
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
@@ -623,5 +624,42 @@ async function builderTest(){
   assert.ok(ui("buildSubmit").disabled && ui("csvPreview").hidden);
   assert.equal(ui("quantity").textContent,"24 of 24");
 }
-Promise.all([readerTest(),builderTest()]).then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
+async function restoreTest(){
+  const {$:ui}=boot(packet);
+  ui("openBuilder").onclick();
+  await ui("csvSample").onclick();
+  await ui("buildSubmit").onclick();
+  assert.match(ui("report").children[1].textContent,/10 \/ 18/);
+  assert.match(ui("report").children[2].textContent,/18 \/ 18/);
+  const previous=ui("switch").children.length;
+  ui("openFiles").onclick();
+  assert.equal(ui("loadFile").disabled,true);
+  const saved=JSON.parse(JSON.stringify(suites[0]));
+  saved.selection={run:saved.runs.length-1,base:0,id:saved.cases[2].id};
+  saved.runs[0].summary.passed=-1;
+  saved.runs[0].items[saved.cases[0].id].passed=false;
+  function setFile(text){
+    ui("reportFile").files=[{size:text.length,arrayBuffer:async()=>Buffer.from(text)}];
+    ui("reportFile").onchange();
+  }
+  setFile('{"x":0,"x":1}');
+  await ui("loadFile").onclick();
+  assert.match(ui("fileError").textContent,/opakovaný klíč/);
+  assert.equal(ui("switch").children.length,previous);
+  const bad=JSON.parse(JSON.stringify(saved));
+  bad.cases[0].gold.value="tampered";
+  setFile(JSON.stringify(bad));
+  await ui("loadFile").onclick();
+  assert.match(ui("fileError").textContent,/neodpovídají/);
+  assert.equal(ui("switch").children.length,previous);
+  setFile(JSON.stringify(saved));
+  assert.equal(ui("fileError").hidden,true);
+  await ui("loadFile").onclick();
+  assert.equal(ui("files").open,false,ui("fileError").textContent);
+  assert.equal(ui("switch").children.length,previous+1);
+  assert.ok(pressed(ui("report").lastChild));
+  assert.ok(ui("case").textContent.startsWith(saved.selection.id));
+  assert.ok(ui("report").children[1].textContent.includes(suites[0].runs[0].summary.passed+" / "));
+}
+Promise.all([readerTest(),builderTest(),restoreTest()]).then(()=>console.log(checked,"cases inspected in simulated DOM across both interface languages."))
   .catch(error=>{console.error(error);process.exitCode=1;});

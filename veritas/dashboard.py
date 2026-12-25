@@ -1,4 +1,4 @@
-"""Portable, read-only Czech and English report. The payload is data, never markup."""
+"""Portable Czech and English report. The payload is data, never markup."""
 
 import base64
 import csv
@@ -9,6 +9,7 @@ from html import escape
 from importlib.resources import files
 from zipfile import ZipFile, ZipInfo
 
+from .archive import REPORT_VERSIONS
 from .data import FIELDS, SLUG
 from .datasets import packet_guide
 from .scope import browser_index
@@ -103,6 +104,7 @@ def render(payload: dict, *other: dict) -> str:
     digest = base64.b64encode(hashlib.sha256(_JS.encode()).digest()).decode()
     return (
         _HTML.replace("SCRIPT_HASH", digest)
+        .replace("VALID_VERSIONS", ",".join(REPORT_VERSIONS))
         .replace("GUIDE_TEXT", escape(packet_guide("text", "csv")))
         .replace("GUIDE_STRUCTURED", escape(packet_guide("structured", "csv")))
         .replace("SCOPE_INDEX", json.dumps([browser_index(r) for r in reports], separators=(",", ":")))
@@ -122,4 +124,5 @@ def _asset(name: str) -> str:
 
 _HTML = _asset("report.html").replace("DASHBOARD_CSS", _asset("report.css"))
 _JS = "\n".join(_asset(name) for name in (
-    "score.js", "csv.js", "packet.js", "build.js", "report.js", "reader.js", "builder.js"))
+    "score.js", "csv.js", "packet.js", "build.js", "archive.js", "report.js",
+    "reader.js", "builder.js", "files.js"))

@@ -16,6 +16,7 @@ Use Python 3.10 or later. Run the module from the repository root or install wit
 | demo | Compare a code lookup with a rule that also matches the label |
 | score | Score submitted answer files and compute changes from the first run |
 | compare | Re-score predictions from two saved reports against the local suite |
+| restore | Check a full saved report, recover all predictions and recompute scores |
 
 The default suite is **benchmark**. Other names are **challenge**, **stress** and **reference**. Only check supports **--suite all**. A bare built-in name always selects the bundled data. Use an explicit directory such as **./benchmark** or an absolute path for local data with a reserved name. Output directories must be new.
 
@@ -202,6 +203,27 @@ Pass **--breakdown lang** or **--breakdown doc** to **demo**, **score** or **com
 Each case belongs to one group and both cases of each pair stay together. Add counts to recover the full totals. To combine percentages, divide the combined successes by the combined denominator. Keep run names and document IDs in mind when sharing this summary. It omits question text, case IDs and source rows. The selected breakdown does not affect the CI exit code.
 
 The offline report shows at most 500 matching questions and 500 expanded source rows per page. Search and filters act on the whole result. Links to a paired question can cross pages.
+
+### Restore saved results
+
+In the offline page, choose **Save and open → Save full suite as JSON** to save the current suite and all its completed runs. The JSON includes full tables, questions, keys, predictions and run names as plain text. Keep it private. To hand a task to a reader use **Test your answers → Download task ZIP**. For a small shareable summary choose **Decision matrix → Save counts without names or IDs**.
+
+Open the saved JSON or a compatible Python report.json with **Verify and open**. It creates a separate suite and restores the selected question, run and comparison baseline if available. Search and filters reset. Other suites on the page remain unchanged. The browser accepts files up to 32 MiB. To open a fixed suite, use a page that already contains that reference set and source. For generated CSV tasks the page can recreate the questions from the stored tables within the [browser limits](#build-from-csv-in-the-browser).
+
+Use the following commands to try a round trip without selecting any files in a browser.
+
+~~~sh
+python -m tools.prices --out runs/first-months
+python -m veritas restore runs/first-months/report.json --scope --out runs/restored
+python -m veritas check --suite runs/restored/suite
+python -m veritas restore runs/restored --summary-only --scope --out runs/restored-counts
+~~~
+
+The command accepts a JSON file or a directory containing report.json. It checks all runs. For fixed tasks, Veritas matches a locally bundled suite. For generated tasks, it validates the four fields of each row and regenerates the questions and key using the observed languages. The full result then includes the reconstructed **suite/** directory. With **--summary-only**, regeneration happens in memory. For a separate local original, pass **--suite path/to/original** to check against that copy instead. Add **--source pdf** for a PDF report. PDF checks use the local fixtures and require the optional reader.
+
+Stored scores and change lists are discarded. The suite digest, tables, questions and references must match. Every run must include exactly one valid prediction per case. The optional **--junit**, **--breakdown**, **--scope** and failure policies work as for **score**. Comparison policies require two or more saved runs. The first run remains the command-line baseline regardless of the visual selection.
+
+These checks establish consistency. They cannot establish who produced the predictions or whether someone replaced a generated table and regenerated the whole test. To evaluate against a known dataset, supply a trusted original. Keep a separate copy of the input files.
 
 ### Compare saved reports
 

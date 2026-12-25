@@ -21,9 +21,9 @@ V ukázkovém ceníku patří kód **A12** tarifu Start za **490 Kč**. Tarif Pl
 1. Otevři místní **START.html** a zvol **Vlastní CSV → Vyzkoušet vzor**. V náhledu uvidíš tři tarify. Zkontroluj, že ID **001** zůstalo textem a že se **349,50** převedlo na **349.50**.
 2. Pro vlastní test vyber místo vzoru své soubory CSV. Nastav oddělovač, kódování a desetinný formát. Vyber sloupce ID, název, hodnota a jednotka. Při výběru více souborů zkontroluj pořadí podle náhledu. Šipky ho změní.
 3. Zvol jazyk otázek a rozsah zadání. **Otázka a tabulka** je běžná varianta. **Navíc ID a název** prozradí asistentovi oba hledané údaje. Výsledky obou variant porovnávej odděleně.
-4. Stiskni **Vytvořit sadu**. Ve vzoru při volbě CS + EN vznikne 18 otázek. Pravidlo čtoucí jen ID uspěje 9krát. Pravidlo pro oba údaje přečte přesnou šablonu a uspěje 18krát. Výsledek modelu získáš až po vložení jeho odpovědí.
+4. Stiskni **Vytvořit sadu**. Ve vzoru při volbě CS + EN vznikne 18 otázek. Pravidlo čtoucí jen ID uspěje v 10 z 18 případů. Správně vrátí šest cen a ve čtyřech otázkách pozná, že kód chybí. Pravidlo pro oba údaje přečte přesnou šablonu a uspěje ve všech 18 případech. Výsledek modelu získáš až po vložení jeho odpovědí.
 
-Zpracování probíhá v prohlížeči. Po obnovení stránky se přidané sady i odpovědi ztratí. Ponech si zdrojové soubory, jejich pořadí, volby importu a soubory s odpověďmi. Prohlížeč zvládne až 20 CSV, celkem 2 MiB vstupních dat a 5 000 otázek. Pro větší sady a sešity Excel použij Python.
+Zpracování probíhá v prohlížeči. Před obnovením stránky si ulož výsledky. Prohlížeč zvládne až 20 CSV, celkem 2 MiB vstupních dat a 5 000 otázek. Pro větší sady a sešity Excel použij Python.
 
 ## Vyhodnoť vlastní odpovědi bez instalace
 
@@ -31,7 +31,15 @@ V **START.html** vyber sadu a otevři **Vlastní odpovědi**. Tlačítko **Stáh
 
 Jakmile dostaneš odpovědi, otevři stejné okno, pojmenuj běh a vyber jeden nebo více souborů JSONL. Stiskni **Vyhodnotit odpovědi**. Každé ID ze sady se musí objevit právě jednou. Pokud něco chybí, uvidíš počet a příklady chybějících ID. V seznamu běhů pak můžeš porovnat svůj výsledek s ostatními.
 
-Pro rychlou zkoušku použij **Uložit odpovědi vybraného běhu** a vyber stažený soubor. Uvidíš přepočet stejného výsledku. Stránka pracuje místně a po obnovení zapomene přidané běhy. Ponech si proto původní soubory.
+Pro rychlou zkoušku použij **Uložit odpovědi vybraného běhu** a vyber stažený soubor. Uvidíš přepočet stejného výsledku.
+
+## Ulož si výsledky na později
+
+Zvol **Uložit a otevřít → Uložit celou sadu v JSON**. Soubor obsahuje vybranou sadu, všechny dokončené běhy, zdrojová data i řešení v čitelné podobě. Uchovávej ho soukromě. Pro asistenta je určený ZIP v nabídce **Vlastní odpovědi**.
+
+Po opětovném otevření stránky zvol **Uložit a otevřít**, vyber uložený soubor a klikni na **Ověřit a otevřít**. Sada se otevře vedle stávajících a vrátíš se ke zvolené otázce a porovnávaným běhům. Filtry se vynulují. Přehled ověří data a znovu spočítá výsledky ze samotných odpovědí. Do prohlížeče lze načíst i celý **report.json** z Pythonu do 32 MiB.
+
+Příkaz **python -m veritas restore vysledky.json --out runs/obnova** provede stejnou kontrolu v Pythonu. U vygenerovaných tabulek připraví také adresář **runs/obnova/suite**, který můžeš použít jako vstup dalších příkazů. Podrobnosti najdeš v [návodu k obnově](docs/usage.md#restore-saved-results).
 
 ## Spusť vlastní test
 

@@ -76,7 +76,17 @@ h3{font-size:16px;letter-spacing:-.015em}
 #openReader,#readerSubmit,#buildSubmit{background:var(--teal);color:white;min-height:40px;padding-inline:15px}
 #openReader:hover,#readerSubmit:not(:disabled):hover,#buildSubmit:not(:disabled):hover{background:#005b52}
 #openReader:focus-visible,#readerSubmit:focus-visible,#buildSubmit:focus-visible{outline:2px solid white;outline-offset:-4px}
-#reader{width:min(92vw,560px)}
+#reader,#files{width:min(92vw,560px)}
+#privateReport{border:1px solid var(--line);border-radius:11px;padding:15px;margin:17px 0 20px;background:var(--paper)}
+#privateNotice,#loadNote{font-size:14px;margin-top:8px}
+#saveFile{margin-top:12px;color:var(--teal)}
+#loadFile{background:var(--teal);color:white;padding-inline:15px}
+#loadFile:not(:disabled):hover{background:#005b52}
+#loadFile:focus-visible{outline:2px solid white;outline-offset:-4px}
+#fileLabel{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+#reportFile{padding:9px 10px;margin:0;border:1px solid #9db1b5;border-radius:7px;outline-offset:1px;font-size:14px}
+#reportFile:focus-visible{outline:2px solid var(--teal)!important}
+#fileError{margin-top:12px;padding:10px 12px;color:var(--amber);background:var(--sand);border-radius:8px}
 #readerScope{font-weight:600}
 #reader label{display:block;font-weight:600;font-size:14px;margin:17px 0 5px}
 #reader input,#builder input{padding:9px 10px;margin:0;border:1px solid #9db1b5;border-radius:7px;outline-offset:1px}
@@ -239,7 +249,8 @@ dialog p{margin-top:13px}
   #switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px;width:100%}
   .import-actions{width:100%}
   .import-actions button{flex:1 1 124px;padding:7px}
-  #reader,#builder{padding:17px}
+  #reader,#builder,#files{padding:17px}
+  .import-actions button:last-child{flex-basis:100%}
   #builder .build-options,#builder #csvMapping .build-options{grid-template-columns:repeat(2,minmax(0,1fr))}
   #builder .build-options>div:last-child:nth-child(odd){grid-column:span 2}
   #csvPreview{padding-inline:6px}

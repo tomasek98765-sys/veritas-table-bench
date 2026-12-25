@@ -36,6 +36,10 @@ DASHBOARD_CSS</style>
   <div class="suite-bar">
     <nav id="switch"></nav>
     <div class="import-actions">
+      <button class="icon border" id="openFiles" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v11H3Zm0-8h18"/></svg>
+        <span id="openFilesText"></span>
+      </button>
       <button class="icon border" id="openBuilder" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>
         <span id="openBuilderText"></span>
@@ -131,9 +135,30 @@ DASHBOARD_CSS</style>
   <footer class="subtle" id="footer"></footer>
 </main>
 <div id="packets" data-zips="READER_ZIPS" hidden></div>
-<div id="scopeData" data-index="SCOPE_INDEX" hidden></div>
+<div id="scopeData" data-index="SCOPE_INDEX" data-versions="VALID_VERSIONS" hidden></div>
 <div id="textGuide" hidden>GUIDE_TEXT</div>
 <div id="structuredGuide" hidden>GUIDE_STRUCTURED</div>
+<dialog id="files" aria-labelledby="filesTitle">
+  <div class="flex">
+    <h2 id="filesTitle"></h2>
+    <button class="icon border" id="filesClose">✕</button>
+  </div>
+  <div id="privateReport">
+    <h3 id="filesScope"></h3>
+    <p id="privateNotice"></p>
+    <button id="saveFile" class="icon border"></button>
+  </div>
+  <h3 id="loadTitle"></h3>
+  <p class="subtle" id="loadNote"></p>
+  <label for="reportFile" id="fileLabel"></label>
+  <input id="reportFile" type="file" accept=".json,application/json" aria-describedby="loadNote">
+  <div id="fileError" role="alert" hidden></div>
+  <p id="fileProgress" class="subtle" aria-live="polite"></p>
+  <div class="reader-buttons">
+    <button id="loadFile" class="icon" disabled></button>
+    <button id="filesCancel" class="icon border"></button>
+  </div>
+</dialog>
 <dialog id="builder" aria-labelledby="builderTitle">
   <div class="flex">
     <h2 id="builderTitle"></h2>

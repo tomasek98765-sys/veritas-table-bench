@@ -93,3 +93,7 @@ jobs:
             --lang both --out bilingual
           env/bin/veritas-table-bench demo --suite bilingual --breakdown lang --out split
           cmp split/breakdown.json "$RUNNER_TEMP/excel/breakdown.json"
+          env/bin/veritas-table-bench restore split/report.json --out restored
+          env/bin/veritas-table-bench check --suite restored/suite
+          cmp restored/suite/questions.jsonl bilingual/questions.jsonl
+          cmp restored/predictions-2.jsonl split/predictions-2.jsonl

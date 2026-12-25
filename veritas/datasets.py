@@ -7,8 +7,8 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from .data import FIELDS, load_suite, write_jsonl
-from .ingest import CsvFormat, import_documents
+from .data import FIELDS, Suite, load_suite, write_jsonl
+from .ingest import CsvFormat, document_names, import_documents
 
 BUILTINS = ("benchmark", "challenge", "stress", "reference")
 
@@ -65,15 +65,14 @@ def create_suite(table: Path | Sequence[Path], folder: Path, lang: str = "en", *
         raise ValueError("use en, cs or both")
     tables = [table] if isinstance(table, Path) else list(table)
     documents = import_documents(tables, sheet=sheet, csv_format=csv_format or CsvFormat())
+    write_generated(generated_suite(folder, documents, lang))
+
+
+def generated_suite(folder: Path, documents: dict[str, list[dict]], lang: str) -> Suite:
+    """Derive cases and references in memory from validated table rows."""
     multiple = len(documents) > 1
-    docs = folder / "documents"
-    docs.mkdir()
     records = []
     for doc, rows in documents.items():
-        with (docs / f"{doc}.csv").open("w", encoding="utf-8", newline="") as out:
-            writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
         prefix = f"{doc}-" if multiple else ""
         if lang == "both":
             for language in ("cs", "en"):
@@ -94,10 +93,29 @@ def create_suite(table: Path | Sequence[Path], folder: Path, lang: str = "en", *
     canonical = json.dumps([inputs, lang, [r[0] for r in records]],
                            sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     tag = hashlib.sha256(canonical.encode()).hexdigest()[:16]
-    for pos, filename in enumerate(("questions.jsonl", "gold.jsonl")):
-        write_jsonl(folder / filename, (dict(id=f"x{tag}-{i:04d}", **pair[pos])
-                                       for i, pair in enumerate(records, 1)))
-    load_suite(folder)
+    questions, gold = [], []
+    for i, (q, g) in enumerate(records, 1):
+        uid = f"x{tag}-{i:04d}"
+        questions.append(dict(id=uid, **q))
+        gold.append(dict(id=uid, **g))
+    return Suite(folder, documents, questions, gold, "csv")
+
+
+def write_generated(suite: Suite) -> None:
+    """Persist only canonical document names, then audit the resulting suite."""
+    names = document_names(len(suite.documents))
+    if set(names) != suite.documents.keys():
+        raise ValueError("unexpected document names in generated suite")
+    docs = suite.root / "documents"
+    docs.mkdir()
+    for doc in names:
+        with (docs / f"{doc}.csv").open("w", encoding="utf-8", newline="") as out:
+            writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(suite.documents[doc])
+    write_jsonl(suite.root / "questions.jsonl", suite.questions)
+    write_jsonl(suite.root / "gold.jsonl", suite.gold)
+    load_suite(suite.root)
 
 
 def packet_guide(track: str, source: str, *, batched: bool = False) -> str:

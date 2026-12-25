@@ -123,5 +123,5 @@ const VeritasBuild = (() => {
     return {report,index:crossReferences(documents,cases)};
   }
 
-  return Object.freeze({build});
+  return Object.freeze({build,canonical,crossReferences});
 })();
