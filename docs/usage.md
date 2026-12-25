@@ -6,6 +6,8 @@ To [test several wordings per query](wordings.md#score-a-new-reader), use **stud
 
 To fix the baseline, reader settings and answer key before collecting replies, [record and verify a study plan](plans.md). Use the same Veritas version throughout a planned comparison.
 
+To [explain a failed answer](explain.md), give **study explain** the same submissions and the full request ID. Use **--first cited-number** to find a failure that a check for numeric agreement with a cited row would overlook.
+
 ## Inputs and outputs
 
 Use Python 3.10 or later. Run the module from the repository root or install with **python -m pip install .** in an isolated environment. The installed command **veritas-table-bench** and **python -m veritas** accept the same arguments. All four suites ship in the wheel. The recorded model responses and the tools for rebuilding START.html are in the source distribution.

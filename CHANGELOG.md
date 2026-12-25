@@ -1,5 +1,10 @@
 # Change log
 
+## 0.3.0rc2 · Release candidate
+
+- [Explain a single reader response](docs/explain.md) in English or Czech. Select a case or a request from CI, find a newly unsupported answer or inspect every wording of a query. Use **--json** for a machine-readable record. The command validates the original submissions, reuses the scorer and omits unusable reply text.
+- Continue reading rc1 reports. A registered study plan still requires the evaluator version recorded in that plan.
+
 ## 0.3.0rc1 · Release candidate
 
 - Start with a [measured failure in English](README.md) or [in Czech](README.cs.md). Both examples are checked against the unedited replies and source rows. The full [English walkthrough](docs/walkthrough.md) and [Czech walkthrough](docs/walkthrough.cs.md) retain the detailed exercises.

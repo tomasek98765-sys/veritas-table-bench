@@ -42,6 +42,12 @@ The three relative checks automatically produce **changes.json**. To inspect cha
 
 ## Read the artifacts
 
+Use [study explain](explain.md) to see the question and cited source rows behind a changed request. This command uses the data from the failing example above and selects a newly unsupported answer. To investigate a specific failure, replace **--first new-unsupported** with **--request** followed by the full request ID.
+
+~~~sh
+python -BS -m veritas study explain --suite runs/forms/suite --packet runs/forms/packet --disjoint-from all --require-wordings 6 --run examples/study/wording/bayes --run examples/study/wording/tree --first new-unsupported
+~~~
+
 - **changes.json** contains the request and reference digests, hashes of each **run.json** in argument order and the four lists of changed request IDs. When wordings are analyzed it also lists the request groups newly affected and no longer affected. Every group lists its requests in sorted order. The first ID is its stable label in the XML.
 - **junit.xml** contains run numbers, opaque request IDs and fixed failure codes. It omits table cells, prompts, raw replies and reader names. Anyone with the packet can still link an ID to its question. Keep private evaluations and their reports access-controlled.
 - **cases.jsonl** holds the full per-case verdicts. Match on **request** and **run**. Look up the original input and response in the corresponding data files to investigate the failure.
