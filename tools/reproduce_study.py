@@ -31,25 +31,21 @@ def _require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def _verify_reader(name: str, packet_dir: Path, submission: Submission) -> None:
+def _verify_reader(name: str, packet_dir: Path, submission: Submission, *, record: Path | None = None) -> None:
     system = submission.system
     model = load_model(name)
     _require(system["model"] == model["algorithm"] and system["parameters"] == model["parameters"]
              and system["revision"] == digest((MODELS / (name + ".json")).read_bytes()),
              f"{name}: model metadata or weights changed")
-    inventory = _object(ARCHIVE / f"inputs-{name}.json")
-    for path, checksum in inventory.items():
-        if path.startswith("packet/"):
-            source = packet_dir / Path(path).name
-        elif path.startswith("examples/study/models/"):
-            source = MODELS / Path(path).name
-        elif path == "tools/learned_reader.py":
-            source = Path(__file__).with_name("learned_reader.py")
-        else:
-            # Other files describe the historical scoring environment. They can
-            # change in later versions without modifying the frozen reader.
-            continue
-        _require(digest(source.read_bytes()) == checksum, f"{name}: changed input {path}")
+    inventory = _object((record or ARCHIVE) / f"inputs-{name}.json")
+    inputs = {f"packet/{f}": packet_dir / f for f in ("TASK.txt", "packet.json", "requests.jsonl")}
+    inputs.update({f"examples/study/models/{f}": MODELS / f for f in (name + ".json", "training-ids.txt")})
+    inputs["tools/learned_reader.py"] = Path(__file__).with_name("learned_reader.py")
+    # The broader Python environment may change. The reader, fit and packet cannot.
+    _require({k for k in inventory if k.startswith(("packet/", "examples/"))} ==
+             set(inputs) - {"tools/learned_reader.py"}, f"{name}: incomplete or unexpected reader inputs")
+    for path, source in inputs.items():
+        _require(digest(source.read_bytes()) == inventory.get(path), f"{name}: changed input {path}")
 
 
 def _styles(suite, cases: list[dict]) -> list[dict]:

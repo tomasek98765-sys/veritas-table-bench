@@ -15,7 +15,8 @@ from tools import reproduce_study
 from tools.reproduce_study import ARCHIVE, reproduce
 from tools.study_figures import figure
 from veritas.data import read_jsonl
-from veritas.protocol import digest
+from veritas.protocol import Requests, digest
+from veritas.submission import Submission
 
 NODE = os.environ.get("VERITAS_NODE") or shutil.which("node")
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +91,18 @@ class StudyRecordTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "verdict"):
                 reproduce(out)
         self.assertFalse(out.exists())
+
+    def test_a_partial_input_inventory_cannot_validate_a_reader(self):
+        record = self.work / "missing-input"
+        record.mkdir()
+        source = ARCHIVE / "inputs-tree.json"
+        inventory = json.loads(source.read_bytes())
+        del inventory["packet/requests.jsonl"]
+        (record / source.name).write_text(json.dumps(inventory), encoding="utf-8")
+        packet = self.output / "draw" / "packet"
+        submission = Submission.load(Requests.load(packet), ARCHIVE / "tree")
+        with self.assertRaisesRegex(ValueError, "reader inputs"):
+            reproduce_study._verify_reader("tree", packet, submission, record=record)
 
     @unittest.skipUnless(NODE, "requires Node.js")
     def test_script_controls_and_all_bilingual_case_views(self):
