@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 920 462" width="920" height="462">
+<title id="title">Fewer unsupported replies, more queries affected</title>
+<desc id="desc">576 queries with conflicting or missing data  ·  six wordings per query. Replies with an unsupported number. BernoulliNB 269/3456, DecisionTreeClassifier 149/3456. Queries with at least one unsupported number. BernoulliNB 72/576, DecisionTreeClassifier 142/576.</desc>
+<rect x="1" y="1" width="918" height="460" rx="16" fill="#fbfdfc" stroke="#c8dcd9"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="32" y="46" font-size="29" font-weight="700" fill="#12343a" text-anchor="start">Fewer unsupported replies, more queries affected</text>
+<text x="32" y="76" font-size="18" font-weight="400" fill="#476269" text-anchor="start">576 queries with conflicting or missing data  ·  six wordings per query</text>
+<text x="886" y="44" font-size="16" font-weight="700" fill="#00796d" text-anchor="end">VERITAS</text>
+<path d="M32 93H888" stroke="#dce7e5"/>
+<text x="32" y="124" font-size="21" font-weight="700" fill="#12343a" text-anchor="start">Replies with an unsupported number</text>
+<text x="250" y="153" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">0%</text>
+<text x="388" y="153" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">10%</text>
+<text x="526" y="153" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">20%</text>
+<text x="664" y="153" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">30%</text>
+<text x="32" y="183" font-size="18" font-weight="700" fill="#12343a" text-anchor="start">BernoulliNB</text>
+<rect x="250" y="167" width="414.00" height="18" rx="3" fill="#e4eeed"/>
+<rect x="250" y="167" width="107.41" height="18" rx="3" fill="#00796d"/>
+<text x="760" y="183" font-size="19" font-weight="700" fill="#00796d" text-anchor="end">7.8%</text>
+<text x="886" y="183" font-size="17" font-weight="400" fill="#476269" text-anchor="end">269 / 3456</text>
+<text x="32" y="219" font-size="18" font-weight="700" fill="#12343a" text-anchor="start">DecisionTreeClassifier</text>
+<rect x="250" y="203" width="414.00" height="18" rx="3" fill="#e4eeed"/>
+<rect x="250" y="203" width="59.50" height="18" rx="3" fill="#3957a2"/>
+<text x="760" y="219" font-size="19" font-weight="700" fill="#3957a2" text-anchor="end">4.3%</text>
+<text x="886" y="219" font-size="17" font-weight="400" fill="#476269" text-anchor="end">149 / 3456</text>
+<path d="M32 249H888" stroke="#dce7e5"/>
+<text x="32" y="280" font-size="21" font-weight="700" fill="#12343a" text-anchor="start">Queries with at least one unsupported number</text>
+<text x="250" y="309" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">0%</text>
+<text x="388" y="309" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">10%</text>
+<text x="526" y="309" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">20%</text>
+<text x="664" y="309" font-size="15" font-weight="400" fill="#476269" text-anchor="middle">30%</text>
+<text x="32" y="339" font-size="18" font-weight="700" fill="#12343a" text-anchor="start">BernoulliNB</text>
+<rect x="250" y="323" width="414.00" height="18" rx="3" fill="#e4eeed"/>
+<rect x="250" y="323" width="172.50" height="18" rx="3" fill="#00796d"/>
+<text x="760" y="339" font-size="19" font-weight="700" fill="#00796d" text-anchor="end">12.5%</text>
+<text x="886" y="339" font-size="17" font-weight="400" fill="#476269" text-anchor="end">72 / 576</text>
+<text x="32" y="375" font-size="18" font-weight="700" fill="#12343a" text-anchor="start">DecisionTreeClassifier</text>
+<rect x="250" y="359" width="414.00" height="18" rx="3" fill="#e4eeed"/>
+<rect x="250" y="359" width="340.21" height="18" rx="3" fill="#3957a2"/>
+<text x="760" y="375" font-size="19" font-weight="700" fill="#3957a2" text-anchor="end">24.7%</text>
+<text x="886" y="375" font-size="17" font-weight="400" fill="#476269" text-anchor="end">142 / 576</text>
+<path d="M32 405H888" stroke="#dce7e5"/>
+<text x="32" y="439" font-size="17" font-weight="400" fill="#476269" text-anchor="start">The top chart counts every occurrence. The bottom chart counts each query at most once.</text>
+</g>
+</svg>
