@@ -318,6 +318,8 @@ The command accepts a JSON file or a directory containing report.json. It checks
 
 Stored scores and change lists are discarded. The suite digest, tables, questions and references must match. Every run must include exactly one valid prediction per case. The optional **--junit**, **--breakdown**, **--scope** and failure policies work as for **score**. Comparison policies require two or more saved runs. The first run remains the command-line baseline regardless of the visual selection.
 
+The new report uses the current evaluator version and the original run names. The command does not import the starter page's bilingual panel titles, notes or translated display names. To compare a restored report with its source, check the prediction files and the recalculated scores.
+
 These checks establish consistency. They cannot establish who produced the predictions or whether someone replaced a generated table and regenerated the whole test. To evaluate against a known dataset, supply a trusted original. Keep a separate copy of the input files.
 
 ### Compare saved reports

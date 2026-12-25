@@ -1,5 +1,11 @@
 # Development checks
 
+## 0.3.0.dev17
+
+On Linux, CPython 3.12.14 passed all 335 tests including the 325 from dev16. With site packages disabled CPython 3.12.14 and 3.13.5 each passed 310 and skipped 25 optional tests. Their portable HTML files matched byte for byte. Node.js 24 checked 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Real browser layout and download clicks remain unverified for this version. Restoring all four dev16 starter reports recovered all 12 prediction files and every score. Only the version and presentation labels differed.
+
+The [planning exercise](docs/plans.md) checked a separately saved digest, reproduced 162 and 213 passes out of 500 and rejected reversed readers before writing scores. Tests change the hidden selector and answer separately while preserving every visible prompt. Both changes invalidate the plan. A second plan fixed the reader order, six wordings and development checks before a public replay of both frozen classifiers. All 10,368 replies matched the archive. Neither local exercise establishes an external timestamp or an independent evaluation.
+
 ## 0.3.0.dev16
 
 Linux and CPython 3.12.14 passed 325 tests, retaining all 313 from dev15. With site packages disabled CPython 3.12.14 and 3.13.5 each passed 300 and skipped 25 optional tests. The portable page and standalone JSON audit output were byte-identical across these interpreters on this host. Node.js 24 checked 6,936 combined, 3,000 starter and 8,328 extended case views in a simulated DOM. Browser layout and actual download clicks still need verification.
