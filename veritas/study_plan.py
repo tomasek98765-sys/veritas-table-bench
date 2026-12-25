@@ -16,8 +16,16 @@ SCHEMA = "veritas-study-plan-v1"
 MAX_PLAN = 1024 * 1024
 DEPOTS_INDEX = "9d338f9bdf45cb3b643136f7e140c0501cc5f0595b4464182cd16ee1a2f805ab"
 DEPOTS_QUESTIONS = "fa2cd1c93c0682b5b7b16566afe7a591c7162755c03039c2dc1071da9fa8d9ee"
-# The two archived tasks are now available with their first responses. The
-# original unseen classification remains part of the historical record.
+TABLES_ROWS = "8f58db631b6bb2982d7ae7947c4a0fe1ffe45932ed6f9d8f5659ce7fcd2f3a91"
+TABLES_QUESTIONS = "ad6a3320294fb47ecf8d7d39a4869c916091d6a165984b68eafeef3069777494"
+TABLES_PACKET = "31c49503dc2bee3b5f9e4d6b2a29280319cf02599fdd5364d6aeb4d39748822f"
+TABLES_REFERENCES = "2b17f981dc7d95004555cf86f46da340325e78a11549bf7b10b2b69c104f4836"
+TABLES_RUNS = {
+    "e1a6477ed3111978171ebcc54be333ffeda6e153c826a979c5843dfee48a0da0",
+    "851e96faf9cb964fd302a6c64b5da6b98ba434cb82a6230ade39616d6b65e608",
+}
+# Preserve the exposure labels of the two original studies only when their
+# requests, hidden references and first attempts all match the archive.
 FIRST_PACKET = "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586"
 FIRST_REFERENCES = "58b9ae7628c84e44496dbe189587aa134f50e35d57b078b8bba66eb1cc90eabb"
 # Canonical manifests bind the two original first attempts, including all
@@ -37,12 +45,21 @@ EXPOSURE_NOTES = {
         "Historické opakování Depots-864. Označení unseen platí jen pro původní test. Otázky jsou nyní veřejné.",
     ),
     "no_known_overlap": (
-        "No known overlap. The development and Depots checks found no repeated questions or ID/name pairs. "
+        "No known overlap. Development, Depots and Tables-576 checks found no repeated questions or ID/name pairs. "
         "Prior exposure and independence still need human review.",
-        "V sadách pro vývoj a ve veřejných záznamech z dep nebyly nalezeny stejné otázky ani dvojice kódů a názvů. "
+        "Ve vývojové sadě, Depots a Tables-576 se nenašly stejné otázky ani dvojice kódů a názvů. "
         "Předchozí znalost dat a nezávislost musí ověřit člověk.",
     ),
 }
+
+
+def exposure_notes(receipt: dict) -> tuple[str, str]:
+    if receipt.get("archive") == "tables-576":
+        return ("Historical replay of Tables-576. The recorded unseen label applies only to the original test. "
+                "These questions are now public.",
+                "Historické opakování Tables-576. Označení unseen platí jen pro původní test. "
+                "Otázky jsou nyní veřejné.")
+    return EXPOSURE_NOTES[receipt["status"]]
 
 
 def _spec(system: dict) -> dict:
@@ -81,12 +98,47 @@ def _check_depots(study: Study) -> None:
         raise ValueError("the unseen task reuses archived Depots question text")
 
 
-def _screen_public(study: Study, *, replay: bool = False) -> str:
-    if not replay:
+def _table_evidence(name: str, expected: str) -> list[dict]:
+    package = Path(__file__).resolve().parent
+    folder = (package / "_tables" if (package / "_suites").is_dir()
+              else package.parent / "examples" / "study" / "tables" / "evidence")
+    blob = read_file(folder / name, 1024 * 1024)
+    if digest(blob) != expected:
+        raise ValueError(f"different archived Tables-576 evidence in {name}")
+    return list(csv.DictReader(blob.decode().splitlines()))
+
+
+def _check_tables(study: Study) -> None:
+    if study.packet.sha256 == TABLES_PACKET:
+        raise ValueError("the archived Tables-576 packet is already public")
+    identities = {overlap_identity(row) for row in _table_evidence("tables.csv", TABLES_ROWS)}
+    source = _table_evidence("questions.csv", TABLES_QUESTIONS)
+    identities.update(overlap_identity({"id": row["requested_id"], "label": row["requested_label"]})
+                      for row in source)
+    if identities & row_and_query_identities(study.collection):
+        raise ValueError("the unseen task reuses a Tables-576 row or query identity")
+    questions = {overlap_text(row["question"]) for row in source}
+    if any(overlap_text(q["question"]) in questions for s in study.collection.values() for q in s.questions):
+        raise ValueError("the unseen task reuses Tables-576 question text")
+
+
+def _screen_public(study: Study, *, archive: str | None = None) -> str:
+    if archive != "depots-864":
         _check_depots(study)
+    if archive != "tables-576":
+        _check_tables(study)
     public = suites("all")
     check_separation(study.collection, public)
     return Study.create(public).references_sha256
+
+
+def _evidence(archive: str | None = None) -> dict:
+    stamps = {}
+    if archive != "depots-864":
+        stamps.update(checked_depots_index_sha256=DEPOTS_INDEX, checked_depots_questions_sha256=DEPOTS_QUESTIONS)
+    if archive != "tables-576":
+        stamps.update(checked_tables_rows_sha256=TABLES_ROWS, checked_tables_questions_sha256=TABLES_QUESTIONS)
+    return stamps
 
 
 def check_exposure(study: Study, runs: list[Submission]) -> dict | None:
@@ -94,18 +146,20 @@ def check_exposure(study: Study, runs: list[Submission]) -> dict | None:
     if not runs or runs[0].system["exposure"] != "unseen":
         return None
     hashes = [digest(encoded(run.manifest(run.bytes())) + b"\n") for run in runs]
-    replay = (study.packet.sha256 == FIRST_PACKET and study.references_sha256 == FIRST_REFERENCES
-              and all(value in FIRST_RUNS for value in hashes))
-    checked = _screen_public(study, replay=replay)
+    archive = None
+    for name, packet, refs, originals in (("depots-864", FIRST_PACKET, FIRST_REFERENCES, FIRST_RUNS),
+                                          ("tables-576", TABLES_PACKET, TABLES_REFERENCES, TABLES_RUNS)):
+        if study.packet.sha256 == packet and study.references_sha256 == refs and set(hashes) <= originals:
+            archive = name
+    checked = _screen_public(study, archive=archive)
     receipt = {
-        "status": "archived_replay" if replay else "no_known_overlap",
+        "status": "archived_replay" if archive else "no_known_overlap",
         "requires_human_review": True, "run_sha256": hashes,
         "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
-        "checked_development_sha256": [checked],
+        "checked_development_sha256": [checked], **_evidence(archive),
     }
-    if not replay:
-        receipt["checked_depots_index_sha256"] = DEPOTS_INDEX
-        receipt["checked_depots_questions_sha256"] = DEPOTS_QUESTIONS
+    if archive:
+        receipt["archive"] = archive
     return receipt
 
 
@@ -131,8 +185,7 @@ def create(study: Study, systems: list[dict], development: list[str], required: 
         "required_wordings": required, "systems": readers,
     }
     if readers[0]["exposure"] == "unseen":
-        plan["checked_depots_index_sha256"] = DEPOTS_INDEX
-        plan["checked_depots_questions_sha256"] = DEPOTS_QUESTIONS
+        plan.update(_evidence())
     return plan
 
 
@@ -161,6 +214,8 @@ def write(folder: Path, plan: dict) -> str:
     if "checked_depots_index_sha256" in plan:
         lines.extend([f"Checked archived Depots ID and name combinations SHA-256  `{DEPOTS_INDEX}`", ""])
         lines.extend([f"Checked all 5,184 Depots questions from queries.csv SHA-256  `{DEPOTS_QUESTIONS}`", ""])
+        lines.extend([f"Checked Tables-576 rows from tables.csv SHA-256  `{TABLES_ROWS}`", "",
+                      f"Checked Tables-576 questions from questions.csv SHA-256  `{TABLES_QUESTIONS}`", ""])
     if not plan["checked_development_sha256"]:
         lines.extend(["No development set was checked for exact overlap.", ""])
     for i, system in enumerate(plan["systems"], 1):

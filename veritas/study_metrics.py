@@ -8,7 +8,7 @@ from pathlib import Path
 from . import __version__
 from .protocol import PROTOCOL, Study, digest, encoded
 from .scoring import _decimal, evaluate
-from .study_plan import EXPOSURE_NOTES, check_exposure
+from .study_plan import exposure_notes, check_exposure
 from .submission import Submission, check_conditions, parse_reply
 
 
@@ -136,7 +136,7 @@ def markdown(report: dict) -> str:
     """Render counts with their denominators. Only restricted system identifiers enter the table."""
     lines = ["# Veritas Table Bench", ""]
     if "exposure_check" in report:
-        lines += ["**" + EXPOSURE_NOTES[report["exposure_check"]["status"]][0] + "**", ""]
+        lines += ["**" + exposure_notes(report["exposure_check"])[0] + "**", ""]
     if "plan" in report:
         plan = report["plan"]
         note = ("The supplied digest matched." if plan["expected_digest_supplied"]

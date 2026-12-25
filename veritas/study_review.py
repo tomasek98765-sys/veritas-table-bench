@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .protocol import MAX_BYTES, Study, encoded
 from .study_explain import Evidence, MESSAGES
-from .study_plan import EXPOSURE_NOTES
+from .study_plan import exposure_notes
 from .submission import Submission
 
 
@@ -38,7 +38,7 @@ def _summary(report: dict) -> str:
                      f" · {c['invalid']} invalid / nepoužitelných</li>")
     notice = ""
     if "exposure_check" in report:
-        en, cs = EXPOSURE_NOTES[report["exposure_check"]["status"]]
+        en, cs = exposure_notes(report["exposure_check"])
         notice = f'<p>{escape(en)}</p><p lang="cs">{escape(cs)}</p>'
     return notice + "<ul>" + "".join(lines) + "</ul>"
 
@@ -54,7 +54,7 @@ def write_review(folder: Path, study: Study, runs: list[Submission], report: dic
             "sets": [group["requests"] for group in grouping["groups"]] if grouping else [],
             "wordings": [row["counts"] for row in analysis["runs"]] if analysis is not None else []}
     if "exposure_check" in info:
-        info["exposure_note"] = EXPOSURE_NOTES[info["exposure_check"]["status"]]
+        info["exposure_note"] = exposure_notes(info["exposure_check"])
     for reader, run in zip(info["readers"], runs, strict=True):
         reader.update(date=run.system["date"], interface=run.system["interface"])
     script, styles = _asset("js"), _asset("css")

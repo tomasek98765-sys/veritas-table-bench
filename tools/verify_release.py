@@ -130,6 +130,11 @@ def check_wheel(blob: bytes, version: str, source: dict[str, bytes] | None) -> N
             questions = "examples/study/evidence/queries.csv"
             require(questions in source, "missing Depots questions in source ZIP")
             modules["veritas/_depots/queries.csv"] = source[questions]
+        if b'"veritas._tables"' in source.get("pyproject.toml", b""):
+            for part in ("tables.csv", "questions.csv"):
+                table_file = "examples/study/tables/evidence/" + part
+                require(table_file in source, "missing Tables-576 evidence in source ZIP")
+                modules["veritas/_tables/" + part] = source[table_file]
         for name, body in source.items():
             if name.startswith(("benchmark/", "challenge/", "reference/", "stress/")) and name != "challenge/SHA256SUMS":
                 modules["veritas/_suites/" + name] = body

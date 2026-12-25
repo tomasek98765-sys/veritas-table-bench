@@ -8,7 +8,7 @@
 
 | Co máš k dispozici | Kde začít |
 | --- | --- |
-| Úplný ZIP pro **0.3.0rc4** | Rozbal ho a otevři **Veritas.html** v prohlížeči. Vyber **CS** a **Alespoň jednou nepodložené číslo**. |
+| Úplný ZIP pro **0.3.0rc5** | Rozbal ho a otevři **Veritas.html** v prohlížeči. Vyber **CS** a **Alespoň jednou nepodložené číslo**. |
 | Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Všech sedm panelů sestavíš příkazem níže. |
 | Vlastní tabulku | V obou stránkách vyber **Vlastní CSV → Vyzkoušet vzor**. [Jak použít Excel](docs/walkthrough.cs.md#jak-použít-excel) |
 

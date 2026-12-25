@@ -39,6 +39,7 @@ include-package-data = false
 packages = [
     "veritas",
     "veritas._depots",
+    "veritas._tables",
     "veritas._suites.benchmark",
     "veritas._suites.challenge",
     "veritas._suites.stress",
@@ -47,6 +48,7 @@ packages = [
 
 [tool.setuptools.package-dir]
 "veritas._depots" = "examples/study/evidence"
+"veritas._tables" = "examples/study/tables/evidence"
 "veritas._suites.benchmark" = "benchmark"
 "veritas._suites.challenge" = "challenge"
 "veritas._suites.stress" = "stress"
@@ -54,5 +56,6 @@ packages = [
 
 [tool.setuptools.package-data]
 "veritas._depots" = ["queries.csv"]
+"veritas._tables" = ["questions.csv", "tables.csv"]
 veritas = ["assets/*.css", "assets/*.html", "assets/*.js", "depots-index.csv"]
 "*" = ["questions.jsonl", "gold.jsonl", "documents/*.csv", "documents/*.pdf", "README.md"]

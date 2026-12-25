@@ -5,7 +5,7 @@ from __future__ import annotations
 from . import __version__
 from .data import key
 from .protocol import Study, digest, encoded
-from .study_plan import EXPOSURE_NOTES
+from .study_plan import exposure_notes
 from .submission import Submission, parse_reply
 
 FINDINGS = ("failed", "invalid", "unsupported", "cited-number", "regressed", "new-unsupported")
@@ -171,7 +171,7 @@ def render(result: dict, language: str) -> str:
             revision = reader["revision"] or tr("unknown revision", "neznámá verze")
             lines.append(f"{reader['run']}  {reader['provider']} / {reader['model']}  ·  {revision}")
     if "exposure_check" in result:
-        lines.extend(["", tr(*EXPOSURE_NOTES[result["exposure_check"]["status"]])])
+        lines.extend(["", tr(*exposure_notes(result["exposure_check"]))])
     if result["plan"]:
         plan = result["plan"]
         status = (tr("saved digest matched", "uložený otisk souhlasí") if plan["expected_digest_supplied"]

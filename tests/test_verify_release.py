@@ -23,11 +23,13 @@ def archive(files, prefix=""):
     return output.getvalue()
 
 
-def wheel(version, code, valid=True, *, queries=None):
+def wheel(version, code, valid=True, *, queries=None, tables=None):
     info = f"veritas_table_bench-{version}.dist-info/"
     files = {"veritas/__init__.py": code, info + "METADATA": f"Version: {version}\n".encode()}
     if queries is not None:
         files["veritas/_depots/queries.csv"] = queries
+    for filename, raw in (tables or {}).items():
+        files["veritas/_tables/" + filename] = raw
     record = ""
     for name, body in files.items():
         digest = base64.urlsafe_b64encode(sha256(body).digest()).decode().rstrip("=")
@@ -139,6 +141,20 @@ class DownloadVerification(unittest.TestCase):
         for missing in (None, b"different wording\n"):
             with self.subTest(queries=missing), self.assertRaisesRegex(ValueError, "datasets differ"):
                 checker.check_wheel(wheel(self.version, self.code, queries=missing), self.version, package)
+
+    def test_both_table_overlap_files_must_match_the_source_zip(self):
+        package = {"veritas/__init__.py": self.code, "pyproject.toml": b'"veritas._tables"'}
+        table_data = {"questions.csv": b"questions", "tables.csv": b"rows"}
+        archive = wheel(self.version, self.code, tables=table_data)
+        with self.assertRaisesRegex(ValueError, "missing Tables-576"):
+            checker.check_wheel(archive, self.version, package)
+        for filename, raw in table_data.items():
+            package["examples/study/tables/evidence/" + filename] = raw
+        checker.check_wheel(archive, self.version, package)
+        for filename in table_data:
+            corrupt = {**table_data, filename: b"changed"}
+            with self.subTest(filename=filename), self.assertRaisesRegex(ValueError, "datasets differ"):
+                checker.check_wheel(wheel(self.version, self.code, tables=corrupt), self.version, package)
 
     def test_changed_question_instructions_metadata_or_extra_answer_file_are_detected(self):
         for key, reason in (("requests.jsonl", "published requests"), ("TASK.txt", "instructions"),
