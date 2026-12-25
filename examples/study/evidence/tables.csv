@@ -1,0 +1,145 @@
+document,id,label,value,unit
+table-01,DP01-120,Mlýnská cesta II,24.61,kg
+table-01,DP01-119,Severní rampa II,45.64,kg
+table-01,DP01-104,Severní rampa,733.57,kg
+table-01,DP01-122,Věž pod lesem II,525.97,kg
+table-01,DP01-118,Bell Point,433.19,kg
+table-01,DP01-117,Bell Point II,143.58,kg
+table-01,DP01-106,Věž pod lesem,503.39,kg
+table-01,DP01-102,Granite Arch II,636.32,kg
+table-01,DP01-123,Mlýnská cesta,148.94,kg
+table-01,DP01-109,Granite Arch,613.35,kg
+table-01,DP01-121,Březový dvůr,604.69,kg
+table-01,DP01-108,Březový dvůr II,333.31,kg
+table-02,DP02-118,Fern Wharf,470.26,CZK
+table-02,DP02-106,High Depot,152.60,CZK
+table-02,DP02-121,Middle Park,591.70,CZK
+table-02,DP02-105,Fern Wharf II,751.05,CZK
+table-02,DP02-109,Javorový sad II,206.90,CZK
+table-02,DP02-107,Věž pod lesem II,435.35,CZK
+table-02,DP02-117,High Depot II,648.82,CZK
+table-02,DP02-122,Middle Park II,793.39,CZK
+table-02,DP02-104,Javorový sad,480.31,CZK
+table-02,DP02-120,Věž pod lesem,597.96,CZK
+table-02,DP02-112,Cedar Works II,797.68,CZK
+table-02,DP02-110,Cedar Works,31.29,CZK
+table-03,DP03-111,Stone Fork,766.76,min
+table-03,DP03-102,Severní rampa II,444.99,min
+table-03,DP03-113,Upper Terminal,544.47,min
+table-03,DP03-110,Granite Arch II,598.06,min
+table-03,DP03-107,Západní hala,599.35,min
+table-03,DP03-115,Severní rampa,697.23,min
+table-03,DP03-104,Granite Arch,718.62,min
+table-03,DP03-106,Západní hala II,77.62,min
+table-03,DP03-117,Mlýnská cesta II,397.64,min
+table-03,DP03-119,Upper Terminal II,32.06,min
+table-03,DP03-120,Mlýnská cesta,227.99,min
+table-03,DP03-105,Stone Fork II,131.88,min
+table-04,DP04-121,Stone Fork II,698.25,m³
+table-04,DP04-113,Bell Point II,353.41,m³
+table-04,DP04-123,Bell Point,476.26,m³
+table-04,DP04-110,Stone Fork,718.04,m³
+table-04,DP04-112,Cedar Works II,461.85,m³
+table-04,DP04-101,Jižní točna II,577.45,m³
+table-04,DP04-103,Černý lom II,799.83,m³
+table-04,DP04-108,Jižní točna,246.52,m³
+table-04,DP04-118,Middle Park II,221.67,m³
+table-04,DP04-120,Middle Park,668.03,m³
+table-04,DP04-106,Černý lom,498.79,m³
+table-04,DP04-107,Cedar Works,215.24,m³
+table-05,DP05-108,Cedar Works II,546.91,EUR
+table-05,DP05-117,Říční dok II,81.18,EUR
+table-05,DP05-110,Amber Steps,81.15,EUR
+table-05,DP05-107,Stone Fork,507.90,EUR
+table-05,DP05-105,Stone Fork II,686.98,EUR
+table-05,DP05-119,Severní rampa,324.83,EUR
+table-05,DP05-102,Amber Steps II,113.71,EUR
+table-05,DP05-116,Říční dok,716.35,EUR
+table-05,DP05-120,High Depot,771.41,EUR
+table-05,DP05-113,High Depot II,620.51,EUR
+table-05,DP05-112,Cedar Works,397.40,EUR
+table-05,DP05-101,Severní rampa II,636.19,EUR
+table-06,DP06-102,Jižní točna II,407.08,kWh
+table-06,DP06-109,Jižní točna,-399.81,kWh
+table-06,DP06-120,Upper Terminal II,437.65,kWh
+table-06,DP06-112,Javorový sad,9.75,kWh
+table-06,DP06-104,Javorový sad II,-18.45,kWh
+table-06,DP06-106,Nový sklad II,240.72,kWh
+table-06,DP06-117,Západní hala,366.04,kWh
+table-06,DP06-107,Západní hala II,-720.83,kWh
+table-06,DP06-101,High Depot,650.60,kWh
+table-06,DP06-121,Nový sklad,466.55,kWh
+table-06,DP06-123,Upper Terminal,-261.31,kWh
+table-06,DP06-122,High Depot II,678.81,kWh
+table-07,DP07-109,Severní rampa II,164.25,°C
+table-07,DP07-115,Outer Quay,-543.81,°C
+table-07,DP07-108,Outer Quay II,548.93,°C
+table-07,DP07-105,Upper Terminal,42.84,°C
+table-07,DP07-116,Fox Lane II,-777.19,°C
+table-07,DP07-121,Tovární blok,383.24,°C
+table-07,DP07-123,Severní rampa,72.40,°C
+table-07,DP07-100,Černý lom,-22.36,°C
+table-07,DP07-103,Upper Terminal II,305.01,°C
+table-07,DP07-104,Fox Lane,709.85,°C
+table-07,DP07-106,Černý lom II,-171.87,°C
+table-07,DP07-101,Tovární blok II,318.93,°C
+table-08,DP08-120,Fox Lane II,316.69,l
+table-08,DP08-117,Outer Quay,44.91,l
+table-08,DP08-113,High Depot,215.86,l
+table-08,DP08-100,Solná brána II,305.94,l
+table-08,DP08-119,High Depot II,741.92,l
+table-08,DP08-102,Severní rampa II,526.21,l
+table-08,DP08-105,Severní rampa,292.41,l
+table-08,DP08-111,Věž pod lesem,751.54,l
+table-08,DP08-118,Fox Lane,442.88,l
+table-08,DP08-109,Věž pod lesem II,209.26,l
+table-08,DP08-107,Solná brána,657.14,l
+table-08,DP08-106,Outer Quay II,659.94,l
+table-09,DP09-116,Mlýnská cesta,147.31,cm
+table-09,DP09-111,Věž pod lesem II,-538.16,cm
+table-09,DP09-103,Říční dok II,301.62,cm
+table-09,DP09-102,Věž pod lesem,797.35,cm
+table-09,DP09-119,Severní rampa,-189.81,cm
+table-09,DP09-101,Severní rampa II,786.24,cm
+table-09,DP09-122,Bell Point,233.73,cm
+table-09,DP09-114,Outer Quay,-782.64,cm
+table-09,DP09-118,Outer Quay II,333.31,cm
+table-09,DP09-106,Bell Point II,439.47,cm
+table-09,DP09-105,Říční dok,-33.99,cm
+table-09,DP09-100,Mlýnská cesta II,139.63,cm
+table-10,DP10-113,Bell Point,434.45,h
+table-10,DP10-123,Fern Wharf II,741.79,h
+table-10,DP10-102,Věž pod lesem II,281.77,h
+table-10,DP10-107,Stone Fork,784.35,h
+table-10,DP10-101,Severní rampa II,697.94,h
+table-10,DP10-103,Věž pod lesem,428.73,h
+table-10,DP10-115,Outer Quay II,234.33,h
+table-10,DP10-112,Fern Wharf,495.40,h
+table-10,DP10-121,Severní rampa,465.45,h
+table-10,DP10-104,Outer Quay,344.62,h
+table-10,DP10-120,Stone Fork II,497.11,h
+table-10,DP10-114,Bell Point II,184.18,h
+table-11,DP11-102,Březový dvůr II,609.83,USD
+table-11,DP11-101,Fox Lane,128.96,USD
+table-11,DP11-104,Západní hala II,723.83,USD
+table-11,DP11-119,Západní hala,172.87,USD
+table-11,DP11-108,High Depot II,241.97,USD
+table-11,DP11-115,Bell Point II,538.36,USD
+table-11,DP11-112,Bell Point,719.79,USD
+table-11,DP11-117,Fox Lane II,312.64,USD
+table-11,DP11-100,High Depot,293.30,USD
+table-11,DP11-120,Říční dok II,228.98,USD
+table-11,DP11-103,Březový dvůr,613.57,USD
+table-11,DP11-113,Říční dok,424.05,USD
+table-12,DP12-116,Tovární blok II,237.38,t
+table-12,DP12-105,Fern Wharf,57.38,t
+table-12,DP12-104,Fern Wharf II,603.56,t
+table-12,DP12-100,Říční dok II,696.82,t
+table-12,DP12-120,Západní hala II,605.71,t
+table-12,DP12-101,Říční dok,626.84,t
+table-12,DP12-113,Middle Park,604.29,t
+table-12,DP12-107,Černý lom,730.38,t
+table-12,DP12-123,Middle Park II,710.50,t
+table-12,DP12-115,Západní hala,691.51,t
+table-12,DP12-110,Tovární blok,701.16,t
+table-12,DP12-108,Černý lom II,702.67,t

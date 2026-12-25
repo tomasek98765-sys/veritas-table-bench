@@ -16,7 +16,7 @@ from veritas.data import load_suite, read_jsonl
 from veritas.protocol import Study, digest, encoded, suites
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
-from . import reproduce_study, study_run, wording, wording_report
+from . import evidence, reproduce_study, study_run, wording, wording_report
 from .reproduce_study import _require, _verify_reader
 
 
@@ -60,6 +60,8 @@ def reproduce(out: Path, *, rerun: bool = False, primary: Path | None = None) ->
         draw = folder / "draw"
         meta = wording.prepare(draw)
         _require(meta == json.loads((wording.RECORD / "draw.json").read_bytes()), "unregistered wording data")
+        evidence.export(primary / "draw", draw, folder / "evidence")
+        evidence.check_copy(folder / "evidence")
         study = Study.create({"custom": load_suite(draw / "suite")})
         index = wordings.group_requests(study, required=6)
         runs = _checked_runs(draw, primary, study)
