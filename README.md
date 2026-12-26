@@ -1,12 +1,22 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.7.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 0.8.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
 Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.7.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 0.8.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
 Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 0.8.0
+
+[ZIP](v0.8.0/Veritas-0.8.0.zip?raw=1) · [HTML](v0.8.0/Veritas-0.8.0.html?raw=1) · [Python 3.10+ wheel](v0.8.0/veritas_table_bench-0.8.0-py3-none-any.whl?raw=1) · [SHA-256](v0.8.0/SHA256SUMS)
+
+Check a task for reused questions, tables and row identities before collecting replies. Use **overlap/Veritas-Overlap.pyz** offline or install the wheel and run **veritas-overlap**. In the exercise, renaming documents and reversing rows hides all 96 matches from an exact prompt check. Comparing content finds all 96. The twelve public packets contain 11,680 requests but 10,816 distinct prompts. All 864 Depots prompts also appear in Wordings. Explore 132 directed comparisons and save a digest to check the report again. These checks use no answer key. They cannot establish independence or exclude prior exposure. No new model runs.
+
+Před sběrem odpovědí zkontroluj opakované otázky, tabulky a řádky. Stačí Python a soubor **overlap/Veritas-Overlap.pyz**. Po instalaci balíčku wheel lze použít i **veritas-overlap**. Po přejmenování dokumentů a obrácení řádků nenajde přesná shoda zadání žádnou z 96 kopií. Kontrola obsahu odhalí všech 96. Dvanáct veřejných sad obsahuje 11 680 požadavků a 10 816 různých zadání. Všech 864 zadání z Depots se opakuje ve Wordings. Projdi si 132 směrových porovnání a ulož si kontrolní součet. Kontrola nepotřebuje řešení, ale nemůže prokázat nezávislost sad ani vyloučit dřívější přístup k datům. Žádné nové měření modelů.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/5802a710c2ec85dddf01d852515fd00dd78ef953) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/5802a710c2ec85dddf01d852515fd00dd78ef953/docs/overlap.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/5802a710c2ec85dddf01d852515fd00dd78ef953/docs/overlap.cs.md)
 
 ## 0.7.0
 
