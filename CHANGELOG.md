@@ -1,5 +1,11 @@
 # Change log
 
+## 0.9.0
+
+- [Build a paired project from one CSV](docs/lab.md) in the extracted ZIP or the source checkout. Freeze two reader assignments, check a separate review, collect results outside the evaluator and compare both submissions. Planning also screens against the supplied practice table and Values-96.
+- Start a local exercise with two transparent rules. Pause after a few answers, check both logs, resume without duplicating recorded attempts and reproduce the saved comparison. A pending attempt blocks both rules.
+- Read a private overview in English or Czech. Inspect the paired changes, citation checks and original replies. Keep a project digest before collection and a separate result digest after scoring. Recheck every result file and optionally return a failure for regressions or new unsupported numbers.
+
 ## 0.8.0
 
 - [Check for reused inputs before collection](docs/overlap.md) with `veritas-overlap` or the standalone Python app. Inspect exact prompts, content, question text, tables and row identities without opening an answer key. Pin the report and select explicit failure conditions for CI.

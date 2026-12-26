@@ -4,7 +4,9 @@
 
 **Odpovídá citovaný řádek na otázku?** Veritas ověří rozhodnutí, hodnotu, jednotku i přesné zdrojové řádky. V češtině a angličtině zkouší opravy zadání, rozpory a chybějící údaje.
 
-**0.8.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/Veritas-0.8.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/Veritas-0.8.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/veritas_table_bench-0.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/SHA256SUMS)
+**0.9.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/veritas_table_bench-0.9.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/SHA256SUMS)
+
+**[Od vlastní tabulky ke srovnání](docs/lab.cs.md)** · Z rozbaleného ZIPu spusť `python -IBS Lab.py practice --out trial --lang cs`. V **trial/result/index.cs.html** uvidíš, proč pravidlo pracující jen s kódem zvládne všech 8 běžných dotazů, ale jen 12 z 24 celkem. Vyzkoušej přerušení, kontrolu, vlastní CSV a dvě samostatná zadání.
 
 **[Zkontroluj překryv před měřením](docs/overlap.cs.md)** · Ve 12 veřejných sadách je 11 680 požadavků a 10 816 různých zadání. Porovnej novou sadu bez řešení. Vyzkoušej dvě záměrné kopie, které samotná kontrola ID neodhalí.
 
@@ -14,7 +16,7 @@
 
 **[Zkontroluj odpovědi bez klíče](docs/queue.cs.md)** · Na dvou modelech si ověř, kdy se vyplatí začít nejistými odpověďmi a kdy řazení podle ID zachytí víc chyb.
 
-Rozbal celý **Veritas-0.8.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. Vyzkoušej další ukázky nebo si stáhni jednu z dvanácti sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
+Rozbal celý **Veritas-0.9.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. Vyzkoušej další ukázky nebo si stáhni jednu z dvanácti sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
 
 **Pro stávající uživatele** · [Verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) zůstává ke stažení. Hodnoticí postup zůstal ve verzi 0.3.0, takže zachovává shodu s původními plány a výsledky.
 

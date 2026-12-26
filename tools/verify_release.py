@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -290,6 +290,18 @@ def check_overlap(files, source):
                 "missing links to overlap tool or results")
 
 
+def check_lab(files, source):
+    require(files.get("Lab.py") and files["Lab.py"] == source.get("tools/lab_entry.py"),
+            "missing or different project launcher")
+    for module in ("lab", "lab_project", "lab_result", "lab_page"):
+        require(source.get("tools/" + module + ".py"), "missing project module " + module)
+    for suffix in ("", ".cs"):
+        guide = "guides/lab" + suffix + ".html"
+        home = files.get("index" + suffix + ".html", b"")
+        require(f'href="{guide}"'.encode() in home and b"Lab.py practice" in files.get(guide, b"")
+                and b"Lab.py verify" in files[guide], "missing project guide")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -330,6 +342,8 @@ def collection_source(files, version, wheel):
         check_pairs(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0"):
         check_overlap(files, source)
+    if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
+        check_lab(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

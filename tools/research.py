@@ -26,9 +26,9 @@ from .key_review import questions
 from .key_sheet import render as render_review
 from .package_release import git, write_zip
 
-NAME = "Veritas-0.8.0-research"
+NAME = "Veritas-0.9.0-research"
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review", "overlap")
+GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review", "overlap", "lab")
 ORIGINALS = ("https://developers.openai.com/api/docs/guides/batch",
              "https://developers.openai.com/api/docs/guides/text",
              "https://developers.openai.com/api/reference/resources/responses/methods/retrieve")
@@ -43,10 +43,12 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 0.8.0   /   Offline collection
+INTRO = """Veritas Table Bench 0.9.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
+V této složce spusť python -IBS Lab.py practice --out trial --lang cs
+a otevři trial/result/index.cs.html. Další kroky jsou v guides/lab.cs.html.
 Začni ukázkou se Sokolovem. Změň rok nebo odeber větu o Chebu.
 V ukázce s Benešovem prohoď pořadí názvu a kódu. Pak vyzkoušej chybějící řádek.
 Pro vlastní tabulku zvol Spustit příklad a pak Vlastní CSV.
@@ -58,6 +60,8 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 
 English
 Extract the entire folder and open index.html.
+In this folder run python -IBS Lab.py practice --out trial --lang en
+and open trial/result/index.html. Follow guides/lab.html to continue.
 Start with Sokolov. Switch years or remove the instruction about Cheb.
 In the Benešov example, swap the name and code. Then try the missing row.
 For your own table choose Try an example, then Build from CSV.
@@ -265,7 +269,7 @@ def navigation(files):
                      f"explore/Review{suffix}.html", f"guides/key-review{suffix}.html", f"guides/queue{suffix}.html",
                      f"guides/value-probe{suffix}.html", f"explore/Practice{suffix}.html",
                      f"explore/Values-96{suffix}.html", f"explore/Pairs{suffix}.html",
-                     f"guides/paired-review{suffix}.html", f"guides/overlap{suffix}.html",
+                     f"guides/paired-review{suffix}.html", f"guides/overlap{suffix}.html", f"guides/lab{suffix}.html",
                      "overlap/Veritas-Overlap.pyz", "overlap/comparisons.tsv", "overlap/catalog.json",
                      f"classifiers{suffix}.html", *EVIDENCE, TASK_ROOT + "CREDIT.txt", TASK_ROOT + "REQUESTS.txt",
                      *(TASK_ROOT + item[0] + ".zip" for item in research_page.TASKS)):
@@ -275,7 +279,7 @@ def navigation(files):
             require(item.lang == lang, "incorrect entry language for " + prefix)
     extra = ("classifiers.html", "classifiers.cs.html", *EVIDENCE)
     checked = collection_links.check(files, more_guides=GUIDES, extra_pages=extra, citations=references)
-    require(checked[0] == 66 and checked[3] == 11, "missing pages or embedded task ZIPs")
+    require(checked[0] == 68 and checked[3] == 11, "missing pages or embedded task ZIPs")
     return checked
 
 
@@ -285,8 +289,9 @@ def assemble(release, commit, source, tmp):
     files.pop("SHA256SUMS")
     add_studies(files, source, tmp)
     files["OPEN-ME.txt"] = INTRO.encode()
+    files["Lab.py"] = source["tools/lab_entry.py"]
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 0.8.0 · source {commit}\n"
+        f"Veritas Table Bench 0.9.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

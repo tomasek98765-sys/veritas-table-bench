@@ -202,12 +202,13 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 0.8.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
+    <p class="kicker">Veritas 0.9.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("We asked for Sokolov and told two small language models to ignore Cheb. Both returned the right age. Both cited Cheb.",
         "Ptali jsme se na Sokolov. Dvěma malým jazykovým modelům jsme výslovně řekli, aby vynechaly Cheb. Oba uvedly správný věk a citovaly Cheb.")}</p>
     <div class="actions">
       <a class="primary" href="{district}">{tr("Inspect both replies", "Prohlédnout obě odpovědi")} →</a>
+      <a href="guides/lab{suffix}">{tr("Run a CSV comparison", "Porovnat odpovědi nad CSV")}</a>
       <a href="guides/queue{suffix}">{tr("Review replies without a key", "Kontrola odpovědí bez klíče")}</a>
       <a href="#studies">{tr("See all studies", "Všechny studie")}</a>
     </div>

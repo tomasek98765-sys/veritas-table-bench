@@ -1,7 +1,7 @@
 Veritas Table Bench
 ===================
 
-Veritas 0.8.0    /    Source checkout    /    Zdrojové soubory
+Veritas 0.9.0    /    Source checkout    /    Zdrojové soubory
 
 EN  Open START.html for the offline dashboard. Try docs/demo/Districts-576.html
     or docs/demo/Names.html for a self-contained study. Use README.md for
