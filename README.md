@@ -1,12 +1,38 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 1.0.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[14 languages · 14 jazyků · ZIP · 87 kB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)**
 
-Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
+**[Full collection · Celý balíček · ZIP · 24.9 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)**
 
-**[Stáhnout celý ZIP · 1.0.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+[English](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/README.md) · [Čeština](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/README.cs.md) · [Deutsch](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/de.md) · [Español](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/es.md) · [Français](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/fr.md) · [Português](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/pt.md) · [Русский](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ru.md) · [简体中文](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/zh.md) · [日本語](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ja.md) · [हिन्दी](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/hi.md) · [বাংলা](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/bn.md) · [Bahasa Indonesia](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/id.md) · [العربية](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ar.md) · [اردو](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ur.md)
 
-Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+[Classic dashboard · EN/CS](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python 3.10+ wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+
+Open **Veritas-Languages.html** after extracting the small ZIP. Choose a language in the top bar. For the full collection, extract the full ZIP and open **index.html**.
+
+Rozbal malý ZIP a otevři **Veritas-Languages.html**. Jazyk změníš v horní nabídce. V celém balíčku začni po rozbalení souborem **index.cs.html**.
+
+[Quick ZIP](Veritas-Languages.zip?raw=1) · [Full ZIP](Veritas.zip?raw=1) · [HTML](Veritas.html?raw=1) · [Checksums for these three copies](SHA256SUMS)
+
+## 1.1.0
+
+[14 languages](v1.1.0/Veritas-Languages-1.1.0.zip?raw=1) · [Full ZIP](v1.1.0/Veritas-1.1.0.zip?raw=1) · [HTML](v1.1.0/Veritas-1.1.0.html?raw=1) · [Python 3.10+ wheel](v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl?raw=1) · [SHA-256](v1.1.0/SHA256SUMS)
+
+Extract **Veritas-Languages-1.1.0.zip** and open **Veritas-Languages.html** in a browser. Try three questions or paste a CSV. Start in your browser’s language where supported, choose a language in the top bar or return to automatic selection. Only a language code is saved automatically, where permitted. Export your work before closing the page.
+
+Two rows can have the same number. Can you tell which row supports the answer? Switch languages without losing your choice. Compare question wording with the instructions held fixed, score two sets of replies and inspect the cited rows. The practice rules demonstrate scoring. Independent language review is pending.
+
+The full ZIP includes the same app in **languages/**, portable Python tools and twelve original replication packets with answer keys. Open **index.html**. Share only the assigned requests and required credits after checking every table row. The original studies retain their languages and recorded responses. No new model results are claimed. GitHub’s automatic **Source code (zip)** is the source tree.
+
+[Workspace guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/tools/world/README.md) · [Verify the download](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/downloads.md) · [Review a translation](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/CONTRIBUTING.md#review-a-translation)
+
+Rozbal **Veritas-Languages-1.1.0.zip** a v prohlížeči otevři **Veritas-Languages.html**. Vyzkoušej tři otázky nebo vlož vlastní CSV. Aplikace se řídí podporovanými jazyky prohlížeče. V horní nabídce si vyber jazyk nebo se vrať k automatické volbě. Pokud to prohlížeč umožní, zapamatuje si jen kód jazyka. Před zavřením si ulož práci.
+
+Dva řádky mohou mít stejné číslo. Poznáš, který z nich dokládá odpověď? Jazyk můžeš změnit i uprostřed cvičení. Zkus nechat pokyny ve stejném jazyce a přeložit jen otázky. Porovnej dvě sady odpovědí a zkontroluj citované řádky. Cvičná pravidla ukazují, jak funguje hodnocení. Překlady čekají na nezávislou jazykovou kontrolu.
+
+Celý ZIP obsahuje stejnou aplikaci ve složce **languages/**, přenosné nástroje pro Python a dvanáct původních sad zadání s řešeními. Otevři **index.cs.html**. Pro měření předávej jen přidělená zadání a údaje o zdrojích. Předem zkontroluj všechny řádky tabulky. Původní studie zůstávají v jazycích měření a s původními odpověďmi. Nové výsledky modelů nepřibyly. GitHub pod označením **Source code (zip)** nabízí zdrojové soubory.
+
+[Průvodce aplikací](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/tools/world/README.cs.md) · [Ověření souborů](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/downloads.md#jak-ověřit-stažený-soubor) · [Výběr balíčku](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/compatibility.cs.md)
 
 ## 1.0.0
 
