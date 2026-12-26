@@ -1,4 +1,5 @@
-# Optional training only. Frozen models and scoring use the standard library.
+# Optional classical training stack. The small neural inference replay needs only the NumPy pin.
+# Scoring archived responses requires just the standard library.
 scikit-learn==1.8.0
 numpy==2.3.5
 scipy==1.17.0

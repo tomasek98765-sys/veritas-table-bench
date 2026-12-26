@@ -202,7 +202,7 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 0.5.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
+    <p class="kicker">Veritas 0.6.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("We asked for Sokolov and told two small language models to ignore Cheb. Both returned the right age. Both cited Cheb.",
         "Ptali jsme se na Sokolov. Dvěma malým jazykovým modelům jsme výslovně řekli, aby vynechaly Cheb. Oba uvedly správný věk a citovaly Cheb.")}</p>
@@ -232,6 +232,31 @@ def render(lang, data, signal, wheel, order, placement, names):
     <a href="developer/experiments/districts/ages.csv" download>{tr("Source values", "Zdrojové hodnoty")} · CSV</a>
     <a href="explore/reader-tasks/CREDIT.txt">{tr("Data sources and CC BY 4.0", "Prameny a CC BY 4.0")}</a>
   </div>
+</section>
+<section class="band" id="values">
+  <p class="kicker">{tr("Try your own CSV", "Vyzkoušej vlastní CSV")} · Values-96</p>
+  <h2>{tr("What if the requested name is missing?", "Co když hledaný název chybí?")}</h2>
+  <p>{tr("Both small readers got all 32 ordinary lookups right. When a name was missing, both gave numbers on all 32 requests. In 60 of those 64 mistakes, the number and unit matched the cited row.",
+         "Oba malé modely zvládly všech 32 běžných dotazů. Když název chyběl, oba uvedly číslo u všech 32 dotazů. U 60 z těchto 64 chyb souhlasilo číslo i jednotka s citovaným řádkem.")}</p>
+  <div class="two">
+    <article class="tool">
+      <h3>{tr("The first 192 replies", "Prvních 192 odpovědí")}</h3>
+      <p>{tr("Compare Window 6 and GRU on four fictional rows. Switch languages or inspect the raw attempt.",
+             "Porovnej Window 6 a GRU nad čtyřmi fiktivními řádky. Přepni jazyk nebo si prohlédni původní odpověď.")}</p>
+      <div class="links"><a href="explore/Values-96{suffix}">{tr("Inspect model replies", "Prohlédnout odpovědi modelů")} →</a></div>
+    </article>
+    <article class="tool">
+      <h3>{tr("Change one cell", "Změň jedinou buňku")}</h3>
+      <p>{tr("Two programmed rules use the same questions. One copies an excluded value. See which tests catch it.",
+             "Dvě naprogramovaná pravidla řeší stejné otázky. Jedno kopíruje vynechanou hodnotu. Zjisti, kdy to kontrola odhalí.")}</p>
+      <div class="links"><a href="explore/Practice{suffix}">{tr("Try both rules", "Zkusit obě pravidla")} →</a></div>
+    </article>
+  </div>
+  <div class="links"><a href="guides/value-probe{suffix}">{tr("Use your own table", "Použít vlastní tabulku")}</a>
+  <a href="developer/examples/value-exercise.csv" download>{tr("Example CSV", "Ukázkové CSV")}</a>
+  <a href="values/audit.json">{tr("Audit record", "Protokol kontroly")} · JSON</a></div>
+  <p class="note">{tr("Simulation on public development data. The four versions of each question are related.",
+                       "Simulace nad veřejnými vývojovými daty. Čtyři varianty téže otázky spolu souvisejí.")}</p>
 </section>
 <section class="band" id="studies">
   <p class="kicker">{tr("Explore the evidence", "Prohlédnout výsledky")}</p>

@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -223,6 +223,28 @@ def check_queue(files, source):
                     for mode in ("whole", "profile") for f in reports), "incomplete review exercise")
 
 
+def check_values(files, source):
+    """Check all four self-contained examples, including the distinction between rules and model replies."""
+    demo = {"explore/" + name + suffix + ".html" for name in ("Values-96","Practice") for suffix in ("",".cs")}
+    subset = {p:b for p,b in files.items() if p in demo or p.startswith("values/")}
+    require(sha256(inventory(subset)).hexdigest() == "ff6865d7d0069e849bb404abfada52fd5216997bb3ec6cd4e08278440074b4a7",
+            "different value exercise, first-return example or observed counts")
+    for path, pin in (("examples/value-exercise.csv","a1a4ddaee15b5b61fbe79a3c64634157039f9be5459c0e8c37e61c65236dc02d"),
+                      ("experiments/values/first.json","0b7cb9fc9a2ef0e09525152786c4ef8b00b011cb674e26b90be0f32a3fec1393"),
+                      ("experiments/values/frozen/value-plan.json","3ce7ee48d3fa6c56ce641623e9087cb2d7128554131be2d1c5c08d39f7a60129")):
+        require(sha256(source.get(path,b"")).hexdigest() == pin, "different value exercise source " + path)
+    expected = json.loads(source["experiments/values/first.json"])
+    archive = "experiments/values/original/"
+    actual = {k.removeprefix(archive):sha256(v).hexdigest() for k,v in source.items() if k.startswith(archive)}
+    require(actual == expected, "different original value submissions")
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        home = files.get("index" + suffix + ".html", b"")
+        for stem in ("guides/value-probe","explore/Practice","explore/Values-96"):
+            key = stem + suffix + ".html"
+            require(f'<html lang="{lang}"'.encode() in files.get(key, b"")
+                    and f'href="{key}"'.encode() in home, "missing exercise link or page")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -257,6 +279,8 @@ def collection_source(files, version, wheel):
     require(packaged and (wheel is None or packaged == wheel), "missing or different packaged wheel")
     if version != "0.4.0":
         check_queue(files, source)
+    if version not in ("0.4.0", "0.5.0"):
+        check_values(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

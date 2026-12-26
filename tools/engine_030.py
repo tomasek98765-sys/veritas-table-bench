@@ -30,14 +30,14 @@ STUDY_VERSION = "0.3.0"
 
 
 def original(path: str, data: bytes) -> bytes:
-    if (__version__, STUDY_VERSION) != ("0.5.0", "0.3.0"):
+    if (__version__, STUDY_VERSION) != ("0.6.0", "0.3.0"):
         raise ValueError("review the study engine before changing release versions")
     if path == "veritas/__init__.py":
         if not data.endswith(VERSION_SPLIT):
             raise ValueError("unexpected study version declaration")
-        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "0.5.0"', b'__version__ = "0.3.0"')
+        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "0.6.0"', b'__version__ = "0.3.0"')
     elif path == "veritas/archive.py":
-        expected = b'    "0.3.0",\n    "0.4.0",\n    __version__,'
+        expected = b'    "0.3.0",\n    "0.4.0",\n    "0.5.0",\n    __version__,'
         if data.count(expected) != 1:
             raise ValueError("expected support for the previous report version")
         data = data.replace(expected, b"    __version__,")

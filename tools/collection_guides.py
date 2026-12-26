@@ -66,7 +66,7 @@ def table(block, lang):
 
 def render(name, lang, source, *, links=None):
     tr = localize(lang)
-    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review", "queue")),
+    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review", "queue", "value-probe")),
             "unexpected collection guide")
     lines = source.decode("utf-8").splitlines()
     require(lines and lines[0].startswith("# "), "missing guide title")
@@ -84,7 +84,7 @@ def render(name, lang, source, *, links=None):
         if not line:
             continue
         if line.startswith("~~~"):
-            require(line in ("~~~python", "~~~sh"), "unsupported guide code block")
+            require(line in ("~~~python", "~~~sh", "~~~csv"), "unsupported guide code block")
             end = lines.index("~~~", i)
             body = "\n".join(lines[i:end])
             content.append(f'<pre><code>{escape(body)}</code></pre>')

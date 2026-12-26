@@ -12,6 +12,7 @@ recursive-include benchmark *.csv *.pdf *.jsonl *.md
 recursive-include challenge *.csv *.jsonl *.md SHA256SUMS
 recursive-include stress *.csv *.jsonl *.md
 recursive-include reference *.csv *.jsonl *.md
+recursive-include experiments/values *.py *.md *.json *.jsonl *.zip
 include experiments/__init__.py experiments/criteria.py experiments/criteria_plot.py
 include experiments/signal48/*.py experiments/signal48/*.md experiments/signal48/draw-seed.txt
 include experiments/signal48/page.css

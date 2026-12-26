@@ -1,5 +1,11 @@
 # Change log
 
+## 0.6.0
+
+- [Build paired checks from a local CSV](docs/value-probe.md). Keep the original question and change a number in an explicitly excluded row. Record one complete response per presentation, including errors.
+- [Inspect Values-96](experiments/values/README.md). Two small language models and two deliberately programmed controls answer the same questions on four fictional rows. Model and control pages are separate. The original packets, first replies and independent recount are included.
+- New studies can register complete Czech and English pairings before collection. The registration rejects ambiguous matches. Earlier plans and dashboards remain readable.
+
 ## 0.5.0
 
 - [Review replies before opening the answer key](docs/queue.md) with `veritas-review`, `python -m veritas.review` or the standalone Python app in the full ZIP. Keep every attempt and export only the selected raw case on request.

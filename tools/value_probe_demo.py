@@ -54,8 +54,11 @@ def _answer(question, rows, copy_other):
     return result
 
 
-def responses(packet):
+def responses(packet, *, fixture_date=None):
     for i, system in enumerate(systems()):
+        if fixture_date is not None:
+            # Date of the distributed software fixture, never used for model collection.
+            system = dict(system, date=fixture_date)
         records = []
         for record in packet.records:
             q, rows = unpack(record)

@@ -2,21 +2,21 @@
 
 [Česky](#jak-ověřit-stažený-soubor) · [First run](../README.md) · [Build the release](../CONTRIBUTING.md#build-the-download-locally)
 
-For all twelve tasks and six examples, [download Veritas-0.5.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.5.0) contains all three files and the checksum list.
+For all twelve tasks and eight examples, [download Veritas-0.6.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/Veritas-0.6.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/Veritas-0.6.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.6.0) contains all three files and the checksum list.
 
-Keep the [0.5.0 checksums](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/SHA256SUMS) with your download. For the [previous release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0), **Veritas-0.3.0.zip** has SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
+Keep the [0.6.0 checksums](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/SHA256SUMS) with your download. For the [previous release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0), **Veritas-0.3.0.zip** has SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
 
 ## One file
 
 Save the versioned file and its **SHA256SUMS** together in a directory, for example **downloads/**. Keep their original names. The automatically generated GitHub source archives and the unversioned convenience copies have different names. Use the manifest from the same versioned directory.
 
-With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the full 0.5.0 ZIP.
+With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the full 0.6.0 ZIP.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash downloads/Veritas-0.5.0.zip -Algorithm SHA256` |
-| macOS | `shasum -a 256 downloads/Veritas-0.5.0.zip` |
-| Linux | `sha256sum downloads/Veritas-0.5.0.zip` |
+| Windows PowerShell | `Get-FileHash downloads/Veritas-0.6.0.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 downloads/Veritas-0.6.0.zip` |
+| Linux | `sha256sum downloads/Veritas-0.6.0.zip` |
 
 If you have a trusted checkout of the current verifier, use Python 3.10 or later. This also checks the contents without extracting files, executing the page or installing the wheel.
 
@@ -44,9 +44,9 @@ A matching checksum confirms consistency with the manifest. Anyone able to repla
 
 ## Jak ověřit stažený soubor
 
-Pro dvanáct sad zadání a šest ukázek si [stáhni Veritas-0.5.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.zip), rozbal celou složku a otevři **index.cs.html**. [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.html) obsahuje pět původních sad. Ve [složce verze 0.5.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.5.0) najdeš také wheel pro Python a kontrolní součty.
+Pro dvanáct sad zadání a osm ukázek si [stáhni Veritas-0.6.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/Veritas-0.6.0.zip), rozbal celou složku a otevři **index.cs.html**. [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/Veritas-0.6.0.html) obsahuje pět původních sad. Ve [složce verze 0.6.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v0.6.0) najdeš také wheel pro Python a kontrolní součty.
 
-Spolu se souborem si ulož [kontrolní součty 0.5.0](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/SHA256SUMS). Pro [starší vydání](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) má **Veritas-0.3.0.zip** SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
+Spolu se souborem si ulož [kontrolní součty 0.6.0](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.6.0/SHA256SUMS). Pro [starší vydání](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) má **Veritas-0.3.0.zip** SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
 
 1. Do složky **downloads/** ulož soubor s číslem verze a soubor **SHA256SUMS** ze stejné složky dané verze. Ponech původní názvy. Automaticky vytvořený ZIP se zdrojovým kódem z GitHubu se od připraveného balíčku liší.
 2. Použij [příkaz pro svůj systém](#one-file) a porovnej všech 64 znaků kontrolního součtu s důvěryhodným záznamem pro svůj soubor. Pokud už máš důvěryhodnou kopii aktuálního kontrolního programu, můžeš použít i Python 3.10 nebo novější.

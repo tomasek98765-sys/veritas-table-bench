@@ -154,7 +154,7 @@ def score(table, folder, expected, submissions, out, *, development=(), inspect_
     return data
 
 
-def demo(out, table=None, *, inspect_language=None):
+def demo(out, table=None, *, inspect_language=None, fixture_date=None):
     """Make a self-contained rule rehearsal. Keep it outside future independent evaluations."""
     if table is not None:
         separate(out, (table,))
@@ -170,7 +170,7 @@ def demo(out, table=None, *, inspect_language=None):
         if practiced.packet.sha256 != packet.sha256:
             raise ValueError("the practice data no longer match the operator packet")
         submissions = []
-        for i, run in enumerate(value_probe_demo.responses(packet), 1):
+        for i, run in enumerate(value_probe_demo.responses(packet, fixture_date=fixture_date), 1):
             location = work / f"reader-{i}"
             location.mkdir()
             run.write(location)

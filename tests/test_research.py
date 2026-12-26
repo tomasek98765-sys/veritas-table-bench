@@ -155,9 +155,11 @@ class Research(unittest.TestCase):
                 self.assertEqual(nav.scripts, 0)
                 url = {a for a, _ in nav.links if a.startswith("https:")}
                 self.assertEqual(url, set(research.ORIGINALS) if name == "batch-responses" else set())
-                original = re.findall(r"~~~sh\n(.+?)\n~~~", data.decode(), re.S)
+                original = re.findall(r"~~~(?:sh|csv)\n(.+?)\n~~~", data.decode(), re.S)
                 shown = [unescape(s) for s in re.findall(r"<pre><code>(.+?)</code></pre>", html.decode(), re.S)]
                 self.assertEqual(original, shown)
+                if name == "value-probe" and lang == "cs":
+                    shown = [t.replace("--inspect cs", "--inspect en").replace("--lang cs", "--lang en") for t in shown]
                 if previous is not None:
                     self.assertEqual(shown, previous)
                 previous = shown
