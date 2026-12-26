@@ -4,7 +4,7 @@ Veritas checks an AI’s answer against a table, down to the number, unit and ex
 
 **[Try the live demo](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#en)** · Answer three questions or paste your own CSV. No download needed.
 
-You can practice in 14 languages. The original tests are in English and Czech.
+The demo and this guide are available in 14 languages, and the original benchmark questions are in English and Czech.
 
 [Česky](README.cs.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
 
@@ -31,14 +31,12 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 <details>
 <summary>Downloads</summary>
 
-| Veritas **1.1.0** | Open after extracting |
-| --- | --- |
-| [Offline app (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](Veritas-Languages.html) |
-| [All 12 question sets (ZIP, 24.9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · Extract the ZIP and open the file shown below.
 
-GitHub’s **Source code (zip)** contains the source files.
+- [Offline app (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [All 12 question sets (ZIP, 24.9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[Other files and checksums](docs/downloads.md) · [Earlier release 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 
 </details>
 
@@ -59,11 +57,11 @@ The table lists **43.2 years** for both districts on 1 January 2024. Checking th
 
 ## Test your own AI
 
-On GitHub, select **Download raw file** for [START.html](START.html) and open the saved file in your browser.
+1. In the demo, select **Table** → **Interface language only** → **Prepare questions**. You’ll see 12 questions about the sample table and scores for two simple rules.
+2. Open **Preview request**. Copy each prompt, including the table, into a fresh chat. Keep each first reply unchanged.
+3. Under **Your answers**, paste all 12 JSONL lines into **Set A** and select **Evaluate**.
 
-1. Choose **Test your answers → Test through chat** or [build a test from your own CSV](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser).
-2. Copy just the prompt into a [fresh chat](docs/walkthrough.md#test-through-chat). The full file includes the answer key.
-3. Paste the reply into Veritas and select **Accept answers**. Score the run after the last batch.
+[Offline chat guide](docs/walkthrough.md#test-through-chat) · [Test a CSV](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html source](START.html)
 
 <details>
 <summary>Run a comparison in Python or reproduce the results</summary>

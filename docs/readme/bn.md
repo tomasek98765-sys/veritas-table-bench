@@ -4,7 +4,7 @@ Veritas টেবিলের সঙ্গে এআইয়ের উত্ত
 
 **[অনলাইনে Veritas চেষ্টা করুন](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#bn)** · ডাউনলোড ছাড়াই তিনটি প্রশ্নের উত্তর দিন বা নিজের CSV পেস্ট করুন।
 
-১৪টি ভাষায় অনুশীলন করা যায়। মূল পরীক্ষাগুলো ইংরেজি ও চেক ভাষায়।
+ডেমো ও এই নির্দেশিকা ১৪টি ভাষায় পাওয়া যায়, আর মূল পরীক্ষার প্রশ্নগুলো ইংরেজি ও চেক ভাষায় লেখা।
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · **বাংলা** · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Veritas টেবিলের সঙ্গে এআইয়ের উত্ত
 <details>
 <summary>ডাউনলোড</summary>
 
-| Veritas **1.1.0** | আনজিপ করে খুলুন |
-| --- | --- |
-| [অফলাইন অ্যাপ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · ZIP ফাইলটি আনজিপ করে নিচে দেওয়া ফাইলটি খুলুন।
 
-GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন।
+- [অফলাইন অ্যাপ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[অন্যান্য ফাইল ও চেকসাম (ইংরেজি)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন। [অন্যান্য ফাইল ও চেকসাম (ইংরেজি)](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড �
 
 ## নিজের এআই পরীক্ষা করুন
 
-GitHub-এ HTML ফাইলের জন্য **Download raw file** নির্বাচন করুন। সংরক্ষিত ফাইলটি ব্রাউজারে খুলুন। কিছু ইনস্টল করতে বা অ্যাকাউন্ট খুলতে হবে না। নিচের মূল উদাহরণগুলো ইংরেজি ও চেক ভাষায় রয়েছে।
+1. ডেমোতে **সারণি** → **শুধু ইন্টারফেসের ভাষা** → **প্রশ্ন প্রস্তুত করুন** বেছে নিন। নমুনা সারণি থেকে ১২টি প্রশ্ন তৈরি হবে। প্রথমে দুটি নিয়মের স্কোর দেখানো হবে।
+2. **অনুরোধের প্রিভিউ** খুলুন। প্রতিটি প্রম্পট সারণিসহ আলাদা নতুন চ্যাটে পেস্ট করুন। প্রতিটি চ্যাটের প্রথম উত্তর অপরিবর্তিত রাখুন।
+3. **আপনার উত্তর** বিভাগে **সেট A** ঘরে JSONL-এর ১২টি লাইন পেস্ট করে **মূল্যায়ন করুন** বেছে নিন।
 
-- [START.html](../../START.html) ব্যবহার করে [চ্যাটে আপনার এআই পরীক্ষা করুন](../../docs/walkthrough.md#test-through-chat)। নতুন চ্যাটে শুধু প্রম্পটটি কপি করুন, তারপর উত্তরটি Veritas-এ পেস্ট করুন। HTML ফাইলে সঠিক উত্তরও রয়েছে।
-- [নিজের টেবিল ব্যবহার করতে](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) **START.html** থেকে **Build from CSV** বেছে নিন।
+[অফলাইন সংস্করণে চ্যাট (ইংরেজি)](../../docs/walkthrough.md#test-through-chat) · [CSV দিয়ে পরীক্ষা (ইংরেজি)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html-এর সোর্স কোড](../../START.html)
 
 <details>
 <summary>Python দিয়ে তুলনা করুন বা ফলাফল পুনরায় যাচাই করুন</summary>

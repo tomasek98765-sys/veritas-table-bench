@@ -4,7 +4,7 @@ Veritas mencocokkan jawaban AI dengan tabel hingga ke angka, satuan, dan baris y
 
 **[Coba Veritas secara online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#id)** · Jawab tiga pertanyaan atau tempel data CSV Anda tanpa mengunduh apa pun.
 
-Latihan tersedia dalam 14 bahasa. Tes asli menggunakan bahasa Inggris dan Ceko.
+Demo dan panduan ini tersedia dalam 14 bahasa, sedangkan soal tes aslinya ditulis dalam bahasa Inggris dan Ceko.
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · **Bahasa Indonesia** · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Dalam [pengujian terdokumentasi dengan beberapa pertanyaan sekaligus](../../docs
 <details>
 <summary>Unduhan</summary>
 
-| Veritas **1.1.0** | Buka setelah mengekstrak ZIP |
-| --- | --- |
-| [Aplikasi luring (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · Ekstrak ZIP lalu buka berkas yang tertera di bawah ini.
 
-GitHub menyediakan kode sumber dalam **Source code (zip)**.
+- [Aplikasi luring (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[Berkas lain dan checksum (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan checksum (EN)](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ Pada 1 Januari 2024, usia rata-rata penduduk di kedua distrik sama, yaitu **43,2
 
 ## Uji AI Anda
 
-Untuk berkas HTML di GitHub, pilih **Download raw file**, lalu buka berkas yang disimpan di peramban. Tidak perlu menginstal apa pun atau membuat akun. Contoh asli di bawah tersedia dalam bahasa Inggris dan Ceko.
+1. Di demo, pilih **Tabel** → **Hanya bahasa antarmuka** → **Siapkan pertanyaan**. Tabel contoh menghasilkan 12 pertanyaan. Skor awal menunjukkan hasil dua aturan.
+2. Buka **Pratinjau permintaan**. Salin setiap permintaan beserta tabelnya ke percakapan baru yang terpisah. Simpan setiap jawaban pertama tanpa mengubahnya.
+3. Di bagian **Jawaban Anda**, tempel semua 12 baris JSONL ke **Kumpulan A** lalu pilih **Nilai jawaban**.
 
-- [Uji AI melalui percakapan](../../docs/walkthrough.md#test-through-chat) dengan [START.html](../../START.html). Salin hanya instruksi dan soal ke percakapan baru, lalu tempel jawabannya ke Veritas. Berkas HTML juga berisi kunci jawaban.
-- [Gunakan tabel sendiri](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) dengan memilih **Build from CSV** di **START.html**.
+[Panduan percakapan versi luring (EN)](../../docs/walkthrough.md#test-through-chat) · [Uji CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Kode sumber START.html](../../START.html)
 
 <details>
 <summary>Jalankan perbandingan dengan Python atau ulangi pengujian</summary>

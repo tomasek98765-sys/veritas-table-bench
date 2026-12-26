@@ -6,7 +6,7 @@
 
 **[آن لائن Veritas آزمائیں](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ur)** · کچھ ڈاؤن لوڈ کیے بغیر تین سوالوں کے جواب دیں یا اپنا CSV ڈیٹا پیسٹ کریں۔
 
-آپ 14 زبانوں میں مشق کر سکتے ہیں۔ اصل ٹیسٹ انگریزی اور چیک زبان میں ہیں۔
+ڈیمو اور یہ رہنما 14 زبانوں میں دستیاب ہیں، جبکہ اصل ٹیسٹ کے سوالات انگریزی اور چیک زبان میں ہیں۔
 
 **اردو** · [العربية](ar.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
 
@@ -33,14 +33,12 @@
 <details>
 <summary>ڈاؤن لوڈ</summary>
 
-| Veritas **1.1.0** | فائلیں نکالنے کے بعد کھولیں |
-| --- | --- |
-| [آف لائن ایپ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [سوالوں کے تمام 12 مجموعے (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+ورژن **1.1.0** · فائلیں ZIP سے نکالیں اور نیچے دی گئی فائل کھولیں۔
 
-سورس کوڈ GitHub پر **Source code (zip)** میں ملتا ہے۔
+- [آف لائن ایپ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) ← **Veritas-Languages.html**
+- [سوالوں کے تمام 12 مجموعے (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
-[دیگر فائلیں اور چیک سم (انگریزی)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+سورس کوڈ GitHub پر **Source code (zip)** میں ملتا ہے۔ [دیگر فائلیں اور چیک سم (انگریزی)](../../docs/downloads.md)
 
 </details>
 
@@ -61,10 +59,11 @@
 
 ## اپنا اے آئی ماڈل آزمائیں
 
-کوئی بھی HTML فائل ڈاؤن لوڈ کرنے کے لیے GitHub پر **Download raw file** منتخب کریں اور محفوظ فائل براؤزر میں کھولیں۔ کچھ انسٹال کرنے یا اکاؤنٹ بنانے کی ضرورت نہیں۔ ذیل کی اصل مثالیں انگریزی اور چیک زبان میں دستیاب ہیں۔
+1. ڈیمو میں **جدول** ← **صرف انٹرفیس کی زبان** ← **سوال تیار کریں** منتخب کریں۔ نمونے کے جدول سے 12 سوال بنتے ہیں۔ شروع میں دو اصولوں کے اسکور نظر آتے ہیں۔
+2. حصہ **درخواست کا پیش منظر** کھولیں۔ ہر پرامپٹ کو جدول سمیت ایک الگ نئی چیٹ میں پیسٹ کریں۔ ہر چیٹ کا پہلا جواب بغیر ترمیم کے محفوظ کریں۔
+3. حصہ **آپ کے جوابات** میں JSONL کی تمام 12 سطریں **سیٹ A** میں پیسٹ کریں اور **جانچ کریں** منتخب کریں۔
 
-- [چیٹ میں اپنے اے آئی ماڈل کو آزمائیں](../../docs/walkthrough.md#test-through-chat)۔ اس کے لیے [START.html](../../START.html) کھولیں۔ نئی چیٹ میں صرف پرامپٹ کاپی کریں اور جواب Veritas میں پیسٹ کریں۔ HTML فائل میں درست جوابات بھی ہیں۔
-- [اپنا جدول استعمال کرنے کے لیے](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) **START.html** میں **Build from CSV** منتخب کریں۔
+[آف لائن ورژن میں چیٹ کی رہنمائی (انگریزی)](../../docs/walkthrough.md#test-through-chat) · [فائل CSV سے ٹیسٹ (انگریزی)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [فائل START.html کا سورس کوڈ](../../START.html)
 
 <details>
 <summary>موازنہ کرنے یا نتائج دہرانے کے لیے Python استعمال کریں</summary>

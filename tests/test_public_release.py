@@ -122,12 +122,18 @@ class ReleaseBoundary(unittest.TestCase):
             self.assertIn("CC BY 4.0", (ROOT / path).read_text(encoding="utf-8"))
 
     def test_guide_distinguishes_the_complete_zip_from_automatic_source_downloads(self):
+        detailed = (ROOT / "docs/downloads.md").read_text(encoding="utf-8")
+        for section in detailed.split("## Jak ověřit stažený soubor"):
+            self.assertIn("**Veritas-1.1.0.zip**", section)
+            self.assertIn("**Source code (zip)**", section)
+            self.assertIn("/releases/tag/v0.3.0", section)
         for name in ("README.md", "README.cs.md"):
             raw = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn("**Veritas-1.1.0.zip**", raw)
+            self.assertIn("/downloads/v1.1.0/Veritas-1.1.0.zip)", raw)
             self.assertIn("**index.cs.html**", raw)
             self.assertIn("**Source code (zip)**", raw)
-            self.assertIn("/releases/tag/v0.3.0", raw)
+            self.assertIn("](docs/downloads.md", raw)
+            self.assertNotIn("/releases/tag/v0.3.0", raw)
         entry = (ROOT / "OPEN-ME.txt").read_text(encoding="utf-8")
         self.assertIn("docs/demo/Names.html", entry)
         self.assertIn("docs/demo/Districts-576.html", entry)

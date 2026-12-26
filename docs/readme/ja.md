@@ -4,7 +4,7 @@ Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠�
 
 **[Veritas をブラウザーで試す](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ja)** · ダウンロード不要で、3 問の練習や自分の CSV を使ったテストができます。
 
-練習は 14 言語に対応しています。元のテストは英語とチェコ語です。
+デモとこのガイドは 14 言語に対応しており、元のテスト問題は英語とチェコ語で書かれています。
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · **日本語** · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠�
 <details>
 <summary>ダウンロード</summary>
 
-| Veritas **1.1.0** | 展開後に開くファイル |
-| --- | --- |
-| [オフライン版 (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · ZIP を展開し、下記のファイルを開いてください。
 
-GitHub の **Source code (zip)** にはソースコードが入っています。
+- [オフライン版 (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[その他のファイルとチェックサム（英語）](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub の **Source code (zip)** にはソースコードが入っています。 [その他のファイルとチェックサム（英語）](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ GitHub の **Source code (zip)** にはソースコードが入っています�
 
 ## 自分の AI をテストする
 
-GitHub で HTML ファイルを開き、**Download raw file** を選びます。保存したファイルをブラウザーで開いてください。インストールもアカウントも不要です。以下の従来の例は英語とチェコ語で利用できます。
+1. デモで **表** → **表示言語のみ** → **問題を作成** の順に選択します。サンプルの表から 12 問が作成され、まず 2 つのルールの得点が表示されます。
+2. **リクエストを確認** を開きます。表を含む各プロンプトをそれぞれ新しいチャットに貼り付け、最初の回答をそのまま保存します。
+3. **自分の回答** の **回答 A** に JSONL の全 12 行を貼り付け、**採点** を選択します。
 
-- [チャットで AI をテストする](../../docs/walkthrough.md#test-through-chat)には [START.html](../../START.html) を使います。新しいチャットにプロンプトだけをコピーし、回答を Veritas に貼り付けます。HTML ファイルには正解も含まれています。
-- [自分の表を使う](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)には、**START.html** で **Build from CSV** を選択します。
+[オフライン版でのチャット手順（英語）](../../docs/walkthrough.md#test-through-chat) · [CSV でテスト（英語）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html のソース](../../START.html)
 
 <details>
 <summary>Python で比較を実行する、または結果を再現する</summary>

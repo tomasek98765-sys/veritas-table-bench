@@ -10,8 +10,12 @@ import unittest
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from tools.world.page import interface
 from veritas import __version__
+from veritas.protocol import encoded
 from veritas.world.catalog import CATALOG
+from veritas.world.engine import SAMPLE, build, parse_csv
+from veritas.world.results import report, rules
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {code: ROOT / ("README.md" if code == "en" else "README.cs.md" if code == "cs"
@@ -40,8 +44,7 @@ class Readmes(unittest.TestCase):
                 name, href = match.groups()
                 url = urlsplit(href)
                 if url.scheme:
-                    self.assertTrue(href == f"{DEMO}#{code}" or href.startswith(RAW) or
-                                    href == f"https://github.com/{REPO}/releases/tag/v0.3.0", (code, href))
+                    self.assertTrue(href == f"{DEMO}#{code}" or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (code, href))
@@ -59,7 +62,7 @@ class Readmes(unittest.TestCase):
                         slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                         self.assertIn(unquote(url.fragment), slugs, (code, href))
             self.assertCountEqual(selected, set(CATALOG) - {code}, code)
-            self.assertTrue({"Veritas-Languages.html", "START.html", "examples/astra/answers.tsv",
+            self.assertTrue({"START.html", "examples/astra/answers.tsv",
                              "experiments/districts/CREDIT.txt", "benchmark/gold.jsonl",
                              "benchmark/questions.jsonl", "benchmark/documents/tariffs.csv"} <= visited, code)
             if code in ("ar", "ur"):
@@ -97,6 +100,24 @@ class Readmes(unittest.TestCase):
             self.assertIn(f"]({expected})", intro, code)
             self.assertIn("১৪" if code == "bn" else "14", intro, code)
 
+    def test_online_walkthrough_matches_the_controls_and_one_language_sample(self):
+        labels = interface()
+        controls = ("build", "only", "generate", "preview", "loadAnswers", "runA", "evaluate")
+        for code, path in GUIDES.items():
+            with self.subTest(language=code):
+                guide = read(path)
+                self.assertNotIn("Download raw file", guide)
+                steps = re.findall(r"^[123]\. (.+)$", guide, re.M)
+                self.assertEqual(len(steps), 3)
+                self.assertEqual(re.findall(r"\*\*(.+?)\*\*", "\n".join(steps)),
+                                 [labels[code][key] for key in controls])
+                self.assertIn("JSONL", steps[-1])
+                project = build(parse_csv(SAMPLE), [code])
+                self.assertEqual(len(project.packet.records), 12)
+                answers = "\n".join(encoded(row).decode() for row in rules(project, "both"))
+                run, = report(project, [{"answers": answers}])["runs"]
+                self.assertEqual((run["kind"], run["summary"]["passed"]), ("predictions", 12))
+
     def test_readers_can_download_without_opening_the_solution(self):
         for code, path in GUIDES.items():
             text = read(path)
@@ -115,7 +136,18 @@ class Readmes(unittest.TestCase):
             python = sections[4].split("</details>", 1)[0]
             self.assertEqual([url for _, url in LINK.findall(downloads) if url.startswith(RAW)],
                              [RAW + app, RAW + f"Veritas-{__version__}.zip"], code)
-            self.assertIn("docs/downloads.md", downloads, code)
+            # Only two direct ZIPs and the detailed guide. The .html names are
+            # local launch instructions, never links to GitHub's source viewer.
+            self.assertEqual(len(LINK.findall(downloads)), 3, code)
+            more = urlsplit(LINK.findall(downloads)[-1][1])
+            self.assertEqual((path.parent / more.path).resolve(), ROOT / "docs/downloads.md", code)
+            launch = [line for line in downloads.splitlines() if line.startswith("- ")]
+            self.assertEqual(len(launch), 2, code)
+            self.assertIn(RAW + app, launch[0], code)
+            self.assertIn("**Veritas-Languages.html**", launch[0], code)
+            self.assertIn(RAW + f"Veritas-{__version__}.zip", launch[1], code)
+            for entry in ("**index.html**", "**index.cs.html**"):
+                self.assertIn(entry, launch[1], code)
             self.assertEqual(text.count(RAW), 4, code)
             self.assertEqual(python.count(RAW), 2, code)
             self.assertIn("**Veritas-Languages.html**", text)

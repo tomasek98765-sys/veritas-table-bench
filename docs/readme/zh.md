@@ -4,7 +4,7 @@ Veritas 根据表格核对 AI 的回答，检查数值、单位和引用的具�
 
 **[在线体验 Veritas](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#zh)** · 回答三个问题或粘贴自己的 CSV 数据，无需下载。
 
-练习支持 14 种语言，原始测试使用英语和捷克语。
+演示版和本指南支持 14 种语言，原始测试题使用英语和捷克语。
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · **简体中文** · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Veritas 根据表格核对 AI 的回答，检查数值、单位和引用的具�
 <details>
 <summary>下载</summary>
 
-| Veritas **1.1.0** | 解压后打开 |
-| --- | --- |
-| [离线应用 (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · 解压 ZIP 文件后，打开下方对应的文件。
 
-GitHub 的 **Source code (zip)** 提供源代码。
+- [离线应用 (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[其他文件和校验和（英文）](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（英文）](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ GitHub 的 **Source code (zip)** 提供源代码。
 
 ## 测试自己的 AI
 
-在 GitHub 上打开 HTML 文件，选择 **Download raw file**，再用浏览器打开保存的文件。无需安装或注册。以下原始示例提供英语和捷克语版本。
+1. 在演示版中依次选择「**表格**」 → 「**仅界面语言**」 → 「**生成问题**」。示例表格会生成 12 道题，最初显示的是两条规则的得分。
+2. 打开「**预览请求**」。将每条提示词连同表格分别复制到新的对话中，原样保存每次的第一条回答。
+3. 在「**导入回答**」中，将全部 12 行 JSONL 粘贴到「**回答集 A**」，然后选择「**评分**」。
 
-- 用 [START.html](../../START.html) [在聊天中测试你的 AI](../../docs/walkthrough.md#test-through-chat)。只把提示词复制到新对话中，再把回答粘贴回 Veritas。HTML 文件中包含正确答案。
-- 要[使用自己的表格](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)，请在 **START.html** 中选择 **Build from CSV**。
+[离线版对话指南（英文）](../../docs/walkthrough.md#test-through-chat) · [用 CSV 测试（英文）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html 源代码](../../START.html)
 
 <details>
 <summary>用 Python 进行比较或复现结果</summary>

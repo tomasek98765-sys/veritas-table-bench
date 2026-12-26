@@ -6,7 +6,7 @@
 
 **[جرّب Veritas عبر الإنترنت](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ar)** · أجب عن ثلاثة أسئلة أو الصق بياناتك بصيغة CSV دون تنزيل أي ملف.
 
-تتوفر التمارين بـ 14 لغة، أما الاختبارات الأصلية فبالإنجليزية والتشيكية.
+يتوفر العرض التجريبي وهذا الدليل بـ 14 لغة، وأسئلة الاختبار الأصلية بالإنجليزية والتشيكية.
 
 **العربية** · [اردو](ur.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
 
@@ -33,14 +33,12 @@
 <details>
 <summary>التنزيلات</summary>
 
-| Veritas **1.1.0** | افتح بعد فك الضغط |
-| --- | --- |
-| [التطبيق دون اتصال (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+الإصدار **1.1.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
 
-يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**.
+- [التطبيق دون اتصال (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) ← **Veritas-Languages.html**
+- [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
-[ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**. [ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md)
 
 </details>
 
@@ -61,10 +59,11 @@
 
 ## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
 
-لتنزيل ملفات HTML من GitHub اختر **Download raw file** ثم افتح الملف المحفوظ في متصفحك. لا تحتاج إلى تثبيت برنامج أو إنشاء حساب. الأمثلة الأصلية التالية متاحة بالإنجليزية والتشيكية.
+1. في العرض التجريبي، اختر **الجدول** ← **لغة الواجهة فقط** ← **تحضير الأسئلة**. ينتج عن الجدول النموذجي 12 سؤالًا. تعرض النتائج الأولى أداء قاعدتين.
+2. افتح **معاينة الطلب**. انسخ كل طلب مع الجدول إلى محادثة جديدة مستقلة واحتفظ بأول إجابة دون تعديل.
+3. في قسم **إجاباتك**، الصق أسطر JSONL الاثني عشر في حقل **المجموعة A** ثم اختر **تقييم**.
 
-- [اختبر الذكاء الاصطناعي في محادثة](../../docs/walkthrough.md#test-through-chat) باستخدام [START.html](../../START.html). انسخ نص الطلب وحده إلى محادثة جديدة ثم الصق الرد في Veritas. يتضمن ملف HTML الإجابات الصحيحة أيضًا.
-- [استخدم جدولك الخاص](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) باختيار **Build from CSV** في **START.html**.
+[دليل المحادثة في النسخة المحلية (بالإنجليزية)](../../docs/walkthrough.md#test-through-chat) · [اختبار ملف CSV (بالإنجليزية)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [الشيفرة المصدرية لملف START.html](../../START.html)
 
 <details>
 <summary>إجراء مقارنة باستخدام Python أو إعادة إنتاج النتائج</summary>

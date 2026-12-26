@@ -4,7 +4,7 @@ Veritas ověřuje, jestli AI správně přečetla číslo i jednotku a odkázala
 
 **[Vyzkoušet Veritas online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#cs)** · Tři otázky nebo vlastní CSV, bez stahování.
 
-Cvičení jsou dostupná ve 14 jazycích, původní testy v češtině a angličtině.
+Demo a návod jsou ve 14 jazycích, původní testovací otázky v češtině a angličtině.
 
 [English](README.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
 
@@ -31,14 +31,12 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 <details>
 <summary>Ke stažení</summary>
 
-| Veritas **1.1.0** | Po rozbalení otevři |
-| --- | --- |
-| [Aplikace offline (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](Veritas-Languages.html) |
-| [Všech 12 sad otázek (ZIP, 24,9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.cs.html** (CS) · **index.html** (EN) |
+Veritas **1.1.0** · Rozbal ZIP a otevři uvedený soubor.
 
-Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory.
+- [Aplikace offline (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [Všech 12 sad otázek (ZIP, 24,9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
 
-[Další soubory a ověření](docs/downloads.md#jak-ověřit-stažený-soubor) · [Starší verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další soubory a kontrolní součty](docs/downloads.md#jak-ověřit-stažený-soubor)
 
 </details>
 
@@ -59,11 +57,11 @@ V tabulce k 1. lednu 2024 mají oba okresy stejný průměrný věk **43,2 roku*
 
 ## Jak otestovat vlastní AI
 
-Pro test v chatu si z GitHubu stáhni [START.html](START.html) přes **Download raw file** a otevři ho v prohlížeči.
+1. V demu zvol **Tabulka** → **Jen jazyk rozhraní** → **Připravit otázky**. Uvidíš 12 otázek z ukázkové tabulky a výsledky dvou jednoduchých pravidel.
+2. Otevři **Náhled zadání**. Každé zadání včetně tabulky vlož do nového chatu. První odpověď vždy ulož beze změn.
+3. V části **Vlastní odpovědi** vlož všech 12 řádků JSONL do pole **Sada A** a zvol **Vyhodnotit**.
 
-1. Zvol **Vlastní odpovědi → Test přes chat** nebo [vytvoř test z vlastního CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace).
-2. Přes **Kopírovat zadání** přenes do [nového chatu](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) jen zadání. Celý soubor obsahuje i řešení.
-3. Vlož výstup modelu do Veritasu a zvol **Přijmout odpovědi**. Po poslední dávce klikni na **Vyhodnotit běh**.
+[Test přes chat v offline verzi](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) · [Test z CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Zdrojový kód START.html](START.html)
 
 <details>
 <summary>Spustit porovnání v Pythonu nebo ověřit výsledky</summary>

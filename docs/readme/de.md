@@ -4,7 +4,7 @@ Veritas prüft die Antwort einer KI direkt an der Tabelle. Stimmen Zahl, Einheit
 
 **[Veritas online ausprobieren](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#de)** · Drei Fragen oder deine eigene CSV-Datei, ohne Download.
 
-Du kannst in 14 Sprachen üben. Die ursprünglichen Tests sind auf Englisch und Tschechisch.
+Die Demo und diese Anleitung gibt es in 14 Sprachen, die ursprünglichen Testfragen auf Englisch und Tschechisch.
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ In einem [dokumentierten Test mit mehreren Fragen pro Durchgang](../../docs/resu
 <details>
 <summary>Downloads</summary>
 
-| Veritas **1.1.0** | Nach dem Entpacken öffnen |
-| --- | --- |
-| [Offline-App (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [Alle 12 Fragensätze (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · Entpacke die ZIP-Datei und öffne die angegebene Datei.
 
-GitHub stellt den Quellcode unter **Source code (zip)** bereit.
+- [Offline-App (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [Alle 12 Fragensätze (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[Weitere Dateien und Prüfsummen (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien und Prüfsummen (EN)](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ Am 1. Januar 2024 lag das Durchschnittsalter in beiden Bezirken bei **43,2 Jahre
 
 ## Eigene KI testen
 
-Wähle für eine HTML-Datei auf GitHub **Download raw file** und öffne die gespeicherte Datei im Browser. Du brauchst weder ein Konto noch eine Installation. Die folgenden Originalbeispiele sind auf Englisch oder Tschechisch.
+1. Wähle in der Demo **Tabelle** → **Nur Sprache der Oberfläche** → **Fragen vorbereiten**. Aus der Beispieltabelle entstehen 12 Fragen. Die ersten Ergebnisse stammen von zwei Regeln.
+2. Öffne **Anfrage anzeigen**. Kopiere jede Anfrage samt Tabelle in einen neuen Chat. Bewahre jeweils die erste Antwort unverändert auf.
+3. Füge unter **Eigene Antworten** alle 12 JSONL-Zeilen in **Satz A** ein und wähle **Auswerten**.
 
-- [Teste deine KI im Chat](../../docs/walkthrough.md#test-through-chat) mit [START.html](../../START.html). Kopiere nur die Aufgabe in einen neuen Chat und füge die Antwort in Veritas ein. Die HTML-Datei enthält die Lösungen.
-- [Verwende deine eigene Tabelle](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser). Wähle dazu **Build from CSV** in **START.html**.
+[Chat mit der Offline-Version (EN)](../../docs/walkthrough.md#test-through-chat) · [CSV testen (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Quelltext von START.html](../../START.html)
 
 <details>
 <summary>Mit Python vergleichen oder Ergebnisse reproduzieren</summary>

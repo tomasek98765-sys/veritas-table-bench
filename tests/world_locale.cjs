@@ -23,6 +23,12 @@ assert.equal(store.has(key),false);
 assert.equal(L.choose(win,"ja"),"ja");
 assert.equal(store.get(key),"ja");
 assert.equal(L.initial(win),"ja");
+// Links from each README override a stored language for this visit only.
+for (const code of WorldData.codes) {
+  win.location.hash="#"+code;
+  assert.equal(L.initial(win),code);
+  assert.equal(store.get(key),"ja");
+}
 win.location.hash="#hi";
 assert.equal(L.initial(win),"hi");
 assert.equal(store.get(key),"ja");

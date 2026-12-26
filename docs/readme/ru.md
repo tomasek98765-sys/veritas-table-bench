@@ -4,7 +4,7 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 
 **[Попробовать Veritas онлайн](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ru)** · Ответьте на три вопроса или вставьте свой CSV. Скачивать ничего не нужно.
 
-Упражнения доступны на 14 языках. Исходные тесты составлены на английском и чешском.
+Демоверсия и это руководство доступны на 14 языках, а исходные вопросы тестов составлены на английском и чешском.
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · **Русский** · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 <details>
 <summary>Скачать</summary>
 
-| Veritas **1.1.0** | Откройте после распаковки |
-| --- | --- |
-| [Приложение для работы офлайн (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · Распакуйте ZIP-архив и откройте указанный файл.
 
-Архив **Source code (zip)** на GitHub содержит исходный код.
+- [Приложение для работы офлайн (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[Другие файлы и контрольные суммы (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+Архив **Source code (zip)** на GitHub содержит исходный код. [Другие файлы и контрольные суммы (EN)](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 
 ## Проверьте свою ИИ-модель
 
-Для HTML-файлов на GitHub выберите **Download raw file** и откройте сохранённый файл в браузере. Устанавливать приложения и создавать учётную запись не нужно. Исходные примеры ниже доступны на английском и чешском языках.
+1. В демоверсии выберите **Таблица** → **Только язык интерфейса** → **Подготовить вопросы**. По образцу таблицы приложение составит 12 вопросов. Первые оценки показывают, как справились два правила.
+2. Откройте раздел «**Просмотреть запрос**». Скопируйте каждый запрос вместе с таблицей в отдельный новый чат. Сохраните первый ответ из каждого чата без изменений.
+3. В разделе «**Свои ответы**» вставьте все 12 строк JSONL в поле «**Набор A**» и выберите «**Оценить**».
 
-- [Протестируйте ИИ в чате](../../docs/walkthrough.md#test-through-chat) с помощью [START.html](../../START.html). Скопируйте в новый чат только задание и вставьте ответ в Veritas. В HTML-файле есть и правильные ответы.
-- [Используйте свою таблицу](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser), выбрав **Build from CSV** в **START.html**.
+[Работа с чатом в офлайн-версии (EN)](../../docs/walkthrough.md#test-through-chat) · [Тест по CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Исходный код START.html](../../START.html)
 
 <details>
 <summary>Провести сравнение в Python или воспроизвести результаты</summary>

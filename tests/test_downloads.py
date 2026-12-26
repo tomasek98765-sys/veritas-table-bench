@@ -84,15 +84,16 @@ class DownloadTests(unittest.TestCase):
                 self.assertEqual(downloads.count("/heads/downloads/"), 2)
                 self.assertIn(f"]({BASE}Veritas-Languages-{PUBLISHED}.zip)", downloads)
                 self.assertIn(f"]({BASE}Veritas-{PUBLISHED}.zip)", downloads)
-                self.assertIn("](Veritas-Languages.html)", downloads)
+                self.assertNotIn("](Veritas-Languages.html)", downloads)
                 self.assertIn("**Veritas-Languages.html**", downloads)
                 self.assertIn("**index.html**", downloads)
                 self.assertIn("**Source code (zip)**", downloads)
                 self.assertIn("](docs/downloads.md", downloads)
                 for file in ("SHA256SUMS", f"veritas_table_bench-{PUBLISHED}-py3-none-any.whl"):
                     self.assertIn(f"]({BASE}{file})", guide)
-                # The classic dashboard is now linked from the detailed download guide.
+                # The source and classic dashboard belong in the detailed guide.
                 more = (ROOT / "docs/downloads.md").read_text(encoding="utf-8")
+                self.assertIn("](../Veritas-Languages.html)", more)
                 self.assertIn(f"]({BASE}Veritas-{PUBLISHED}.html)", more)
 
     def test_the_zip_is_portable_and_independent_of_file_order_and_location(self):

@@ -4,7 +4,7 @@ Veritas vérifie la réponse d’une IA à partir d’un tableau. Il contrôle l
 
 **[Essayer Veritas en ligne](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#fr)** · Répondez à trois questions ou collez votre propre CSV, sans téléchargement.
 
-Les exercices sont disponibles en 14 langues. Les tests d’origine sont en anglais et en tchèque.
+La démo et ce guide sont disponibles en 14 langues, et les questions des tests d’origine sont en anglais et en tchèque.
 
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
 
@@ -31,14 +31,12 @@ Lors d’un [test par lots dont les réponses ont été conservées](../../docs/
 <details>
 <summary>Téléchargements</summary>
 
-| Veritas **1.1.0** | À ouvrir après extraction |
-| --- | --- |
-| [Application hors ligne (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
-| [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
+Veritas **1.1.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
 
-L’archive **Source code (zip)** de GitHub contient les fichiers sources.
+- [Application hors ligne (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
+- [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
-[Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md)
 
 </details>
 
@@ -59,10 +57,11 @@ Au 1er janvier 2024, l’âge moyen était de **43,2 ans** dans les deux distric
 
 ## Testez votre IA
 
-Pour les fichiers HTML sur GitHub, sélectionnez **Download raw file**, puis ouvrez le fichier téléchargé dans votre navigateur. Aucune installation ni création de compte n’est nécessaire. Les exemples d’origine sont en anglais et en tchèque.
+1. Dans la démo, choisissez **Tableau** → **Langue de l’interface uniquement** → **Préparer les questions**. Le tableau d’exemple donne 12 questions. Les premiers scores sont ceux de deux règles.
+2. Ouvrez **Aperçu de la requête**. Copiez chaque requête avec le tableau dans une nouvelle conversation. Conservez chaque première réponse telle quelle.
+3. Dans **Vos réponses**, collez les 12 lignes JSONL dans **Jeu A** et choisissez **Évaluer**.
 
-- [Testez votre IA dans une conversation](../../docs/walkthrough.md#test-through-chat) avec [START.html](../../START.html). Copiez uniquement la consigne dans une nouvelle conversation et collez la réponse dans Veritas. Le fichier HTML contient le corrigé.
-- [Utilisez votre tableau](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) en sélectionnant **Build from CSV** dans **START.html**.
+[Guide de la version hors ligne (EN)](../../docs/walkthrough.md#test-through-chat) · [Tester un CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Code source de START.html](../../START.html)
 
 <details>
 <summary>Comparer deux méthodes en Python ou reproduire les résultats</summary>
