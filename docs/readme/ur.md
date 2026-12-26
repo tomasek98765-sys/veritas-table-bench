@@ -6,9 +6,9 @@
 
 [مطالعات (انگریزی)](../../docs/research.md) · [تعاون کا طریقہ (انگریزی)](../../CONTRIBUTING.md)
 
-**Veritas مصنوعی ذہانت کے جواب کو جدول سے ملا کر عدد، اکائی اور اس قطار کی جانچ کرتا ہے جس کا حوالہ دیا گیا ہے۔** انگریزی اور چیک زبان کے ٹیسٹوں میں ایسے سوال بھی شامل ہیں جن میں معلومات نامکمل ہیں یا شرائط آپس میں متصادم ہیں۔
+**جدول سے موازنہ کر کے Veritas جانچتا ہے کہ مصنوعی ذہانت کے جواب میں عدد اور اکائی درست ہیں اور حوالہ صحیح قطار کا ہے۔** انگریزی اور چیک زبان کے ٹیسٹوں میں ایسے سوال بھی شامل ہیں جن میں معلومات نامکمل ہیں یا شرائط آپس میں متصادم ہیں۔
 
-**A12 Plus کی قیمت کیا ہے؟**
+**پلان A12 Plus کی قیمت کیا ہے؟**
 
 | کوڈ | پلان | قیمت |
 | --- | --- | ---: |
@@ -28,16 +28,16 @@
 
 </details>
 
-**[Veritas کو 14 زبانوں میں آزمائیں (چھوٹی ZIP فائل)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [علیحدہ HTML فائل](../../Veritas-Languages.html)
+**[اپنی زبان میں Veritas آزمائیں (14 زبانیں، چھوٹی ZIP فائل)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [علیحدہ HTML فائل](../../Veritas-Languages.html)
 
-ZIP فائل کھول کر اس میں سے **Veritas-Languages.html** نکالیں اور براؤزر میں کھولیں۔ ایپ براؤزر کی ترجیحات کے مطابق زبان منتخب کرتی ہے۔ آپ اوپر والے مینو سے زبان بدل سکتے ہیں۔ تین سوال حل کریں یا اپنا CSV جدول پیسٹ کریں۔ انٹرنیٹ کی ضرورت نہیں۔
+ڈاؤن لوڈ کی گئی ZIP فائل سے **Veritas-Languages.html** نکال کر براؤزر میں کھولیں۔ ایپ براؤزر کی ترجیحات کے مطابق زبان منتخب کرتی ہے۔ آپ اوپر والے مینو سے زبان بدل سکتے ہیں۔ تین سوال حل کریں یا اپنا CSV جدول پیسٹ کریں۔ انٹرنیٹ کی ضرورت نہیں۔
 
 <details>
 <summary>ڈاؤن لوڈ · Veritas 1.1.0</summary>
 
 **1.1.0** · **[مکمل ZIP فائل ڈاؤن لوڈ کریں](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [اصل HTML ڈیش بورڈ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
-**Veritas-1.1.0.zip** کی فائلیں نکالیں۔ انگریزی کے لیے **index.html** یا چیک زبان کے لیے **index.cs.html** کھولیں۔ کئی زبانوں والی ایپ **languages/** فولڈر میں ہے۔ مکمل ZIP میں سوالات کے تمام 12 مجموعے شامل ہیں۔ GitHub پر **Source code (zip)** میں سورس کوڈ ملتا ہے۔
+مکمل پیکیج **Veritas-1.1.0.zip** کی تمام فائلیں نکالیں۔ انگریزی کے لیے **index.html** یا چیک زبان کے لیے **index.cs.html** کھولیں۔ کئی زبانوں والی ایپ **languages/** فولڈر میں ہے۔ مکمل ZIP میں سوالات کے تمام 12 مجموعے شامل ہیں۔ GitHub پر **Source code (zip)** میں سورس کوڈ ملتا ہے۔
 
 [فائل کا انتخاب (انگریزی)](../../docs/compatibility.md) · [فائلوں کی جانچ (انگریزی)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
@@ -60,14 +60,14 @@ ZIP فائل کھول کر اس میں سے **Veritas-Languages.html** نکال�
 
 ## خود آزمائیں
 
-GitHub پر HTML فائل کے لیے **Download raw file** منتخب کریں اور محفوظ فائل براؤزر میں کھولیں۔ کچھ انسٹال کرنے یا اکاؤنٹ بنانے کی ضرورت نہیں۔ ذیل کی اصل مثالیں انگریزی اور چیک زبان میں دستیاب ہیں۔
+کوئی بھی HTML فائل ڈاؤن لوڈ کرنے کے لیے GitHub پر **Download raw file** منتخب کریں اور محفوظ فائل براؤزر میں کھولیں۔ کچھ انسٹال کرنے یا اکاؤنٹ بنانے کی ضرورت نہیں۔ ذیل کی اصل مثالیں انگریزی اور چیک زبان میں دستیاب ہیں۔
 
 - [تین سوالوں کے جواب دیں](../../docs/demo/FirstSteps.html) اور ہر جواب فوراً جانچیں۔
-- [START.html](../../START.html) کی مدد سے [چیٹ میں اپنے اے آئی ماڈل کو آزمائیں](../../docs/walkthrough.md#test-through-chat)۔ نئی چیٹ میں صرف پرامپٹ کاپی کریں اور جواب Veritas میں پیسٹ کریں۔ HTML فائل میں درست جوابات بھی ہیں۔
+- [چیٹ میں اپنے اے آئی ماڈل کو آزمائیں](../../docs/walkthrough.md#test-through-chat)۔ اس کے لیے [START.html](../../START.html) کھولیں۔ نئی چیٹ میں صرف پرامپٹ کاپی کریں اور جواب Veritas میں پیسٹ کریں۔ HTML فائل میں درست جوابات بھی ہیں۔
 - [اپنا جدول استعمال کرنے کے لیے](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) **START.html** میں **Build from CSV** منتخب کریں۔
 
 <details>
-<summary>Python میں موازنہ کریں یا نتائج دوبارہ حاصل کریں</summary>
+<summary>موازنہ کرنے یا نتائج دہرانے کے لیے Python استعمال کریں</summary>
 
 مکمل ZIP کی فائلیں نکالیں اور جس فولڈر میں **Lab.py** ہے وہاں ٹرمینل کھولیں۔ Python 3.10 یا اس سے نیا ورژن استعمال کریں اور نتائج کے لیے نیا فولڈر منتخب کریں۔
 
@@ -79,7 +79,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 </div>
 
-**trial/result/index.html** کھولیں۔ صرف آئی ڈی جانچنے والا اصول **12/24** سوالوں کے درست جواب دیتا ہے۔ آئی ڈی اور نام دونوں جانچنے والا اصول **24/24** سوالوں کے درست جواب دیتا ہے۔ اس مشق میں دو اصول استعمال ہوتے ہیں اور کسی ماڈل کو درخواست نہیں بھیجی جاتی۔
+نتائج دیکھنے کے لیے **trial/result/index.html** کھولیں۔ صرف آئی ڈی جانچنے والا اصول **12/24** سوالوں کے درست جواب دیتا ہے۔ آئی ڈی اور نام دونوں جانچنے والا اصول **24/24** سوالوں کے درست جواب دیتا ہے۔ اس مشق میں دو اصول استعمال ہوتے ہیں اور کسی ماڈل کو درخواست نہیں بھیجی جاتی۔
 
 سورس کوڈ سے کام کرتے وقت `python -BS -m tools.lab practice --out runs/trial --lang en` چلائیں اور **runs/trial/result/index.html** کھولیں۔ محفوظ شدہ نتائج دوبارہ جانچنے کے لیے ریپوزٹری کے مرکزی فولڈر میں `python -BS -m tools.recheck` چلائیں۔
 

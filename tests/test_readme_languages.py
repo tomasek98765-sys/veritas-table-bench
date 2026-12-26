@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import unicodedata
 import unittest
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
@@ -65,6 +66,23 @@ class Readmes(unittest.TestCase):
                 self.assertIn('<div dir="ltr">\n\n~~~sh\npython', text)
                 for price in ("490 Kč", "690 Kč"):
                     self.assertEqual(text.count(f'<span dir="ltr">{price}</span>'), 2)
+
+    def test_rtl_paragraphs_keep_their_direction_after_github_applies_dir_auto(self):
+        # GitHub assigns dir=auto to paragraphs even inside a div with dir=rtl.
+        # Numbers and punctuation are neutral here. The first strong character counts.
+        for code in ("ar", "ur"):
+            body = read(GUIDES[code]).split(f'<div dir="rtl" lang="{code}">', 1)[1]
+            paragraphs = 0
+            for block in body.strip().split("\n\n"):
+                if block.startswith(("<", "~~~", "|", "![")):
+                    continue
+                for line in block.splitlines():
+                    visible = re.sub(r"<[^>]*>", "", LINK.sub(r"\1", line))
+                    strong = next((d for d in map(unicodedata.bidirectional, visible)
+                                   if d in ("L", "R", "AL")), None)
+                    self.assertIn(strong, ("R", "AL"), (code, visible[:48]))
+                    paragraphs += 1
+            self.assertGreaterEqual(paragraphs, 21, code)
 
     def test_readers_can_download_without_opening_the_solution(self):
         for code, path in GUIDES.items():
