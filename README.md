@@ -1,12 +1,30 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.9.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 1.0.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
 Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.9.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 1.0.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
 Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 1.0.0
+
+[ZIP](v1.0.0/Veritas-1.0.0.zip?raw=1) · [HTML](v1.0.0/Veritas-1.0.0.html?raw=1) · [Python 3.10+ wheel](v1.0.0/veritas_table_bench-1.0.0-py3-none-any.whl?raw=1) · [SHA-256](v1.0.0/SHA256SUMS)
+
+Start with **Try three questions**. Find the right citation when two rows have the same value, handle a conflict and decide when a name is missing. **Use your CSV** and **Open a result** take you directly to the right dialog. These examples work offline.
+
+To compare two lookup rules, run `python -IBS Lab.py practice --out trial --lang en` with Python 3.10+ and open **trial/result/index.html**. Both rules pass all eight ordinary lookups. Over all 24 cases one scores 12 and the other 24. This is a practice exercise. The [Lab guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.0.0/docs/lab.md) covers your own comparison. You can now [verify both returns before grading](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.0.0/docs/returns.md) using checksums recorded separately by the operators.
+
+The ZIP includes twelve replication packets, archived responses, attribution and answer keys. Send operators only their own assignments and appropriate data credits. A clean extraction supports `python -IBS verify.py --strict --json`. Study scoring stays at 0.3.0. Historical checks replay the seven dashboard panels from each stable download from 0.3.0 through 0.9.0.
+
+Začni volbou **Zkusit tři otázky**. Najdi správnou citaci u dvou stejných hodnot, vyřeš rozpor a poznej, kdy hledaný název chybí. Volby **Vlastní CSV** a **Otevřít výsledek** vedou přímo do příslušného dialogu. Ukázky fungují bez připojení.
+
+S Pythonem 3.10 nebo novějším spusť `python -IBS Lab.py practice --out trial --lang cs` a otevři **trial/result/index.cs.html**. Obě pravidla zvládnou všech osm běžných dotazů. Ze všech 24 případů zvládne první pravidlo 12 a druhé 24. Jde o cvičení. Pro vlastní porovnání použij [návod Lab](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.0.0/docs/lab.cs.md). Nově lze [před hodnocením ověřit obě sady odpovědí](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.0.0/docs/returns.cs.md) podle odděleně uložených otisků z doby před odevzdáním.
+
+ZIP obsahuje dvanáct sad pro zopakování měření, původní odpovědi, zdroje dat i řešení. Při sběru předej každému jen jeho zadání a údaje o zdrojích. Čistou kopii ověříš příkazem `python -IBS verify.py --strict --json`. Jádro pro hodnocení studií zůstává ve verzi 0.3.0. Zpětnou kompatibilitu ověřuje přepočet sedmi přehledů v každé stabilní verzi od 0.3.0 do 0.9.0.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/d1489df9e1d90d9e5a3d3e16286876f8400122ba) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/d1489df9e1d90d9e5a3d3e16286876f8400122ba/docs/compatibility.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/d1489df9e1d90d9e5a3d3e16286876f8400122ba/docs/compatibility.cs.md)
 
 ## 0.9.0
 
