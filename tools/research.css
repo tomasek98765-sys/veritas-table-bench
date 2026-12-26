@@ -4,6 +4,13 @@ nav { column-gap: 1.15rem; }
 .actions .secondary:hover { background: var(--mint); }
 .actions + .note { margin-top: .75rem; }
 .quick { font-size: .96rem; }
+.workspace-langs { margin-top: 1rem; gap: .12rem .9rem; justify-content: flex-start; }
+.workspace-langs a { font-size: .94rem; font-weight: 580; min-block-size: 2rem;
+  line-height: 1.5; display: inline-flex; align-items: center; padding-block: .2rem;
+  text-underline-offset: .21em; text-decoration-color: var(--rule); }
+.workspace-langs a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.workspace-langs a[dir=rtl] { line-height: 1.8; }
+@media (pointer:coarse) { .workspace-langs a { min-block-size: 2.75rem; } }
 .case .links { margin-top: .35rem; justify-content: space-between; font-size: .94rem; }
 .directory { margin-top: 1.45rem; }
 .directory details, .fold { padding: .32rem 1rem; border: 1px solid var(--rule); border-radius: .6rem; background: var(--card); }

@@ -1,5 +1,12 @@
 # Change log
 
+## 1.1.0
+
+- Choose from 14 languages at the top of each README and in the [offline app](Veritas-Languages.html). Start in a supported browser language, override it in the menu or reset the choice. Only a language code is saved automatically when storage is available. Arabic and Urdu use a right-to-left layout.
+- Try three questions, build a task from a CSV, vary question and instruction languages independently, and compare the cited rows in two sets of replies. Save and reopen a workspace in the browser or with `veritas-languages`. The [guide](tools/world/README.md) explains what is safe to share with a reader.
+- Open the app from a [small ZIP or the full collection](docs/downloads.md). The full ZIP also includes a portable Python program, examples and a language review page. A separate manifest covers these files.
+- Keep the twelve original replication packets, their languages and the 0.3.0 study engine. The practice rules demonstrate scoring. This release adds no model measurements. Independent language review is pending.
+
 ## 1.0.0
 
 - Start in English or Czech. The [three-question exercise](docs/demo/FirstSteps.html) explains a tied number, a contradiction and a missing selector. All 18 choices pass through the study parser and scorer before packaging. The answers are part of the exercise. No model was measured here.

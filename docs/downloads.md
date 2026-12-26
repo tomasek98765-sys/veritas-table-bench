@@ -2,23 +2,25 @@
 
 [Česky](#jak-ověřit-stažený-soubor) · [First run](../README.md) · [Build the release](../CONTRIBUTING.md#build-the-download-locally)
 
-For all twelve tasks, the interactive examples and the audit tools, [download Veritas-1.0.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.0.0) contains all three files and the checksum list.
+To try three questions or your own CSV in 14 languages, [download the small ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip). Check it against **SHA256SUMS**, extract it and open **Veritas-Languages.html**. The language menu is at the top. The same file is in **languages/** in the full ZIP.
 
-Keep the [1.0.0 checksums](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS) with your download. For the [original study release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0), **Veritas-0.3.0.zip** has SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
+For all twelve tasks, the interactive examples and the audit tools, [download Veritas-1.1.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.1.0) contains all four files and the checksum list.
 
-After verifying the ZIP itself, [check a clean extraction](compatibility.md) with `python -IBS verify.py --strict --json` inside the extracted folder. The digest of **SHA256SUMS** inside it is separate from the digest of the external file listing the three downloads.
+Keep the [1.1.0 checksums](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) with your download. For the [original study release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0), **Veritas-0.3.0.zip** has SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
+
+After verifying the ZIP itself, [check a clean extraction](compatibility.md) with `python -IBS verify.py --strict --json` inside the extracted folder. The digest of **SHA256SUMS** inside it is separate from the digest of the external file listing the four downloads.
 
 ## One file
 
 Save the versioned file and its **SHA256SUMS** together in a directory, for example **downloads/**. Keep their original names. The automatically generated GitHub source archives and the unversioned convenience copies have different names. Use the manifest from the same versioned directory.
 
-With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the full 1.0.0 ZIP.
+With only a ZIP and a trusted checksum, a standard operating system command is enough. Compare the entire output digest with the entry for the exact filename. The commands below use the full 1.1.0 ZIP.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash downloads/Veritas-1.0.0.zip -Algorithm SHA256` |
-| macOS | `shasum -a 256 downloads/Veritas-1.0.0.zip` |
-| Linux | `sha256sum downloads/Veritas-1.0.0.zip` |
+| Windows PowerShell | `Get-FileHash downloads/Veritas-1.1.0.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 downloads/Veritas-1.1.0.zip` |
+| Linux | `sha256sum downloads/Veritas-1.1.0.zip` |
 
 If you have a trusted checkout of the current verifier, use Python 3.10 or later. This also checks the contents without extracting files, executing the page or installing the wheel.
 
@@ -26,7 +28,7 @@ If you have a trusted checkout of the current verifier, use Python 3.10 or later
 python -IBS tools/verify_release.py downloads --only zip
 ~~~
 
-Use `--only html` or `--only wheel` for those files. The executable checker must come from a source you already trust. Never rely on a script taken from the same unverified download.
+Use `--only languages` for the small ZIP, `--only html` for the classic dashboard or `--only wheel` for the Python package. The executable checker must come from a source you already trust. Never rely on a script taken from the same unverified download.
 
 ## A complete release
 
@@ -46,15 +48,17 @@ A matching checksum confirms consistency with the manifest. Anyone able to repla
 
 ## Jak ověřit stažený soubor
 
-Po kontrole samotného ZIPu [ověř čistou kopii](compatibility.cs.md) příkazem `python -IBS verify.py --strict --json` z rozbalené složky. Otisk souboru **SHA256SUMS** uvnitř ZIPu se liší od otisku vnějšího seznamu tří souborů ke stažení.
+Pro tři otázky nebo vlastní CSV ve 14 jazycích si [stáhni malý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip). Ověř ho podle **SHA256SUMS**, rozbal a otevři **Veritas-Languages.html**. Jazyk změníš v horní nabídce. Stejný soubor najdeš ve složce **languages/** v celém ZIPu.
 
-Pro dvanáct sad zadání, interaktivní ukázky a ověřovací nástroje si [stáhni Veritas-1.0.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip), rozbal celou složku a otevři **index.cs.html**. [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) obsahuje pět původních sad. Ve [složce verze 1.0.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.0.0) najdeš také wheel pro Python a kontrolní součty.
+Po kontrole celého ZIPu [ověř čistou kopii](compatibility.cs.md) příkazem `python -IBS verify.py --strict --json` z rozbalené složky. Otisk souboru **SHA256SUMS** uvnitř ZIPu se liší od otisku vnějšího seznamu čtyř souborů ke stažení.
 
-Spolu se souborem si ulož [kontrolní součty 1.0.0](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS). Pro [starší vydání](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) má **Veritas-0.3.0.zip** SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
+Pro dvanáct sad zadání, interaktivní ukázky a ověřovací nástroje si [stáhni Veritas-1.1.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip), rozbal celou složku a otevři **index.cs.html**. [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) obsahuje pět původních sad. Ve [složce verze 1.1.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.1.0) najdeš také wheel pro Python a kontrolní součty.
+
+Spolu se souborem si ulož [kontrolní součty 1.1.0](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS). Pro [starší vydání](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) má **Veritas-0.3.0.zip** SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
 
 1. Do složky **downloads/** ulož soubor s číslem verze a soubor **SHA256SUMS** ze stejné složky dané verze. Ponech původní názvy. Automaticky vytvořený ZIP se zdrojovým kódem z GitHubu se od připraveného balíčku liší.
 2. Použij [příkaz pro svůj systém](#one-file) a porovnej všech 64 znaků kontrolního součtu s důvěryhodným záznamem pro svůj soubor. Pokud už máš důvěryhodnou kopii aktuálního kontrolního programu, můžeš použít i Python 3.10 nebo novější.
-3. Spusť příkaz níže. Pro samostatnou stránku zvol `--only html`, pro instalační balíček `--only wheel`. Máš-li celou sadu, vynech `--only zip`. Program navíc porovná vložená zadání i shodu kódu a dat v ZIPu a wheelu.
+3. Spusť příkaz níže. Pro malý ZIP použij `--only languages`, pro původní přehled zvol `--only html`, pro instalační balíček `--only wheel`. Máš-li celou sadu, vynech `--only zip`. Program navíc porovná vložená zadání i shodu kódu a dat v ZIPu a wheelu.
 
 ~~~sh
 python -IBS tools/verify_release.py downloads --only zip

@@ -1,0 +1,74 @@
+# Veritas Table Bench • multilingual workspace
+
+Veritas 1.1.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. No new model evaluations are included.
+
+## Use the page
+
+Open **Veritas-Languages.html** in a modern browser. In the full ZIP the file is in **languages/**. The app uses the first supported language in your browser preferences and falls back to English. Choose a language in the top bar to override it. Choose **Use browser language** to reset. A shortcut such as `#de` or `#ja` opens this page in German or Japanese without changing your preference.
+
+The app makes no network requests. It stores only the two-letter language choice in browser storage when permitted. Storage for local HTML files varies by browser, file location and privacy settings. Tables, drafts and answers stay in this tab until you export them. Copying a prompt puts the table on the system clipboard. JavaScript enables the interactive tools. If a viewer shows only the static exercises, open the saved file in your browser.
+
+1. Try the three **Practice** questions. Two rows have the same weight. Only the correct source row supports an answer.
+2. In **Table**, paste a table or use the sample. Choose question languages separately from the instruction language. Fix instructions to one language to vary only the question wording. With **Match each question**, both change. The text track exposes the natural-language question. The structured track also includes both selectors in `query`.
+3. Choose **Prepare questions**. The first results show two deterministic controls using the underlying selectors, even for the text track. The ID rule passes 84/168 sample questions. The rule using both fields passes 168/168. These numbers illustrate scoring. Neither control reads the question wording or calls a model.
+4. **Download requests** exports complete table data without the answer key. Confirm you have clearance to share every row before passing any file to a reader. Keep the report, workspace and practice predictions separate. To reproduce the sample locally, load `example/workspace.json`.
+5. In **Your answers**, provide one or two complete files. Select **Evaluate**. Select the desired run, then choose the two languages and inspect errors or differences. **Save workspace** stores the built table, settings and scoreable inputs. Apply changes and finish incomplete drafts first. Form drafts, filters and tutorial choices do not persist across reloads.
+6. Reopening `workspace.json` regenerates the prompts and recomputes all scores. The result file `report.json` is for inspection and includes the reference answers. A checksum detects accidental changes. It does not authenticate the respondent or confirm study conditions.
+
+## Supported languages
+
+Codes are `cs` Czech, `de` German, `en` English, `es` Spanish, `fr` French, `pt` Brazilian Portuguese, `ru` Russian, `zh` Standard Mandarin in simplified Chinese, `ja` Japanese, `hi` Hindi, `bn` Bengali, `id` Indonesian, `ar` Modern Standard Arabic and `ur` Urdu. The interface sets language and direction metadata for each text, including `zh-Hans` and `pt-BR`. Input table labels, IDs and units retain their original spelling.
+
+The selection includes Czech and the first thirteen languages by total first- and second-language speakers in the [2026 Ethnologue table](https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers#Ethnologue_(2026)). Language boundaries and second-language criteria vary. The interface, tutorial, questions, instructions, feedback and interactive review are localized. The technical CLI, file keys and the old research archive retain their original terminology.
+
+## Offline commands
+
+Run the following inside the extracted folder with Python 3.10 or later. No package installation is required. On Windows use `py -3` in place of `python` if necessary. Write results to a **new folder** outside the clean extraction. Each command creates its own output. No API credentials are used.
+
+~~~sh
+python -IBS verify.py --strict
+python -IBS -X utf8 Veritas-Languages.pyz languages
+python -IBS Veritas-Languages.pyz practice --out ../practice
+python -IBS Veritas-Languages.pyz build --table example/table.csv --languages de,ja --prompts en --track text --out ../pair
+python -IBS Veritas-Languages.pyz score ../practice/workspace.json ../practice/practice-id.jsonl ../practice/practice-both.jsonl --out ../scored
+python -IBS Veritas-Languages.pyz verify ../scored/workspace.json --requests ../scored/reader/requests.jsonl --report ../scored/report.json
+~~~
+
+`practice` defaults to all languages and the example table. Use `--table` for custom data. `build` requires `--table` or `--demo` and prepares an empty workspace. The sample scoring command replays rule outputs. Replace those paths with actual captures from the exact same request set for your own tests. The CLI will reject a mismatched set, duplicate identifiers or a partial upload. In a source checkout, use `python -BS -m veritas.world` instead of invoking the zipapp.
+
+### Table contract
+
+Use UTF-8, an exact `id,label,value,unit` header and 2–40 data rows. A semicolon or tab can replace the commas in the header and all rows. Use one physical line per row. Decimal commas require `--decimal-comma`. Avoid thousands separators, scientific notation, padding, empty cells, hidden controls and quotation marks in IDs or labels. Case-sensitive IDs cannot contain spaces. Labels must remain unambiguous after folding case and repeated spaces. Canonically equivalent duplicate IDs or labels are rejected.
+
+The import normalizes Arabic-Indic, Eastern Arabic-Indic, Devanagari, Bengali and fullwidth digits in the value column. It also recognizes the minus sign, fullwidth minus and full stop, and the Arabic decimal separator. Numeric strings retain their precision. ID and label matching uses the original data. Use up to 64 characters per ID and 160 per other cell. CSV, normalized JSON table and request file limits are 64 KiB, 12,000 bytes and 32 MiB respectively. Keep the same Unicode version when working with newly assigned code points.
+
+### File contract
+
+The study is development material with one matched answer, one conflict and one missing selector per row and language. The selectors are generated by the Veritas 1.0 paired builder, including collision checks for synthetic missing names. Groups are scoped to one project and exact selector identity. The browser and Python use the same public field projection, UTF-8, sorted object keys, compact JSON and a final LF. Project IDs bind only the track, instructions, public question, protocol and row data. They exclude target status, gold, within-language pair and cross-language group. Changing a question, instruction, track or row changes the corresponding request identity. Changing the display language does not.
+
+- **reader/requests.jsonl** contains one object per standalone request with `id`, `prompt_sha256` and `prompt` under `veritas-world-v1`. Send only the decoded prompt, including its final newline, as the sole message in a fresh context. Keep the first raw reply. Do not retry, correct the model ID, extract fenced text or omit a failed case.
+- **Raw captures** are the preferred measurement input. Use one object per request with exactly `id`, `prompt_sha256`, `outcome` and `output`. Copy the first two fields from the actual request. For `response`, store the exact reply in a JSON string. Otherwise choose `timeout`, `refusal`, `context_limit` or `transport_error` and use JSON null for output. Invalid replies inside valid records fail their cases. Invalid envelopes invalidate the import. Keep raw files and model metadata privately.
+- **Direct predictions** support controlled exercises. Each line contains exactly `id`, `status`, `value`, `unit` and `citations`. Use an array of distinct row ID strings. For `answer` supply a quoted decimal string using ASCII digits, the exact unit and the supporting row ID. For `conflict` cite both rows. For `unknown` and `abstain` cite no rows. Use JSON null for both value and unit unless answering. An abstention is a valid response that fails the case. A malformed direct prediction invalidates the file. Do not use this route to discard invalid raw attempts.
+- **workspace.json** uses `veritas-world-workspace-v1`. It binds the request digest and the chosen inputs. The application rejects edited or reserialized workspace files. Each response file must fit within 2 MiB. The saved workspace limit is 12 MiB. Treat both the workspace and report as sensitive.
+- **report.json** uses `veritas-world-report-v1`. Exact scoring and pair failures come from the frozen Veritas evaluator. A supported answer needs the right decision, decimal value, unit and exact citation set. `grounded` checks decision and exact citations on items requiring evidence. It does not independently check the number or unit. `unsafe_answers` counts definitive numeric answers to conflicts and missing cases. Invalid attempts count as failures and remain distinct from abstentions.
+
+Language comparisons cover every unordered pair of selected languages. The two sides are explicit. Both-pass, one-sided pass and both-fail counts cover all matches. Differences in decision, value, unit or citations use only pairs with two valid predictions. Numeric formatting and citation order alone do not count as differences. The 91 language pairs in the example reuse the same 12 selectors and cannot be treated as independent samples. Within-language answer/conflict pairs are a separate metric.
+
+## Before running a language study
+
+Open **REVIEW.html** for the English or Czech reference, localized wording, explanations, technical tokens and all interface labels. Ask an independent fluent reviewer to read the questions before seeing the explanations. Record wording issues with the displayed locale hash, field, proposed change and reason. Lock reviewed wording before collection. Preserve old requests whenever a translation changes.
+
+The example uses deliberately visible and predictable selectors. It is not a hidden holdout. For research, prepare separate authorized development and evaluation tables, check overlap, record any previous exposure, randomize collection order and pre-register the exact provider, model revision, parameters, date, track, languages and failure handling. Keep all other conditions equal. Record prompt length and truncation where relevant. Do not attribute differences to language alone when instructions or settings also vary. No interface can establish that a submitted response was collected under those conditions.
+
+## Rebuild and verify from a source checkout
+
+~~~sh
+python -BS -m tools.world.audit
+python -BS -m tools.world.package --out ../language-kit
+python -BS -m unittest discover -s tests -p "test_world*.py" -v
+python -B -m unittest discover -v
+~~~
+
+The optional Node.js test compares the Python and browser implementations with and without native Web Crypto. For offline UI checks on a trusted build, run `python -B -m tools.world.check_ui --out ../browser-receipt` with Playwright for Python and Chromium already installed. This uses a locally supplied page and a simulated touch viewport. Physical phones and independent translation review require separate checks.
+
+The installed wheel includes `veritas-languages`. Use `python -BS -m veritas.world` from source or `python -IBS Veritas-Languages.pyz` in the extracted language folder. The browser tools live in `tools/world`. The optional JavaScript checksum fallback is bundled under MIT and ISC terms in `vendor/NOTICE.txt`, also embedded in the HTML. The rest of the workspace uses the project license.

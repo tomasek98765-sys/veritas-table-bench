@@ -2,6 +2,7 @@
 
 The MIT license in LICENSE covers the project code, original wording and original test material. Keep the following third-party notices when redistributing the corresponding files.
 
+- The offline language page embeds hash.js 1.1.7 (MIT), minimalistic-assert 1.0.1 (ISC) and inherits 2.0.4 (ISC) for SHA-256 file checks. Keep the [bundled notices](tools/world/vendor/NOTICE.txt) with redistributed copies. The HTML file includes the notices.
 - The five generated PDFs in benchmark/documents embed subsets of DejaVu Sans. See [the font license](docs/font-notice.txt).
 - [Names-240](experiments/names/CREDIT.txt) uses ten 2025 population records from five Czech districts. Veritas added district identifiers to selected labels and wrote the questions. Keep the Czech Statistical Office CC BY 4.0 credit alongside the reader packet and any adapted data.
 - [Beroun-576 and Placement-768](experiments/cells/CREDIT.txt) use population counts from page 3 of two Czech Statistical Office tables. Veritas matched the years, checked the totals and assigned local cell codes. Keep the CC BY 4.0 credit with both packets and derived material.

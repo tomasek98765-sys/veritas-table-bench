@@ -13,6 +13,7 @@ from veritas import __version__, study_plan, wordings
 from veritas.cli import _new_output
 from veritas.protocol import digest, read_file
 from veritas.study_metrics import score
+from veritas.world import LANGUAGES as WORKSPACE_LANGUAGES
 from veritas.study_review import write_review
 from veritas.submission import Submission
 from . import audit_citations, engine_030, package_citations, package_operator, review_run
@@ -50,8 +51,8 @@ def wording_review(tmp: Path) -> bytes:
 
 
 def source_snapshot():
-    if __version__ != "1.0.0" or git("status", "--porcelain", "--untracked-files=normal"):
-        raise ValueError("build from a clean 1.0.0 checkout")
+    if __version__ != "1.1.0" or git("status", "--porcelain", "--untracked-files=normal"):
+        raise ValueError("build from a clean 1.1.0 checkout")
     commit = git("rev-parse", "HEAD").decode().strip()
     with ZipFile(BytesIO(git("-c", "core.autocrlf=false", "archive", "--format=zip", commit))) as archive:
         files = {entry.filename: archive.read(entry) for entry in archive.infolist() if not entry.is_dir()}
@@ -62,7 +63,9 @@ def source_snapshot():
 ADDITIONS = frozenset("veritas/review/" + name for name in (
     "__init__.py", "__main__.py", "visible_rules.py", "excluded_phrases.py", "excluded_rows.py",
     "excluded_rows.json", "queue_rules.py", "review_queue.py", "packet_overlap.py", "packet_signatures.py",
-)) | {"examples/value-exercise.csv"}
+)) | {"examples/value-exercise.csv"} | frozenset(
+    f"veritas/world/{module}.py" for module in ("__init__", "__main__", "catalog", "cli", "engine", "results")
+) | frozenset(f"veritas/world/languages/{code}.json" for code in WORKSPACE_LANGUAGES)
 
 
 def reports(original: bytes, source: dict[str, bytes]) -> dict[str, bytes]:
@@ -142,11 +145,11 @@ def assemble(release: Path, commit: str, source: dict[str, bytes], tmp: Path):
         f"Original wheel SHA-256    {WHEEL_SHA}\n"
         f"Wordings replay plan      {REPLAY_PLAN}\n"
         f"Wordings HTML SHA-256     {WORDINGS_SHA}\n\n"
-        "The developer folder contains the 1.0.0 toolkit. The study engine remains at 0.3.0.\n"
+        "The developer folder contains the 1.1.0 toolkit. The study engine remains at 0.3.0.\n"
         "The original data, training artifacts and recorded studies are byte-identical.\n"
         "The Wordings report uses a retrospective plan to check the recorded first replies.\n"
         "It does not establish prospective registration of any historical result.\n\n"
-        "Složka developer obsahuje nástroje 1.0.0 s původním hodnoticím postupem 0.3.0.\n"
+        "Složka developer obsahuje nástroje 1.1.0 s původním hodnoticím postupem 0.3.0.\n"
         "Původní data, soubory z trénování a studie se po bajtech shodují. U přehledu šesti\n"
         "formulací byl plán pro kontrolu prvních odpovědí vytvořen zpětně.\n"
     ).encode()

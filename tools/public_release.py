@@ -1,4 +1,4 @@
-"""Build the complete public download, standalone dashboard and installable wheel without network access."""
+"""Build complete and single-page downloads and an installable wheel without network access."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from .audit_citations import require
 
 BASE = "Veritas-" + __version__
 WHEEL = f"veritas_table_bench-{__version__}-py3-none-any.whl"
+LANGUAGE_ZIP = f"Veritas-Languages-{__version__}.zip"
 
 
 def integrate(files, core: Path, commit: str):
@@ -70,7 +71,7 @@ def build(baseline: Path, out: Path) -> str:
         package_release.write_zip(path, files)
         count = research.verify_archive(path, files, tmp / "inspection")
         print(count, "verified files and SHA256SUMS")
-        for name in (BASE + ".html", WHEEL):
+        for name in (BASE + ".html", WHEEL, LANGUAGE_ZIP):
             (stage / name).write_bytes(read_file(core / name))
         downloads = {item.name: read_file(item) for item in stage.iterdir()}
         (stage / "SHA256SUMS").write_bytes(collection.manifest(downloads))
@@ -86,7 +87,7 @@ def build(baseline: Path, out: Path) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True, help="directory with the original 0.3.0 ZIP and wheel")
-    parser.add_argument("--out", type=Path, required=True, help="new directory for the four public files")
+    parser.add_argument("--out", type=Path, required=True, help="new directory for four downloads and SHA256SUMS")
     args = parser.parse_args()
     try:
         build(args.baseline, args.out)

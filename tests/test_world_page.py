@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+from base64 import b64encode
+from hashlib import sha256
+from html.parser import HTMLParser
+import re
+import unittest
+
+from veritas.world import LANGUAGES
+from veritas.world.catalog import CATALOG
+from tools.world.page import interface, page
+from tools.world.portable import HERE, PAGE, ROOT, script_data
+from tools.world.review_page import review
+
+
+class Visitor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.details = []
+        self.inline = []
+        self.events = []
+        self.network = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "details":
+            self.details.append(attrs)
+        if tag in ("script", "style"):
+            self.inline.append(tag)
+        self.events.extend(k for k in attrs if k.startswith("on"))
+        self.network.extend(k for k in attrs if k in {"href", "src", "action", "poster", "srcset"})
+
+
+class WorldPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = page().decode("utf-8")
+        cls.script, = re.findall("<script>(.*?)</script>", cls.html, re.S)
+        cls.css, = re.findall("<style>(.*?)</style>", cls.html, re.S)
+        cls.dom = Visitor()
+        cls.dom.feed(cls.html)
+
+    def test_hash_restricted_self_contained_html(self):
+        self.assertEqual(self.html.encode(), page())
+        self.assertEqual(page(), (ROOT / PAGE).read_bytes())
+        self.assertEqual(self.dom.inline, ["style", "script"])
+        self.assertEqual(self.dom.network, [])
+        self.assertEqual(self.dom.events, [])
+        self.assertIn("default-src 'none'", self.html)
+        self.assertIn("connect-src 'none'", self.html)
+        for tag, content in [("style", self.css), ("script", self.script)]:
+            fingerprint = b64encode(sha256(content.encode()).digest()).decode()
+            self.assertIn(f"{tag}-src 'sha256-{fingerprint}'", self.html)
+        for forbidden in ("innerHTML", "insertAdjacentHTML", "document.write(", "eval(",
+                          "new Function(", "XMLHttpRequest", "fetch(", "document.cookie", "indexedDB",
+                          "sessionStorage", "navigator.sendBeacon", "clipboard.read"):
+            self.assertNotIn(forbidden, self.script)
+        locale = (HERE / "locale.js").read_text(encoding="utf-8")
+        self.assertEqual(self.script.count(locale), 1)
+        self.assertNotIn("localStorage", self.script.replace(locale, ""))
+        self.assertEqual(re.findall(r"localStorage\.(\w+)\(([^)]+)\)", locale),
+                         [("getItem", "key"), ("removeItem", "key"), ("setItem", "key,choice")])
+        hostile = "</script><svg onload='x'>\u2028\u2029"
+        self.assertNotIn("<", script_data(hostile))
+        self.assertNotIn("\u2028", script_data(hostile))
+
+    def test_static_review_every_language(self):
+        self.assertEqual(len(set(self.dom.ids)), len(self.dom.ids))
+        self.assertEqual(len(self.dom.details), 4 * len(LANGUAGES))
+        for code, values in interface().items():
+            lang, = [d for d in self.dom.details if d.get("id") == "lang-" + code]
+            self.assertEqual(lang["dir"], CATALOG[code]["dir"])
+            self.assertEqual(lang["lang"], CATALOG[code]["tag"])
+            self.assertIn(values["title"], self.html.split("<script>")[0])
+            self.assertIn(values["noscript"], self.html.split("<script>")[0])
+
+    def test_review_copy_is_complete_and_local(self):
+        data = review().decode()
+        self.assertEqual(data, review().decode())
+        dom = Visitor()
+        dom.feed(data)
+        self.assertEqual(dom.inline, ["style"])
+        self.assertTrue(all(href in dom.ids for href in re.findall(r'href="#([^"]+)"', data)))
+        self.assertEqual(data.count("href="), len(dom.network))
+        self.assertNotRegex(data, r'href="(?!#)')
+        self.assertEqual(set(dom.ids), {"top", *LANGUAGES})
+        self.assertEqual(len(dom.details), 1 + 4 * len(LANGUAGES))
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 8))
+        for code in LANGUAGES:
+            self.assertEqual(data.count(code + " · SHA-256 · "), 1)
+
+    def test_assets_and_notices_present(self):
+        for name in ("csv", "score", "build"):
+            original = (ROOT / f"veritas/assets/{name}.js").read_text(encoding="utf-8")
+            self.assertEqual(self.script.count(original), 1)
+        self.assertIn((HERE / "vendor/NOTICE.txt").read_text(encoding="utf-8"), self.html)
+        self.assertIn((ROOT / "LICENSE").read_text(encoding="utf-8"), self.html)
+        self.assertIn("Copyright Fedor Indutny", self.html)
+        self.assertIn("Copyright 2015 Calvin Metcalf", self.html)
+        self.assertIn("Copyright (c) Isaac Z. Schlueter", self.html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -30,6 +30,7 @@ MANIFESTS = {
     "0.7.0": "7469f15589bc5928f556db18e497840fb6ee0cd52f63c3b809de5caf592c02f1",
     "0.8.0": "44984176ab6902f92a6b685a345b418b7321d10505a70074e97cd2232c7e173a",
     "0.9.0": "62ef35c8aa7c266f330863df3f1795972e9bacb519311ed3b852d9a43a008fc8",
+    "1.0.0": "009092e454a1d410e1fedca2fa8dac10a8243776fcc6565a35513078a3a2b73c",
 }
 MARKER = b'<script type="application/json" id="data">'
 COUNTS = ((864, 2), (120, 3), (20, 3), (320, 3), (40, 3), (60, 2), (60, 2))
@@ -98,9 +99,9 @@ def check(root, versions=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("root", type=Path, help="directory containing v0.3.0 through v0.9.0 from downloads")
+    parser.add_argument("root", type=Path, help="directory containing v0.3.0 through v1.0.0 from downloads")
     parser.add_argument("--version", action="append", choices=tuple(MANIFESTS),
-                        help="select one release, repeat for more. Default checks all seven")
+                        help="select one release, repeat for more. Default checks all eight")
     args = parser.parse_args()
     try:
         record = check(args.root, args.version)

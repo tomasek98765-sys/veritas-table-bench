@@ -1,6 +1,6 @@
 # Complete offline collection for Veritas 0.3.0
 
-This page describes the earlier five-task package. The [1.0.0 download](research.md) includes twelve task packets, a three-question tutorial and the full comparison workflow. [Český návod](research.cs.md)
+This page describes the earlier five-task package. The [1.1.0 download](research.md) includes twelve task packets, a three-question tutorial and the full comparison workflow. [Český návod](research.cs.md)
 
 The collection combines the unchanged 0.3.0 evaluation package, a retrospective [citation review](citations.md), [assignment checks](assignments.md) and operator tools. The companion checkout has its own commit. The nested ZIP and wheel retain their original version and content.
 

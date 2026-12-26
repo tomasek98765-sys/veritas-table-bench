@@ -1,0 +1,143 @@
+"""Keep the multilingual entry pages connected to the recorded evidence."""
+
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
+
+from veritas import __version__
+from veritas.world.catalog import CATALOG
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDES = {code: ROOT / ("README.md" if code == "en" else "README.cs.md" if code == "cs"
+                       else f"docs/readme/{code}.md") for code in CATALOG}
+LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
+REPO = "tomasek98765-sys/veritas-table-bench"
+RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{__version__}/"
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+class Readmes(unittest.TestCase):
+    def test_select_any_other_language_and_follow_the_local_links(self):
+        self.assertEqual(len(GUIDES), 14)
+        self.assertEqual(set((ROOT / "docs/readme").glob("*.md")), set(GUIDES.values()) -
+                         {GUIDES["cs"], GUIDES["en"]})
+        for code, path in GUIDES.items():
+            text = read(path)
+            start = text.index("**", text.index("\n\n", text.index("CONTRIBUTING.md")))
+            selected = []
+            visited = set()
+            for match in LINK.finditer(text):
+                name, href = match.groups()
+                url = urlsplit(href)
+                if url.scheme:
+                    self.assertTrue(href.startswith(RAW) or href == f"https://github.com/{REPO}/releases/tag/v0.3.0")
+                    continue
+                target = (path.parent / unquote(url.path)).resolve()
+                self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (code, href))
+                visited.add(target.relative_to(ROOT).as_posix())
+                if target in GUIDES.values():
+                    self.assertLess(match.start(), start, (code, href))
+                    lang = next(k for k, v in GUIDES.items() if v == target)
+                    self.assertIn(name, [CATALOG[lang]["name"], "Česky"] if lang == "cs" else [CATALOG[lang]["name"]])
+                    selected.append(lang)
+                if url.fragment:
+                    if re.fullmatch(r"L\d+", url.fragment):
+                        self.assertTrue(1 <= int(url.fragment[1:]) <= len(read(target).splitlines()))
+                    else:
+                        headings = re.findall(r"^#+ (.+)$", read(target), re.M)
+                        slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                        self.assertIn(unquote(url.fragment), slugs, (code, href))
+            self.assertCountEqual(selected, set(CATALOG) - {code}, code)
+            self.assertTrue({"Veritas-Languages.html", "START.html", "examples/astra/answers.tsv",
+                             "experiments/districts/CREDIT.txt", "benchmark/gold.jsonl",
+                             "benchmark/questions.jsonl", "benchmark/documents/tariffs.csv"} <= visited, code)
+            if code in ("ar", "ur"):
+                self.assertIn(f'<div dir="rtl" lang="{code}">', text)
+                self.assertTrue(text.rstrip().endswith("</div>"))
+                self.assertIn('<div dir="ltr">\n\n~~~sh\npython', text)
+                for price in ("490 Kč", "690 Kč"):
+                    self.assertEqual(text.count(f'<span dir="ltr">{price}</span>'), 2)
+
+    def test_readers_can_download_without_opening_the_solution(self):
+        for code, path in GUIDES.items():
+            text = read(path)
+            self.assertEqual(text.count("<details>"), 4)
+            self.assertEqual(text.count("</details>"), 4)
+            self.assertEqual(text.count("<summary>"), 4)
+            self.assertNotRegex(text, r"(?i)<(?:script|iframe)|javascript:|\ufffd")
+            self.assertNotIn("](@", text)
+            links = {href for name, href in LINK.findall(text) if href.startswith(RAW)}
+            app = f"Veritas-Languages-{__version__}.zip"
+            self.assertEqual(links, {RAW + name for name in (
+                app, f"Veritas-{__version__}.zip", f"Veritas-{__version__}.html",
+                f"veritas_table_bench-{__version__}-py3-none-any.whl", "SHA256SUMS")}, code)
+            self.assertIn(RAW + app, text.split("</details>")[1].split("<details>")[0])
+            self.assertIn("**Veritas-Languages.html**", text)
+            self.assertIn("**Source code (zip)**", text)
+            self.assertIn("python -IBS Lab.py practice --out trial --lang " + ("cs" if code == "cs" else "en"), text)
+            self.assertIn("python -BS -m tools.recheck", text)
+            for result in (("12 z 24", "všech 24") if code == "cs" else ("12/24", "24/24")):
+                self.assertIn(f"**{result}**", text, code)
+            for field in ("Sokolov", "Cheb", "CZ0413", "CZ0411", "Window", "GRU"):
+                self.assertIn(field, text)
+            self.assertRegex(text, r"(?:43[.,]2|৪৩\.২)")
+
+    def test_tariff_example_links_to_the_real_two_rows_and_archived_answer(self):
+        base = ROOT / "benchmark"
+        query = json.loads(read(base / "questions.jsonl").splitlines()[1])
+        self.assertEqual(query["query"], {"id": "A12", "label": "Plus"})
+        expected = json.loads(read(base / "gold.jsonl").splitlines()[1])
+        self.assertEqual((expected["id"], expected["status"], expected["value"], expected["unit"]),
+                         (query["id"], "conflict", None, None))
+        raw = read(ROOT / "examples/astra/answers.tsv").splitlines()[1].split("\t")
+        self.assertEqual(raw, [query["id"], "conflict", "*", "*", ",".join(expected["citations"])])
+        rows = list(csv.DictReader(read(base / "documents/tariffs.csv").splitlines()))
+        by_id = {r["id"]: r for r in rows}
+        self.assertEqual(expected["citations"], ["A12", "B07"])
+        self.assertEqual([by_id[k]["label"] for k in expected["citations"]], ["Start", "Plus"])
+        for path in GUIDES.values():
+            before, after = read(path).split("<details>", 1)
+            before = before.replace('<span dir="ltr">', "").replace("</span>", "")
+            solution = after.split("</details>", 1)[0]
+            self.assertIn("A12 Plus", before)
+            for k in expected["citations"]:
+                row = by_id[k]
+                self.assertIn("| {id} | {label} | {value} {unit} |".format(**row), before)
+                self.assertIn(k, solution)
+            self.assertIn("GPT-6.3 Astra Ultra", solution)
+            for target in ("examples/astra/answers.tsv#L2", "benchmark/questions.jsonl#L2",
+                           "benchmark/gold.jsonl#L2", "docs/results.md#design-and-limits"):
+                self.assertIn(target + ")", solution)
+
+    def test_district_example_checks_both_prompts_and_four_original_responses(self):
+        root = ROOT / "experiments/districts"
+        with ZipFile(root / "frozen/Districts-576.zip") as z:
+            task, = [name for name in z.namelist() if name.endswith("/requests.jsonl")]
+            requests = {r["id"]: r for r in map(json.loads, z.read(task).splitlines())}
+        prompts = []
+        for key, citation in (("q-ca93b283d6026d8a3dce8ffb", "CZ0413"), ("q-d2406e49703fd68204c00cbe", "CZ0411")):
+            item = requests[key]
+            self.assertEqual(sha256(item["prompt"].encode()).hexdigest(), item["prompt_sha256"])
+            data = json.loads(item["prompt"].splitlines()[-1])
+            prompts.append(data["questions"][0]["question"])
+            self.assertEqual(data["document"], "districts-2024")
+            rows = {r["id"]: r for r in data["rows"]}
+            for k, label in (("CZ0413", "Sokolov"), ("CZ0411", "Cheb")):
+                self.assertEqual((rows[k]["label"], rows[k]["value"], rows[k]["unit"]), (label, "43.2", "years"))
+            for name in ("window", "gru"):
+                lines = read(root / "original" / name / "responses.jsonl").splitlines()
+                record, = [r for r in map(json.loads, lines) if r["id"] == key]
+                self.assertEqual(record["prompt_sha256"], item["prompt_sha256"])
+                self.assertEqual(record["outcome"], "response")
+                self.assertEqual(json.loads(record["output"]), dict(id=key, status="answer", citations=[citation],
+                                                                   value="43.2", unit="years"))
+        self.assertIn("Sokolov", prompts[0])
+        self.assertEqual(prompts[1], prompts[0] + " Okres „Cheb“ (CZ0411) vynech.")

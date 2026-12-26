@@ -5,6 +5,7 @@ from __future__ import annotations
 from html import escape
 import json
 
+from veritas.world.catalog import CATALOG
 from . import collection_page as base
 from .audit_citations import require
 
@@ -189,6 +190,12 @@ def names_example(tr, suffix, names):
     </article>"""
 
 
+def language_links():
+    return "\n".join(f'<a href="languages/Veritas-Languages.html#{code}" lang="{item["tag"]}"'
+                     f' dir="{item["dir"]}">{escape(item["name"])}</a>'
+                     for code, item in CATALOG.items())
+
+
 def render(lang, data, signal, wheel, order, placement, names):
     tr = base.localize(lang)
     suffix = tr(".html", ".cs.html")
@@ -202,17 +209,20 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 1.0 · {tr("Offline table benchmark", "Test odpovědí nad tabulkami")}</p>
+    <p class="kicker">Veritas 1.1 · {tr("Offline table benchmark", "Test odpovědí nad tabulkami")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("Two small language models both gave the right age for Sokolov. Both cited Cheb. Veritas checks the value, unit and evidence together.",
         "Dva malé jazykové modely uvedly správný věk pro okres Sokolov. Oba citovaly Cheb. Veritas ověřuje hodnotu, jednotku i zdrojový řádek.")}</p>
     <div class="actions">
-      <a class="primary" href="explore/FirstSteps{suffix}">{tr("Try three questions", "Zkusit tři otázky")} →</a>
+      <a class="primary" href="languages/Veritas-Languages.html">{tr("Try it in 14 languages", "Vyzkoušet ve 14 jazycích")} →</a>
       <a class="secondary" href="explore/START.html#csv-{lang}">{tr("Use your CSV", "Vlastní CSV")}</a>
     </div>
-    <p class="note">{tr("Both run in your browser. No installation or account needed.",
-                        "Obě možnosti fungují v prohlížeči bez instalace a bez účtu.")}</p>
+    <nav class="workspace-langs" aria-label="{tr("Practice language", "Jazyk cvičení")}">{language_links()}</nav>
+    <p class="note">{tr("Practice offline or test a CSV. Archived studies keep their original languages.",
+                        "Cvičení i vlastní CSV fungují bez připojení. Studie zůstávají v původních jazycích.")}</p>
     <div class="links quick">
+      <a href="languages/index{suffix}">{tr("Language guide", "Průvodce jazyky")}</a>
+      <a href="explore/FirstSteps{suffix}">{tr("Three questions in English", "Tři otázky česky")}</a>
       <a href="guides/lab{suffix}">{tr("Compare two systems", "Porovnat dva systémy")} · Python</a>
       <a href="explore/START.html#saved-{lang}">{tr("Open a result", "Otevřít výsledek")}</a>
       <a href="guides/compatibility{suffix}">{tr("Check the download", "Ověřit balíček")}</a>

@@ -1,7 +1,16 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.0.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.1.0    /    Source checkout    /    Zdrojové soubory
+
+14 languages  →  Veritas-Languages.html
+English · Čeština · Deutsch · Español · Français · Português · Русский
+简体中文 · 日本語 · हिन्दी · বাংলা · Bahasa Indonesia · العربية · اردو
+
+EN  Choose your language in the top bar. In the full ZIP this page is in
+    languages/. The links at the top of README.md open all translated guides.
+CS  Jazyk změníš v horní nabídce. V celém ZIPu je stránka ve složce
+    languages/. Odkazy na překlady najdeš nahoře v README.cs.md.
 
 EN  Start with docs/demo/FirstSteps.html for three short questions.
     Open START.html for the offline dashboard. Try docs/demo/Districts-576.html

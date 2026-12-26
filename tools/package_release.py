@@ -1,4 +1,4 @@
-"""Build a standalone page, ZIP and wheel from a clean commit without publishing anything."""
+"""Build offline dashboards, a multilingual page, source ZIP and wheel without publishing."""
 
 import argparse
 from hashlib import sha256
@@ -98,6 +98,12 @@ def build(target):
         run("-BS", "-m", "tools.replay", "--out", replay)
         if files["START.html"] != (replay / "START.html").read_bytes():
             raise ValueError("START.html does not match the committed sources")
+        # A small ZIP downloads as a file even on hosts that serve raw HTML as text.
+        from .world.page import page
+        from .world.portable import PAGE
+        if files[PAGE] != page():
+            raise ValueError("run python -BS -m tools.world.page before packaging")
+        write_zip(out / f"Veritas-Languages-{__version__}.zip", {PAGE: files[PAGE]})
         run("-BS", "-m", "tools.portable", "--include-files", "--out", portable)
         for name in ("index.html", "Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "TERRITORIES.html",
                      "reader-tasks/Public-500.zip", "reader-tasks/Depots-864.zip", "reader-tasks/Wordings-5184.zip",

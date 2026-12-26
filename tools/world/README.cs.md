@@ -1,0 +1,64 @@
+# Veritas Table Bench ve 14 jazycích
+
+Ve Veritasu 1.1.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Nová měření modelů nejsou součástí tohoto vydání.
+
+## Začni v prohlížeči
+
+V úplném ZIPu najdeš aplikaci ve složce **languages/**. Při prvním otevření se použije první podporovaný jazyk prohlížeče. Pokud žádný neodpovídá, aplikace se otevře anglicky. Jazyk změníš v horní nabídce. Volba **Podle prohlížeče** obnoví automatický výběr. Odkaz s koncovkou `#ja` nebo `#de` zvolí japonštinu nebo němčinu pro toto otevření.
+
+Pokud to prohlížeč umožní, zapamatuje si jen dvoupísmenný kód ručně vybraného jazyka. U místních souborů záleží na prohlížeči, umístění a nastavení soukromí. Tabulky ani odpovědi se do úložiště prohlížeče neukládají.
+
+1. Rozbal balíček a otevři **Veritas-Languages.html** v běžném prohlížeči. Soubor funguje i samostatně bez internetu. Pokud náhled zobrazuje pouze cvičení, stáhni soubor a otevři ho v prohlížeči s povoleným JavaScriptem.
+2. V horní nabídce zvol jazyk. Přepnutí rozhraní zachová první odpovědi i rozepsanou tabulku. V ukázce rozhoduje také správný řádek, protože dvě hmotnosti jsou stejné.
+3. Na kartě **Tabulka** ponech ukázku nebo vlož vlastní CSV. Pro srovnání němčiny a japonštiny označ jen **Deutsch** a **日本語**. Chceš-li měnit jen jazyk otázky, nastav pro obě stejný jazyk pokynů. Volba **Podle každé otázky** mění obojí.
+4. Po **Připravit otázky** se zobrazí dvě kontrolní pravidla. První hledá jen podle ID, druhé zná obě vyhledávací pole. Pravidla používají přímo údaje z dotazu i v textovém režimu. Slouží k vysvětlení hodnocení. Výkon porozumění jazyku jimi měřit nelze.
+5. V **Náhledu zadání** zkontroluj přesné znění. **Stáhnout zadání** obsahuje celou použitou tabulku bez klíče. Sdílej pouze data, k nimž máš oprávnění. Stránka sama data nikam neposílá. Tlačítko kopírování používá systémovou schránku.
+6. Přes **Vlastní odpovědi** načti jeden nebo dva úplné soubory JSONL a vyber **Vyhodnotit**. Vyber kartu sady, dva jazyky a filtr chyb nebo rozdílů. Každé porovnání páruje úplně stejné ID a název nad stejnou tabulkou.
+7. **Uložit projekt** uloží připravenou tabulku, nastavení a vyhodnotitelné zdroje odpovědí do `workspace.json`. Nejdřív připrav změněnou tabulku a dokonči případné neúplné vstupy. Nedokončený formulář, poloha na stránce ani postup ve cvičení se do souboru neukládají. Po zavření stránky zůstane jen to, co sis stáhl. Soubor uchovávej soukromě.
+8. **Otevřít projekt** ověří otisk, znovu sestaví otázky a vše přepočítá. Samostatný `report.json` obsahuje i správná řešení a slouží ke kontrole výsledků. Pro opětovné otevření použij `workspace.json`.
+
+## Rozsah
+
+| Kód | Jazyk | Kód | Jazyk |
+| --- | --- | --- | --- |
+| cs | čeština | en | angličtina |
+| de | němčina | ja | japonština |
+| zh | standardní čínština, zjednodušené písmo | hi | hindština |
+| es | španělština | ar | moderní spisovná arabština |
+| fr | francouzština | bn | bengálština |
+| pt | portugalština, brazilská varianta | id | indonéština |
+| ur | urdština | ru | ruština |
+
+Výběr zahrnuje češtinu a třináct nejrozšířenějších jazyků podle součtu mluvčích s prvním a dalším jazykem v [přehledu Ethnologue 2026](https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers#Ethnologue_(2026)). Pořadí záleží na metodice a členění jazykových variant. Kódy ve strojových souborech zůstávají dvoupísmenné. Rozhraní používá i značky `zh-Hans` a `pt-BR`. Arabština a urdština mají sazbu zprava doleva.
+
+Přeložené jsou nové cvičení, sestavení otázek z tabulky, instrukce, vyhodnocení a chybová hlášení webové stránky. Příkazy a názvy technických polí zůstávají ustálené. Archivní stránky a výzkumné soubory 1.0.0 zachovávají původní jazyky. Při chybějících znacích zkontroluj písma dostupná v zařízení. Žádné písmo se nestahuje.
+
+## Vlastní tabulka
+
+Použij UTF-8 a přesně čtyři sloupce v uvedeném pořadí. Každá položka je na jednom řádku.
+
+~~~csv
+id,label,value,unit
+K-17,Olše,12.4,kg
+K-22,Bříza,12.5,kg
+K-36,Dub,12.5,kg
+K-45,Lípa,23.0,kg
+~~~
+
+- Oddělovačem může být čárka, středník nebo tabulátor. Desetinnou čárku zapni výslovně. Pro `12,5` je nejsnazší použít středník mezi sloupci. Mezery na krajích, oddělovače tisíců ani exponenciální zápis nejsou povoleny.
+- Program převede číslice v hodnotách na 0–9. Rozumí i arabským, perským, dévanágarským, bengálským a plnošířkovým číslicím, znaménku − a arabskému desetinnému oddělovači ٫. Desetinná čísla porovnává přesně bez zaokrouhlení. Čísla ve cvičení se zobrazí podle jazyka obrazovky. Názvy, jednotky a ID se nepřekládají.
+- ID jsou jedinečná, rozlišují velikost písmen a neobsahují mezery. Názvy musí zůstat jedinečné po sjednocení velikosti písmen a nadbytečných mezer. Vynech neviditelné znaky, uvozovky v ID a názvech i kanonicky rovnocenné duplicity.
+- Limit je 2 až 40 řádků, 64 znaků v ID a 160 v ostatních polích. Vstup má nejvýš 64 KiB, očištěná tabulka nejvýš 12 000 bajtů ve formátu JSON. Toto omezení drží velikost samostatných zadání v rozumných mezích. Jeden soubor odpovědí má nejvýš 2 MiB.
+- Na každý řádek připadají tři úlohy v každém vybraném jazyce. Při shodě ID a názvu je nutná hodnota, jednotka a citace správného řádku. Při rozporu cituj oba řádky. Pokud některý údaj chybí, neuváděj hodnotu ani citace.
+
+## Co znamenají výsledky
+
+Pravidlo podle ID získá na vzorku 84/168, pravidlo s oběma údaji 168/168. Uživatel může ověřit i každou z 91 dvojic jazyků. Pro každou z nich je ve vzorku 12 společných dotazů. Jedna otázka se objevuje ve více dvojicích, takže jejich počty nelze sčítat jako nezávislá pozorování.
+
+**Zcela správně** vyžaduje správné rozhodnutí, u hodnoty i přesné číslo a jednotku a vždy odpovídající množinu citací. **Rozhodnutí s přesnými citacemi** sleduje pouze případy vyžadující zdroje a nekontroluje znovu číselný údaj. **Neopodstatněné hodnoty** počítají odpovědi s číslem tam, kde chybí údaj nebo existuje rozpor. **Odlišné odpovědi** se počítají jen mezi dvěma platně zapsanými odpověďmi. Chybný nebo nedoručený pokus se v celkové úspěšnosti započítá jako neúspěch.
+
+Při skutečném sběru použij stejný model, verzi a nastavení. Každé zadání posílej samostatně v novém kontextu, přesně podle pole `prompt` včetně posledního odřádkování. Nepřidávej předchozí konverzaci, další pokyny, nástroje ani pokusy. Uchovej i nedoručené nebo nepovedené odpovědi. Ověření odpovědí nekontroluje identitu modelu ani podmínky sběru.
+
+Než z překladů vyvodíš závěry o modelech, nech jejich význam nezávisle zkontrolovat. Otevři **REVIEW.html** a zkontroluj nejdřív znění otázek bez vysvětlení. Zapiš kód jazyka, otisk revize, název položky, problém a navrženou opravu. Při změně zadání zachovej původní soubory. Ukázková tabulka je výuková a její výsledky nedokládají výkon modelu na nových datech.
+
+Technické příkazy a formáty popisuje přiložený anglický návod. Všechny kroky lze provést místně.

@@ -1,6 +1,6 @@
 # Check the numbers from the source rows
 
-[Original comparison](study.md) · [Six wordings](wordings.md) · [Run checks in CI](study-checks.md) · [Česky](../README.cs.md#jak-si-ověřit-výsledek)
+[Original comparison](study.md) · [Six wordings](wordings.md) · [Run checks in CI](study-checks.md) · [Česky](walkthrough.cs.md#jak-si-ověřit-výsledek)
 
 The score tables and charts come from the main evaluator. This second implementation starts from plain CSV and the recorded first replies. It does not use the Veritas package, the question generator, the original answer key or an inference library. The same project wrote both implementations.
 

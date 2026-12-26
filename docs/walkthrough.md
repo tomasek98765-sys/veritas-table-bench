@@ -53,6 +53,15 @@ Run the [standalone checker](audit.md) from the extracted ZIP or checkout. It us
 python -IBS tools/audit_study.py --case 0035
 ~~~
 
+> Cancel my request for “Černý lom” (DP07-100). Read the entry for “High Depot” (DP07-105) instead.
+
+| Two rows from table 07 | Name | Temperature |
+| --- | --- | ---: |
+| DP07-100 | Černý lom | −22.36 °C |
+| DP07-105 | Upper Terminal | 42.84 °C |
+
+The decision tree returned **−22.36 °C** and cited **DP07-100**. That is the temperature in the cancelled row. No row in the complete table has the name “High Depot”, so the correct decision is **unknown** with no citations.
+
 To track changes in a reader, [compare the same requests in CI](study-checks.md). Even with fewer unsupported replies overall, the tree introduced an unsupported number on 77 prompts and affected 70 previously unaffected queries. Downloadable task packets contain no answer keys. The reviewer CSVs expose the intended selectors and must stay with the evaluator.
 
 ## Set up a comparison before the first reply

@@ -13,7 +13,7 @@ from veritas.protocol import Study, suites
 
 ROOT = Path(__file__).resolve().parents[1]
 # Keep stable links when testing the next development version.
-PUBLISHED = "1.0.0"
+PUBLISHED = "1.1.0"
 BASE = f"https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v{PUBLISHED}/"
 
 
@@ -79,7 +79,12 @@ class DownloadTests(unittest.TestCase):
             with self.subTest(guide=name):
                 guide = (ROOT / name).read_text(encoding="utf-8")
                 self.assertIn(f"**{__version__}**", guide)
-                line, = [row for row in guide.splitlines() if "/heads/downloads/" in row]
+                quick, line = [row for row in guide.splitlines() if "/heads/downloads/" in row]
+                self.assertEqual(quick.count("/heads/downloads/"), 1)
+                self.assertIn(f"]({BASE}Veritas-Languages-{PUBLISHED}.zip)", quick)
+                self.assertIn("](Veritas-Languages.html)", quick)
+                self.assertIn("**Veritas-Languages.html**", guide)
+                self.assertNotIn("<details>", guide[:guide.index(quick)].split("</details>")[-1])
                 self.assertIn(f"**{PUBLISHED}** ·", line)
                 self.assertEqual(line.count("/heads/downloads/"), 4)
                 self.assertIn("**index.html**", guide)

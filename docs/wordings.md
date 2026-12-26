@@ -1,6 +1,6 @@
 # Can one good answer hide a fragile reader?
 
-[Original study](study.md) · [Follow-up plan](wording-plan.md) · [Scores by wording](../examples/study/wording/BY_STYLE.md) · [Česky](../README.cs.md#co-změní-jiné-znění-otázky)
+[Original study](study.md) · [Follow-up plan](wording-plan.md) · [Scores by wording](../examples/study/wording/BY_STYLE.md) · [Česky](walkthrough.cs.md#co-změní-jiné-znění-otázky)
 
 Both classifiers passed **792 of 864** direct requests. We kept the table, language, requested ID and full name fixed and tested six wordings of each request. BernoulliNB passed all six wordings on **6 of 864** queries. The decision tree passed all six on **0 of 864**. Each reader got at least one wording right for every query.
 

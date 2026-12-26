@@ -6,21 +6,24 @@
 
 | What you want to do | Start here | Requirements |
 | --- | --- | --- |
-| Try three questions or your own CSV | Extract **Veritas-1.0.0.zip** and open **index.html** | A modern browser |
+| Practice or use a CSV in 14 languages | Extract **Veritas-Languages-1.1.0.zip** and open **Veritas-Languages.html** | A modern browser with JavaScript |
+| Browse the studies in English or Czech | Extract **Veritas-1.1.0.zip** and open **index.html** | A modern browser |
 | Compare two readers and review evidence | **Lab.py** at the top of the full ZIP | Python 3.10+ |
-| Carry a single dashboard | **Veritas-1.0.0.html** | A browser with JavaScript |
-| Install the command line tools | **veritas_table_bench-1.0.0-py3-none-any.whl** | Python 3.10+ and pip |
-| Work on the code | **developer/** or the v1.0.0 source checkout | Python 3.10+ and the relevant test dependencies |
+| Carry a single dashboard | **Veritas-1.1.0.html** | A browser with JavaScript |
+| Install the command line tools | **veritas_table_bench-1.1.0-py3-none-any.whl** | Python 3.10+ and pip |
+| Work on the code | **developer/** or the v1.1.0 source checkout | Python 3.10+ and the relevant test dependencies |
 
-The full ZIP includes both languages, the complete toolkit, all twelve replication packets, the originals and the answer keys. The single HTML includes the five original packets. The wheel provides `veritas-table-bench`, `veritas-review` and `veritas-overlap`. The **Lab.py** launcher and the collection guides travel with the ZIP. GitHub’s **Source code (zip)** is the source checkout. To practice there use `python -BS -m tools.lab practice --out runs/trial`.
+The small ZIP contains one offline HTML file. The same file appears at **languages/Veritas-Languages.html** in the full ZIP. It uses the first supported language in your browser settings, with English as the fallback. Change the language in the top menu. Where local storage is available, the browser remembers only the language code. Save your workspace before leaving the page. A saved workspace contains the table and your responses. Share only the requests with readers, after checking every table row for sensitive data.
+
+The full ZIP includes the multilingual app, the original Czech and English guides, the complete toolkit, all twelve replication packets, the originals and the answer keys. The classic HTML dashboard includes the five original packets. The wheel provides `veritas-table-bench`, `veritas-review`, `veritas-overlap` and `veritas-languages`. The **Lab.py** launcher and the collection guides travel with the ZIP. GitHub’s **Source code (zip)** is the source checkout. To practice there use `python -BS -m tools.lab practice --out runs/trial`.
 
 The home page, instructions and three questions have a script-free path. Use a browser with JavaScript and Web Crypto for the CSV builder and result recovery. If a mail viewer or mobile preview shows source text or an empty panel, save and extract the whole ZIP and open the HTML in a browser allowed to display local files. For long paths on Windows, extract to a short directory. Follow your organization’s security rules.
 
 ## Verify the download before running it
 
-Compare the SHA-256 of the entire ZIP with the value for that filename in a trusted release record. Use `Get-FileHash Veritas-1.0.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 Veritas-1.0.0.zip` on macOS or `sha256sum Veritas-1.0.0.zip` on Linux. A checksum delivered with a modified file can also be modified. Preserve a trusted copy of the expected value separately.
+Compare the SHA-256 of the entire ZIP with the value for that filename in a trusted release record. Use `Get-FileHash Veritas-1.1.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 Veritas-1.1.0.zip` on macOS or `sha256sum Veritas-1.1.0.zip` on Linux. A checksum delivered with a modified file can also be modified. Preserve a trusted copy of the expected value separately.
 
-After this check, extract into an empty folder. Run the first command there. For the second, replace `INTERNAL` with the recorded SHA-256 of **SHA256SUMS inside the ZIP** from an independent release record. It differs from the ZIP hash and the external list of three downloads.
+After this check, extract the full ZIP into an empty folder. Run the first command there. For the second, replace `INTERNAL` with the recorded SHA-256 of **SHA256SUMS inside the ZIP** from an independent release record. It differs from the ZIP hash and the external list of four downloads.
 
 ~~~sh
 python -IBS verify.py --strict --json
@@ -47,16 +50,16 @@ To regenerate the separate four-row exercise, use `python -BS -m experiments.val
 
 - Back up original inputs, first replies, plans, assignment digests and result digests. Keep versions in separate folders. Finish an in-progress collection with the runtime used to start it.
 - Dashboard JSON and the registered study format serve different purposes. A dashboard uses the distribution version. The registered study engine remains **0.3.0**. Changing its scoring rules would require a separate evaluation.
-- The dashboard accepts supported report versions from 0.2.0 through 1.0.0, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
+- The dashboard accepts supported report versions from 0.2.0 through 1.1.0, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
 - Verify a completed 0.9.0 Lab comparison with the saved project and result digests. Leave out `--return-sha256` on earlier records. For new planned runs, [record both operators’ digests](returns.md) before transfer.
 - To extend the project with another language, preserve the original prompts and paired IDs. Create a separate task, review each translation independently, check overlap and record the language conditions before measuring. Do not mix the resulting counts with CS/EN pairs.
 
 ## Test historical downloads
 
-From **developer/** or a trusted source checkout, point the commands below to a local copy of the **downloads** branch. The first command needs just **v0.9.0/** and its four files. The second checks every stable download from **v0.3.0/** through **v0.9.0/**. No files are fetched or executed from those folders.
+From **developer/** or a trusted source checkout, point the commands below to a local copy of the **downloads** branch. The first command needs just **v1.0.0/** and its four files. The second checks every stable download from **v0.3.0/** through **v1.0.0/**. No files are fetched or executed from those folders.
 
 ~~~sh
-python -BS -m tools.check_history ../downloads --version 0.9.0
+python -BS -m tools.check_history ../downloads --version 1.0.0
 python -BS -m tools.check_history ../downloads
 ~~~
 

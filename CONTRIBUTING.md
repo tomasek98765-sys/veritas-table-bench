@@ -5,6 +5,14 @@ relevant words in the question and identify the source rows that justify your
 answer. For a software bug, include the smallest command or sequence of clicks
 that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
+## Review a translation
+
+Choose a language at the top of the [README](README.md) or open [Veritas-Languages.html](Veritas-Languages.html) locally. The full ZIP includes **languages/REVIEW.html** with side-by-side examples. Try the three questions first. Check that the ID, name, unit, missing field and contradiction mean the same thing in the two languages. Pay special attention to Arabic and Urdu numbers, commands and table direction.
+
+For a correction, include the language and region, the file or screen, the original phrase, your proposed wording and how it changes the reader’s interpretation. Give a public example from the sample table. Omit private workspaces, responses, clipboard contents and personal data. Say which parts you reviewed. Structural checks alone cannot establish fluent wording or equivalence.
+
+The translated guides live in **docs/readme/**, with English and Czech at the root. Edit interface labels in **tools/world/interface/** and prompts in **veritas/world/languages/**. Rebuild the page with `python -BS -m tools.world.page`. Follow the [language checks](DEVELOPMENT.md) before proposing a change. Never replace archived prompts or use a changed translation to update a recorded result.
+
 ## First contribution
 
 Try [three questions](docs/demo/FirstSteps.html) or the [Czech version](docs/demo/FirstSteps.cs.html) in a browser. For an offline comparison run `python -BS -m tools.lab practice --out runs/first` from the source checkout. Start with an empty destination. Both rules pass all eight ordinary lookups. Find one of the twelve failures of the ID-only rule in **runs/first/result/index.html** and explain which selector fails.
@@ -98,13 +106,13 @@ For an optional layout and download test, install Playwright in a separate devel
 
 ## Build the download locally
 
-The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
+The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in all 14 guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
 In a clean Git checkout, place the [two 0.3.0 inputs](docs/collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**, then run **python -B -m tools.public_release --baseline ../frozen --out runs/dist**. Use an environment with pip, setuptools 77.0.3 or newer and wheel installed. The builder checks every non-hidden project file in the Python source distribution against the Git snapshot. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
 
 Use the [compatibility checks](docs/compatibility.md) before changing report readers, saved results or the registered study format. Run the offline tutorial and delivery tests in [Development checks](DEVELOPMENT.md). Keep a clean copy of each earlier release for replay.
 
-The builder regenerates the core dashboard and verifies the study collection from recorded outputs. It stages the full bilingual ZIP, a standalone dashboard, a Python wheel and SHA-256 checksums. The standalone dashboard carries the five original tasks. The ZIP carries all twelve. See the [rebuild guide](docs/research.md#build-from-source) for the version boundaries. To compare builds, use the same Python, compression and build tool versions.
+The builder regenerates the core dashboard and verifies the study collection from recorded outputs. It stages the full ZIP, the small one-page multilingual ZIP, a standalone dashboard, a Python wheel and SHA-256 checksums. The standalone dashboard carries the five original tasks. The ZIP carries all twelve. See the [rebuild guide](docs/research.md#build-from-source) for the version boundaries. To compare builds, use the same Python, compression and build tool versions.
 
 The builder runs **python -IBS tools/verify_release.py** before making the output directory available. To [verify the files again](docs/downloads.md) after copying them, run **python -IBS tools/verify_release.py runs/dist** from a trusted checkout. Record the manifest digest separately before distribution.
 

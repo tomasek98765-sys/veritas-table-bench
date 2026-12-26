@@ -12,7 +12,7 @@ from veritas.protocol import encoded
 
 class HistoryTests(unittest.TestCase):
     def test_selection_inventory_and_versions(self):
-        self.assertEqual(tuple(check_history.MANIFESTS), REPORT_VERSIONS[-8:-1])
+        self.assertEqual(tuple(check_history.MANIFESTS), REPORT_VERSIONS[REPORT_VERSIONS.index("0.3.0"):-1])
         for bad in ([], ["../../tertiary"], ["0.9.0", "0.9.0"]):
             with self.assertRaisesRegex(ValueError, "select"):
                 check_history.check(Path("."), bad)

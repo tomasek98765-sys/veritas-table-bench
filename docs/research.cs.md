@@ -1,4 +1,4 @@
-# Veritas Table Bench 1.0.0 · Studie bez připojení
+# Veritas Table Bench 1.1.0 · Studie bez připojení
 
 [English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md)
 
@@ -12,10 +12,11 @@ Stáhni [Districts-576.html](demo/Districts-576.html) a otevři soubor v prohlí
 
 ## Jediný soubor ke stažení
 
-Stáhni [**Veritas-1.0.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Stáhni [**Veritas-1.1.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Co chceš udělat | Co otevřít ve výzkumném ZIPu |
 | --- | --- |
+| Cvičení nebo vlastní CSV ve 14 jazycích | **languages/Veritas-Languages.html** · Otázky a výsledky původních studií zůstávají v jazycích měření. |
 | Tři cvičné otázky | **explore/FirstSteps.cs.html** |
 | [Porovnat dvě pravidla nebo systémy](lab.cs.md) | **Lab.py** · **guides/lab.cs.html** |
 | [Ověřit předání](returns.cs.md) | **share/Veritas-Return.pyz** · **guides/returns.cs.html** |
@@ -37,7 +38,7 @@ Stáhni [**Veritas-1.0.0.zip**](https://raw.githubusercontent.com/tomasek98765-s
 | Připravit nový test | **guides/fresh-study.cs.html** |
 | Porovnat pořadí slov nebo vynechat jednu obec | **explore/Filters.cs.html** · **guides/filters.cs.html** |
 | Načíst uložené odpovědi bez odesílání požadavků | **guides/batch-responses.cs.html** |
-| Nainstalovat 1.0.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.0.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
+| Nainstalovat 1.1.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.1.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
 
 U souboru **Names-240.zip** uchovej [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt). U souborů **Beroun-576.zip** a **Placement-768.zip** uchovej [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt). Obě studie pracují se stejnými 12 obcemi. U souborů **Filters-756.zip** a **Order-1512.zip** ponech [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt). Obě studie pracují se stejnými 55 řádky. U balíčku **Districts-576.zip** ponech **CREDIT.txt**. [Popis dat](../experiments/districts/CREDIT.txt) uvádí obě vydání statistik ČSÚ, výběr 100 hodnot a provedené úpravy. Pilot Territories má [vlastní popis zdroje](../examples/study/territories/README.md). Modelu nepředávej celý balíček, zdrojový kód, výsledné zprávy ani řešení.
 
@@ -60,13 +61,13 @@ Při úspěšné kontrole zůstanou zachované chyby modelů včetně selhání 
 
 ## Jak sestavit balíček ze zdrojů
 
-Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Aplikace i panel jsou ve verzi 1.0.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
+Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Aplikace i panel jsou ve verzi 1.1.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release
 ~~~
 
-Ve výstupu najdeš ZIP, samostatný panel HTML, wheel a **SHA256SUMS**. Nástroj ZIP znovu otevře, porovná obsah každého souboru se zdrojem a ověří čerstvě rozbalenou kopii. **BUILD.txt** uvádí revizi zdrojů. **STUDIES.txt** uvádí původní soubory a kontrolní součty plánů. Při různých verzích kompresní knihovny se mohou ZIPy lišit. Porovnej také jednotlivé soubory a použité prostředí.
+Ve výstupu najdeš celý ZIP, malý vícejazyčný ZIP, samostatný panel HTML, wheel a **SHA256SUMS**. Nástroj ZIP znovu otevře, porovná obsah každého souboru se zdrojem a ověří čerstvě rozbalenou kopii. **BUILD.txt** uvádí revizi zdrojů. **STUDIES.txt** uvádí původní soubory a kontrolní součty plánů. Při různých verzích kompresní knihovny se mohou ZIPy lišit. Porovnej také jednotlivé soubory a použité prostředí.
 
 Pro obnovu samostatných ukázek a porovnání s **docs/demo/** spusť ze zdrojové složky následující příkazy. Další testy najdeš ve [vývojářském návodu](../DEVELOPMENT.md).
 

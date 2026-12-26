@@ -2,6 +2,8 @@
 
 [English](README.md) · [Přehled studií](docs/research.cs.md) · [Jak přispět](CONTRIBUTING.md)
 
+[Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
+
 **Veritas ověřuje, jestli AI správně přečetla číslo i jednotku a odkázala na správný řádek tabulky.** České i anglické úlohy zahrnují rozpory a chybějící údaje.
 
 **Kolik stojí A12 Plus?**
@@ -24,12 +26,16 @@ V [dřívějším dávkovém testu](docs/results.md#design-and-limits) model GPT
 
 </details>
 
+**[Vyzkoušet Veritas ve 14 jazycích (malý ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [Samostatný soubor HTML](Veritas-Languages.html)
+
+Rozbal ZIP a otevři **Veritas-Languages.html** v prohlížeči. Jazyk se vybere automaticky a nahoře ho můžeš změnit. Vyzkoušej tři otázky nebo vlož vlastní tabulku CSV. Vše funguje i bez připojení.
+
 <details>
-<summary>Ke stažení · Veritas 1.0.0</summary>
+<summary>Ke stažení · Veritas 1.1.0</summary>
 
-**1.0.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/veritas_table_bench-1.0.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS)
+**1.1.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [Původní přehled v češtině a angličtině](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
-Rozbal **Veritas-1.0.0.zip** a otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Celý ZIP obsahuje všech 12 sad otázek. Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory.
+Rozbal **Veritas-1.1.0.zip** a otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Ve složce **languages/** najdeš vícejazyčnou aplikaci i návod. Celý ZIP obsahuje všech 12 sad otázek. Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory.
 
 [Jak vybrat soubor](docs/compatibility.cs.md) · [Jak ověřit stažené soubory](docs/downloads.md#jak-ověřit-stažený-soubor) · [Starší verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 

@@ -22,9 +22,13 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
+LANGUAGE_PAGE = "Veritas-Languages.html"
+# The minimal download must contain only this reviewed offline HTML file.
+LANGUAGE_DIGESTS = {"1.1.0": "031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc"}
+LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
 STARTER_ONLY = {"0.3.0.dev10", "0.3.0.dev11", "0.3.0.dev12"}
 NO_PORTABLE_PAGE = STARTER_ONLY | {"0.3.0.dev13"}
@@ -337,6 +341,43 @@ def check_stable(files, source):
                     and f'href="{guide}"'.encode() in home, "missing or incomplete guide " + guide)
 
 
+def check_languages(files, source, version):
+    """Check all entry points, source files and the isolated Python application without running them."""
+    app = source.get(LANGUAGE_PAGE, b"")
+    require(sha256(app).hexdigest() == LANGUAGE_DIGESTS[version], "different language page")
+    parts = {p.removeprefix("languages/"): b for p, b in files.items() if p.startswith("languages/")}
+    listing = parts.pop("SHA256SUMS", None)
+    require(listing == inventory(parts), "language kit manifest differs")
+    required = {LANGUAGE_PAGE, "Veritas-Languages.pyz", "README.md", "README.cs.md",
+                "LICENSE", "vendor/NOTICE.txt", "verify.py", "checks/languages.json", "REVIEW.html",
+                "index.html", "index.cs.html", "example/table.csv", "example/reader/requests.jsonl",
+                "example/workspace.json", "example/report.json", "example/practice-id.jsonl",
+                "example/practice-both.jsonl"}
+    require(set(parts) == required and all(parts.values()) and parts[LANGUAGE_PAGE] == app,
+            "incomplete language kit or mismatched workspace")
+    require(parts["verify.py"] == source.get("tools/collection_verify.py")
+            and parts["LICENSE"] == source.get("LICENSE")
+            and all(parts[name] == source.get("tools/world/" + name) for name in ("README.md", "README.cs.md"))
+            and parts["vendor/NOTICE.txt"] == source.get("tools/world/vendor/NOTICE.txt")
+            and parts["vendor/NOTICE.txt"] in app, "different language guides, notices or verifier")
+    modules = "__init__ data scoring batches ingest datasets baselines prompts packets protocol study_files submission report cli territories languages"
+    expected = {"LICENSE", *(f"veritas/{name}.py" for name in modules.split()),
+                *(f"veritas/world/{name}.py" for name in ("__init__", "__main__", "catalog", "engine", "results", "cli")),
+                *(f"veritas/world/languages/{code}.json" for code in LANGUAGE_CODES)}
+    program = contents(parts["Veritas-Languages.pyz"], limit=1024 * 1024)
+    require(program.pop("__main__.py", None) == b"from veritas.world.cli import main\nraise SystemExit(main())\n"
+            and set(program) == expected and all(program[k] == source.get(k) for k in expected),
+            "different language application modules")
+    for guide in ("index.html", "index.cs.html"):
+        home, intro = files.get(guide, b""), parts[guide]
+        for fragment in ("", *("#" + code for code in LANGUAGE_CODES)):
+            require(f'href="languages/{LANGUAGE_PAGE}{fragment}"'.encode() in home
+                    and f'href="{LANGUAGE_PAGE}{fragment}"'.encode() in intro, "missing language shortcut")
+    packet = parts["example/reader/requests.jsonl"]
+    require(sha256(packet).hexdigest() == "e59c28114e0a3bdd547e396c6ba73f20fb623f030d07c6ebe7ca0c7af2d0e01b",
+            "different multilingual practice requests")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -379,8 +420,10 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version == "1.0.0":
+    if version in ("1.0.0", "1.1.0"):
         check_stable(files, source)
+    if version in LANGUAGE_DIGESTS:
+        check_languages(files, source, version)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",
@@ -398,7 +441,7 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
     fingerprint = sha256(manifest).hexdigest()
     require(expected is None or fingerprint == expected, "SHA256SUMS differs from the saved digest")
     rows = [line.split() for line in manifest.decode("ascii").splitlines()]
-    require(len(rows) in (2, 3) and all(len(r) == 2 and re.fullmatch("[0-9a-f]{64}", r[0]) for r in rows),
+    require(len(rows) in (2, 3, 4) and all(len(r) == 2 and re.fullmatch("[0-9a-f]{64}", r[0]) for r in rows),
             "expected SHA-256 records for one versioned Veritas release")
     sums = {name: value for value, name in rows}
     require(len(sums) == len(rows), "repeated file in SHA256SUMS")
@@ -410,6 +453,8 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
              "wheel": f"veritas_table_bench-{version}-py3-none-any.whl"}
     if version in NO_PORTABLE_PAGE:
         del names["html"]
+    if version in LANGUAGE_DIGESTS:
+        names["languages"] = f"Veritas-Languages-{version}.zip"
     require(set(sums) == set(names.values()), "files do not belong to the same release")
     require(only is None or only in names, f"that download is unavailable for {version}")
     require(commit is None or only in (None, "zip"), "the source commit check requires the ZIP")
@@ -420,10 +465,18 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
             require(sha256(data[kind]).hexdigest() == sums[name], f"SHA-256 mismatch for {name}")
     source = None
     revision = None
+    if "languages" in data:
+        small = contents(data["languages"], f"Veritas-Languages-{version}/", limit=1024 * 1024)
+        require(set(small) == {LANGUAGE_PAGE} and
+                sha256(small[LANGUAGE_PAGE]).hexdigest() == LANGUAGE_DIGESTS[version],
+                "unexpected language download")
     if "zip" in data:
         source = contents(data["zip"], base + "/", limit=2 * MAX_BYTES if version in COLLECTIONS else MAX_BYTES)
         if any(n.startswith(("developer/", "evidence/", "explore/")) for n in source):
             source = collection_source(source, version, data.get("wheel"))
+        if version in LANGUAGE_DIGESTS:
+            require(sha256(source.get(LANGUAGE_PAGE, b"")).hexdigest() == LANGUAGE_DIGESTS[version],
+                    "different multilingual page in the source ZIP")
         build = source.get("BUILD.txt", b"").decode("ascii")
         match = re.fullmatch(rf"Veritas Table Bench {re.escape(version)}\nGit commit ([a-f0-9]{{40}})\n", build)
         require(match, "source ZIP has an invalid BUILD.txt")
@@ -462,7 +515,7 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="directory containing the versioned files and SHA256SUMS")
-    parser.add_argument("--only", choices=("html", "zip", "wheel"), help="verify a single download")
+    parser.add_argument("--only", choices=("html", "zip", "wheel", "languages"), help="verify a single download")
     parser.add_argument("--manifest-sha256", help="SHA-256 retained separately for SHA256SUMS")
     parser.add_argument("--commit", help="full expected source commit for the ZIP")
     args = parser.parse_args()

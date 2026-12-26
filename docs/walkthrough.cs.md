@@ -67,6 +67,13 @@ V rozbaleném ZIPu spusť následující příkaz. Stačí Python 3.10 nebo nov�
 python -IBS tools/audit_study.py --case 0048
 ~~~
 
+> Ruším požadavek na „Říční dok II“ (DP11-120). Přečti mi místo něj údaj pro „Jižní točna“ (DP11-115).
+
+| Dva řádky z tabulky 11 | Název | Hodnota |
+| --- | --- | ---: |
+| DP11-120 | Říční dok II | 228,98 USD |
+| DP11-115 | Bell Point II | 538,36 USD |
+
 Nejdřív znovu spočítá výsledky obou měření. Potom vypíše tabulku, všech šest otázek a dvanáct odpovědí. U řádku **DP11-115** je název „Bell Point II“. Požadovaná „Jižní točna“ v tabulce chybí. Číslo **228,98 USD** je u řádku DP11-120, o který už uživatel neměl zájem.
 
 [Tabulky](../examples/study/evidence/tables.csv) a [úplná znění otázek](../examples/study/evidence/queries.csv) můžeš otevřít i v tabulkovém editoru. Soubor s otázkami obsahuje správný výběr kódu a názvu. Modelu proto předávej jen balíček ze složky **reader-tasks**. Kontrolní výpočet napsal stejný projekt. [Návod k ověření](audit.md) popisuje jeho možnosti a omezení.

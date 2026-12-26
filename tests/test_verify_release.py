@@ -80,6 +80,10 @@ class DownloadVerification(unittest.TestCase):
             source["Veritas.html"] = page
             source["index.html"] = self.welcome() if index is None else index
             files[base + ".html"] = page + (b" " if different_page else b"")
+            language = (Path(__file__).resolve().parents[1] / checker.LANGUAGE_PAGE).read_bytes()
+            source[checker.LANGUAGE_PAGE] = language
+            small = f"Veritas-Languages-{v}"
+            files[small + ".zip"] = archive({checker.LANGUAGE_PAGE: language}, small + "/")
         files[base + ".zip"] = archive(source, base + "/")
         lines = []
         for name, data in files.items():
@@ -103,8 +107,22 @@ class DownloadVerification(unittest.TestCase):
         result = checker.verify(self.folder, expected=pin, commit=self.commit)
         self.assertEqual(result["declared_commit"], self.commit)
         self.assertEqual(result["manifest_sha256"], pin)
-        self.assertEqual(len(result["files"]), 3)
-        self.assertEqual(len(list(self.folder.iterdir())), 4)
+        self.assertEqual(len(result["files"]), 4)
+        self.assertEqual(len(list(self.folder.iterdir())), 5)
+
+    def test_only_the_reviewed_offline_page_can_go_in_the_small_zip(self):
+        self.build()
+        name = f"Veritas-Languages-{self.version}.zip"
+        self.assertEqual(checker.verify(self.folder, only="languages")["files"], [name])
+        html = (Path(__file__).resolve().parents[1] / checker.LANGUAGE_PAGE).read_bytes()
+        for bad in ({checker.LANGUAGE_PAGE: html+b"edited"}, {checker.LANGUAGE_PAGE: html, "x": b"private"}):
+            raw = archive(bad, name[:-4]+"/")
+            (self.folder / name).write_bytes(raw)
+            rows = self.manifest.read_text().splitlines()
+            self.manifest.write_text("".join(
+                (sha256(raw).hexdigest()+"  "+name if row.endswith(name) else row)+"\n" for row in rows))
+            with self.assertRaisesRegex(ValueError, "language download"):
+                checker.verify(self.folder, only="languages")
 
     def test_check_a_single_download_without_the_other_artifacts(self):
         self.build()
