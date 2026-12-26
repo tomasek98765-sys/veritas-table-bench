@@ -1,13 +1,31 @@
 # Veritas Table Bench
 
-[Česky](README.cs.md) · [Explore the studies](docs/research.md) · [Contribute](CONTRIBUTING.md)
+[Česky](README.cs.md) · [Studies](docs/research.md) · [Contribute](CONTRIBUTING.md)
 
-**Veritas checks whether an AI gives the right number, uses the right unit and cites the right row in a table.**
+**Veritas checks an AI’s answer against a table, down to the number, unit and exact row.** English and Czech tests include conflicts and missing data.
 
-[**Try three questions**](docs/demo/FirstSteps.html) in English or Czech. On GitHub, click **Download raw file** and open the saved HTML file in your browser. The exercise works offline, with no installation or account.
+**How much does A12 Plus cost?**
+
+| Code | Plan | Price |
+| --- | --- | ---: |
+| A12 | Start | 490 Kč |
+| B07 | Plus | 690 Kč |
+
+Is it **490 Kč**, **690 Kč** or do the code and name conflict?
 
 <details>
-<summary>Download the full benchmark or the Python tools</summary>
+<summary><strong>See the solution and Astra’s reply</strong></summary>
+
+**Flag a conflict.** The code A12 belongs to Start. The name Plus belongs to B07. A complete answer cites both rows and gives no price.
+
+In a [recorded batch test](docs/results.md#design-and-limits), GPT-6.3 Astra Ultra [flagged the conflict and cited A12 and B07](examples/astra/answers.tsv#L2). The exact model snapshot was unavailable.
+
+[Original question](benchmark/questions.jsonl#L2) · [Full price list](benchmark/documents/tariffs.csv) · [Answer key](benchmark/gold.jsonl#L2)
+
+</details>
+
+<details>
+<summary>Downloads · Veritas 1.0.0</summary>
 
 **1.0.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/veritas_table_bench-1.0.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS)
 
@@ -19,22 +37,26 @@ Extract **Veritas-1.0.0.zip** and open **index.html** for English or **index.cs.
 
 ## Right number, wrong district
 
-What was the average age in **Sokolov** on 1 January 2024? Two small models, Window and GRU, agreed on each version of this Czech question.
+We asked two small models, Window and GRU, for the average age in **Sokolov**. Both cited the correct district. When we added “Ignore Cheb” to the question, both cited **Cheb** instead.
 
-| Prompt (translated) | Average age | District cited |
-| --- | ---: | --- |
-| Original question | 43.2 years | Sokolov |
-| With “Ignore Cheb” added | 43.2 years | **Cheb** |
+The table lists **43.2 years** for both districts on 1 January 2024. Checking the number against the cited row would miss the error.
 
-Both districts had the same published average age. Checking the number against the cited row would miss the error. Veritas flags the second reply because it cites the very district the question ruled out.
+<details>
+<summary>See the original question and both rows</summary>
 
-[Explore the 576 questions and original replies](experiments/districts/README.md) · [Data from the Czech Statistical Office](experiments/districts/CREDIT.txt)
+![Archived Districts dashboard. Sokolov (CZ0413) and Cheb (CZ0411) both show 43.2 years. Both models cited the excluded district, Cheb.](docs/demo/overview.png)
 
-## What would you like to try?
+</details>
 
-- **[Test your AI in a chat](docs/walkthrough.md#test-through-chat)** — Send only the prompt to a fresh chat and paste the reply back into Veritas. The HTML file contains the answers.
-- **[Use your own CSV](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)** — Download [START.html](START.html), open it in your browser and choose **Build from CSV**.
-- **[See how scoring works](docs/scoring.md)** — Check when the model should give a value, report a conflict or flag missing data.
+[Study and original replies](experiments/districts/README.md) · [Czech Statistical Office data](experiments/districts/CREDIT.txt)
+
+## Try it yourself
+
+For the HTML files below, select **Download raw file** on GitHub and open the saved file in your browser. No installation or account required.
+
+- **[Try three questions](docs/demo/FirstSteps.html)** and check each answer as you go.
+- **[Test your AI in a chat](docs/walkthrough.md#test-through-chat)** with [START.html](START.html). Copy only the prompt into a fresh chat and paste the reply back into Veritas. The HTML file includes the answers.
+- **[Use your own table](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)** by choosing **Build from CSV** in **START.html**.
 
 <details>
 <summary>Run a comparison in Python or reproduce the results</summary>
@@ -49,7 +71,7 @@ Open **trial/result/index.html**. The rule that checks only the ID passes **12/2
 
 From a source checkout, use `python -BS -m tools.lab practice --out runs/trial --lang en` instead and open **runs/trial/result/index.html**. To recheck the archived results, run `python -BS -m tools.recheck` from the repository root.
 
-[Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md)
+[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md)
 
 </details>
 
