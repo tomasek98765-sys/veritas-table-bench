@@ -1,12 +1,14 @@
 # Veritas Table Bench
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · **العربية** · [اردو](ur.md)
-
 <div dir="rtl" lang="ar">
 
-[الدراسات بالإنجليزية](../../docs/research.md) · [كيفية المساهمة بالإنجليزية](../../CONTRIBUTING.md)
+يقارن Veritas إجابة الذكاء الاصطناعي بالجدول ليتحقق من صحة الرقم والوحدة والصف الذي استشهدت به الإجابة.
 
-**يقارن Veritas إجابة الذكاء الاصطناعي بالجدول ليتحقق من صحة الرقم والوحدة والصف الذي استشهدت به الإجابة.** تشمل الاختبارات بالإنجليزية والتشيكية حالات تتعارض فيها الشروط أو تنقص فيها البيانات.
+**[جرّب Veritas عبر الإنترنت](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ar)** · أجب عن ثلاثة أسئلة أو الصق بياناتك بصيغة CSV دون تنزيل أي ملف.
+
+تتوفر التمارين بـ 14 لغة، أما الاختبارات الأصلية فبالإنجليزية والتشيكية.
+
+**العربية** · [اردو](ur.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
 
 **كم يبلغ سعر باقة A12 Plus؟**
 
@@ -28,18 +30,17 @@
 
 </details>
 
-**[جرّب Veritas بإحدى اللغات الـ 14 (ملف ZIP صغير)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [ملف HTML مستقل](../../Veritas-Languages.html)
-
-فكّ ضغط الملف وافتح **Veritas-Languages.html** في المتصفح. يختار التطبيق اللغة حسب تفضيلات المتصفح ويمكنك تغييرها من القائمة العلوية. جرّب الأسئلة الثلاثة أو الصق جدولك بصيغة CSV. يعمل التطبيق دون اتصال بالإنترنت.
-
 <details>
-<summary>التنزيلات · Veritas 1.1.0</summary>
+<summary>التنزيلات</summary>
 
-**1.1.0** · **[تنزيل ملف ZIP الكامل](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [لوحة النتائج الأصلية بصيغة HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | افتح بعد فك الضغط |
+| --- | --- |
+| [التطبيق دون اتصال (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-فكّ ضغط **Veritas-1.1.0.zip** وافتح **index.html** للإنجليزية أو **index.cs.html** للتشيكية. ستجد التطبيق متعدد اللغات في مجلد **languages/**. يضم الملف الكامل مجموعات الأسئلة الاثنتي عشرة. يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**.
+يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**.
 
-[اختيار الملف بالإنجليزية](../../docs/compatibility.md) · [التحقق من الملفات بالإنجليزية](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -58,11 +59,10 @@
 
 [الدراسة والإجابات الأصلية](../../experiments/districts/README.md) · [بيانات مكتب الإحصاء التشيكي](../../experiments/districts/CREDIT.txt)
 
-## جرّب بنفسك
+## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
 
 لتنزيل ملفات HTML من GitHub اختر **Download raw file** ثم افتح الملف المحفوظ في متصفحك. لا تحتاج إلى تثبيت برنامج أو إنشاء حساب. الأمثلة الأصلية التالية متاحة بالإنجليزية والتشيكية.
 
-- [أجب عن ثلاثة أسئلة](../../docs/demo/FirstSteps.html) وتحقق من كل إجابة فورًا.
 - [اختبر الذكاء الاصطناعي في محادثة](../../docs/walkthrough.md#test-through-chat) باستخدام [START.html](../../START.html). انسخ نص الطلب وحده إلى محادثة جديدة ثم الصق الرد في Veritas. يتضمن ملف HTML الإجابات الصحيحة أيضًا.
 - [استخدم جدولك الخاص](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) باختيار **Build from CSV** في **START.html**.
 
@@ -83,9 +83,11 @@ python -IBS Lab.py practice --out trial --lang en
 
 للعمل من الشيفرة المصدرية شغّل `python -BS -m tools.lab practice --out runs/trial --lang en` وافتح **runs/trial/result/index.html**. لإعادة التحقق من النتائج المحفوظة شغّل `python -BS -m tools.recheck` من المجلد الرئيسي للمستودع.
 
-[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md)
+[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[الدراسات بالإنجليزية](../../docs/research.md) · [كيفية المساهمة بالإنجليزية](../../CONTRIBUTING.md)
 
 [التطوير](../../DEVELOPMENT.md) · [سجل التغييرات](../../CHANGELOG.md) · [الأمان](../../SECURITY.md) · [رخصة MIT](../../LICENSE) · [مصادر البيانات](../../NOTICE.md)
 

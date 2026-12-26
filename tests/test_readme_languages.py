@@ -18,6 +18,7 @@ GUIDES = {code: ROOT / ("README.md" if code == "en" else "README.cs.md" if code 
                        else f"docs/readme/{code}.md") for code in CATALOG}
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 REPO = "tomasek98765-sys/veritas-table-bench"
+DEMO = "https://veritas-table-bench.sweet-park-2387.chatgpt.site/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{__version__}/"
 
 
@@ -32,14 +33,15 @@ class Readmes(unittest.TestCase):
                          {GUIDES["cs"], GUIDES["en"]})
         for code, path in GUIDES.items():
             text = read(path)
-            start = text.index("**", text.index("\n\n", text.index("CONTRIBUTING.md")))
+            start = text.index("A12 Plus")
             selected = []
             visited = set()
             for match in LINK.finditer(text):
                 name, href = match.groups()
                 url = urlsplit(href)
                 if url.scheme:
-                    self.assertTrue(href.startswith(RAW) or href == f"https://github.com/{REPO}/releases/tag/v0.3.0")
+                    self.assertTrue(href == f"{DEMO}#{code}" or href.startswith(RAW) or
+                                    href == f"https://github.com/{REPO}/releases/tag/v0.3.0", (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (code, href))
@@ -84,6 +86,17 @@ class Readmes(unittest.TestCase):
                     paragraphs += 1
             self.assertGreaterEqual(paragraphs, 21, code)
 
+    def test_first_link_opens_the_demo_in_the_readers_language(self):
+        for code, path in GUIDES.items():
+            text = read(path)
+            links = [href for _, href in LINK.findall(text)]
+            expected = f"{DEMO}#{code}"
+            self.assertEqual(links[0], expected, code)
+            self.assertEqual(links.count(expected), 1, code)
+            intro = text.split("A12 Plus", 1)[0].split("<details>", 1)[0]
+            self.assertIn(f"]({expected})", intro, code)
+            self.assertIn("১৪" if code == "bn" else "14", intro, code)
+
     def test_readers_can_download_without_opening_the_solution(self):
         for code, path in GUIDES.items():
             text = read(path)
@@ -95,9 +108,16 @@ class Readmes(unittest.TestCase):
             links = {href for name, href in LINK.findall(text) if href.startswith(RAW)}
             app = f"Veritas-Languages-{__version__}.zip"
             self.assertEqual(links, {RAW + name for name in (
-                app, f"Veritas-{__version__}.zip", f"Veritas-{__version__}.html",
+                app, f"Veritas-{__version__}.zip",
                 f"veritas_table_bench-{__version__}-py3-none-any.whl", "SHA256SUMS")}, code)
-            self.assertIn(RAW + app, text.split("</details>")[1].split("<details>")[0])
+            sections = text.split("<details>")
+            downloads = sections[2].split("</details>", 1)[0]
+            python = sections[4].split("</details>", 1)[0]
+            self.assertEqual([url for _, url in LINK.findall(downloads) if url.startswith(RAW)],
+                             [RAW + app, RAW + f"Veritas-{__version__}.zip"], code)
+            self.assertIn("docs/downloads.md", downloads, code)
+            self.assertEqual(text.count(RAW), 4, code)
+            self.assertEqual(python.count(RAW), 2, code)
             self.assertIn("**Veritas-Languages.html**", text)
             self.assertIn("**Source code (zip)**", text)
             self.assertIn("python -IBS Lab.py practice --out trial --lang " + ("cs" if code == "cs" else "en"), text)

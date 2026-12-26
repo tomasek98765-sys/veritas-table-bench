@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
+Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠として示した行が正しいかを確認します。
+
+**[Veritas をブラウザーで試す](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ja)** · ダウンロード不要で、3 問の練習や自分の CSV を使ったテストができます。
+
+練習は 14 言語に対応しています。元のテストは英語とチェコ語です。
+
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · **日本語** · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
-
-[研究一覧（英語）](../../docs/research.md) · [開発に参加する（英語）](../../CONTRIBUTING.md)
-
-**Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠として示した行が正しいかを確認します。** 英語とチェコ語の問題には、条件が矛盾するものや、情報が不足しているものもあります。
 
 **A12 Plus の料金はいくらですか？**
 
@@ -26,18 +28,17 @@
 
 </details>
 
-**[14 言語対応の Veritas を試す（軽量 ZIP）](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [HTML ファイル単体](../../Veritas-Languages.html)
-
-ZIP を展開して **Veritas-Languages.html** をブラウザーで開きます。ブラウザーの設定に応じて表示言語が選ばれます。画面上部のメニューで変更できます。練習問題を 3 問解くことも、自分の CSV を貼り付けることもできます。インターネット接続は不要です。
-
 <details>
-<summary>ダウンロード · Veritas 1.1.0</summary>
+<summary>ダウンロード</summary>
 
-**1.1.0** · **[完全版 ZIP をダウンロード](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [従来のダッシュボード（HTML）](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | 展開後に開くファイル |
+| --- | --- |
+| [オフライン版 (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-**Veritas-1.1.0.zip** を展開します。英語版は **index.html**、チェコ語版は **index.cs.html** を開きます。多言語版のアプリは **languages/** フォルダーにあります。完全版には全 12 組の問題セットが含まれます。GitHub の **Source code (zip)** にはソースコードが入っています。
+GitHub の **Source code (zip)** にはソースコードが入っています。
 
-[ファイルの選び方（英語）](../../docs/compatibility.md) · [ダウンロードの検証（英語）](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[その他のファイルとチェックサム（英語）](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -56,11 +57,10 @@ ZIP を展開して **Veritas-Languages.html** をブラウザーで開きます
 
 [研究と元の回答](../../experiments/districts/README.md) · [チェコ統計局のデータ](../../experiments/districts/CREDIT.txt)
 
-## 自分で試す
+## 自分の AI をテストする
 
 GitHub で HTML ファイルを開き、**Download raw file** を選びます。保存したファイルをブラウザーで開いてください。インストールもアカウントも不要です。以下の従来の例は英語とチェコ語で利用できます。
 
-- [練習問題 3 問](../../docs/demo/FirstSteps.html)に挑戦し、1 問ずつ答え合わせができます。
 - [チャットで AI をテストする](../../docs/walkthrough.md#test-through-chat)には [START.html](../../START.html) を使います。新しいチャットにプロンプトだけをコピーし、回答を Veritas に貼り付けます。HTML ファイルには正解も含まれています。
 - [自分の表を使う](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)には、**START.html** で **Build from CSV** を選択します。
 
@@ -77,8 +77,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 ソースコードから実行する場合は `python -BS -m tools.lab practice --out runs/trial --lang en` を実行し、**runs/trial/result/index.html** を開きます。保存済みの結果を再検証するにはリポジトリのルートで `python -BS -m tools.recheck` を実行します。
 
-[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md)
+[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[研究一覧（英語）](../../docs/research.md) · [開発に参加する（英語）](../../CONTRIBUTING.md)
 
 [開発](../../DEVELOPMENT.md) · [変更履歴](../../CHANGELOG.md) · [セキュリティ](../../SECURITY.md) · [MIT ライセンス](../../LICENSE) · [データの出典](../../NOTICE.md)

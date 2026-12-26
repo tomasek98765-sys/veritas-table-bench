@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
+Veritas сверяет ответ ИИ с таблицей. Он проверяет число, единицу измерения и конкретную строку, на которую ссылается модель.
+
+**[Попробовать Veritas онлайн](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ru)** · Ответьте на три вопроса или вставьте свой CSV. Скачивать ничего не нужно.
+
+Упражнения доступны на 14 языках. Исходные тесты составлены на английском и чешском.
+
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · **Русский** · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
-
-[Исследования (англ.)](../../docs/research.md) · [Как участвовать (англ.)](../../CONTRIBUTING.md)
-
-**Veritas сверяет ответ ИИ с таблицей. Он проверяет число, единицу измерения и конкретную строку, на которую ссылается модель.** В тестах на чешском и английском языках встречаются противоречия и пропущенные данные.
 
 **Сколько стоит A12 Plus?**
 
@@ -26,18 +28,17 @@
 
 </details>
 
-**[Попробовать Veritas на 14 языках (небольшой ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [Отдельный HTML-файл](../../Veritas-Languages.html)
-
-Распакуйте ZIP и откройте **Veritas-Languages.html** в браузере. Приложение выберет язык по настройкам браузера. Изменить его можно в верхнем меню. Попробуйте ответить на три вопроса или вставьте свою CSV-таблицу. Подключение к интернету не требуется.
-
 <details>
-<summary>Скачать · Veritas 1.1.0</summary>
+<summary>Скачать</summary>
 
-**1.1.0** · **[Полный ZIP-архив](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [Классическая панель в HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | Откройте после распаковки |
+| --- | --- |
+| [Приложение для работы офлайн (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-Распакуйте **Veritas-1.1.0.zip**. Откройте **index.html** для английской версии или **index.cs.html** для чешской. Многоязычное приложение находится в папке **languages/**. В полный архив входят все 12 наборов вопросов. Архив **Source code (zip)** на GitHub содержит исходный код.
+Архив **Source code (zip)** на GitHub содержит исходный код.
 
-[Как выбрать файл (англ.)](../../docs/compatibility.md) · [Как проверить файлы (англ.)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[Другие файлы и контрольные суммы (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -56,11 +57,10 @@
 
 [Исследование и исходные ответы](../../experiments/districts/README.md) · [Данные Чешского статистического управления](../../experiments/districts/CREDIT.txt)
 
-## Попробуйте сами
+## Проверьте свою ИИ-модель
 
 Для HTML-файлов на GitHub выберите **Download raw file** и откройте сохранённый файл в браузере. Устанавливать приложения и создавать учётную запись не нужно. Исходные примеры ниже доступны на английском и чешском языках.
 
-- [Ответьте на три вопроса](../../docs/demo/FirstSteps.html) и сразу проверьте каждый ответ.
 - [Протестируйте ИИ в чате](../../docs/walkthrough.md#test-through-chat) с помощью [START.html](../../START.html). Скопируйте в новый чат только задание и вставьте ответ в Veritas. В HTML-файле есть и правильные ответы.
 - [Используйте свою таблицу](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser), выбрав **Build from CSV** в **START.html**.
 
@@ -77,8 +77,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 При работе с исходным кодом выполните `python -BS -m tools.lab practice --out runs/trial --lang en` и откройте **runs/trial/result/index.html**. Чтобы перепроверить сохранённые результаты, выполните `python -BS -m tools.recheck` из корня репозитория.
 
-[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md)
+[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[Исследования (англ.)](../../docs/research.md) · [Как участвовать (англ.)](../../CONTRIBUTING.md)
 
 [Разработка](../../DEVELOPMENT.md) · [Изменения](../../CHANGELOG.md) · [Безопасность](../../SECURITY.md) · [Лицензия MIT](../../LICENSE) · [Источники данных](../../NOTICE.md)

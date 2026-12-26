@@ -1,12 +1,14 @@
 # Veritas Table Bench
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · **اردو**
-
 <div dir="rtl" lang="ur">
 
-[مطالعات (انگریزی)](../../docs/research.md) · [تعاون کا طریقہ (انگریزی)](../../CONTRIBUTING.md)
+جدول سے موازنہ کر کے Veritas جانچتا ہے کہ مصنوعی ذہانت کے جواب میں عدد اور اکائی درست ہیں اور حوالہ صحیح قطار کا ہے۔
 
-**جدول سے موازنہ کر کے Veritas جانچتا ہے کہ مصنوعی ذہانت کے جواب میں عدد اور اکائی درست ہیں اور حوالہ صحیح قطار کا ہے۔** انگریزی اور چیک زبان کے ٹیسٹوں میں ایسے سوال بھی شامل ہیں جن میں معلومات نامکمل ہیں یا شرائط آپس میں متصادم ہیں۔
+**[آن لائن Veritas آزمائیں](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ur)** · کچھ ڈاؤن لوڈ کیے بغیر تین سوالوں کے جواب دیں یا اپنا CSV ڈیٹا پیسٹ کریں۔
+
+آپ 14 زبانوں میں مشق کر سکتے ہیں۔ اصل ٹیسٹ انگریزی اور چیک زبان میں ہیں۔
+
+**اردو** · [العربية](ar.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
 
 **پلان A12 Plus کی قیمت کیا ہے؟**
 
@@ -28,18 +30,17 @@
 
 </details>
 
-**[اپنی زبان میں Veritas آزمائیں (14 زبانیں، چھوٹی ZIP فائل)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [علیحدہ HTML فائل](../../Veritas-Languages.html)
-
-ڈاؤن لوڈ کی گئی ZIP فائل سے **Veritas-Languages.html** نکال کر براؤزر میں کھولیں۔ ایپ براؤزر کی ترجیحات کے مطابق زبان منتخب کرتی ہے۔ آپ اوپر والے مینو سے زبان بدل سکتے ہیں۔ تین سوال حل کریں یا اپنا CSV جدول پیسٹ کریں۔ انٹرنیٹ کی ضرورت نہیں۔
-
 <details>
-<summary>ڈاؤن لوڈ · Veritas 1.1.0</summary>
+<summary>ڈاؤن لوڈ</summary>
 
-**1.1.0** · **[مکمل ZIP فائل ڈاؤن لوڈ کریں](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [اصل HTML ڈیش بورڈ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | فائلیں نکالنے کے بعد کھولیں |
+| --- | --- |
+| [آف لائن ایپ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [سوالوں کے تمام 12 مجموعے (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-مکمل پیکیج **Veritas-1.1.0.zip** کی تمام فائلیں نکالیں۔ انگریزی کے لیے **index.html** یا چیک زبان کے لیے **index.cs.html** کھولیں۔ کئی زبانوں والی ایپ **languages/** فولڈر میں ہے۔ مکمل ZIP میں سوالات کے تمام 12 مجموعے شامل ہیں۔ GitHub پر **Source code (zip)** میں سورس کوڈ ملتا ہے۔
+سورس کوڈ GitHub پر **Source code (zip)** میں ملتا ہے۔
 
-[فائل کا انتخاب (انگریزی)](../../docs/compatibility.md) · [فائلوں کی جانچ (انگریزی)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[دیگر فائلیں اور چیک سم (انگریزی)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -58,11 +59,10 @@
 
 [مطالعہ اور اصل جوابات](../../experiments/districts/README.md) · [چیک ادارہ شماریات کے اعداد و شمار](../../experiments/districts/CREDIT.txt)
 
-## خود آزمائیں
+## اپنا اے آئی ماڈل آزمائیں
 
 کوئی بھی HTML فائل ڈاؤن لوڈ کرنے کے لیے GitHub پر **Download raw file** منتخب کریں اور محفوظ فائل براؤزر میں کھولیں۔ کچھ انسٹال کرنے یا اکاؤنٹ بنانے کی ضرورت نہیں۔ ذیل کی اصل مثالیں انگریزی اور چیک زبان میں دستیاب ہیں۔
 
-- [تین سوالوں کے جواب دیں](../../docs/demo/FirstSteps.html) اور ہر جواب فوراً جانچیں۔
 - [چیٹ میں اپنے اے آئی ماڈل کو آزمائیں](../../docs/walkthrough.md#test-through-chat)۔ اس کے لیے [START.html](../../START.html) کھولیں۔ نئی چیٹ میں صرف پرامپٹ کاپی کریں اور جواب Veritas میں پیسٹ کریں۔ HTML فائل میں درست جوابات بھی ہیں۔
 - [اپنا جدول استعمال کرنے کے لیے](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) **START.html** میں **Build from CSV** منتخب کریں۔
 
@@ -83,9 +83,11 @@ python -IBS Lab.py practice --out trial --lang en
 
 سورس کوڈ سے کام کرتے وقت `python -BS -m tools.lab practice --out runs/trial --lang en` چلائیں اور **runs/trial/result/index.html** کھولیں۔ محفوظ شدہ نتائج دوبارہ جانچنے کے لیے ریپوزٹری کے مرکزی فولڈر میں `python -BS -m tools.recheck` چلائیں۔
 
-[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md)
+[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[مطالعات (انگریزی)](../../docs/research.md) · [تعاون کا طریقہ (انگریزی)](../../CONTRIBUTING.md)
 
 [ترقیاتی کام](../../DEVELOPMENT.md) · [تبدیلیوں کی فہرست](../../CHANGELOG.md) · [سکیورٹی](../../SECURITY.md) · [MIT لائسنس](../../LICENSE) · [اعداد و شمار کے ذرائع](../../NOTICE.md)
 

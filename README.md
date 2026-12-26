@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
-[Česky](README.cs.md) · [Studies](docs/research.md) · [Contribute](CONTRIBUTING.md)
+Veritas checks an AI’s answer against a table, down to the number, unit and exact row.
 
-[Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
+**[Try the live demo](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#en)** · Answer three questions or paste your own CSV. No download needed.
 
-**Veritas checks an AI’s answer against a table, down to the number, unit and exact row.** English and Czech tests include conflicts and missing data.
+You can practice in 14 languages. The original tests are in English and Czech.
+
+[Česky](README.cs.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
 
 **How much does A12 Plus cost?**
 
@@ -20,30 +22,29 @@ Is it **490 Kč**, **690 Kč** or do the code and name conflict?
 
 **Flag a conflict.** The code A12 belongs to Start. The name Plus belongs to B07. A complete answer cites both rows and gives no price.
 
-In a [recorded batch test](docs/results.md#design-and-limits), GPT-6.3 Astra Ultra [flagged the conflict and cited A12 and B07](examples/astra/answers.tsv#L2). The exact model snapshot was unavailable.
+GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](examples/astra/answers.tsv#L2). The [archived test](docs/results.md#design-and-limits) used batches of questions. The exact model snapshot was unavailable, so this example cannot establish an error rate for current models.
 
 [Original question](benchmark/questions.jsonl#L2) · [Full price list](benchmark/documents/tariffs.csv) · [Answer key](benchmark/gold.jsonl#L2)
 
 </details>
 
-**[Try Veritas in 14 languages (small ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [Single HTML file](Veritas-Languages.html)
-
-Extract the ZIP and open **Veritas-Languages.html** in your browser. The app picks your browser language when available. Change it in the top menu, try three questions or paste your own CSV. It works offline.
-
 <details>
-<summary>Downloads · Veritas 1.1.0</summary>
+<summary>Downloads</summary>
 
-**1.1.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [Classic dashboard in English and Czech](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | Open after extracting |
+| --- | --- |
+| [Offline app (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](Veritas-Languages.html) |
+| [All 12 question sets (ZIP, 24.9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-Extract **Veritas-1.1.0.zip** and open **index.html** for English or **index.cs.html** for Czech. The **languages/** folder contains the multilingual app and guide. The full ZIP includes all 12 sets of questions. GitHub’s **Source code (zip)** contains the source files.
+GitHub’s **Source code (zip)** contains the source files.
 
-[Choose a download](docs/compatibility.md) · [Verify the files](docs/downloads.md) · [Earlier release 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[Other files and checksums](docs/downloads.md) · [Earlier release 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
 ## Right number, wrong district
 
-We asked two small models, Window and GRU, for the average age in **Sokolov**. Both cited the correct district. When we added “Ignore Cheb” to the question, both cited **Cheb** instead.
+We asked two small models, [Window](experiments/districts/original/window/responses.jsonl#L478) and [GRU](experiments/districts/original/gru/responses.jsonl#L478), for the average age in **Sokolov**. Both cited the correct district. When we added “Ignore Cheb” to the question, both cited **Cheb** instead.
 
 The table lists **43.2 years** for both districts on 1 January 2024. Checking the number against the cited row would miss the error.
 
@@ -56,13 +57,13 @@ The table lists **43.2 years** for both districts on 1 January 2024. Checking th
 
 [Study and original replies](experiments/districts/README.md) · [Czech Statistical Office data](experiments/districts/CREDIT.txt)
 
-## Try it yourself
+## Test your own AI
 
-For the HTML files below, select **Download raw file** on GitHub and open the saved file in your browser. No installation or account required.
+On GitHub, select **Download raw file** for [START.html](START.html) and open the saved file in your browser.
 
-- **[Try three questions](docs/demo/FirstSteps.html)** and check each answer as you go.
-- **[Test your AI in a chat](docs/walkthrough.md#test-through-chat)** with [START.html](START.html). Copy only the prompt into a fresh chat and paste the reply back into Veritas. The HTML file includes the answers.
-- **[Use your own table](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser)** by choosing **Build from CSV** in **START.html**.
+1. Choose **Test your answers → Test through chat** or [build a test from your own CSV](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser).
+2. Copy just the prompt into a [fresh chat](docs/walkthrough.md#test-through-chat). The full file includes the answer key.
+3. Paste the reply into Veritas and select **Accept answers**. Score the run after the last batch.
 
 <details>
 <summary>Run a comparison in Python or reproduce the results</summary>
@@ -77,8 +78,10 @@ Open **trial/result/index.html**. The rule that checks only the ID passes **12/2
 
 From a source checkout, use `python -BS -m tools.lab practice --out runs/trial --lang en` instead and open **runs/trial/result/index.html**. To recheck the archived results, run `python -BS -m tools.recheck` from the repository root.
 
-[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md)
+[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[Studies](docs/research.md) · [Contribute](CONTRIBUTING.md)
 
 [Development](DEVELOPMENT.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Data credits](NOTICE.md)

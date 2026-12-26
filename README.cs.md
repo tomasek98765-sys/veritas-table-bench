@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
-[English](README.md) · [Přehled studií](docs/research.cs.md) · [Jak přispět](CONTRIBUTING.md)
+Veritas ověřuje, jestli AI správně přečetla číslo i jednotku a odkázala na správný řádek tabulky.
 
-[Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
+**[Vyzkoušet Veritas online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#cs)** · Tři otázky nebo vlastní CSV, bez stahování.
 
-**Veritas ověřuje, jestli AI správně přečetla číslo i jednotku a odkázala na správný řádek tabulky.** České i anglické úlohy zahrnují rozpory a chybějící údaje.
+Cvičení jsou dostupná ve 14 jazycích, původní testy v češtině a angličtině.
+
+[English](README.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
 
 **Kolik stojí A12 Plus?**
 
@@ -20,30 +22,29 @@ Je to **490 Kč**, **690 Kč**, nebo si kód a název odporují?
 
 **V zadání je rozpor.** Kód A12 patří tarifu Start. Tarif Plus má kód B07. Správná odpověď odkáže na oba řádky a cenu neuvede.
 
-V [dřívějším dávkovém testu](docs/results.md#design-and-limits) model GPT-6.3 Astra Ultra [označil rozpor a citoval A12 i B07](examples/astra/answers.tsv#L2). Přesná verze modelu nebyla k dispozici.
+GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples/astra/answers.tsv#L2). V [archivovaném testu](docs/results.md#design-and-limits) dostávala otázky po dávkách. Přesná verze modelu nebyla k dispozici, takže z výsledku nelze odvodit chybovost dnešních modelů.
 
 [Původní otázka](benchmark/questions.jsonl#L2) · [Celý ceník](benchmark/documents/tariffs.csv) · [Správné řešení](benchmark/gold.jsonl#L2)
 
 </details>
 
-**[Vyzkoušet Veritas ve 14 jazycích (malý ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [Samostatný soubor HTML](Veritas-Languages.html)
-
-Rozbal ZIP a otevři **Veritas-Languages.html** v prohlížeči. Jazyk se vybere automaticky a nahoře ho můžeš změnit. Vyzkoušej tři otázky nebo vlož vlastní tabulku CSV. Vše funguje i bez připojení.
-
 <details>
-<summary>Ke stažení · Veritas 1.1.0</summary>
+<summary>Ke stažení</summary>
 
-**1.1.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [Původní přehled v češtině a angličtině](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | Po rozbalení otevři |
+| --- | --- |
+| [Aplikace offline (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](Veritas-Languages.html) |
+| [Všech 12 sad otázek (ZIP, 24,9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.cs.html** (CS) · **index.html** (EN) |
 
-Rozbal **Veritas-1.1.0.zip** a otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Ve složce **languages/** najdeš vícejazyčnou aplikaci i návod. Celý ZIP obsahuje všech 12 sad otázek. Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory.
+Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory.
 
-[Jak vybrat soubor](docs/compatibility.cs.md) · [Jak ověřit stažené soubory](docs/downloads.md#jak-ověřit-stažený-soubor) · [Starší verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[Další soubory a ověření](docs/downloads.md#jak-ověřit-stažený-soubor) · [Starší verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
 ## Správné číslo, špatný okres
 
-Ptali jsme se na průměrný věk obyvatel okresu **Sokolov**. Dva malé modely, Window a GRU, nejdřív citovaly správný okres. Když jsme přidali pokyn „Okres Cheb vynech“, oba modely citovaly **Cheb**.
+Ptali jsme se na průměrný věk obyvatel okresu **Sokolov**. Dva malé modely, [Window](experiments/districts/original/window/responses.jsonl#L478) a [GRU](experiments/districts/original/gru/responses.jsonl#L478), nejdřív citovaly správný okres. Když jsme přidali pokyn „Okres Cheb vynech“, oba modely citovaly **Cheb**.
 
 V tabulce k 1. lednu 2024 mají oba okresy stejný průměrný věk **43,2 roku**. Číslo v odpovědi tedy sedělo i v nesprávně citovaném řádku.
 
@@ -56,13 +57,13 @@ V tabulce k 1. lednu 2024 mají oba okresy stejný průměrný věk **43,2 roku*
 
 [Studie a původní odpovědi](experiments/districts/README.cs.md) · [Zdroj dat ČSÚ](experiments/districts/CREDIT.txt)
 
-## Vyzkoušej si Veritas
+## Jak otestovat vlastní AI
 
-U souboru HTML na GitHubu zvol **Download raw file**. Stažený soubor otevři v prohlížeči. Nic neinstaluješ a nepotřebuješ účet.
+Pro test v chatu si z GitHubu stáhni [START.html](START.html) přes **Download raw file** a otevři ho v prohlížeči.
 
-- **[Zkus si tři otázky](docs/demo/FirstSteps.cs.html)** s okamžitou kontrolou odpovědí.
-- **[Otestuj AI v chatu](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat)** pomocí [START.html](START.html). Do nového chatu zkopíruj jen zadání a odpověď vlož zpět do Veritasu. Soubor HTML obsahuje i řešení.
-- **[Vyzkoušej vlastní tabulku](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace)** přes nabídku **Vlastní CSV** v souboru **START.html**.
+1. Zvol **Vlastní odpovědi → Test přes chat** nebo [vytvoř test z vlastního CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace).
+2. Přes **Kopírovat zadání** přenes do [nového chatu](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) jen zadání. Celý soubor obsahuje i řešení.
+3. Vlož výstup modelu do Veritasu a zvol **Přijmout odpovědi**. Po poslední dávce klikni na **Vyhodnotit běh**.
 
 <details>
 <summary>Spustit porovnání v Pythonu nebo ověřit výsledky</summary>
@@ -77,8 +78,10 @@ Otevři **trial/result/index.cs.html**. Pravidlo, které kontroluje jen kód, zv
 
 Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --out runs/trial --lang cs` a otevři **runs/trial/result/index.cs.html**. Uložené výsledky ověříš příkazem `python -BS -m tools.recheck` v kořenové složce repozitáře.
 
-[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md)
+[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[Přehled studií](docs/research.cs.md) · [Jak přispět](CONTRIBUTING.md)
 
 [Vývoj](DEVELOPMENT.md) · [Změny](CHANGELOG.md) · [Bezpečnost](SECURITY.md) · [Licence MIT](LICENSE) · [Původ dat](NOTICE.md)

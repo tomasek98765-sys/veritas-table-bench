@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
+Veritas টেবিলের সঙ্গে এআইয়ের উত্তর মিলিয়ে দেখে। সংখ্যাটি ঠিক কি না, এককটি ঠিক কি না এবং উত্তরে সঠিক সারির উল্লেখ আছে কি না, সবই যাচাই করে।
+
+**[অনলাইনে Veritas চেষ্টা করুন](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#bn)** · ডাউনলোড ছাড়াই তিনটি প্রশ্নের উত্তর দিন বা নিজের CSV পেস্ট করুন।
+
+১৪টি ভাষায় অনুশীলন করা যায়। মূল পরীক্ষাগুলো ইংরেজি ও চেক ভাষায়।
+
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · **বাংলা** · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
-
-[গবেষণা (ইংরেজি)](../../docs/research.md) · [অবদান রাখার নিয়ম (ইংরেজি)](../../CONTRIBUTING.md)
-
-**Veritas টেবিলের সঙ্গে এআইয়ের উত্তর মিলিয়ে দেখে। সংখ্যাটি ঠিক কি না, এককটি ঠিক কি না এবং উত্তরে সঠিক সারির উল্লেখ আছে কি না, সবই যাচাই করে।** ইংরেজি ও চেক ভাষার পরীক্ষায় পরস্পরবিরোধী শর্ত ও অসম্পূর্ণ তথ্য নিয়েও প্রশ্ন আছে।
 
 **A12 Plus-এর দাম কত?**
 
@@ -26,18 +28,17 @@
 
 </details>
 
-**[১৪টি ভাষায় Veritas ব্যবহার করে দেখুন (ছোট ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [আলাদা HTML ফাইল](../../Veritas-Languages.html)
-
-ZIP ফাইলটি আনজিপ করে ব্রাউজারে **Veritas-Languages.html** খুলুন। ব্রাউজারের পছন্দ অনুযায়ী অ্যাপ ভাষা বেছে নেয়। ওপরের মেনু থেকে ভাষা বদলাতে পারবেন। তিনটি প্রশ্নের উত্তর দিন অথবা নিজের CSV টেবিল পেস্ট করুন। ইন্টারনেট সংযোগের প্রয়োজন নেই।
-
 <details>
-<summary>ডাউনলোড · Veritas 1.1.0</summary>
+<summary>ডাউনলোড</summary>
 
-**1.1.0** · **[সম্পূর্ণ ZIP ডাউনলোড করুন](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [মূল HTML ড্যাশবোর্ড](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | আনজিপ করে খুলুন |
+| --- | --- |
+| [অফলাইন অ্যাপ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-**Veritas-1.1.0.zip** আনজিপ করুন। ইংরেজির জন্য **index.html** আর চেক ভাষার জন্য **index.cs.html** খুলুন। বহুভাষিক অ্যাপটি **languages/** ফোল্ডারে আছে। সম্পূর্ণ ZIP-এ ১২টি প্রশ্নসেটের সবগুলোই আছে। GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন।
+GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন।
 
-[কোন ফাইলটি বেছে নেবেন (ইংরেজি)](../../docs/compatibility.md) · [ফাইল যাচাই (ইংরেজি)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[অন্যান্য ফাইল ও চেকসাম (ইংরেজি)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -56,11 +57,10 @@ ZIP ফাইলটি আনজিপ করে ব্রাউজারে **V
 
 [গবেষণা ও মূল উত্তর](../../experiments/districts/README.md) · [চেক পরিসংখ্যান দপ্তরের তথ্য](../../experiments/districts/CREDIT.txt)
 
-## নিজে চেষ্টা করুন
+## নিজের এআই পরীক্ষা করুন
 
 GitHub-এ HTML ফাইলের জন্য **Download raw file** নির্বাচন করুন। সংরক্ষিত ফাইলটি ব্রাউজারে খুলুন। কিছু ইনস্টল করতে বা অ্যাকাউন্ট খুলতে হবে না। নিচের মূল উদাহরণগুলো ইংরেজি ও চেক ভাষায় রয়েছে।
 
-- [তিনটি প্রশ্নের উত্তর দিন](../../docs/demo/FirstSteps.html) এবং প্রতিটি উত্তর সঙ্গে সঙ্গে যাচাই করুন।
 - [START.html](../../START.html) ব্যবহার করে [চ্যাটে আপনার এআই পরীক্ষা করুন](../../docs/walkthrough.md#test-through-chat)। নতুন চ্যাটে শুধু প্রম্পটটি কপি করুন, তারপর উত্তরটি Veritas-এ পেস্ট করুন। HTML ফাইলে সঠিক উত্তরও রয়েছে।
 - [নিজের টেবিল ব্যবহার করতে](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) **START.html** থেকে **Build from CSV** বেছে নিন।
 
@@ -77,8 +77,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 সোর্স কোড থেকে চালালে `python -BS -m tools.lab practice --out runs/trial --lang en` ব্যবহার করুন এবং **runs/trial/result/index.html** খুলুন। সংরক্ষিত ফলাফল আবার যাচাই করতে রিপোজিটরির মূল ফোল্ডারে `python -BS -m tools.recheck` চালান।
 
-[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md)
+[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[গবেষণা (ইংরেজি)](../../docs/research.md) · [অবদান রাখার নিয়ম (ইংরেজি)](../../CONTRIBUTING.md)
 
 [উন্নয়ন](../../DEVELOPMENT.md) · [পরিবর্তন](../../CHANGELOG.md) · [নিরাপত্তা](../../SECURITY.md) · [MIT লাইসেন্স](../../LICENSE) · [তথ্যের উৎস](../../NOTICE.md)

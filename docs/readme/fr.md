@@ -1,10 +1,12 @@
 # Veritas Table Bench
 
+Veritas vérifie la réponse d’une IA à partir d’un tableau. Il contrôle la valeur, l’unité et la ligne exacte citée en référence.
+
+**[Essayer Veritas en ligne](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#fr)** · Répondez à trois questions ou collez votre propre CSV, sans téléchargement.
+
+Les exercices sont disponibles en 14 langues. Les tests d’origine sont en anglais et en tchèque.
+
 [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
-
-[Études (en anglais)](../../docs/research.md) · [Contribuer (en anglais)](../../CONTRIBUTING.md)
-
-**Veritas vérifie la réponse d’une IA à partir d’un tableau. Il contrôle la valeur, l’unité et la ligne exacte citée en référence.** Les tests en anglais et en tchèque couvrent aussi les contradictions et les données manquantes.
 
 **Combien coûte A12 Plus ?**
 
@@ -26,18 +28,17 @@ Lors d’un [test par lots dont les réponses ont été conservées](../../docs/
 
 </details>
 
-**[Essayer Veritas en 14 langues (petit fichier ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)** · [Fichier HTML autonome](../../Veritas-Languages.html)
-
-Décompressez le fichier ZIP et ouvrez **Veritas-Languages.html** dans votre navigateur. L’application choisit la langue selon les préférences du navigateur. Vous pouvez la modifier dans le menu en haut de page. Essayez les trois questions ou collez votre propre tableau CSV. Tout fonctionne hors ligne.
-
 <details>
-<summary>Téléchargements · Veritas 1.1.0</summary>
+<summary>Téléchargements</summary>
 
-**1.1.0** · **[Télécharger le ZIP complet](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)** · [Tableau de bord classique en HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+| Veritas **1.1.0** | À ouvrir après extraction |
+| --- | --- |
+| [Application hors ligne (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) | [**Veritas-Languages.html**](../../Veritas-Languages.html) |
+| [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) · **Veritas-1.1.0.zip** | **index.html** (EN) · **index.cs.html** (CS) |
 
-Décompressez **Veritas-1.1.0.zip** puis ouvrez **index.html** pour l’anglais ou **index.cs.html** pour le tchèque. L’application multilingue se trouve dans **languages/**. Le ZIP complet contient les 12 séries de questions. L’archive **Source code (zip)** de GitHub contient les fichiers sources.
+L’archive **Source code (zip)** de GitHub contient les fichiers sources.
 
-[Choisir un fichier (en anglais)](../../docs/compatibility.md) · [Vérifier les fichiers (en anglais)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
+[Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md) · [0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0)
 
 </details>
 
@@ -56,11 +57,10 @@ Au 1er janvier 2024, l’âge moyen était de **43,2 ans** dans les deux distric
 
 [Étude et réponses originales](../../experiments/districts/README.md) · [Données de l’Office tchèque des statistiques](../../experiments/districts/CREDIT.txt)
 
-## À vous de jouer
+## Testez votre IA
 
 Pour les fichiers HTML sur GitHub, sélectionnez **Download raw file**, puis ouvrez le fichier téléchargé dans votre navigateur. Aucune installation ni création de compte n’est nécessaire. Les exemples d’origine sont en anglais et en tchèque.
 
-- [Répondez à trois questions](../../docs/demo/FirstSteps.html) et vérifiez chaque réponse au fur et à mesure.
 - [Testez votre IA dans une conversation](../../docs/walkthrough.md#test-through-chat) avec [START.html](../../START.html). Copiez uniquement la consigne dans une nouvelle conversation et collez la réponse dans Veritas. Le fichier HTML contient le corrigé.
 - [Utilisez votre tableau](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) en sélectionnant **Build from CSV** dans **START.html**.
 
@@ -77,8 +77,10 @@ Ouvrez **trial/result/index.html**. La règle qui vérifie uniquement l’identi
 
 Depuis le répertoire source, exécutez `python -BS -m tools.lab practice --out runs/trial --lang en` puis ouvrez **runs/trial/result/index.html**. Pour vérifier à nouveau les résultats archivés, lancez `python -BS -m tools.recheck` à la racine du dépôt.
 
-[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md)
+[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
 
 </details>
+
+[Études (en anglais)](../../docs/research.md) · [Contribuer (en anglais)](../../CONTRIBUTING.md)
 
 [Développement](../../DEVELOPMENT.md) · [Historique des versions](../../CHANGELOG.md) · [Sécurité](../../SECURITY.md) · [Licence MIT](../../LICENSE) · [Sources des données](../../NOTICE.md)
