@@ -1,5 +1,11 @@
 # Change log
 
+## 0.5.0
+
+- [Review replies before opening the answer key](docs/queue.md) with `veritas-review`, `python -m veritas.review` or the standalone Python app in the full ZIP. Keep every attempt and export only the selected raw case on request.
+- Compare two review orders against both archived Districts-576 submissions. The example shows when checking uncertain unknowns first misses more mistakes than looking in ID order.
+- Import 0.4.0 reports as well as earlier supported formats. Original 0.3.0 study plans, scoring and evidence are unchanged.
+
 ## 0.4.0
 
 - Open the complete [offline collection](docs/research.md) in English or Czech. It includes twelve task packets, six interactive demonstrations and an offline verifier.

@@ -52,7 +52,7 @@ def table(block, lang):
     headers, alignment, *rows = [cells(row) for row in block]
     require(all(re.fullmatch(r"---:?", marker) for marker in alignment) and rows
             and all(len(row) == len(headers) for row in (alignment, *rows)), "invalid guide table")
-    label = localize(lang)("Results by study and classifier", "Výsledky podle studie a klasifikátoru")
+    label = localize(lang)("Results table", "Tabulka výsledků")
     parts = [f'<div class="scroll" tabindex="0" role="region" aria-label="{label}">',
              "<table><thead><tr>"]
     parts.extend(f'<th scope="col">{inline(cell)}</th>' for cell in headers)
@@ -66,7 +66,7 @@ def table(block, lang):
 
 def render(name, lang, source, *, links=None):
     tr = localize(lang)
-    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review")),
+    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review", "queue")),
             "unexpected collection guide")
     lines = source.decode("utf-8").splitlines()
     require(lines and lines[0].startswith("# "), "missing guide title")

@@ -30,6 +30,7 @@ xlsx = ["openpyxl==3.1.5"]
 
 [project.scripts]
 veritas-table-bench = "veritas.cli:main"
+veritas-review = "veritas.review.review_queue:main"
 
 [tool.setuptools.dynamic]
 version = {attr = "veritas.__version__"}
@@ -38,6 +39,7 @@ version = {attr = "veritas.__version__"}
 include-package-data = false
 packages = [
     "veritas",
+    "veritas.review",
     "veritas._depots",
     "veritas._tables",
     "veritas._suites.benchmark",
@@ -55,6 +57,7 @@ packages = [
 "veritas._suites.reference" = "reference"
 
 [tool.setuptools.package-data]
+"veritas.review" = ["excluded_rows.json"]
 "veritas._depots" = ["queries.csv"]
 "veritas._tables" = ["questions.csv", "tables.csv"]
 veritas = ["assets/*.css", "assets/*.html", "assets/*.js", "depots-index.csv", "territories-index.csv"]

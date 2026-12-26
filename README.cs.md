@@ -4,9 +4,11 @@
 
 **Odpovídá citovaný řádek na otázku?** Veritas ověří rozhodnutí, hodnotu, jednotku i přesné zdrojové řádky. V češtině a angličtině zkouší opravy zadání, rozpory a chybějící údaje.
 
-**0.4.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/Veritas-0.4.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/veritas_table_bench-0.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.4.0/SHA256SUMS)
+**0.5.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/Veritas-0.5.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/veritas_table_bench-0.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.5.0/SHA256SUMS)
 
-Rozbal celý **Veritas-0.4.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. K dispozici je šest ukázek a dvanáct sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
+**[Zkontroluj odpovědi bez klíče](docs/queue.cs.md)** · Na dvou modelech si ověř, kdy se vyplatí začít nejistými odpověďmi a kdy řazení podle ID zachytí víc chyb.
+
+Rozbal celý **Veritas-0.5.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. K dispozici je šest ukázek a dvanáct sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
 
 **Pro stávající uživatele** · [Verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) zůstává ke stažení. Hodnoticí postup zůstal ve verzi 0.3.0, takže zachovává shodu s původními plány a výsledky.
 

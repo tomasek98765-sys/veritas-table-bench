@@ -11,7 +11,7 @@ from zipfile import BadZipFile
 from veritas import __version__
 from veritas.cli import _new_output
 from veritas.protocol import digest, read_file
-from . import collection, package_release, research, verify_release
+from . import collection, package_release, queue_demo, research, verify_release
 from .audit_citations import require
 
 BASE = "Veritas-" + __version__
@@ -34,6 +34,8 @@ def integrate(files, core: Path, commit: str):
 
     require(classic["BUILD.txt"] == f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode(),
             "inconsistent toolkit commit")
+    _, queues = queue_demo.review()
+    collection.put(files, "review", queues)
     files["STUDIES.txt"] = files["BUILD.txt"]
     files["BUILD.txt"] = classic["BUILD.txt"]
     files["share/" + WHEEL] = read_file(core / WHEEL)
@@ -47,6 +49,8 @@ def integrate(files, core: Path, commit: str):
         require(files[key].count(anchor) == 1, "missing contributor link")
         label = "Install the Python toolkit" if lang == "en" else "Instalace nástrojů pro Python"
         link = f'<a href="share/{WHEEL}" download>{label} · {__version__} · wheel</a>'
+        tool = "Review tool" if lang == "en" else "Kontrola odpovědí"
+        link += f'\n    <a href="review/Veritas-Queue.pyz" download>{tool} · Python</a>'
         files[key] = files[key].replace(anchor, link.encode() + b"\n    " + anchor)
     files["SHA256SUMS"] = collection.manifest({k: v for k, v in files.items() if k != "SHA256SUMS"})
 

@@ -50,17 +50,26 @@ def wording_review(tmp: Path) -> bytes:
 
 
 def source_snapshot():
-    if __version__ != "0.4.0" or git("status", "--porcelain", "--untracked-files=normal"):
-        raise ValueError("build from a clean 0.4.0 checkout")
+    if __version__ != "0.5.0" or git("status", "--porcelain", "--untracked-files=normal"):
+        raise ValueError("build from a clean 0.5.0 checkout")
     commit = git("rev-parse", "HEAD").decode().strip()
     with ZipFile(BytesIO(git("-c", "core.autocrlf=false", "archive", "--format=zip", commit))) as archive:
         files = {entry.filename: archive.read(entry) for entry in archive.infolist() if not entry.is_dir()}
     return commit, files
 
 
+# These additions are built and verified separately from the original scorer.
+ADDITIONS = frozenset("veritas/review/" + name for name in (
+    "__init__.py", "__main__.py", "visible_rules.py", "excluded_phrases.py", "excluded_rows.py",
+    "excluded_rows.json", "queue_rules.py", "review_queue.py",
+))
+
+
 def reports(original: bytes, source: dict[str, bytes]) -> dict[str, bytes]:
     if digest(original) != audit_citations.RELEASE:
         raise ValueError("incorrect original ZIP")
+    if not ADDITIONS <= source.keys():
+        raise ValueError("incomplete toolkit additions")
     paths = list(PAGES) + [f"reader-tasks/{task}.zip" for task in TASKS]
     with ZipFile(BytesIO(original)) as frozen:
         prefix = "Veritas-0.3.0/"
@@ -68,7 +77,7 @@ def reports(original: bytes, source: dict[str, bytes]) -> dict[str, bytes]:
         for folder in ("veritas/", "benchmark/", "reference/", "challenge/", "stress/", "examples/"):
             expected = {p.removeprefix(prefix): frozen.read(p) for p in frozen.namelist()
                         if p.startswith(prefix + folder) and not p.endswith("/")}
-            actual = {p: engine_030.original(p, data) for p, data in source.items() if p.startswith(folder)}
+            actual = {p: engine_030.original(p, data) for p, data in source.items() if p.startswith(folder) and p not in ADDITIONS}
             if not expected or actual != expected:
                 raise ValueError(f"changed stable files under {folder}")
         return {path: frozen.read(prefix + path) for path in paths}
@@ -133,11 +142,11 @@ def assemble(release: Path, commit: str, source: dict[str, bytes], tmp: Path):
         f"Original wheel SHA-256    {WHEEL_SHA}\n"
         f"Wordings replay plan      {REPLAY_PLAN}\n"
         f"Wordings HTML SHA-256     {WORDINGS_SHA}\n\n"
-        "The developer folder contains the 0.4.0 toolkit. The study engine remains at 0.3.0.\n"
+        "The developer folder contains the 0.5.0 toolkit. The study engine remains at 0.3.0.\n"
         "The original data, training artifacts and recorded studies are byte-identical.\n"
         "The Wordings report uses a retrospective plan to check the recorded first replies.\n"
         "It does not establish prospective registration of any historical result.\n\n"
-        "Složka developer obsahuje nástroje 0.4.0 s původním hodnoticím postupem 0.3.0.\n"
+        "Složka developer obsahuje nástroje 0.5.0 s původním hodnoticím postupem 0.3.0.\n"
         "Původní data, soubory z trénování a studie se po bajtech shodují. U přehledu šesti\n"
         "formulací byl plán pro kontrolu prvních odpovědí vytvořen zpětně.\n"
     ).encode()

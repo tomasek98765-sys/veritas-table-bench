@@ -22,6 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
+COLLECTIONS = ("0.4.0", "0.5.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -197,9 +198,34 @@ def inventory(files):
     return "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items())).encode()
 
 
+def check_queue(files, source):
+    """Compare the executable module set with the supplied source without importing it."""
+    program = files.get("review/Veritas-Queue.pyz")
+    require(program and files.get("review/exclusions.json") == source.get("veritas/review/excluded_rows.json")
+            and files.get("review/exclusions.json"), "missing review app or different exclusion profile")
+    archive = contents(program, limit=1024 * 1024)
+    core = "__init__ data scoring batches ingest datasets baselines prompts packets protocol study_files submission report cli study_zip"
+    review = "__init__ visible_rules excluded_phrases excluded_rows queue_rules review_queue"
+    modules = {"LICENSE"} | {folder + "/" + key + ".py" for folder, items in
+                              (("veritas", core), ("veritas/review", review)) for key in items.split()}
+    require(set(archive) == modules | {"__main__.py", "veritas/territories.py"}
+            and all(archive[p] == source.get(p) for p in modules), "unexpected review application content")
+    require(archive["__main__.py"] == b"from veritas.review.review_queue import main\nraise SystemExit(main())\n"
+            and sha256(archive["veritas/territories.py"]).hexdigest() ==
+            "4d16834dbdfe39d43ad000af9dbba9151d6690b23bcdd429e2e84218297d4471", "invalid review launcher or notice")
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        guide = f"guides/queue{suffix}.html"
+        require(f'href="{guide}"'.encode() in files.get("index" + suffix + ".html", b"")
+                and f'<html lang="{lang}"'.encode() in files.get(guide, b""), "missing queue guide")
+    reports = ("queue.json", "decisions.jsonl", "findings.tsv", "review.tsv", "README.md")
+    require(files.get("review/audit.json") and files.get("review/plan.json") and files.get("review/positions.jsonl")
+            and all(files.get(f"review/{reader}/{mode}/{f}") for reader in ("window", "gru")
+                    for mode in ("whole", "profile") for f in reports), "incomplete review exercise")
+
+
 def collection_source(files, version, wheel):
-    """Verify the 0.4.0 collection, then expose its classic pages to the original checks."""
-    require(version == "0.4.0", "unsupported collection version")
+    """Verify the versioned collection, then expose its classic pages to the original checks."""
+    require(version in COLLECTIONS, "unsupported collection version")
     saved = files.get("SHA256SUMS")
     require(saved == inventory({n: b for n, b in files.items() if n != "SHA256SUMS"}),
             "collection manifest, paths or hashes differ")
@@ -229,6 +255,8 @@ def collection_source(files, version, wheel):
             "the extracted verifier differs from its source")
     packaged = files.get(f"share/veritas_table_bench-{version}-py3-none-any.whl")
     require(packaged and (wheel is None or packaged == wheel), "missing or different packaged wheel")
+    if version != "0.4.0":
+        check_queue(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",
@@ -269,7 +297,7 @@ def verify(folder: Path, *, only: str | None = None, expected: str | None = None
     source = None
     revision = None
     if "zip" in data:
-        source = contents(data["zip"], base + "/", limit=2 * MAX_BYTES if version == "0.4.0" else MAX_BYTES)
+        source = contents(data["zip"], base + "/", limit=2 * MAX_BYTES if version in COLLECTIONS else MAX_BYTES)
         if any(n.startswith(("developer/", "evidence/", "explore/")) for n in source):
             source = collection_source(source, version, data.get("wheel"))
         build = source.get("BUILD.txt", b"").decode("ascii")

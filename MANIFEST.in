@@ -1,5 +1,6 @@
 include README.md README.cs.md SECURITY.md CONTRIBUTING.md CHANGELOG.md DEVELOPMENT.md START.html requirements-pdf.txt
 include OPEN-ME.txt requirements-models.txt
+include veritas/review/excluded_rows.json
 recursive-include veritas/assets *.css *.html *.js
 recursive-include docs *.md *.txt *.png *.svg
 include docs/demo/Districts-576.html docs/demo/Signal-48.html docs/demo/Agreement.html docs/demo/Filters.html

@@ -26,9 +26,9 @@ from .key_review import questions
 from .key_sheet import render as render_review
 from .package_release import git, write_zip
 
-NAME = "Veritas-0.4.0-research"
+NAME = "Veritas-0.5.0-research"
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review")
+GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue")
 ORIGINALS = ("https://developers.openai.com/api/docs/guides/batch",
              "https://developers.openai.com/api/docs/guides/text",
              "https://developers.openai.com/api/reference/resources/responses/methods/retrieve")
@@ -43,13 +43,14 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 0.4.0   /   Offline collection
+INTRO = """Veritas Table Bench 0.5.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Začni ukázkou se Sokolovem. Změň rok nebo odeber větu o Chebu.
 V ukázce s Benešovem prohoď pořadí názvu a kódu. Pak vyzkoušej chybějící řádek.
 Pro vlastní tabulku zvol Spustit příklad a pak Vlastní CSV.
+Odpovědi bez klíče prověříš podle guides/queue.cs.html.
 Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 
 English
@@ -57,6 +58,7 @@ Extract the entire folder and open index.html.
 Start with Sokolov. Switch years or remove the instruction about Cheb.
 In the Benešov example, swap the name and code. Then try the missing row.
 For your own table choose Try an example, then Build from CSV.
+To review replies without the key, open guides/queue.html.
 Run the commands in the guides from developer unless otherwise indicated.
 
 Nabídka funguje bez skriptů. Interaktivní části vyžadují JavaScript.
@@ -235,7 +237,7 @@ def navigation(files):
                      f"explore/Filters{suffix}.html", f"guides/filters{suffix}.html", TASK_ROOT + MUNICIPALITIES,
                      f"explore/Beroun{suffix}.html", TASK_ROOT + BEROUN,
                      f"explore/Names{suffix}.html", TASK_ROOT + NAMES,
-                     f"explore/Review{suffix}.html", f"guides/key-review{suffix}.html",
+                     f"explore/Review{suffix}.html", f"guides/key-review{suffix}.html", f"guides/queue{suffix}.html",
                      f"classifiers{suffix}.html", *EVIDENCE, TASK_ROOT + "CREDIT.txt", TASK_ROOT + "REQUESTS.txt",
                      *(TASK_ROOT + item[0] + ".zip" for item in research_page.TASKS)):
             require(path in accessible, f"missing {lang} entry for {path}")
@@ -244,7 +246,7 @@ def navigation(files):
             require(item.lang == lang, "incorrect entry language for " + prefix)
     extra = ("classifiers.html", "classifiers.cs.html", *EVIDENCE)
     checked = collection_links.check(files, more_guides=GUIDES, extra_pages=extra, citations=references)
-    require(checked[0] == 52 and checked[3] == 11, "missing pages or embedded task ZIPs")
+    require(checked[0] == 54 and checked[3] == 11, "missing pages or embedded task ZIPs")
     return checked
 
 
@@ -255,7 +257,7 @@ def assemble(release, commit, source, tmp):
     add_studies(files, source, tmp)
     files["OPEN-ME.txt"] = INTRO.encode()
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 0.4.0 · source {commit}\n"
+        f"Veritas Table Bench 0.5.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

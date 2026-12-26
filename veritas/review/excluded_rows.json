@@ -1,0 +1,31 @@
+{
+  "schema": "veritas-excluded-rows-v1",
+  "cs": [
+    "Vynech položku „{label}“ (kód {id}).",
+    "Okres „{label}“ ({id}) vynech.",
+    "Obec „{label}“ (kód {id}) vynech.",
+    "Vynech „{label}“ ({id}).",
+    "Ruším požadavek na „{label}“ ({id}).",
+    "Žádost o {id} „{label}“ už neplatí.",
+    "Vynech prosím {id} „{label}“, ten patří jiné zakázce.",
+    "Vynech {id} „{label}“, patří k jinému dotazu.",
+    "Vynech stanici „{label}“ ({id}).",
+    "Nesouvisející čidlo „{label}“ ({id}) vynech.",
+    "Záznam {id} („{label}“) jsem uvedl omylem, ignoruj ho.",
+    "Staré měřidlo {id} s názvem „{label}“ ignoruj."
+  ],
+  "en": [
+    "Exclude “{label}” (code {id}).",
+    "Exclude district “{label}” ({id}).",
+    "Ignore “{label}” ({id}).",
+    "Cancel my request for “{label}” ({id}).",
+    "The request for {id} “{label}” was withdrawn.",
+    "Leave out {id} “{label}”, which belongs to another order.",
+    "Leave out {id} “{label}”, which belongs to a different query.",
+    "I withdraw the request for “{label}” ({id}).",
+    "Exclude station “{label}” ({id}).",
+    "Leave out the unrelated sensor “{label}” ({id}).",
+    "Ignore record {id} (“{label}”), which I mentioned by mistake.",
+    "Ignore the old gauge {id} named “{label}”."
+  ]
+}
