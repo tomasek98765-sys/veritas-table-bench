@@ -1,12 +1,22 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.6.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 0.7.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
 Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.6.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 0.7.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
 Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 0.7.0
+
+[ZIP](v0.7.0/Veritas-0.7.0.zip?raw=1) · [HTML](v0.7.0/Veritas-0.7.0.html?raw=1) · [Python 3.10+ wheel](v0.7.0/veritas_table_bench-0.7.0-py3-none-any.whl?raw=1) · [SHA-256](v0.7.0/SHA256SUMS)
+
+Find lost passes behind a higher score. Select a count in **explore/Pairs.html** to see matching IDs. Two optional checks catch regressions and new unsupported numbers. On the same 576 Districts requests, the archived GRU run gained 63 passes, lost 32 and introduced 42 unsupported numbers compared with Window 6. On 288 Czech and English pairs, 45 became correct in both languages and nine lost that result. Two switched the only correct language. This reanalysis uses the original first attempts from two small local language models.
+
+Najdi zhoršení skrytá za lepším skóre. V **explore/Pairs.cs.html** vyber počet a otevři ID odpovědí. Dvě volitelné kontroly zachytí ztracené body a nová nepodložená čísla. Na stejných 576 dotazech ze studie Districts model GRU oproti Window 6 opravil 63 odpovědí, u 32 dříve správných chyboval a uvedl 42 nových nepodložených čísel. Z 288 česko-anglických dvojic bylo 45 nově správně v obou jazycích, u devíti dalších tento úspěch zmizel. U dvou se změnil jediný správný jazyk. Rozbor vychází z původních odpovědí dvou malých místních jazykových modelů.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/3c706457b483b2cdef63e64c1f258c5c9f79cce6) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/3c706457b483b2cdef63e64c1f258c5c9f79cce6/docs/paired-review.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/3c706457b483b2cdef63e64c1f258c5c9f79cce6/docs/paired-review.cs.md)
 
 ## 0.6.0
 
