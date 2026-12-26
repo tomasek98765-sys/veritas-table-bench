@@ -4,9 +4,32 @@
 
 **Odpovídá citovaný řádek na otázku?** Veritas ověří rozhodnutí, hodnotu, jednotku i přesné zdrojové řádky. V češtině a angličtině zkouší opravy zadání, rozpory a chybějící údaje.
 
-**0.9.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/veritas_table_bench-0.9.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/SHA256SUMS)
+**1.0.0** · **[Stáhnout celý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip)** · [Samostatné HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/veritas_table_bench-1.0.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS)
 
-**[Od vlastní tabulky ke srovnání](docs/lab.cs.md)** · Z rozbaleného ZIPu spusť `python -IBS Lab.py practice --out trial --lang cs`. V **trial/result/index.cs.html** uvidíš, proč pravidlo pracující jen s kódem zvládne všech 8 běžných dotazů, ale jen 12 z 24 celkem. Vyzkoušej přerušení, kontrolu, vlastní CSV a dvě samostatná zadání.
+Rozbal **Veritas-1.0.0.zip** a otevři **index.cs.html** nebo anglické **index.html**. Zvol **Zkusit tři otázky**. Dostaneš tabulku se čtyřmi řádky, kde dva mají stejnou hodnotu. Další příklad ukáže rozpor a poslední se zeptá na chybějící název. Stačí prohlížeč.
+
+Na GitHubu vyber odkaz **Stáhnout celý ZIP** výše. Automatický **Source code (zip)** obsahuje zdrojové soubory. Pro samotné cvičení stačí [stáhnout stránku se třemi otázkami](docs/demo/FirstSteps.cs.html) pomocí **Download raw file**.
+
+## Co odhalí kontrola citací
+
+![Oba modely uvedly pro Sokolov správný věk 43,2 roku, ale citovaly Cheb. Zveřejněné hodnoty jsou stejné.](docs/demo/overview.cs.png)
+
+Ve 192 otázkách nad skutečnými [údaji ČSÚ](experiments/districts/CREDIT.txt) měly dva malé místně trénované modely **40** a **20** správných hodnot s chybnými citacemi. Kontrola čísla a jednotky by všechny tyto chyby přehlédla. [Prohlédni si první odpovědi a zopakuj měření](experiments/districts/README.cs.md).
+
+## Zkus porovnání bez API
+
+Ve složce s **Lab.py** spusť s Pythonem 3.10 nebo novějším následující příkaz.
+
+~~~sh
+python -IBS Lab.py practice --out trial --lang cs
+~~~
+
+Otevři **trial/result/index.cs.html**. Obě pravidla zvládnou 8 z 8 běžných dotazů. Když přidáš rozpory a chybějící údaje, pravidlo kontrolující jen kód získá **12/24**, druhé pravidlo **24/24**. U všech 12 chyb je přitom v citovaném řádku správně opsané číslo. Tady porovnáváme dvě pravidla. Výsledky modelů jsou ve studiích níže.
+
+[Použít vlastní CSV nebo pokračovat po přerušení](docs/lab.cs.md) · [Ověřit odevzdané odpovědi](docs/returns.cs.md) · [Zkontrolovat verzi a soubory](docs/compatibility.cs.md)
+
+<details>
+<summary>Další výsledky, návody a verze 0.3.0</summary>
 
 **[Zkontroluj překryv před měřením](docs/overlap.cs.md)** · Ve 12 veřejných sadách je 11 680 požadavků a 10 816 různých zadání. Porovnej novou sadu bez řešení. Vyzkoušej dvě záměrné kopie, které samotná kontrola ID neodhalí.
 
@@ -16,15 +39,11 @@
 
 **[Zkontroluj odpovědi bez klíče](docs/queue.cs.md)** · Na dvou modelech si ověř, kdy se vyplatí začít nejistými odpověďmi a kdy řazení podle ID zachytí víc chyb.
 
-Rozbal celý **Veritas-0.9.0.zip**. Pro češtinu otevři **index.cs.html**, pro angličtinu **index.html**. Začni příkladem se dvěma okresy. Vyzkoušej další ukázky nebo si stáhni jednu z dvanácti sad zadání. Automatický archiv GitHubu **Source code (zip)** obsahuje zdrojové soubory bez hotového rozcestníku.
-
 **Pro stávající uživatele** · [Verze 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) zůstává ke stažení. Hodnoticí postup zůstal ve verzi 0.3.0, takže zachovává shodu s původními plány a výsledky.
 
 [Ukázka Districts-576](docs/demo/Districts-576.html) · [První kroky](docs/research.cs.md) · [Kontrola uložené dávky](docs/batch-responses.cs.md)
 
-![Oba modely uvedly pro Sokolov správný věk 43,2 roku, ale citovaly Cheb. Zveřejněné hodnoty jsou stejné.](docs/demo/overview.cs.png)
-
-Ve 192 otázkách nad skutečnými [údaji ČSÚ](experiments/districts/CREDIT.txt) měly dva malé místně trénované modely **40** a **20** správných hodnot s chybnými citacemi. Kontrola čísla a jednotky by všechny tyto chyby přehlédla. [Prohlédni si první odpovědi a zopakuj měření](experiments/districts/README.cs.md).
+</details>
 
 ## Vyzkoušej si Veritas
 
@@ -41,7 +60,7 @@ Na GitHubu u souboru HTML vyber **Download raw file** a staženou stránku otev�
 | [Pět obcí jménem Olešná](docs/demo/Names.html) | Který řádek bys citoval? Porovnej [první odpovědi a pravidla](experiments/names/README.cs.md) u 240 otázek. |
 | Ověření výsledků | V hlavní složce zdrojů spusť `python -BS -m tools.recheck`. [Přepočítáš hodnocení](docs/research.cs.md#jak-zkontrolovat-důvěryhodnou-kopii) pro 9 636 odpovědí neuronových modelů a 4 848 samostatných kontrol pravidly bez připojení k modelu. |
 | Celý balíček pro práci bez připojení | V rozbaleném ZIPu otevři **index.cs.html**. Ve složce **explore/reader-tasks/** je dvanáct sad zadání bez řešení. |
-| Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Celou složku pro práci bez internetu sestavíš příkazem níže. |
+| Zdrojový kód | Otevři **START.html** s 500 českými a anglickými otázkami. Pět původních sad a jejich přehled pro práci bez internetu sestavíš příkazem níže. |
 | Vlastní tabulku | V **START.html** nebo **Veritas.html** vyber **Vlastní CSV → Vyzkoušet vzor**. [Jak použít Excel](docs/walkthrough.cs.md#jak-použít-excel) |
 
 ~~~sh

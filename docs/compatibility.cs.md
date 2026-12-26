@@ -1,0 +1,63 @@
+# Výběr, ověření a aktualizace Veritasu
+
+[English](compatibility.md) · [Spustit porovnání](lab.cs.md) · [Ověřit předání](returns.cs.md)
+
+## Vyber soubor
+
+| Co chceš udělat | Kde začít | Co potřebuješ |
+| --- | --- | --- |
+| Zkusit tři otázky nebo vlastní CSV | Rozbal **Veritas-1.0.0.zip** a otevři **index.cs.html** | Moderní prohlížeč |
+| Porovnat dva systémy a zkoumat důkazy | **Lab.py** v hlavní složce ZIPu | Python 3.10+ |
+| Použít jeden přenosný přehled | **Veritas-1.0.0.html** | Prohlížeč s JavaScriptem |
+| Nainstalovat příkazové nástroje | **veritas_table_bench-1.0.0-py3-none-any.whl** | Python 3.10+ a pip |
+| Pracovat se zdrojovým kódem | **developer/** nebo zdrojové soubory v1.0.0 | Python 3.10+ a knihovny pro vybrané testy |
+
+Celý ZIP obsahuje obě jazykové verze, nástroje, všech dvanáct sad pro zopakování měření, původní soubory i řešení. Samostatný HTML soubor obsahuje pět původních sad. Balíček wheel poskytuje příkazy `veritas-table-bench`, `veritas-review` a `veritas-overlap`. Spouštěč **Lab.py** a návody najdeš v celém ZIPu. GitHub pod označením **Source code (zip)** nabízí zdrojové soubory. V nich cvičení spustíš příkazem `python -BS -m tools.lab practice --out runs/trial --lang cs`.
+
+Úvodní strana, návody a tři otázky fungují i bez skriptů. K vytvoření sady z CSV a k obnově výsledků potřebuješ prohlížeč s JavaScriptem a Web Crypto. Když poštovní aplikace nebo mobilní náhled zobrazí jen zdrojový text či prázdný panel, ulož a rozbal celý ZIP a otevři HTML v prohlížeči, který smí zobrazovat místní soubory. Při potížích s dlouhými cestami ve Windows rozbal ZIP do složky s krátkou cestou. Dodrž pravidla zabezpečení pracoviště.
+
+## Zkontroluj stažený soubor před spuštěním
+
+Porovnej SHA-256 celého ZIPu s otiskem pro stejný název souboru v důvěryhodném záznamu vydání. V PowerShellu použij `Get-FileHash Veritas-1.0.0.zip -Algorithm SHA256`, na macOS `shasum -a 256 Veritas-1.0.0.zip` a na Linuxu `sha256sum Veritas-1.0.0.zip`. Kdo může změnit soubor, může změnit i přiložený otisk. Ulož důvěryhodnou kopii očekávané hodnoty odděleně.
+
+Potom ZIP rozbal do prázdné složky. V ní spusť první příkaz. Pro druhý příkaz dosaď za `INTERNAL` nezávisle uložený SHA-256 souboru **SHA256SUMS uvnitř ZIPu**. Liší se od otisku ZIPu i od otisku vnějšího seznamu tří souborů ke stažení.
+
+~~~sh
+python -IBS verify.py --strict --json
+python -IBS verify.py --strict --manifest-sha256 INTERNAL
+~~~
+
+Přesměrovaný text z Lab, kontroly odpovědí a ověření balíčku používá UTF-8. Výsledek JSON sdělí, zda kontrola prošla, kolik souborů ověřila, otisk vnitřního seznamu a zda jsi zadal očekávaný otisk. Kód 0 značí úspěch, 1 neúspěšnou kontrolu a 2 chybný příkaz. Pokud se soubory změnily, nepokračuj. Uschovej vlastní práci a získej novou důvěryhodnou kopii.
+
+**Přísná kontrola** odmítne i položky navíc, včetně složek po cvičení, mezipaměti Pythonu nebo souborů operačního systému. Čistou kopii uchovávej zvlášť. Výchozí režim ověří každý soubor ze seznamu a přírůstky ignoruje. Bezpečnost takových přírůstků neposuzuje. Kód spouštěj z čisté důvěryhodné kopie.
+
+## Zopakuj výpočet výsledků
+
+V novém terminálu začni v hlavní složce celého ZIPu. Příkazy nevolají žádný model ani službu. Druhý porovná 200 znovu vytvořených souborů s přiloženými výzkumnými podklady. První kontroluje celou distribuci včetně ostatních souborů.
+
+~~~sh
+python -IBS verify.py
+cd developer
+python -BS -m tools.recheck --collection
+~~~
+
+Samostatné cvičení se čtyřmi řádky přepočítáš příkazem `python -BS -m experiments.values.verify --out runs/values` ve složce **developer/**. Volitelné nové spuštění modelů vyžaduje popsanou verzi NumPy. Tyto kontroly reprodukují uložené vstupy a výsledky. Veřejné příklady lze opakovaně použít pro regresní testy. Pro nezávislé měření vyhraď nové tabulky a otázky.
+
+## Zachovej starší práci
+
+- Zálohuj původní vstupy, první odpovědi, plány, otisky zadání a výsledků. Každou verzi ulož do jiné složky. Rozpracovaný sběr dokonči s nástroji, se kterými začal.
+- Interaktivní přehled v JSON a registrovaná studie mají odlišný účel. Přehled přebírá číslo vydání. Registrované studie stále používají jádro **0.3.0**. Změna pravidel hodnocení by vyžadovala samostatné měření.
+- Přehled přijímá podporované verze od 0.2.0 do 1.0.0 včetně uvedených vývojových verzí a kandidátů řady 0.3.0. Použij **Ověřit a otevřít** nebo `python -m veritas restore saved.json --out runs/restored` ve zdrojové složce. Pro ručně sestavené otázky a data z PDF uchovej odpovídající původní sadu. Zadej ji pomocí `--suite` a uveď původní formát zdroje. Skóre se přepočítá z odpovědí. Při neznámé verzi nebo neshodě otázek použij původní prostředí.
+- Dokončené porovnání z Lab 0.9.0 ověř s uloženými otisky projektu a výsledku. U starších záznamů vynech `--return-sha256`. U nových plánovaných běhů [zaznamenej oba otisky](returns.cs.md) před odevzdáním.
+- Při doplnění dalšího jazyka zachovej původní zadání a identifikátory dvojic. Připrav samostatnou sadu, nezávisle ověř každý překlad, zkontroluj překryv a předem popiš jazykové podmínky. Nové výsledky počítej odděleně od dvojic CS/EN.
+
+## Ověř dřívější balíčky
+
+Ve složce **developer/** nebo v důvěryhodné zdrojové kopii nastav cestu k místní kopii větve **downloads**. První příkaz potřebuje jen **v0.9.0/** a její čtyři soubory. Druhý prověří všechna stabilní vydání od **v0.3.0/** do **v0.9.0/**. Kontrola nestahuje data ani nespouští kód ze zkoumaných složek.
+
+~~~sh
+python -BS -m tools.check_history ../downloads --version 0.9.0
+python -BS -m tools.check_history ../downloads
+~~~
+
+Každá verze obsahuje stejných sedm přehledů s 18 běhy a 3 468 odpověďmi. Kontrola znovu sestaví původní sady a porovná každou odpověď, verdikt i souhrn. Opakováním nad více verzemi zkoušíme kompatibilitu na stejných datech. Počet měření se tím nezvyšuje.

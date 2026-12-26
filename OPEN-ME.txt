@@ -1,12 +1,14 @@
 Veritas Table Bench
 ===================
 
-Veritas 0.9.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.0.0    /    Source checkout    /    Zdrojové soubory
 
-EN  Open START.html for the offline dashboard. Try docs/demo/Districts-576.html
+EN  Start with docs/demo/FirstSteps.html for three short questions.
+    Open START.html for the offline dashboard. Try docs/demo/Districts-576.html
     or docs/demo/Names.html for a self-contained study. Use README.md for
     the twelve-task ZIP, the command line and reproduction instructions.
-CS  Otevři START.html pro práci s vlastní tabulkou. Vyzkoušej samostatnou
+CS  Začni třemi otázkami v docs/demo/FirstSteps.cs.html.
+    Otevři START.html pro práci s vlastní tabulkou. Vyzkoušej samostatnou
     ukázku docs/demo/Districts-576.html nebo docs/demo/Names.html a zvol CS.
     V README.cs.md najdeš odkaz na celý ZIP i návod k ověření měření.
 

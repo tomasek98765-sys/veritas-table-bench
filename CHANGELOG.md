@@ -1,5 +1,14 @@
 # Change log
 
+## 1.0.0
+
+- Start in English or Czech. The [three-question exercise](docs/demo/FirstSteps.html) explains a tied number, a contradiction and a missing selector. All 18 choices pass through the study parser and scorer before packaging. The answers are part of the exercise. No model was measured here.
+- Open a CSV or saved dashboard directly from either menu in that language. The [full comparison guide](docs/lab.md) connects rehearsal, registration, separate assignments, first replies, scoring and reproduction.
+- Check [returned files](docs/returns.md) with **Veritas-Return.pyz** without a reference key. Optionally require both independently saved digests before grading. Earlier 0.9.0 comparisons still verify with their original digests.
+- Check a clean extraction with `python -IBS verify.py --strict --json`. The [compatibility guide](docs/compatibility.md) separates ZIP, internal manifest and study checks. The new historical check replays all seven dashboard panels from each stable download since 0.3.0.
+- Preserve Czech status messages in redirected Lab, return checker and verification logs on systems using a legacy code page.
+- Retain the 0.3.0 study engine, original predictions, scores and public reader packets. Dashboard metadata now identifies 1.0.0. The stable language pair is Czech and English.
+
 ## 0.9.0
 
 - [Build a paired project from one CSV](docs/lab.md) in the extracted ZIP or the source checkout. Freeze two reader assignments, check a separate review, collect results outside the evaluator and compare both submissions. Planning also screens against the supplied practice table and Values-96.

@@ -1,8 +1,10 @@
-# Veritas Table Bench 0.9.0 · Offline studies
+# Veritas Table Bench 1.0.0 · Offline studies
 
 [Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md)
 
 ## Open an example
+
+Start with [three questions](demo/FirstSteps.html) without installation. Choose an answer for a tied value, a conflict and a missing name. Without JavaScript, open the explanation after each question. Continue with [your own CSV](lab.md), [return checks](returns.md) or [version support](compatibility.md).
 
 Download [Districts-576.html](demo/Districts-576.html) and open it locally. On GitHub use **Download raw file**. Switch from 2024 to 2025, leave Cheb excluded and inspect the row codes. The requested value and the citation now point to different ages. You can paste a JSON answer to check it in the page.
 
@@ -10,10 +12,13 @@ Download [Districts-576.html](demo/Districts-576.html) and open it locally. On G
 
 ## One download
 
-Download [**Veritas-0.9.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP has the six examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Download [**Veritas-1.0.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP includes the examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Goal | Start in the research ZIP |
 | --- | --- |
+| Try three questions | **explore/FirstSteps.html** |
+| [Compare two rules or systems](lab.md) | **Lab.py** · **guides/lab.html** |
+| [Verify returns](returns.md) | **share/Veritas-Return.pyz** · **guides/returns.html** |
 | [Check a new packet for reuse](overlap.md) | **overlap/Veritas-Overlap.pyz** · **overlap/comparisons.tsv** |
 | [Compare two runs on identical pairs](paired-review.md) | **explore/Pairs.html** · **pairs/paired.json** |
 | [Test your own CSV](value-probe.md) | **guides/value-probe.html** · **explore/Practice.html** for two programmed rules |
@@ -32,7 +37,7 @@ Download [**Veritas-0.9.0.zip**](https://raw.githubusercontent.com/tomasek98765-
 | Set up a new comparison | **guides/fresh-study.html** |
 | Compare word order or remove one municipality | **explore/Filters.html** · **guides/filters.html** |
 | Import existing data without sending a request | **guides/batch-responses.html** |
-| Install 0.9.0 or review the original release | **share/veritas_table_bench-0.9.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
+| Install 1.0.0 or review the original release | **share/veritas_table_bench-1.0.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
 
 Keep [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt) alongside **Names-240.zip**. Keep [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt) alongside **Beroun-576.zip** and **Placement-768.zip**. These share the same 12 municipalities. Keep [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt) alongside **Filters-756.zip** and **Order-1512.zip**. These share the same 55 source rows. Keep **CREDIT.txt** alongside **Districts-576.zip**. The [data credit](../experiments/districts/CREDIT.txt) describes the two Czech Statistical Office editions, the 100 selected cells and the changes. The Territories pilot has its own [credit](../examples/study/territories/README.md). Never give the full collection, source tree, reports or answer keys to a reader.
 
@@ -55,7 +60,7 @@ The [retrospective citation check](criteria.md) is a separate audit. Rebuild it 
 
 ## Build from source
 
-In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. The package and dashboard are at 0.9.0. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
+In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. The package and dashboard are at 1.0.0. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

@@ -5,6 +5,7 @@ recursive-include veritas/assets *.css *.html *.js
 recursive-include docs *.md *.txt *.png *.svg
 include docs/demo/Districts-576.html docs/demo/Signal-48.html docs/demo/Agreement.html docs/demo/Filters.html
 include docs/demo/Beroun.html docs/demo/Names.html
+include docs/demo/FirstSteps.html docs/demo/FirstSteps.cs.html
 recursive-include examples *.py *.tsv *.txt *.json *.jsonl *.csv *.md *.sha256
 recursive-include tests *.py *.cjs
 recursive-include tools *.py *.css *.html *.js

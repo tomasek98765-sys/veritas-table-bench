@@ -23,13 +23,35 @@ def _copy(packet, original, destination):
     return run
 
 
-def _write(project, runs, dest):
+def _handoff(project, copies, dest, pins):
+    """Check optional operator digests on the same snapshots we will grade."""
+    from . import return_check
+
+    if not pins:
+        return
+    if project.practice or len(pins) != 2:
+        raise ValueError("use two return digests in assignment order for a planned comparison")
+    lab_project.names(project.plan)
+    raw = read_file(project.plan / "registration.json", 1024 * 1024)
+    if digest(raw) != project.registration:
+        raise ValueError("different registration digest")
+    declared = object_from(raw.decode(), "registration")["assignment_sha256"]
+    target = dest / "handoff"
+    target.mkdir()
+    for name, copy, pin in zip(lab_project.POSITIONS, copies, pins, strict=True):
+        assigned_reader._digest(pin, "return")
+        _, data = return_check.inspect(project.plan / name, declared[name], copy, expected=pin)
+        (target / (name + ".json")).write_bytes(encoded(data) + b"\n")
+
+
+def _write(project, runs, dest, pins=()):
     from .lab_page import render
 
     study = Study.create(suites(str(project.suite)))
     (dest / "returns").mkdir()
     copies = [dest / "returns" / name for name in lab_project.POSITIONS]
     readers = [_copy(study.packet, source, copy) for source, copy in zip(runs, copies, strict=True)]
+    _handoff(project, copies, dest, pins)
     report = project.verify(submissions=copies, out=dest / "audit")
     mapping = language_pairs.align(study, complete=True)
     paired = compare_pairs.summarize(study, readers, mapping)
@@ -54,7 +76,7 @@ def _write(project, runs, dest):
     return digest(raw), report
 
 
-def score(project, runs, out):
+def score(project, runs, out, *, returns=()):
     if len(runs) != 2:
         raise ValueError("supply exactly two submission folders in registration order")
     if project.practice:
@@ -67,14 +89,14 @@ def score(project, runs, out):
     lab_project.separate(runs[0], [runs[1]])
     lab_project.separate(out, [*project.additional, *runs])
     with _new_output(out) as stage:
-        return _write(project, runs, stage)
+        return _write(project, runs, stage, returns)
 
 
 def _practice_paths(project):
     return [project.folder / name / "collection/submission" for name in lab_project.POSITIONS]
 
 
-def verify(project, result, expected):
+def verify(project, result, expected, *, returns=()):
     assigned_reader._digest(expected, "result")
     if project.practice:
         if result != project.results:
@@ -85,6 +107,13 @@ def verify(project, result, expected):
     raw = read_file(result / LOCK, 65536)
     if digest(raw) != expected or object_from(raw.decode(), LOCK).get("project_sha256") != project.sha256:
         raise ValueError("different result SHA-256 or project")
+    files = object_from(raw.decode(), LOCK).get("files")
+    if type(files) is not dict:
+        raise ValueError("invalid result file list")
+    pins = tuple(files["handoff/" + name + ".json"] for name in lab_project.POSITIONS
+                 if "handoff/" + name + ".json" in files)
+    if returns and tuple(returns) != pins:
+        raise ValueError("operator digests do not match the recorded handoff")
     if lab_project.names(result / "returns") != set(lab_project.POSITIONS):
         raise ValueError("expected the original two submissions")
     runs = [result / "returns" / name for name in lab_project.POSITIONS]
@@ -101,7 +130,7 @@ def verify(project, result, expected):
             lab_project.check_tree(log, copy)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        pin, report = _write(project, runs, folder)
+        pin, report = _write(project, runs, folder, pins)
         if pin != expected:
             raise ValueError("the reconstructed result digest differs from the original")
         lab_project.check_tree(folder, result)

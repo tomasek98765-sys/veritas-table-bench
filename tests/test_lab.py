@@ -13,7 +13,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from tools import assigned_example, assigned_reader, lab, lab_page, lab_project as project, lab_result as result
-from tools import collection_links, verify_release
+from tools import collection_links, return_check, verify_release
 from veritas.protocol import Study, digest, encoded, suites
 from veritas.study import example, example_system
 from .test_key_review import decisions
@@ -261,14 +261,26 @@ class Planned(unittest.TestCase):
             params = ("--project", locked, "--sha256", pin)
             cli("score", *params, "--run", runs[1], "--run", runs[0], "--out", out, expected=2)
             self.assertFalse(out.exists())
-            log = cli("score", *params, "--run", runs[0], "--run", runs[1], "--out", out,
-                      "--fail-on", "regression", expected=1)
+            assignments = [p.plan / name for name in project.POSITIONS]
+            receipts = [return_check.inspect(a, digest((a / "assignment.json").read_bytes()), run)[0]
+                        for a, run in zip(assignments, runs, strict=True)]
+            score = ("score", *params, "--run", runs[0], "--run", runs[1], "--out", out)
+            cli(*score, "--return-sha256", receipts[0], expected=2)
+            cli(*score, "--return-sha256", receipts[1], "--return-sha256", receipts[0], expected=2)
+            self.assertFalse(out.exists())
+            pins = ("--return-sha256", receipts[0], "--return-sha256", receipts[1])
+            log = cli(*score, *pins, "--fail-on", "regression", expected=1)
+            for name, receipt in zip(project.POSITIONS, receipts, strict=True):
+                self.assertEqual(digest((out / "handoff" / (name + ".json")).read_bytes()), receipt)
             self.assertIn("Triggered regression", log)
             for folder in runs:
                 shutil.rmtree(folder)
             rp = digest((out / result.LOCK).read_bytes())
-            text = cli("verify", *params, "--result", out, "--result-sha256", rp,
-                       "--fail-on", "new-unsupported", expected=1)
+            verify = ("verify", *params, "--result", out, "--result-sha256", rp)
+            cli(*verify, "--return-sha256", receipts[0], "--return-sha256", "0" * 64, expected=2)
+            text = cli(*verify, *pins, "--fail-on", "new-unsupported", expected=1)
+            self.assertIn("Both operator digests match", text)
+            self.assertIn(rp, cli(*verify))
             self.assertIn("Triggered new-unsupported", text)
 
     def test_external_plan_rejects_the_tutorial_even_after_a_value_edit(self):

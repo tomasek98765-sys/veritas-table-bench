@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -302,6 +302,41 @@ def check_lab(files, source):
                 and b"Lab.py verify" in files[guide], "missing project guide")
 
 
+def check_stable(files, source):
+    """Check the isolated handoff tool and the exact offline teaching pages as data."""
+    name = "share/Veritas-Return.pyz"
+    require(files.get(name), "missing return checker")
+    program = contents(files[name], limit=1024 * 1024)
+    core = ("__init__ data scoring batches ingest datasets baselines prompts packets protocol "
+            "study_files submission report cli study_zip reader")
+    modules = {"LICENSE"} | {folder + "/" + key + ".py" for folder, items in
+                            (("veritas", core), ("tools", "__init__ assigned_reader return_check"))
+                            for key in items.split()}
+    require(set(program) == modules | {"__main__.py", "veritas/territories.py"}
+            and all(program[k] == source.get(k) for k in modules), "unexpected return checker content")
+    require(program["__main__.py"] == b"from tools.return_check import main\nraise SystemExit(main())\n"
+            and sha256(program["veritas/territories.py"]).hexdigest() ==
+            "4d16834dbdfe39d43ad000af9dbba9151d6690b23bcdd429e2e84218297d4471", "invalid return launcher or notice")
+    shares = {p.removeprefix("share/"): b for p, b in files.items()
+              if p.startswith("share/") and p != "share/SHA256SUMS"}
+    require(files.get("share/SHA256SUMS") == inventory(shares), "different operator manifest")
+    for lang, suffix, pin in (
+            ("en", "", "158c0750bdb0508cf4574a425513a5abee4f47bc949e377d88264f986741badd"),
+            ("cs", ".cs", "f37a84e39c46d817208c9ea67d1485b92f2881f32a125a6c697100c657dfadb4")):
+        home = files.get("index" + suffix + ".html", b"")
+        intro = "FirstSteps" + suffix + ".html"
+        raw = files.get("explore/" + intro, b"")
+        require(raw == source.get("docs/demo/" + intro) and sha256(raw).hexdigest() == pin,
+                "different tutorial " + lang)
+        require(f'href="explore/{intro}"'.encode() in home and f'href="{name}"'.encode() in home,
+                "missing tutorial or return checker link")
+        for topic, example in (("returns", b"--return-sha256"), ("compatibility", b"verify.py --strict")):
+            guide = "guides/" + topic + suffix + ".html"
+            page = files.get(guide, b"")
+            require(f'<html lang="{lang}"'.encode() in page and example in page
+                    and f'href="{guide}"'.encode() in home, "missing or incomplete guide " + guide)
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -344,6 +379,8 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
+    if version == "1.0.0":
+        check_stable(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

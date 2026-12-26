@@ -5,7 +5,15 @@ relevant words in the question and identify the source rows that justify your
 answer. For a software bug, include the smallest command or sequence of clicks
 that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
+## First contribution
+
+Try [three questions](docs/demo/FirstSteps.html) or the [Czech version](docs/demo/FirstSteps.cs.html) in a browser. For an offline comparison run `python -BS -m tools.lab practice --out runs/first` from the source checkout. Start with an empty destination. Both rules pass all eight ordinary lookups. Find one of the twelve failures of the ID-only rule in **runs/first/result/index.html** and explain which selector fails.
+
+A useful first change could clarify that case, add a regression test for an uncovered edge case or improve a translation. Keep examples small and authorized for public release. For new language tasks document the translators, question pairing, source licenses and review. Keep results separate until the inputs and protocol have been reviewed.
+
 ## Contribute a measured result
+
+For a planned two-reader comparison follow the [Lab guide](docs/lab.md) and [return checks](docs/returns.md) ([česky](docs/returns.cs.md)). Keep both operators’ checksums before transfer. Document any missing evidence. Do not commit full project folders, receipts, pending logs or private data.
 
 Before collecting replies, [check for overlapping inputs](docs/overlap.md). Describe the prior packets you checked and which repeats are deliberate. Retain the report checksum. Keep witness IDs private. A clean report alone cannot certify training history.
 
@@ -37,7 +45,7 @@ To inspect a contribution in a browser, add **--html** when regenerating the rep
 
 ## Run the checks
 
-The [research collection guide](docs/research.md#build-from-source) explains how to regenerate the five standalone demos, check the research tests and assemble the single ZIP. Keep the frozen studies and the original wheel intact.
+The [research collection guide](docs/research.md#build-from-source) explains how to regenerate the study pages, check the research tests and assemble the single ZIP. Keep the frozen studies and the original wheel intact.
 
 From the repository root, use Python 3.10 or later. The core tests need only
 the standard library. Discovery includes the research tests. Tests for optional
@@ -93,6 +101,8 @@ For an optional layout and download test, install Playwright in a separate devel
 The version in the guides describes the current source. Keep the public ZIP, wheel and checksum links on the last verified download until the new files are available. When updating the download links, update the visible version in both guides and `PUBLISHED` in `tests/test_downloads.py` together.
 
 In a clean Git checkout, place the [two 0.3.0 inputs](docs/collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**, then run **python -B -m tools.public_release --baseline ../frozen --out runs/dist**. Use an environment with pip, setuptools 77.0.3 or newer and wheel installed. The builder checks every non-hidden project file in the Python source distribution against the Git snapshot. Include new charts, checksums and other replay inputs in **MANIFEST.in**.
+
+Use the [compatibility checks](docs/compatibility.md) before changing report readers, saved results or the registered study format. Run the offline tutorial and delivery tests in [Development checks](DEVELOPMENT.md). Keep a clean copy of each earlier release for replay.
 
 The builder regenerates the core dashboard and verifies the study collection from recorded outputs. It stages the full bilingual ZIP, a standalone dashboard, a Python wheel and SHA-256 checksums. The standalone dashboard carries the five original tasks. The ZIP carries all twelve. See the [rebuild guide](docs/research.md#build-from-source) for the version boundaries. To compare builds, use the same Python, compression and build tool versions.
 

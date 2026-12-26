@@ -4,9 +4,32 @@
 
 **Does the cited row answer the question?** Veritas checks the decision, value, unit and exact source rows. It tests corrections, conflicting selectors and missing data in English and Czech.
 
-**0.9.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/Veritas-0.9.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/veritas_table_bench-0.9.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.9.0/SHA256SUMS)
+**1.0.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/Veritas-1.0.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/veritas_table_bench-1.0.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.0.0/SHA256SUMS)
 
-**[From your own CSV to a comparison](docs/lab.md)** · In the extracted ZIP run `python -IBS Lab.py practice --out trial --lang en`. Open **trial/result/index.html** to see how an ID-only rule passes all eight ordinary lookups but just 12 out of 24 overall. Try pausing, verifying the result or planning two independent assignments.
+Extract **Veritas-1.0.0.zip** and open **index.html** or **index.cs.html** for Czech. Choose **Try three questions**. Start with a four-row table where two values match. Then try a conflict and a missing name. You only need a browser.
+
+Use **Download the full ZIP** above. GitHub’s automatic **Source code (zip)** contains the source tree. For just the tutorial, choose **Download raw file** on [the three-question page](docs/demo/FirstSteps.html).
+
+## What a citation check catches
+
+![Both readers returned the correct age of 43.2 for Sokolov but cited Cheb. The published ages are identical.](docs/demo/overview.png)
+
+On 192 lookups in real [Czech Statistical Office data](experiments/districts/CREDIT.txt), two small locally trained models gave **40** and **20** correct measurements with incorrect citations. A value-and-unit check missed all of these. [See the first replies and reproduce the result](experiments/districts/README.md).
+
+## Try a comparison without an API
+
+Run this in the folder containing **Lab.py** with Python 3.10 or later.
+
+~~~sh
+python -IBS Lab.py practice --out trial --lang en
+~~~
+
+Open **trial/result/index.html**. Both lookup rules get 8/8 ordinary questions right. Include conflicts and missing names and the ID-only rule gets **12/24**. The rule checking both ID and name gets **24/24**. All 12 wrong numbers appear in the rows cited. This exercise compares two rules. The studies below measure model responses separately.
+
+[Use your own CSV or resume a run](docs/lab.md) · [Verify the files you receive](docs/returns.md) · [Check versions and downloads](docs/compatibility.md)
+
+<details>
+<summary>More results, guides and the original 0.3.0 release</summary>
 
 **[Check for overlap before testing](docs/overlap.md)** · The 12 public task packets contain 11,680 requests but 10,816 distinct prompts. Compare a new packet without the answer key. Try two controlled copies that defeat an exact ID check.
 
@@ -16,15 +39,11 @@
 
 **[Review answers before opening the key](docs/queue.md)** · Try both archived readers and see when checking uncertain replies first beats reviewing by ID, and when it misses errors.
 
-Extract **Veritas-0.9.0.zip** and open **index.html**. Start with the two districts below, then try the examples or download one of twelve tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
-
 **For existing users** · [Version 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) is still available. The study engine stays at 0.3.0 so the original plans and reports remain reproducible.
 
 [Open the Districts-576 example](docs/demo/Districts-576.html) · [Get started](docs/research.md) · [Check a saved batch](docs/batch-responses.md)
 
-![Both readers returned the correct age of 43.2 for Sokolov but cited Cheb. The published ages are identical.](docs/demo/overview.png)
-
-On 192 lookups in real [Czech Statistical Office data](experiments/districts/CREDIT.txt), two small locally trained models gave **40** and **20** correct measurements with incorrect citations. A value-and-unit check missed all of these. [See the first replies and reproduce the result](experiments/districts/README.md).
+</details>
 
 ## Try it
 
@@ -41,7 +60,7 @@ On GitHub, choose **Download raw file** on an HTML page and open the saved file 
 | [Five places called Olešná](docs/demo/Names.html) | Which row would you cite? Compare the [first replies and controls](experiments/names/README.md) on 240 questions. |
 | Full offline ZIP | Open **index.html** for English or **index.cs.html** for Czech. The **explore/reader-tasks/** folder contains the twelve task packets without answer keys. |
 | Verify the results | Run `python -BS -m tools.recheck` from the source root. [Rebuild the evidence](docs/research.md#verify-a-trusted-extraction) for 9,636 neural replies and 4,848 separate rule checks without a model service. |
-| Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for the full offline folder. |
+| Source checkout | Open **START.html** for 500 Czech and English questions, or run the command below for the five original task packets and their offline dashboard. |
 | Your own table | Open **START.html** or **Veritas.html** and choose **Build from CSV → Try an example**. [CSV and Excel guide](docs/usage.md#custom-tables) |
 
 ~~~sh

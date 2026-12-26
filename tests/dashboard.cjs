@@ -30,7 +30,7 @@ class Element {
   close(){this.open=false;}
 }
 
-function boot(json,locale){
+function boot(json,locale,hash){
   const nodes = new Map;
   const document = {
     documentElement:new Element("html"),
@@ -58,7 +58,7 @@ function boot(json,locale){
   }
   // Older embedded browsers lack replaceChildren and Object.hasOwn.
   const sandbox = vm.createContext({document,getComputedStyle,TextDecoder,TextEncoder,navigator:{language:locale},
-    crypto:require("node:crypto").webcrypto});
+    location:hash===undefined ? undefined : {hash},crypto:require("node:crypto").webcrypto});
   vm.runInContext("delete Object.hasOwn",sandbox);
   vm.runInContext(client,sandbox,{timeout:3000});
   return {document,$:document.getElementById};
@@ -736,6 +736,20 @@ async function readerTest(){
   assert.ok(pressed(ui("report").lastChild));
 }
 async function builderTest(){
+  for (const language of ["cs","en"]) {
+    for (const action of ["csv","saved"]) {
+      const {document,$:ui}=boot(packet,language==="cs" ? "en-US" : "cs-CZ","#"+action+"-"+language);
+      assert.equal(document.documentElement.lang,language);
+      assert.equal(!!ui("builder").open,action==="csv");
+      assert.equal(!!ui("files").open,action==="saved");
+      assert.equal(ui("question").textContent,boot(packet).$("question").textContent);
+    }
+  }
+  for(const hash of ["#csv-en?path=test","#csv-en-other","#saved-de","#reader-cs","#csv-%65n"]) {
+    const {document,$:ui}=boot(packet,"cs-CZ",hash);
+    assert.equal(document.documentElement.lang,"cs");
+    assert.ok(!ui("builder").open && !ui("files").open);
+  }
   for (const english of [false,true]) {
     const {$:ui}=boot(packet);
     if (english) ui("en").onclick();

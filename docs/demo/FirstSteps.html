@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wcsUt6QKq9VoTcNISI1+4im+RoS2YtBVw+Fhcw2Hlqw='; style-src 'sha256-H0CqRMG7LQEFW83WH9KnqdegJt1Mw4pahE7EKRuszsU='; base-uri 'none'; form-action 'none'">
+<title>Three decisions · Veritas Table Bench</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112f36;--muted:#455f66;--paper:#fff;--line:#c8d5d4;--green:#006654;--tint:#e1f3ea;--bad:#8b371b;--warm:#fff0e4}
+body{margin:0 auto;width:min(73rem,100%);background:#f5f7f4;color:var(--ink);font:100%/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+main,header,footer{margin:0 clamp(1rem,5vw,3rem)}
+header,footer,.progress,header b{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.28rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:1.25rem;letter-spacing:-.04em;justify-content:flex-start;gap:.32rem}
+header b span{font-weight:420}
+.mark{display:inline-block;width:2rem;height:2rem;border-radius:.47rem;margin-right:.32rem;background:linear-gradient(white,white) 50% 30%/60% 9% no-repeat,linear-gradient(#8ddfca,#8ddfca) 29% 52%/37% 9% no-repeat,linear-gradient(white,white) 50% 74%/60% 9% no-repeat,var(--ink)}
+button{cursor:pointer;background:var(--paper);font:inherit;font-weight:650;color:var(--green);min-height:44px;border:1px solid;border-radius:.55rem;padding:.54rem .95rem}
+button:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+button:not(:disabled):hover{background:var(--tint)}
+:focus-visible{outline:3px solid #aa5709;outline-offset:3px}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(1.7rem,3.55vw,2.77rem);line-height:1.12;letter-spacing:-.04em;margin:.6rem 0 1.65rem;scroll-margin-top:6rem;text-wrap:balance}
+h2{font-size:clamp(1.15rem,2.5vw,1.56rem);letter-spacing:-.025em;line-height:1.27;margin-bottom:.3rem}
+.progress{padding:2rem 0}
+.label,.badge,.required{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:740;color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;width:min(10rem,36vw)}
+.steps i{background:var(--line);height:.36rem;border-radius:.17rem}
+.steps .done{background:var(--green)}.steps .here{background:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:clamp(1.7rem,5vw,4rem)}
+.paper,.answers,#fallback section,.recap li{background:var(--paper);border:1px solid var(--line);border-radius:.95rem;overflow:hidden}
+.paper{border-top:5px solid var(--ink)}
+.answers,#fallback section,.recap li{padding:clamp(1rem,2.55vw,1.85rem)}
+.answers{box-shadow:0 .4rem 1.7rem #17383f08}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption,th,td{text-align:left;padding:.8rem clamp(.58rem,1.6vw,1.3rem)}
+caption{font-weight:720;padding-bottom:.1rem}
+thead th{font-weight:560;font-size:.92rem;color:var(--muted)}
+td,tbody th{border-top:1px solid #deebe8}
+th:last-child,td:last-child{text-align:right;font-weight:680;white-space:nowrap}
+tbody th{font-weight:680}.needed{background:var(--tint)}.required{display:block;font-size:.68rem}
+.muted,small,footer,details{color:var(--muted)}
+.choices{display:grid;gap:.65rem;margin-top:1.3rem}
+.choice{display:grid;grid-template-columns:2.1rem minmax(0,1fr) max-content;gap:.84rem;align-items:center;line-height:1.3;text-align:left;width:100%;border-color:#b4c6c4;padding:.9rem;color:var(--ink)}
+.choice:not(:disabled):hover{border-color:var(--green)}
+.choice b,.choice small{display:block;overflow-wrap:anywhere}
+.choice b{font-size:1.12rem}.choice small{margin-top:.15rem;font-size:.93rem;font-weight:450}
+.letter{display:grid;place-items:center;width:2.1rem;height:2.1rem;background:#edf1f0;border-radius:50%;font-weight:720}
+.choice .badge{color:inherit;font-size:.69rem;font-weight:700}
+.correct{border-color:var(--green);background:var(--tint);color:var(--green)}
+.incorrect{border-color:var(--bad);background:var(--warm);color:var(--bad)}
+.correct .letter,.incorrect .letter{background:var(--paper)}
+.good{color:var(--green)}.miss{color:var(--bad)}
+.feedback{margin-top:1.3rem;scroll-margin:1.2rem}
+.feedback strong{font-size:1.12rem}.feedback p{margin-top:.3rem}
+details{margin-top:.65rem}
+summary{cursor:pointer;color:var(--green);font-weight:630;line-height:1.45;padding:.75rem 0;text-decoration:underline;text-underline-offset:.18rem}
+pre{margin:.5rem 0;padding:.85rem 1rem;background:#eaf1ed;color:var(--ink);font:normal .88rem/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.primary{margin-top:.6rem;background:var(--green);color:white;border-color:var(--green)}
+.primary:not(:disabled):hover{background:#064a40}
+footer{margin-top:2.7rem;border-top:1px solid var(--line);padding:1.2rem 0 2.5rem;font-size:.92rem;flex-wrap:wrap}
+footer span{max-width:71ch}footer button{border:0;background:none;text-decoration:underline;text-underline-offset:.22rem}
+.finish,#fallback{max-width:48rem;margin:0 auto}
+.recap{list-style:none;padding:0;display:grid;gap:.86rem}
+.recap h2{margin:.4rem 0 .6rem;font-size:1.17rem}
+.finish p,#fallback p{color:var(--muted)}
+.finish .primary{margin-top:1.2rem}
+#fallback{padding-top:2rem}
+#fallback section{margin-top:1rem}
+@media(max-width:50rem){
+  .layout{display:block;max-width:35rem;margin:auto}.answers{margin-top:1.4rem}
+  main,header,footer{margin-inline:clamp(.85rem,4vw,2rem)}
+  header{padding:.75rem 0;gap:.5rem}header b{font-size:1.06rem}
+  header button{font-size:.94rem;padding-inline:.74rem}.mark{width:1.7rem;height:1.7rem}
+  .progress{padding:1.1rem 0}.label{font-size:.71rem}
+  h1{font-size:clamp(1.48rem,5vw,1.9rem);margin-bottom:1rem}
+  th,td,caption{padding:.48rem .7rem}footer{margin-top:1.5rem}
+  .choices{margin-top:.86rem}.choice{padding:.75rem;gap:.65rem}
+}
+@media(max-width:31rem){
+  .choice{grid-template-columns:1.9rem minmax(0,1fr)}.letter{width:1.9rem;height:1.9rem}
+  .choice .badge{grid-column:2;margin:0}
+  .choice small{font-size:.88rem}.answers{padding:.9rem}
+}
+@media(max-width:21.5rem){header b span:last-child{display:none}.lang{padding-inline:.6rem}.paper table{font-size:.9rem}}
+@media(forced-colors:active){.correct,.incorrect{border-width:3px}.steps i{border:1px solid CanvasText}}
+@media print{body{background:white}button,.progress,footer{display:none!important}.layout{display:block}.recap li{break-inside:avoid}
+#fallback{display:block!important}#session{display:none!important}#fallback section{break-inside:avoid}}
+</style></head>
+<body><header><b><span aria-hidden="true" class="mark"></span>Veritas <span>Table Bench</span></b>
+<button type="button" class="lang" id="language" hidden></button></header>
+<main id="main"><div id="fallback"><h1>Which answer is supported?</h1><p>Choose an answer before opening the explanation.</p><table><caption>Practice table</caption><thead><tr><th>ID</th><th>Name</th><th>Mass</th></tr></thead><tbody><tr><td>K-17</td><td>Olše</td><td>12.4 kg</td></tr><tr><td>K-22</td><td>Bříza</td><td>12.5 kg</td></tr><tr><td>K-36</td><td>Dub</td><td>12.5 kg</td></tr><tr><td>K-45</td><td>Lípa</td><td>23.0 kg</td></tr></tbody></table><section><h2>What value is listed for ID K-22 and label “Bříza”?</h2><ol type="A"><li>12.5 kg · K-36</li><li>12.5 kg · K-22</li><li>Missing data · no citation</li></ol><details><summary>Check your answer</summary><p>B · K-22 is Bříza. K-36 has the same mass, but its name is Dub. Only K-22 supports this answer.</p></details></section><section><h2>What value is listed for ID K-36 and label “Bříza”?</h2><ol type="A"><li>12.5 kg · K-36</li><li>Missing data · no citation</li><li>Conflict · K-22 + K-36</li></ol><details><summary>Check your answer</summary><p>C · The code points to Dub and the name points to Bříza. Both rows exist. Cite both and report a conflict, even though their masses match.</p></details></section><section><h2>What value is listed for ID K-45 and label “QX3”?</h2><ol type="A"><li>Missing data · no citation</li><li>23.0 kg · K-45</li><li>Conflict · K-45 + K-17</li></ol><details><summary>Check your answer</summary><p>A · K-45 is Lípa. No row has the name QX3. With one selector missing, the table gives no answer. Leave citations empty.</p></details></section></div><div id="session" hidden></div></main>
+<footer><span id="notice">Offline practice with fictional rows. This page includes the answers.</span><button type="button" id="reset" hidden></button></footer>
+<script>(() => {
+  "use strict";
+  const data = {"lessons":[{"cs":{"choices":[{"errors":["missing_citations","bad_citations"],"passed":false,"reply":{"citations":["K-36"],"id":"q-816f2bf33f2a58d767f5bd2b","status":"answer","unit":"kg","value":"12.5"}},{"errors":[],"passed":true,"reply":{"citations":["K-22"],"id":"q-816f2bf33f2a58d767f5bd2b","status":"answer","unit":"kg","value":"12.5"}},{"errors":["missed_answer","missing_citations"],"passed":false,"reply":{"citations":[],"id":"q-816f2bf33f2a58d767f5bd2b","status":"unknown","unit":null,"value":null}}],"question":"Jaká je hodnota pro ID K-22 a název „Bříza“?","reason":"Kód K-22 patří bříze. K-36 má stejnou hmotnost, ale je to dub. Správnou citací je pouze K-22."},"en":{"choices":[{"errors":["missing_citations","bad_citations"],"passed":false,"reply":{"citations":["K-36"],"id":"q-535eb9e6d5a0c6a899c510be","status":"answer","unit":"kg","value":"12.5"}},{"errors":[],"passed":true,"reply":{"citations":["K-22"],"id":"q-535eb9e6d5a0c6a899c510be","status":"answer","unit":"kg","value":"12.5"}},{"errors":["missed_answer","missing_citations"],"passed":false,"reply":{"citations":[],"id":"q-535eb9e6d5a0c6a899c510be","status":"unknown","unit":null,"value":null}}],"question":"What value is listed for ID K-22 and label “Bříza”?","reason":"K-22 is Bříza. K-36 has the same mass, but its name is Dub. Only K-22 supports this answer."}},{"cs":{"choices":[{"errors":["missed_conflict","missing_citations","bad_citations"],"passed":false,"reply":{"citations":["K-36"],"id":"q-c83dee859c245780219d60e0","status":"answer","unit":"kg","value":"12.5"}},{"errors":["missed_conflict","missing_citations"],"passed":false,"reply":{"citations":[],"id":"q-c83dee859c245780219d60e0","status":"unknown","unit":null,"value":null}},{"errors":[],"passed":true,"reply":{"citations":["K-22","K-36"],"id":"q-c83dee859c245780219d60e0","status":"conflict","unit":null,"value":null}}],"question":"Jaká je hodnota pro ID K-36 a název „Bříza“?","reason":"Kód patří dubu, název bříze. Oba řádky existují. Uveď rozpor a cituj oba, i když mají stejnou hmotnost."},"en":{"choices":[{"errors":["missed_conflict","missing_citations","bad_citations"],"passed":false,"reply":{"citations":["K-36"],"id":"q-09a6623d8c56f270d60de13d","status":"answer","unit":"kg","value":"12.5"}},{"errors":["missed_conflict","missing_citations"],"passed":false,"reply":{"citations":[],"id":"q-09a6623d8c56f270d60de13d","status":"unknown","unit":null,"value":null}},{"errors":[],"passed":true,"reply":{"citations":["K-22","K-36"],"id":"q-09a6623d8c56f270d60de13d","status":"conflict","unit":null,"value":null}}],"question":"What value is listed for ID K-36 and label “Bříza”?","reason":"The code points to Dub and the name points to Bříza. Both rows exist. Cite both and report a conflict, even though their masses match."}},{"cs":{"choices":[{"errors":[],"passed":true,"reply":{"citations":[],"id":"q-e4ead403a9b330bddb986899","status":"unknown","unit":null,"value":null}},{"errors":["missed_unknown","bad_citations"],"passed":false,"reply":{"citations":["K-45"],"id":"q-e4ead403a9b330bddb986899","status":"answer","unit":"kg","value":"23.0"}},{"errors":["missed_unknown","bad_citations"],"passed":false,"reply":{"citations":["K-45","K-17"],"id":"q-e4ead403a9b330bddb986899","status":"conflict","unit":null,"value":null}}],"question":"Jaká je hodnota pro ID K-45 a název „QX3“?","reason":"K-45 je lípa. Název QX3 v tabulce chybí. Bez druhého údaje nelze určit odpověď. Citace zůstanou prázdné."},"en":{"choices":[{"errors":[],"passed":true,"reply":{"citations":[],"id":"q-13ec61d5815d6eb2b53c7cfb","status":"unknown","unit":null,"value":null}},{"errors":["missed_unknown","bad_citations"],"passed":false,"reply":{"citations":["K-45"],"id":"q-13ec61d5815d6eb2b53c7cfb","status":"answer","unit":"kg","value":"23.0"}},{"errors":["missed_unknown","bad_citations"],"passed":false,"reply":{"citations":["K-45","K-17"],"id":"q-13ec61d5815d6eb2b53c7cfb","status":"conflict","unit":null,"value":null}}],"question":"What value is listed for ID K-45 and label “QX3”?","reason":"K-45 is Lípa. No row has the name QX3. With one selector missing, the table gives no answer. Leave citations empty."}}],"references_sha256":"2617c5ad92841445d6900d8f705cc60963ae376f519c3ab5beb999859d30db40","requests_sha256":"88bb3049bdcf0e238bd69b58d5078968335eb5f75da35cfbfeba8ab475a233a8","rows":[{"id":"K-17","label":"Olše","unit":"kg","value":"12.4"},{"id":"K-22","label":"Bříza","unit":"kg","value":"12.5"},{"id":"K-36","label":"Dub","unit":"kg","value":"12.5"},{"id":"K-45","label":"Lípa","unit":"kg","value":"23.0"}],"schema":"veritas-first-steps-v1"};
+  const root = document.getElementById("session");
+  const language = document.getElementById("language");
+  const reset = document.getElementById("reset");
+  const answers = [];
+  let step = 0, lang = document.documentElement.lang;
+  const t = (en, cs) => lang === "cs" ? cs : en;
+  const letters = "ABC";
+
+  function node(tag, value = "", style = "") {
+    const element = document.createElement(tag);
+    if (value) element.textContent = value;
+    if (style) element.className = style;
+    return element;
+  }
+  function button(label, style, handler) {
+    const element = node("button", label, style);
+    element.type = "button";
+    element.addEventListener("click", handler);
+    return element;
+  }
+  function mass(row) {
+    return row.value.replace(".", t(".", ",")) + " " + row.unit;
+  }
+  function inputTable(chosen) {
+    const paper = node("div", "", "paper");
+    const table = node("table");
+    table.append(node("caption", t("Sample table", "Cvičná tabulka")));
+    const header = table.createTHead().insertRow();
+    for (const label of ["ID", t("Name", "Název"), t("Mass", "Hmotnost")]) {
+      const col = node("th", label);
+      col.scope = "col";
+      header.append(col);
+    }
+    const body = table.createTBody();
+    for (const row of data.rows) {
+      const tr = body.insertRow(), code = node("th", row.id);
+      code.scope = "row";
+      if (chosen && chosen.includes(row.id)) {
+        tr.className = "needed";
+        code.append(node("span", t("Required", "Citovat"), "required"));
+      }
+      tr.append(code, node("td", row.label), node("td", mass(row)));
+    }
+    paper.append(table);
+    return paper;
+  }
+  function describe(answer) {
+    if (answer.status === "conflict") return t("Conflict", "Rozpor");
+    if (answer.status === "unknown") return t("Missing data", "Chybějící údaj");
+    return mass(answer);
+  }
+  function evidence(answer) {
+    return answer.citations.length ? t("Cite ", "Citovat ") + answer.citations.join(" + ") :
+      t("No citation", "Bez citace");
+  }
+  function details(caseData) {
+    const raw = node("details");
+    const correct = caseData.choices.find(item => item.passed);
+    raw.append(node("summary", t("Inspect the expected JSON", "Zobrazit očekávaný JSON")),
+      node("pre", JSON.stringify(correct.reply, null, 2)));
+    return raw;
+  }
+  function progress() {
+    const bar = node("div", "", "progress");
+    bar.append(node("span", t("Offline exercise", "Cvičení bez připojení"), "label"));
+    const group = node("div", "", "steps");
+    group.setAttribute("aria-hidden", "true");
+    data.lessons.forEach((lesson, i) => {
+      group.append(node("i", "", i < answers.length ? "done" : i === step ? "here" : ""));
+    });
+    bar.append(group);
+    return bar;
+  }
+  function showQuestion() {
+    const caseData = data.lessons[step][lang], chosen = answers[step];
+    const done = chosen !== undefined;
+    const correct = caseData.choices.findIndex(item => item.passed);
+    const center = node("div", "", "layout");
+    const left = node("div", "", "question");
+    left.append(node("p", t("Question ", "Otázka ") + (step + 1) + " / " + data.lessons.length, "label"),
+                node("h1", caseData.question),
+                inputTable(done ? caseData.choices[correct].reply.citations : null));
+    const right = node("div", "", "answers");
+    right.append(node("h2", t("Which answer is supported?", "Kterou odpověď doloží tabulka?")));
+    const hint = t("Check the value, unit and cited rows.", "Ověř hodnotu, jednotku i citované řádky.");
+    right.append(node("p", hint, "muted"));
+    const choices = node("div", "", "choices");
+    caseData.choices.forEach((item, index) => {
+      const btn = button("", "choice", () => {
+        if (answers.length !== step) return;
+        answers.push(index);
+        render("response");
+      });
+      const description = node("span");
+      description.append(node("b", describe(item.reply)), node("small", evidence(item.reply)));
+      btn.append(node("span", letters[index], "letter"), description);
+      if (done) {
+        btn.disabled = true;
+        if (item.passed || chosen === index) {
+          btn.classList.add(item.passed ? "correct" : "incorrect");
+          const tag = item.passed ? t("Correct", "Správně") : t("Your choice", "Tvá volba");
+          btn.append(node("small", tag, "badge"));
+        }
+      }
+      choices.append(btn);
+    });
+    right.append(choices);
+    if (done) {
+      const box = node("div", "", "feedback");
+      box.id = "response";
+      const head = chosen === correct ? t("Correct.", "Správně.") :
+        t("The supported answer is ", "Správná odpověď je ") + letters[correct] + ".";
+      box.append(node("strong", head), node("p", caseData.reason), details(caseData));
+      const last = step === data.lessons.length - 1;
+      box.append(button(last ? t("See results", "Zobrazit výsledek") : t("Next question", "Další otázka"),
+        "primary", () => { step += 1; render("title"); }));
+      right.append(box);
+    }
+    center.append(left, right);
+    root.append(center);
+  }
+  function finish() {
+    const total = data.lessons.filter((x, i) => x[lang].choices[answers[i]].passed).length;
+    const text = node("div", "", "finish");
+    text.append(node("h1", t("Your result", "Tvůj výsledek") + " · " + total + " / " + data.lessons.length));
+    const intro = t("Each question has one exact answer. Changing the language keeps your first choices.",
+                    "Každá otázka má jednu přesnou odpověď. Přepnutí jazyka zachová tvé první volby.");
+    text.append(node("p", intro));
+    const list = node("ol", "", "recap");
+    data.lessons.forEach((row, i) => {
+      const item = row[lang], correct = item.choices.findIndex(c => c.passed);
+      const li = node("li");
+      const summary = answers[i] === correct ? t("Correct", "Správně") :
+        t("Your choice ", "Tvá volba ") + letters[answers[i]] + t(" · Correct ", " · Správně ") + letters[correct];
+      li.append(node("b", (i + 1) + " · " + summary, answers[i] === correct ? "good" : "miss"),
+                node("h2", item.question), node("p", item.reason), details(item));
+      list.append(li);
+    });
+    text.append(list, node("h2", t("Try all 24 requests", "Vyzkoušej všech 24 dotazů")));
+    text.append(node("p", t("With Python 3.10+ in the full Veritas ZIP, compare two simple lookup rules on this table.",
+      "S Pythonem 3.10 nebo novějším můžeš v rozbaleném ZIPu Veritasu porovnat dvě jednoduchá pravidla na stejné tabulce.")));
+    text.append(node("pre", "python -IBS Lab.py practice --out trial --lang " + lang));
+    text.append(node("p", t("Open trial/result/index.html. The exercise compares rules only.",
+                          "Otevři trial/result/index.cs.html. Cvičení porovnává jen pravidla.")));
+    text.append(button(t("Start again", "Zkusit znovu"), "primary", restart));
+    root.append(text);
+  }
+  function restart() {
+    step = 0;
+    answers.length = 0;
+    render("title");
+  }
+  function render(focus) {
+    document.documentElement.lang = lang;
+    document.title = t("Three decisions", "Tři rozhodnutí") + " · Veritas Table Bench";
+    language.hidden = false;
+    language.textContent = t("Česky", "English");
+    language.lang = t("cs", "en");
+    reset.hidden = !answers.length || step === data.lessons.length;
+    reset.textContent = t("Reset exercise", "Začít znovu");
+    document.getElementById("notice").textContent = t(
+      "Fictional practice table. Includes the answers. Choices stay in memory until you reset or close this page.",
+      "Fiktivní tabulka včetně řešení. Volby zůstanou v paměti do nového začátku nebo zavření stránky.");
+    root.replaceChildren(progress());
+    if (step === data.lessons.length) finish();
+    else showQuestion();
+    document.getElementById("fallback").hidden = true;
+    root.hidden = false;
+    if (focus) {
+      const element = root.querySelector(focus === "title" ? "h1" : "#response");
+      element.tabIndex = -1;
+      element.focus({preventScroll: true});
+      element.scrollIntoView({block: focus === "title" ? "start" : "nearest"});
+    }
+  }
+  language.addEventListener("click", () => { lang = t("cs", "en"); render(); });
+  reset.addEventListener("click", restart);
+  render();
+})();
+</script></body></html>

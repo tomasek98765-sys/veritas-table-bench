@@ -139,3 +139,12 @@
     }
   };
 })();
+
+// Offline start links open a blank dialog once. A fragment can never supply data or a path.
+if (typeof location !== "undefined") {
+  const entry = /^#(csv|saved)-(cs|en)$/.exec(location.hash);
+  if (entry) {
+    language(entry[2]);
+    $(entry[1] === "csv" ? "openBuilder" : "openFiles").onclick();
+  }
+}

@@ -1,7 +1,7 @@
 """Verify the frozen 0.3.0 study implementation independently of the toolkit version.
 
-The version split, previous dashboard support and platform-independent JUnit
-serialization are the only migrations. Restore the original sources for
+The reviewed changes cover version labels, dashboard entry links, report
+compatibility and platform-independent JUnit serialization. Restore the original sources for
 comparison and for packaging the frozen reader.
 """
 
@@ -22,6 +22,25 @@ XML_OUTPUTS = {
     "veritas/junit.py": (b"path", "f3d51b7ff7445ad532953c338a658845b50222dd64665c9e7197393825ffd42b"),
     "veritas/study_checks.py": (b'out / "junit.xml"', "e57dbaf209e49f4b9506770ae6b394bc8c6dcb2f33e97ff1758c4491da59823c"),
 }
+# These presentation changes open empty dialogs only. The original assets still
+# have to match both these pins and the frozen distribution byte for byte.
+START_LINKS = {
+    "veritas/assets/files.js": (b'''
+// Offline start links open a blank dialog once. A fragment can never supply data or a path.
+if (typeof location !== "undefined") {
+  const entry = /^#(csv|saved)-(cs|en)$/.exec(location.hash);
+  if (entry) {
+    language(entry[2]);
+    $(entry[1] === "csv" ? "openBuilder" : "openFiles").onclick();
+  }
+}
+''', "980b06741c534b4abd6a78d1c42d49ce1b080028dba2ec08d026cb092c85c74e"),
+    "veritas/assets/report.html": ('''  <noscript>
+    <p lang="cs"><span id="csv-cs">Import CSV</span> a <span id="saved-cs">otevření výsledků</span> vyžadují JavaScript. Níže najdeš statický přehled.</p>
+    <p lang="en"><span id="csv-en">CSV import</span> and <span id="saved-en">opening results</span> require JavaScript. A static summary follows.</p>
+  </noscript>
+'''.encode(), "cafa60dfa68c4e40714256a223c264c00a1c8e3bd5982962464c3b18db994674"),
+}
 VERSION_SPLIT = b'''
 # The version field in study plans and sessions identifies the frozen study
 # engine. Keep it separate from the distribution and interactive report version.
@@ -30,17 +49,22 @@ STUDY_VERSION = "0.3.0"
 
 
 def original(path: str, data: bytes) -> bytes:
-    if (__version__, STUDY_VERSION) != ("0.9.0", "0.3.0"):
+    if (__version__, STUDY_VERSION) != ("1.0.0", "0.3.0"):
         raise ValueError("review the study engine before changing release versions")
     if path == "veritas/__init__.py":
         if not data.endswith(VERSION_SPLIT):
             raise ValueError("unexpected study version declaration")
-        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "0.9.0"', b'__version__ = "0.3.0"')
+        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "1.0.0"', b'__version__ = "0.3.0"')
     elif path == "veritas/archive.py":
-        expected = b'    "0.3.0",\n    "0.4.0",\n    "0.5.0",\n    "0.6.0",\n    "0.7.0",\n    "0.8.0",\n    __version__,'
+        expected = b'    "0.3.0",\n    "0.4.0",\n    "0.5.0",\n    "0.6.0",\n    "0.7.0",\n    "0.8.0",\n    "0.9.0",\n    __version__,'
         if data.count(expected) != 1:
             raise ValueError("expected support for the previous report version")
         data = data.replace(expected, b"    __version__,")
+    elif path in START_LINKS:
+        addition, expected_sha = START_LINKS[path]
+        if data.count(addition) != 1 or digest(data.replace(addition, b"")) != expected_sha:
+            raise ValueError("unexpected changes to the dashboard in " + path)
+        data = data.replace(addition, b"")
     elif path in XML_OUTPUTS:
         destination, expected_sha = XML_OUTPUTS[path]
         receiver = destination if destination == b"path" else b"(" + destination + b")"

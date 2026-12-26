@@ -1,6 +1,6 @@
 # From one CSV to a verified comparison
 
-[Česky](lab.cs.md) · [Reader instructions](operator.md) · [Input overlap](overlap.md)
+[Česky](lab.cs.md) · [Reader instructions](operator.md) · [Input overlap](overlap.md) · [Verify returns](returns.md) · [Compatibility](compatibility.md)
 
 Extract the complete ZIP. Run these commands in the folder containing **Lab.py** using Python 3.10 or later. A source checkout uses `python -BS -m tools.lab` in place of `python -IBS Lab.py`. For a source checkout, keep all inputs and outputs outside version control, for example under **runs/**. If Python is called `python3` or `py -3` on your system, use that name. No package installation, network access or credentials are needed. Choose a new output folder each time.
 
@@ -71,7 +71,7 @@ For development without a reviewer omit `--key-review review.json` and record th
 
 3. Save the project digest outside **study** before giving anyone the tasks. Use this new digest for `STUDY` below. Each operator receives only **study/registration/reader-1** or **study/registration/reader-2**, plus their separate assignment digest over a trusted channel. The folders contain identical reader ZIPs and distinct assignment records. Never share **study** itself. It includes the source table and reference key.
 4. Use the [assignment instructions](assignments.md) with a separately authorized implementation. Use a fresh context for each exact user message. Keep the first response even if malformed. Record missing replies explicitly. Lab never calls a provider. Return only **run.json** and **responses.jsonl** per reader, outside the project, in folders **one** and **two**. Do not execute code from a contributor.
-5. Score the two folders in registration order. Save the result digest as `SCORED` and recheck it. The saved result includes both original submissions. Protect it like the source data.
+5. To bind submissions to independently saved digests, follow [Verify returns](returns.md) before transfer. For a comparison without these optional receipts, score the two folders in registration order. Save the result digest as `SCORED` and recheck it. The saved result includes both original submissions. Protect it like the source data.
 
 ~~~sh
 python -IBS Lab.py score --project study --sha256 STUDY --disjoint-from local-demo/suite --run one --run two --out scored --lang en

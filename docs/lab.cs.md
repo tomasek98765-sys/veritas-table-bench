@@ -1,6 +1,6 @@
 # Od jedné tabulky k ověřenému porovnání
 
-[English](lab.md) · [Pokyny pro sběr odpovědí](operator.cs.md) · [Překryv vstupů](overlap.cs.md)
+[English](lab.md) · [Pokyny pro sběr odpovědí](operator.cs.md) · [Překryv vstupů](overlap.cs.md) · [Ověření předání](returns.cs.md) · [Kompatibilita](compatibility.cs.md)
 
 Rozbal celý ZIP. Příkazy spouštěj ve složce se souborem **Lab.py** pomocí Pythonu 3.10 nebo novějšího. Ve zdrojovém repozitáři nahraď `python -IBS Lab.py` příkazem `python -BS -m tools.lab`. Při práci v repozitáři uchovávej vstupy i výstupy mimo správu verzí, například ve složce **runs/**. Podle systému může být Python dostupný pod názvem `python3` nebo `py -3`. Nepotřebuješ další balíčky, připojení ani přihlašovací údaje. Pro každý výstup zvol novou složku.
 
@@ -71,7 +71,7 @@ Při vývoji bez kontrolora vynech `--key-review review.json` a zaznamenej toto 
 
 3. Před předáním zadání si ulož otisk projektu mimo **study**. Tento nový otisk použij místo `STUDY`. Každý dostane jen **study/registration/reader-1** nebo **study/registration/reader-2** a důvěryhodnou cestou odpovídající otisk zadání. Složky obsahují shodné ZIPy s dotazy a různé záznamy zadání. Celá složka **study** obsahuje zdrojovou tabulku i řešení a nesmí se předávat.
 4. Postupuj podle [návodu k zadání](assignments.cs.md) se samostatně schválenou implementací. Pro každou přesnou uživatelskou zprávu použij čistý kontext. Zachovej první odpověď i při neplatném formátu a zaznamenej i chybějící odpovědi. Lab žádného poskytovatele nevolá. Od každého systému převezmi jen **run.json** a **responses.jsonl** ve složkách **one** a **two** mimo projekt. Nespouštěj cizí kód.
-5. Vyhodnoť obě složky v pořadí registrace. Ulož otisk výsledku jako `SCORED` a znovu jej ověř. Výsledek zahrnuje obě původní sady odpovědí. Chraň ho stejně jako zdrojová data.
+5. Pokud chceš výsledek propojit s nezávisle uloženými otisky, před odevzdáním postupuj podle [návodu k předání](returns.cs.md). Pro porovnání bez těchto volitelných dokladů vyhodnoť obě složky v pořadí registrace. Ulož otisk výsledku jako `SCORED` a znovu jej ověř. Výsledek zahrnuje obě původní sady odpovědí. Chraň ho stejně jako zdrojová data.
 
 ~~~sh
 python -IBS Lab.py score --project study --sha256 STUDY --disjoint-from local-demo/suite --run one --run two --out scored --lang cs

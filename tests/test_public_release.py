@@ -42,12 +42,21 @@ class ReleaseBoundary(unittest.TestCase):
                     self.assertEqual(len(ET.fromstring(raw).findall(".//failure")), 1)
 
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "0.9.0")
+        self.assertEqual(__version__, "1.0.0")
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
-        self.assertEqual(REPORT_VERSIONS[-7:], (STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", __version__))
-        self.assertEqual(public_release.BASE, "Veritas-0.9.0")
-        self.assertEqual(public_release.WHEEL, "veritas_table_bench-0.9.0-py3-none-any.whl")
+        self.assertEqual(REPORT_VERSIONS[-8:], (STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", __version__))
+        self.assertEqual(public_release.BASE, "Veritas-1.0.0")
+        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.0.0-py3-none-any.whl")
+
+    def test_csv_and_restore_anchors_are_the_only_changes_to_the_pinned_assets(self):
+        for path, (addition, expected) in engine_030.START_LINKS.items():
+            raw = (ROOT / path).read_bytes()
+            with self.subTest(path=path):
+                self.assertEqual(digest(engine_030.original(path, raw)), expected)
+                for other in (raw + b"\n", raw.replace(addition, b""), raw + addition):
+                    with self.assertRaises(ValueError):
+                        engine_030.original(path, other)
 
     def test_junit_portability_preserves_the_original_scorer(self):
         for path, (_, expected) in engine_030.XML_OUTPUTS.items():
@@ -115,7 +124,7 @@ class ReleaseBoundary(unittest.TestCase):
     def test_guide_distinguishes_the_complete_zip_from_automatic_source_downloads(self):
         for name in ("README.md", "README.cs.md"):
             raw = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn("**Veritas-0.9.0.zip**", raw)
+            self.assertIn("**Veritas-1.0.0.zip**", raw)
             self.assertIn("**index.cs.html**", raw)
             self.assertIn("**Source code (zip)**", raw)
             self.assertIn("/releases/tag/v0.3.0", raw)

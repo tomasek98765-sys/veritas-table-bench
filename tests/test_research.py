@@ -57,6 +57,14 @@ class Research(unittest.TestCase):
             self.assertIn(f"guides/paired-review{suffix}.html", links)
             self.assertIn(f"guides/overlap{suffix}.html", links)
             self.assertIn(f"guides/lab{suffix}.html", links)
+            self.assertIn(f"explore/FirstSteps{suffix}.html", links)
+            self.assertIn(f"guides/returns{suffix}.html", links)
+            starter = collection_links.Navigation((ROOT / "START.html").read_bytes())
+            for action in ("csv", "saved"):
+                self.assertIn(f"explore/START.html#{action}-{lang}", links)
+                self.assertIn(f"{action}-{lang}", starter.ids)
+            self.assertIn(f"guides/compatibility{suffix}.html", links)
+            self.assertIn("share/Veritas-Return.pyz", links)
             self.assertIn("overlap/Veritas-Overlap.pyz", links)
             self.assertIn("overlap/comparisons.tsv", links)
             self.assertIn("overlap/catalog.json", links)
@@ -165,7 +173,7 @@ class Research(unittest.TestCase):
                 original = re.findall(r"~~~(?:sh|csv)\n(.+?)\n~~~", data.decode(), re.S)
                 shown = [unescape(s) for s in re.findall(r"<pre><code>(.+?)</code></pre>", html.decode(), re.S)]
                 self.assertEqual(original, shown)
-                if name in ("value-probe", "lab") and lang == "cs":
+                if name in ("value-probe", "lab", "returns", "compatibility") and lang == "cs":
                     shown = [t.replace("--inspect cs", "--inspect en").replace("--lang cs", "--lang en") for t in shown]
                 if previous is not None:
                     self.assertEqual(shown, previous)

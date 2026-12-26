@@ -202,20 +202,28 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 0.9.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
+    <p class="kicker">Veritas 1.0 · {tr("Offline table benchmark", "Test odpovědí nad tabulkami")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
-    <p class="intro">{tr("We asked for Sokolov and told two small language models to ignore Cheb. Both returned the right age. Both cited Cheb.",
-        "Ptali jsme se na Sokolov. Dvěma malým jazykovým modelům jsme výslovně řekli, aby vynechaly Cheb. Oba uvedly správný věk a citovaly Cheb.")}</p>
+    <p class="intro">{tr("Two small language models both gave the right age for Sokolov. Both cited Cheb. Veritas checks the value, unit and evidence together.",
+        "Dva malé jazykové modely uvedly správný věk pro okres Sokolov. Oba citovaly Cheb. Veritas ověřuje hodnotu, jednotku i zdrojový řádek.")}</p>
     <div class="actions">
-      <a class="primary" href="{district}">{tr("Inspect both replies", "Prohlédnout obě odpovědi")} →</a>
-      <a href="guides/lab{suffix}">{tr("Run a CSV comparison", "Porovnat odpovědi nad CSV")}</a>
-      <a href="guides/queue{suffix}">{tr("Review replies without a key", "Kontrola odpovědí bez klíče")}</a>
-      <a href="#studies">{tr("See all studies", "Všechny studie")}</a>
+      <a class="primary" href="explore/FirstSteps{suffix}">{tr("Try three questions", "Zkusit tři otázky")} →</a>
+      <a class="secondary" href="explore/START.html#csv-{lang}">{tr("Use your CSV", "Vlastní CSV")}</a>
     </div>
-    <p class="note">{tr("Switch years or remove the exclusion. Check a reply locally in your browser.",
-                        "Přepni rok, vypni větu o Chebu nebo zkontroluj vlastní odpověď v prohlížeči.")}</p>
+    <p class="note">{tr("Both run in your browser. No installation or account needed.",
+                        "Obě možnosti fungují v prohlížeči bez instalace a bez účtu.")}</p>
+    <div class="links quick">
+      <a href="guides/lab{suffix}">{tr("Compare two systems", "Porovnat dva systémy")} · Python</a>
+      <a href="explore/START.html#saved-{lang}">{tr("Open a result", "Otevřít výsledek")}</a>
+      <a href="guides/compatibility{suffix}">{tr("Check the download", "Ověřit balíček")}</a>
+    </div>
   </div>
-  {example(data, tr)}
+  <div class="case">{example(data, tr)}
+    <div class="links">
+      <a href="{district}">{tr("Inspect both replies", "Prohlédnout obě odpovědi")} →</a>
+      <a href="#results">{tr("Results for 576 cases", "Výsledky 576 otázek")}</a>
+    </div>
+  </div>
 </section>
 <section class="band" id="results">
   <p class="kicker">Districts-576 · {tr("Published data from the Czech Statistical Office", "Veřejná data Českého statistického úřadu")}</p>
@@ -227,6 +235,7 @@ def render(lang, data, signal, wheel, order, placement, names):
          f"V celé studii zvládl Window {w['passed']} z 576 otázek a GRU {g['passed']} z 576. U 384 dotazů s rozporem nebo chybějícím údajem uvedl Window nepodložené číslo {w['unsupported_number']}krát a GRU {g['unsupported_number']}krát.")}</p>
   <p class="note">{tr("The study deliberately selects equal rounded ages. The questions share rows and wording. These two specialized models were trained on 500 public examples. Their results cannot predict the performance of a general assistant.",
          "Záměrně jsme vybrali shodné zaokrouhlené hodnoty. Otázky sdílejí řádky i formulace. Oba specializované modely se učily na 500 veřejných příkladech. Výsledky nelze přenášet na obecné asistenty.")}</p>
+  <details class="fold"><summary>{tr("Paired changes, errors, original replies and sources", "Změny v obou jazycích, chyby, původní odpovědi a zdroje")}</summary>
   <div class="links">
     <a href="explore/Pairs{suffix}">{tr("Inspect 45 gains and 9 losses across both languages", "Prohlédnout 45 zlepšení a 9 zhoršení v obou jazycích")}</a>
     <a href="guides/paired-review{suffix}">{tr("Compare your runs", "Porovnat vlastní běhy")}</a>
@@ -235,12 +244,14 @@ def render(lang, data, signal, wheel, order, placement, names):
     <a href="developer/experiments/districts/ages.csv" download>{tr("Source values", "Zdrojové hodnoty")} · CSV</a>
     <a href="explore/reader-tasks/CREDIT.txt">{tr("Data sources and CC BY 4.0", "Prameny a CC BY 4.0")}</a>
   </div>
+  </details>
 </section>
 <section class="band" id="values">
   <p class="kicker">{tr("Try your own CSV", "Vyzkoušej vlastní CSV")} · Values-96</p>
   <h2>{tr("What if the requested name is missing?", "Co když hledaný název chybí?")}</h2>
   <p>{tr("Both small readers got all 32 ordinary lookups right. When a name was missing, both gave numbers on all 32 requests. In 60 of those 64 mistakes, the number and unit matched the cited row.",
          "Oba malé modely zvládly všech 32 běžných dotazů. Když název chyběl, oba uvedly číslo u všech 32 dotazů. U 60 z těchto 64 chyb souhlasilo číslo i jednotka s citovaným řádkem.")}</p>
+  <details class="fold"><summary>{tr("192 replies, two practice rules and your own CSV", "192 odpovědí, dvě cvičná pravidla a vlastní CSV")}</summary>
   <div class="two">
     <article class="tool">
       <h3>{tr("The first 192 replies", "Prvních 192 odpovědí")}</h3>
@@ -258,15 +269,24 @@ def render(lang, data, signal, wheel, order, placement, names):
   <div class="links"><a href="guides/value-probe{suffix}">{tr("Use your own table", "Použít vlastní tabulku")}</a>
   <a href="developer/examples/value-exercise.csv" download>{tr("Example CSV", "Ukázkové CSV")}</a>
   <a href="values/audit.json">{tr("Audit record", "Protokol kontroly")} · JSON</a></div>
-  <p class="note">{tr("Simulation on public development data. The four versions of each question are related.",
-                       "Simulace nad veřejnými vývojovými daty. Čtyři varianty téže otázky spolu souvisejí.")}</p>
+  </details>
+  <p class="note">{tr("Four fictional rows in a public development set. The four variants of each question are related.",
+                       "Čtyři fiktivní řádky z veřejné vývojové sady. Čtyři varianty téže otázky spolu souvisejí.")}</p>
 </section>
 <section class="band" id="studies">
   <p class="kicker">{tr("Explore the evidence", "Prohlédnout výsledky")}</p>
-  <h2>{tr("Choose a study or test your own table", "Vyber studii nebo vyzkoušej vlastní tabulku")}</h2>
-  {names_example(tr, suffix, names)}
-  {beroun_example(tr, suffix, placement)}
-  {order_example(tr, suffix, order)}
+  <h2>{tr("Investigate a mistake", "Prozkoumej konkrétní chybu")}</h2>
+  <div class="directory">
+    <details class="fold"><summary>{tr("Which of five places named Olešná?", "Která z pěti obcí jménem Olešná?")}</summary>
+      {names_example(tr, suffix, names)}
+    </details>
+    <details class="fold"><summary>{tr("Same score, different errors in Beroun", "Beroun · stejné skóre, odlišné chyby")}</summary>
+      {beroun_example(tr, suffix, placement)}
+    </details>
+    <details class="fold"><summary>{tr("Does the order of the name and code matter?", "Záleží na pořadí názvu a kódu?")}</summary>
+      {order_example(tr, suffix, order)}
+    </details>
+    <details class="fold"><summary>{tr("Other studies, case reports and source checks", "Další studie, jednotlivé případy a kontrola zdrojů")}</summary>
   <div class="reports">
     <article class="tool">
       <h3>Signal-48</h3>
@@ -282,7 +302,7 @@ def render(lang, data, signal, wheel, order, placement, names):
     </article>
     <article class="tool">
       <h3>{tr("Your own CSV", "Vlastní CSV")}</h3>
-      <a href="explore/START.html">{tr("Try an example", "Spustit příklad")} →</a>
+      <a href="explore/START.html">{tr("Open the dashboard", "Otevřít přehled")} →</a>
       <p>{tr("Load a local table or use the included example. Check decisions, quantities and row citations without an account or installation.",
              "Načti vlastní tabulku nebo vyzkoušej přiloženou. Ověř rozhodnutí, hodnoty a citace bez účtu a bez instalace.")}</p>
     </article>
@@ -297,8 +317,8 @@ def render(lang, data, signal, wheel, order, placement, names):
     <a href="explore/CS-EN.html">{tr("Language comparison", "Porovnání jazyků")}</a>
     <a href="guides/citations{suffix}">{tr("Audit a citation", "Ověření citace")}</a>
   </div>
-  <article class="paper">
-    <h3>{tr("How much do the twelve tasks share?", "Kolik zadání se mezi sadami opakuje?")}</h3>
+    </details>
+    <details class="fold"><summary>{tr("Overlapping questions in the 12 packets", "Překryv otázek ve 12 sadách")}</summary>
     <p>{tr("11,680 requests include 10,816 distinct prompts. All 864 Depots prompts appear again in Wordings. Two other study pairs share tables without repeating exact prompts.",
         "V 11 680 požadavcích je 10 816 různých zadání. Všech 864 zadání z Depots se opakuje ve Wordings. Další dvě dvojice studií sdílejí tabulky bez doslovného opakování zadání.")}</p>
     <div class="links">
@@ -307,18 +327,32 @@ def render(lang, data, signal, wheel, order, placement, names):
       <a href="overlap/catalog.json" download>{tr("Counts and fingerprints", "Počty a otisky")} · JSON</a>
       <a href="overlap/Veritas-Overlap.pyz" download>{tr("Offline checker", "Kontrola bez připojení")} · Python</a>
     </div>
-  </article>
-  {packets(tr)}
+    </details>
+    {packets(tr)}
+  </div>
 </section>
 <section class="band" id="develop">
   <p class="kicker">{tr("For developers", "Pro vývojáře")}</p>
-  <h2>{tr("Reproduce, compare or contribute", "Zopakuj měření, porovnej výsledky nebo přispěj")}</h2>
-  <p>{tr("Use Python 3.10+ in the extracted folder. Check the files, then rebuild all nine research reports and the bilingual examples from saved responses.",
-         "V rozbalené složce použij Python 3.10 nebo novější. První příkaz ověří soubory. Z uložených odpovědí pak sestavíš všech devět přehledů i dvojjazyčné ukázky.")}</p>
-  <pre><code>python -IBS verify.py
-cd developer
-python -BS -m tools.recheck --collection</code></pre>
+  <h2>{tr("Run a comparison you can reproduce", "Porovnej dva systémy a ověř výsledek")}</h2>
+  <p>{tr("Use Python 3.10+ in a fresh copy from a trusted source. Check the files, then compare two rules on four fictional rows. Both get all eight ordinary lookups right.",
+         "Použij Python 3.10 nebo novější v čerstvě rozbalené kopii z důvěryhodného zdroje. Ověř soubory a porovnej dvě pravidla na čtyřech fiktivních řádcích. Obě zvládnou všech osm běžných dotazů.")}</p>
+  <pre><code>python -IBS verify.py --strict
+python -IBS Lab.py practice --out trial --lang {lang}</code></pre>
+  <p>{tr("Open", "Otevři")} <code>trial/result/index{suffix}</code>. {tr("With missing names and conflicts included, the scores separate to 12/24 and 24/24.",
+         "Po započtení chybějících názvů a rozporů se výsledky liší. První pravidlo získá 12 z 24 bodů, druhé 24 z 24.")}</p>
   <div class="links">
+    <a href="guides/lab{suffix}">{tr("Plan a run with your CSV", "Vlastní měření nad CSV")}</a>
+    <a href="guides/returns{suffix}">{tr("Verify returned files", "Ověřit odevzdané odpovědi")}</a>
+    <a href="share/Veritas-Return.pyz" download>{tr("Return checker", "Kontrola odevzdání")} · Python</a>
+    <a href="guides/queue{suffix}">{tr("Review without the key", "Kontrola bez klíče")}</a>
+  </div>
+  <details class="fold">
+    <summary>{tr("Reproduce studies, review errors and contribute", "Zopakovat studie, ověřit chyby a přispět")}</summary>
+    <p>{tr("Rebuild the archived studies and examples from saved replies. Run from the extracted folder.",
+           "Z uložených odpovědí znovu sestavíš archivované studie a ukázky. Začni v rozbalené složce.")}</p>
+    <pre><code>cd developer
+python -BS -m tools.recheck --collection</code></pre>
+    <div class="links">
     <a href="explore/Review{suffix}">{tr("Try an independent review", "Zkusit posudek bez řešení")}</a>
     <a href="guides/key-review{suffix}">{tr("Check a reference key", "Kontrola správných odpovědí")}</a>
     <a href="guides/fresh-study{suffix}">{tr("Plan a new comparison", "Připravit nový test")}</a>
@@ -326,7 +360,10 @@ python -BS -m tools.recheck --collection</code></pre>
     <a href="guides/omission{suffix}">{tr("Remove a row", "Zkouška bez řádku")}</a>
     <a href="guides/batch-responses{suffix}">{tr("Import saved responses", "Načíst uložené odpovědi")}</a>
     <a href="developer/docs/submissions.md">{tr("Check contributions", "Kontrola příspěvků")} · Markdown</a>
-  </div>
+    </div>
+  </details>
 </section>
-{more}"""
+<details class="fold last"><summary>{tr("Operator tools, assignment walkthrough and original files", "Nástroje pro obsluhu, ukázka zadání a původní soubory")}</summary>
+{more}
+</details>"""
     return base.shell(lang, title, main, research=True)

@@ -1,5 +1,19 @@
 body { overflow-wrap: anywhere; }
 nav { column-gap: 1.15rem; }
+.actions .secondary { border: 1px solid var(--link); border-radius: .5rem; padding: .7rem 1rem; text-decoration: none; }
+.actions .secondary:hover { background: var(--mint); }
+.actions + .note { margin-top: .75rem; }
+.quick { font-size: .96rem; }
+.case .links { margin-top: .35rem; justify-content: space-between; font-size: .94rem; }
+.directory { margin-top: 1.45rem; }
+.directory details, .fold { padding: .32rem 1rem; border: 1px solid var(--rule); border-radius: .6rem; background: var(--card); }
+.directory details { margin-top: .55rem; }
+.fold[open], .directory details[open] { padding-bottom: 1.15rem; }
+.fold summary:hover, .directory summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.fold[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+.fold h2 { font-size: 1.55rem; }
+.fold.last { margin: 0 0 1.7rem; }
+#develop pre, .fold pre { margin-top: 1rem; }
 .hero h1 span { color: var(--link); display: block; }
 .hero .proof { padding: clamp(1.05rem,2.4vw,1.9rem); }
 .hero .proof blockquote { line-height: 1.45; }
@@ -41,7 +55,7 @@ nav { column-gap: 1.15rem; }
 .order-fig p { margin: .28rem 0 .85rem; font-size: .9rem; }
 .order-fig b { font-variant-numeric: tabular-nums; white-space: nowrap; color: #075a50; }
 .reports a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 650; }
-#packets summary { font-size: 1.15rem; }
+#packets summary { font-size: 1rem; }
 .tasks { list-style: none; padding: 0; margin-top: .95rem; }
 .tasks li { display: flex; align-items: center; gap: .55rem 1.15rem; flex-wrap: wrap; padding: .8rem 0; border-top: 1px solid var(--rule); }
 .tasks li > a { font-weight: 640; display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -65,6 +79,14 @@ nav { column-gap: 1.15rem; }
 }
 @media (max-width: 38rem) {
   nav { gap: .25rem .95rem; }
+  .hero { padding: 1.4rem 0; gap: 1.2rem; }
+  .hero .actions { gap: .6rem; }
+  .hero .actions a { padding-inline: .8rem; }
+  .hero .quick, .case .links { gap: .15rem 1rem; margin-top: .45rem; }
+  .hero .intro { font-size: 1.04rem; }
+  .directory details, .fold { padding-inline: .8rem; }
+  .fold[open] .tool, .fold[open] .order-note { border: 0; padding: 0; }
+  .fold .links { gap: .2rem .8rem; }
   .proof thead th:first-child { width: 37%; }
   .proof thead th:nth-child(2) { width: 22%; }
   .hero .proof td:nth-child(2), .hero .proof tbody th { font-size: .94rem; }
@@ -79,6 +101,10 @@ nav { column-gap: 1.15rem; }
   .reports .tool p { margin-top: .5rem; }
   .tasks li { display: block; }
   .tasks li span { display: block; }
+}
+@media (max-width: 22.75rem) {
+  .hero .actions a { justify-content: center; flex: 1 1 100%; }
+  header .brand b span { display: none; }
 }
 @media print {
   .figure, .reports { display: block; }

@@ -26,9 +26,10 @@ from .key_review import questions
 from .key_sheet import render as render_review
 from .package_release import git, write_zip
 
-NAME = "Veritas-0.9.0-research"
+NAME = "Veritas-1.0.0-research"
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review", "overlap", "lab")
+GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review",
+          "overlap", "lab", "returns", "compatibility")
 ORIGINALS = ("https://developers.openai.com/api/docs/guides/batch",
              "https://developers.openai.com/api/docs/guides/text",
              "https://developers.openai.com/api/reference/resources/responses/methods/retrieve")
@@ -43,15 +44,19 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 0.9.0   /   Offline collection
+INTRO = """Veritas Table Bench 1.0.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
+Bez instalace si vyzkoušej tři otázky v explore/FirstSteps.cs.html.
+Pro vlastní tabulku otevři explore/START.html a zvol Vlastní CSV.
+Návod ke kontrole balíčku a podporovaných verzí je v guides/compatibility.cs.html.
+Chceš porovnat dva postupy na stejné tabulce? Použij Python 3.10 nebo novější.
 V této složce spusť python -IBS Lab.py practice --out trial --lang cs
 a otevři trial/result/index.cs.html. Další kroky jsou v guides/lab.cs.html.
-Začni ukázkou se Sokolovem. Změň rok nebo odeber větu o Chebu.
+Při přebírání odpovědí ověř jejich otisky podle guides/returns.cs.html.
+V ukázce se Sokolovem změň rok nebo odeber větu o Chebu.
 V ukázce s Benešovem prohoď pořadí názvu a kódu. Pak vyzkoušej chybějící řádek.
-Pro vlastní tabulku zvol Spustit příklad a pak Vlastní CSV.
 Překryv vstupů před měřením zkontroluješ podle guides/overlap.cs.html.
 Změny v českých a anglických odpovědích najdeš v explore/Pairs.cs.html.
 Vlastní CSV a změny hodnot vyzkoušíš podle guides/value-probe.cs.html.
@@ -60,11 +65,15 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 
 English
 Extract the entire folder and open index.html.
+Try three questions without installing anything in explore/FirstSteps.html.
+To use your own table, open explore/START.html and choose Build from CSV.
+See guides/compatibility.html for release checks and supported versions.
+To compare two approaches on the same table, use Python 3.10 or later.
 In this folder run python -IBS Lab.py practice --out trial --lang en
 and open trial/result/index.html. Follow guides/lab.html to continue.
-Start with Sokolov. Switch years or remove the instruction about Cheb.
+When you receive replies, verify the digests using guides/returns.html.
+In the Sokolov example, switch years or remove the instruction about Cheb.
 In the Benešov example, swap the name and code. Then try the missing row.
-For your own table choose Try an example, then Build from CSV.
 Check for overlapping inputs before collection in guides/overlap.html.
 Compare changes on paired answers in explore/Pairs.html.
 For a controlled exercise on your own CSV, open guides/value-probe.html.
@@ -211,7 +220,13 @@ def add_studies(files, source, tmp):
     collection.put(files, "audit/criteria", {p.relative_to(paired).as_posix(): read_file(p)
                                               for p in paired.rglob("*") if p.is_file()})
     stats = json.loads(files["evidence/signal48/recount.json"])
+    from . import first_steps
+    tutorial = first_steps.build()
     for lang, suffix in LANGUAGES:
+        intro = f"FirstSteps{suffix}.html"
+        page = first_steps.render(lang, tutorial)
+        require(page == source["docs/demo/" + intro], "different tutorial " + intro)
+        files["explore/" + intro] = page
         home, alt = "index" + suffix + ".html", "classifiers" + suffix + ".html"
         previous = files[home]
         switch = "index.cs.html" if lang == "en" else "index.html"
@@ -261,7 +276,10 @@ def navigation(files):
             "https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0#page=3")
         page = collection_links.Navigation(files[f"index{suffix}.html"])
         accessible = {link for link, _ in page.links}
-        for path in (f"explore/Districts-576{suffix}.html", f"explore/Signal-48{suffix}.html",
+        for path in (f"explore/START.html#csv-{lang}", f"explore/START.html#saved-{lang}",
+                     f"explore/FirstSteps{suffix}.html", f"guides/returns{suffix}.html",
+                     f"guides/compatibility{suffix}.html", "share/Veritas-Return.pyz",
+                     f"explore/Districts-576{suffix}.html", f"explore/Signal-48{suffix}.html",
                      f"explore/Agreement{suffix}.html", f"guides/agreement{suffix}.html", f"guides/omission{suffix}.html",
                      f"explore/Filters{suffix}.html", f"guides/filters{suffix}.html", TASK_ROOT + MUNICIPALITIES,
                      f"explore/Beroun{suffix}.html", TASK_ROOT + BEROUN,
@@ -274,12 +292,12 @@ def navigation(files):
                      f"classifiers{suffix}.html", *EVIDENCE, TASK_ROOT + "CREDIT.txt", TASK_ROOT + "REQUESTS.txt",
                      *(TASK_ROOT + item[0] + ".zip" for item in research_page.TASKS)):
             require(path in accessible, f"missing {lang} entry for {path}")
-        for prefix in ("classifiers", "explore/Review", "explore/Pairs", *("explore/" + name for name in DEMOS)):
+        for prefix in ("classifiers", "explore/Review", "explore/Pairs", "explore/FirstSteps", *("explore/" + name for name in DEMOS)):
             item = collection_links.Navigation(files[prefix + suffix + ".html"])
             require(item.lang == lang, "incorrect entry language for " + prefix)
     extra = ("classifiers.html", "classifiers.cs.html", *EVIDENCE)
     checked = collection_links.check(files, more_guides=GUIDES, extra_pages=extra, citations=references)
-    require(checked[0] == 68 and checked[3] == 11, "missing pages or embedded task ZIPs")
+    require(checked[0] == 74 and checked[3] == 11, "missing pages or embedded task ZIPs")
     return checked
 
 
@@ -289,9 +307,18 @@ def assemble(release, commit, source, tmp):
     files.pop("SHA256SUMS")
     add_studies(files, source, tmp)
     files["OPEN-ME.txt"] = INTRO.encode()
+    # Use the current starter page for the localized CSV and restore links.
+    # The original 0.3.0 page is retained in the complete historical ZIP.
+    files["explore/START.html"] = source["START.html"]
     files["Lab.py"] = source["tools/lab_entry.py"]
+    from . import return_app
+    files["share/" + return_app.PROGRAM] = return_app.build()
+    files["share/SHA256SUMS"] = collection.manifest({
+        name.removeprefix("share/"): content for name, content in files.items()
+        if name.startswith("share/") and name != "share/SHA256SUMS"
+    })
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 0.9.0 · source {commit}\n"
+        f"Veritas Table Bench 1.0.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

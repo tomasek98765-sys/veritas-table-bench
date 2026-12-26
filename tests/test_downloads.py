@@ -13,7 +13,7 @@ from veritas.protocol import Study, suites
 
 ROOT = Path(__file__).resolve().parents[1]
 # Keep stable links when testing the next development version.
-PUBLISHED = "0.9.0"
+PUBLISHED = "1.0.0"
 BASE = f"https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v{PUBLISHED}/"
 
 

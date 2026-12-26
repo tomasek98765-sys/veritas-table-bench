@@ -69,7 +69,7 @@ class ArchiveTests(unittest.TestCase):
 
     def test_restore_versions_cover_the_changelog_since_0_2(self):
         changes = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        versions = [line.split()[1] for line in changes.splitlines() if line.startswith("## 0.")]
+        versions = [line.split()[1] for line in changes.splitlines() if line.startswith(("## 0.", "## 1."))]
         supported = versions[:versions.index("0.2.0") + 1]
         self.assertEqual(tuple(reversed(supported)), REPORT_VERSIONS)
         for version in supported:

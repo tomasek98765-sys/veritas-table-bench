@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 from pathlib import Path
+import sys
 from zipfile import BadZipFile
 
 from veritas import study_plan
@@ -49,6 +50,8 @@ def _parser():
             sub.add_argument("--result", type=Path, help="required for external runs / pro externí systémy")
             sub.add_argument("--result-sha256", required=True, help="saved result digest / uložený otisk výsledku")
         if action in ("score", "verify"):
+            sub.add_argument("--return-sha256", action="append", default=[],
+                             help="two separate operator digests / dva otisky vrácených odpovědí")
             sub.add_argument("--fail-on", choices=("regression", "new-unsupported"), action="append", default=[],
                              help="return 1 after successful checks if triggered / při shodě vrátit 1")
     return parser
@@ -113,16 +116,18 @@ def _work(args, tr):
         if project.practice:
             raise ValueError(tr("practice runs use resume", "u cvičení použij resume"))
         result = args.out
-        pin, report = lab_result.score(project, args.run, result)
+        pin, report = lab_result.score(project, args.run, result, returns=args.return_sha256)
     else:
         if bool(args.result) == project.practice:
             raise ValueError(tr("supply --result for planned runs only", "--result použij jen u externích systémů"))
         result = project.results if project.practice else args.result
         pin = args.result_sha256
-        report = lab_result.verify(project, result, pin)
+        report = lab_result.verify(project, result, pin, returns=args.return_sha256)
         print(tr("Every result file was reproduced from the original replies.",
                  "Všechny soubory výsledku se shodují s výpočtem z původních odpovědí."))
     print("result SHA-256", pin)
+    if getattr(args, "return_sha256", None):
+        print(tr("Both operator digests match.", "Oba otisky od provozovatelů se shodují."))
     if project.practice:
         print(tr("Practice with two scripted rules. No AI model measured.",
                  "Cvičení se dvěma pravidly. Nejde o měření modelů AI."))
@@ -140,6 +145,12 @@ def _work(args, tr):
 
 
 def main(argv=None):
+    # A redirected Windows log can use a code page without Czech letters.
+    # Preserve the console and streams supplied by callers.
+    if argv is None:
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure") and not stream.isatty():
+                stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     cli = _parser()
     args = cli.parse_args(argv)
 
@@ -148,7 +159,7 @@ def main(argv=None):
 
     try:
         return _work(args, tr)
-    except (OSError, ValueError, TypeError, KeyError, BadZipFile, csv.Error) as exc:
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile, csv.Error, RecursionError) as exc:
         cli.error(tr("Cannot complete this step. ", "Krok se nepodařilo dokončit. ") + str(exc))
 
 
