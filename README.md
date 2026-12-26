@@ -1,12 +1,22 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.8.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 0.9.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
 Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.8.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 0.9.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
 Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 0.9.0
+
+[ZIP](v0.9.0/Veritas-0.9.0.zip?raw=1) · [HTML](v0.9.0/Veritas-0.9.0.html?raw=1) · [Python 3.10+ wheel](v0.9.0/veritas_table_bench-0.9.0-py3-none-any.whl?raw=1) · [SHA-256](v0.9.0/SHA256SUMS)
+
+In the extracted ZIP run `python -IBS Lab.py practice --out trial --lang en` with Python 3.10+ and open **trial/result/index.html**. Pause and resume a rehearsal, review the first replies and reproduce every result file. In this example two scripted rules pass all eight ordinary lookups. The ID-only rule gets just 12 out of 24 overall. All 12 wrong numbers appear in the cited row. The second rule checks both ID and name and passes 24 out of 24. This is a software exercise. For your own comparison, prepare a review sheet, register two separate assignments on fresh data and import the two returns in order. The program runs offline and makes no provider calls.
+
+V rozbaleném ZIPu spusť s Pythonem 3.10 nebo novějším `python -IBS Lab.py practice --out trial --lang cs` a otevři **trial/result/index.cs.html**. Cvičení můžeš přerušit, obnovit a z původních odpovědí ověřit každý soubor výsledku. Obě pravidla zvládnou všech osm běžných dotazů. Pravidlo pracující jen s kódem ale celkem uspěje jen ve 12 z 24 případů. Všech 12 chybných čísel je přitom v citovaném řádku. Pravidlo s kontrolou kódu a názvu uspěje ve všech 24 případech. Jde o ukázku fungování programu. Pro vlastní měření připrav nezávislou kontrolu řešení, zaregistruj dvě oddělená zadání na nových datech a načti obě sady odpovědí v daném pořadí. Program pracuje bez připojení a nevolá žádného poskytovatele.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/32e95ce02570a721173fa61a4d2b73fa05d81f3f) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/32e95ce02570a721173fa61a4d2b73fa05d81f3f/docs/lab.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/32e95ce02570a721173fa61a4d2b73fa05d81f3f/docs/lab.cs.md)
 
 ## 0.8.0
 
