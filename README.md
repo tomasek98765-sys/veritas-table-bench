@@ -1,12 +1,22 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.5.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 0.6.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
 Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.5.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 0.6.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
 Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 0.6.0
+
+[ZIP](v0.6.0/Veritas-0.6.0.zip?raw=1) · [HTML](v0.6.0/Veritas-0.6.0.html?raw=1) · [Python 3.10+ wheel](v0.6.0/veritas_table_bench-0.6.0-py3-none-any.whl?raw=1) · [SHA-256](v0.6.0/SHA256SUMS)
+
+Try a four-row CSV and change a value the reader should ignore. In the new **Values-96** exercise, two small local language models each answered all 32 ordinary lookups correctly. Both gave a number on all 32 missing-name questions. Checking the value and unit against a cited row would have accepted **60 of those 64 errors**. Inspect all 192 original attempts in English or Czech and rerun them offline. This is a development exercise on fictional rows. The separate practice page uses two scripted controls.
+
+Vyzkoušej CSV se čtyřmi řádky a změň hodnotu, kterou má model vynechat. V nové úloze **Values-96** každý ze dvou malých místních jazykových modelů správně vyřešil všech 32 běžných dotazů. Oba vrátily číslo u všech 32 dotazů na chybějící název. Kontrola čísla a jednotky proti citovanému řádku by přijala **60 z těchto 64 chyb**. Všech 192 původních odpovědí si můžeš prohlédnout česky i anglicky a běh zopakovat offline. Jde o vývojové cvičení s fiktivními daty. Na samostatné cvičné stránce odpovídají dva programy s pevnými pravidly.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/299f20f94aea7f562f79cb01a35b7ea692d57f90) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/299f20f94aea7f562f79cb01a35b7ea692d57f90/docs/value-probe.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/299f20f94aea7f562f79cb01a35b7ea692d57f90/docs/value-probe.cs.md)
 
 ## 0.5.0
 
