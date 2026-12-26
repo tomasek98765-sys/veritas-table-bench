@@ -62,7 +62,7 @@ def source_snapshot():
 ADDITIONS = frozenset("veritas/review/" + name for name in (
     "__init__.py", "__main__.py", "visible_rules.py", "excluded_phrases.py", "excluded_rows.py",
     "excluded_rows.json", "queue_rules.py", "review_queue.py",
-))
+)) | {"examples/value-exercise.csv"}
 
 
 def reports(original: bytes, source: dict[str, bytes]) -> dict[str, bytes]:

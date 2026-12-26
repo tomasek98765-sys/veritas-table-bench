@@ -17,10 +17,11 @@ from veritas.study_checks import Checks, write_checks
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
 
-from . import assign, assigned_reader, evidence_checks, review_run
+from . import assign, assigned_reader, evidence_checks, language_pairs, review_run
 
 RECEIPT = "registration.json"
 KEY_REVIEW = "key-review.json"
+LANGUAGE_MAP = "language-map.json"
 BASE = ("public-500", "depots-864", "wordings-5184", "tables-576", "territories-80")
 COMPANIONS = tuple(review_run.COMPANIONS)
 # Two byte-identical receipts have historical screens. Never infer a smaller
@@ -90,7 +91,7 @@ def _development(extra, companions=COMPANIONS):
     return ("all", *(_extra(name) for name in companions), *map(str, extra))
 
 
-def _receipt(folder, study, pin, screen, plan, assignments, key_review_sha=None):
+def _receipt(folder, study, pin, screen, plan, assignments, key_review_sha=None, pairing=None):
     receipt = dict(schema="veritas-registration-v1", plan_sha256=pin,
                    notes_sha256=digest(read_file(folder / "PLAN.md")),
                    screening=screen, questions=len(study.packet.records),
@@ -98,6 +99,8 @@ def _receipt(folder, study, pin, screen, plan, assignments, key_review_sha=None)
                    exposure=plan["systems"][0]["exposure"], assignment_sha256=assignments)
     if key_review_sha is not None:
         receipt["key_review_sha256"] = key_review_sha
+    if pairing is not None:
+        receipt["language_pairs"] = language_pairs.coverage(pairing)
     return receipt
 
 
@@ -105,9 +108,10 @@ def _encoded(value):
     return encoded(value) + b"\n"
 
 
-def register(suite, systems, out: Path, *, extra=(), required=None, key_review=None):
+def register(suite, systems, out: Path, *, extra=(), required=None, key_review=None, require_full_pairing=False):
     """Do not publish partial plans or issue an assignment until screening passes."""
-    return _register(suite, systems, out, extra, required, key_review, expected=None)
+    return _register(suite, systems, out, extra, required, key_review, expected=None,
+                     require_full_pairing=require_full_pairing)
 
 
 def reconstruct_beroun(suite, systems, out: Path):
@@ -120,9 +124,10 @@ def reconstruct_names(suite, systems, out: Path):
     return _register(suite, systems, out, (), None, None, expected=NAMES_RECEIPT)
 
 
-def _register(suite, systems, out, extra, required, key_review, *, expected):
+def _register(suite, systems, out, extra, required, key_review, *, expected, require_full_pairing=False):
     _paths(suite, extra, out)
     study = Study.create(suites(str(suite)))
+    pairing = language_pairs.align(study, complete=True) if require_full_pairing else None
     key_review_sha = None
     if key_review is not None:
         from .key_review import require_match
@@ -134,7 +139,9 @@ def _register(suite, systems, out, extra, required, key_review, *, expected):
     plan = study_plan.create(study, systems, reference_hashes, required)
     with _new_output(out) as folder:
         pin = study_plan.write(folder, plan)
-        # This is evaluator-only material, never added to an operator's assignment.
+        # Evaluator-only. The map contains reference decisions and must stay outside both assignments.
+        if pairing is not None:
+            (folder / LANGUAGE_MAP).write_bytes(_encoded(pairing))
         if key_review_sha is not None:
             (folder / KEY_REVIEW).write_bytes(reviewer)
         assignments = {}
@@ -142,7 +149,7 @@ def _register(suite, systems, out, extra, required, key_review, *, expected):
             name = f"reader-{pos}"
             assignments[name] = assign.issue(study, folder / "plan.json", pin, pos, folder / name,
                                                disjoint_from=_development(extra, companions), required_wordings=required)
-        receipt = _receipt(folder, study, pin, screen, plan, assignments, key_review_sha)
+        receipt = _receipt(folder, study, pin, screen, plan, assignments, key_review_sha, pairing)
         fingerprint = digest(_encoded(receipt))
         if expected is not None and fingerprint != expected:
             raise ValueError("archived registration does not match the recorded digest")
@@ -184,6 +191,13 @@ def _verify(folder, expected, study, screen, runs):
         packets.add(a["packet_sha256"])
         assignments[name] = sha
     allowed = {RECEIPT, "plan.json", "PLAN.md", *assignments}
+    pairing = None
+    if "language_pairs" in saved:
+        # Never grade using a pairing supplied by a submitter or pieced together after scoring.
+        allowed.add(LANGUAGE_MAP)
+        pairing = language_pairs.align(study, complete=True)
+        if read_file(folder / LANGUAGE_MAP) != _encoded(pairing):
+            raise ValueError("the CS/EN map differs from the original question pairs")
     key_review_sha = None
     if "key_review_sha256" in saved:
         from .key_review import require_match
@@ -192,10 +206,10 @@ def _verify(folder, expected, study, screen, runs):
     if len(packets) != 1 or {p.name for p in folder.iterdir()} != allowed:
         raise ValueError("unexpected registration files or different reader packets")
     study.verify(folder / "reader-1/Reader.zip")
-    rebuilt = _receipt(folder, study, pin, screen, plan, assignments, key_review_sha)
+    rebuilt = _receipt(folder, study, pin, screen, plan, assignments, key_review_sha, pairing)
     if raw != _encoded(rebuilt):
         raise ValueError("registration differs from the verified task or screening evidence")
-    return verified, required, rebuilt
+    return verified, required, rebuilt, pairing
 
 
 def verify(suite, folder, expected, *, extra=(), submissions=(), out=None, html=False, agreement_screen=None,
@@ -223,7 +237,7 @@ def verify(suite, folder, expected, *, extra=(), submissions=(), out=None, html=
     study = Study.create(suites(str(suite)))
     screen = _screen(study, extra, _scope(study, expected))
     runs = [Submission.load(study.packet, path) for path in submissions]
-    verified, required, record = _verify(folder, expected, study, screen, runs)
+    verified, required, record, pairing = _verify(folder, expected, study, screen, runs)
     if out is None:
         return record
     if filtered_table is not None:
@@ -241,10 +255,16 @@ def verify(suite, folder, expected, *, extra=(), submissions=(), out=None, html=
     report["registration_sha256"] = expected
     if "key_review_sha256" in record:
         report["key_review_sha256"] = record["key_review_sha256"]
+    if pairing is not None:
+        paired_runs = [language_pairs.analyze(study, run, cases, pairing, number)
+                       for number, run in enumerate(runs, 1)]
+        report["language_pairs"] = language_pairs.comparison(paired_runs, pairing)
     grouping = wordings.group_requests(study, required) if required is not None else None
     analysis = wordings.analyze(study, runs, cases, grouping) if grouping is not None else None
     with _new_output(out) as dest:
         write_report(dest, report, cases)
+        if pairing is not None:
+            language_pairs.write_comparison(dest, report["language_pairs"], expected)
         if compare_checks:
             from .compare_checks import write as write_comparison
             (dest / "criteria").mkdir()
@@ -264,6 +284,8 @@ def verify(suite, folder, expected, *, extra=(), submissions=(), out=None, html=
             target.mkdir(parents=True)
             rows = [c for c in cases if c["run"] == pos]
             evidence_checks.write(target, study, run, rows, number=pos)
+            if pairing is not None:
+                language_pairs.write(target, paired_runs[pos - 1])
             if filtered_table is not None:
                 paired.write(target, study, factors, run, rows, number=pos)
     return report
@@ -281,6 +303,8 @@ def main(argv=None):
             readers.add_argument("--system", action="append", type=Path, help="reader JSON, in plan order")
             readers.add_argument("--practice", action="store_true", help="two public rule examples")
             sub.add_argument("--require-wordings", type=int)
+            sub.add_argument("--require-full-pairing", action="store_true",
+                             help="register one exact CS/EN question pair per selector before collection")
             sub.add_argument("--key-review", type=Path,
                              help="require a complete matching review and pin it in the private evaluator folder")
         else:
@@ -302,8 +326,11 @@ def main(argv=None):
             systems = ([example_system(method) for method in ("id", "both")] if args.practice
                        else [study_plan.system_file(path) for path in args.system])
             pin, receipt = register(args.suite, systems, args.out, extra=args.disjoint_from,
-                                    required=args.require_wordings, key_review=args.key_review)
+                                    required=args.require_wordings, key_review=args.key_review,
+                                    require_full_pairing=args.require_full_pairing)
             print("Save this registration SHA-256 independently before collection", pin)
+            if "language_pairs" in receipt:
+                print(f"Registered {receipt['language_pairs']['pairs']} CS/EN pairs. Keep {LANGUAGE_MAP} private.")
             if "key_review_sha256" in receipt:
                 print("Matched key review SHA-256", receipt["key_review_sha256"])
                 print("Keep key-review.json private. Verify independence and source accuracy separately.")
@@ -322,6 +349,8 @@ def main(argv=None):
                     print(f"Reader {run['run']} · {c['passed']}/{c['total']} exact · "
                           f"{c['unsupported_number']} unsupported · {c['invalid']} invalid")
                 print(args.out / "SUMMARY.md")
+                if "language_pairs" in report:
+                    print(args.out / "LANGUAGES.md")
                 if args.compare_checks:
                     print(args.out / "criteria" / "CHECKS.md")
                 if args.agreement_screen is not None:
@@ -332,6 +361,8 @@ def main(argv=None):
                             print(path)
             else:
                 print(f"Verified the plan, {report['questions']} requests and {len(args.run)} submissions.")
+                if "language_pairs" in report:
+                    print(f"Verified {report['language_pairs']['pairs']} registered CS/EN pairs.")
         print(f"No exact overlap detected with {len(review_run.TASKS)} tasks. Check prior exposure and authorship separately.")
     except (OSError, ValueError, TypeError, KeyError, csv.Error) as exc:
         parser.error(str(exc))

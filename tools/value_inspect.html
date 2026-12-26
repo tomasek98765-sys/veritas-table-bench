@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@JS_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veritas · CS / EN</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#d0edc9"/>
+      <path d="M7 9h6m-6 7h3m8-7h7m-12 9 4 4 8-9" stroke="#113e38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>Veritas <span>Table Bench</span></div>
+    <div class="langs"><button id="cs" lang="cs" aria-label="Česky">CS</button><button id="en" lang="en" aria-label="English">EN</button></div>
+  </div>
+</header>
+<noscript>Pro zobrazení povolte JavaScript v tomto souboru. JavaScript is needed to read the report offline.</noscript>
+<main class="wrap" hidden>
+  <div id="intro">
+    <div class="eyebrow"><span id="mode"></span> · <span data-label="simulation"></span></div>
+    <h1 data-label="title"></h1>
+    <p id="subtitle" class="lead"></p>
+    <div class="jumps"><button id="jump" data-label="jump"></button><button id="toFilters" class="quiet" data-label="toFilters"></button></div>
+  </div>
+  <section id="summary" aria-labelledby="sumTitle">
+    <div class="line"><h2 id="sumTitle" data-label="sumTitle"></h2><span class="muted" id="scope"></span></div>
+    <div class="summaryList" id="metrics"></div>
+    <p class="note" data-label="scopeNote"></p>
+  </section>
+  <section class="panel" aria-labelledby="browse">
+    <div class="line"><h2 id="browse" tabindex="-1" data-label="browse"></h2><button id="clear" class="quiet" data-label="clear"></button></div>
+    <div class="filters">
+      <label><span data-label="state"></span><select id="expected"></select></label>
+      <label><span data-label="filter"></span><select id="filter"></select></label>
+      <label><span data-label="reader"></span><select id="reader"></select></label>
+      <label><span data-label="language"></span><select id="language"></select></label>
+    </div>
+    <label class="find"><span data-label="search"></span><input id="search" type="search" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    <div class="navigation">
+      <label><span class="sr" data-label="pick"></span><select id="pick"></select></label>
+      <div class="paging"><span id="count" aria-live="polite"></span><button id="before" data-label="before"></button><button id="after" data-label="after"></button></div>
+    </div>
+    <p class="note" id="filterNote" data-label="filterNote"></p>
+    <p id="pairNote" role="status" class="note" data-label="pairNote" hidden></p>
+    <p id="empty" role="status" hidden data-label="empty"></p>
+    <section id="example" tabindex="-1" aria-labelledby="wording">
+      <div class="line" id="questionMeta"><span id="meta" class="eyebrow"></span><button id="paired" class="quiet"></button></div>
+      <h3 id="wording"></h3>
+      <div class="grid">
+        <table>
+          <caption class="sr" data-label="table"></caption>
+          <thead><tr><th scope="col" data-label="row"></th><th scope="col" id="lefthead"></th><th scope="col" id="righthead"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <aside aria-labelledby="keyTitle">
+          <h4 id="keyTitle" data-label="key"></h4>
+          <strong id="gold"></strong>
+          <p id="why"></p>
+        </aside>
+      </div>
+      <div class="line viewTitle">
+        <h3 data-label="returns"></h3>
+        <div id="views" role="group" aria-labelledby="variant"><span id="variant" class="sr" data-label="variant"></span>
+          <button id="v0">A1</button><button id="v1">A2</button><button id="v2">B1</button><button id="v3">B2</button>
+        </div>
+      </div>
+      <p class="note" id="viewNote" data-label="viewNote"></p>
+      <div id="answers"></div>
+      <details class="request"><summary data-label="request"></summary><dl id="request"></dl></details>
+      <button id="return" class="quiet" data-label="back"></button>
+    </section>
+  </section>
+  <details class="method">
+    <summary data-label="method"></summary>
+    <p data-label="methods"></p><p data-label="methods2"></p><p data-label="methods3"></p>
+    <dl id="hashes"></dl>
+  </details>
+  <footer data-label="private"></footer>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>
