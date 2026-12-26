@@ -1,12 +1,22 @@
 # Veritas Table Bench
 
-**[Download the full ZIP · 0.4.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
+**[Download the full ZIP · 0.5.0](Veritas.zip?raw=1)** · [Standalone dashboard](Veritas.html?raw=1) · [SHA-256](SHA256SUMS)
 
-Extract the whole ZIP and open **index.html**. Start with two districts that have the same average age. See how a reader can get the age right while citing the wrong place. The collection includes six offline examples and twelve task packets. The standalone dashboard carries the five original tasks.
+Extract the full folder. Open **index.html** to start without an account. For a new evaluation, send only the assigned task and the applicable data credit to the reader. The full ZIP includes answer keys.
 
-**[Stáhnout celý ZIP · 0.4.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
+**[Stáhnout celý ZIP · 0.5.0](Veritas.zip?raw=1)** · [Samostatný panel](Veritas.html?raw=1) · [Kontrolní součty](SHA256SUMS)
 
-Rozbal celý ZIP a otevři **index.cs.html**. Začni dvěma okresy se stejným průměrným věkem. Uvidíš, jak může model uvést správný věk s odkazem na špatné místo. V balíčku je šest ukázek a dvanáct sad zadání. Samostatný panel obsahuje pět původních sad.
+Rozbal celou složku a otevři **index.cs.html**. Nepotřebuješ účet. Pro nové měření dej modelu jen přidělené zadání a příslušné údaje o zdrojích. Celý ZIP obsahuje i správné odpovědi.
+
+## 0.5.0
+
+[ZIP](v0.5.0/Veritas-0.5.0.zip?raw=1) · [HTML](v0.5.0/Veritas-0.5.0.html?raw=1) · [Python 3.10+ wheel](v0.5.0/veritas_table_bench-0.5.0-py3-none-any.whl?raw=1) · [SHA-256](v0.5.0/SHA256SUMS)
+
+Check first replies without opening the answer key. The new **review/Veritas-Queue.pyz** and **veritas-review** command separate visible problems from cases that need judgment. Try both settings on 576 original replies from each of two small local readers. With the verified exclusion profile, the GRU queue flags 142 of 144 mistakes and puts the other two first. With whole questions the first 42 checks catch only two mistakes, compared with ten by ID. The original scores stay unchanged. These examples describe the two small readers only.
+
+Prověř první odpovědi bez klíče. Nový nástroj **review/Veritas-Queue.pyz** a příkaz **veritas-review** oddělí viditelné chyby od případů k posouzení. Na každém ze dvou malých místních modelů si můžeš vyzkoušet obě nastavení na 576 původních odpovědích. S ověřenými pravidly pro vynechání řádku našla kontrola u GRU 142 ze 144 chyb a zbývající dvě zařadila na začátek. Při čtení celé otázky odhalilo prvních 42 kontrol jen dvě chyby, řazení podle ID deset. Původní skóre se nemění. Závěry platí jen pro uvedené malé modely.
+
+[Source commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/3075278113130eef8cc1d364b73e0ffff013a02c) · [English guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/3075278113130eef8cc1d364b73e0ffff013a02c/docs/queue.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/3075278113130eef8cc1d364b73e0ffff013a02c/docs/queue.cs.md)
 
 ## 0.4.0
 
