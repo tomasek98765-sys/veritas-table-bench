@@ -1,5 +1,11 @@
 # Change log
 
+## 0.7.0
+
+- [Compare the same CS/EN pairs](docs/paired-review.md) across two runs. Select a matrix cell or a change type to inspect request IDs offline. Report newly unsupported numbers even when the previous answer also failed.
+- Recheck 288 Districts-576 pairs from archived first attempts and 30 order corrections from two scripted rules. Keep request counts separate from pair counts.
+- Add optional paired reviews for individual submissions and two opt-in failure checks for continuous integration. Previously supported study files and dashboards remain readable.
+
 ## 0.6.0
 
 - [Build paired checks from a local CSV](docs/value-probe.md). Keep the original question and change a number in an explicitly excluded row. Record one complete response per presentation, including errors.

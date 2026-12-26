@@ -53,6 +53,8 @@ class Research(unittest.TestCase):
             self.assertIn(f"explore/Districts-576{suffix}.html", links)
             self.assertIn(f"explore/Signal-48{suffix}.html", links)
             self.assertIn(f"explore/Agreement{suffix}.html", links)
+            self.assertIn(f"explore/Pairs{suffix}.html", links)
+            self.assertIn(f"guides/paired-review{suffix}.html", links)
             self.assertIn(f"guides/agreement{suffix}.html", links)
             self.assertIn(f"guides/omission{suffix}.html", links)
             self.assertIn(f"guides/filters{suffix}.html", links)

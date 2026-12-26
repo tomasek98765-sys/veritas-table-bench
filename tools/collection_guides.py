@@ -66,7 +66,7 @@ def table(block, lang):
 
 def render(name, lang, source, *, links=None):
     tr = localize(lang)
-    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review", "queue", "value-probe")),
+    require(name in GUIDES or (links is not None and name in ("fresh-study", "batch-responses", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review")),
             "unexpected collection guide")
     lines = source.decode("utf-8").splitlines()
     require(lines and lines[0].startswith("# "), "missing guide title")

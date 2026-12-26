@@ -16,7 +16,7 @@ from veritas.protocol import Study, digest, encoded, read_file, suites
 from veritas.study import example
 from veritas.study_metrics import score, write_report
 from veritas.submission import Submission
-from . import evidence_checks, filtered_review, holdout, order_review, registered_tables
+from . import evidence_checks, filtered_review, holdout, language_pairs, order_review, registered_tables
 from . import table_results, territories, territory_metrics, wording
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "examples" / "study" / "depots"
@@ -135,7 +135,8 @@ def _trusted_task(task: str, work: Path) -> tuple[Study, list[str], dict[str, st
 
 
 def review(task: str | None, submission: Path, out: Path, *, html: bool = False, evidence: bool = False,
-           suite: Path | None = None, packet: Path | None = None) -> dict:
+           suite: Path | None = None, packet: Path | None = None, languages: bool = False,
+           require_full_pairing: bool = False) -> dict:
     """Check integrity and recompute counts. Provider claims still need human review."""
     if out.resolve().is_relative_to(submission.resolve()):
         raise ValueError("place the review outside the submitted files")
@@ -158,6 +159,9 @@ def review(task: str | None, submission: Path, out: Path, *, html: bool = False,
             task, development, known = "custom", [], {}
         else:
             study, development, known = _trusted_task(task, Path(tmp))
+        pairing = None
+        if languages or require_full_pairing:
+            pairing = language_pairs.align(study, task, draw=Path(tmp) / "draw", complete=require_full_pairing)
         run = Submission.load(study.packet, submission)
         system = run.system
         if system["exposure"] == "unseen":
@@ -191,6 +195,8 @@ def review(task: str | None, submission: Path, out: Path, *, html: bool = False,
     matches = [name for name, fingerprint in known.items() if fingerprint == raw]
     if matches:
         flags.append("matching_archived_or_example_output")
+    if pairing is not None and (pairing["unmatched"] or pairing["ambiguous"]):
+        flags.append("incomplete_language_pairing")
     receipt = {
         "schema": "veritas-contribution-review-v1", "version": __version__, "task": task,
         "requests_sha256": study.packet.sha256, "references_sha256": study.references_sha256,
@@ -211,6 +217,11 @@ def review(task: str | None, submission: Path, out: Path, *, html: bool = False,
         if evidence:
             receipt["evidence"] = evidence_checks.write(folder, study, run, cases)
             files.extend(evidence_checks.FILES)
+        if pairing is not None:
+            paired = language_pairs.analyze(study, run, cases, pairing)
+            language_pairs.write(folder, paired)
+            receipt["language_pairs"] = {name: paired[name] for name in ("coverage", "counts", "by_status")}
+            files.extend(language_pairs.FILES)
         if task in ("districts-576", "beroun-576", "placement-768", "names-240") or task in PAIRED:
             frozen = EXPERIMENTS / COMPANIONS[task][0] / "frozen"
             (folder / "CREDIT.txt").write_bytes(read_file(frozen / "CREDIT.txt"))
@@ -259,6 +270,10 @@ def main():
     parser.add_argument("--html", action="store_true", help="include a local review.html with reference answers")
     parser.add_argument("--fail-on-invalid", action="store_true", help="exit 1 after counting unusable replies")
     parser.add_argument("--evidence", action="store_true", help="measure wrong evidence behind correct answers")
+    parser.add_argument("--language-pairs", action="store_true",
+                        help="compare matched CS/EN questions and report incomplete coverage")
+    parser.add_argument("--require-full-pairing", action="store_true",
+                        help="include --language-pairs and reject empty, ambiguous or partial matches")
     parser.add_argument("--fail-on-wrong-evidence", action="store_true",
                         help="include --evidence and exit 1 if a correct answer or conflict cites the wrong rows")
     parser.add_argument("--fail-on-citation-gap", action="store_true",
@@ -268,12 +283,21 @@ def main():
     args = parser.parse_args()
     try:
         receipt = review(args.task, args.submission, args.out, html=args.html, suite=args.suite, packet=args.packet,
+                         languages=args.language_pairs, require_full_pairing=args.require_full_pairing,
                          evidence=(args.evidence or args.fail_on_wrong_evidence or args.fail_on_unsupported
                                    or args.fail_on_citation_gap))
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
     print(f"{receipt['task']} | {receipt['passed']}/{receipt['total']} exact | "
           f"{receipt['invalid']} unusable | {receipt['abstained']} abstentions")
+    if "language_pairs" in receipt:
+        c = receipt["language_pairs"]["counts"]
+        coverage = receipt["language_pairs"]["coverage"]
+        print(f"{c['pairs']} CS/EN pairs | {coverage['unmatched']} unmatched requests | "
+              f"{coverage['ambiguous']} ambiguous requests")
+        print(f"{c['both']} both correct | {c['cs_only']} CS only | {c['en_only']} EN only | "
+              f"{c['neither']} neither | {c['comparable']} comparable replies")
+        print(args.out / "LANGUAGE-PAIRS.md")
     if "wordings" in receipt:
         groups = receipt["wordings"]
         labels = {2: "both wordings", 4: "all four wordings", 6: "all six wordings"}[WORDING_COUNTS[args.task]]

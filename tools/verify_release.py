@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -245,6 +245,25 @@ def check_values(files, source):
                     and f'href="{key}"'.encode() in home, "missing exercise link or page")
 
 
+def check_pairs(files, source):
+    pages = {"explore/Pairs.html", "explore/Pairs.cs.html"}
+    related = {p: raw for p, raw in files.items() if p in pages or p.startswith("pairs/")}
+    require(sha256(inventory(related)).hexdigest() == "e267f9476f7ef826cfbbefbce86d6d481cc84b51174317a1226ec6cfaae40b28",
+            "different bilingual comparison or supporting files")
+    report = json.loads(files["pairs/paired.json"])
+    for reader, sub in zip(report["readers"], ("window", "gru"), strict=True):
+        prefix = f"experiments/districts/original/{sub}/"
+        for key, name in (("run_sha256", "run.json"), ("responses_sha256", "responses.jsonl")):
+            require(sha256(source.get(prefix+name, b"")).hexdigest() == reader[key],
+                    "paired comparison differs from original run")
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        home = files.get("index" + suffix + ".html", b"")
+        for stem in ("guides/paired-review", "explore/Pairs"):
+            key = stem + suffix + ".html"
+            require(f'<html lang="{lang}"'.encode() in files.get(key, b"")
+                    and f'href="{key}"'.encode() in home, "missing paired review link or page")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -281,6 +300,8 @@ def collection_source(files, version, wheel):
         check_queue(files, source)
     if version not in ("0.4.0", "0.5.0"):
         check_values(files, source)
+    if version not in ("0.4.0", "0.5.0", "0.6.0"):
+        check_pairs(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

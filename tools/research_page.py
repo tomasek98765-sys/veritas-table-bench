@@ -202,7 +202,7 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 0.6.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
+    <p class="kicker">Veritas 0.7.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("We asked for Sokolov and told two small language models to ignore Cheb. Both returned the right age. Both cited Cheb.",
         "Ptali jsme se na Sokolov. Dvěma malým jazykovým modelům jsme výslovně řekli, aby vynechaly Cheb. Oba uvedly správný věk a citovaly Cheb.")}</p>
@@ -227,6 +227,8 @@ def render(lang, data, signal, wheel, order, placement, names):
   <p class="note">{tr("The study deliberately selects equal rounded ages. The questions share rows and wording. These two specialized models were trained on 500 public examples. Their results cannot predict the performance of a general assistant.",
          "Záměrně jsme vybrali shodné zaokrouhlené hodnoty. Otázky sdílejí řádky i formulace. Oba specializované modely se učily na 500 veřejných příkladech. Výsledky nelze přenášet na obecné asistenty.")}</p>
   <div class="links">
+    <a href="explore/Pairs{suffix}">{tr("Inspect 45 gains and 9 losses across both languages", "Prohlédnout 45 zlepšení a 9 zhoršení v obou jazycích")}</a>
+    <a href="guides/paired-review{suffix}">{tr("Compare your runs", "Porovnat vlastní běhy")}</a>
     <a href="explore/Agreement{suffix}">{tr("See where both readers agree and fail", "Kdy se oba modely shodnou a mýlí")}</a>
     <a href="evidence/districts/review.html">{tr("Review all 1,152 attempts", "Zkontrolovat 1 152 pokusů")}</a>
     <a href="developer/experiments/districts/ages.csv" download>{tr("Source values", "Zdrojové hodnoty")} · CSV</a>

@@ -7,6 +7,8 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
 ## Contribute a measured result
 
+For comparable public runs, [check for regressions by request](docs/paired-review.md) before sharing totals. Include the input hashes and explain partial language coverage. Keep the evaluator’s files separate from the two submission files.
+
 For a new study, [screen all twelve tasks before collection](docs/fresh-study.md) or follow the [Czech walkthrough](docs/fresh-study.cs.md). For a planned comparison, use the [assignment walkthrough](docs/assignments.md) and [operator guide](docs/operator.md) to check the task and one system definition before collection. The [Czech instructions](docs/assignments.cs.md) run the same example. Share the data-only assignment separately from trusted code. The practice ZIP is a local exercise.
 
 A [review sheet without the key](docs/key-review.md) ([česky](docs/key-review.cs.md)) lets another person check the active terms and supporting rows before collection. Retain the private review file and any identifying information outside the contribution. Describe unresolved items and exposure honestly. Include the review digest only where permitted.
