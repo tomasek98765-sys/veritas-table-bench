@@ -31,6 +31,7 @@ xlsx = ["openpyxl==3.1.5"]
 [project.scripts]
 veritas-table-bench = "veritas.cli:main"
 veritas-review = "veritas.review.review_queue:main"
+veritas-overlap = "veritas.review.packet_overlap:main"
 
 [tool.setuptools.dynamic]
 version = {attr = "veritas.__version__"}

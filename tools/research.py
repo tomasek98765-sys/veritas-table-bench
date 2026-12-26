@@ -26,9 +26,9 @@ from .key_review import questions
 from .key_sheet import render as render_review
 from .package_release import git, write_zip
 
-NAME = "Veritas-0.7.0-research"
+NAME = "Veritas-0.8.0-research"
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review")
+GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review", "overlap")
 ORIGINALS = ("https://developers.openai.com/api/docs/guides/batch",
              "https://developers.openai.com/api/docs/guides/text",
              "https://developers.openai.com/api/reference/resources/responses/methods/retrieve")
@@ -43,13 +43,14 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 0.7.0   /   Offline collection
+INTRO = """Veritas Table Bench 0.8.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Začni ukázkou se Sokolovem. Změň rok nebo odeber větu o Chebu.
 V ukázce s Benešovem prohoď pořadí názvu a kódu. Pak vyzkoušej chybějící řádek.
 Pro vlastní tabulku zvol Spustit příklad a pak Vlastní CSV.
+Překryv vstupů před měřením zkontroluješ podle guides/overlap.cs.html.
 Změny v českých a anglických odpovědích najdeš v explore/Pairs.cs.html.
 Vlastní CSV a změny hodnot vyzkoušíš podle guides/value-probe.cs.html.
 Odpovědi bez klíče prověříš podle guides/queue.cs.html.
@@ -60,6 +61,7 @@ Extract the entire folder and open index.html.
 Start with Sokolov. Switch years or remove the instruction about Cheb.
 In the Benešov example, swap the name and code. Then try the missing row.
 For your own table choose Try an example, then Build from CSV.
+Check for overlapping inputs before collection in guides/overlap.html.
 Compare changes on paired answers in explore/Pairs.html.
 For a controlled exercise on your own CSV, open guides/value-probe.html.
 To review replies without the key, open guides/queue.html.
@@ -229,6 +231,14 @@ def add_studies(files, source, tmp):
     files[TASK_ROOT + BEROUN] = source["experiments/cells/frozen/CREDIT.txt"]
     files[TASK_ROOT + NAMES] = source["experiments/names/frozen/CREDIT.txt"]
     files[TASK_ROOT + "REQUESTS.txt"] = task_index(files, tmp / "readers")
+    from . import overlap_app, packet_catalog, packet_rehearsal
+    measures = packet_catalog.generate(tmp / "readers")
+    exercise = tmp / "overlap-exercise"
+    exercise.mkdir()
+    packet_rehearsal.practice(exercise)
+    measures["exercise.json"] = read_file(exercise / "exercise.json")
+    measures[overlap_app.PROGRAM] = overlap_app.build()
+    collection.put(files, "overlap", measures)
     practice = questions(Requests.load(tmp / "readers" / "Signal-48.zip"))
     for lang, suffix in LANGUAGES:
         files[f"explore/Review{suffix}.html"] = render_review(practice, lang, practice=True)
@@ -255,7 +265,8 @@ def navigation(files):
                      f"explore/Review{suffix}.html", f"guides/key-review{suffix}.html", f"guides/queue{suffix}.html",
                      f"guides/value-probe{suffix}.html", f"explore/Practice{suffix}.html",
                      f"explore/Values-96{suffix}.html", f"explore/Pairs{suffix}.html",
-                     f"guides/paired-review{suffix}.html",
+                     f"guides/paired-review{suffix}.html", f"guides/overlap{suffix}.html",
+                     "overlap/Veritas-Overlap.pyz", "overlap/comparisons.tsv", "overlap/catalog.json",
                      f"classifiers{suffix}.html", *EVIDENCE, TASK_ROOT + "CREDIT.txt", TASK_ROOT + "REQUESTS.txt",
                      *(TASK_ROOT + item[0] + ".zip" for item in research_page.TASKS)):
             require(path in accessible, f"missing {lang} entry for {path}")
@@ -264,7 +275,7 @@ def navigation(files):
             require(item.lang == lang, "incorrect entry language for " + prefix)
     extra = ("classifiers.html", "classifiers.cs.html", *EVIDENCE)
     checked = collection_links.check(files, more_guides=GUIDES, extra_pages=extra, citations=references)
-    require(checked[0] == 64 and checked[3] == 11, "missing pages or embedded task ZIPs")
+    require(checked[0] == 66 and checked[3] == 11, "missing pages or embedded task ZIPs")
     return checked
 
 
@@ -275,7 +286,7 @@ def assemble(release, commit, source, tmp):
     add_studies(files, source, tmp)
     files["OPEN-ME.txt"] = INTRO.encode()
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 0.7.0 · source {commit}\n"
+        f"Veritas Table Bench 0.8.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

@@ -18,26 +18,34 @@ REVIEW = ("__init__", "visible_rules", "excluded_phrases", "excluded_rows", "que
 PROGRAM = "Veritas-Queue.pyz"
 
 
+def notice():
+    return (f"PACKET = {PACKET!r}\nCREDIT = {CREDIT!r}\n").encode()
+
+
 def parts():
     files = {f"{folder}/{name}.py": read_file(ROOT / folder / (name+".py"))
              for folder, library in (("veritas/review", REVIEW), ("veritas", VERITAS)) for name in library}
     # This public packet requires a data notice. No hidden reference digest, answer data or index is needed.
-    files["veritas/territories.py"] = (f"PACKET = {PACKET!r}\nCREDIT = {CREDIT!r}\n").encode()
+    files["veritas/territories.py"] = notice()
     files["__main__.py"] = b"from veritas.review.review_queue import main\nraise SystemExit(main())\n"
     files["LICENSE"] = read_file(ROOT / "LICENSE")
     return files
 
 
-def build():
+def archive(members):
     """Uncompressed members avoid variation between versions of zlib and allow direct source inspection."""
     buf = BytesIO()
     with ZipFile(buf, "w") as archive:
-        for name, body in sorted(parts().items()):
+        for name, body in sorted(members.items()):
             entry = ZipInfo(name)
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, body, compress_type=ZIP_STORED)
     return buf.getvalue()
+
+
+def build():
+    return archive(parts())
 
 
 def write(out):

@@ -7,6 +7,8 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
 ## Contribute a measured result
 
+Before collecting replies, [check for overlapping inputs](docs/overlap.md). Describe the prior packets you checked and which repeats are deliberate. Retain the report checksum. Keep witness IDs private. A clean report alone cannot certify training history.
+
 For comparable public runs, [check for regressions by request](docs/paired-review.md) before sharing totals. Include the input hashes and explain partial language coverage. Keep the evaluator’s files separate from the two submission files.
 
 For a new study, [screen all twelve tasks before collection](docs/fresh-study.md) or follow the [Czech walkthrough](docs/fresh-study.cs.md). For a planned comparison, use the [assignment walkthrough](docs/assignments.md) and [operator guide](docs/operator.md) to check the task and one system definition before collection. The [Czech instructions](docs/assignments.cs.md) run the same example. Share the data-only assignment separately from trusted code. The practice ZIP is a local exercise.

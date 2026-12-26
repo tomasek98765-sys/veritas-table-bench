@@ -50,8 +50,8 @@ def wording_review(tmp: Path) -> bytes:
 
 
 def source_snapshot():
-    if __version__ != "0.7.0" or git("status", "--porcelain", "--untracked-files=normal"):
-        raise ValueError("build from a clean 0.7.0 checkout")
+    if __version__ != "0.8.0" or git("status", "--porcelain", "--untracked-files=normal"):
+        raise ValueError("build from a clean 0.8.0 checkout")
     commit = git("rev-parse", "HEAD").decode().strip()
     with ZipFile(BytesIO(git("-c", "core.autocrlf=false", "archive", "--format=zip", commit))) as archive:
         files = {entry.filename: archive.read(entry) for entry in archive.infolist() if not entry.is_dir()}
@@ -61,7 +61,7 @@ def source_snapshot():
 # These additions are built and verified separately from the original scorer.
 ADDITIONS = frozenset("veritas/review/" + name for name in (
     "__init__.py", "__main__.py", "visible_rules.py", "excluded_phrases.py", "excluded_rows.py",
-    "excluded_rows.json", "queue_rules.py", "review_queue.py",
+    "excluded_rows.json", "queue_rules.py", "review_queue.py", "packet_overlap.py", "packet_signatures.py",
 )) | {"examples/value-exercise.csv"}
 
 
@@ -142,11 +142,11 @@ def assemble(release: Path, commit: str, source: dict[str, bytes], tmp: Path):
         f"Original wheel SHA-256    {WHEEL_SHA}\n"
         f"Wordings replay plan      {REPLAY_PLAN}\n"
         f"Wordings HTML SHA-256     {WORDINGS_SHA}\n\n"
-        "The developer folder contains the 0.7.0 toolkit. The study engine remains at 0.3.0.\n"
+        "The developer folder contains the 0.8.0 toolkit. The study engine remains at 0.3.0.\n"
         "The original data, training artifacts and recorded studies are byte-identical.\n"
         "The Wordings report uses a retrospective plan to check the recorded first replies.\n"
         "It does not establish prospective registration of any historical result.\n\n"
-        "Složka developer obsahuje nástroje 0.7.0 s původním hodnoticím postupem 0.3.0.\n"
+        "Složka developer obsahuje nástroje 0.8.0 s původním hodnoticím postupem 0.3.0.\n"
         "Původní data, soubory z trénování a studie se po bajtech shodují. U přehledu šesti\n"
         "formulací byl plán pro kontrolu prvních odpovědí vytvořen zpětně.\n"
     ).encode()

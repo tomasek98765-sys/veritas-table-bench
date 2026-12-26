@@ -4,7 +4,9 @@
 
 **Does the cited row answer the question?** Veritas checks the decision, value, unit and exact source rows. It tests corrections, conflicting selectors and missing data in English and Czech.
 
-**0.7.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.7.0/Veritas-0.7.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.7.0/Veritas-0.7.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.7.0/veritas_table_bench-0.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.7.0/SHA256SUMS)
+**0.8.0** · **[Download the full ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/Veritas-0.8.0.zip)** · [Standalone HTML](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/Veritas-0.8.0.html) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/veritas_table_bench-0.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v0.8.0/SHA256SUMS)
+
+**[Check for overlap before testing](docs/overlap.md)** · The 12 public task packets contain 11,680 requests but 10,816 distinct prompts. Compare a new packet without the answer key. Try two controlled copies that defeat an exact ID check.
 
 **[Find regressions behind a higher score](docs/paired-review.md)** · GRU got 31 more answers right than Window 6 on the same 576 requests. It also lost 32 correct answers and introduced 42 unsupported numbers. Open **explore/Pairs.html** to see which ones.
 
@@ -12,7 +14,7 @@
 
 **[Review answers before opening the key](docs/queue.md)** · Try both archived readers and see when checking uncertain replies first beats reviewing by ID, and when it misses errors.
 
-Extract **Veritas-0.7.0.zip** and open **index.html**. Start with the two districts below, then try the examples or download one of twelve tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
+Extract **Veritas-0.8.0.zip** and open **index.html**. Start with the two districts below, then try the examples or download one of twelve tasks. GitHub’s automatic **Source code (zip)** contains the source tree without the prepared start page.
 
 **For existing users** · [Version 0.3.0](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0) is still available. The study engine stays at 0.3.0 so the original plans and reports remain reproducible.
 

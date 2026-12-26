@@ -202,7 +202,7 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas 0.7.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
+    <p class="kicker">Veritas 0.8.0 · {tr("Offline research collection", "Studie bez připojení")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("We asked for Sokolov and told two small language models to ignore Cheb. Both returned the right age. Both cited Cheb.",
         "Ptali jsme se na Sokolov. Dvěma malým jazykovým modelům jsme výslovně řekli, aby vynechaly Cheb. Oba uvedly správný věk a citovaly Cheb.")}</p>
@@ -296,6 +296,17 @@ def render(lang, data, signal, wheel, order, placement, names):
     <a href="explore/CS-EN.html">{tr("Language comparison", "Porovnání jazyků")}</a>
     <a href="guides/citations{suffix}">{tr("Audit a citation", "Ověření citace")}</a>
   </div>
+  <article class="paper">
+    <h3>{tr("How much do the twelve tasks share?", "Kolik zadání se mezi sadami opakuje?")}</h3>
+    <p>{tr("11,680 requests include 10,816 distinct prompts. All 864 Depots prompts appear again in Wordings. Two other study pairs share tables without repeating exact prompts.",
+        "V 11 680 požadavcích je 10 816 různých zadání. Všech 864 zadání z Depots se opakuje ve Wordings. Další dvě dvojice studií sdílejí tabulky bez doslovného opakování zadání.")}</p>
+    <div class="links">
+      <a href="guides/overlap{suffix}">{tr("Check a packet before collection", "Zkontrolovat sadu před sběrem odpovědí")} →</a>
+      <a href="overlap/comparisons.tsv" download>{tr("All 132 comparisons", "Všech 132 porovnání")} · TSV</a>
+      <a href="overlap/catalog.json" download>{tr("Counts and fingerprints", "Počty a otisky")} · JSON</a>
+      <a href="overlap/Veritas-Overlap.pyz" download>{tr("Offline checker", "Kontrola bez připojení")} · Python</a>
+    </div>
+  </article>
   {packets(tr)}
 </section>
 <section class="band" id="develop">

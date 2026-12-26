@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -264,6 +264,32 @@ def check_pairs(files, source):
                     and f'href="{key}"'.encode() in home, "missing paired review link or page")
 
 
+def check_overlap(files, source):
+    """Check the isolated executable and the reviewed counts without executing any package code."""
+    name = "overlap/Veritas-Overlap.pyz"
+    require(files.get(name), "missing packet overlap checker")
+    program = contents(files[name], limit=1024 * 1024)
+    core = "__init__ data scoring batches ingest datasets baselines prompts packets protocol study_files submission report cli study_zip"
+    review = "__init__ packet_overlap packet_signatures"
+    required = {"LICENSE"} | {folder + "/" + key + ".py" for folder, items in
+                              (("veritas", core), ("veritas/review", review)) for key in items.split()}
+    require(set(program) == required | {"__main__.py", "veritas/territories.py"}
+            and all(program[k] == source.get(k) for k in required), "unexpected overlap program content")
+    require(program["__main__.py"] == b"from veritas.review.packet_overlap import main\nraise SystemExit(main())\n"
+            and sha256(program["veritas/territories.py"]).hexdigest() ==
+            "4d16834dbdfe39d43ad000af9dbba9151d6690b23bcdd429e2e84218297d4471", "invalid overlap launcher or notice")
+    for key, pin in (("catalog.json","b1cff4ece2a386acded0f2063622c1530e90e64dce28b665cd712d563f97040b"),
+                     ("comparisons.tsv","a7de8a98f576358194e14f22bf54ee890a3c9a12f085159f7bd112f86a313563"),
+                     ("exercise.json","7effb1c3cf5d6df4e0abcc2a3a8cf5e74373d3c98aae1d5f5a9daaa042ac719c")):
+        require(sha256(files.get("overlap/" + key, b"")).hexdigest() == pin, "different packet comparison " + key)
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        home = files.get("index" + suffix + ".html", b"")
+        guide = "guides/overlap" + suffix + ".html"
+        require(f'<html lang="{lang}"'.encode() in files.get(guide,b"") and f'href="{guide}"'.encode() in home
+                and f'href="{name}"'.encode() in home and b'href="overlap/comparisons.tsv"' in home,
+                "missing links to overlap tool or results")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -302,6 +328,8 @@ def collection_source(files, version, wheel):
         check_values(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0"):
         check_pairs(files, source)
+    if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0"):
+        check_overlap(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

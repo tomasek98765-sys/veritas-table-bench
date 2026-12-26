@@ -1,5 +1,11 @@
 # Change log
 
+## 0.8.0
+
+- [Check for reused inputs before collection](docs/overlap.md) with `veritas-overlap` or the standalone Python app. Inspect exact prompts, content, question text, tables and row identities without opening an answer key. Pin the report and select explicit failure conditions for CI.
+- Reproduce all 132 directed comparisons of the twelve original public tasks. The 11,680 occurrences include 10,816 distinct prompts. A second counter compares the literal texts and table entries.
+- Try a controlled example that renames documents and reverses the rows. A full-prompt check misses all 96 copies. Matching question and table content catches all 96. This exercise runs without a model.
+
 ## 0.7.0
 
 - [Compare the same CS/EN pairs](docs/paired-review.md) across two runs. Select a matrix cell or a change type to inspect request IDs offline. Report newly unsupported numbers even when the previous answer also failed.

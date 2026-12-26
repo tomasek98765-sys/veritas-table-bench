@@ -69,6 +69,8 @@ Use the public replication protocol for repeat evaluations on all twelve known t
 
 The [overlap check](plans.md#check-prior-exposure) also applies to unplanned runs. An exact replay of the historical first attempts is identified separately. A changed date, output or answer key cannot inherit that status.
 
+[Screen reader packets for overlap](overlap.md) without a key, including renamed documents or reordered rows. This step complements the checks on the evaluator’s own suite.
+
 For a new test, record the study plan, reader revision and settings before collecting results. Store the new trusted suite separately. Use `study prepare --suite PATH --disjoint-from all --out runs/new` to reject exact reuse of questions or (ID, full label) combinations from the four development suites. Repeat `--disjoint-from` for other known sets. This cannot check training history, near duplicates or authorship. Record the digests before inference.
 
 ## Record the intended comparison
