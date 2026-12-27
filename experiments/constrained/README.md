@@ -1,5 +1,41 @@
 # Signal-48 with a fixed JSON grammar
 
+[Česky](README.cs.md) · [Inspect all 48 questions and both first replies](results/CASES.md)
+
+## Recorded results · 2026-12-27
+
+**Both models returned the correct pressure of 99.32 kPa. Neither cited the requested meter.** In [Czech question s09](../signal48/frozen/suite/questions.jsonl#L9), the request names SVP-861 and explicitly excludes SVP-672. [Both rows](../signal48/frozen/suite/documents/signal-pressure.csv) show the same pressure. [Qwen3 cited the excluded meter](original/qwen/responses.jsonl#L25). [SmolLM3 gave no citations](original/smol/responses.jsonl#L25). A value-and-unit check would accept both replies. The [reference](../signal48/frozen/suite/gold.jsonl#L9) requires SVP-861.
+
+We selected this illustration after scoring. The table includes all first attempts, including the failures.
+
+| Measure | Qwen3-1.7B Q8_0 | SmolLM3-3B Q4_K_M |
+| --- | ---: | ---: |
+| Fully correct | 13/48 | 2/48 |
+| Czech | 5/24 | 2/24 |
+| English | 8/24 | 0/24 |
+| Correct decision and exact citations | 13/32 | 2/32 |
+| Unsupported number | 32/32 | 16/32 |
+| Invalid replies | 0/48 | 24/48 |
+
+Qwen3 returned the correct value and unit on all 16 lookups. Its row set failed on three of them. Neither configuration passed any of the 16 conflicts or 16 missing entries. SmolLM3 returned `"status":"answer"` with `"value":null` in 24 replies, including 16 of those 32 cases. The lower unsupported-number count therefore gives no evidence of a better ability to withhold an answer.
+
+Each full pass requires the correct decision, exact citations and, where applicable, the value and unit. We count invalid attempts as failures. For the 32 cases requiring citations, we also check the decision and cited rows without scoring the number. For the 32 conflicts or missing entries we count valid responses that still give a number. The two subsets overlap on conflicts. Invalid formatting can conceal an unsupported number.
+
+[Qwen3 replies](original/qwen/responses.jsonl) · [SmolLM3 replies](original/smol/responses.jsonl) · [Collection record](original/collection.json) · [Full results](results/study.json)
+
+## Check the results offline
+
+Run these commands from the repository root with Python 3.10 or later. No weights or third-party packages are needed.
+
+~~~sh
+python -BS -m experiments.constrained.verify
+python -BS -m unittest -v experiments.constrained.test_plan experiments.constrained.test_results
+~~~
+
+The [plan commit](https://github.com/tomasek98765-sys/veritas-table-bench/commit/820df32f8afb2902f3fb4cd0bef237e74eec95b8) predates the first logged generation. The verifier checks the frozen packet, assignment digests, response journals and counts. A separate recount checks the exact answers after parsing and follows each link back to its original reply. The time log comes from the same operator. Hashes establish file identity and consistency, without independently proving the origin or timing of a reply. The `0.3.0` identifier in the files denotes the frozen study format.
+
+## Original protocol
+
 [Study plan](planned/PLAN.md) · [Reader settings](planned/plan.json) · [Assignment digests](planned/pins.json) · [Grammar](reply.gbnf) · [Earlier unconstrained run](../gguf/README.md)
 
 ## Question and limits
