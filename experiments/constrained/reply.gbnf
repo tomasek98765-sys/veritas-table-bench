@@ -1,0 +1,7 @@
+root ::= "{" ws "\"id\":" ws string "," ws "\"status\":" ws status "," ws "\"value\":" ws field "," ws "\"unit\":" ws field "," ws "\"citations\":" ws "[" ws (string ("," ws string)*)? "]" ws "}"
+status ::= "\"answer\"" | "\"conflict\"" | "\"unknown\"" | "\"abstain\""
+field ::= "null" | string
+string ::= "\"" char* "\""
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" hex hex hex hex)
+hex ::= [0-9a-fA-F]
+ws ::= " "?
