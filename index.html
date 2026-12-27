@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-DvRUigZ3g0Wy56aTJpywrngq9YKiRWqgGR5VM2HbpFY='; style-src 'sha256-V8pw8jmQYn9/GHIQoQs83oyksXAEEAnCEiXcinEH34s='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-sW8EmDj2DGRCSH0pLRpKioZoQngHfVG2gVJQB5beRhg='; style-src 'sha256-GKwgavEwdzvbvqWnjudrBj5i/Nm+jdS13YhG1d2KQhc='">
 <title>Veritas Table Bench · 14</title>
 <style>:root {
   color-scheme:light;
@@ -327,6 +327,45 @@ dialog::backdrop {background:#0d282d69}
   .tile[aria-pressed=true],.tile[aria-pressed=true] .percent,.tile[aria-pressed=true] .fine {color:var(--ink)}
   .tableWrap {max-block-size:none;overflow:visible}
 }
+.support {
+  display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  min-block-size:2.8rem;padding:.38rem .78rem;
+  border:1px solid var(--line);border-radius:.6rem;
+  color:var(--ink);font-size:.9rem;font-weight:625;text-decoration:none;
+}
+.star {font:1.23rem/1 system-ui,sans-serif;color:#b57700}
+.support-short {display:none}
+.support:hover,.support:focus-visible {border-color:var(--edge);background:var(--bg)}
+.paper .support {margin-block-start:.8rem}
+.locale select {inline-size:13rem}
+@media (max-width:60rem) {
+  .online {display:none}
+  .right {gap:.6rem}
+}
+@media (max-width:52rem) {
+  .subbrand {display:none}
+}
+@media (max-width:40rem) {
+  .locale select {inline-size:10rem}
+  .locale:lang(id) .icon {display:none}
+  .locale:lang(id) select {font-size:.84rem;padding-inline:.35rem}
+}
+@media (max-width:36rem) {
+  .right {gap:.38rem}
+  .mast .support {font-size:.87rem;gap:.3rem;padding-inline:.5rem}
+  .mast .support-short {display:inline}
+  .mast .support-label {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:24rem) {
+  .locale .icon {display:none}
+  .locale select {inline-size:clamp(6.5rem,100vw - 13.5rem,10rem);padding-inline-start:.5rem}
+  .mast .support {padding-inline:.34rem}
+  :lang(id) .brandmark {display:none}
+  .locale:lang(id) select {inline-size:clamp(9rem,100vw - 11.1rem,10rem);font-size:.8rem;padding-inline:.18rem}
+}
+@media print {
+  .support {display:none}
+}
 </style>
 </head>
 <body>
@@ -357,7 +396,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Source rows <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Conflict</bdi> · Source rows <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Correct answer</summary><p><bdi>Missing information</bdi> · Source rows <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> is <bdi dir="ltr">Lípa</bdi>. No row has the name <bdi dir="ltr">QX3</bdi>. With one selector missing, the table gives no answer. Leave citations empty.</p></details>
-<p>Without JavaScript, only the exercises and explanations are available.</p><p>Translations are awaiting independent language review.</p></details>
+<p>Without JavaScript, only the exercises and explanations are available.</p><p>Translations are awaiting independent language review.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Star on GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Star on GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-cs" lang="cs" dir="ltr">
 <summary id="cs">Čeština</summary>
 <h2>Který řádek to dokládá?</h2><p>Tři krátké otázky. Zkontroluj číslo, jednotku i řádek, ze kterého odpověď vychází.</p>
@@ -384,7 +423,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Zdrojové řádky <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Rozpor</bdi> · Zdrojové řádky <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Správná odpověď</summary><p><bdi>Údaj chybí</bdi> · Zdrojové řádky <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> je lípa. Název <bdi dir="ltr">QX3</bdi> v tabulce chybí. Bez druhého údaje nelze určit odpověď. Citace zůstanou prázdné.</p></details>
-<p>Bez JavaScriptu jsou dostupná jen cvičení s vysvětlením.</p><p>Překlady zatím neprošly nezávislou jazykovou kontrolou.</p></details>
+<p>Bez JavaScriptu jsou dostupná jen cvičení s vysvětlením.</p><p>Překlady zatím neprošly nezávislou jazykovou kontrolou.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Podpořit na GitHubu"><span aria-hidden="true" class="star">★</span><span class="support-label">Podpořit na GitHubu</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-de" lang="de" dir="ltr">
 <summary id="de">Deutsch</summary>
 <h2>Welche Zeile belegt die Antwort?</h2><p>Drei kurze Fragen. Prüfe jeweils die Zahl, die Einheit und die Zeile, die die Antwort belegt.</p>
@@ -411,7 +450,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Quellzeilen <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Widerspruch</bdi> · Quellzeilen <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Richtige Antwort</summary><p><bdi>Angabe fehlt</bdi> · Quellzeilen <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> gehört zu <bdi dir="ltr">Lípa</bdi>. Die Bezeichnung <bdi dir="ltr">QX3</bdi> fehlt. Deshalb lässt sich der Wert nicht bestimmen. Lass die Liste der Belege leer.</p></details>
-<p>Ohne JavaScript stehen nur die Übungen mit Erklärungen zur Verfügung.</p><p>Eine unabhängige sprachliche Prüfung der Übersetzungen steht noch aus.</p></details>
+<p>Ohne JavaScript stehen nur die Übungen mit Erklärungen zur Verfügung.</p><p>Eine unabhängige sprachliche Prüfung der Übersetzungen steht noch aus.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Auf GitHub unterstützen"><span aria-hidden="true" class="star">★</span><span class="support-label">Auf GitHub unterstützen</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-es" lang="es" dir="ltr">
 <summary id="es">Español</summary>
 <h2>¿Qué fila respalda la respuesta?</h2><p>Prueba con tres preguntas cortas. Comprueba el número, la unidad y la fila en la que se basa cada respuesta.</p>
@@ -438,7 +477,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Filas de origen <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Conflicto</bdi> · Filas de origen <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Respuesta correcta</summary><p><bdi>Falta información</bdi> · Filas de origen <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> corresponde a <bdi dir="ltr">Lípa</bdi>. No hay ninguna fila con el nombre <bdi dir="ltr">QX3</bdi>. Falta un dato, así que el valor se desconoce. Deja vacía la lista de citas.</p></details>
-<p>Sin JavaScript solo están disponibles los ejercicios y sus explicaciones.</p><p>Las traducciones aún están pendientes de revisión lingüística independiente.</p></details>
+<p>Sin JavaScript solo están disponibles los ejercicios y sus explicaciones.</p><p>Las traducciones aún están pendientes de revisión lingüística independiente.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Dar una estrella en GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Dar una estrella en GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-fr" lang="fr" dir="ltr">
 <summary id="fr">Français</summary>
 <h2>Quelle ligne justifie la réponse ?</h2><p>Essayez trois questions courtes. Vérifiez le nombre, l’unité et la ligne qui justifie chaque réponse.</p>
@@ -465,7 +504,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Lignes citées <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Conflit</bdi> · Lignes citées <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Bonne réponse</summary><p><bdi>Donnée manquante</bdi> · Lignes citées <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> correspond à <bdi dir="ltr">Lípa</bdi>. Aucune ligne ne porte le libellé <bdi dir="ltr">QX3</bdi>. Il manque un critère, donc la valeur est inconnue. Laissez la liste des références vide.</p></details>
-<p>Sans JavaScript, seuls les exercices et les explications sont disponibles.</p><p>Les traductions restent à relire par une personne indépendante.</p></details>
+<p>Sans JavaScript, seuls les exercices et les explications sont disponibles.</p><p>Les traductions restent à relire par une personne indépendante.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Soutenir sur GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Soutenir sur GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-pt" lang="pt-BR" dir="ltr">
 <summary id="pt">Português</summary>
 <h2>Qual linha justifica a resposta?</h2><p>Experimente três perguntas curtas. Confira o número, a unidade e a linha que justifica cada resposta.</p>
@@ -492,7 +531,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Linhas de origem <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Conflito</bdi> · Linhas de origem <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Resposta correta</summary><p><bdi>Falta informação</bdi> · Linhas de origem <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> corresponde a <bdi dir="ltr">Lípa</bdi>. Não há nenhuma linha com o nome <bdi dir="ltr">QX3</bdi>. Como falta um dos dados, o valor é desconhecido. Deixe a lista de referências vazia.</p></details>
-<p>Sem JavaScript, só os exercícios e as explicações estão disponíveis.</p><p>As traduções ainda aguardam revisão linguística independente.</p></details>
+<p>Sem JavaScript, só os exercícios e as explicações estão disponíveis.</p><p>As traduções ainda aguardam revisão linguística independente.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Apoiar no GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Apoiar no GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-ru" lang="ru" dir="ltr">
 <summary id="ru">Русский</summary>
 <h2>Какая строка подтверждает ответ?</h2><p>Попробуйте ответить на три коротких вопроса. Проверьте число, единицу измерения и строку, на которой основан каждый ответ.</p>
@@ -519,7 +558,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Строки-источники <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Противоречие</bdi> · Строки-источники <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Правильный ответ</summary><p><bdi>Не хватает данных</bdi> · Строки-источники <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> соответствует названию <bdi dir="ltr">Lípa</bdi>. Строки с названием <bdi dir="ltr">QX3</bdi> нет. Не хватает одного из двух условий, поэтому значение неизвестно. Оставьте список ссылок пустым.</p></details>
-<p>Без JavaScript доступны только упражнения и пояснения.</p><p>Переводы ещё не прошли независимую языковую проверку.</p></details>
+<p>Без JavaScript доступны только упражнения и пояснения.</p><p>Переводы ещё не прошли независимую языковую проверку.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Поддержать на GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Поддержать на GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-zh" lang="zh-Hans" dir="ltr">
 <summary id="zh">简体中文</summary>
 <h2>哪一行能支持这个答案？</h2><p>试试三道小题。除了数值和单位，还要核对答案所引用的行。</p>
@@ -546,7 +585,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · 引用行 <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>条件冲突</bdi> · 引用行 <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>正确答案</summary><p><bdi>信息缺失</bdi> · 引用行 <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> 对应 <bdi dir="ltr">Lípa</bdi>。表中没有名为 <bdi dir="ltr">QX3</bdi> 的行。缺少一个条件，无法确定数值。引用列表应为空。</p></details>
-<p>未启用 JavaScript 时，只能查看练习和解析。</p><p>译文尚未经过独立语言审校。</p></details>
+<p>未启用 JavaScript 时，只能查看练习和解析。</p><p>译文尚未经过独立语言审校。</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="在 GitHub 上加星"><span aria-hidden="true" class="star">★</span><span class="support-label">在 GitHub 上加星</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-ja" lang="ja" dir="ltr">
 <summary id="ja">日本語</summary>
 <h2>答えの根拠はどの行ですか？</h2><p>短い問題を 3 問解いてみましょう。数値と単位に加えて、答えの根拠になる行も確認してください。</p>
@@ -573,7 +612,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · 根拠となる行 <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>矛盾あり</bdi> · 根拠となる行 <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>正解</summary><p><bdi>情報不足</bdi> · 根拠となる行 <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> の名称は <bdi dir="ltr">Lípa</bdi> です。<bdi dir="ltr">QX3</bdi> という名称は表にありません。条件が一つ欠けているため値は不明で、根拠となる行は挙げません。</p></details>
-<p>JavaScript が無効の場合、練習問題と解説のみ利用できます。</p><p>翻訳はまだ第三者による校閲を受けていません。</p></details>
+<p>JavaScript が無効の場合、練習問題と解説のみ利用できます。</p><p>翻訳はまだ第三者による校閲を受けていません。</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="GitHub でスターを付ける"><span aria-hidden="true" class="star">★</span><span class="support-label">GitHub でスターを付ける</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-hi" lang="hi" dir="ltr">
 <summary id="hi">हिन्दी</summary>
 <h2>कौन सी पंक्ति उत्तर की पुष्टि करती है?</h2><p>तीन छोटे प्रश्न आज़माएँ। हर उत्तर की संख्या, इकाई और उसके आधार वाली पंक्ति की जाँच करें।</p>
@@ -600,7 +639,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · संदर्भ पंक्तियाँ <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>विरोध</bdi> · संदर्भ पंक्तियाँ <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>सही उत्तर</summary><p><bdi>जानकारी नहीं है</bdi> · संदर्भ पंक्तियाँ <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> का नाम <bdi dir="ltr">Lípa</bdi> है। <bdi dir="ltr">QX3</bdi> नाम की कोई पंक्ति नहीं है। एक शर्त पूरी नहीं होती, इसलिए मान अज्ञात है। संदर्भों की सूची खाली रखें।</p></details>
-<p>JavaScript के बिना केवल अभ्यास और उनके स्पष्टीकरण उपलब्ध हैं।</p><p>अनुवादों की स्वतंत्र भाषाई समीक्षा अभी बाकी है।</p></details>
+<p>JavaScript के बिना केवल अभ्यास और उनके स्पष्टीकरण उपलब्ध हैं।</p><p>अनुवादों की स्वतंत्र भाषाई समीक्षा अभी बाकी है।</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="GitHub पर स्टार दें"><span aria-hidden="true" class="star">★</span><span class="support-label">GitHub पर स्टार दें</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-bn" lang="bn" dir="ltr">
 <summary id="bn">বাংলা</summary>
 <h2>কোন সারিটি উত্তরকে সমর্থন করে?</h2><p>তিনটি ছোট প্রশ্নের উত্তর দিন। প্রতিটি উত্তরের সংখ্যা, একক ও যে সারি থেকে উত্তরটি এসেছে তা যাচাই করুন।</p>
@@ -627,7 +666,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · সূত্র হিসেবে ব্যবহৃত সারি <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>অসংগতি</bdi> · সূত্র হিসেবে ব্যবহৃত সারি <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>সঠিক উত্তর</summary><p><bdi>তথ্য অনুপস্থিত</bdi> · সূত্র হিসেবে ব্যবহৃত সারি <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> এর নাম <bdi dir="ltr">Lípa</bdi>। <bdi dir="ltr">QX3</bdi> নামে কোনো সারি নেই। একটি তথ্য না থাকায় মানটি অজানা। সূত্রের তালিকা খালি রাখুন।</p></details>
-<p>JavaScript ছাড়া শুধু অনুশীলন ও ব্যাখ্যা পাওয়া যায়।</p><p>অনুবাদগুলোর স্বাধীন ভাষাগত পর্যালোচনা এখনও বাকি।</p></details>
+<p>JavaScript ছাড়া শুধু অনুশীলন ও ব্যাখ্যা পাওয়া যায়।</p><p>অনুবাদগুলোর স্বাধীন ভাষাগত পর্যালোচনা এখনও বাকি।</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="GitHub-এ স্টার দিন"><span aria-hidden="true" class="star">★</span><span class="support-label">GitHub-এ স্টার দিন</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-id" lang="id" dir="ltr">
 <summary id="id">Bahasa Indonesia</summary>
 <h2>Baris mana yang mendukung jawaban?</h2><p>Coba tiga pertanyaan singkat. Periksa angka, satuan, dan baris yang menjadi dasar setiap jawaban.</p>
@@ -654,7 +693,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · Baris rujukan <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>Pertentangan</bdi> · Baris rujukan <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>Jawaban benar</summary><p><bdi>Informasi tidak ada</bdi> · Baris rujukan <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> adalah <bdi dir="ltr">Lípa</bdi>. Tidak ada baris bernama <bdi dir="ltr">QX3</bdi>. Karena salah satu keterangan tidak ditemukan, nilainya tidak diketahui. Kosongkan daftar rujukan.</p></details>
-<p>Tanpa JavaScript, hanya latihan dan penjelasan yang tersedia.</p><p>Terjemahan belum ditinjau oleh penelaah bahasa independen.</p></details>
+<p>Tanpa JavaScript, hanya latihan dan penjelasan yang tersedia.</p><p>Terjemahan belum ditinjau oleh penelaah bahasa independen.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="Beri bintang di GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">Beri bintang di GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-ar" lang="ar" dir="rtl">
 <summary id="ar">العربية</summary>
 <h2>أي صف يدعم الإجابة؟</h2><p>جرّب ثلاثة أسئلة قصيرة. تحقّق من العدد والوحدة والصف الذي تستند إليه كل إجابة.</p>
@@ -681,7 +720,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · الصفوف المستشهد بها <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>تعارض</bdi> · الصفوف المستشهد بها <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>الإجابة الصحيحة</summary><p><bdi>معلومة مفقودة</bdi> · الصفوف المستشهد بها <bdi dir="ltr">—</bdi></p><p>يشير <bdi dir="ltr">K-45</bdi> إلى <bdi dir="ltr">Lípa</bdi>. لا يوجد صف اسمه <bdi dir="ltr">QX3</bdi>. لغياب أحد الشرطين تبقى القيمة مجهولة. اترك قائمة الاستشهادات فارغة.</p></details>
-<p>عند تعطيل JavaScript لا تتوفر سوى التمارين وشروحها.</p><p>لم تخضع الترجمات بعد لمراجعة لغوية مستقلة.</p></details>
+<p>عند تعطيل JavaScript لا تتوفر سوى التمارين وشروحها.</p><p>لم تخضع الترجمات بعد لمراجعة لغوية مستقلة.</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="أضف نجمة على GitHub"><span aria-hidden="true" class="star">★</span><span class="support-label">أضف نجمة على GitHub</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details>
 <details class="paper" id="lang-ur" lang="ur" dir="rtl">
 <summary id="ur">اردو</summary>
 <h2>کون سی قطار جواب کی تصدیق کرتی ہے؟</h2><p>تین مختصر سوال آزمائیں۔ ہر جواب کے عدد، اکائی اور اس قطار کی جانچ کریں جس پر جواب مبنی ہے۔</p>
@@ -708,7 +747,7 @@ dialog::backdrop {background:#0d282d69}
 <li><bdi>23.0 kg</bdi> · حوالہ دی گئی قطاریں <bdi dir="ltr">K-45</bdi></li>
 <li><bdi>تضاد</bdi> · حوالہ دی گئی قطاریں <bdi dir="ltr">K-45, K-17</bdi></li>
 </ol><details><summary>درست جواب</summary><p><bdi>معلومات ناموجود</bdi> · حوالہ دی گئی قطاریں <bdi dir="ltr">—</bdi></p><p><bdi dir="ltr">K-45</bdi> کا نام <bdi dir="ltr">Lípa</bdi> ہے۔ <bdi dir="ltr">QX3</bdi> نام کی کوئی قطار نہیں۔ ایک شرط پوری نہیں ہوتی اس لیے قدر نامعلوم ہے۔ حوالوں کی فہرست خالی رکھیں۔</p></details>
-<p>JavaScript کے بغیر صرف مشقیں اور ان کی وضاحتیں دستیاب ہیں۔</p><p>ترجموں کا آزادانہ لسانی جائزہ ابھی باقی ہے۔</p></details></div>
+<p>JavaScript کے بغیر صرف مشقیں اور ان کی وضاحتیں دستیاب ہیں۔</p><p>ترجموں کا آزادانہ لسانی جائزہ ابھی باقی ہے۔</p><a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" target="_blank" rel="noopener noreferrer" title="GitHub پر ستارہ دیں"><span aria-hidden="true" class="star">★</span><span class="support-label">GitHub پر ستارہ دیں</span><bdi class="support-short" aria-hidden="true">GitHub</bdi></a></details></div>
 <script>"use strict";
 (()=>{
 "use strict";
@@ -2200,6 +2239,7 @@ const WorldLocale=(()=>{
   return Object.freeze({browser,initial,choose,automatic});
 })();
 
+const supportLinks = Object.fromEntries(WorldData.codes.map(code => [code, document.querySelector("#lang-" + code + " .support")]));
 // Standalone interface. File data are rendered as text and never inserted into HTML.
 const C=WorldCore;
 const {codes,catalog,limits}=WorldData;
@@ -2422,7 +2462,7 @@ function header() {
   chosen.setAttribute("aria-label",t.language);
   mark(chosen,S.ui);
   const globe=el("div","locale",icon("globe"),chosen);
-  const band=el("div","bar wrap",logo,el("div","right",el("span","online",t.local),globe));
+  const band=el("div","bar wrap",logo,el("div","right",el("span","online",t.local),supportLinks[S.ui],globe));
   const nav=el("nav","wrap steps");
   ["practice","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");
