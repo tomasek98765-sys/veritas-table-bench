@@ -49,6 +49,8 @@ GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（
 
 2024 年 1 月 1 日，**Sokolov** 和 **Cheb** 两个地区的居民平均年龄均为 **43.2 岁**。我们向两个小型模型询问 Sokolov 的数据。每次回答的数值和单位都正确。
 
+![查询 Sokolov，忽略 Cheb. Window + GRU → 43.2 岁 · Cheb (CZ0411). 数值正确，引用行错误 · Sokolov (CZ0413).](../../docs/demo/replay/zh.svg)
+
 | 问题简述 | 两个模型引用的行 | 原始回答 |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas 判定第二个问题的两个回答均有误。虽然引用行中的数
 
 </details>
 
-[研究与原始回答](../../experiments/districts/README.md) · [捷克统计局数据](../../experiments/districts/CREDIT.txt)
+[模型结果](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#zh) · [研究与原始回答](../../experiments/districts/README.md) · [捷克统计局数据](../../experiments/districts/CREDIT.txt)
 
-> 在[单独测试 Qwen3-1.7B 时（英文）](../../experiments/gguf/corrections.md)，模型给出了 **B06** 的正确数值 **−0.120 m**。多出的一个引号导致 JSON 格式无效，Veritas 因此在检查引用之前就停止了评分。
+> 在[捷克语问题 s09](../../experiments/constrained/README.md) 中，两个模型都给出了正确的压力 **99.32 kPa**。[Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) 引用了明确排除的 SVP-672，而题目要求的是 SVP-861。[SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) 没有引用任何行。
 
 ## 测试自己的 AI
+
+**[检查一条 AI 回答](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#zh)** · 将提示复制到新对话中，再原样粘贴第一次回答。要测试全部 12 道题，请按以下步骤操作。
 
 1. 在演示版中依次选择「**表格**」 → 「**仅界面语言**」 → 「**生成问题**」。示例表格会生成 12 道题，最初显示的是两条规则的得分。
 2. 打开「**预览请求**」。将每条提示词连同表格分别复制到新的对话中，原样保存每次的第一条回答。
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 打开 **trial/result/index.html**。只核对 ID 的规则答对了 **12/24** 题，同时核对 ID 和名称的规则答对了 **24/24** 题。此练习使用两条规则，不调用模型。
 
 如果使用源代码，请运行 `python -BS -m tools.lab practice --out runs/trial --lang en`，再打开 **runs/trial/result/index.html**。要重新验证存档结果，请在仓库根目录运行 `python -BS -m tools.recheck`。
+
+> 在[单独测试 Qwen3-1.7B 时（英文）](../../experiments/gguf/corrections.md)，模型给出了 **B06** 的正确数值 **−0.120 m**。多出的一个引号导致 JSON 格式无效，Veritas 因此在检查引用之前就停止了评分。
 
 [评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html 源代码](../../START.html)
 

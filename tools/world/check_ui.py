@@ -6,15 +6,20 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import shutil
+from struct import unpack
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 
+from veritas import __version__
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
-from .page import SUPPORT, interface, page
 from veritas.world.results import practice, report, restore, rules, save
+from .board import studies
+from .hosted import labels, single_cases
+from .page import SUPPORT, interface, page, tutorial
 
 LOCALE = interface()
 ORIGIN = "https://veritas.invalid/"
@@ -44,7 +49,7 @@ def shot(tab, out: Path, name: str):
 
 
 @contextmanager
-def isolated(browser, data: bytes, *, secure=True, mobile=False, scripts=True):
+def isolated(browser, data: bytes, *, secure=True, mobile=False, scripts=True, shortcut=""):
     size = {"width": 320, "height": 760} if mobile else {"width": 1320, "height": 880}
     ctx = browser.new_context(offline=True, java_script_enabled=scripts, viewport=size, locale="cs-CZ",
                               is_mobile=mobile, has_touch=mobile, accept_downloads=True,
@@ -52,7 +57,8 @@ def isolated(browser, data: bytes, *, secure=True, mobile=False, scripts=True):
     traffic, errors = [], []
 
     def serve(route):
-        if route.request.url == ORIGIN and route.request.resource_type == "document" and not traffic:
+        if (route.request.url == ORIGIN + shortcut.split("#")[0]
+                and route.request.resource_type == "document" and not traffic):
             traffic.append("memory")
             route.fulfill(status=200, content_type="text/html; charset=utf-8", body=data)
         else:
@@ -66,7 +72,7 @@ def isolated(browser, data: bytes, *, secure=True, mobile=False, scripts=True):
     tab.on("console", lambda m: errors.append(m.text[:280]) if m.type == "error" else None)
     try:
         if secure:
-            tab.goto(ORIGIN)
+            tab.goto(ORIGIN + shortcut)
         else:
             tab.set_content(data.decode())
         yield tab
@@ -94,6 +100,9 @@ def visit(tab, code, name):
 
 def tour(tab, out, *, mobile, hosted=False):
     select = "tap" if mobile else "click"
+    if hosted:
+        tab.evaluate(LOCAL_CONTROLS)
+        quests, copy, papers = single_cases(tutorial()), labels(), studies()
     for j, code in enumerate(LANGUAGES):
         print(("touch" if mobile else "desktop"), code, flush=True)
         local = LOCALE[code]
@@ -131,12 +140,18 @@ def tour(tab, out, *, mobile, hosted=False):
                 "els=>els.every(e=>e.getClientRects().length===1 && "
                 "e.offsetHeight<1.6*parseFloat(getComputedStyle(e).lineHeight))"), code + " split row ID")
         require(tab.locator(".tally").count() == 1, code + " tally")
+        if hosted:
+            exercise_hosted(tab, code, quests[code], copy[code], papers)
         visit(tab, code, "build")
+        if hosted:
+            report_link(tab, code, "build")
         require(tab.locator(".chips input:checked").count() == 14, code + " languages")
         layout(tab, code + " setup")
         if mobile and code == "ja":
             shot(tab, out, "mobile-ja-setup")
         visit(tab, code, "results")
+        if hosted:
+            report_link(tab, code, "results")
         require(tab.locator(".tile").count() == 2, code + " rule controls")
         tab.locator("#left").select_option(code)
         tab.locator("#filter").select_option("failed")
@@ -353,6 +368,131 @@ def preferences(browser, data: bytes):
     return selected
 
 
+# No OS clipboard, native share dialog or GitHub submission is involved in these checks.
+LOCAL_CONTROLS = """() => {
+  window.probe={text:null,sent:[],copy:true,share:true};
+  Object.defineProperties(navigator,{
+    clipboard:{value:{writeText:async text=>{
+      if(!probe.copy) throw new Error("unavailable");
+      probe.text=text;
+    }}},
+    canShare:{value:data=>probe.share && data.files.length===1},
+    share:{value:async data=>{probe.sent.push(data)}}
+  });
+}"""
+
+
+def report_link(tab, code, view):
+    link = tab.locator("#report-issue")
+    target = urlsplit(link.get_attribute("href"))
+    require(target.scheme == "https" and target.netloc == "github.com"
+            and target.path == "/tomasek98765-sys/veritas-table-bench/issues/new"
+            and not target.fragment and link.get_attribute("rel") == "noopener noreferrer", "issue link")
+    require(parse_qs(target.query) == {
+        "template": ["bug_report.yml"],
+        "environment": [f"Veritas {__version__} · GitHub Pages · {view} · {code}"],
+        "title": [f"[Demo / {view} / {code}] "]}, code + " safe issue context")
+
+
+def check_card(tab, code, kind, *, native=True):
+    tab.evaluate("enabled=>{probe.sent=[];probe.share=enabled}", native)
+    tab.locator("#share-" + kind).click()
+    tab.locator("#card-save").wait_for()
+    layout(tab, code + " preview")
+    require(tab.evaluate("probe.sent") == [], "sharing must be opt-in")
+    png = download(tab, "card-save")
+    require(png[:8] == b"\x89PNG\r\n\x1a\n" and unpack(">II", png[16:24]) == (1200, 630), "PNG size")
+    if native:
+        tab.locator("#card-send").click()
+        payload = tab.evaluate("""() => Promise.all(probe.sent.map(async data=>{
+          const file=data.files[0];
+          const hash=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+          return [Object.keys(data),data.files.length,file.name,file.type,
+                  [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("")];
+        }))""")
+        require(payload == [[["files"], 1, f"Veritas-{kind}-{code}.png",
+                             "image/png", digest(png)]], "explicit share sends only PNG")
+    else:
+        require(tab.locator("#card-send").count() == 0, "no native sharing")
+    tab.keyboard.press("Escape")
+    require(not tab.locator("#card-preview").is_visible(), "preview closed")
+    return digest(png)
+
+
+def exercise_hosted(tab, code, case, words, papers):
+    report_link(tab, code, "practice")
+    check_card(tab, code, "quiz")
+    tab.locator("#try-ai").click()
+    require(urlsplit(tab.url).query == "try=1", code + " quick route")
+    tab.locator("#one-copy").click()
+    require(tab.evaluate("probe.text") == case["request"]["prompt"], code + " public prompt")
+    correct = {k: v for k, v in case["item"]["gold"].items() if k != "pair"}
+    field = tab.locator("#one-reply")
+    hashes = []
+    for value, expected in (("{}", "invalid_format"), (encoded(correct).decode(), "correct"),
+                            (encoded(dict(correct, citations=["K-36"])).decode(), "wrongRow"),
+                            (encoded(dict(correct, citations=["PRIVATE_SENTINEL"])).decode(), "wrongRow")):
+        field.fill(value)
+        require(not tab.locator("#one-verdict").count(), code + " stale verdict")
+        tab.locator("#one-evaluate").click()
+        status = words if expected == "wrongRow" else LOCALE[code]
+        require(status[expected] in tab.locator("#one-verdict h3").text_content(), "one reply " + expected)
+        layout(tab, code + " " + expected)
+        if expected == "wrongRow":
+            require(tab.locator("tr.highlight th").text_content() == "K-22", "expected row")
+            require(tab.locator("tr.misquoted").count() == int("K-36" in value), "cited row")
+            report_link(tab, code, "quick")
+            hashes.append(check_card(tab, code, "reply", native=not hashes))
+    require(len(set(hashes)) == 1, code + " private row changed shared bytes")
+    tab.locator("#board-open").click()
+    report_link(tab, code, "models")
+    require(parse_qs(urlsplit(tab.url).query).get("models") == ["1"], code + " model view")
+    for paper in papers:
+        key = paper["name"]
+        tab.locator("#study-" + key).click()
+        require(tab.locator(".study-choice[aria-pressed=true]").get_attribute("id") == "study-" + key,
+                code + " study selection")
+        require(tab.locator("#study-table tbody td").count() == 12, "model table")
+        require(parse_qs(urlsplit(tab.url).query)["study"] == [key], "shareable study URL")
+        require(tab.locator(".board-sources a").count() == (2 if key == "gguf" else 4) + int(bool(paper.get("cases"))),
+                "source count")
+        for link in tab.locator(".board-sources a").all():
+            require("/blob/" + paper["commit"] + "/" in link.get_attribute("href"), "fixed study links")
+        require(tab.locator("#study-table thead bdi").all_text_contents() ==
+                [m["model"] for m in paper["models"]], code + " models")
+        layout(tab, code + " " + key)
+    tab.locator("#study-guide summary").click()
+    layout(tab, code + " methodology")
+    tab.locator("#try-ai").click()
+    require("PRIVATE_SENTINEL" in field.input_value(), "kept draft")
+    field.fill("")
+    tab.locator("#one-back").click()
+    require(not urlsplit(tab.url).query and tab.locator(".tally").is_visible(), code + " kept quiz")
+
+
+def check_shortcuts(browser, data):
+    with isolated(browser, data, mobile=True, shortcut="?try=1#ja") as tab:
+        require(tab.locator("#language").input_value() == "ja", "quick shortcut")
+        tab.evaluate(LOCAL_CONTROLS)
+        tab.evaluate("probe.copy=false")
+        tab.locator("#one-copy").click()
+        require(tab.locator("#one-prompt").evaluate(
+            "e=>e===document.activeElement&&e.selectionStart===0&&e.selectionEnd===e.value.length"),
+            "manual copy fallback")
+        tab.locator("#one-reply").fill("local draft")
+        switch(tab, "ar")
+        require(tab.locator("#one-reply").input_value() == "", "distinct language drafts")
+        switch(tab, "ja")
+        require(tab.locator("#one-reply").input_value() == "local draft", "draft restored")
+        require(tab.evaluate("Object.values(localStorage)") == ["ja"], "draft stays in memory")
+    with isolated(browser, data, shortcut="?models=1&study=districts#en") as tab:
+        require(tab.locator("#study-table").is_visible() and tab.locator("#language").input_value() == "en",
+                "model shortcut")
+        require(tab.locator("#study-districts").get_attribute("aria-pressed") == "true", "study shortcut")
+        tab.locator("#board-back").click()
+        require(tab.locator("#task").is_visible() and tab.url == ORIGIN + "#en", "back to practice")
+
+
 def check_support(tab):
     """Intercept the explicit click in memory. No real GitHub request or account action."""
     target = "https://github.com/tomasek98765-sys/veritas-table-bench"
@@ -390,6 +530,7 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     if hosted:
         with isolated(browser, data) as tab:
             check_support(tab)
+        check_shortcuts(browser, data)
     print("static exercises", flush=True)
     with isolated(browser, data, scripts=False, mobile=True) as tab:
         require(tab.locator(".paper").count() == len(LANGUAGES), "static interface count")
@@ -424,7 +565,8 @@ def main():
     if cli.page is not None:
         require(read_file(cli.page) == data, "rebuild mismatch")
     with _new_output(cli.out) as out, sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"))
+        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"),
+                                     chromium_sandbox=True)
         try:
             proof = check(browser, data, out, hosted=cli.hosted)
             (out / "checks.json").write_bytes(encoded(proof) + b"\n")

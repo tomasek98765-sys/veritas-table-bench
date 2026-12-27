@@ -51,6 +51,8 @@
 
 یکم جنوری 2024 کو **Sokolov** اور **Cheb** دونوں اضلاع میں اوسط عمر **43.2 سال** تھی۔ ہم نے دو چھوٹے ماڈلوں سے Sokolov کے بارے میں پوچھا۔ دونوں نے ہر بار عدد اور اکائی درست بتائے۔
 
+![ضلع Sokolov، ضلع Cheb کو چھوڑ دیں. Window + GRU → 43.2 سال · Cheb (CZ0411). عدد درست ہے، قطار غلط ہے · Sokolov (CZ0413).](../../docs/demo/replay/ur.svg)
+
 | مختصر سوال | دونوں کا حوالہ | اصل جوابات |
 | --- | --- | --- |
 | Sokolov | <span dir="ltr">Sokolov · `CZ0413`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460)</span> |
@@ -65,11 +67,13 @@
 
 </details>
 
-[مطالعہ اور اصل جوابات](../../experiments/districts/README.md) · [چیک ادارہ شماریات کے اعداد و شمار](../../experiments/districts/CREDIT.txt)
+[ماڈلوں کے نتائج](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#ur) · [مطالعہ اور اصل جوابات](../../experiments/districts/README.md) · [چیک ادارہ شماریات کے اعداد و شمار](../../experiments/districts/CREDIT.txt)
 
-> ایک [الگ ٹیسٹ میں Qwen3-1.7B (انگریزی)](../../experiments/gguf/corrections.md) نے **B06** کی درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ آخر میں ایک اضافی علامتِ اقتباس کی وجہ سے JSON درست نہیں رہا اور Veritas نے حوالے کی جانچ سے پہلے ہی جواب مسترد کر دیا۔
+> [چیک زبان کے سوال s09](../../experiments/constrained/README.md) میں دونوں ماڈلوں نے درست دباؤ **<span dir="ltr">99.32 kPa</span>** بتایا۔ [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) نے مطلوبہ قطار SVP-861 کی جگہ واضح طور پر خارج کی گئی قطار SVP-672 کا حوالہ دیا۔ [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) نے کسی قطار کا حوالہ نہیں دیا۔
 
 ## اپنا اے آئی ماڈل آزمائیں
+
+**[اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur)** · نئی گفتگو میں ہدایات نقل کریں اور پہلا جواب بغیر تبدیلی کے یہاں چسپاں کریں۔ تمام 12 سوال جانچنے کے لیے یہ مراحل اپنائیں۔
 
 1. ڈیمو میں **جدول** ← **صرف انٹرفیس کی زبان** ← **سوال تیار کریں** منتخب کریں۔ نمونے کے جدول سے 12 سوال بنتے ہیں۔ شروع میں دو اصولوں کے اسکور نظر آتے ہیں۔
 2. حصہ **درخواست کا پیش منظر** کھولیں۔ ہر پرامپٹ کو جدول سمیت ایک الگ نئی چیٹ میں پیسٹ کریں۔ ہر چیٹ کا پہلا جواب بغیر ترمیم کے محفوظ کریں۔
@@ -93,6 +97,8 @@ python -IBS Lab.py practice --out trial --lang en
 نتائج دیکھنے کے لیے **trial/result/index.html** کھولیں۔ صرف آئی ڈی جانچنے والا اصول **12/24** سوالوں کے درست جواب دیتا ہے۔ آئی ڈی اور نام دونوں جانچنے والا اصول **24/24** سوالوں کے درست جواب دیتا ہے۔ اس مشق میں دو اصول استعمال ہوتے ہیں اور کسی ماڈل کو درخواست نہیں بھیجی جاتی۔
 
 سورس کوڈ سے کام کرتے وقت `python -BS -m tools.lab practice --out runs/trial --lang en` چلائیں اور **runs/trial/result/index.html** کھولیں۔ محفوظ شدہ نتائج دوبارہ جانچنے کے لیے ریپوزٹری کے مرکزی فولڈر میں `python -BS -m tools.recheck` چلائیں۔
+
+> ایک [الگ ٹیسٹ میں Qwen3-1.7B (انگریزی)](../../experiments/gguf/corrections.md) نے **B06** کی درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ آخر میں ایک اضافی علامتِ اقتباس کی وجہ سے JSON درست نہیں رہا اور Veritas نے حوالے کی جانچ سے پہلے ہی جواب مسترد کر دیا۔
 
 [جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
 

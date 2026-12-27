@@ -49,6 +49,8 @@ Veritas **1.1.0** · Распакуйте ZIP-архив и откройте у�
 
 На 1 января 2024 года средний возраст жителей округов **Sokolov** и **Cheb** был одинаковым и составлял **43,2 года**. Мы спросили две небольшие модели об округе Sokolov. Обе каждый раз верно указали число и единицу измерения.
 
+![Sokolov, исключи Cheb. Window + GRU → 43,2 года · Cheb (CZ0411). Число верное, строка неверная · Sokolov (CZ0413).](../../docs/demo/replay/ru.svg)
+
 | Запрос вкратце | Строка у обеих моделей | Первые ответы |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 </details>
 
-[Исследование и исходные ответы](../../experiments/districts/README.md) · [Данные Чешского статистического управления](../../experiments/districts/CREDIT.txt)
+[Результаты моделей](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#ru) · [Исследование и исходные ответы](../../experiments/districts/README.md) · [Данные Чешского статистического управления](../../experiments/districts/CREDIT.txt)
 
-> В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
+> В [чешском вопросе s09](../../experiments/constrained/README.md) обе модели верно указали **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) сослалась на явно исключённую строку SVP-672 вместо запрошенной SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) не указала ни одной строки.
 
 ## Проверьте свою ИИ-модель
+
+**[Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru)** · Скопируйте задание в новый чат и вставьте первый ответ без изменений. Чтобы проверить все 12 вопросов, выполните следующие шаги.
 
 1. В демоверсии выберите **Таблица** → **Только язык интерфейса** → **Подготовить вопросы**. По образцу таблицы приложение составит 12 вопросов. Первые оценки показывают, как справились два правила.
 2. Откройте раздел «**Просмотреть запрос**». Скопируйте каждый запрос вместе с таблицей в отдельный новый чат. Сохраните первый ответ из каждого чата без изменений.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Откройте **trial/result/index.html**. Правило, проверяющее только идентификатор, даёт **12/24** верных ответов. Правило, проверяющее идентификатор и название, даёт **24/24**. В упражнении сравниваются два правила без обращения к моделям.
 
 При работе с исходным кодом выполните `python -BS -m tools.lab practice --out runs/trial --lang en` и откройте **runs/trial/result/index.html**. Чтобы перепроверить сохранённые результаты, выполните `python -BS -m tools.recheck` из корня репозитория.
+
+> В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
 
 [Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
 

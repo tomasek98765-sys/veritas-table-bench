@@ -9,7 +9,7 @@
 .support:hover,.support:focus-visible {border-color:var(--edge);background:var(--bg)}
 .paper .support {margin-block-start:.8rem}
 .locale select {inline-size:13rem}
-@media (max-width:60rem) {
+@media (max-width:68rem) {
   .online {display:none}
   .right {gap:.6rem}
 }
@@ -36,4 +36,84 @@
 }
 @media print {
   .support {display:none}
+}
+
+/* A one-question path uses the same sample and scorer as the batch workspace. */
+.try-actions {align-items:center}
+.one-step {display:grid;gap:.8rem}
+.one-step h2,.one-step .caption {font-size:1.12rem;font-weight:690}
+.one-step+.one-step {border-block-start:1px solid var(--line);margin-block-start:1.2rem;padding-block-start:1rem}
+#one-preview {padding:0;border:0;box-shadow:none}
+#one-preview summary {padding:.28rem 0;font-size:.94rem}
+#one-prompt {font:inherit;font-size:.93rem;margin-block-start:.4rem}
+.one-outcome:empty {display:none}
+.one-outcome .feedback {margin:0;scroll-margin:1rem}
+.one-outcome .feedback:focus {outline:2px solid currentColor;outline-offset:3px}
+.one-outcome h3 {line-height:1.55}
+.one-panel .fine {margin-block-start:.88rem}
+.misquoted {background:var(--warm)}
+.misquoted th {color:var(--bad);box-shadow:inset 4px 0 var(--pink)}
+[dir=rtl] .misquoted th {box-shadow:inset -4px 0 var(--pink)}
+.web-link {color:var(--green);font-weight:655;text-underline-offset:.2em}
+.web-link:hover {text-decoration-thickness:2px}
+.issue {flex-basis:100%;display:flex;flex-wrap:wrap;column-gap:.7rem;align-items:baseline}
+.issue .web-link {display:inline-flex;align-items:center;min-block-size:2.75rem}
+#share-reply {margin-block-start:.8rem}
+.card-dialog {inline-size:42rem;max-inline-size:min(42rem,96vw);padding:clamp(.85rem,3vw,1.4rem)}
+.card-art {display:block;inline-size:100%;block-size:auto;border-radius:.72rem;margin-block:1rem}
+.card-dialog .actions {flex-wrap:wrap}
+.card-dialog .actions .ghost {margin-inline-end:auto}
+.board {grid-template-columns:minmax(0,.82fr) minmax(0,1.52fr)}
+.studies {border:0;display:grid;gap:.55rem}
+.studies legend {margin-block-end:.65rem}
+.study-choice {
+  display:grid;gap:.12rem;justify-content:start;text-align:start;align-content:center;
+  padding:.78rem 1rem;background:var(--paper);border-color:var(--line);color:var(--ink)
+}
+.study-choice span+span {font-size:.92rem;font-weight:510;color:var(--soft)}
+.study-choice[aria-pressed=true] {
+  border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--tint)
+}
+.board-panel {overflow:hidden}
+.model-table {table-layout:fixed}
+.model-table caption {font-size:1.13rem;margin-block-end:.35rem}
+.model-table th:first-child {inline-size:38%;text-align:start}
+.model-table thead th:not(:first-child),.model-table td {text-align:center}
+.model-table tr:not(.measure-exact) th {font-size:.93rem;font-weight:580;color:var(--soft)}
+.model-table .measure-exact {background:var(--tint);color:var(--green)}
+.model-table .rate {display:block;font-size:clamp(1.25rem,2.4vw,1.73rem);line-height:1.28}
+.model-table .measure-exact .stat {font-size:.88rem;font-weight:545}
+.model-table .measure-cs th,.model-table .measure-en th {padding-inline-start:1.65rem}
+.model-table tr:not(.measure-exact) :is(td,th) {padding-block:.67rem}
+.board-panel>.help,.board-sources {border-block-start:1px solid var(--line);padding:.96rem 1.15rem}
+.signal-warning {color:var(--ink);font-weight:620;display:block;margin-block-end:.55rem}
+.board-sources .actions {margin-block-start:.45rem;gap:.3rem .9rem}
+.board-sources .web-link {display:inline-flex;align-items:center;min-block-size:2rem}
+.board-sources p {line-height:1.9}
+.board-sources .cases-link {display:block;width:fit-content;margin-block-start:.4rem}
+@media print {
+  .issue,.try-actions,.board-aside {display:none}
+  .board {grid-template-columns:1fr}
+}
+@media (max-width:52rem) {
+  .practice .try-actions,.one .stack>.actions {order:3;justify-self:start}
+  .practice .one-panel {order:2}
+  .try-actions #toBuild {order:initial}
+  .board {grid-template-columns:minmax(0,1fr)}
+  .board-aside {display:contents}
+  .board-aside .actions {order:3}
+  .studies {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study-choice {padding:.58rem .68rem}
+}
+@media (max-width:40rem) {
+  .one {gap:.88rem}
+  .one-step {gap:.62rem}
+  .model-table th:first-child {inline-size:36%}
+  .model-table :is(td,th) {font-size:.9rem;padding-inline:.35rem}
+  .model-table .measure-cs th,.model-table .measure-en th {padding-inline-start:.76rem}
+  .model-table .stat {white-space:normal;display:inline-block}
+  .model-table .rate {font-size:1.1rem}
+  .model-table tr:not(.measure-exact) th,.model-table .measure-exact .stat {font-size:.85rem}
+  .board-panel>.help,.board-sources {padding:.78rem}
+  .study-choice,.study-choice span+span {font-size:.88rem}
 }

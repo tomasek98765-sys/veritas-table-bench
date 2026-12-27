@@ -16,6 +16,7 @@ from veritas.data import parse_jsonl
 from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
 from .portable import HERE, PAGE, ROOT, core, script_data
+from .hosted import compile_app
 
 GROUPS = {"nav": 9, "lesson": 22, "setup": 22, "request": 22,
           "analysis": 22, "diagnostics": 15, "errors": 18}
@@ -134,16 +135,9 @@ def page(*, hosted: bool = False) -> bytes:
     static = "\n".join(_static(c, ui[c], lesson, hosted=hosted) for c in order)
     css = read_file(HERE / "world.css").decode()
     app = read_file(HERE / "app.js").decode()
-    # Keep the released offline file byte-for-byte identical. The hosted app reuses
-    # the localized, script-free links before removing the fallback from the DOM.
-    slot = "/*@support*/"
-    if app.count(slot) != 1:
-        raise ValueError("expected one support link slot")
+    app = compile_app(app, lesson, hosted=hosted)
     if hosted:
         css += read_file(HERE / "hosted.css").decode()
-        app = ('const supportLinks = Object.fromEntries(WorldData.codes.map(code => '
-               '[code, document.querySelector("#lang-" + code + " .support")]));\n' + app)
-    app = app.replace(slot, "supportLinks[S.ui]," if hosted else "")
     js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + script_data(ui) + ";",
                     "const Tutorial=" + script_data(lesson) + ";", read_file(HERE / "locale.js").decode(),
                     app, "})();"])

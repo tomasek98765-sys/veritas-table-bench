@@ -51,6 +51,8 @@
 
 في 1 يناير 2024 بلغ متوسط العمر **43.2 سنة** في كل من **Sokolov** و**Cheb**. سألنا نموذجين صغيرين عن Sokolov، فأعطى كلاهما الرقم والوحدة الصحيحين في كل مرة.
 
+![عن Sokolov مع استبعاد Cheb. Window + GRU → 43.2 سنة · Cheb (CZ0411). الرقم صحيح والصف خاطئ · Sokolov (CZ0413).](../../docs/demo/replay/ar.svg)
+
 | السؤال باختصار | الصف الذي استشهد به النموذجان | الإجابات الأصلية |
 | --- | --- | --- |
 | Sokolov | <span dir="ltr">Sokolov · `CZ0413`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460)</span> |
@@ -65,11 +67,13 @@
 
 </details>
 
-[الدراسة والإجابات الأصلية](../../experiments/districts/README.md) · [بيانات مكتب الإحصاء التشيكي](../../experiments/districts/CREDIT.txt)
+[نتائج النماذج](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#ar) · [الدراسة والإجابات الأصلية](../../experiments/districts/README.md) · [بيانات مكتب الإحصاء التشيكي](../../experiments/districts/CREDIT.txt)
 
-> في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
+> في [السؤال التشيكي s09](../../experiments/constrained/README.md) أعطى النموذجان الضغط الصحيح **<span dir="ltr">99.32 kPa</span>**. استشهد [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) بالصف المستبعد صراحةً SVP-672 بدلًا من الصف المطلوب SVP-861. ولم يستشهد [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) بأي صف.
 
 ## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
+
+**[تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar)** · انسخ التعليمات إلى محادثة جديدة والصق الإجابة الأولى كما وردت. لاختبار الأسئلة الاثني عشر كلها اتبع الخطوات التالية.
 
 1. في العرض التجريبي، اختر **الجدول** ← **لغة الواجهة فقط** ← **تحضير الأسئلة**. ينتج عن الجدول النموذجي 12 سؤالًا. تعرض النتائج الأولى أداء قاعدتين.
 2. افتح **معاينة الطلب**. انسخ كل طلب مع الجدول إلى محادثة جديدة مستقلة واحتفظ بأول إجابة دون تعديل.
@@ -93,6 +97,8 @@ python -IBS Lab.py practice --out trial --lang en
 افتح **trial/result/index.html**. حققت القاعدة التي تتحقق من المعرّف وحده **12/24** إجابة صحيحة، وحققت القاعدة التي تتحقق من المعرّف والاسم معًا **24/24**. يستخدم التمرين قاعدتين ولا يرسل طلبات إلى أي نموذج.
 
 للعمل من الشيفرة المصدرية شغّل `python -BS -m tools.lab practice --out runs/trial --lang en` وافتح **runs/trial/result/index.html**. لإعادة التحقق من النتائج المحفوظة شغّل `python -BS -m tools.recheck` من المجلد الرئيسي للمستودع.
+
+> في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
 
 [معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
 

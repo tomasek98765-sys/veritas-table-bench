@@ -20,17 +20,26 @@ The README suite checks every language link against the catalog and both lead ex
 
 ## GitHub Pages
 
-The hosted demo adds an optional localized link to the project. Build it from the same sources as the offline file. Choose an unused path for the hosted output. The browser check intercepts the link in memory and verifies that the local CSV stays in the original tab.
+The hosted demo adds a [single-reply check](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en), [published studies](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#en), local result cards and optional GitHub links. Replace the language fragment with any of the 14 supported codes. Generate the hosted page at an unused path.
 
 ~~~sh
 python -BS -m tools.world.page
 git diff --exit-code -- Veritas-Languages.html
 python -BS -m tools.world.page --hosted index.html
+python -BS -m tools.world.replay
+python -BS -m tools.world.results_page
+python -BS -m unittest -v tests.test_world_demo tests.test_world_page tests.test_readme_languages
 python -B -m tools.world.check_ui --hosted --page index.html --out runs/hosted-ui
 python -BS -c "from hashlib import sha256; from pathlib import Path; print(sha256(Path('index.html').read_bytes()).hexdigest())"
 ~~~
 
 Compare both builds with the [download checksums](docs/downloads.md). Only the hosted `index.html` and the existing `.nojekyll` belong on `gh-pages`. Preserve the offline release and its checksums.
+
+The single-reply check copies one exact sample request and passes the unedited output through the regular response parser. The local browser checks exercise the clipboard fallback, both card types, the public issue link, the model tables and language switching at two sizes. Clipboard writes and native file sharing use in-memory test doubles. These checks never submit an issue or send a file. Real share destinations depend on the browser and operating system.
+
+`tools/world/board.py` reads only the listed paired reports. It checks the packet, reference and plan digests, the compared settings, denominators and links to the original replies when published. Keep decoding methods separate. The hosted page embeds counts and source paths only. Verify each new study against its original attempts before adding it. Use `python -BS -m tools.world.results_page --write` to update the [English](docs/model-results.md) and [Czech](docs/model-results.cs.md) tables for readers without JavaScript.
+
+The ten-second README illustration uses the two published Districts replies to the Czech question that explicitly excludes Cheb. Run `python -BS -m tools.world.replay --write` after changing its captions. The SVG uses a single CSS animation sequence and keeps the final verdict visible when motion is disabled.
 
 ## 1.0.0 · Offline studies and backward compatibility
 

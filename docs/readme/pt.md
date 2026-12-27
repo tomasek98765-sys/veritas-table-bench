@@ -49,6 +49,8 @@ O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [O
 
 Em 1º de janeiro de 2024, a idade média era de **43,2 anos** tanto em **Sokolov** quanto em **Cheb**. Perguntamos a dois modelos pequenos sobre Sokolov. Ambos acertaram o valor e a unidade nas duas respostas.
 
+![Sokolov, ignore Cheb. Window + GRU → 43,2 anos · Cheb (CZ0411). Número certo, linha errada · Sokolov (CZ0413).](../../docs/demo/replay/pt.svg)
+
 | Pergunta resumida | Linha citada por ambos | Respostas originais |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia �
 
 </details>
 
-[Estudo e respostas originais](../../experiments/districts/README.md) · [Dados do Instituto Tcheco de Estatística](../../experiments/districts/CREDIT.txt)
+[Resultados dos modelos](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#pt) · [Estudo e respostas originais](../../experiments/districts/README.md) · [Dados do Instituto Tcheco de Estatística](../../experiments/districts/CREDIT.txt)
 
-> Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
+> Na [pergunta s09 em tcheco](../../experiments/constrained/README.md), os dois modelos acertaram a pressão de **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) citou a linha SVP-672, explicitamente excluída, em vez da solicitada SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) não citou nenhuma linha.
 
 ## Teste sua IA
+
+**[Verificar uma resposta da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#pt)** · Copie a pergunta para uma nova conversa e cole a primeira resposta sem alterações. Para testar as 12 perguntas, siga estas etapas.
 
 1. Na demonstração, selecione **Tabela** → **Apenas o idioma da interface** → **Preparar perguntas**. A tabela de exemplo gera 12 perguntas. As pontuações iniciais são de duas regras.
 2. Abra **Prévia da solicitação**. Copie cada solicitação com a tabela para uma nova conversa. Guarde a primeira resposta de cada conversa sem alterações.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Abra **trial/result/index.html**. A regra que confere apenas o identificador acerta **12/24** perguntas. A que confere o identificador e o nome acerta **24/24**. Este exercício usa duas regras sem fazer chamadas a modelos.
 
 Se você estiver usando o código-fonte, execute `python -BS -m tools.lab practice --out runs/trial --lang en` e abra **runs/trial/result/index.html**. Para conferir novamente os resultados arquivados, execute `python -BS -m tools.recheck` na raiz do repositório.
+
+> Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
 
 [Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
 

@@ -49,6 +49,8 @@ GitHub の **Source code (zip)** にはソースコードが入っています�
 
 2024 年 1 月 1 日時点の平均年齢は、**Sokolov** 地区と **Cheb** 地区のどちらも **43.2 歳**でした。2 つの小型モデルに Sokolov について尋ねると、どちらも毎回正しい数値と単位を返しました。
 
+![Sokolov について、Cheb は除外. Window + GRU → 43.2 歳 · Cheb (CZ0411). 数値は正しいが引用した行が違います · Sokolov (CZ0413).](../../docs/demo/replay/ja.svg)
+
 | 質問の要約 | 両モデルの引用行 | 最初の回答 |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas は 2 問目の両方の回答を誤りと判定しました。数値は
 
 </details>
 
-[研究と元の回答](../../experiments/districts/README.md) · [チェコ統計局のデータ](../../experiments/districts/CREDIT.txt)
+[モデルの結果](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#ja) · [研究と元の回答](../../experiments/districts/README.md) · [チェコ統計局のデータ](../../experiments/districts/CREDIT.txt)
 
-> [Qwen3-1.7B の別のテスト（英語）](../../experiments/gguf/corrections.md)では、**B06** の値は **−0.120 m** で正解でした。余分な引用符で JSON が無効になったため、Veritas は引用行を採点する前に処理を止めました。
+> [チェコ語の設問 s09](../../experiments/constrained/README.md) では両モデルとも圧力 **99.32 kPa** を正しく答えました。[Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) は指定された SVP-861 ではなく、明示的に除外された SVP-672 を引用しました。[SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) は引用行を示しませんでした。
 
 ## 自分の AI をテストする
+
+**[AI の回答を 1 件チェックする](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ja)** · 新しいチャットにプロンプトを貼り付け、最初の回答をそのまま戻します。全 12 問を試すには、以下の手順に従ってください。
 
 1. デモで **表** → **表示言語のみ** → **問題を作成** の順に選択します。サンプルの表から 12 問が作成され、まず 2 つのルールの得点が表示されます。
 2. **リクエストを確認** を開きます。表を含む各プロンプトをそれぞれ新しいチャットに貼り付け、最初の回答をそのまま保存します。
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 **trial/result/index.html** を開きます。ID だけを確認する規則では **12/24** 問、ID と名称を確認する規則では **24/24** 問に正解します。この練習では 2 つの規則を使い、モデルは呼び出しません。
 
 ソースコードから実行する場合は `python -BS -m tools.lab practice --out runs/trial --lang en` を実行し、**runs/trial/result/index.html** を開きます。保存済みの結果を再検証するにはリポジトリのルートで `python -BS -m tools.recheck` を実行します。
+
+> [Qwen3-1.7B の別のテスト（英語）](../../experiments/gguf/corrections.md)では、**B06** の値は **−0.120 m** で正解でした。余分な引用符で JSON が無効になったため、Veritas は引用行を採点する前に処理を止めました。
 
 [採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html のソース](../../START.html)
 

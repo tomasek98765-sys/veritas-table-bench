@@ -49,6 +49,8 @@ GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien
 
 Am 1. Januar 2024 lag das Durchschnittsalter in den Bezirken **Sokolov** und **Cheb** bei jeweils **43,2 Jahren**. Wir fragten zwei kleine Modelle nach Sokolov. Beide lieferten jedes Mal den richtigen Wert und die richtige Einheit.
 
+![Sokolov, Cheb auslassen. Window + GRU → 43,2 Jahre · Cheb (CZ0411). Richtige Zahl, falsche Zeile · Sokolov (CZ0413).](../../docs/demo/replay/de.svg)
+
 | Aufgabe (gekürzt) | Beide zitierten | Erste Antworten |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas bewertete beide Antworten auf die zweite Frage als falsch. Die Zahl stim
 
 </details>
 
-[Studie und ursprüngliche Antworten](../../experiments/districts/README.md) · [Daten des Tschechischen Statistikamts](../../experiments/districts/CREDIT.txt)
+[Modellergebnisse](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#de) · [Studie und ursprüngliche Antworten](../../experiments/districts/README.md) · [Daten des Tschechischen Statistikamts](../../experiments/districts/CREDIT.txt)
 
-> In einem [separaten Test mit Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) stimmte der Wert für **B06** (**−0,120 m**). Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. Deshalb kam Veritas nicht mehr zur Prüfung der Quelle.
+> Bei der [tschechischen Frage s09](../../experiments/constrained/README.md) nannten beide Modelle korrekt **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) verwies auf die ausdrücklich ausgeschlossene Zeile SVP-672 statt auf die gefragte Zeile SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) nannte keine Zeile.
 
 ## Eigene KI testen
+
+**[Eine KI-Antwort testen](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#de)** · Kopiere die Aufgabe in einen neuen Chat und füge die erste Antwort unverändert ein. Für alle 12 Fragen gehst du so vor.
 
 1. Wähle in der Demo **Tabelle** → **Nur Sprache der Oberfläche** → **Fragen vorbereiten**. Aus der Beispieltabelle entstehen 12 Fragen. Die ersten Ergebnisse stammen von zwei Regeln.
 2. Öffne **Anfrage anzeigen**. Kopiere jede Anfrage samt Tabelle in einen neuen Chat. Bewahre jeweils die erste Antwort unverändert auf.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Öffne **trial/result/index.html**. Die Regel, die nur die ID prüft, löst **12/24** Aufgaben. Mit ID und Name sind es **24/24**. Die Übung nutzt zwei Regeln und ruft kein Modell auf.
 
 Im Quellverzeichnis verwendest du `python -BS -m tools.lab practice --out runs/trial --lang en` und öffnest **runs/trial/result/index.html**. Mit `python -BS -m tools.recheck` im Stammverzeichnis des Repositorys prüfst du die archivierten Ergebnisse erneut.
+
+> In einem [separaten Test mit Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) stimmte der Wert für **B06** (**−0,120 m**). Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. Deshalb kam Veritas nicht mehr zur Prüfung der Quelle.
 
 [Bewertung](../../docs/scoring.md) · [Lab-Anleitung](../../docs/lab.md) · [Modell anbinden](../../docs/python-reader.md) · [Studie planen](../../docs/fresh-study.md) · [Ergebnisse einreichen](../../docs/submissions.md) · [Durchläufe vergleichen](../../docs/paired-review.md) · [Python-Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Quelltext von START.html](../../START.html)
 

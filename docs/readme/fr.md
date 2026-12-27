@@ -49,6 +49,8 @@ L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autr
 
 Au 1ᵉʳ janvier 2024, l’âge moyen était de **43,2 ans** dans les deux districts de **Sokolov** et de **Cheb**. Nous avons interrogé deux petits modèles sur Sokolov. Tous deux ont donné la bonne valeur et la bonne unité à chaque fois.
 
+![Sokolov, exclure Cheb. Window + GRU → 43,2 ans · Cheb (CZ0411). Bon nombre, mauvaise ligne · Sokolov (CZ0413).](../../docs/demo/replay/fr.svg)
+
 | Consigne abrégée | Ligne citée par les deux | Réponses originales |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas a rejeté les deux réponses à la seconde question. Le chiffre correspo
 
 </details>
 
-[Étude et réponses originales](../../experiments/districts/README.md) · [Données de l’Office tchèque des statistiques](../../experiments/districts/CREDIT.txt)
+[Résultats des modèles](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#fr) · [Étude et réponses originales](../../experiments/districts/README.md) · [Données de l’Office tchèque des statistiques](../../experiments/districts/CREDIT.txt)
 
-> Lors d’un [test distinct de Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), la valeur indiquée pour **B06** était correcte (**−0,120 m**). Un guillemet de trop a rendu le JSON invalide. Veritas s’est donc arrêté avant de vérifier la source.
+> Pour la [question s09 en tchèque](../../experiments/constrained/README.md), les deux modèles ont donné la bonne pression de **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) a cité la ligne SVP-672, explicitement exclue, au lieu de SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) n’a cité aucune ligne.
 
 ## Testez votre IA
+
+**[Vérifier une réponse de votre IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#fr)** · Copiez la consigne dans une nouvelle conversation et collez la première réponse telle quelle. Pour tester les 12 questions, suivez ces étapes.
 
 1. Dans la démo, choisissez **Tableau** → **Langue de l’interface uniquement** → **Préparer les questions**. Le tableau d’exemple donne 12 questions. Les premiers scores sont ceux de deux règles.
 2. Ouvrez **Aperçu de la requête**. Copiez chaque requête avec le tableau dans une nouvelle conversation. Conservez chaque première réponse telle quelle.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Ouvrez **trial/result/index.html**. La règle qui vérifie uniquement l’identifiant réussit **12/24** questions. Celle qui vérifie l’identifiant et le nom réussit **24/24** questions. Cet exercice utilise deux règles sans interroger de modèle.
 
 Depuis le répertoire source, exécutez `python -BS -m tools.lab practice --out runs/trial --lang en` puis ouvrez **runs/trial/result/index.html**. Pour vérifier à nouveau les résultats archivés, lancez `python -BS -m tools.recheck` à la racine du dépôt.
+
+> Lors d’un [test distinct de Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), la valeur indiquée pour **B06** était correcte (**−0,120 m**). Un guillemet de trop a rendu le JSON invalide. Veritas s’est donc arrêté avant de vérifier la source.
 
 [Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Code source de START.html](../../START.html)
 

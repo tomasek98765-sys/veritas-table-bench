@@ -202,7 +202,7 @@ function confirmReplace(needed,action) {
   document.body.append(dlg); dlg.showModal();
 }
 function go(tab) {
-  if (tab==="results"&&!S.project) return demo();
+  /*@navigate*/if (tab==="results"&&!S.project) return demo();
   S.tab=tab;
   paint("heading");
 }
@@ -220,12 +220,12 @@ function header() {
   chosen.setAttribute("aria-label",t.language);
   mark(chosen,S.ui);
   const globe=el("div","locale",icon("globe"),chosen);
-  const band=el("div","bar wrap",logo,el("div","right",el("span","online",t.local),/*@support*/globe));
+  const band=el("div","bar wrap",logo,el("div","right",el("span","online",/*@local*/t.local),/*@support*/globe));
   const nav=el("nav","wrap steps");
   ["practice","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");
     control.prepend(el("b","",count(i+1)));
-    if (S.tab===key) control.setAttribute("aria-current","page");
+    if (S.tab===key/*@current*/) control.setAttribute("aria-current","page");
     nav.append(control);
   });
   return el("header","mast",skip,band,nav);
@@ -675,12 +675,12 @@ function paint(focus="",keep=false) {
   const error=tag(el("div","error"),"notice");
   error.setAttribute("role","alert"); error.tabIndex=-1; error.hidden=true;
   main.append(error);
-  if (S.tab==="practice") practice(main);
+  /*@screen*/if (S.tab==="practice") practice(main);
   else if (S.tab==="build") buildPanel(main);
   else results(main);
   const footer=el("footer","wrap",el("span","version",icon("lock"),bdi("Veritas "+WorldData.version,"ltr")),
                   el("span","",t.note));
-  app.replaceChildren(header(),main,footer);
+  /*@extras*/app.replaceChildren(header(),main,footer);
   for (const id of opened) if (get(id)) get(id).open=true;
   if (S.tab==="results"&&!S.result.runs.length) get("import").open=true;
   notice();

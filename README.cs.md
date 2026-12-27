@@ -49,6 +49,8 @@ Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další so
 
 V okresech **Sokolov** a **Cheb** byl k 1. lednu 2024 průměrný věk obyvatel shodně **43,2 roku**. Na Sokolov jsme se zeptali dvou malých modelů. Číslo i jednotku uvedly pokaždé správně.
 
+![Sokolov, vynech Cheb. Window + GRU → 43,2 roku · Cheb (CZ0411). Správné číslo, nesprávný řádek · Sokolov (CZ0413).](docs/demo/replay/cs.svg)
+
 | Zkrácené zadání | Citovaný řádek | Původní odpovědi |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](experiments/districts/original/window/responses.jsonl#L460) · [GRU](experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 </details>
 
-[Studie a původní odpovědi](experiments/districts/README.cs.md) · [Zdroj dat ČSÚ](experiments/districts/CREDIT.txt)
+[Výsledky modelů](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#cs) · [Studie a původní odpovědi](experiments/districts/README.cs.md) · [Zdroj dat ČSÚ](experiments/districts/CREDIT.txt)
 
-> V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
+> V [české otázce s09](experiments/constrained/README.cs.md) oba modely správně uvedly **99,32 kPa**. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) místo požadovaného SVP-861 citoval výslovně vyloučený řádek SVP-672. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) neuvedl žádnou citaci.
 
 ## Jak otestovat vlastní AI
+
+**[Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs)** · Zkopíruj zadání do nového chatu a vlož zpět první odpověď beze změn. Pro celou sadu 12 otázek postupuj takto.
 
 1. V demu zvol **Tabulka** → **Jen jazyk rozhraní** → **Připravit otázky**. Uvidíš 12 otázek z ukázkové tabulky a výsledky dvou jednoduchých pravidel.
 2. Otevři **Náhled zadání**. Každé zadání včetně tabulky vlož do nového chatu. První odpověď vždy ulož beze změn.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang cs
 Otevři **trial/result/index.cs.html**. Pravidlo, které kontroluje jen kód, zvládne **12 z 24** otázek. Pravidlo, které ověřuje kód i název, zvládne **všech 24**. Cvičení porovnává dvě pravidla bez volání modelu.
 
 Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --out runs/trial --lang cs` a otevři **runs/trial/result/index.cs.html**. Uložené výsledky ověříš příkazem `python -BS -m tools.recheck` v kořenové složce repozitáře.
+
+> V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
 
 [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 

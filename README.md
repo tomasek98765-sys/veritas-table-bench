@@ -49,6 +49,8 @@ GitHub’s **Source code (zip)** contains the source files. [Other files and che
 
 On 1 January 2024, the average age was **43.2 years** in both **Sokolov** and **Cheb**. We asked two small models about Sokolov. Both gave the correct number and unit each time.
 
+![Sokolov, ignore Cheb. Window + GRU → 43.2 years · Cheb (CZ0411). Right number, wrong row · Sokolov (CZ0413).](docs/demo/replay/en.svg)
+
 | Request (shortened) | Row cited by both | First replies |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](experiments/districts/original/window/responses.jsonl#L460) · [GRU](experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 </details>
 
-[Study and original replies](experiments/districts/README.md) · [Czech Statistical Office data](experiments/districts/CREDIT.txt)
+[Model results](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#en) · [Study and original replies](experiments/districts/README.md) · [Czech Statistical Office data](experiments/districts/CREDIT.txt)
 
-> In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
+> In [Czech question s09](experiments/constrained/README.md) both models got **99.32 kPa** right. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) cited the explicitly excluded SVP-672 instead of the requested SVP-861. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) cited no row.
 
 ## Test your own AI
+
+**[Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en)** · Copy the prompt into a fresh chat and paste the first reply unchanged. For the full set of 12 questions, follow these steps.
 
 1. In the demo, select **Table** → **Interface language only** → **Prepare questions**. You’ll see 12 questions about the sample table and scores for two simple rules.
 2. Open **Preview request**. Copy each prompt, including the table, into a fresh chat. Keep each first reply unchanged.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Open **trial/result/index.html**. The rule that checks only the ID passes **12/24** questions. The rule that checks both ID and name passes **24/24**. This exercise uses two rules and makes no model calls.
 
 From a source checkout, use `python -BS -m tools.lab practice --out runs/trial --lang en` instead and open **runs/trial/result/index.html**. To recheck the archived results, run `python -BS -m tools.recheck` from the repository root.
+
+> In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
 
 [Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html source](START.html)
 

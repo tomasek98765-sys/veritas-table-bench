@@ -49,6 +49,8 @@ GitHub पर **Source code (zip)** में सोर्स कोड मि�
 
 1 जनवरी 2024 को **Sokolov** और **Cheb** दोनों ज़िलों में औसत आयु **43.2 वर्ष** थी। हमने दो छोटे मॉडलों से Sokolov के बारे में पूछा। दोनों ने हर बार सही संख्या और इकाई दी।
 
+![Sokolov, Cheb को छोड़ दें. Window + GRU → 43.2 वर्ष · Cheb (CZ0411). संख्या सही है, पंक्ति गलत है · Sokolov (CZ0413).](../../docs/demo/replay/hi.svg)
+
 | संक्षिप्त सवाल | दोनों ने जिस पंक्ति का हवाला दिया | मूल जवाब |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas ने दूसरे सवाल के दोनों जवाब 
 
 </details>
 
-[अध्ययन और मूल जवाब](../../experiments/districts/README.md) · [चेक सांख्यिकी कार्यालय के आँकड़े](../../experiments/districts/CREDIT.txt)
+[मॉडल के नतीजे](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#hi) · [अध्ययन और मूल जवाब](../../experiments/districts/README.md) · [चेक सांख्यिकी कार्यालय के आँकड़े](../../experiments/districts/CREDIT.txt)
 
-> [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
+> [चेक भाषा के सवाल s09](../../experiments/constrained/README.md) में दोनों मॉडलों ने सही दबाव **99.32 kPa** बताया। [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) ने माँगी गई पंक्ति SVP-861 की जगह साफ़ तौर पर बाहर रखी गई पंक्ति SVP-672 का संदर्भ दिया। [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) ने किसी पंक्ति का संदर्भ नहीं दिया।
 
 ## अपने AI को परखें
+
+**[एआई का एक जवाब जाँचें](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#hi)** · नई चैट में निर्देश कॉपी करें और पहला जवाब बिना बदलाव के यहाँ पेस्ट करें। सभी 12 सवाल जाँचने के लिए ये चरण अपनाएँ।
 
 1. डेमो में **तालिका** → **केवल इंटरफ़ेस की भाषा** → **प्रश्न तैयार करें** चुनें। उदाहरण की तालिका से 12 सवाल बनते हैं। शुरू में दो नियमों के स्कोर दिखते हैं।
 2. **अनुरोध का पूर्वावलोकन** खोलें। हर प्रॉम्प्ट को तालिका समेत एक अलग नई चैट में पेस्ट करें। हर चैट का पहला जवाब बिना बदलाव के सहेजें।
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 **trial/result/index.html** खोलें। सिर्फ़ आईडी जाँचने वाला नियम **12/24** सवालों के सही जवाब देता है। आईडी और नाम दोनों जाँचने वाला नियम **24/24** सवालों के सही जवाब देता है। इस अभ्यास में दो नियमों का इस्तेमाल होता है। किसी मॉडल को अनुरोध नहीं भेजा जाता।
 
 सोर्स कोड से काम करते समय `python -BS -m tools.lab practice --out runs/trial --lang en` चलाएँ और **runs/trial/result/index.html** खोलें। सहेजे गए नतीजों की दोबारा जाँच करने के लिए रिपॉज़िटरी के मुख्य फ़ोल्डर में `python -BS -m tools.recheck` चलाएँ।
+
+> [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
 
 [अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
 

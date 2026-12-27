@@ -8,9 +8,12 @@ import re
 import unicodedata
 import unittest
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
+from tools.world.hosted import labels
 from tools.world.page import interface, page
+from tools.world.replay import CAPTIONS, OUT, alternative, files
 from veritas import __version__
 from veritas.protocol import encoded
 from veritas.world.catalog import CATALOG
@@ -56,7 +59,8 @@ class Readmes(unittest.TestCase):
                 name, href = match.groups()
                 url = urlsplit(href)
                 if url.scheme:
-                    self.assertTrue(href == f"{DEMO}#{code}" or href.startswith(RAW), (code, href))
+                    allowed = {f"{DEMO}{part}#{code}" for part in ("", "?try=1", "?models=1")}
+                    self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (code, href))
@@ -130,6 +134,43 @@ class Readmes(unittest.TestCase):
             self.assertEqual((path.parent / target).resolve(), ROOT / "Veritas-Languages.html")
             self.assertNotIn("START.html", visible, code)
             self.assertIn("START.html)", section(text, "tools.recheck"), code)
+
+    def test_quick_test_and_model_table_are_visible_with_matching_language(self):
+        copy = labels()
+        for code, path in GUIDES.items():
+            visible = DETAILS.sub("", read(path))
+            links = LINK.findall(visible)
+            for name in ("try", "models"):
+                target = f"{DEMO}?{name}=1#{code}"
+                label, = [name for name, url in links if url == target]
+                if name == "models":
+                    self.assertEqual(label, copy[code]["board"])
+                self.assertLess(visible.index(target), visible.index("\n1. "), code)
+
+    def test_script_free_local_replay_has_a_static_verdict_and_reduced_motion_support(self):
+        builds, copy = files(), labels()
+        self.assertEqual(set(OUT.glob("*.svg")), set(builds))
+        for code, path in GUIDES.items():
+            item = OUT / (code + ".svg")
+            self.assertEqual(item.read_bytes(), builds[item])
+            svg = ElementTree.fromstring(builds[item])
+            self.assertEqual(svg.attrib["lang"], code)
+            self.assertEqual(svg.attrib["role"], "img")
+            for node in svg.iter():
+                self.assertIn(node.tag.split("}")[-1], {"svg", "title", "desc", "style", "g",
+                                                        "rect", "circle", "text", "path"})
+                self.assertFalse(any(k.startswith("on") or k.endswith("href") for k in node.attrib))
+            css = svg.find("{*}style").text
+            self.assertNotRegex(css, r"url\(|@import|infinite")
+            self.assertIn("@media (prefers-reduced-motion:no-preference)", css)
+            self.assertIn("animation:finish 10s both", css)
+            self.assertEqual(svg.find("{*}desc").text, alternative(code, copy[code]))
+            self.assertEqual(svg.find(".//{*}text[@class='title decision']").text, copy[code]["wrongRow"])
+            visible = DETAILS.sub("", read(path))
+            self.assertIn(CAPTIONS[code][0], visible)
+            (alt, src), = [(a, s) for a, s in LINK.findall(visible) if s.endswith(".svg")]
+            self.assertEqual((path.parent / src).resolve(), item)
+            self.assertEqual(alt, alternative(code, copy[code]))
 
     def test_online_walkthrough_matches_the_controls_and_one_language_sample(self):
         labels = interface()
@@ -220,12 +261,44 @@ class Readmes(unittest.TestCase):
                            "benchmark/gold.jsonl#L2", "docs/results.md#design-and-limits"):
                 self.assertIn(target + ")", solution)
 
-    def test_corrections_example_is_visible_separately_from_the_astra_solution(self):
+    def test_visible_pressure_example_links_the_two_actual_recordings(self):
+        source = ROOT / "experiments/constrained"
+        suite = source.parent / "signal48/frozen/suite"
+        q = json.loads(read(suite / "questions.jsonl").splitlines()[8])
+        self.assertEqual((q["id"], q["lang"], q["query"]["id"]), ("s09", "cs", "SVP-861"))
+        self.assertTrue(q["question"].endswith("Staré měřidlo SVP-672 s názvem „Jorsa 451“ ignoruj."))
+        with ZipFile(suite.parent / "Signal-48.zip") as packet:
+            requests, = [name for name in packet.namelist() if name.endswith("/requests.jsonl")]
+            by_id = {r["id"]: r for r in map(json.loads, packet.read(requests).splitlines())}
+        evidence = {}
+        for key, model, cites in [("qwen", "Qwen3-1.7B", ["SVP-672"]), ("smol", "SmolLM3-3B", [])]:
+            path = source / "original" / key / "responses.jsonl"
+            row = json.loads(read(path).splitlines()[24])
+            prompt = by_id[row["id"]]["prompt"]
+            self.assertEqual(sha256(prompt.encode()).hexdigest(), row["prompt_sha256"])
+            self.assertEqual(json.loads(prompt.splitlines()[-1])["questions"][0]["question"], q["question"])
+            self.assertEqual(json.loads(row["output"]), dict(id=row["id"], status="answer", value="99.32",
+                                                              unit="kPa", citations=cites))
+            evidence[model] = (path, "L25")
         for code, path in GUIDES.items():
-            text = read(path)
-            visible = DETAILS.sub("", text)
+            visible = DETAILS.sub("", read(path))
             example, = [line for line in visible.splitlines() if "Qwen3-1.7B" in line]
             self.assertLess(visible.index("CZ0411"), visible.index(example), code)
+            for term in ("s09", "SVP-861", "SVP-672", "kPa"):
+                self.assertIn(term, example)
+            self.assertRegex(example, r"(?:99[.,]32|৯৯\.৩২)")
+            links = {a: ((path.parent / urlsplit(u).path).resolve(), urlsplit(u).fragment)
+                     for a, u in LINK.findall(example)}
+            for name, pair in evidence.items():
+                self.assertEqual(links[name], pair)
+            guide = "README.cs.md" if code == "cs" else "README.md"
+            self.assertIn((source / guide, ""), links.values())
+
+    def test_corrections_example_remains_in_the_reproduction_section(self):
+        for code, path in GUIDES.items():
+            text = read(path)
+            notes = section(text, "tools.recheck")
+            example, = [line for line in notes.splitlines() if "Qwen3-1.7B" in line]
             self.assertIn("**B06**", example, code)
             self.assertIn("JSON", example, code)
             self.assertRegex(example, r"−(?:0[.,]120|০\.১২০)")

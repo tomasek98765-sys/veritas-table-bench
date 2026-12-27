@@ -49,6 +49,8 @@ GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan che
 
 Pada 1 Januari 2024, usia rata-rata penduduk **Sokolov** dan **Cheb** sama, yaitu **43,2 tahun**. Kami menanyakan usia rata-rata di Sokolov kepada dua model kecil. Keduanya selalu memberikan angka dan satuan yang benar.
 
+![Sokolov, abaikan Cheb. Window + GRU → 43,2 tahun · Cheb (CZ0411). Angka benar, baris salah · Sokolov (CZ0413).](../../docs/demo/replay/id.svg)
+
 | Pertanyaan ringkas | Baris yang dikutip keduanya | Jawaban awal |
 | --- | --- | --- |
 | Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
@@ -63,11 +65,13 @@ Veritas menandai kedua jawaban untuk pertanyaan kedua sebagai salah. Angka itu c
 
 </details>
 
-[Studi dan jawaban asli](../../experiments/districts/README.md) · [Data Kantor Statistik Ceko](../../experiments/districts/CREDIT.txt)
+[Hasil model](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1#id) · [Studi dan jawaban asli](../../experiments/districts/README.md) · [Data Kantor Statistik Ceko](../../experiments/districts/CREDIT.txt)
 
-> Dalam [pengujian terpisah Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), nilai **B06** sudah benar (**−0,120 m**). Tanda petik berlebih membuat JSON tidak valid sehingga Veritas berhenti sebelum memeriksa kutipan.
+> Pada [pertanyaan s09 dalam bahasa Ceko](../../experiments/constrained/README.md), kedua model memberikan tekanan yang benar, **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) merujuk ke SVP-672 yang secara tegas dikecualikan, padahal yang diminta adalah SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) tidak merujuk ke baris mana pun.
 
 ## Uji AI Anda
+
+**[Periksa satu jawaban AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#id)** · Salin perintah ke percakapan baru dan tempel jawaban pertama tanpa perubahan. Untuk menguji seluruh 12 pertanyaan, ikuti langkah berikut.
 
 1. Di demo, pilih **Tabel** → **Hanya bahasa antarmuka** → **Siapkan pertanyaan**. Tabel contoh menghasilkan 12 pertanyaan. Skor awal menunjukkan hasil dua aturan.
 2. Buka **Pratinjau permintaan**. Salin setiap permintaan beserta tabelnya ke percakapan baru yang terpisah. Simpan setiap jawaban pertama tanpa mengubahnya.
@@ -87,6 +91,8 @@ python -IBS Lab.py practice --out trial --lang en
 Buka **trial/result/index.html**. Aturan yang hanya memeriksa ID menjawab **12/24** soal dengan benar. Aturan yang memeriksa ID dan nama menjawab **24/24** soal dengan benar. Latihan ini menggunakan dua aturan tanpa memanggil model.
 
 Jika menggunakan kode sumber, jalankan `python -BS -m tools.lab practice --out runs/trial --lang en` dan buka **runs/trial/result/index.html**. Untuk memeriksa ulang hasil yang diarsipkan, jalankan `python -BS -m tools.recheck` dari direktori utama repositori.
+
+> Dalam [pengujian terpisah Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), nilai **B06** sudah benar (**−0,120 m**). Tanda petik berlebih membuat JSON tidak valid sehingga Veritas berhenti sebelum memeriksa kutipan.
 
 [Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
 
