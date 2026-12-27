@@ -113,7 +113,12 @@ class DemoTests(unittest.TestCase):
                        "XMLHttpRequest", "fetch(", "document.cookie", "indexedDB", "sessionStorage",
                        "navigator.sendBeacon", "clipboard.read"):
             self.assertNotIn(unsafe, script)
-        self.assertNotIn("localStorage", script.replace((HERE / "locale.js").read_text(encoding="utf-8"), ""))
+        rest = script
+        for storage in ("locale.js", "history_store.js"):
+            module = (HERE / storage).read_text(encoding="utf-8")
+            self.assertEqual(rest.count(module), 1)
+            rest = rest.replace(module, "")
+        self.assertNotIn("localStorage", rest)
         template = ROOT / ".github/ISSUE_TEMPLATE/bug_report.yml"
         self.assertIn("id: environment", template.read_text(encoding="utf-8"))
         self.assertIn('template:"bug_report.yml"', script)

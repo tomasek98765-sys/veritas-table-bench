@@ -4,6 +4,7 @@ from __future__ import annotations
 from html import escape
 
 from veritas.world import LANGUAGES
+from veritas.world.robust import ALTERNATE
 from veritas.world.catalog import CATALOG, instructions, question
 from .review_fields import inventory, revision
 from .page import _isolate, _policy, tutorial
@@ -93,6 +94,7 @@ On narrow screens the translation follows each reference. Expand the sections yo
         for i, lesson in enumerate(exercise["lessons"], 1):
             q = lesson["query"]
             parts.append(entry(f"question.{i}", question(base, q), code, question(code, q), base))
+            parts.append(entry(f"alternate.{i}", ALTERNATE[base].format(**q), code, ALTERNATE[code].format(**q), base))
         for track in ("text", "structured"):
             parts.append(f'<details><summary>Pokyny / Instructions · {track}</summary>')
             parts.append(entry(track, instructions(base, track), code, instructions(code, track), base))

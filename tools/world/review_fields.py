@@ -7,6 +7,7 @@ import unicodedata
 from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG
+from veritas.world.robust import ALTERNATE
 
 from . import guide, hosted, recording
 from .page import SUPPORT, interface
@@ -33,6 +34,9 @@ def check_terms(code, groups):
                             ("nameError", [60]), ("archiveNote", [48])):
         if _numbers(help_text[field]) != expected:
             raise ValueError(f"{code}: changed guided-test count in {field}")
+    if (_numbers(help_text["relayNote"]) != [0, 8, 12, 48] or "Q8_0" not in help_text["relayNote"]
+            or "JSON" not in help_text["relayNote"] or "JSON" not in help_text["formatHelp"]):
+        raise ValueError(f"{code}: missing method or sample counts")
     for term in ("id,label,value,unit", "prompt_sha256", "workspace.json", "Web Crypto"):
         if sum(v.count(term) for v in ui.values()) != 1:
             raise ValueError(f"{code}: missing or repeated {term}")
@@ -70,4 +74,4 @@ def inventory():
 
 
 def revision(code, groups):
-    return digest(encoded([CATALOG[code], groups]))
+    return digest(encoded([CATALOG[code], ALTERNATE[code], groups]))

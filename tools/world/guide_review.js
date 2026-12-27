@@ -1,13 +1,16 @@
 "use strict";
 const GuideReview=(()=>{
-  let filter="allResults",cursor=0,focusCase="",visibleId="";
-  function reset(target="") { filter="allResults";cursor=0;focusCase=target;visibleId=""; }
+  const I=GuideInsights;
+  let filter="allResults",cursor=0,focusCase="",visibleId="",model=-1,metric="exact";
+  function reset(target="") {
+    filter="allResults";cursor=0;focusCase=target;visibleId="";model=-1;metric="exact";
+  }
   function exportPanel(view) {
     // Opt in per render. Switching tests, languages or reports restores the privacy default.
     const note=tag(el("p","help",t.shareSafe),"guide-share-note");
     note.setAttribute("role","status");
     const option=check("guide-full",t.privateReport,false,yes=>{
-      note.textContent=yes?t.shareWarning:t.shareSafe;
+      note.textContent=yes?t.shareWarning+" "+t.privateNote:t.shareSafe;
       note.classList.toggle("guide-sensitive",yes);
     });
     const field=option.querySelector("input");
@@ -17,51 +20,82 @@ const GuideReview=(()=>{
     const print=button(t.printReport,"guide-print-open",()=>GuideReport.print(view,field.checked),"outline");
     return el("aside","panel inside stack guide-export",group(save,print),option,note);
   }
-  function matches(row,key) {
-    if (key==="failed") return row.items.some(i=>!i.passed);
-    if (key==="differentOnly") return row.different;
-    if (key==="showDifferences") return ["leftOnly","rightOnly"].includes(row.group);
-    if (key==="invalid") return row.items.some(i=>i.failure);
-    if (key==="bad_citations")
-      return row.items.some(i=>i.errors.some(e=>e==="bad_citations"||e==="missing_citations"));
-    if (key==="unsafe")
-      return row.entry.gold.status!=="answer"&&row.items.some(i=>i.prediction?.status==="answer");
-    return key==="allResults"||key===row.group;
-  }
-  function inspect(view,row,i) {
+  function inspect(view,row,i,rows) {
     const item=row.items[i], name=GuideReport.labels(view,i,true);
     const original=view.state.runs[i].replies[row.index];
     const raw=el("pre","guide-raw",original.output??t[original.outcome]);
     raw.dir="auto";
     raw.tabIndex=0;
     const label=RecordingData.labels[S.ui].original;
-    raw.setAttribute("aria-label",label+" · "+(i?"B":"A"));
+    raw.setAttribute("aria-label",label+" · "+I.letters[i]);
     const block=el("section","stack guide-side "+(item.passed?"positive":"negative"),
       el("h3","",name),el("strong","guide-verdict",icon(item.passed?"check":"cross"),GuideReport.status(item)));
     if (item.prediction) block.append(answer(item.prediction));
-    block.append(details("guide-raw-"+i,label,raw));
+    block.append(I.diagnosis(row,i,rows),details("guide-raw-"+i,label,raw));
     if (view.study) block.append(button(RecordingData.labels[S.ui].replay,"guide-replay-"+i,
       ()=>SignalReplay.open(row.source,view.keys[i]),"link","arrow"));
     return block;
   }
-  function drill(view) {
+  function review(view) {
     const {runs,cases}=view.result;
     const box=el("section","panel inside stack guide-drill");
-    const keys=["allResults","failed","invalid","bad_citations","unsafe"];
+    const groups=I.byVariant(cases);
+    const keys=["allResults","failed","invalid","bad_citations","unsafe","rightNumber","formatErrors",
+      "exact","grounded","decisions"];
+    if(groups.size) keys.push("order","wording");
     if (runs.length===2) keys.push("showDifferences","leftOnly","rightOnly","differentOnly");
-    const options=keys.map(k=>[k,(k==="bad_citations"?t.citations:t[k])+" · "+count(cases.filter(r=>matches(r,k)).length)]);
+    if (runs.length>2) keys.push("allPass","mixedPass","allFail","differentOnly");
+    const names={leftOnly:t.correctA,rightOnly:t.correctB,bad_citations:t.citationsOff,
+      order:t.passFlips+" · "+t.rowOrder,wording:t.passFlips+" · "+t.wording};
+    function matches(row,key) {
+      if(key==="differentOnly") return row.different;
+      if(key==="showDifferences") return ["leftOnly","rightOnly"].includes(row.group);
+      if(key==="allResults"||key===row.group) return true;
+      return row.items.some((_,i)=>{
+        if(model>=0&&model!==i) return false;
+        if(key==="order"||key==="wording") return I.flip(row,groups,key,i);
+        return I.flags(row,i)[key==="bad_citations"?"citationsOff":key];
+      });
+    }
     const area=el("div","stack");
-    const picker=select("guide-filter",options,filter,value=>{
+    const picker=select("guide-filter",keys.map(k=>[k,""]),filter,value=>{
       filter=value;cursor=0;focusCase="";draw();
     });
+    const readers=select("guide-focus",[["-1",t.everyModel],
+      ...runs.map((_,i)=>[String(i),I.letters[i]+" · "+(view.state.runs[i].name||t.focusModel)])],
+      String(model),value=>{model=Number(value);cursor=0;focusCase="";draw();});
+    function choose(k,i) {
+      model=i;filter=k==="citationsOff"?"bad_citations":k;cursor=0;focusCase="";
+      draw();
+      picker.focus();
+      box.scrollIntoView({block:"start"});
+    }
+    function jump(row) {
+      if (!matches(row,filter)) filter="allResults";
+      cursor=cases.filter(r=>matches(r,filter)).indexOf(row);
+      draw();
+      get("guide-variant-"+row.entry.variant).focus();
+    }
     const counter=tag(el("p","fine"),"guide-matches");
     counter.setAttribute("role","status");
-    const controls=el("div","guide-filter",labelFor(t.details,picker.id),picker,counter);
+    const controls=el("div","guide-filter",el("div","guide-select",labelFor(t.details,picker.id),picker));
+    if(runs.length>1) controls.append(el("div","guide-select",labelFor(t.focusModel,readers.id),readers));
+    controls.append(counter);
     function draw() {
+      const global=["showDifferences","leftOnly","rightOnly","allPass","mixedPass","allFail","differentOnly","allResults"];
+      if(global.includes(filter)) model=-1;
+      readers.value=String(model);
+      readers.disabled=global.includes(filter);
+      picker.value=filter;
+      keys.forEach((k,i)=>{
+        picker.options[i].textContent=(names[k]||t[k])+" · "+count(cases.filter(r=>matches(r,k)).length);
+      });
       const shown=cases.filter(r=>matches(r,filter));
       if (view.study) shown.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);
       visibleId="";
-      counter.replaceChildren(stat(shown.length,cases.length));
+      const chosen=el("span","guide-picked",names[filter]||t[filter]);
+      if(model>=0) chosen.append(" · ",bdi(I.letters[model],"ltr"));
+      counter.replaceChildren(chosen,stat(shown.length,cases.length));
       area.replaceChildren();
       if (!shown.length) {
         if (view.study) GuideUI.navigate("guide");
@@ -82,11 +116,12 @@ const GuideReview=(()=>{
       const nav=pageControls(shown.length,cursor,n=>{
         cursor=n;draw();get("guide-detail-question").focus();
       },"guide-pager");
-      const question=mark(el("p","guide-question",view.study?item.question:questionText(item.lang,item.query)),item.lang);
+      const question=mark(el("p","guide-question",view.study?item.question:questionText(item.lang,item.query,!!(item.variant&2))),item.lang);
       const source=el("div","guide-key",el("strong","",t.expected),answer(item.gold));
-      const sides=el("div",runs.length===2?"guide-grid":"");
-      runs.forEach((v,i)=>sides.append(inspect(view,row,i)));
-      const tableBox=details("guide-evidence",t.evidence,table(rows,item.gold.citations));
+      const sides=el("div","guide-cards");
+      runs.forEach((v,i)=>sides.append(inspect(view,row,i,rows)));
+      const tableBox=details("guide-evidence",t.evidence,I.evidence(row,rows));
+      tableBox.open=rows.length<=8||row.items.some((_,i)=>I.flags(row,i).citationsOff);
       const prompt=mark(textArea("guide-detail-prompt",view.state.project.requests[row.index].prompt,t.preview,()=>{},8),item.lang);
       prompt.readOnly=true;
       area.append(el("div","guide-line",h,nav));
@@ -108,24 +143,32 @@ const GuideReview=(()=>{
         });
         area.append(toggle);
       }
-      area.append(question,source,sides,tableBox,
+      if (groups.size) area.append(I.versions(row,groups,jump));
+      area.append(question,source,I.explain(row,rows),tableBox,sides,
         details("guide-ask",t.preview,prompt));
     }
     draw();
     box.append(controls,area);
-    return box;
+    const charts=I.explorer(view,metric,k=>{metric=k;},choose);
+    const stability=groups.size?details("guide-stability",t.stability,I.stability(view,true,choose)):null;
+    if(stability) stability.open=true;
+    return {box,charts,stability};
   }
   function screen(main,view,extra=null) {
-    const title=view.study?t.archiveTitle:t.reviewResults;
-    const lead=view.study?t.archiveNote:t.ownNote;
+    const title=view.relay?t.relayOpen:view.study?t.archiveTitle:t.reviewResults;
+    const lead=view.relay?t.relayNote:view.study?t.archiveNote:t.ownNote;
     const intro=heading(title,lead);
-    const summary=el("section","panel inside guide-summary",GuideReport.breakdown(view,true));
+    const {box,charts,stability}=review(view);
+    const summary=el("section","panel inside guide-summary",charts,
+      details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
+      details("guide-analysis",t.nextSteps,I.advice(view,true)));
+    if (stability) summary.append(stability);
     if (extra) summary.append(extra);
     const context=view.study?el("p","fine",RecordingData.labels[S.ui][
       view.study==="matched"?"sizeNote":"constrainedNote"]):el("div","hash",
       bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr"));
     summary.append(context);
-    main.append(intro,summary,exportPanel(view),drill(view));
+    main.append(intro,summary,exportPanel(view),box);
   }
   return {screen,reset,selected:()=>visibleId};
 })();

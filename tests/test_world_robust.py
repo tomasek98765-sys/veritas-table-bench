@@ -150,4 +150,4 @@ class Robustness(unittest.TestCase):
         body += (ROOT / "tests/world_robust.cjs").read_text(encoding="utf-8")
         check = subprocess.run(["node", "-"], input=body.encode(), capture_output=True, timeout=100)
         self.assertEqual(check.returncode, 0, check.stderr.decode(errors="replace")[:2000])
-        self.assertEqual(check.stdout.strip(), b"28")
+        self.assertEqual(check.stdout.strip(), b"42")

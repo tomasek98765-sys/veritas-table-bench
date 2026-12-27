@@ -141,9 +141,10 @@ function isolate(text) {
   }
   return part;
 }
-function questionText(code,query) {
+function questionText(code,query,alternate=false) {
   const q=mark(el("span","questionText"),code);
-  for (const s of catalog[code].question.split(/(\{(?:id|label)\})/)) {
+  const wording=alternate?WorldData.alternate[code]:catalog[code].question;
+  for (const s of wording.split(/(\{(?:id|label)\})/)) {
     if (s==="{id}") q.append(bdi(query.id,"auto","token"));
     else if (s==="{label}") q.append(bdi(query.label));
     else q.append(s);
@@ -162,7 +163,7 @@ function notice(focus=false) {
   if (!S.warnings) return;
   const {code,line,part,limit}=S.warnings;
   const msg=Object.prototype.hasOwnProperty.call(t,code)?t[code]:t.generic;
-  if (part) n.append(el("strong","",part===1?t.runA:t.runB)," · ");
+  if (part) n.append(el("strong","",part===1?t.runA:part===2?t.runB:bdi("ABCDE"[part-1],"ltr"))," · ");
   if (line) n.append(t.line," ",bdi(count(line))," · ");
   n.append(isolate(msg));
   if (code==="size"&&Number.isSafeInteger(limit)&&limit>0) {

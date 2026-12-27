@@ -1,15 +1,15 @@
 "use strict";
 // A report is an independent, script-free document. Build text nodes, never HTML from user input.
 const GuideReport=(()=>{
+  const I=GuideInsights;
   function labels(view,i,full) {
-    const label=bdi(i?"B":"A","ltr","gr-letter");
-    const name=full||view.study?view.state.runs[i].name:"";
+    const label=bdi(I.letters[i],"ltr","gr-letter");
+    const name=full||view.study||view.relay?view.state.runs[i].name:"";
     return el("span","gr-name",label,name?bdi(name):"");
   }
-  function metrics(m) {
-    return [[t.exact,m.passed,m.total],[t.decisions,m.decision_correct,m.total],
-      [t.grounded,m.grounded,m.citation_cases],[t.unsafe,m.unsafe_answers,m.conflict_total+m.unknown_total],
-      [t.invalid,m.invalid,m.total]];
+  function metrics(view,i) {
+    const m=I.measure(view,i);
+    return I.metrics.map(k=>[t[k],...m[k]]);
   }
   function breakdown(view,full) {
     const {runs,changes}=view.result;
@@ -19,7 +19,7 @@ const GuideReport=(()=>{
     runs.forEach((v,i)=>head.append(el("th","",labels(view,i,full))));
     for (const cell of head.children) cell.scope="col";
     const body=el("tbody");
-    const numbers=runs.map(r=>metrics(r.summary));
+    const numbers=runs.map((_,i)=>metrics(view,i));
     numbers[0].forEach(([name],i)=>{
       const th=el("th","",name); th.scope="row";
       const line=el("tr","",th);
@@ -30,11 +30,18 @@ const GuideReport=(()=>{
       body.append(line);
     });
     table.append(el("thead","",head),body);
-    const block=el("section","gr-score-block",table);
-    if (runs.length===2) {
-      const pairs=el("dl","gr-pairs");
-      for (const k of ["bothPass","leftOnly","rightOnly","bothFail"])
-        pairs.append(el("div","",el("dt","",t[k]),el("dd","",count(changes[k]))));
+    const wrap=el("div","gr-scroll",table);
+    wrap.setAttribute("role","region");
+    wrap.setAttribute("aria-label",t.summaryTable);
+    wrap.tabIndex=0;
+    const block=el("section","gr-score-block",wrap);
+    if (runs.length>=2) {
+      const two=runs.length===2;
+      if(!two) table.classList.add("gr-wide");
+      const pairs=el("dl","gr-pairs"+(two?"":" gr-trio"));
+      const names={leftOnly:t.correctA,rightOnly:t.correctB};
+      for (const k of two?["bothPass","leftOnly","rightOnly","bothFail"]:["allPass","mixedPass","allFail"])
+        pairs.append(el("div","",el("dt","",names[k]||t[k]),el("dd","",count(changes[k]||0))));
       block.append(pairs);
     }
     return block;
@@ -44,37 +51,48 @@ const GuideReport=(()=>{
   }
   function build(view,full) {
     const {runs,cases}=view.result;
-    const section=el("article","gr-page");
+    const section=el("article","gr-page "+(full?"gr-private":"gr-public"));
     mark(section,S.ui);
-    const title=view.study?t.archiveTitle:t.reviewResults;
+    const title=view.relay?t.relayOpen:view.study?t.archiveTitle:t.reviewResults;
     const brand=el("header","gr-head",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
-      el("span","",view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
+      el("span","",view.relay?bdi("Relay-48","ltr"):view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
     section.append(brand,el("h1","",title));
-    if (view.study) {
+    if (view.relay) section.append(el("p","",t.relayNote));
+    else if (view.study) {
       section.append(el("p","",t.archiveNote),el("p","",RecordingData.labels[S.ui][
         view.study==="matched"?"sizeNote":"constrainedNote"]));
     } else section.append(el("p","",t.reportNote),el("p","",full?t.shareWarning:t.shareSafe));
     const langNames=view.state.project.settings.languages.map(c=>catalog[c].name).join(" · ");
-    section.append(el("p","gr-meta",t.questionLocale," · ",bdi(langNames)),breakdown(view,full));
-    if (full&&!view.study) section.append(table(view.state.project.settings.rows));
+    section.append(el("p","gr-meta",t.questionLocale," · ",bdi(langNames)," · ",t.questionCount," ",bdi(count(cases.length))));
+    const charts=el("div","gr-charts");
+    for(const key of ["exact","unsafe","rightNumber","invalid"])
+      charts.append(el("section","gr-mini",el("h3","",t[key]),I.chart(view,key,full)));
+    section.append(charts,breakdown(view,full));
+    if (runs[0].stability) section.append(I.stability(view,full));
+    section.append(I.advice(view,full));
+    if (full&&!view.study)
+      section.append(el("p","gr-meta",bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr")));
     section.append(el("h2","",t.details));
     for (const row of cases) {
       const {entry:c,index}=row;
       const name=view.study?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
       group.append(el("h3","",t.question," ",name," · ",bdi(catalog[c.lang].name)," · ",t[c.gold.status]));
+      if(c.variant!==undefined) group.append(el("p","gr-meta",t[I.variants[c.variant]],full?bdi(" · "+c.echo):""));
+      const rows=row.rows||view.state.project.settings.rows;
       if (full) {
         group.append(mark(el("p","gr-question",c.question),c.lang));
-        if (view.study) group.append(table(row.rows));
+        group.append(I.explain(row,rows),I.evidence(row,rows));
         group.append(el("div","gr-expected",el("strong","",t.expected),answer(c.gold)));
       }
       const pair=el("div","gr-outcomes");
       runs.forEach((_,i)=>{
         const item=row.items[i];
         const card=el("div","gr-answer "+(item.passed?"gr-pass":"gr-fail"),
-          labels(view,i,full),el("strong","",status(item)));
+          full?labels(view,i,true):bdi(I.letters[i],"ltr","gr-letter"),el("strong","",status(item)));
         if (full) {
           if (item.prediction) card.append(answer(item.prediction));
+          card.append(I.diagnosis(row,i,rows));
           const reply=view.state.runs[i].replies[index];
           const text=el("pre","",reply.output===null?t[reply.outcome]:reply.output);
           text.dir="auto";

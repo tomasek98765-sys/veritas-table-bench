@@ -11,7 +11,7 @@ const GuideUI=(()=>{
   const target=initialParams.get("case");
   if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
-  const blank=()=>({rows:null,count:1,language:"",mode:"quick",names:["",""]});
+  const blank=()=>({rows:null,count:1,language:"",mode:"quick",stress:false,names:Array(G.maxReaders).fill("")});
   let setup=blank(), drafts=[];
   const words=()=>RecordingData.labels[S.ui];
 
@@ -64,7 +64,7 @@ const GuideUI=(()=>{
     const id="guide-name-"+i, field=tag(el("input","guide-text"),id);
     field.dir="auto";field.type="text";field.value=setup.names[i];field.autocomplete="off";
     field.addEventListener("input",()=>{setup.names[i]=field.value;});
-    return el("div","field",labelFor(t.readerName+" · "+(i?"B":"A"),id),field);
+    return el("div","field",labelFor(t.readerName+" · "+"ABCDE"[i],id),field);
   }
   function optionsBox(id,label,options,value,apply) {
     const box=el("fieldset","guide-choice",el("legend","caption",label));
@@ -76,7 +76,8 @@ const GuideUI=(()=>{
     return box;
   }
   async function begin() {
-    const {mode,names,rows,language}=setup;
+    const {names,rows,language}=setup;
+    const mode=setup.stress?({quick:"stress",six:"stress-six",all:"stress-all"}[setup.mode]):setup.mode;
     const runs=names.slice(0,setup.count).map(name=>({name:name.trim(),replies:[]}));
     const next=await task(async()=>{
       const project=await G.select(rows||Tutorial.rows,language||S.ui,mode);
@@ -87,9 +88,10 @@ const GuideUI=(()=>{
     install(next);
   }
   function choose(main) {
-    const who=optionsBox("guide-count",t.readerChoice,[[1,t.oneAI],[2,t.twoAI]],setup.count,v=>{setup.count=v;});
-    const names=el("div",setup.count===2?"guide-grid":"",nameBox(0));
-    if (setup.count===2) names.append(nameBox(1));
+    const who=optionsBox("guide-count",t.readerCount,
+      Array.from({length:G.maxReaders},(_,i)=>[i+1,bdi(count(i+1),"ltr")]),setup.count,v=>{setup.count=v;});
+    who.classList.add("reader-pills");
+    const names=el("div",setup.count>1?"names-grid":"",...Array.from({length:setup.count},(_,i)=>nameBox(i)));
     const lengths=[["quick",t.shortSet],["six",t.mediumSet],["all",t.allSet]];
     const rows=setup.rows||Tutorial.rows;
     if (rows.length===2) lengths.splice(1,1);
@@ -98,9 +100,12 @@ const GuideUI=(()=>{
     const language=select("guide-language",langOptions(codes),selected,v=>{setup.language=v;mark(language,v);});
     const lang=el("div","field",labelFor(t.questionLocale,language.id),mark(language,selected));
     const start=button(t.beginTest,"guide-start",begin,"solid","arrow");
-    const countNow=setup.mode==="quick"?3:setup.mode==="six"?6:rows.length*3;
+    const total=setup.mode==="quick"?3:setup.mode==="six"?6:rows.length*3;
+    const countNow=total*(setup.stress?4:1);
+    const toggle=check("guide-stress",t.stress,setup.stress,value=>{setup.stress=value;paint("guide-stress",true);});
+    const robust=el("div","stress-choice",toggle,el("p","help",t.stressNote));
     const number=el("span","guide-number",bdi(count(countNow))," · ",t.questionCount);
-    const form=el("section","panel inside stack guide-settings",who,names,how,lang,group(start,number));
+    const form=el("section","panel inside stack guide-settings",who,names,how,robust,lang,group(start,number));
     const change=button(t.userTable,"guide-custom",()=>MapUI.open("",false,value=>{
       setup.rows=value;
       if (value.length===2&&setup.mode==="six") setup.mode="all";
@@ -115,7 +120,7 @@ const GuideUI=(()=>{
     const recorded=button(el("span","guide-archive-text",bdi("Signal-48","ltr"),
       el("strong","",t.openPair)),"guide-pair",()=>showArchive("constrained"),"guide-archive","arrow");
     const intro=heading(t.testTitle,t.testLead);
-    main.append(intro,el("div","guide-layout",el("div","stack",form,openTest()),
+    main.append(intro,el("div","guide-layout",el("div","stack",form,openTest(),GuideHistory.panel()),
       el("div","stack",data,recorded)));
   }
   function controls() {
@@ -136,9 +141,9 @@ const GuideUI=(()=>{
       d.outcome=value;
       field.disabled=value!=="response";
     });
-    reason.setAttribute("aria-label",t.status+" · "+(i?"B":"A"));
+    reason.setAttribute("aria-label",t.status+" · "+"ABCDE"[i]);
     field.disabled=d.outcome!=="response";
-    field.setAttribute("aria-label",words().paste+" · "+(i?"B":"A"));
+    field.setAttribute("aria-label",words().paste+" · "+"ABCDE"[i]);
     const row=el("div","guide-editor-title",label,reason);
     return el("div","guide-editor stack",row,labelFor(words().paste,id),field);
   }
@@ -151,7 +156,7 @@ const GuideUI=(()=>{
     meter.max=total;meter.value=index;meter.setAttribute("aria-label",t.questionCount);
     const h=heading(headingText);
     h.append(meter);
-    const q=mark(el("h2","guide-question",questionText(item.lang,item.query)),item.lang);
+    const q=mark(el("h2","guide-question",questionText(item.lang,item.query,!!(item.variant&2))),item.lang);
     const full=mark(textArea("guide-prompt",request.prompt,t.preview,()=>{},8),item.lang);
     full.readOnly=true;
     const preview=details("guide-preview",t.preview,full);
@@ -162,9 +167,9 @@ const GuideUI=(()=>{
       catch { preview.open=true;full.focus();full.select();copied.textContent=t.manual; }
     },"solid","copy");
     const panel=el("section","panel inside stack guide-request",q,el("p","",t.fresh),
-      ...(active.length===2?[el("p","",t.samePrompt)]:[]),group(copy,copied),preview,
-      details("guide-data",t.viewTable,table(p.settings.rows)),el("p","fine",t.copyNote));
-    const editors=el("div",active.length===2?"guide-grid":"",...active.map(editor));
+      ...(active.length>=2?[el("p","",t.multiPrompt)]:[]),group(copy,copied),preview,
+      details("guide-data",t.viewTable,table(item.variant&1?[...p.settings.rows].reverse():p.settings.rows)),el("p","fine",t.copyNote));
+    const editors=el("div",active.length>1?"guide-cards":"",...active.map(editor));
     const next=button(index+1===total?t.seeAnswers:t.next,"guide-next",()=>{
       // Ignore a second click on a detached control after advancing.
       if (next!==get("guide-next")) return;
@@ -183,22 +188,23 @@ const GuideUI=(()=>{
   }
 
   function addReader(main) {
+    const index=state.runs.length;
     const begin=button(t.beginTest,"guide-start-b",()=>{
-      const reader={name:setup.names[1].trim(),replies:[]};
-      const next={...state,runs:[state.runs[0],reader]};
+      const reader={name:setup.names[index].trim(),replies:[]};
+      const next={...state,runs:[...state.runs,reader]};
       G.validate(next);
       install(next);
     },"solid","arrow");
-    main.append(heading(t.addAI,t.fresh),el("section","panel inside stack",nameBox(1),
+    main.append(heading(t.addAI,t.fresh),el("section","panel inside stack",nameBox(index),
       group(begin,button(t.cancel,"guide-cancel",()=>{adding=false;paint("heading");},"link"))));
   }
   function comparisonActions() {
-    const add=button(t.addAI,"guide-add",()=>{adding=true;setup.names[1]="";paint("heading");},"outline","arrow");
+    const add=button(t.addAI,"guide-add",()=>{adding=true;setup.names[state.runs.length]="";paint("heading");},"outline","arrow");
     const fromFile=pick("guide-join",t.compareFile,".json,application/json",limits.save,async raw=>{
       const second=await task(()=>G.restore(raw));
       install(G.combine(state,second));
     });
-    return group(add,fromFile);
+    return el("div","",group(add,fromFile),el("p","help",t.joinHint));
   }
   function screen(main) {
     main.classList.add("guide-main");
@@ -213,7 +219,8 @@ const GuideUI=(()=>{
     else if (adding) addReader(main);
     else if (!result) collect(main);
     else {
-      GuideReview.screen(main,{state,result},state.runs.length===1?comparisonActions():null);
+      GuideReview.screen(main,{state,result},state.runs.length<G.maxReaders?comparisonActions():null);
+      main.append(GuideHistory.panel({state,result}));
       main.append(controls());
     }
   }

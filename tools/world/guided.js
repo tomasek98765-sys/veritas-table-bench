@@ -9,7 +9,7 @@ const WorldGuided=(()=>{
   async function select(rows,language,mode) {
     if (!modes.includes(mode)||!WorldData.codes.includes(language)) bad();
     if(WorldRobust.modes.includes(mode))
-      return WorldRobust.expand(await select(rows,language,mode==="stress"?"quick":"all"));
+      return WorldRobust.expand(await select(rows,language,mode==="stress"?"quick":mode.slice(7)));
     const p=await C.build(rows,[language]);
     if (mode==="all") return p;
     const n=mode==="quick"?1:2;

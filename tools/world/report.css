@@ -57,3 +57,118 @@
   .gr-page :is(.gr-head,.gr-letter) {background:white;color:#123840;border:1px solid #123840}
   .gr-page pre {font-size:8pt}
 }
+
+/* Exact totals stay visible alongside proportional bars, including on paper. */
+.gr-scroll {max-width:100%;overflow:auto}
+.gr-scroll:focus-visible {outline-offset:-3px}
+.gr-scroll .gr-wide {min-width:40rem}
+.gr-wide thead th:first-child {width:27%}
+.gr-scroll .gr-wide :is(th,td) {padding-inline:.44rem}
+.gr-trio {grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr-charts,.gr-stable-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));
+  gap:.8rem;margin-block:1.1rem}
+.gr-mini,.gr-stable-card {border:1px solid #cadbd7;border-radius:.9rem;padding:1rem}
+.gr-chart {display:grid;gap:.22rem}
+.gr-chart-row {display:grid;align-items:center;gap:.9rem;width:100%;text-align:start;font-weight:600;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) auto;overflow-wrap:anywhere}
+.gr-chart-row>.gr-name {justify-content:flex-start;flex-wrap:nowrap}
+.gr-chart-row .gr-letter {flex-shrink:0}
+.gr-chart-row .gr-numbers {display:flex;align-items:baseline;gap:.7rem;justify-content:flex-end;
+  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.45}
+.gr-numbers .stat {font-weight:730}
+.gr-numbers bdi:last-child {color:#45616a;font-weight:550;font-size:.88rem;text-align:end;min-width:4rem}
+.gr-track {display:flex;align-items:center}
+.gr-fill {width:100%;height:.65rem;background:#dfebe7;border:0;border-radius:1rem;accent-color:#08705b;overflow:hidden}
+.gr-fill::-webkit-progress-bar {background:#dfebe7}
+.gr-fill::-webkit-progress-value {background:#08705b;border-radius:1rem}
+.gr-fill::-moz-progress-bar {background:#08705b;border-radius:1rem}
+.gr-less .gr-fill {accent-color:#ae481c}
+.gr-less .gr-fill::-webkit-progress-value {background:#ae481c}
+.gr-less .gr-fill::-moz-progress-bar {background:#ae481c}
+.gr-stable-card>.gr-name {margin-bottom:.75rem}
+.gr-stable-score,.gr-axis {font-size:.92rem}
+.gr-stable-score {display:flex;justify-content:space-between;align-items:baseline;gap:.4rem}
+.gr-stable-score>.stat {font-weight:780;font-size:1.05rem;white-space:nowrap;color:#005947}
+.gr-axis {border-top:1px solid #cfdfd8;margin-top:.85rem;padding-top:.7rem}
+.gr-axis .gr-chart-row,.gr-mini .gr-chart-row,.gr-page .gr-chart-row {grid-template-columns:minmax(0,1fr) auto;
+  gap:.35rem .7rem;font-size:.9rem;padding-block:.3rem}
+:is(.gr-axis,.gr-mini,.gr-page) .gr-track {grid-row:2;grid-column:1/-1}
+:is(.gr-axis,.gr-mini,.gr-page) .gr-fill {height:.45rem}
+.gr-stable-card p {margin-block:.18rem}
+.gr-advice {display:grid;gap:.65rem;list-style:none;padding:0}
+.gr-advice li {display:flex;gap:.8rem;align-items:flex-start}
+.gr-letters {display:inline-flex;flex:0 0 auto;flex-wrap:wrap;gap:.2rem;max-width:34%}
+.gr-letters .gr-letter {font-size:.8rem;min-height:1.45rem;min-width:1.45rem}
+.gr-why {border-inline-start:3px solid #126b59;padding:.4rem 1rem;margin-block:.6rem}
+.gr-sources {display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.93rem;margin-block-start:.42rem}
+.gr-sources bdi {font-weight:720}
+.gr-diagnosis:empty {display:none}
+.gr-diagnosis {font-size:.92rem;overflow-wrap:anywhere}
+.gr-diagnosis bdi {margin-inline:.22rem;font-weight:660}
+.gr-evidence .gr-needed>* {background:#e2f5ee;color:#075446}
+.gr-evidence .gr-stray>* {background:#fff1e7;color:#863811}
+.gr-evidence .gr-required,.gr-evidence .gr-markers {font-weight:670;font-size:.9rem}
+.gr-markers bdi,.gh-deltas bdi:not(.stat) {display:inline-block;min-width:1.6rem;border-radius:.35rem;
+  text-align:center;margin-inline:.12rem;padding:.04rem .22rem;border:1px solid currentColor}
+.gr-yes {color:#075947;background:#e6f9ef}
+.gr-no {color:#903514;background:#fff0e3}
+.gr-page .gr-evidence {margin-bottom:.82rem}
+.gr-page .gr-evidence table {table-layout:fixed;font-size:.9rem}
+.gr-page .gr-answer {align-content:flex-start}
+.gr-page .gr-answer pre,.gr-page .gr-answer>.gr-diagnosis {width:100%}
+@media (max-width:42rem) {
+  .gr-chart-row {grid-template-columns:minmax(0,1fr) auto;gap:.45rem .4rem;font-size:.92rem}
+  .gr-track {grid-row:2;grid-column:1/-1}
+  .gr-chart-row .gr-numbers {gap:.4rem}
+  .gr-numbers bdi:last-child {min-width:auto}
+  .gr-mini,.gr-stable-card {padding:.72rem}
+  .gr-trio {grid-template-columns:1fr}
+  .gr-page .gr-evidence table {min-width:32rem}
+  .gr-page .gr-evidence {overflow:auto}
+}
+@media print {
+  .gr-scroll {overflow:visible}
+  .gr-scroll .gr-wide,.gr-page .gr-evidence table {min-width:0}
+  .gr-page .gr-scroll :is(th,td) {font-size:9pt;padding:.25rem}
+  .gr-page .gr-item:has(.gr-evidence) {break-inside:auto}
+  .gr-page .gr-item :is(.gr-answer,.gr-why,.gr-expected),.gr-mini,.gr-stable-card,.gr-advice li {break-inside:avoid}
+  .gr-page .gr-evidence {overflow:visible}
+  .gr-page :is(.gr-charts,.gr-stable-grid) {grid-template-columns:1fr 1fr}
+  .gr-page .gr-chart-row {font-size:8.5pt;gap:.18rem .3rem}
+  .gr-page .gr-mini,.gr-page .gr-stable-card {padding:.6rem}
+  .gr-page .gr-numbers bdi:last-child {font-size:8pt;min-width:auto}
+  .gr-page .gr-letters .gr-letter {background:white;color:#123840}
+}
+
+/* Narrow displays keep all six columns readable without panning to find a citation. */
+@media screen and (max-width:42rem) {
+  .gr-page .gr-evidence table,.gr-evidence table,.gr-evidence tbody {display:block;width:100%;min-width:0}
+  .gr-evidence thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .gr-evidence tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+    margin-block-end:.58rem;border-radius:.54rem;border:1px solid #c9dbd5;overflow:hidden;background:white}
+  .gr-evidence tbody tr.gr-needed {border-color:#50957d}
+  .gr-evidence tbody tr.gr-stray {border-color:#ce7850}
+  .gr-evidence tbody tr>:is(th,td),.gr-page .gr-evidence tbody tr>:is(th,td) {
+    display:block;line-height:1.4;padding:.33rem .52rem;text-align:start;font-size:.92rem;
+    font-weight:600;white-space:normal;border:none;overflow-wrap:anywhere}
+  .gr-evidence tbody tr>[data-column]::before {content:attr(data-column);display:block;
+    font-size:.78rem;font-weight:450;margin-bottom:.09rem}
+  .gr-evidence tbody .gr-markers bdi {margin-inline:0 .18rem;font-size:.81rem}
+}
+@media print {
+  .gr-page {page:veritas}
+  @page veritas {
+    margin:14mm 13mm 16mm;
+    @bottom-left {content:"Veritas Table Bench";font:8pt system-ui;color:#405d62}
+    @bottom-right {content:counter(page) " / " counter(pages);font:8pt system-ui;color:#405d62}
+  }
+  .gr-public .gr-item {padding:.42rem 0}
+  .gr-public .gr-item :is(h3,p) {margin-bottom:.24rem;font-size:9.5pt}
+  .gr-public .gr-item .gr-meta {font-size:8.7pt}
+  .gr-public .gr-outcomes {grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.3rem}
+  .gr-public .gr-answer {font-size:8.4pt;line-height:1.38;padding:.4rem;gap:.28rem .4rem;
+    align-items:flex-start;border-radius:.25rem;border-inline-start-width:2px}
+  .gr-public .gr-answer .gr-letter {font-size:8pt;min-width:1.05rem;min-height:1.05rem;border-radius:.2rem}
+  .gr-public .gr-answer strong {font-weight:600;flex:1 1 4.2rem}
+  .gr-page .gr-stable-card .gr-meta {font-size:8.7pt}
+}

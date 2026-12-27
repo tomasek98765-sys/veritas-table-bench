@@ -63,7 +63,12 @@ class WorldPageTests(unittest.TestCase):
             self.assertNotIn(forbidden, self.script)
         locale = (HERE / "locale.js").read_text(encoding="utf-8")
         self.assertEqual(self.script.count(locale), 1)
-        self.assertNotIn("localStorage", self.script.replace(locale, ""))
+        storage = (HERE / "history_store.js").read_text(encoding="utf-8")
+        self.assertEqual(self.script.count(storage), 1)
+        self.assertNotIn("localStorage", self.script.replace(locale, "").replace(storage, ""))
+        self.assertIn('key="veritas-table-bench.history.v1"', storage)
+        self.assertEqual(re.findall(r"localStorage\.(\w+)\(([^)]+)\)", storage),
+                         [("getItem", "key"), ("setItem", "key,data"), ("removeItem", "key")])
         self.assertEqual(re.findall(r"localStorage\.(\w+)\(([^)]+)\)", locale),
                          [("getItem", "key"), ("removeItem", "key"), ("setItem", "key,choice")])
         hostile = "</script><svg onload='x'>\u2028\u2029"
@@ -133,7 +138,7 @@ class WorldPageTests(unittest.TestCase):
         self.assertNotRegex(data, r'href="(?!#)')
         self.assertEqual(set(dom.ids), {"top", *LANGUAGES})
         self.assertEqual(len(dom.details), 1 + 7 * len(LANGUAGES))
-        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 56 + 8))
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 128 + 11))
         for code in LANGUAGES:
             self.assertEqual(data.count(code + " · SHA-256 · "), 1)
 

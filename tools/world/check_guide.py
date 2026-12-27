@@ -202,6 +202,7 @@ def recorded(tab, browser):
 
 
 def main():
+    from .check_analysis import verify as verify_analysis
     from playwright.sync_api import sync_playwright
 
     words = labels()
@@ -233,6 +234,7 @@ def main():
                             require(tab.input_value("#guide-filter") == "allResults", "show counterpart")
                     click(tab, "guide-return")
                     require("case=" not in tab.url, "clear public ID before starting a private test")
+                verify_analysis(browser, data, hosted=hosted)
                 print(json.dumps(dict(hosted=hosted, html_sha256=digest(data), browser=browser.version,
                                       languages=list(LANGUAGES), external_requests=0)), flush=True)
         finally:

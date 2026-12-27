@@ -21,7 +21,8 @@ def select(rows: list[dict], language: str, mode: str) -> Project:
     if mode not in ALL_MODES or type(language) is not str:
         raise ValueError("invalid test selection")
     if mode in robust.MODES:
-        return robust.expand(select(rows, language, "quick" if mode == "stress" else "all"))
+        base_mode = "quick" if mode == "stress" else mode.removeprefix("stress-")
+        return robust.expand(select(rows, language, base_mode))
     project = build(rows, [language])
     if mode == "all":
         return project

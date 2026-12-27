@@ -10,7 +10,7 @@ from .catalog import instructions
 from .engine import MAX_PACKET, Project
 
 
-MODES = ("stress", "stress-all")
+MODES = ("stress", "stress-six", "stress-all")
 ALTERNATE = {
     "cs": "Najdi v tabulce hodnotu pro název „{label}“ a ID {id}.",
     "de": "Finde in der Tabelle den Wert für die Bezeichnung „{label}“ und die ID {id}.",

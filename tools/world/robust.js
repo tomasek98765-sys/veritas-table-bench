@@ -3,7 +3,7 @@
 // when the wording or row order changes. The model must echo the same visible ID.
 const WorldRobust=(()=>{
   const C=WorldCore;
-  const modes=["stress","stress-all"];
+  const modes=["stress","stress-six","stress-all"];
   const fail=()=>{throw new C.Problem("testDamaged");};
   async function expand(base) {
     const {languages,rows}=base.settings, code=languages[0];

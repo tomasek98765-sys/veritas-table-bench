@@ -102,3 +102,89 @@ button.guide-choose[aria-pressed=true] {background:var(--ink);color:#fff;border-
   #guide-print {display:block}
   body:has(#guide-print)>:not(#guide-print) {display:none!important}
 }
+
+.guide-choice.reader-pills .guide-choose {flex:1 1 1.8rem;padding:.42rem .22rem}
+.names-grid,.guide-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.83rem}
+.names-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr))}
+.stress-choice {padding:.45rem .82rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:#f8fbf9}
+.stress-choice:has(:checked) {background:var(--tint);border-color:#6ca999}
+.stress-choice .check {font-weight:680}
+.guide-summary {border-block-start:5px solid var(--green)}
+.guide-explorer {gap:.7rem;margin-block-end:1.15rem}
+.guide-explorer .caption {font-size:1.25rem}
+.guide-line>select {width:auto;max-width:100%;flex:0 1 22rem}
+button.gr-bar {display:block;width:100%;padding:.55rem .7rem;border-radius:.55rem;font-weight:inherit}
+button.gr-bar>span {display:block}
+button.gr-bar:enabled {border-color:#c3d6cf;background:white}
+button.gr-bar:enabled:hover,button.gr-bar:focus-visible {border-color:var(--green);background:var(--tint)}
+button.gr-bar:disabled {background:#f5f8f7}
+.gr-axis button.gr-bar {padding:.16rem .35rem;margin-block:.35rem}
+.guide-summary .disclosure {margin-top:.64rem;background:white}
+.guide-summary .disclosure .gr-method h2,.guide-summary .gr-stability h2 {font-size:1.09rem;margin-block:.86rem .4rem}
+.guide-summary .gr-stability h2 {display:none}
+.guide-summary .disclosure .gr-method p {margin-block:.4rem}
+.guide-summary .gr-advice {margin-block:.74rem 0}
+.guide-filter {align-items:end}
+.guide-select {display:grid;gap:.36rem;flex:1 1 15rem}
+.guide-select select {width:100%}
+.guide-filter .fine {padding-block:.65rem}
+.guide-drill {scroll-margin-block-start:1rem}
+.guide-drill .gr-why {margin-block:0}
+.guide-drill .gr-evidence table {min-width:35rem}
+.guide-drill .gr-evidence caption {display:none}
+.guide-variant-box {gap:.6rem}
+.guide-variants {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+button.guide-variant {padding:.7rem .44rem;border:1px solid var(--edge);background:white;
+  display:grid;place-items:stretch;color:var(--ink);font-size:.92rem}
+.guide-variant>span {display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
+.guide-variant-marks {display:flex;flex-wrap:wrap;gap:.21rem;justify-content:center}
+.guide-variant-marks>span {display:flex;align-items:center;font-size:.8rem;gap:.05rem;border-radius:.3rem;
+  padding:.18rem .27rem;line-height:1.1}
+.guide-variant-marks .icon {height:.87rem;width:.87rem}
+button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
+.guide-main>.disclosure {margin-top:1.2rem}
+.history-editor {display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end}
+.history-editor>.field {flex:1 1 11rem}
+.history-records,.history-list {display:grid;gap:.8rem}
+.history-scroll {max-height:21rem;overflow:auto;padding:.22rem .34rem}
+.history-scroll .gr-chart {gap:.7rem}
+.history-list {max-height:27rem;overflow:auto}
+.history-entry {background:white;padding:.76rem 1rem;border:1px solid var(--line);border-radius:.6rem}
+.gh-deltas {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.64rem}
+.gh-deltas dt {font-size:.86rem;color:var(--soft)}
+.gh-deltas dd {display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.gh-deltas bdi:not(.stat) {font-size:.83rem}
+#history-status:empty {display:none}
+@media(max-width:50rem) {
+  .guide-variants {grid-template-columns:1fr 1fr}
+  .guide-line>select {flex:1 1 18rem}
+  .guide-filter .fine {padding-block:.18rem}
+  .guide-main .guide-summary .disclosure {padding-inline:.5rem}
+  .guide-main .guide-summary .disclosure summary {margin-inline:-.5rem;padding-inline:.65rem}
+}
+@media(max-width:28rem) {
+  button.gr-bar {padding:.54rem .36rem}
+  .guide-summary .gr-stable-card {padding:.58rem}
+  .guide-summary .gr-stable-score {flex-wrap:wrap}
+  .history-body .actions {display:grid}
+  .history-body button,.history-body .file {width:100%}
+}
+@media(forced-colors:active) {
+  .guide-variant[aria-pressed=true] {outline:3px solid Highlight;outline-offset:-4px}
+}
+
+.guide-line>#guide-metric,.guide-line>#history-metric {flex-basis:32rem}
+.guide-picked {display:none;color:var(--ink);font-weight:690}
+.guide-summary .guide-picked {margin-bottom:.24rem}
+.guide-filter .fine .guide-picked {margin-inline-end:.6rem}
+.guide-filter .guide-select:first-child {flex-grow:1.55}
+.guide-main select {text-overflow:ellipsis}
+@media (max-width:60rem) {
+  .guide-picked {display:block}
+  .guide-filter .fine {flex-basis:100%;display:flex;align-items:baseline;justify-content:space-between}
+}
+@media screen and (max-width:42rem) {
+  .guide-drill .gr-evidence table {min-width:0}
+  .guide-main .guide-drill #guide-evidence {padding-inline:.55rem}
+  .guide-main .guide-drill #guide-evidence summary {margin-inline:-.55rem;padding-inline:.7rem}
+}

@@ -18,15 +18,33 @@ FIELDS = frozenset("""
     privateOnly draftNote sourceChoice modeChoice readerChoice questionLocale reportNote ready
     seeAnswers
 """.split())
-SOURCES = ("map_ui.js", "archive_pair.js", "report_ui.js", "guide_review.js", "guide_ui.js")
+ANALYSIS = frozenset("""
+    readerCount multiPrompt stress stressNote stability originalView rowOrder
+    wording bothChanges allFour mixedPass allFail allPass passFlips
+    flipsNote losses gains answerChanges fourViews explore chartHint
+    citationsOff rightNumber formatErrors lowBetter highBetter summaryTable focusModel
+    everyModel correctA correctB why requiredRows reportedRows rowAbsent
+    noSupport expectOne echoError formatHelp unavailable nextSteps adviseRisk
+    adviseRows adviseValues adviseOther adviseSuccess adviseFlips method methodText
+    denomText historyTitle historyNote historyEmpty historyLabel historySave historyOK
+    historyGrouping historyDelete historyClear historyConfirm historyError historyBackup historyImport
+    historyInvalid historyDate historyChange historySession joinHint relayOpen relayNote
+    relaySwitch privateNote
+""".split())
+SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js", "report_ui.js",
+           "guide_review.js", "guide_ui.js")
 
 
 def labels() -> dict:
     entries, = parse_jsonl([read_file(HERE / "guide.json").decode()], "guide.json")
-    if set(entries) != set(LANGUAGES):
+    analysis, = parse_jsonl([read_file(HERE / "analysis.json").decode()], "analysis.json")
+    if set(entries) != set(LANGUAGES) or set(analysis) != set(LANGUAGES) or FIELDS & ANALYSIS:
         raise ValueError("incomplete guide language list")
     for code, row in entries.items():
-        if type(row) is not dict or set(row) != FIELDS or any(
+        if type(row) is not dict or set(row) != FIELDS or set(analysis[code]) != ANALYSIS:
+            raise ValueError(f"{code}: unknown or missing guide labels")
+        row.update(analysis[code])
+        if any(
             type(s) is not str or not s or s.strip() != s or not s.isprintable() or "\ufffd" in s
             for s in row.values()
         ):
