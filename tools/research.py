@@ -50,6 +50,7 @@ INTRO = """Veritas Table Bench 1.5.0   /   Offline collection
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Pro cvičení a vlastní tabulku ve 14 jazycích otevři languages/Veritas-Languages.html.
+Přes Test AI otevři Relay-48 a porovnej pět modelů na stejných otázkách.
 Zvol „Přehrát chybu AI“ nebo otevři návod v languages/index.cs.html.
 Bez instalace si vyzkoušej tři otázky v explore/FirstSteps.cs.html.
 Pro vlastní tabulku otevři explore/START.html a zvol Vlastní CSV.
@@ -69,6 +70,7 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 English
 Extract the entire folder and open index.html.
 For practice and custom tables in 14 languages open languages/Veritas-Languages.html.
+In Test AI, open Relay-48 to compare five recorded models on identical questions.
 Choose “Replay the AI error” or read the guide in languages/index.html.
 Try three questions without installing anything in explore/FirstSteps.html.
 To use your own table, open explore/START.html and choose Build from CSV.
