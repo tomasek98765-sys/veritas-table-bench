@@ -18,7 +18,7 @@ PAGE = "Veritas-Languages.html"
 MODULES = ("__init__", "data", "scoring", "batches", "ingest", "datasets", "baselines",
            "prompts", "packets", "protocol", "study_files", "submission", "report", "cli",
            "territories", "languages")
-WORLD = ("__init__", "__main__", "catalog", "engine", "results", "cli")
+WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "gate", "cli")
 
 
 def program() -> bytes:
@@ -92,5 +92,5 @@ def core() -> str:
     sources.append("const WorldBuild=((crypto)=>{\n" + read_file(assets / "build.js").decode()
                    + "\nreturn VeritasBuild;\n})(WorldIntegrity);")
     sources.append("const WorldData=" + script_data(data()) + ";\n")
-    sources.append(read_file(HERE / "core.js").decode())
+    sources.extend(read_file(HERE / name).decode() for name in ("core.js", "columns.js", "guided.js"))
     return "\n".join(sources)

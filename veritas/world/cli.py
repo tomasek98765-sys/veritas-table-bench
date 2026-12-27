@@ -8,7 +8,7 @@ import sys
 
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
-from . import LANGUAGES
+from . import LANGUAGES, columns, gate
 from .catalog import CATALOG, question
 from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
 from .results import practice, report, restore, rules, save
@@ -18,6 +18,7 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="veritas-languages", description=__doc__, allow_abbrev=False)
     sub = root.add_subparsers(dest="action", required=True)
     sub.add_parser("languages", help="list available question and prompt languages")
+    gate.options(sub)
     for action, help_text in (("build", "create key-free requests and a separate private workspace"),
                               ("practice", "compare deterministic rules on the sample or your own CSV")):
         cmd = sub.add_parser(action, help=help_text, allow_abbrev=False)
@@ -25,6 +26,10 @@ def parser() -> argparse.ArgumentParser:
         inputs.add_argument("--table", type=Path, help="UTF-8 CSV with id,label,value,unit")
         inputs.add_argument("--demo", action="store_true", help="use the sample exercise table")
         cmd.add_argument("--decimal-comma", action="store_true", help="fractions use a comma")
+        cmd.add_argument("--columns", nargs="+", metavar="NAME",
+                         help="select ID, label, value, unit headers in order, or three with --fixed-unit")
+        cmd.add_argument("--fixed-unit", help="shared unit for a three-column mapping")
+        cmd.add_argument("--separator", choices=("auto", *columns.SEPARATORS), default="auto")
         cmd.add_argument("--languages", default="all", help="comma-separated codes or all")
         cmd.add_argument("--prompts", choices=("match", *LANGUAGES), default="match",
                          help="match question language, or fix the instruction language")
@@ -59,6 +64,8 @@ def _write(path: Path, project, sources) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.action == "gate":
+            return gate.main(args)
         if args.action == "languages":
             # Redirected output must preserve every script even under a legacy locale.
             if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():
@@ -71,7 +78,15 @@ def main(argv: list[str] | None = None) -> int:
             if not args.table and args.decimal_comma:
                 raise ValueError("use --decimal-comma with your own CSV only")
             text = read_file(args.table, MAX_CSV).decode() if args.table else SAMPLE
-            rows = parse_csv(text, comma=args.decimal_comma)
+            if args.columns:
+                if not args.table:
+                    raise ValueError("use --columns with --table")
+                rows = columns.mapped(text, args.columns, separator=args.separator,
+                                      fixed_unit=args.fixed_unit, comma=args.decimal_comma)
+            else:
+                if args.fixed_unit is not None or args.separator != "auto":
+                    raise ValueError("choose --columns to use a fixed unit or separator")
+                rows = parse_csv(text, comma=args.decimal_comma)
             codes = LANGUAGES if args.languages == "all" else args.languages.split(",")
             project = build(rows, codes, prompts=args.prompts, track=args.track)
             sources = practice() if args.action == "practice" else []

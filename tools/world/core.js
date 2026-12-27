@@ -319,6 +319,6 @@ const WorldCore = (() => {
       return {project,sources:w.sources};
     } catch(e) { throw new Problem(e.code==="crypto"?"crypto":"workspace"); }
   }
-  return Object.freeze({bytes,canonical,jsonl,question,instructions,csv,build,rules,practice,
+  return Object.freeze({bytes,canonical,jsonl,sha,shape,strictEnvelope,question,instructions,csv,build,rules,practice,
     compare,score,scoreReply,report,save,restore,Problem,standard:VeritasCSV.standard,sample});
 })();
