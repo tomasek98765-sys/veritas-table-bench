@@ -103,7 +103,7 @@ Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --
 
 > V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
 
-[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
+[Kontroly v CI a JUnit](docs/ci.cs.md) · [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 
 </details>
 

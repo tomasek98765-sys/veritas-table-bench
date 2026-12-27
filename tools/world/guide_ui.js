@@ -7,6 +7,7 @@ const GuideUI=(()=>{
   const direct=["1","matched","constrained"].includes(preset)&&!SignalReplay.active()&&
     initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
   let archive=direct&&preset!=="1"?preset:"";
+  if (archive) GuideReview.reset("s09");
   let state=null, result=null, adding=false;
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",names:["",""]});
   let setup=blank(), drafts=[];
@@ -22,8 +23,9 @@ const GuideUI=(()=>{
     } catch { /* Local previews can still switch screens. */ }
   }
   function showArchive(key) {
+    const target=archive&&key?GuideReview.selected():"";
     archive=key;
-    GuideReview.reset(key==="constrained"?"s09":"");
+    GuideReview.reset(key?target||"s09":"");
     navigate("guide");
     paint("heading");
   }

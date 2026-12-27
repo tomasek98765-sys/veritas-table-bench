@@ -101,7 +101,7 @@ const GuideReport=(()=>{
     doc.body.append(build(view,full));
     // A detached document still inherits this page's CSP. Insert only the pinned,
     // build-time CSS after serialization. All user data remain escaped DOM text.
-    const html=doc.documentElement.outerHTML.replace("</head>",()=>"<style>"+GuideReportStyle+"</style></head>");
+    const html=doc.documentElement.outerHTML.replace("</head>",()=>GuideReportStyle+"</head>");
     download(full?"Veritas-private-report.html":"Veritas-report.html",
       "<!doctype html>\n"+html+"\n","text/html");
   }

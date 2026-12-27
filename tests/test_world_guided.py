@@ -5,6 +5,8 @@ import contextlib
 from io import StringIO
 import json
 from pathlib import Path
+import re
+import shlex
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -66,6 +68,40 @@ class Projection(unittest.TestCase):
         with self.assertRaises(ValueError):
             columns.columns(ambiguous)
         self.assertEqual(columns.columns(ambiguous, "comma")[0], ["a", "b", "c;d;e"])
+
+    def test_documented_ci_commands_check_both_directions_in_both_guides(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+
+        def examples(filename):
+            document = (docs / filename).read_text(encoding="utf-8")
+            return re.findall(r"~~~(sh|csv|yaml)\n(.*?)\n~~~", document, re.S)
+
+        blocks = examples("ci.md")
+        self.assertEqual(blocks, examples("ci.cs.md"))
+        self.assertEqual([typ for typ, _ in blocks], ["sh", "sh", "csv", "sh", "sh", "yaml"])
+        with TemporaryDirectory() as work, contextlib.redirect_stdout(StringIO()):
+            folder = Path(work)
+            (folder / "readings.csv").write_bytes(blocks[2][1].encode() + b"\n")
+
+            def command(line):
+                tokens = shlex.split(line)
+                self.assertEqual(tokens[:4], ["python", "-BS", "-m", "veritas.world"])
+                args = [str(folder / t) if t.startswith("runs/") or t == "readings.csv" else t
+                        for t in tokens[4:]]
+                return cli.main(args)
+
+            self.assertEqual([command(line) for line in blocks[0][1].splitlines()], [0, 0, 0])
+            self.assertEqual(command(blocks[1][1]), 1)
+            for name, changes, failures in (("accepted", (0, 12), 0), ("rejected", (12, 0), 3)):
+                output = folder / "runs" / name
+                data = json.loads((output / "gate.json").read_bytes())
+                self.assertEqual(data["changes"], dict(regressions=changes[0], improvements=changes[1]))
+                self.assertEqual(data["passed"], not failures)
+                self.assertEqual(ET.parse(output / "junit.xml").getroot().get("failures"), str(failures))
+            self.assertEqual(command(blocks[3][1]), 0)
+            project, _ = results.restore((folder / "runs/readings/workspace.json").read_bytes())
+            self.assertEqual([row["id"] for row in project.rows], ["071", "71"])
+            self.assertNotIn(b"skip this", project.requests())
 
     def test_cli_build_projects_before_export(self):
         with TemporaryDirectory() as work:

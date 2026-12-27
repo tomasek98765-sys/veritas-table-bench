@@ -43,6 +43,6 @@ def script(ui: dict) -> str:
         raise ValueError("unexpected report stylesheet")
     fingerprint = b64encode(sha256(style.encode()).digest()).decode("ascii")
     return "\n".join(("const GuideWords=" + script_data(words) + ";",
-                      "const GuideReportStyle=" + script_data(style) + ";",
+                      "const GuideReportStyle=" + script_data("<style>" + style + "</style>") + ";",
                       "const GuideReportHash=" + script_data(fingerprint) + ";",
                       *(read_file(HERE / name).decode() for name in SOURCES)))

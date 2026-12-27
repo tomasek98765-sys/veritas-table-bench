@@ -1,7 +1,7 @@
 "use strict";
 const GuideReview=(()=>{
-  let filter="allResults",cursor=0,focusCase="";
-  function reset(target="") { filter="allResults";cursor=0;focusCase=target; }
+  let filter="allResults",cursor=0,focusCase="",visibleId="";
+  function reset(target="") { filter="allResults";cursor=0;focusCase=target;visibleId=""; }
   function exportPanel(view) {
     // Opt in per render. Switching tests, languages or reports restores the privacy default.
     const note=tag(el("p","help",t.shareSafe),"guide-share-note");
@@ -59,6 +59,8 @@ const GuideReview=(()=>{
     const controls=el("div","guide-filter",labelFor(t.details,picker.id),picker,counter);
     function draw() {
       const shown=cases.filter(r=>matches(r,filter));
+      if (view.study) shown.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);
+      visibleId="";
       counter.replaceChildren(stat(shown.length,cases.length));
       area.replaceChildren();
       if (!shown.length) { area.append(el("p","",t.noItems));return; }
@@ -68,6 +70,7 @@ const GuideReview=(()=>{
       }
       if (cursor>=shown.length) cursor=0;
       const row=shown[cursor], item=row.entry, rows=row.rows||view.state.project.settings.rows;
+      visibleId=view.study?row.source:"";
       const name=view.study?row.source:count(row.index+1);
       const h=tag(el("h3","",t.question," ",bdi(name)," · ",mark(bdi(catalog[item.lang].name),item.lang)),
         "guide-detail-question");
@@ -101,5 +104,5 @@ const GuideReview=(()=>{
     summary.append(context);
     main.append(intro,summary,exportPanel(view),drill(view));
   }
-  return {screen,reset};
+  return {screen,reset,selected:()=>visibleId};
 })();
