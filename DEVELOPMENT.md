@@ -18,6 +18,20 @@ Use a local copy of the eight previous stable version directories for the histor
 
 The README suite checks every language link against the catalog and both lead examples against the source rows and recorded responses. Check translated prose with a speaker of the relevant language. The [review instructions](CONTRIBUTING.md#review-a-translation) describe how to report changes.
 
+## GitHub Pages
+
+The hosted demo adds an optional localized link to the project. Build it from the same sources as the offline file. Choose an unused path for the hosted output. The browser check intercepts the link in memory and verifies that the local CSV stays in the original tab.
+
+~~~sh
+python -BS -m tools.world.page
+git diff --exit-code -- Veritas-Languages.html
+python -BS -m tools.world.page --hosted index.html
+python -B -m tools.world.check_ui --hosted --page index.html --out runs/hosted-ui
+python -BS -c "from hashlib import sha256; from pathlib import Path; print(sha256(Path('index.html').read_bytes()).hexdigest())"
+~~~
+
+Compare both builds with the [download checksums](docs/downloads.md). Only the hosted `index.html` and the existing `.nojekyll` belong on `gh-pages`. Preserve the offline release and its checksums.
+
 ## 1.0.0 · Offline studies and backward compatibility
 
 Check the [release contract](docs/compatibility.md) with `python -BS -m unittest -v tests.test_first_steps tests.test_clean_distribution tests.test_return_check tests.test_history`. Run `python -BS -m tools.check_history ../downloads` with a local copy of the seven earlier stable download directories. It verifies all three artifacts per release against retained manifest digests and compares embedded predictions, recalculated verdicts and summaries using the original input suites. Keep this optional cross-release test separate from ordinary source-only tests.

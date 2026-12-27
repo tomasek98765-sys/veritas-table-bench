@@ -13,7 +13,7 @@ from veritas.protocol import digest, encoded, read_file
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
-from .page import interface, page
+from .page import SUPPORT, interface, page
 from veritas.world.results import practice, report, restore, rules, save
 
 LOCALE = interface()
@@ -92,13 +92,17 @@ def visit(tab, code, name):
     require(not tab.locator("#notice").is_visible(), code + " unexpected message")
 
 
-def tour(tab, out, *, mobile):
+def tour(tab, out, *, mobile, hosted=False):
     select = "tap" if mobile else "click"
     for j, code in enumerate(LANGUAGES):
         print(("touch" if mobile else "desktop"), code, flush=True)
         local = LOCALE[code]
         switch(tab, code)
         visit(tab, code, "practice")
+        require(tab.locator("a.support").count() == int(hosted), code + " support link count")
+        if hosted:
+            link = tab.get_by_role("link", name=SUPPORT[code], exact=True)
+            require(link.is_visible() and link.bounding_box()["height"] >= 44, code + " support link")
         require(tab.locator("#language option[lang]").count() == len(LANGUAGES), "language menu")
         require(tab.locator('#language option[value="auto"]').text_content() == local["automatic"], "auto")
         if tab.locator("#again").count():
@@ -349,7 +353,29 @@ def preferences(browser, data: bytes):
     return selected
 
 
-def check(browser, data: bytes, out: Path):
+def check_support(tab):
+    """Intercept the explicit click in memory. No real GitHub request or account action."""
+    target = "https://github.com/tomasek98765-sys/veritas-table-bench"
+    requests = []
+
+    def intercept(route):
+        req = route.request
+        requests.append((req.method, req.url, req.headers.get("referer"), req.post_data))
+        route.fulfill(content_type="text/html", body="<title>Repository</title>")
+
+    tab.context.route(target, intercept)
+    visit(tab, "cs", "build")
+    tab.locator("#csv").fill("local draft")
+    with tab.expect_popup() as popup:
+        tab.get_by_role("link", name=SUPPORT["cs"], exact=True).press("Enter")
+    other = popup.value
+    require(other.title() == "Repository" and other.evaluate("window.opener === null"), "isolated tab")
+    require(requests == [("GET", target, None, None)], "plain repository link without referrer")
+    require(tab.locator("#csv").input_value() == "local draft", "preserved local CSV")
+    other.close()
+
+
+def check(browser, data: bytes, out: Path, *, hosted=False):
     results = {}
     for secure in (True, False):
         name = "webcrypto" if secure else "local"
@@ -360,7 +386,10 @@ def check(browser, data: bytes, out: Path):
     require(results["local"] == results["webcrypto"], "checksum providers disagree")
     for mobile in (False, True):
         with isolated(browser, data, mobile=mobile) as tab:
-            tour(tab, out, mobile=mobile)
+            tour(tab, out, mobile=mobile, hosted=hosted)
+    if hosted:
+        with isolated(browser, data) as tab:
+            check_support(tab)
     print("static exercises", flush=True)
     with isolated(browser, data, scripts=False, mobile=True) as tab:
         require(tab.locator(".paper").count() == len(LANGUAGES), "static interface count")
@@ -369,6 +398,8 @@ def check(browser, data: bytes, out: Path):
             if code != "en":
                 item.locator("summary").first.tap()
             require(item.locator("h2").is_visible(), code + " fallback")
+            if hosted:
+                require(item.get_by_role("link", name=SUPPORT[code], exact=True).is_visible(), code + " link")
             item.locator("details summary").first.tap()
             require(item.locator("details p").first.is_visible(), "fallback answer")
             require(item.locator("details p").nth(1).text_content() == CATALOG[code]["explain"][0],
@@ -387,14 +418,15 @@ def main():
     args = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     args.add_argument("--out", type=Path, required=True, help="new directory for receipt and screenshots")
     args.add_argument("--page", type=Path, help="optional file, must match a fresh local build")
+    args.add_argument("--hosted", action="store_true", help="check the GitHub Pages build in isolation")
     cli = args.parse_args()
-    data = page()
+    data = page(hosted=cli.hosted)
     if cli.page is not None:
         require(read_file(cli.page) == data, "rebuild mismatch")
     with _new_output(cli.out) as out, sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"))
         try:
-            proof = check(browser, data, out)
+            proof = check(browser, data, out, hosted=cli.hosted)
             (out / "checks.json").write_bytes(encoded(proof) + b"\n")
             print(json.dumps(proof, indent=2))
         finally:

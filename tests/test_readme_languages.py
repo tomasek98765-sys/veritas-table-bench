@@ -10,7 +10,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
-from tools.world.page import interface
+from tools.world.page import interface, page
 from veritas import __version__
 from veritas.protocol import encoded
 from veritas.world.catalog import CATALOG
@@ -112,14 +112,17 @@ class Readmes(unittest.TestCase):
             self.assertIn(f"]({expected})", intro, code)
             self.assertIn("১৪" if code == "bn" else "14", intro, code)
 
-    def test_source_link_matches_the_live_app_and_download_guide_uses_the_same_site(self):
+    def test_download_guide_distinguishes_the_online_and_offline_builds(self):
         downloads = read(ROOT / "docs/downloads.md")
         digest = sha256((ROOT / "Veritas-Languages.html").read_bytes()).hexdigest()
+        hosted = sha256(page(hosted=True)).hexdigest()
+        self.assertNotEqual(digest, hosted)
         sections = downloads.split("## Jak ověřit stažený soubor")
         for code, section_text in zip(("en", "cs"), sections, strict=True):
             self.assertIn(f"]({DEMO}#{code})", section_text)
             self.assertIn(f"](https://github.com/{REPO}/blob/gh-pages/index.html)", section_text)
             self.assertIn(digest, section_text)
+            self.assertIn(hosted, section_text)
         for code, path in GUIDES.items():
             text = read(path)
             visible = DETAILS.sub("", text)

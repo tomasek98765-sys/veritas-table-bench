@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import argparse
 from base64 import b64encode
 from hashlib import sha256
 from html import escape
+from pathlib import Path
 import re
 
 from tools import first_steps
@@ -17,6 +19,23 @@ from .portable import HERE, PAGE, ROOT, core, script_data
 
 GROUPS = {"nav": 9, "lesson": 22, "setup": 22, "request": 22,
           "analysis": 22, "diagnostics": 15, "errors": 18}
+
+SUPPORT = {
+    "cs": "Podpořit na GitHubu", "de": "Auf GitHub unterstützen", "en": "Star on GitHub",
+    "es": "Dar una estrella en GitHub", "fr": "Soutenir sur GitHub", "pt": "Apoiar no GitHub",
+    "ru": "Поддержать на GitHub", "zh": "在 GitHub 上加星", "ja": "GitHub でスターを付ける",
+    "hi": "GitHub पर स्टार दें", "bn": "GitHub-এ স্টার দিন", "id": "Beri bintang di GitHub",
+    "ar": "أضف نجمة على GitHub", "ur": "GitHub پر ستارہ دیں",
+}
+
+
+def _support_link(code: str) -> str:
+    label = escape(SUPPORT[code])
+    return ('<a class="support" href="https://github.com/tomasek98765-sys/veritas-table-bench" '
+            f'target="_blank" rel="noopener noreferrer" title="{label}">'
+            '<span aria-hidden="true" class="star">★</span>'
+            f'<span class="support-label">{label}</span>'
+            '<bdi class="support-short" aria-hidden="true">GitHub</bdi></a>')
 
 
 def interface() -> dict:
@@ -80,7 +99,7 @@ def _response(t: dict, row: dict) -> str:
             f'<bdi dir="ltr">{escape(evidence)}</bdi>')
 
 
-def _static(code: str, t: dict, lesson: dict) -> str:
+def _static(code: str, t: dict, lesson: dict, *, hosted: bool = False) -> str:
     lang = CATALOG[code]
     header = ["ID", t["label"], t["value"], t["unit"]]
     out = [f'<details class="paper" id="lang-{code}" lang="{lang["tag"]}" dir="{lang["dir"]}"'
@@ -99,7 +118,8 @@ def _static(code: str, t: dict, lesson: dict) -> str:
         correct, = [r["reply"] for r in case["choices"] if r["passed"]]
         out.append("</ol><details><summary>" + escape(t["solution"]) + "</summary><p>"
                    + _response(t, correct) + "</p><p>" + _isolate(lang["explain"][i]) + "</p></details>")
-    out.append("<p>" + escape(t["noscript"]) + "</p><p>" + escape(t["note"]) + "</p></details>")
+    link = _support_link(code) if hosted else ""
+    out.append("<p>" + escape(t["noscript"]) + "</p><p>" + escape(t["note"]) + "</p>" + link + "</details>")
     return "\n".join(out)
 
 
@@ -108,13 +128,25 @@ def _policy(kind: str, body: str) -> str:
     return f"{kind}-src 'sha256-{key}'"
 
 
-def page() -> bytes:
+def page(*, hosted: bool = False) -> bytes:
     ui, lesson = interface(), tutorial()
-    static = "\n".join(_static(c, ui[c], lesson) for c in ("en", *(v for v in LANGUAGES if v != "en")))
+    order = ("en", *(v for v in LANGUAGES if v != "en"))
+    static = "\n".join(_static(c, ui[c], lesson, hosted=hosted) for c in order)
     css = read_file(HERE / "world.css").decode()
+    app = read_file(HERE / "app.js").decode()
+    # Keep the released offline file byte-for-byte identical. The hosted app reuses
+    # the localized, script-free links before removing the fallback from the DOM.
+    slot = "/*@support*/"
+    if app.count(slot) != 1:
+        raise ValueError("expected one support link slot")
+    if hosted:
+        css += read_file(HERE / "hosted.css").decode()
+        app = ('const supportLinks = Object.fromEntries(WorldData.codes.map(code => '
+               '[code, document.querySelector("#lang-" + code + " .support")]));\n' + app)
+    app = app.replace(slot, "supportLinks[S.ui]," if hosted else "")
     js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + script_data(ui) + ";",
                     "const Tutorial=" + script_data(lesson) + ";", read_file(HERE / "locale.js").decode(),
-                    read_file(HERE / "app.js").decode(), "})();"])
+                    app, "})();"])
     if "</script" in js.lower() or "</style" in css.lower() or "\r" in css + js:
         raise ValueError("unsafe script or stylesheet")
     policy = "; ".join(("default-src 'none'", "base-uri 'none'", "form-action 'none'",
@@ -139,4 +171,12 @@ def page() -> bytes:
 
 
 if __name__ == "__main__":
-    (ROOT / PAGE).write_bytes(page())
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--hosted", type=Path, metavar="FILE", help="write the GitHub Pages demo to a new file")
+    destination = parser.parse_args().hosted
+    if destination is None:
+        (ROOT / PAGE).write_bytes(page())
+    else:
+        data = page(hosted=True)
+        with destination.open("xb") as stream:
+            stream.write(data)

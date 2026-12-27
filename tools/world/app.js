@@ -220,7 +220,7 @@ function header() {
   chosen.setAttribute("aria-label",t.language);
   mark(chosen,S.ui);
   const globe=el("div","locale",icon("globe"),chosen);
-  const band=el("div","bar wrap",logo,el("div","right",el("span","online",t.local),globe));
+  const band=el("div","bar wrap",logo,el("div","right",el("span","online",t.local),/*@support*/globe));
   const nav=el("nav","wrap steps");
   ["practice","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");

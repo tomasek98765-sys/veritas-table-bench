@@ -8,7 +8,7 @@ import unittest
 
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG
-from tools.world.page import interface, page
+from tools.world.page import SUPPORT, interface, page
 from tools.world.portable import HERE, PAGE, ROOT, script_data
 from tools.world.review_page import review
 
@@ -21,6 +21,7 @@ class Visitor(HTMLParser):
         self.inline = []
         self.events = []
         self.network = []
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -28,6 +29,8 @@ class Visitor(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "details":
             self.details.append(attrs)
+        if tag == "a":
+            self.links.append(attrs)
         if tag in ("script", "style"):
             self.inline.append(tag)
         self.events.extend(k for k in attrs if k.startswith("on"))
@@ -66,6 +69,31 @@ class WorldPageTests(unittest.TestCase):
         hostile = "</script><svg onload='x'>\u2028\u2029"
         self.assertNotIn("<", script_data(hostile))
         self.assertNotIn("\u2028", script_data(hostile))
+
+    def test_hosted_links_are_localized_optional_and_isolated_from_the_offline_release(self):
+        self.assertEqual(set(SUPPORT), set(LANGUAGES))
+        self.assertNotIn("supportLinks", self.script)
+        self.assertNotIn("class=\"support\"", self.html)
+        html = page(hosted=True).decode()
+        self.assertEqual(html.encode(), page(hosted=True))
+        dom = Visitor()
+        dom.feed(html)
+        self.assertEqual(dom.events, [])
+        self.assertEqual(dom.network, ["href"] * len(LANGUAGES))
+        self.assertEqual(len(dom.links), len(LANGUAGES))
+        repository = "https://github.com/tomasek98765-sys/veritas-table-bench"
+        for code in LANGUAGES:
+            label = SUPPORT[code]
+            self.assertIn("GitHub", label)
+            self.assertIn({"class": "support", "href": repository, "rel": "noopener noreferrer",
+                           "target": "_blank", "title": label}, dom.links)
+        self.assertEqual(dom.inline, ["style", "script"])
+        self.assertIn("connect-src 'none'", html)
+        self.assertIn('<meta name="referrer" content="no-referrer">', html)
+        for tag in dom.inline:
+            content, = re.findall(f"<{tag}>(.*?)</{tag}>", html, re.S)
+            fingerprint = b64encode(sha256(content.encode()).digest()).decode()
+            self.assertIn(f"{tag}-src 'sha256-{fingerprint}'", html)
 
     def test_static_review_every_language(self):
         self.assertEqual(len(set(self.dom.ids)), len(self.dom.ids))

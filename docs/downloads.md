@@ -6,7 +6,10 @@ To start in your browser, [open the live demo](https://tomasek98765-sys.github.i
 
 To try three questions or your own CSV in 14 languages, [download the small ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip). Check it against **SHA256SUMS**, extract it and open **Veritas-Languages.html**. The language menu is at the top. The same file is in **languages/** in the full ZIP.
 
-To check the live demo, compare the [file served by GitHub Pages](https://github.com/tomasek98765-sys/veritas-table-bench/blob/gh-pages/index.html) with **Veritas-Languages.html** from the ZIP. The SHA-256 of the HTML file in 1.1.0 is `031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc`.
+The [live demo](https://github.com/tomasek98765-sys/veritas-table-bench/blob/gh-pages/index.html) adds an optional link to the GitHub repository. It opens in a new tab and leaves your data in the demo. You can [rebuild both files](../DEVELOPMENT.md#github-pages) and check their SHA-256 values.
+
+- GitHub Pages **index.html** — `4e95358afe9c2fc60f8c7258674d0d030aec8b84b39a5fc742ca461d425123e0`
+- Offline **Veritas-Languages.html** from the 1.1.0 ZIP — `031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc`
 
 For all twelve tasks, the interactive examples and the audit tools, [download Veritas-1.1.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.1.0) contains all four files and the checksum list.
 
@@ -56,7 +59,10 @@ Přímo v prohlížeči si můžeš [vyzkoušet české demo](https://tomasek987
 
 Pro tři otázky nebo vlastní CSV ve 14 jazycích si [stáhni malý ZIP](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip). Ověř ho podle **SHA256SUMS**, rozbal a otevři **Veritas-Languages.html**. Jazyk změníš v horní nabídce. Stejný soubor najdeš ve složce **languages/** v celém ZIPu.
 
-Pokud si chceš ověřit online demo, porovnej [soubor na GitHub Pages](https://github.com/tomasek98765-sys/veritas-table-bench/blob/gh-pages/index.html) se souborem **Veritas-Languages.html** ze ZIPu. Kontrolní součet SHA-256 tohoto HTML souboru ve verzi 1.1.0 je `031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc`.
+[Online demo](https://github.com/tomasek98765-sys/veritas-table-bench/blob/gh-pages/index.html) má navíc volitelný odkaz na repozitář na GitHubu. Otevře se v nové kartě a tvoje data zůstanou v demu. Oba soubory si můžeš [znovu sestavit](../DEVELOPMENT.md#github-pages) a porovnat jejich kontrolní součty SHA-256.
+
+- GitHub Pages **index.html** — `4e95358afe9c2fc60f8c7258674d0d030aec8b84b39a5fc742ca461d425123e0`
+- Offline **Veritas-Languages.html** ze ZIPu verze 1.1.0 — `031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc`
 
 Po kontrole celého ZIPu [ověř čistou kopii](compatibility.cs.md) příkazem `python -IBS verify.py --strict --json` z rozbalené složky. Otisk souboru **SHA256SUMS** uvnitř ZIPu se liší od otisku vnějšího seznamu čtyř souborů ke stažení.
 

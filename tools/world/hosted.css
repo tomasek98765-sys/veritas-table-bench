@@ -1,0 +1,39 @@
+.support {
+  display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  min-block-size:2.8rem;padding:.38rem .78rem;
+  border:1px solid var(--line);border-radius:.6rem;
+  color:var(--ink);font-size:.9rem;font-weight:625;text-decoration:none;
+}
+.star {font:1.23rem/1 system-ui,sans-serif;color:#b57700}
+.support-short {display:none}
+.support:hover,.support:focus-visible {border-color:var(--edge);background:var(--bg)}
+.paper .support {margin-block-start:.8rem}
+.locale select {inline-size:13rem}
+@media (max-width:60rem) {
+  .online {display:none}
+  .right {gap:.6rem}
+}
+@media (max-width:52rem) {
+  .subbrand {display:none}
+}
+@media (max-width:40rem) {
+  .locale select {inline-size:10rem}
+  .locale:lang(id) .icon {display:none}
+  .locale:lang(id) select {font-size:.84rem;padding-inline:.35rem}
+}
+@media (max-width:36rem) {
+  .right {gap:.38rem}
+  .mast .support {font-size:.87rem;gap:.3rem;padding-inline:.5rem}
+  .mast .support-short {display:inline}
+  .mast .support-label {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:24rem) {
+  .locale .icon {display:none}
+  .locale select {inline-size:clamp(6.5rem,100vw - 13.5rem,10rem);padding-inline-start:.5rem}
+  .mast .support {padding-inline:.34rem}
+  :lang(id) .brandmark {display:none}
+  .locale:lang(id) select {inline-size:clamp(9rem,100vw - 11.1rem,10rem);font-size:.8rem;padding-inline:.18rem}
+}
+@media print {
+  .support {display:none}
+}
