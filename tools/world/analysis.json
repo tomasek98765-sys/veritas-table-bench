@@ -71,7 +71,8 @@
     "relayOpen": "Prohlédnout pět modelů na stejném testu",
     "relayNote": "Pět místních modelů Q8_0, jedna první odpověď na zadání a předepsaný formát JSON. Těchto 48 zadání pokrývá 12 smyšlených případů v jednom jazyce.",
     "relaySwitch": "Změnit jazyk otázek",
-    "privateNote": "Názvy modelů, tabulky a odpovědi chraň jako soukromé údaje. Před sdílením export zkontroluj."
+    "privateNote": "Názvy modelů, tabulky a odpovědi chraň jako soukromé údaje. Před sdílením export zkontroluj.",
+    "summaryOnly": "Pouze souhrn bez jednotlivých otázek a soukromých údajů"
   },
   "de": {
     "readerCount": "Anzahl der KI-Modelle",
@@ -145,7 +146,8 @@
     "relayOpen": "Fünf Modelle im selben Test ansehen",
     "relayNote": "Fünf lokale Q8_0-Modelle, jeweils die erste Antwort und ein festes JSON-Format. Die 48 Aufgaben decken 12 künstliche Fälle in einer Sprache ab.",
     "relaySwitch": "Sprache der Fragen wechseln",
-    "privateNote": "Schütze Modellnamen, Tabellen und Antworten. Prüfe den Export vor der Weitergabe."
+    "privateNote": "Schütze Modellnamen, Tabellen und Antworten. Prüfe den Export vor der Weitergabe.",
+    "summaryOnly": "Nur Zusammenfassung ohne Einzelfragen und private Angaben"
   },
   "en": {
     "readerCount": "Number of AI models",
@@ -219,7 +221,8 @@
     "relayOpen": "See five models on the same test",
     "relayNote": "Five local Q8_0 models, one first reply per prompt and a constrained JSON format. These 48 prompts cover 12 synthetic cases in one language.",
     "relaySwitch": "Switch question language",
-    "privateNote": "Keep model names, tables and replies private. Check the export before sharing."
+    "privateNote": "Keep model names, tables and replies private. Check the export before sharing.",
+    "summaryOnly": "Summary only, without individual questions or private details"
   },
   "es": {
     "readerCount": "Número de modelos de IA",
@@ -293,7 +296,8 @@
     "relayOpen": "Ver cinco modelos en la misma prueba",
     "relayNote": "Cinco modelos locales Q8_0, una primera respuesta por instrucción y un formato JSON restringido. Las 48 instrucciones cubren 12 casos sintéticos en un solo idioma.",
     "relaySwitch": "Cambiar el idioma de las preguntas",
-    "privateNote": "Mantén en privado los nombres de los modelos, las tablas y las respuestas. Revisa la exportación antes de compartirla."
+    "privateNote": "Mantén en privado los nombres de los modelos, las tablas y las respuestas. Revisa la exportación antes de compartirla.",
+    "summaryOnly": "Solo el resumen, sin preguntas individuales ni datos privados"
   },
   "fr": {
     "readerCount": "Nombre de modèles d’IA",
@@ -367,7 +371,8 @@
     "relayOpen": "Voir cinq modèles sur le même test",
     "relayNote": "Cinq modèles locaux Q8_0, une première réponse par consigne et un format JSON imposé. Ces 48 consignes couvrent 12 cas synthétiques dans une seule langue.",
     "relaySwitch": "Changer la langue des questions",
-    "privateNote": "Garde les noms des modèles, les tableaux et les réponses privés. Vérifie l’export avant de le partager."
+    "privateNote": "Garde les noms des modèles, les tableaux et les réponses privés. Vérifie l’export avant de le partager.",
+    "summaryOnly": "Résumé seul, sans les questions individuelles ni les données privées"
   },
   "pt": {
     "readerCount": "Número de modelos de IA",
@@ -441,7 +446,8 @@
     "relayOpen": "Ver cinco modelos no mesmo teste",
     "relayNote": "Cinco modelos locais Q8_0, uma primeira resposta por instrução e formato JSON restrito. Estas 48 instruções abrangem 12 casos sintéticos em um idioma.",
     "relaySwitch": "Mudar o idioma das perguntas",
-    "privateNote": "Mantenha os nomes dos modelos, as tabelas e as respostas em sigilo. Confira a exportação antes de compartilhar."
+    "privateNote": "Mantenha os nomes dos modelos, as tabelas e as respostas em sigilo. Confira a exportação antes de compartilhar.",
+    "summaryOnly": "Só o resumo, sem perguntas individuais ou dados privados"
   },
   "ru": {
     "readerCount": "Число моделей ИИ",
@@ -515,7 +521,8 @@
     "relayOpen": "Посмотреть пять моделей в одном тесте",
     "relayNote": "Пять локальных моделей Q8_0, первый ответ на каждое задание и заданный формат JSON. Эти 48 заданий охватывают 12 искусственных примеров на одном языке.",
     "relaySwitch": "Сменить язык вопросов",
-    "privateNote": "Не разглашайте названия моделей, таблицы и ответы. Проверьте экспортированный файл перед отправкой."
+    "privateNote": "Не разглашайте названия моделей, таблицы и ответы. Проверьте экспортированный файл перед отправкой.",
+    "summaryOnly": "Только сводка без отдельных вопросов и личных данных"
   },
   "zh": {
     "readerCount": "AI 模型数量",
@@ -589,7 +596,8 @@
     "relayOpen": "查看五个模型在同一测试中的表现",
     "relayNote": "五个本地 Q8_0 模型，每条提示仅记录首次回答，并限制为指定的 JSON 格式。48 条提示覆盖同一语言的 12 个合成案例。",
     "relaySwitch": "切换问题语言",
-    "privateNote": "请保护模型名称、表格和回答的隐私。分享前请检查导出的内容。"
+    "privateNote": "请保护模型名称、表格和回答的隐私。分享前请检查导出的内容。",
+    "summaryOnly": "仅汇总，不含单题详情和私密信息"
   },
   "ja": {
     "readerCount": "AI モデル数",
@@ -663,7 +671,8 @@
     "relayOpen": "同じテストで五つのモデルを見る",
     "relayNote": "五つのローカル Q8_0 モデルに JSON 形式を指定し、各プロンプトの最初の回答だけを記録しました。一言語につき 12 件の合成事例を 48 個のプロンプトで調べます。",
     "relaySwitch": "設問の言語を切り替える",
-    "privateNote": "モデル名、表、回答は非公開で管理してください。共有前に書き出した内容を確認してください。"
+    "privateNote": "モデル名、表、回答は非公開で管理してください。共有前に書き出した内容を確認してください。",
+    "summaryOnly": "概要のみ（各設問の詳細と非公開情報を除く）"
   },
   "hi": {
     "readerCount": "AI मॉडलों की संख्या",
@@ -737,7 +746,8 @@
     "relayOpen": "एक ही टेस्ट पर पाँच मॉडल देखें",
     "relayNote": "पाँच स्थानीय Q8_0 मॉडल, हर निर्देश पर पहला जवाब और तय JSON प्रारूप। ये 48 निर्देश एक भाषा में 12 कृत्रिम मामलों को जाँचते हैं।",
     "relaySwitch": "सवालों की भाषा बदलें",
-    "privateNote": "मॉडल के नाम, तालिकाएँ और जवाब निजी रखें। साझा करने से पहले निर्यात की गई फ़ाइल जाँचें।"
+    "privateNote": "मॉडल के नाम, तालिकाएँ और जवाब निजी रखें। साझा करने से पहले निर्यात की गई फ़ाइल जाँचें।",
+    "summaryOnly": "केवल सारांश, अलग-अलग सवाल और निजी जानकारी शामिल नहीं हैं"
   },
   "bn": {
     "readerCount": "AI মডেলের সংখ্যা",
@@ -811,7 +821,8 @@
     "relayOpen": "একই পরীক্ষায় পাঁচটি মডেল দেখুন",
     "relayNote": "পাঁচটি স্থানীয় Q8_0 মডেল, প্রতি নির্দেশের প্রথম উত্তর এবং নির্ধারিত JSON বিন্যাস। এই 48টি নির্দেশে একটি ভাষায় 12টি কৃত্রিম উদাহরণ আছে।",
     "relaySwitch": "প্রশ্নের ভাষা বদলান",
-    "privateNote": "মডেলের নাম, সারণি এবং উত্তর ব্যক্তিগত রাখুন। শেয়ার করার আগে রপ্তানি করা ফাইল যাচাই করুন।"
+    "privateNote": "মডেলের নাম, সারণি এবং উত্তর ব্যক্তিগত রাখুন। শেয়ার করার আগে রপ্তানি করা ফাইল যাচাই করুন।",
+    "summaryOnly": "শুধু সারাংশ, আলাদা প্রশ্ন ও ব্যক্তিগত তথ্য ছাড়া"
   },
   "id": {
     "readerCount": "Jumlah model AI",
@@ -885,7 +896,8 @@
     "relayOpen": "Lihat lima model pada tes yang sama",
     "relayNote": "Lima model Q8_0 lokal, satu jawaban pertama per perintah, dan format JSON terbatas. Sebanyak 48 perintah mencakup 12 kasus sintetis dalam satu bahasa.",
     "relaySwitch": "Ganti bahasa pertanyaan",
-    "privateNote": "Jaga kerahasiaan nama model, tabel, dan jawaban. Periksa hasil ekspor sebelum membagikannya."
+    "privateNote": "Jaga kerahasiaan nama model, tabel, dan jawaban. Periksa hasil ekspor sebelum membagikannya.",
+    "summaryOnly": "Ringkasan saja, tanpa rincian soal atau data pribadi"
   },
   "ar": {
     "readerCount": "عدد نماذج الذكاء الاصطناعي",
@@ -959,7 +971,8 @@
     "relayOpen": "عرض خمسة نماذج في الاختبار نفسه",
     "relayNote": "خمسة نماذج محلية بتكميم Q8_0، وإجابة أولى لكل طلب، وتنسيق JSON مقيد. تغطي الطلبات البالغ عددها 48 ما مجموعه 12 حالة اصطناعية بلغة واحدة.",
     "relaySwitch": "تغيير لغة الأسئلة",
-    "privateNote": "حافظ على خصوصية أسماء النماذج والجداول والإجابات. تحقق من الملف المصدر قبل مشاركته."
+    "privateNote": "حافظ على خصوصية أسماء النماذج والجداول والإجابات. تحقق من الملف المصدر قبل مشاركته.",
+    "summaryOnly": "الملخص فقط، بدون تفاصيل الأسئلة أو البيانات الخاصة"
   },
   "ur": {
     "readerCount": "AI ماڈلز کی تعداد",
@@ -1033,6 +1046,7 @@
     "relayOpen": "ایک ہی ٹیسٹ میں پانچ ماڈل دیکھیں",
     "relayNote": "پانچ مقامی Q8_0 ماڈل، ہر ہدایت کا پہلا جواب اور مقررہ JSON فارمیٹ۔ یہ 48 ہدایات ایک زبان میں 12 مصنوعی مثالوں کا احاطہ کرتی ہیں۔",
     "relaySwitch": "سوالات کی زبان بدلیں",
-    "privateNote": "ماڈلز کے نام، جدول اور جوابات نجی رکھیں۔ برآمد شدہ فائل شیئر کرنے سے پہلے جانچیں۔"
+    "privateNote": "ماڈلز کے نام، جدول اور جوابات نجی رکھیں۔ برآمد شدہ فائل شیئر کرنے سے پہلے جانچیں۔",
+    "summaryOnly": "صرف خلاصہ، انفرادی سوالات اور نجی معلومات کے بغیر"
   }
 }

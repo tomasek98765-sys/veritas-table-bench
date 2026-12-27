@@ -71,7 +71,28 @@ def check_privacy(tab, browser):
             require(report.locator(".gr-page").is_visible(), "report print view")
             require(report.evaluate("Array.from(document.querySelectorAll('.gr-scroll')).every("
                                     "n=>n.clientWidth>=n.scrollWidth-1)"), "scores fit on paper")
-    tab.locator("#guide-full").uncheck()
+    tab.check("#guide-summary-only")
+    require(tab.is_disabled("#guide-full") and not tab.is_checked("#guide-full"), "short export is always redacted")
+    summary = download(tab, "guide-report")
+    verify_report(browser, summary, 0, full=False, personal=True)
+    with isolated(browser, summary, scripts=False) as report:
+        require(report.locator("article .gr-chart-row").count() >= 20, "summary retains all charts")
+        require(report.locator("article .gr-stable-card").count() == 5, "summary retains stability")
+        require(report.locator(".gr-why,.gr-question,.gr-expected,.gr-evidence,.gr-answer,pre").count() == 0,
+                "no fields from individual questions")
+    # Exercise the live print path separately from PDF printing of the downloaded HTML.
+    tab.emulate_media(media="print")
+    tab.evaluate("""() => {window.print=()=>{
+      const sheet=document.getElementById("guide-print");
+      window.summaryCheck=[sheet.querySelectorAll(".gr-item,pre").length,
+        sheet.querySelectorAll(".gr-stable-card").length, sheet.innerText.includes("PRIVATE_")];
+    }}""")
+    tab.eval_on_selector("#guide-print-open", "node=>node.click()")
+    require(tab.evaluate("window.summaryCheck") == [0, 5, False], "direct summary print")
+    tab.emulate_media(media="screen")
+    require(not tab.locator("#guide-print").count(), "summary print cleanup")
+    tab.uncheck("#guide-summary-only")
+    require(tab.is_enabled("#guide-full") and not tab.is_checked("#guide-full"), "require a fresh opt-in")
 
 
 def history(tab):
@@ -196,12 +217,46 @@ def enter(tab):
     layout(tab, "five reply editors")
 
 
+def resume_five(tab):
+    """Resume different reader offsets without repeating or shifting any earlier replies."""
+    project, runs = controls(SAMPLE)
+    lengths = [12, 8, 11, 9, 8]
+    paused = [dict(reader, replies=reader["replies"][:n]) for n, reader in zip(lengths, runs, strict=True)]
+    original = guided.save(project, "stress", paused)
+    upload(tab, "guide-file", "paused.json", original)
+    tab.locator("#guide-reply-1").wait_for()
+    require(download(tab, "guide-save") == original, "preserve all five offsets")
+    for pos in range(min(lengths), 12):
+        require(tab.input_value("#guide-prompt") == project.packet.records[pos]["prompt"], "pending prompt")
+        active = [i for i, size in enumerate(lengths) if size <= pos]
+        missing = [i for i in range(5) if not tab.locator(f"#guide-reply-{i}").count()]
+        require(missing == [i for i in range(5) if i not in active], "only outstanding readers are editable")
+        for i in active:
+            reply = runs[i]["replies"][pos]
+            if reply["output"] is None:
+                tab.select_option(f"#guide-outcome-{i}", reply["outcome"])
+            else:
+                tab.fill(f"#guide-reply-{i}", reply["output"])
+            if pos == 8 and i == active[0]:
+                tab.click("#guide-next")
+                require(tab.locator("#notice").is_visible(), "reject an incomplete set of replies")
+                require(tab.input_value(f"#guide-reply-{i}") == reply["output"], "retain draft on error")
+                switch(tab, "de")
+                require(tab.input_value(f"#guide-reply-{i}") == reply["output"], "retain draft on UI change")
+        tab.click("#guide-next")
+    tab.locator("#guide-bar-4").wait_for()
+    require(download(tab, "guide-save") == guided.save(project, "stress", runs), "all first replies intact")
+    require("case=" not in tab.url and "set=" not in tab.url, "no private case in the link")
+
+
 def verify(browser, data, *, hosted):
     for mobile in (False, True):
         with isolated(browser, data, mobile=mobile, shortcut="?guide=1#cs") as tab:
             exercise(tab, browser, mobile=mobile, thorough=not hosted)
     with isolated(browser, data, mobile=True, shortcut="?guide=1#cs") as tab:
         enter(tab)
+    with isolated(browser, data, mobile=True, shortcut="?guide=1#cs") as tab:
+        resume_five(tab)
     with isolated(browser, data, mobile=True, shortcut="?guide=1#en") as tab:
         tab.evaluate("""Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}})""")
         project, runs = controls()

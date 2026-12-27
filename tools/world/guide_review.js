@@ -17,9 +17,17 @@ const GuideReview=(()=>{
     const field=option.querySelector("input");
     field.autocomplete="off";
     field.setAttribute("aria-describedby",note.id);
-    const save=button(t.report,"guide-report",()=>GuideReport.save(view,field.checked),"solid","down");
-    const print=button(t.printReport,"guide-print-open",()=>GuideReport.print(view,field.checked),"outline");
-    return el("aside","panel inside stack guide-export",group(save,print),option,note);
+    const short=check("guide-summary-only",t.summaryOnly,false,yes=>{
+      field.checked=false;
+      field.disabled=yes;
+      note.classList.remove("guide-sensitive");
+      note.textContent=yes?t.reportNote:compact;
+    });
+    const summary=short.querySelector("input");
+    summary.autocomplete="off";
+    const save=button(t.report,"guide-report",()=>GuideReport.save(view,field.checked,summary.checked),"solid","down");
+    const print=button(t.printReport,"guide-print-open",()=>GuideReport.print(view,field.checked,summary.checked),"outline");
+    return el("aside","panel inside stack guide-export",group(save,print),short,option,note);
   }
   function inspect(view,row,i,rows) {
     const item=row.items[i], name=GuideReport.labels(view,i,true);

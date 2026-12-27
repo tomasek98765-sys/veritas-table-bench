@@ -30,7 +30,7 @@ ANALYSIS = frozenset("""
     denomText historyTitle historyNote historyEmpty historyLabel historySave historyOK
     historyGrouping historyDelete historyClear historyConfirm historyError historyBackup historyImport
     historyInvalid historyDate historyChange historySession joinHint relayOpen relayNote
-    relaySwitch privateNote
+    relaySwitch privateNote summaryOnly
 """.split())
 SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js",
            "relay_ui.js", "report_ui.js",

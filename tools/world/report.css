@@ -64,6 +64,8 @@
 .gr-scroll .gr-wide {min-width:40rem}
 .gr-wide thead th:first-child {width:27%}
 .gr-scroll .gr-wide :is(th,td) {padding-inline:.44rem}
+.gr-scroll .gr-wide tbody tr:first-child td {font-size:clamp(.97rem,1.5vw,1.18rem)}
+.gr-scroll .gr-wide td {border-inline-start:1px solid #d5e0dc}
 .gr-trio {grid-template-columns:repeat(3,minmax(0,1fr))}
 .gr-charts,.gr-stable-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));
   gap:.8rem;margin-block:1.1rem}
@@ -171,4 +173,13 @@
   .gr-public .gr-answer .gr-letter {font-size:8pt;min-width:1.05rem;min-height:1.05rem;border-radius:.2rem}
   .gr-public .gr-answer strong {font-weight:600;flex:1 1 4.2rem}
   .gr-page .gr-stable-card .gr-meta {font-size:8.7pt}
+  .gr-page .gr-wide tbody tr:first-child td {font-size:10pt}
+  .gr-page .gr-stable-card {line-height:1.35}
+  .gr-page .gr-stable-card>.gr-name {margin-bottom:.4rem}
+  .gr-page .gr-stable-score,.gr-page .gr-axis {font-size:9.4pt}
+  .gr-page .gr-stable-score>.stat {font-size:10.2pt}
+  .gr-page .gr-axis {margin-top:.4rem;padding-top:.45rem}
+  .gr-page .gr-method {break-inside:avoid}
+  .gr-page .gr-method h2 {margin-top:1rem}
+  .gr-page footer {break-before:avoid}
 }

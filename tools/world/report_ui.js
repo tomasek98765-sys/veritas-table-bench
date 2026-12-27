@@ -49,7 +49,8 @@ const GuideReport=(()=>{
   function status(item) {
     return item.passed?t.correct:item.errors.map(e=>t[e]||t.invalid).join(" · ");
   }
-  function build(view,full) {
+  function build(view,full,summary=false) {
+    if(summary) full=false;
     const {runs,cases}=view.result;
     const section=el("article","gr-page "+(full?"gr-private":"gr-public"));
     mark(section,S.ui);
@@ -61,7 +62,11 @@ const GuideReport=(()=>{
     else if (view.study) {
       section.append(el("p","",t.archiveNote),el("p","",RecordingData.labels[S.ui][
         view.study==="matched"?"sizeNote":"constrainedNote"]));
-    } else section.append(el("p","",t.reportNote),el("p","",full?t.shareWarning:t.shareSafe));
+    } else {
+      section.append(el("p","",t.reportNote));
+      if(!summary) section.append(el("p","",full?t.shareWarning:t.shareSafe));
+    }
+    if(summary) section.append(el("p","gr-meta",t.summaryOnly));
     const langNames=view.state.project.settings.languages.map(c=>catalog[c].name).join(" · ");
     section.append(el("p","gr-meta",t.questionLocale," · ",bdi(langNames)," · ",t.questionCount," ",bdi(count(cases.length))));
     const charts=el("div","gr-charts");
@@ -72,8 +77,8 @@ const GuideReport=(()=>{
     section.append(I.advice(view,full));
     if (full&&!view.study)
       section.append(el("p","gr-meta",bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr")));
-    section.append(el("h2","",t.details));
-    for (const row of cases) {
+    if(!summary) section.append(el("h2","",t.details));
+    for (const row of summary?[]:cases) {
       const {entry:c,index}=row;
       const name=view.study||view.relay?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
@@ -107,7 +112,7 @@ const GuideReport=(()=>{
       " · ",t.questionCount," ",bdi(count(cases.length))));
     return section;
   }
-  function save(view,full) {
+  function save(view,full,summary=false) {
     const doc=document.implementation.createHTMLDocument("Veritas · "+t.reviewResults);
     mark(doc.documentElement,S.ui);
     const meta=el("meta");meta.setAttribute("charset","utf-8");
@@ -116,15 +121,15 @@ const GuideReport=(()=>{
     const viewport=el("meta");
     viewport.name="viewport";viewport.content="width=device-width, initial-scale=1";
     doc.head.prepend(meta,policy,viewport);
-    doc.body.append(build(view,full));
+    doc.body.append(build(view,full,summary));
     // A detached document still inherits this page's CSP. Insert only the pinned,
     // build-time CSS after serialization. All user data remain escaped DOM text.
     const html=doc.documentElement.outerHTML.replace("</head>",()=>GuideReportStyle+"</head>");
-    download(full?"Veritas-private-report.html":"Veritas-report.html",
+    download(summary?"Veritas-summary.html":full?"Veritas-private-report.html":"Veritas-report.html",
       "<!doctype html>\n"+html+"\n","text/html");
   }
-  function print(view,full) {
-    const sheet=tag(build(view,full),"guide-print");
+  function print(view,full,summary=false) {
+    const sheet=tag(build(view,full,summary),"guide-print");
     document.body.append(sheet);
     app.hidden=true;
     try { window.print(); } finally { app.hidden=false;sheet.remove(); }
