@@ -78,7 +78,7 @@ Veritas ने दूसरे सवाल के दोनों जवाब 
 
 **[अपने AI को परखें](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#hi)** · एक या दो AI से तीन सवाल पूछकर शुरुआत करें। हर सवाल के लिए नई चैट खोलें और पहला जवाब बिना बदलाव के यहाँ पेस्ट करें। रिपोर्ट HTML या PDF में सहेजें।
 
-[दर्ज की गई तुलना देखें](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#hi) · [एआई का एक जवाब जाँचें](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#hi)
+[दर्ज की गई तुलना देखें](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#hi) · [एआई का एक जवाब जाँचें](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#hi) · [एक जैसे सवालों पर चार मॉडल · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [ऑफ़लाइन संस्करण में चैट (अंग्रेज़ी)](../../docs/walkthrough.md#test-through-chat) · [CSV से परीक्षण (अंग्रेज़ी)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [डेमो का सोर्स कोड](../../Veritas-Languages.html)
 

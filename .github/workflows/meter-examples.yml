@@ -1,0 +1,50 @@
+name: Check both public Meter-24 examples
+
+"on":
+  push:
+    branches: [studies/guided-meters-qwen-1.4.0]
+    paths:
+      - experiments/meters/demo/**
+      - .github/workflows/meter-examples.yml
+      - experiments/meters/reports/**
+      - experiments/meters/results/**
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: b6ea8dae3305d925419b0cb875c57396a3dc058c
+          path: first-reader-pair
+          sparse-checkout: experiments/meters
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recompute both studies and assemble a script-free comparison
+        run: |
+          for dir in first-reader-pair/experiments/meters experiments/meters; do
+            (cd "$dir" && sha256sum -c SHA256SUMS && python -IBS audit.py)
+          done
+          python -BS -m experiments.meters.demo.build first-reader-pair/experiments/meters experiments/meters "$RUNNER_TEMP/meters"
+          (cd "$RUNNER_TEMP/meters" && sha256sum *.html */*.html */*.json)
+      - name: Verify the two languages and re-import all four public sessions in Chromium
+        run: |
+          python -m pip install --no-cache-dir playwright==1.56.0
+          python -B -m experiments.meters.demo.browser "$RUNNER_TEMP/meters" "$RUNNER_TEMP/views"
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: meter-example-views
+          path: ${{ runner.temp }}/views/*.png
+          retention-days: 3
+          if-no-files-found: warn

@@ -1,0 +1,122 @@
+{
+  "cs": {
+    "codes": {
+      "ok": [
+        "✓",
+        "Přesná odpověď"
+      ],
+      "miss": [
+        "×",
+        "Chybná odpověď"
+      ],
+      "invalid": [
+        "!",
+        "Neplatný formát nebo ID"
+      ]
+    },
+    "metrics": [
+      "Správné rozhodnutí",
+      "Rozhodnutí i citace",
+      "Nepodložené číslo"
+    ],
+    "valid": "Platné záznamy",
+    "html": "Přehled",
+    "session": "Stáhnout test",
+    "method": "Záznamy a postup",
+    "titles": [
+      "První porovnání · SmolLM2",
+      "Navazující porovnání · Qwen3"
+    ],
+    "title": "8,25 kWh. Který elektroměr?",
+    "lead": "Dva elektroměry ukazují stejnou spotřebu. Podle samotného čísla nepoznáš, jestli AI našla ten správný. Podívej se, jak čtyři malé modely pracovaly se stejnou tabulkou.",
+    "cta": "Vyzkoušet vlastní AI",
+    "score": "Výsledky obou dvojic",
+    "see": "Porovnat odpovědi ↓",
+    "example": "Překlad otázky",
+    "question": "Kolik ukazuje VX-14, Vela North?",
+    "section": "Místo",
+    "answer": "8,25 kWh bez citace",
+    "why": "Číslo a jednotka sedí. Chybí ale odkaz na řádek VX-14. Stejná hodnota je i na řádku VX-41.",
+    "inspect": "Původní odpověď a změna zadání",
+    "prompt": "Anglické zadání",
+    "first": "První odpověď",
+    "change": "Co když ponecháme VX-14 a změníme jméno na Vela South? Kód a název teď označují různé řádky. AI má upozornit na rozpor a uvést obě ID. Model přesto zopakoval stejné číslo.",
+    "second": "Odpověď na otázku 20",
+    "notes": "Velké číslo udává počet přesných odpovědí ze 24. Každý řádek políček zachycuje dvanáct otázek v pořadí zadání v daném jazyce. Při výpočtu skóre se započítávají i neplatné odpovědi.",
+    "how": "Otevři si celý test",
+    "open": "Přehled ukazuje původní odpovědi a očekávaný výsledek. Můžeš si ho vytisknout do PDF. Pro vlastní rozbor stáhni test ve formátu JSON, otevři průvodce a vyber „Pokračovat v uloženém testu“. Rozhraní si přepneš do kteréhokoli ze 14 jazyků. U výsledků s úplnými odpověďmi uvidíš upozornění na citlivé údaje. V této ukázce jsou všechna data veřejná.",
+    "reading": "Správné rozhodnutí znamená, že model správně rozlišil dohledatelný údaj, rozpor nebo chybějící informaci. V 16 otázkách musí také doložit přesné řádky. Nepodložená čísla počítáme jen z platných odpovědí na 16 otázek s rozporem nebo chybějícím údajem.",
+    "limits": "Jde o 12 smyšlených situací ve dvou jazycích. Obě varianty SmolLM2 měly nula přesných odpovědí. Potom jsme pro stejná zadání vybrali dvě varianty Qwen3. Modely měly omezený formát výstupu, vždy jeden pokus a nový kontext. Podmínky běžného chatu se liší. Z výsledků nelze sestavit obecný žebříček.",
+    "csv": "Původní CSV",
+    "all": "Všechna zadání",
+    "footer": "V ukázce jsou jen veřejná data. Své vlastní testy a odpovědi chraň jako soukromé soubory.",
+    "traceTitle": "Co když se změní jen název?",
+    "traceText": "Qwen3 1.7B vrátil u dvou po sobě jdoucích anglických otázek stejnou hodnotu a stejný řádek. Druhý údaj sedí s citovaným řádkem, ale model přehlédl zadaný název.",
+    "traceGood": "Správně. Kód i název určují VX-14.",
+    "traceBad": "Přehlédnutý rozpor. Vela South patří k VX-41. Je potřeba doložit oba řádky a neuvádět číslo.",
+    "traceLabel": "Ukázat obě původní odpovědi",
+    "response": "Odpověď",
+    "traceSuffix": "Qwen3 0.6B u otázky 20 dokonce citoval oba řádky, ale přesto uvedl číslo.",
+    "traceLink": "Přečíst odpověď"
+  },
+  "en": {
+    "codes": {
+      "ok": [
+        "✓",
+        "Exact pass"
+      ],
+      "miss": [
+        "×",
+        "Incorrect reply"
+      ],
+      "invalid": [
+        "!",
+        "Invalid format or ID"
+      ]
+    },
+    "metrics": [
+      "Right decision",
+      "Decision and rows",
+      "Unsupported number"
+    ],
+    "valid": "Valid records",
+    "html": "Report",
+    "session": "Download test",
+    "method": "Records and method",
+    "titles": [
+      "First comparison · SmolLM2",
+      "Follow-up · Qwen3"
+    ],
+    "title": "8.25 kWh. Which meter?",
+    "lead": "Two meters show the same reading. The number alone can’t tell you if the AI found the right one. See what four small models did with the same table.",
+    "cta": "Test your own AI",
+    "score": "How each pair did",
+    "see": "Compare replies ↓",
+    "example": "Question",
+    "question": "What value is listed for ID VX-14 and label “Vela North”?",
+    "section": "Location",
+    "answer": "8.25 kWh, no citation",
+    "why": "The number and unit match. The reply leaves out the required row VX-14. Meter VX-41 shows the same reading.",
+    "inspect": "See the original reply and a change of wording",
+    "prompt": "Full prompt",
+    "first": "First reply",
+    "change": "Keep VX-14 and change the name to Vela South. The ID and name now select different rows. The model should flag the conflict and cite both IDs. It repeated the same number.",
+    "second": "Reply to question 20",
+    "notes": "The large number counts exact passes out of 24. Each strip shows a dozen questions in the order each reader received them for that language. Invalid replies count as failures.",
+    "how": "Open a complete test",
+    "open": "Open a report to see the original replies and expected answers, or print to PDF. To inspect the cases in the app, download a JSON test, open the guide and select “Resume or open a test”. Choose any of the 14 interface languages. The full report includes the standard privacy warning. All example data here are public.",
+    "reading": "The decision checks whether the model recognized a lookup, a conflict or missing information. Sixteen questions also require the exact rows. Unsupported numbers count valid numeric answers to the 16 conflicts or missing selectors.",
+    "limits": "These are 12 invented situations in two languages. After both SmolLM2 readers scored zero, we chose two Qwen3 readers for the same prompts. Each model got a fresh context and one attempt per prompt with constrained output syntax. Ordinary chat settings differ. The results cannot support a general ranking.",
+    "csv": "Original CSV",
+    "all": "All prompts",
+    "footer": "This example uses only public data. Keep your own saved tests and replies private.",
+    "traceTitle": "What happens when only the name changes?",
+    "traceText": "Qwen3 1.7B returned the same reading and the same row on two consecutive English questions. The second reply still matches a real row, but ignores the requested name.",
+    "traceGood": "Correct. The ID and name both select VX-14.",
+    "traceBad": "Conflict missed. Vela South belongs to VX-41. Both rows are required and no number should be given.",
+    "traceLabel": "View both first replies",
+    "response": "Reply",
+    "traceSuffix": "Qwen3 0.6B cited both rows on question 20 and still gave a number.",
+    "traceLink": "Read that reply"
+  }
+}

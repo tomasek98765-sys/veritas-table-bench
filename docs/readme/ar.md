@@ -80,7 +80,7 @@
 
 **[اختبر نموذج الذكاء الاصطناعي لديك](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ar)** · ابدأ بثلاثة أسئلة لنموذج واحد أو نموذجين. افتح محادثة جديدة لكل سؤال والصق الإجابة الأولى دون تعديل. احفظ التقرير بصيغة HTML أو PDF.
 
-[استعراض مقارنة مسجلة](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ar) · [تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar)
+[استعراض مقارنة مسجلة](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ar) · [تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar) · [أربعة نماذج تجيب عن الأسئلة نفسها · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [دليل المحادثة في النسخة المحلية (بالإنجليزية)](../../docs/walkthrough.md#test-through-chat) · [اختبار ملف CSV (بالإنجليزية)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [الشيفرة المصدرية للعرض التجريبي](../../Veritas-Languages.html)
 

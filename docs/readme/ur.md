@@ -80,7 +80,7 @@
 
 **[اپنے AI کو آزمائیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ur)** · ایک یا دو ماڈلز سے تین سوال پوچھ کر آغاز کریں۔ ہر سوال کے لیے نئی گفتگو کھولیں اور پہلا جواب بغیر تبدیلی کے چسپاں کریں۔ رپورٹ کو HTML یا PDF میں محفوظ کریں۔
 
-[ریکارڈ شدہ موازنہ دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ur) · [اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur)
+[ریکارڈ شدہ موازنہ دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ur) · [اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur) · [ایک جیسے سوالات پر چار ماڈل · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [آف لائن ورژن میں چیٹ کی رہنمائی (انگریزی)](../../docs/walkthrough.md#test-through-chat) · [فائل CSV سے ٹیسٹ (انگریزی)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [ڈیمو کا سورس کوڈ](../../Veritas-Languages.html)
 

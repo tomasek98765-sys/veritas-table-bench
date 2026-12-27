@@ -1,6 +1,6 @@
 # Meter-24 · Qwen3 follow-up on the guided importer
 
-[Česky](#česky) · [Plan and pins](plan.json) · [Meter readings](readings.csv) · [Veritas 1.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/f16383d0dbdcc9247819792fb5164dfac9689fbf) · [Test workflow](../../.github/workflows/meters.yml)
+[Results](RESULTS.md) · [Výsledky](RESULTS.md#česky) · [Česky](#česky) · [Plan and pins](plan.json) · [Meter readings](readings.csv) · [Veritas 1.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/f16383d0dbdcc9247819792fb5164dfac9689fbf) · [Test workflow](../../.github/workflows/meters.yml)
 
 **Follow-up registered before collecting Qwen3 replies.** Both readers in the [SmolLM2 comparison](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/RESULTS.md) had zero exact passes. To exercise the same importer with another family we chose the two Qwen3 models below after seeing those scores. This is the final planned pair for this release. All 24 requests, gold records, scoring rules, grammar and generation settings remain fixed. All four original results including zero scores must remain visible. Never pool the two separate runs or select a winning reader.
 

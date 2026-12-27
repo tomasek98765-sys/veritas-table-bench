@@ -78,7 +78,7 @@ Veritas 判定第二个问题的两个回答均有误。虽然引用行中的数
 
 **[测试你使用的 AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#zh)** · 先让一个或两个 AI 回答三道题。每道题都要新开对话，原样粘贴第一次回复。报告可保存为 HTML 或 PDF。
 
-[查看已记录的对比](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#zh) · [检查一条 AI 回答](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#zh)
+[查看已记录的对比](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#zh) · [检查一条 AI 回答](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#zh) · [四个模型，同一组问题 · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [离线版对话指南（英文）](../../docs/walkthrough.md#test-through-chat) · [用 CSV 测试（英文）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [演示版源代码](../../Veritas-Languages.html)
 

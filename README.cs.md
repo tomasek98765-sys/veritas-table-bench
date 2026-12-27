@@ -78,7 +78,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 **[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Pro jednu nebo dvě AI začni třemi otázkami. Pokaždé otevři nový chat a vrať první odpověď beze změn. Výsledky si můžeš uložit jako HTML nebo PDF.
 
-[Prohlédnout zaznamenané porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#cs) · [Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs)
+[Prohlédnout zaznamenané porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#cs) · [Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs) · [Čtyři modely na stejných otázkách · Meter-24](https://tomasek98765-sys.github.io/veritas-table-bench/meters/cs.html)
 
 [Test přes chat v offline verzi](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) · [Test z CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Zdrojový kód dema](Veritas-Languages.html)
 

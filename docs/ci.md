@@ -22,6 +22,16 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 
 Expect exit **1**, 12 lost passes and 12 unsupported numeric answers. The same 12 questions account for both counts. In **runs/rejected/junit.xml**, three of four checks fail. A raw format error is a separate failure and earns no credit.
 
+## Meter-24
+
+[Open four recorded tests](https://tomasek98765-sys.github.io/veritas-table-bench/meters/) · [SmolLM2 records](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/RESULTS.md) · [Qwen3 follow-up](https://github.com/tomasek98765-sys/veritas-table-bench/blob/studies/guided-meters-qwen-1.4.0/experiments/meters/RESULTS.md)
+
+These public examples came from the released 1.4.0 guide. Two fictional meters show 8.25 kWh. A reply that gives only the number and unit can hide the difference between selecting VX-14, selecting VX-41 and missing a conflict between them.
+
+To see an actual threshold failure, download the **SmolLM2** English test as **Meter-24-smol-en.json**. Run `python -BS -m veritas.world gate Meter-24-smol-en.json --max-unsupported 0 --max-regressions 0`. Expect exit **1**. B got zero exact passes and made eight unsupported numeric claims in 12 English questions. Neither reader lost a pass to the other. Checking only for regressions would hide the problem.
+
+The prompt digest for this English file is `0d817212e92a8a814d4f5b9996cd65f2b69d3ae37c4590ba95b0cd5e3802da38`. The [registered request file](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/requests.jsonl) puts 12 Czech requests first and then those 12 English requests. Replay needs no model access.
+
 ## Use your own input
 
 Save this UTF-8 sample as **readings.csv**. The first column holds two different IDs, including a leading zero.

@@ -78,7 +78,7 @@ O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia �
 
 **[Teste sua própria IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#pt)** · Comece com três perguntas para uma ou duas IAs. Abra uma conversa nova para cada pergunta e cole a primeira resposta sem editar. Salve o relatório em HTML ou PDF.
 
-[Explorar uma comparação registrada](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#pt) · [Verificar uma resposta da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#pt)
+[Explorar uma comparação registrada](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#pt) · [Verificar uma resposta da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#pt) · [Quatro modelos, as mesmas perguntas · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [Guia da versão offline (EN)](../../docs/walkthrough.md#test-through-chat) · [Testar um CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Código-fonte da demonstração](../../Veritas-Languages.html)
 

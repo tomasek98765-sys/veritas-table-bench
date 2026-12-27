@@ -78,7 +78,7 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 **[Проверьте свой ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ru)** · Начните с трёх вопросов для одной или двух моделей. Для каждого вопроса откройте новый чат и вставьте первый ответ без изменений. Сохраните отчёт в формате HTML или PDF.
 
-[Открыть записанное сравнение](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ru) · [Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru)
+[Открыть записанное сравнение](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ru) · [Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru) · [Четыре модели, одни и те же вопросы · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [Работа с чатом в офлайн-версии (EN)](../../docs/walkthrough.md#test-through-chat) · [Тест по CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Исходный код демоверсии](../../Veritas-Languages.html)
 

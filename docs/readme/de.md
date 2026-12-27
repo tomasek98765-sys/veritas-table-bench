@@ -78,7 +78,7 @@ Veritas bewertete beide Antworten auf die zweite Frage als falsch. Die Zahl stim
 
 **[Teste deine eigene KI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#de)** · Starte mit drei Fragen an eine oder zwei KIs. Öffne für jede Frage einen neuen Chat und füge die erste Antwort unverändert ein. Speichere das Ergebnis als HTML oder PDF.
 
-[Aufgezeichnete Antworten vergleichen](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#de) · [Eine KI-Antwort testen](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#de)
+[Aufgezeichnete Antworten vergleichen](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#de) · [Eine KI-Antwort testen](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#de) · [Vier Modelle, dieselben Fragen · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [Chat mit der Offline-Version (EN)](../../docs/walkthrough.md#test-through-chat) · [CSV testen (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Quellcode der Demo](../../Veritas-Languages.html)
 
