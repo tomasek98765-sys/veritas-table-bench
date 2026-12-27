@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from urllib.parse import parse_qs, urlsplit
 
+from veritas.protocol import digest
 from veritas.world import LANGUAGES
 from .check_ui import download, isolated, layout, require, switch
 
@@ -62,6 +63,13 @@ def verify(browser, data: bytes, *, hosted, registered: dict):
                 compact = download(tab, "guide-report").decode()
                 require("Relay-48" in compact and "<script" not in compact.lower(), "standalone report")
                 require(compact.count('class="gr-item"') == 48 and "<pre" not in compact, "48 public outcomes")
+                tab.check("#guide-summary-only")
+                summary = download(tab, "guide-report").decode()
+                require('class="gr-item"' not in summary, "public summary excludes question details")
+                for report in (compact, summary):
+                    marker = "Relay-48-cs.json · SHA-256 · " + registered["cs"]["digest"]
+                    require(report.count(marker) == 1 and registered["en"]["digest"] not in report,
+                            "public report matches the packet language, regardless of UI language")
             tab.click("#guide-return")
             require(parse_qs(urlsplit(tab.url).query) == {"guide": ["1"]}, "leave recorded view")
             tab.click("#guide-relay")
@@ -84,6 +92,6 @@ def reference(result):
     out = {}
     for code, raw in result["sessions"].items():
         project, mode, runs = guided.restore(raw)
-        out[code] = {"requests": [r["prompt"] for r in project.packet.records],
+        out[code] = {"digest": digest(raw), "requests": [r["prompt"] for r in project.packet.records],
                      "outputs": [[r["output"] for r in reader["replies"]] for reader in runs]}
     return out

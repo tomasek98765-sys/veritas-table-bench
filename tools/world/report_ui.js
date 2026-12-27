@@ -54,7 +54,7 @@ const GuideReport=(()=>{
     const {runs,cases}=view.result;
     const section=el("article","gr-page "+(full?"gr-private":"gr-public"));
     mark(section,S.ui);
-    const title=view.relay?t.relayOpen:view.study?t.archiveTitle:t.reviewResults;
+    const title=view.relay||view.study?t.archiveTitle:t.reviewResults;
     const brand=el("header","gr-head",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
       el("span","",view.relay?bdi("Relay-48","ltr"):view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
     section.append(brand,el("h1","",title));
@@ -108,8 +108,16 @@ const GuideReport=(()=>{
       group.append(pair);
       section.append(group);
     }
-    section.append(el("footer","gr-meta",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
-      " · ",t.questionCount," ",bdi(count(cases.length))));
+    const footer=el("footer","gr-meta",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
+      " · ",t.questionCount," ",bdi(count(cases.length)));
+    // A public replay can be matched against the independently exported session.
+    // Keep private tests free of any such identifier in both redacted formats.
+    if(view.relay) {
+      const file="Relay-48-"+view.relay+".json";
+      const pin=RelayData.languages[view.relay].tests;
+      footer.append(el("div","gr-pin",bdi(file+" · SHA-256 · "+pin,"ltr")));
+    }
+    section.append(footer);
     return section;
   }
   function save(view,full,summary=false) {

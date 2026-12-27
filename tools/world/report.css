@@ -181,5 +181,6 @@
   .gr-page .gr-axis {margin-top:.4rem;padding-top:.45rem}
   .gr-page .gr-method {break-inside:avoid}
   .gr-page .gr-method h2 {margin-top:1rem}
-  .gr-page footer {break-before:avoid}
+  .gr-page footer {break-before:avoid;break-inside:avoid}
+  .gr-page .gr-pin {font-size:8pt;line-height:1.55}
 }

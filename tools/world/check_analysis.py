@@ -62,6 +62,7 @@ def check_privacy(tab, browser):
         verify_report(browser, data, 12, full=full, personal=True)
         require(b"gr-method" in data and b' class="gr-fill"' in data, "report method and charts")
         require((b'<div class="gr-why">' in data) == full, "private row explanation")
+        require((b"SHA-256" in data) == full and b"Relay-48-" not in data, "private packet digest opt-in")
         with isolated(browser, data, scripts=False) as report:
             require(report.locator("article .gr-chart-row").count() >= 20, "five chart series")
             require(report.locator("article .gr-stable-card").count() == 5, "five stability cards")
@@ -75,6 +76,7 @@ def check_privacy(tab, browser):
     require(tab.is_disabled("#guide-full") and not tab.is_checked("#guide-full"), "short export is always redacted")
     summary = download(tab, "guide-report")
     verify_report(browser, summary, 0, full=False, personal=True)
+    require(b"SHA-256" not in summary and b"Relay-48-" not in summary, "no packet digest in private summary")
     with isolated(browser, summary, scripts=False) as report:
         require(report.locator("article .gr-chart-row").count() >= 20, "summary retains all charts")
         require(report.locator("article .gr-stable-card").count() == 5, "summary retains stability")
