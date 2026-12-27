@@ -49,7 +49,10 @@ GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড �
 
 ১ জানুয়ারি ২০২৪ তারিখে **Sokolov** ও **Cheb** দুই জেলাতেই গড় বয়স ছিল **৪৩.২ বছর**। আমরা দুটি ছোট মডেলকে Sokolov সম্পর্কে জিজ্ঞেস করেছিলাম। দুটিই প্রতিবার সঠিক সংখ্যা ও একক দিয়েছে।
 
-![Sokolov, Cheb বাদ দিন. Window + GRU → ৪৩.২ বছর · Cheb (CZ0411). সংখ্যা সঠিক, সারি ভুল · Sokolov (CZ0413).](../../docs/demo/replay/bn.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/bn.svg" />
+  <img src="../demo/replay/still/bn.svg" alt="Sokolov, Cheb বাদ দিন. Window + GRU → ৪৩.২ বছর · Cheb (CZ0411). সংখ্যা সঠিক, সারি ভুল · Sokolov (CZ0413)." />
+</picture>
 
 | সংক্ষিপ্ত প্রশ্ন | দুটিরই উল্লেখ করা সারি | মূল উত্তর |
 | --- | --- | --- |

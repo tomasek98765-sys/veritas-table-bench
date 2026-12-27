@@ -49,7 +49,10 @@ GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien
 
 Am 1. Januar 2024 lag das Durchschnittsalter in den Bezirken **Sokolov** und **Cheb** bei jeweils **43,2 Jahren**. Wir fragten zwei kleine Modelle nach Sokolov. Beide lieferten jedes Mal den richtigen Wert und die richtige Einheit.
 
-![Sokolov, Cheb auslassen. Window + GRU → 43,2 Jahre · Cheb (CZ0411). Richtige Zahl, falsche Zeile · Sokolov (CZ0413).](../../docs/demo/replay/de.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/de.svg" />
+  <img src="../demo/replay/still/de.svg" alt="Sokolov, Cheb auslassen. Window + GRU → 43,2 Jahre · Cheb (CZ0411). Richtige Zahl, falsche Zeile · Sokolov (CZ0413)." />
+</picture>
 
 | Aufgabe (gekürzt) | Beide zitierten | Erste Antworten |
 | --- | --- | --- |

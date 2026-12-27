@@ -49,7 +49,10 @@ GitHub पर **Source code (zip)** में सोर्स कोड मि�
 
 1 जनवरी 2024 को **Sokolov** और **Cheb** दोनों ज़िलों में औसत आयु **43.2 वर्ष** थी। हमने दो छोटे मॉडलों से Sokolov के बारे में पूछा। दोनों ने हर बार सही संख्या और इकाई दी।
 
-![Sokolov, Cheb को छोड़ दें. Window + GRU → 43.2 वर्ष · Cheb (CZ0411). संख्या सही है, पंक्ति गलत है · Sokolov (CZ0413).](../../docs/demo/replay/hi.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/hi.svg" />
+  <img src="../demo/replay/still/hi.svg" alt="Sokolov, Cheb को छोड़ दें. Window + GRU → 43.2 वर्ष · Cheb (CZ0411). संख्या सही है, पंक्ति गलत है · Sokolov (CZ0413)." />
+</picture>
 
 | संक्षिप्त सवाल | दोनों ने जिस पंक्ति का हवाला दिया | मूल जवाब |
 | --- | --- | --- |

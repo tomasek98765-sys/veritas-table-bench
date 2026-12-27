@@ -49,7 +49,10 @@ GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan che
 
 Pada 1 Januari 2024, usia rata-rata penduduk **Sokolov** dan **Cheb** sama, yaitu **43,2 tahun**. Kami menanyakan usia rata-rata di Sokolov kepada dua model kecil. Keduanya selalu memberikan angka dan satuan yang benar.
 
-![Sokolov, abaikan Cheb. Window + GRU → 43,2 tahun · Cheb (CZ0411). Angka benar, baris salah · Sokolov (CZ0413).](../../docs/demo/replay/id.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/id.svg" />
+  <img src="../demo/replay/still/id.svg" alt="Sokolov, abaikan Cheb. Window + GRU → 43,2 tahun · Cheb (CZ0411). Angka benar, baris salah · Sokolov (CZ0413)." />
+</picture>
 
 | Pertanyaan ringkas | Baris yang dikutip keduanya | Jawaban awal |
 | --- | --- | --- |

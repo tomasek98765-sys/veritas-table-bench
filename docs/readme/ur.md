@@ -51,7 +51,10 @@
 
 یکم جنوری 2024 کو **Sokolov** اور **Cheb** دونوں اضلاع میں اوسط عمر **43.2 سال** تھی۔ ہم نے دو چھوٹے ماڈلوں سے Sokolov کے بارے میں پوچھا۔ دونوں نے ہر بار عدد اور اکائی درست بتائے۔
 
-![ضلع Sokolov، ضلع Cheb کو چھوڑ دیں. Window + GRU → 43.2 سال · Cheb (CZ0411). عدد درست ہے، قطار غلط ہے · Sokolov (CZ0413).](../../docs/demo/replay/ur.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/ur.svg" />
+  <img src="../demo/replay/still/ur.svg" alt="ضلع Sokolov، ضلع Cheb کو چھوڑ دیں. Window + GRU → 43.2 سال · Cheb (CZ0411). عدد درست ہے، قطار غلط ہے · Sokolov (CZ0413)." />
+</picture>
 
 | مختصر سوال | دونوں کا حوالہ | اصل جوابات |
 | --- | --- | --- |

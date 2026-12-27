@@ -51,7 +51,10 @@
 
 في 1 يناير 2024 بلغ متوسط العمر **43.2 سنة** في كل من **Sokolov** و**Cheb**. سألنا نموذجين صغيرين عن Sokolov، فأعطى كلاهما الرقم والوحدة الصحيحين في كل مرة.
 
-![عن Sokolov مع استبعاد Cheb. Window + GRU → 43.2 سنة · Cheb (CZ0411). الرقم صحيح والصف خاطئ · Sokolov (CZ0413).](../../docs/demo/replay/ar.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/ar.svg" />
+  <img src="../demo/replay/still/ar.svg" alt="عن Sokolov مع استبعاد Cheb. Window + GRU → 43.2 سنة · Cheb (CZ0411). الرقم صحيح والصف خاطئ · Sokolov (CZ0413)." />
+</picture>
 
 | السؤال باختصار | الصف الذي استشهد به النموذجان | الإجابات الأصلية |
 | --- | --- | --- |

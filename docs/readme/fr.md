@@ -49,7 +49,10 @@ L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autr
 
 Au 1ᵉʳ janvier 2024, l’âge moyen était de **43,2 ans** dans les deux districts de **Sokolov** et de **Cheb**. Nous avons interrogé deux petits modèles sur Sokolov. Tous deux ont donné la bonne valeur et la bonne unité à chaque fois.
 
-![Sokolov, exclure Cheb. Window + GRU → 43,2 ans · Cheb (CZ0411). Bon nombre, mauvaise ligne · Sokolov (CZ0413).](../../docs/demo/replay/fr.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/fr.svg" />
+  <img src="../demo/replay/still/fr.svg" alt="Sokolov, exclure Cheb. Window + GRU → 43,2 ans · Cheb (CZ0411). Bon nombre, mauvaise ligne · Sokolov (CZ0413)." />
+</picture>
 
 | Consigne abrégée | Ligne citée par les deux | Réponses originales |
 | --- | --- | --- |

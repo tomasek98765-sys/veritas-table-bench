@@ -49,7 +49,10 @@ GitHub’s **Source code (zip)** contains the source files. [Other files and che
 
 On 1 January 2024, the average age was **43.2 years** in both **Sokolov** and **Cheb**. We asked two small models about Sokolov. Both gave the correct number and unit each time.
 
-![Sokolov, ignore Cheb. Window + GRU → 43.2 years · Cheb (CZ0411). Right number, wrong row · Sokolov (CZ0413).](docs/demo/replay/en.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/demo/replay/en.svg" />
+  <img src="docs/demo/replay/still/en.svg" alt="Sokolov, ignore Cheb. Window + GRU → 43.2 years · Cheb (CZ0411). Right number, wrong row · Sokolov (CZ0413)." />
+</picture>
 
 | Request (shortened) | Row cited by both | First replies |
 | --- | --- | --- |

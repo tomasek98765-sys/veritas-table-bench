@@ -49,7 +49,10 @@ GitHub の **Source code (zip)** にはソースコードが入っています�
 
 2024 年 1 月 1 日時点の平均年齢は、**Sokolov** 地区と **Cheb** 地区のどちらも **43.2 歳**でした。2 つの小型モデルに Sokolov について尋ねると、どちらも毎回正しい数値と単位を返しました。
 
-![Sokolov について、Cheb は除外. Window + GRU → 43.2 歳 · Cheb (CZ0411). 数値は正しいが引用した行が違います · Sokolov (CZ0413).](../../docs/demo/replay/ja.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/ja.svg" />
+  <img src="../demo/replay/still/ja.svg" alt="Sokolov について、Cheb は除外. Window + GRU → 43.2 歳 · Cheb (CZ0411). 数値は正しいが引用した行が違います · Sokolov (CZ0413)." />
+</picture>
 
 | 質問の要約 | 両モデルの引用行 | 最初の回答 |
 | --- | --- | --- |

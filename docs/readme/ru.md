@@ -49,7 +49,10 @@ Veritas **1.1.0** · Распакуйте ZIP-архив и откройте у�
 
 На 1 января 2024 года средний возраст жителей округов **Sokolov** и **Cheb** был одинаковым и составлял **43,2 года**. Мы спросили две небольшие модели об округе Sokolov. Обе каждый раз верно указали число и единицу измерения.
 
-![Sokolov, исключи Cheb. Window + GRU → 43,2 года · Cheb (CZ0411). Число верное, строка неверная · Sokolov (CZ0413).](../../docs/demo/replay/ru.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/ru.svg" />
+  <img src="../demo/replay/still/ru.svg" alt="Sokolov, исключи Cheb. Window + GRU → 43,2 года · Cheb (CZ0411). Число верное, строка неверная · Sokolov (CZ0413)." />
+</picture>
 
 | Запрос вкратце | Строка у обеих моделей | Первые ответы |
 | --- | --- | --- |

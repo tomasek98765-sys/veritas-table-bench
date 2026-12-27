@@ -39,7 +39,7 @@ The single-reply check copies one exact sample request and passes the unedited o
 
 `tools/world/board.py` reads only the listed paired reports. It checks the packet, reference and plan digests, the compared settings, denominators and links to the original replies when published. Keep decoding methods separate. The hosted page embeds counts and source paths only. Verify each new study against its original attempts before adding it. Use `python -BS -m tools.world.results_page --write` to update the [English](docs/model-results.md) and [Czech](docs/model-results.cs.md) tables for readers without JavaScript.
 
-The ten-second README illustration uses the two published Districts replies to the Czech question that explicitly excludes Cheb. Run `python -BS -m tools.world.replay --write` after changing its captions. The SVG uses a single CSS animation sequence and keeps the final verdict visible when motion is disabled.
+The ten-second README illustration uses the two published Districts replies to the Czech question that explicitly excludes Cheb. Run `python -BS -m tools.world.replay --write` after changing its captions. An embedded SVG may miss the reader's motion preference. Each guide uses `<picture>` to select the animation only when the page matches `prefers-reduced-motion: no-preference`. The default image is the final verdict with all animation rules removed. Check the image selected by the rendered guide in both modes. Watch the full ten seconds because the animation first changes after 1.5 seconds.
 
 ## 1.0.0 · Offline studies and backward compatibility
 

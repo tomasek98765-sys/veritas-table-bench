@@ -63,13 +63,30 @@ def alternative(code: str, words: dict) -> str:
             f"{words['wrongRow']} · Sokolov (CZ0413).")
 
 
-def replay(code: str, words: dict) -> bytes:
+MOTION = """  @media (prefers-reduced-motion:no-preference) {
+    .response {animation:respond 10s both}
+    .match {animation:match 10s both}
+    .citation {animation:trace 10s both}
+    .error {animation:check 10s both}
+    .decision {animation:finish 10s both}
+  }
+  @keyframes respond {0%,15%{opacity:0} 21%,100%{opacity:1}}
+  @keyframes match {0%,31%{opacity:0} 37%,100%{opacity:1}}
+  @keyframes trace {0%,48%{stroke-dashoffset:140;opacity:0} 50%{opacity:1} 62%,100%{stroke-dashoffset:0}}
+  @keyframes check {0%,62%{opacity:0} 68%,100%{opacity:1}}
+  @keyframes finish {0%,76%{opacity:0} 85%,100%{opacity:1}}
+"""
+
+
+def replay(code: str, words: dict, *, animate: bool = True) -> bytes:
     prompt, answer = map(escape, CAPTIONS[code])
     number = answer.split()[0]
     direction = CATALOG[code]["dir"]
     title = escape(words["wrongRow"])
     alt = escape(alternative(code, words))
-    # No keyframes when reduced motion is requested. The static document is the final verdict.
+    # An external SVG can have its own media preferences. The README selects the still
+    # file in the parent document, so that variant must contain no animation rules.
+    motion = MOTION if animate else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340"
      lang="{code}" role="img" aria-labelledby="title description">
 <title id="title">{title}</title>
@@ -83,19 +100,7 @@ def replay(code: str, words: dict) -> bytes:
   .good {{fill:#7bf1bf}}
   .bad {{fill:#ffb493}}
   .trace {{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}
-  @media (prefers-reduced-motion:no-preference) {{
-    .response {{animation:respond 10s both}}
-    .match {{animation:match 10s both}}
-    .citation {{animation:trace 10s both}}
-    .error {{animation:check 10s both}}
-    .decision {{animation:finish 10s both}}
-  }}
-  @keyframes respond {{0%,15%{{opacity:0}} 21%,100%{{opacity:1}}}}
-  @keyframes match {{0%,31%{{opacity:0}} 37%,100%{{opacity:1}}}}
-  @keyframes trace {{0%,48%{{stroke-dashoffset:140;opacity:0}} 50%{{opacity:1}} 62%,100%{{stroke-dashoffset:0}}}}
-  @keyframes check {{0%,62%{{opacity:0}} 68%,100%{{opacity:1}}}}
-  @keyframes finish {{0%,76%{{opacity:0}} 85%,100%{{opacity:1}}}}
-</style>
+{motion}</style>
 <rect width="800" height="340" rx="22" fill="#0e3036"/>
 <rect x="27" y="21" width="40" height="40" rx="10" class="good"/>
 <path d="M37 33h20M37 41h13M37 49h20" stroke="#0e3036" stroke-width="4" stroke-linecap="round"/>
@@ -140,21 +145,25 @@ def files() -> dict:
     if set(CAPTIONS) != set(LANGUAGES):
         raise ValueError("missing replay language")
     copy = labels()
-    return {OUT / f"{code}.svg": replay(code, copy[code]) for code in LANGUAGES}
+    assets = {}
+    for code in LANGUAGES:
+        assets[OUT / f"{code}.svg"] = replay(code, copy[code])
+        assets[OUT / "still" / f"{code}.svg"] = replay(code, copy[code], animate=False)
+    return assets
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--write", action="store_true", help="rebuild the 14 tracked illustrations")
+    parser.add_argument("--write", action="store_true", help="rebuild the 14 animations and their still frames")
     args = parser.parse_args()
     pages = files()
     if args.write:
-        OUT.mkdir(exist_ok=True)
         for path, content in pages.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
-    if set(OUT.glob("*.svg")) != set(pages) or any(read_file(k) != v for k, v in pages.items()):
+    if set(OUT.rglob("*.svg")) != set(pages) or any(read_file(k) != v for k, v in pages.items()):
         raise SystemExit("README replay differs from the archived case or the localized captions")
-    print(f"Checked {len(pages)} README illustrations against both original replies.")
+    print(f"Checked {len(LANGUAGES)} README animations and still frames against both original replies.")
 
 
 if __name__ == "__main__":

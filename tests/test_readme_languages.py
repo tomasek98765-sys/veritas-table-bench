@@ -149,7 +149,7 @@ class Readmes(unittest.TestCase):
 
     def test_script_free_local_replay_has_a_static_verdict_and_reduced_motion_support(self):
         builds, copy = files(), labels()
-        self.assertEqual(set(OUT.glob("*.svg")), set(builds))
+        self.assertEqual(set(OUT.rglob("*.svg")), set(builds))
         for code, path in GUIDES.items():
             item = OUT / (code + ".svg")
             self.assertEqual(item.read_bytes(), builds[item])
@@ -166,11 +166,28 @@ class Readmes(unittest.TestCase):
             self.assertIn("animation:finish 10s both", css)
             self.assertEqual(svg.find("{*}desc").text, alternative(code, copy[code]))
             self.assertEqual(svg.find(".//{*}text[@class='title decision']").text, copy[code]["wrongRow"])
+            still = OUT / "still" / item.name
+            self.assertEqual(still.read_bytes(), builds[still])
+            self.assertNotRegex(builds[still], rb"animation|@keyframes|<animate|<set\b")
+            # Only the animation rules disappear. Keep every line, label and verdict.
+            self.assertEqual(builds[still], re.sub(rb"  @media .*?</style>", b"</style>",
+                                                   builds[item], flags=re.S))
+
+    def test_picture_selects_motion_only_when_the_parent_document_allows_it(self):
+        copy = labels()
+        for code, path in GUIDES.items():
             visible = DETAILS.sub("", read(path))
             self.assertIn(CAPTIONS[code][0], visible)
-            (alt, src), = [(a, s) for a, s in LINK.findall(visible) if s.endswith(".svg")]
-            self.assertEqual((path.parent / src).resolve(), item)
-            self.assertEqual(alt, alternative(code, copy[code]))
+            picture, = re.findall(r"<picture>.*?</picture>", visible, re.S)
+            source, fallback = ElementTree.fromstring(picture)
+            self.assertEqual((source.tag, fallback.tag), ("source", "img"))
+            self.assertEqual(set(source.attrib), {"media", "srcset"})
+            self.assertEqual(source.get("media"), "(prefers-reduced-motion: no-preference)")
+            self.assertEqual(set(fallback.attrib), {"src", "alt"})
+            self.assertEqual((path.parent / source.attrib["srcset"]).resolve(), OUT / f"{code}.svg")
+            self.assertEqual((path.parent / fallback.attrib["src"]).resolve(), OUT / "still" / f"{code}.svg")
+            self.assertEqual(fallback.get("alt"), alternative(code, copy[code]))
+            self.assertNotIn(".svg)", visible)
 
     def test_online_walkthrough_matches_the_controls_and_one_language_sample(self):
         labels = interface()

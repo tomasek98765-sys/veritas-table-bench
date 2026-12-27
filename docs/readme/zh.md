@@ -49,7 +49,10 @@ GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（
 
 2024 年 1 月 1 日，**Sokolov** 和 **Cheb** 两个地区的居民平均年龄均为 **43.2 岁**。我们向两个小型模型询问 Sokolov 的数据。每次回答的数值和单位都正确。
 
-![查询 Sokolov，忽略 Cheb. Window + GRU → 43.2 岁 · Cheb (CZ0411). 数值正确，引用行错误 · Sokolov (CZ0413).](../../docs/demo/replay/zh.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/zh.svg" />
+  <img src="../demo/replay/still/zh.svg" alt="查询 Sokolov，忽略 Cheb. Window + GRU → 43.2 岁 · Cheb (CZ0411). 数值正确，引用行错误 · Sokolov (CZ0413)." />
+</picture>
 
 | 问题简述 | 两个模型引用的行 | 原始回答 |
 | --- | --- | --- |

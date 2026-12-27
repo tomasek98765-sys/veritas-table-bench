@@ -49,7 +49,10 @@ O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [O
 
 Em 1º de janeiro de 2024, a idade média era de **43,2 anos** tanto em **Sokolov** quanto em **Cheb**. Perguntamos a dois modelos pequenos sobre Sokolov. Ambos acertaram o valor e a unidade nas duas respostas.
 
-![Sokolov, ignore Cheb. Window + GRU → 43,2 anos · Cheb (CZ0411). Número certo, linha errada · Sokolov (CZ0413).](../../docs/demo/replay/pt.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="../demo/replay/pt.svg" />
+  <img src="../demo/replay/still/pt.svg" alt="Sokolov, ignore Cheb. Window + GRU → 43,2 anos · Cheb (CZ0411). Número certo, linha errada · Sokolov (CZ0413)." />
+</picture>
 
 | Pergunta resumida | Linha citada por ambos | Respostas originais |
 | --- | --- | --- |

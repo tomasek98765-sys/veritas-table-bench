@@ -49,7 +49,10 @@ Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další so
 
 V okresech **Sokolov** a **Cheb** byl k 1. lednu 2024 průměrný věk obyvatel shodně **43,2 roku**. Na Sokolov jsme se zeptali dvou malých modelů. Číslo i jednotku uvedly pokaždé správně.
 
-![Sokolov, vynech Cheb. Window + GRU → 43,2 roku · Cheb (CZ0411). Správné číslo, nesprávný řádek · Sokolov (CZ0413).](docs/demo/replay/cs.svg)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/demo/replay/cs.svg" />
+  <img src="docs/demo/replay/still/cs.svg" alt="Sokolov, vynech Cheb. Window + GRU → 43,2 roku · Cheb (CZ0411). Správné číslo, nesprávný řádek · Sokolov (CZ0413)." />
+</picture>
 
 | Zkrácené zadání | Citovaný řádek | Původní odpovědi |
 | --- | --- | --- |
