@@ -59,10 +59,11 @@ Pro dva až pět modelů přidej `--max-regressions 0`, pokud nechceš přijít 
 ## Připrav test odolnosti v Pythonu
 
 ~~~sh
-python -BS -m veritas.world guide --demo --language cs --mode stress --out runs/odolnost
+python -BS -m veritas.world guide --demo --language en --mode stress --out runs/stability-en
+python -BS -m veritas.world guide --demo --language cs --mode stress --out runs/stability-cs
 ~~~
 
-V průvodci otevři **runs/odolnost/test.json**. Pro samostatný sběr odpovědí stačí **runs/odolnost/reader/requests.jsonl**. Každé zadání má vnější ID začínající `v-` a otisk zadání. Tyto údaje patří do vnějšího záznamu. Modelu předej pouze dekódovaný obsah pole `prompt`. Otázka uvnitř má ID začínající `r-`. Právě toto ID má model vrátit v první odpovědi. Opakování vnitřních ID je záměrné. Nepáruj odpovědi jen podle vráceného ID ani jen podle čísla řádku.
+První příkaz připraví 12 anglických zadání, druhý 12 českých. Stačí spustit příkaz pro zvolený jazyk. V průvodci otevři **runs/stability-cs/test.json**. Pro samostatný sběr odpovědí stačí **runs/stability-cs/reader/requests.jsonl**. Anglické soubory najdeš v **runs/stability-en/**. Každé zadání má vnější ID začínající `v-` a otisk zadání. Tyto údaje patří do vnějšího záznamu. Modelu předej pouze dekódovaný obsah pole `prompt`. Otázka uvnitř má ID začínající `r-`. Právě toto ID má model vrátit v první odpovědi. Opakování vnitřních ID je záměrné. Nepáruj odpovědi jen podle vráceného ID ani jen podle čísla řádku.
 
 Větší sady získáš volbami `--mode stress-six` a `--mode stress-all`. Pro vyhodnocení přidej ke stejnému příkazu `--answers A.jsonl B.jsonl`, nezávisle ověřený otisk za `--requests-sha256` a novou výstupní složku. Můžeš předat jeden až pět souborů v pořadí porovnání. Každý obsahuje úplné záznamy prvních odpovědí jednoho modelu v pořadí zadání. Získáš soukromý **test.json**, podrobný **report.json** s klíčem a **metrics.json** s dvojicemi počtu a celkového základu pro každý ukazatel.
 

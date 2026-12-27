@@ -59,10 +59,11 @@ For two to five readers add `--max-regressions 0` to forbid losing a single exac
 ## Prepare a stability test from Python
 
 ~~~sh
-python -BS -m veritas.world guide --demo --language en --mode stress --out runs/stability
+python -BS -m veritas.world guide --demo --language en --mode stress --out runs/stability-en
+python -BS -m veritas.world guide --demo --language cs --mode stress --out runs/stability-cs
 ~~~
 
-Open **runs/stability/test.json** in the guide or use only **runs/stability/reader/requests.jsonl** for collection. Each request has a routing ID beginning with `v-` and a request hash. Keep those fields on the outer capture record. Give the reader only the decoded `prompt` string. Its inner question has an ID beginning with `r-`. The model must echo that ID in its first reply. Keep the two IDs separate. Repeated IDs inside prompts are intentional. Never align captures by row number or by the echoed ID alone.
+Run the English command, the Czech command, or both. Each creates 12 prompts. Open **runs/stability-en/test.json** in the guide or use only **runs/stability-en/reader/requests.jsonl** for collection. The Czech files are in **runs/stability-cs/**. Each request has a routing ID beginning with `v-` and a request hash. Keep those fields on the outer capture record. Give the reader only the decoded `prompt` string. Its inner question has an ID beginning with `r-`. The model must echo that ID in its first reply. Keep the two IDs separate. Repeated IDs inside prompts are intentional. Never align captures by row number or by the echoed ID alone.
 
 Use `--mode stress-six` or `--mode stress-all` to expand the larger sets. To score captured outputs, repeat the same command with `--answers A.jsonl B.jsonl`, an independent `--requests-sha256` value and a new output directory. You can supply one to five files, one per reader, in the order to compare. Each file needs complete, ordered raw captures. The output includes a private **test.json**, a detailed **report.json** with the key and **metrics.json** with count and denominator pairs in reader order.
 

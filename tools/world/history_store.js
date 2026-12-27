@@ -29,7 +29,13 @@ const GuideStore=(()=>{
       const expected=k==="rightNumber"?a:k==="unsafe"||k==="grounded"?2*a:n;
       if(m[k][1]!==expected) fail();
     }
+    // Only the answerable third can be grounded yet have a wrong value
+    // or unit. Only the unknown third can pass with no required citation.
     if(m.exact[0]>m.decisions[0]||m.grounded[0]>m.decisions[0]||
+       Math.abs(m.exact[0]-m.grounded[0])>a||
+       m.rightNumber[0]+m.grounded[0]>m.decisions[0]||
+       m.grounded[0]+m.citationsOff[0]+m.invalid[0]>n||
+       m.decisions[0]>m.grounded[0]+m.citationsOff[0]+a||
        m.formatErrors[0]>m.invalid[0]||m.rightNumber[0]>m.citationsOff[0]||
        m.rightNumber[0]+m.exact[0]>m.decisions[0]||
        m.invalid[0]+m.decisions[0]+m.unsafe[0]>n||
@@ -42,9 +48,14 @@ const GuideStore=(()=>{
   }
   function merge(old,added) {
     if(!Array.isArray(old)||!Array.isArray(added)||old.length>maximum||added.length>maximum) fail();
-    const all=new Map();
+    const all=new Map(),lengths=new Map();
     for(const entry of [...old,...added]) {
       const id=identity(check(entry));
+      // Never compute a change in counts over different denominators.
+      // A packet digest fixes the number of questions across all labels.
+      const total=entry.scores.exact[1];
+      if(lengths.has(entry.prompt)&&lengths.get(entry.prompt)!==total) fail();
+      lengths.set(entry.prompt,total);
       if(all.has(id)&&WorldCore.canonical(all.get(id))!==WorldCore.canonical(entry)) fail();
       all.set(id,entry);
     }

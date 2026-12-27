@@ -32,7 +32,7 @@ LANGUAGE_DIGESTS = {
     "1.2.0": "8438fc3e5bba4968e20b7ba9840719d4a0494a308f5d6e8e27a9bc080fa17f80",
     "1.3.0": "301bc76c32e95dbe9f6a87f976946fd13c87d644c3e86fad357a2a638ca512b4",
     "1.4.0": "4ee7fdf382d7ba1f1ee4d76e4f10329b66d9bcae826395e8f63206d2d0b105f8",
-    "1.5.0": "b034d42c55f32d58f5056e3838ae7879ba3529a1fc96a3427bc8a05b76d92773",
+    "1.5.0": "9c27b750ae8fbcb1cf60c1d4fefc2fa1500ab89cb6dfdff2b4362e5e14d0ea84",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"

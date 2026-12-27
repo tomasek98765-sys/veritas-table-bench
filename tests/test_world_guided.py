@@ -78,7 +78,7 @@ class Projection(unittest.TestCase):
 
         blocks = examples("ci.md")
         self.assertEqual(blocks, examples("ci.cs.md"))
-        self.assertEqual([typ for typ, _ in blocks], ["sh", "sh", "csv", "sh", "sh", "yaml"])
+        self.assertEqual([typ for typ, _ in blocks], ["sh", "sh", "csv", "sh", "sh", "sh", "yaml"])
         with TemporaryDirectory() as work, contextlib.redirect_stdout(StringIO()):
             folder = Path(work)
             (folder / "readings.csv").write_bytes(blocks[2][1].encode() + b"\n")
@@ -102,6 +102,14 @@ class Projection(unittest.TestCase):
             project, _ = results.restore((folder / "runs/readings/workspace.json").read_bytes())
             self.assertEqual([row["id"] for row in project.rows], ["071", "71"])
             self.assertNotIn(b"skip this", project.requests())
+            self.assertEqual([command(line) for line in blocks[5][1].splitlines()], [0, 0])
+            for code in ("en", "cs"):
+                output = folder / "runs" / f"stability-{code}"
+                project, mode, runs = guided.restore((output / "test.json").read_bytes())
+                self.assertEqual((list(project.codes), mode, len(project.cases)), ([code], "stress", 12))
+                self.assertEqual(runs, [dict(name="", replies=[])])
+                self.assertEqual((output / "reader/requests.jsonl").read_bytes(), project.requests())
+                self.assertNotIn(b'"gold"', project.requests())
 
     def test_cli_build_projects_before_export(self):
         with TemporaryDirectory() as work:

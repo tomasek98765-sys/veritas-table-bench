@@ -47,6 +47,20 @@
       {scores:{...entries[0].scores,exact:[1.5,12]}},{scores:{...entries[0].scores,unsafe:[4,9]}},
       {scores:{...entries[0].scores,formatErrors:[1,12]}}])
     assert.throws(()=>H.add([{...entries[0],...invalid}]));
+  // A forged backup with twice as many questions must not draw a false trend
+  // or replace the genuine history, even if its own score ratios are valid.
+  for(const [k,value] of [["grounded",3],["exact",3]]) {
+    const scores=entries[0].scores;
+    assert.throws(()=>H.create("series",hash,{...scores,[k]:[value,scores[k][1]]},201));
+  }
+  const bigger=Object.fromEntries(Object.entries(entries[0].scores).map(([k,p])=>[k,p.map(n=>n*2)]));
+  const large=H.create("series",hash,bigger,200);
+  assert.deepEqual(H.parse(H.encode([large])),[large]);
+  assert.throws(()=>H.add([large]));
+  assert.throws(()=>H.encode([entries[0],{...large,series:"other"}]));
+  assert.equal(values.get(key),content);
+  const ownTest=H.create("series","a".repeat(64),bigger,200);
+  assert.equal(H.parse(H.encode([entries[0],ownTest])).length,2);
   assert.throws(()=>H.add([{...entries[0],scores:entries[1].scores}]));
   assert.throws(()=>H.add(Array.from({length:251},(_,at)=>({...entries[0],at}))));
   assert.equal(values.get(key),content);
