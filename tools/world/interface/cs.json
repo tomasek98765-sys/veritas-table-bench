@@ -134,7 +134,7 @@
     "selector": "V ID nepoužívej mezery. Vynech uvozovky v ID a názvu.",
     "decimal": "Zkontroluj desetinný oddělovač a nadbytečné nuly na začátku.",
     "duplicateRow": "Každé ID a každý název musí být jedinečné.",
-    "size": "Soubor je příliš velký. Použij menší sadu.",
+    "size": "Data překračují povolenou velikost.",
     "csv": "Zkontroluj oddělovač, uvozovky a čtyři sloupce.",
     "reply": "Každý řádek musí obsahovat platnou odpověď JSONL.",
     "envelope": "Zkontroluj pole id, prompt_sha256, outcome a output.",

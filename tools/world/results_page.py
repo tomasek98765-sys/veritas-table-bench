@@ -19,7 +19,7 @@ NOTES = {
         "describe only the recorded attempts.",
         "The [archived Astra example](results.md#design-and-limits) used batches and lacked an exact model "
         "snapshot. It cannot be placed alongside these paired single-question runs.",
-        "Check the tables and re-score the three studies with public replies using Python 3.10 or later. "
+        "Check the tables and re-score the four studies with public replies using Python 3.10 or later. "
         "Choose unused output directories. The earlier free-form study allows only an aggregate check.",
     ),
     "cs": (
@@ -30,7 +30,7 @@ NOTES = {
         "proto výsledky popisují pouze tyto pokusy.",
         "[Archivovaný příklad s Astrou](results.md#design-and-limits) používal dávky otázek a přesné označení "
         "verze modelu nebylo dostupné. S těmito dvojicemi měřenými po jedné otázce ho nelze přímo srovnat.",
-        "S Pythonem 3.10 nebo novějším si můžeš ověřit tabulky a přepočítat tři studie se zveřejněnými "
+        "S Pythonem 3.10 nebo novějším si můžeš ověřit tabulky a přepočítat čtyři studie se zveřejněnými "
         "odpověďmi. Zvol dosud nepoužité výstupní složky. Ve starší studii s volným výstupem lze "
         "zkontrolovat jen souhrny.",
     ),
@@ -47,9 +47,10 @@ def render(code: str) -> bytes:
                 ("unsupported", "unsupported"), ("invalid", "invalid"))
     for s in studies():
         name = s["name"]
-        mode = {"gguf": "plain", "constrained": "constrained"}.get(name, "trained")
+        mode = {"gguf": "plain", "constrained": "constrained", "matched": "size"}.get(name, "trained")
+        method_name = "Qwen2.5 · Q8_0" if name == "matched" else w[mode]
         labels_line = " | ".join(m["model"] for m in s["models"])
-        lines += [f"## {s['task']} · {w[mode]}", "", w[mode + "Note"], "",
+        lines += [f"## {s['task']} · {method_name}", "", w[mode + "Note"], "",
                   f"| {w['measure']} | {labels_line} |", "| --- | ---: | ---: |"]
         for key, label in measures:
             cells = [w[label]]
@@ -61,7 +62,7 @@ def render(code: str) -> bytes:
         sources = [f"{w['started']} {s['date']}", f"[{w['method']}]({method})", f"[{w['evidence']}](../{s['report']})"]
         if s.get("cases"):
             sources.append(f"[{w['cases']}](../{s['cases']})")
-        if s.get("cases"):
+        if name == "constrained":
             lines += ["", w["signalNote"]]
         lines += ["", " · ".join(sources), ""]
         if all(m["source"] for m in s["models"]):
@@ -70,6 +71,7 @@ def render(code: str) -> bytes:
     lines += [f"## {w['how']}", "", w["readExact"], "", w["readGround"], "", w["readMissing"], "",
               archive, "", command, "", "~~~sh", "python -BS -m tools.world.results_page",
               "python -BS -m experiments.constrained.verify",
+              "python -BS -m experiments.matched.verify",
               "python -BS -m experiments.signal48.verify --out runs/signal-check",
               "python -BS -m experiments.districts.verify --out runs/districts-check",
               "python -BS -m unittest experiments.gguf.test_results.PublicResults.test_signal_aggregate_is_bound_to_the_earlier_plan",

@@ -5,13 +5,17 @@ relevant words in the question and identify the source rows that justify your
 answer. For a software bug, include the smallest command or sequence of clicks
 that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
+## Comment on a single question
+
+Open [a case with conflicting evidence](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en). Under **Feedback on this question**, choose scoring, translation or navigation. Check the public example, open the GitHub draft and describe one thing that was hard to understand. Any language is welcome. GitHub publishes only after you submit. To keep the example private, use [the offline commands](docs/replay-case.md) instead.
+
 ## Review a translation
 
 Choose a language at the top of the [README](README.md) or open [Veritas-Languages.html](Veritas-Languages.html) locally. The full ZIP includes **languages/REVIEW.html** with side-by-side examples. Try the three questions first. Check that the ID, name, unit, missing field and contradiction mean the same thing in the two languages. Pay special attention to Arabic and Urdu numbers, commands and table direction.
 
 For a correction, include the language and region, the file or screen, the original phrase, your proposed wording and how it changes the reader’s interpretation. Give a public example from the sample table. Omit private workspaces, responses, clipboard contents and personal data. Say which parts you reviewed. Structural checks alone cannot establish fluent wording or equivalence.
 
-The translated guides live in **docs/readme/**, with English and Czech at the root. Edit interface labels in **tools/world/interface/** and prompts in **veritas/world/languages/**. The pressure replay uses **tools/world/recording.json** and shared labels from **tools/world/hosted.json**. Check the original question and the explanation separately. Keep the two archived prompts and replies intact. Rebuild the page with `python -BS -m tools.world.page`. Follow the [language checks](DEVELOPMENT.md) before proposing a change. Never replace archived prompts or use a changed translation to update a recorded result.
+The translated guides live in **docs/readme/**, with English and Czech at the root. Edit interface labels in **tools/world/interface/** and prompts in **veritas/world/languages/**. The Signal-48 replay uses **tools/world/recording.json** and shared labels from **tools/world/hosted.json**. Check the original question and the explanation separately. Keep all archived prompts and replies intact. The review sheet covers the app, recorded examples and hosted labels with one revision hash per language. Rebuild the page with `python -BS -m tools.world.page`. Follow the [language checks](DEVELOPMENT.md) before proposing a change. Never replace archived prompts or use a changed translation to update a recorded result.
 
 ## First contribution
 

@@ -1,0 +1,64 @@
+"""Build the same complete, deduplicated label inventory for the audit and review page."""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+from veritas.protocol import digest, encoded
+from veritas.world import LANGUAGES
+from veritas.world.catalog import CATALOG
+
+from . import hosted, recording
+from .page import SUPPORT, interface
+
+
+def _numbers(text: str) -> list[int]:
+    """Accept the locale's own decimal digits without changing any prompt bytes."""
+    return sorted(int(x) for x in re.findall(r"\d+", text))
+
+
+def check_terms(code, groups):
+    """Lock factual and technical anchors without treating these checks as a translation review."""
+    ui, replay, web = (groups[k] for k in ("interface", "replay", "web"))
+    for name, rows in groups.items():
+        for key, value in rows.items():
+            if (not value or value != value.strip() or not value.isprintable()
+                    or "\ufffd" in value or unicodedata.normalize("NFC", value) != value):
+                raise ValueError(f"{code}: unsafe or unnormalized {name}.{key}")
+    for term in ("id,label,value,unit", "prompt_sha256", "workspace.json", "Web Crypto"):
+        if sum(v.count(term) for v in ui.values()) != 1:
+            raise ValueError(f"{code}: missing or repeated {term}")
+    for key, fields in (
+        ("replay", {"invalid": ("answer", "null"), "format": ("JSON",), "constrained": ("JSON",),
+                    "constrainedNote": ("JSON",), "sizeNote": ("Qwen2.5", "JSON", "Q8_0")}),
+        ("web", {"signalNote": ("SmolLM3",),
+                 "public": ("GitHub",), "draft": ("GitHub",), "privacy": ("GitHub",),
+                 "support": ("GitHub",)}),
+    ):
+        for field, terms in fields.items():
+            if not all(token in groups[key][field] for token in terms):
+                raise ValueError(f"{code}: missing technical term in {field}")
+    if re.findall(r"[A-Z]{3}-\d+", replay["brief"]) != ["SVP-861", "SVP-672"]:
+        raise ValueError(f"{code}: changed pressure selectors")
+    if _numbers(replay["pairs"]) != [48] or _numbers(replay["chooseCase"]) != [48]:
+        raise ValueError(f"{code}: incorrect study size")
+    # Japanese uses an explicit digit for the zero exact replies in this stratum.
+    counts = _numbers(web["signalNote"].replace("SmolLM3", ""))
+    if counts != ([0, 16, 32] if code == "ja" else [16, 32]):
+        raise ValueError(f"{code}: incorrect fixed-structure counts")
+
+
+def inventory():
+    ui, replay, web = interface(), recording.labels(), hosted.labels()
+    result = {}
+    for code in LANGUAGES:
+        specific = {k: v for k, v in web[code].items() if k not in recording.REUSE}
+        specific["support"] = SUPPORT[code]
+        groups = dict(interface=ui[code], replay=replay[code], web=specific)
+        check_terms(code, groups)
+        result[code] = groups
+    return result
+
+
+def revision(code, groups):
+    return digest(encoded([CATALOG[code], groups]))

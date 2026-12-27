@@ -3,11 +3,10 @@ from __future__ import annotations
 
 from html import escape
 
-from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG, instructions, question
-from .recording import labels as replay_labels
-from .page import _isolate, _policy, interface, tutorial
+from .review_fields import inventory, revision
+from .page import _isolate, _policy, tutorial
 
 CSS = """
 *{box-sizing:border-box;min-width:0}
@@ -48,8 +47,7 @@ def entry(name: str, a: str, code: str, b: str, base: str) -> str:
 
 
 def review() -> bytes:
-    ui = interface()
-    replay = replay_labels()
+    fields = inventory()
     exercise = tutorial()
     policy = "; ".join(("default-src 'none'", "base-uri 'none'", "form-action 'none'",
                         "connect-src 'none'", _policy("style", CSS)))
@@ -88,8 +86,9 @@ On narrow screens the translation follows each reference. Expand the sections yo
         ref = CATALOG[base]
         titles = [f'<bdi lang="{m["tag"]}" dir="{m["dir"]}">{escape(m["name"])}</bdi>' for m in (ref, lang)]
         parts.append(f'<section id="{code}"><h2>' + " → ".join(titles) + "</h2>")
-        parts.append(f'<p class="label" lang="{lang["tag"]}" dir="{lang["dir"]}">{escape(ui[code]["note"])}</p>')
-        fingerprint = digest(encoded([lang, ui[code], replay[code]]))
+        note = fields[code]["interface"]["note"]
+        parts.append(f'<p class="label" lang="{lang["tag"]}" dir="{lang["dir"]}">{escape(note)}</p>')
+        fingerprint = revision(code, fields[code])
         parts.append(f'<p><code>{code} · SHA-256 · {fingerprint}</code></p>')
         for i, lesson in enumerate(exercise["lessons"], 1):
             q = lesson["query"]
@@ -102,11 +101,13 @@ On narrow screens the translation follows each reference. Expand the sections yo
         for i, explanation in enumerate(lang["explain"]):
             parts.append(entry(f"explain.{i + 1}", ref["explain"][i], code, explanation, base))
         parts.append("</details>")
-        parts.append(f'<details><summary>Rozhraní / Interface · {len(ui[code]) + len(replay[code])}</summary>')
-        for k, s in ui[code].items():
-            parts.append(entry(k, ui[base][k], code, s, base))
-        for k, s in replay[code].items():
-            parts.append(entry("replay." + k, replay[base][k], code, s, base))
-        parts.append('</details><p class="top"><a href="#top">Nahoru / Back to top</a></p></section>')
+        for key, label in (("interface", "Rozhraní / Interface"), ("replay", "Záznamy / Recorded replies"),
+                           ("web", "Webové demo / Hosted demo")):
+            group = fields[code][key]
+            parts.append(f'<details><summary>{label} · {len(group)}</summary>')
+            for k, s in group.items():
+                parts.append(entry(key + "." + k, fields[base][key][k], code, s, base))
+            parts.append("</details>")
+        parts.append('<p class="top"><a href="#top">Nahoru / Back to top</a></p></section>')
     parts.append("</main></body></html>\n")
     return "\n".join(parts).encode()

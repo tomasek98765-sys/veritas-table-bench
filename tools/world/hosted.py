@@ -15,6 +15,7 @@ FIELDS = set("""
     board boardLead study trained constrained plain measure exact passCs passEn grounded unsupported
     invalid method raw evidence how readExact readGround readMissing trainedNote constrainedNote plainNote
     inBrowser cases started signalNote
+    feedback subject scoring translation navigation draft link privacy sizeNote pairs
 """.split())
 
 # Each hook occurs once in the shared interface and disappears from the offline build.
@@ -63,6 +64,7 @@ def compile_app(app: str, lesson: dict, *, hosted: bool) -> str:
     if not hosted:
         return app
     data = {"labels": labels(), "cases": single_cases(lesson), "studies": studies(),
+            "home": "https://tomasek98765-sys.github.io/veritas-table-bench/",
             "repo": "https://github.com/tomasek98765-sys/veritas-table-bench"}
     return "\n".join(("const WebData=" + script_data(data) + ";",
                       read_file(HERE / "card.js").decode(),

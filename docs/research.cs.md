@@ -1,6 +1,6 @@
-# Veritas Table Bench 1.2.0 · Studie bez připojení
+# Veritas Table Bench 1.3.0 · Studie bez připojení
 
-[English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md)
+[English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md) · [Dvojice Qwen2.5](../experiments/matched/README.cs.md)
 
 ## Otevři si ukázku
 
@@ -12,12 +12,12 @@ Stáhni [Districts-576.html](demo/Districts-576.html) a otevři soubor v prohlí
 
 ## Jediný soubor ke stažení
 
-Stáhni [**Veritas-1.2.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Stáhni [**Veritas-1.3.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Co chceš udělat | Co otevřít ve výzkumném ZIPu |
 | --- | --- |
 | Cvičení nebo vlastní CSV ve 14 jazycích | **languages/Veritas-Languages.html** · Otázky a výsledky původních studií zůstávají v jazycích měření. |
-| Přehrát chybu v citaci u hodnoty 99,32 kPa | **languages/Veritas-Languages.html** → **Přehrát chybu AI** · Zvol s09 nebo s10 a projdi si první odpovědi. |
+| Přehrát chybu v citaci u hodnoty 99,32 kPa | **languages/Veritas-Languages.html** → **Přehrát chybu AI** · Začni u s09 nebo s10 a pak porovnej s18, s01 a s02. K dispozici je všech 48 otázek. Příkazy najdeš v **developer/docs/replay-case.cs.md**. |
 | Tři cvičné otázky | **explore/FirstSteps.cs.html** |
 | [Porovnat dvě pravidla nebo systémy](lab.cs.md) | **Lab.py** · **guides/lab.cs.html** |
 | [Ověřit předání](returns.cs.md) | **share/Veritas-Return.pyz** · **guides/returns.cs.html** |
@@ -39,7 +39,7 @@ Stáhni [**Veritas-1.2.0.zip**](https://raw.githubusercontent.com/tomasek98765-s
 | Připravit nový test | **guides/fresh-study.cs.html** |
 | Porovnat pořadí slov nebo vynechat jednu obec | **explore/Filters.cs.html** · **guides/filters.cs.html** |
 | Načíst uložené odpovědi bez odesílání požadavků | **guides/batch-responses.cs.html** |
-| Nainstalovat 1.2.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.2.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
+| Nainstalovat 1.3.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.3.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
 
 U souboru **Names-240.zip** uchovej [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt). U souborů **Beroun-576.zip** a **Placement-768.zip** uchovej [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt). Obě studie pracují se stejnými 12 obcemi. U souborů **Filters-756.zip** a **Order-1512.zip** ponech [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt). Obě studie pracují se stejnými 55 řádky. U balíčku **Districts-576.zip** ponech **CREDIT.txt**. [Popis dat](../experiments/districts/CREDIT.txt) uvádí obě vydání statistik ČSÚ, výběr 100 hodnot a provedené úpravy. Pilot Territories má [vlastní popis zdroje](../examples/study/territories/README.md). Modelu nepředávej celý balíček, zdrojový kód, výsledné zprávy ani řešení.
 
@@ -60,9 +60,18 @@ Při úspěšné kontrole zůstanou zachované chyby modelů včetně selhání 
 
 [Dodatečný rozbor citací](criteria.cs.md) je samostatný. Přepočítej ho příkazem `python -BS -m experiments.criteria --out runs/criteria` a porovnej vzniklý soubor **SHA256SUMS** s **audit/criteria/SHA256SUMS**. Rozbor využívá původní první pokusy.
 
+V [ukázce Signal-48](replay-case.cs.md) můžeš procházet další dvě měření na stejných veřejných otázkách. Jejich první odpovědi se ukládají zvlášť a nezapočítávají se do výše uvedených 9 636 odpovědí. Obě měření ověříš bez stahování modelů. Příkazy spusť ve složce **developer/** nebo v hlavní složce zdrojového kódu.
+
+~~~sh
+python -BS -m experiments.constrained.verify
+python -BS -m experiments.matched.verify
+~~~
+
+Zvlášť lze příkazem `python -BS -m experiments.size_pair.verify` ověřit [93 dochovaných odpovědí Qwen3](../experiments/size_pair/README.cs.md). Měření se přerušilo u jednoho pokusu a jeho výsledek neznáme. Tato dvojice nemá skóre a do přehrávače nevstupuje.
+
 ## Jak sestavit balíček ze zdrojů
 
-Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Aplikace i panel jsou ve verzi 1.2.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
+Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Aplikace i panel jsou ve verzi 1.3.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

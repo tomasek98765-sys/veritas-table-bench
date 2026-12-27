@@ -134,7 +134,7 @@
     "selector": "Hindari spasi pada ID dan tanda kutip pada ID dan nama.",
     "decimal": "Periksa pemisah desimal dan nol di awal angka.",
     "duplicateRow": "Setiap ID dan nama harus unik.",
-    "size": "Berkas terlalu besar. Kurangi jumlah data.",
+    "size": "Ukuran data melebihi batas.",
     "csv": "Periksa pemisah, tanda kutip, dan keempat kolom.",
     "reply": "Setiap baris harus berisi jawaban JSONL yang valid.",
     "envelope": "Periksa id, prompt_sha256, outcome, dan output.",

@@ -89,7 +89,9 @@ def tutorial() -> dict:
 
 
 def _isolate(text: str) -> str:
-    return re.sub(r"(K-\d+|QX\d+|Bříza|Lípa|Dub|Olše)", r'<bdi dir="ltr">\1</bdi>', escape(text))
+    return re.sub(r"(K-\d+|QX\d+|Bříza|Lípa|Dub|Olše|SVP-\d+|\{(?:label|id|row)\}|"
+                  r"workspace\.json|prompt_sha256|id,label,value,unit|Q8_0|SmolLM3|Qwen3)",
+                  r'<bdi dir="ltr">\1</bdi>', escape(text))
 
 
 def _response(t: dict, row: dict) -> str:

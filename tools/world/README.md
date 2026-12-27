@@ -1,12 +1,30 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.2.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. No new model evaluations are included.
+Veritas 1.3.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
 ## Replay a real citation error
 
 Open **Veritas-Languages.html** and choose **Replay the AI error**. Two gauges both read 99.32 kPa. The question asks for SVP-861 and excludes SVP-672. In the Czech recording (s09), Qwen3-1.7B Q8_0 cited the excluded gauge. SmolLM3-3B Q4_K_M gave no citation. Switch to English (s10) to see a correct Qwen3 reply and a SmolLM3 reply with a missing value. The latter fails validation before content scoring. Use **Full table** to inspect all ten rows and **Original reply** for the unedited output.
 
-**Copy prompt** copies the entire original request, including the table, without the key or recorded replies. If clipboard access is blocked, copy the selected text manually. Use a fresh conversation, then paste the first reply unchanged under **Test your AI**. The language menu changes only the interface and explanation. The two questions keep separate drafts in this tab. Changing the text clears the previous grade. **Clear reply** erases the selected draft. Reloading clears both. No attempt is uploaded or added to the study.
+### Compare within a study
+
+Each of the 48 questions has four original replies. The first pair combines Qwen3-1.7B Q8_0 and SmolLM3-3B Q4_K_M. The second pairs Qwen2.5-0.5B Q8_0 with Qwen2.5-1.5B Q8_0. The date under the model name identifies the run. Each pair was measured separately on the same public prompts. All 192 recordings are included in the offline HTML. No model or account is required to view them.
+
+### Change one detail
+
+Select **Browse all 48 questions** and try s32. The question asks for the change in water level for SVL-166, “Hivor 856 B”. The row matches both fields. Select **Conflict** to change the ID to SVL-384 (s15). The label stays the same and now points to a different row. Select **Missing information** (s05). The requested ID, SVL-322, has no row at all.
+
+- Cite both rows when reporting a conflict. Either row alone can give a plausible but unsupported number.
+- If an ID or label is missing, report missing information with no number and no citation.
+- Select **With an exclusion** to see a related prompt that asks the reader to ignore an extra row. A matching number alone never proves that the right row was used.
+
+On a narrow screen, tap the short result under the heading to jump to the full reply. One indicator grades the decision or measurement. The other grades the required citations. A gray dash with no mark awards no credit. Invalid replies have no content grades.
+
+**Copy prompt** copies the entire original request, including the table, without the key or recorded replies. If clipboard access is blocked, copy the selected text manually. Use a fresh conversation, then paste the first reply unchanged under **Test your AI**. The language menu changes only the interface and explanation. Each of the 48 questions keeps a separate draft in this tab. Changing the text clears the previous grade. **Clear reply** erases the selected draft. Reloading clears all drafts. No attempt is uploaded or added to the study.
+
+Each pasted reply may contain up to 2 MiB of UTF-8 text. An oversized paste leaves your existing draft intact. Keep the full original response if you need to report a size problem.
+
+On the live demo, open **Model results** and use the button with your question ID to come back to that question and model. Choose a different study with recorded replies to see the same question with the other pair. A copied question link opens the public example without your draft.
 
 The recorded runs used grammar-constrained JSON on public questions. A chat service can use different settings. This exercise illustrates the grading rule and cannot establish a model ranking.
 
@@ -64,7 +82,7 @@ Language comparisons cover every unordered pair of selected languages. The two s
 
 ## Before running a language study
 
-Open **REVIEW.html** for the English or Czech reference, localized wording, explanations, technical tokens and all interface labels. Ask an independent fluent reviewer to read the questions before seeing the explanations. Record wording issues with the displayed locale hash, field, proposed change and reason. Lock reviewed wording before collection. Preserve old requests whenever a translation changes.
+Open **REVIEW.html** for the English or Czech reference, localized wording, explanations, technical tokens and all interface labels, including the hosted controls. Only the online demo offers a public question link and an optional GitHub draft. Both exclude your inputs. Ask an independent fluent reviewer to read the questions before seeing the explanations. Record wording issues with the displayed locale hash, field, proposed change and reason. Lock reviewed wording before collection. Preserve old requests whenever a translation changes.
 
 The example uses deliberately visible and predictable selectors. It is not a hidden holdout. For research, prepare separate authorized development and evaluation tables, check overlap, record any previous exposure, randomize collection order and pre-register the exact provider, model revision, parameters, date, track, languages and failure handling. Keep all other conditions equal. Record prompt length and truncation where relevant. Do not attribute differences to language alone when instructions or settings also vary. No interface can establish that a submitted response was collected under those conditions.
 

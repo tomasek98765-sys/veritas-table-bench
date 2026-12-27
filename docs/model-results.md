@@ -25,6 +25,23 @@ Started 2026-12-27 · [Method](../experiments/constrained/README.md) · [Study d
 
 Original replies · [Qwen3-1.7B Q8_0](../experiments/constrained/original/qwen/responses.jsonl) · [SmolLM3-3B Q4_K_M](../experiments/constrained/original/smol/responses.jsonl)
 
+## Signal-48 · Qwen2.5 · Q8_0
+
+Both Qwen2.5 models used the same public questions, JSON rules and Q8_0 quantization. This small study cannot isolate the effect of model size.
+
+| Measure | Qwen2.5-0.5B Q8_0 | Qwen2.5-1.5B Q8_0 |
+| --- | ---: | ---: |
+| Fully correct | 0/48 | 3/48 |
+| Czech | 0/24 | 0/24 |
+| English | 0/24 | 3/24 |
+| Decision and citations | 0/32 | 3/32 |
+| Unsupported number | 7/32 | 24/32 |
+| Invalid replies | 38/48 | 12/48 |
+
+Started 2026-12-27 · [Method](../experiments/matched/README.md) · [Study data](../experiments/matched/results/study.json) · [All 48 questions](../experiments/matched/results/CASES.md)
+
+Original replies · [Qwen2.5-0.5B Q8_0](../experiments/matched/original/small/responses.jsonl) · [Qwen2.5-1.5B Q8_0](../experiments/matched/original/large/responses.jsonl)
+
 ## Signal-48 · Free-form output
 
 In this earlier trial every reply failed the format check. Citation accuracy cannot be assessed. Only the summaries are public.
@@ -84,11 +101,12 @@ On conflicting or missing data, we count valid replies that still give a number.
 
 The [archived Astra example](results.md#design-and-limits) used batches and lacked an exact model snapshot. It cannot be placed alongside these paired single-question runs.
 
-Check the tables and re-score the three studies with public replies using Python 3.10 or later. Choose unused output directories. The earlier free-form study allows only an aggregate check.
+Check the tables and re-score the four studies with public replies using Python 3.10 or later. Choose unused output directories. The earlier free-form study allows only an aggregate check.
 
 ~~~sh
 python -BS -m tools.world.results_page
 python -BS -m experiments.constrained.verify
+python -BS -m experiments.matched.verify
 python -BS -m experiments.signal48.verify --out runs/signal-check
 python -BS -m experiments.districts.verify --out runs/districts-check
 python -BS -m unittest experiments.gguf.test_results.PublicResults.test_signal_aggregate_is_bound_to_the_earlier_plan

@@ -1,0 +1,22 @@
+name: Share feedback on a public example
+description: Tell us what was unclear in a Signal-48 question, translation, score or control.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language. This is a public issue. Please leave out private data, chats, files and keys.
+        For security concerns, follow SECURITY.md before sharing details.
+  - type: input
+    id: context
+    attributes:
+      label: Public example
+      description: Keep the prefilled public example link, or enter its question ID and interface language.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What could be clearer?
+      description: One sentence is enough. For scoring, you can name the row you expected.
+    validations:
+      required: true

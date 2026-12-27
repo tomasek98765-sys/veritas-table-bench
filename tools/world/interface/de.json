@@ -134,7 +134,7 @@
     "selector": "Keine Leerzeichen in IDs und keine Anführungszeichen in IDs oder Bezeichnungen.",
     "decimal": "Prüfe Dezimaltrennzeichen und führende Nullen.",
     "duplicateRow": "Jede ID und jede Bezeichnung muss eindeutig sein.",
-    "size": "Datei zu groß. Verwende weniger Daten.",
+    "size": "Die Daten überschreiten die zulässige Größe.",
     "csv": "Prüfe Trennzeichen, Anführungszeichen und die vier Spalten.",
     "reply": "Jede Zeile muss eine gültige JSONL-Antwort enthalten.",
     "envelope": "Prüfe id, prompt_sha256, outcome und output.",

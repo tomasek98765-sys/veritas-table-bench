@@ -60,7 +60,9 @@ class Readmes(unittest.TestCase):
                 name, href = match.groups()
                 url = urlsplit(href)
                 if url.scheme:
-                    allowed = {f"{DEMO}{part}#{code}" for part in ("", "?try=1", "?models=1", "?replay=s09")}
+                    conflict = "s01" if code == "cs" else "s15"
+                    allowed = {f"{DEMO}{part}#{code}" for part in
+                               ("", "?try=1", "?models=1", "?models=1&study=matched", "?replay=s09", "?replay=" + conflict)}
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
@@ -147,6 +149,16 @@ class Readmes(unittest.TestCase):
                 if name == "models":
                     self.assertEqual(label, copy[code]["board"])
                 self.assertLess(visible.index(target), visible.index("\n1. "), code)
+
+    def test_each_localized_guide_opens_the_second_pair_in_the_same_language(self):
+        from tools.world.board import studies
+
+        pair, = [s for s in studies() if s["name"] == "matched"]
+        label = " ↔ ".join(m["model"].split()[0] for m in pair["models"])
+        for code, path in GUIDES.items():
+            direct = f"{DEMO}?models=1&study=matched#{code}"
+            displayed = DETAILS.sub("", read(path))
+            self.assertEqual([name for name, url in LINK.findall(displayed) if url == direct], [label])
 
     def test_script_free_local_replay_has_a_static_verdict_and_reduced_motion_support(self):
         builds, copy = files(), labels()
@@ -314,6 +326,48 @@ class Readmes(unittest.TestCase):
                 self.assertEqual(links[name], pair)
             guide = "README.cs.md" if code == "cs" else "README.md"
             self.assertIn((source / guide, ""), links.values())
+
+    def test_change_only_one_selector_and_verify_the_linked_first_replies(self):
+        source = ROOT / "experiments/constrained"
+        suite = source.parent / "signal48/frozen/suite"
+        questions = {q["id"]: q for q in map(json.loads, read(suite / "questions.jsonl").splitlines())}
+        gold = {g["id"]: g for g in map(json.loads, read(suite / "gold.jsonl").splitlines())}
+        with (suite / "documents/signal-level.csv").open(encoding="utf-8", newline="") as stream:
+            rows = {r["id"]: r for r in csv.DictReader(stream)}
+        self.assertNotIn("SVL-322", rows)
+        journal = read(source / "original/qwen/responses.jsonl").splitlines()
+        scores = {r["case"]: r for r in map(json.loads, read(source / "results/cases.jsonl").splitlines())
+                  if r["run"] == 1}
+        for code, path in GUIDES.items():
+            case = "s01" if code == "cs" else "s15"
+            self.assertEqual(DETAILS.sub("", read(path)).count(f"]({DEMO}?replay={case}#{code})"), 1)
+        for lang, cases in (("en", ("s32", "s15", "s05")), ("cs", ("s18", "s01", "s02"))):
+            name = "replay-case.cs.md" if lang == "cs" else "replay-case.md"
+            page_text = read(ROOT / "docs" / name)
+            self.assertIn("docs/" + name + ")", read(GUIDES[lang]))
+            self.assertIn(questions[cases[1]]["question"], page_text)
+            frames = set()
+            for case, code, target in zip(cases, ("SVL-166", "SVL-384", "SVL-322"),
+                                          ("answer", "conflict", "unknown"), strict=True):
+                q = questions[case]
+                self.assertEqual(q["lang"], lang)
+                self.assertEqual(q["query"], {"id": code, "label": "Hivor 856 B"})
+                frames.add(q["question"].replace(code, "<ID>"))
+                self.assertEqual(gold[case]["status"], target)
+                row, = [line for line in page_text.splitlines() if f"| [{case} · {code}]" in line]
+                self.assertIn(f"{DEMO}?replay={case}#{lang}", row)
+                n, = re.findall(r"original/qwen/responses\.jsonl#L(\d+)", row)
+                answer = json.loads(journal[int(n) - 1])
+                self.assertEqual(answer["id"], scores[case]["request"])
+                response = json.loads(answer["output"])
+                reference = rows[response["citations"][0]]
+                self.assertEqual((response["value"], response["unit"]), (reference["value"], "cm"))
+                self.assertEqual(scores[case]["passed"], target == "answer")
+                self.assertIn("number_in_cited_row", scores[case]["weak_checks_passed"])
+                value = reference["value"].replace("-", "−")
+                self.assertIn(value.replace(".", ",") if lang == "cs" else value, row)
+                self.assertIn(reference["id"], row)
+            self.assertEqual(len(frames), 1)
 
     def test_corrections_example_remains_in_the_reproduction_section(self):
         for code, path in GUIDES.items():

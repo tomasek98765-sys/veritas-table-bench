@@ -60,8 +60,10 @@ def welcome(lang: str) -> bytes:
                 "Find the right value, spot conflicts and cite the exact supporting row. "
                 "Just use a browser. All data stay on your device.")
     tips = [
-        msg("Zvol „Přehrát chybu AI“ a porovnej první odpovědi Qwen3 a SmolLM3. Zkus stejné zadání na vlastní AI.",
-            "Choose “Replay the AI error” to compare the first replies from Qwen3 and SmolLM3. Try the same prompt with your AI."),
+        msg("Zvol „Přehrát chybu AI“. U všech 48 otázek můžeš přepínat mezi uloženými odpověďmi. "
+            "V otázce s01 porovnej řádek podle kódu s řádkem podle názvu.",
+            "Choose “Replay the AI error” to explore first replies to all 48 questions. "
+            "In s01, compare the row matching the ID with the row matching the label."),
         msg("Ve cvičení si dej pozor na dva řádky se stejnou hodnotou. Po změně jazyka zůstane první volba zachovaná.",
             "Watch for two rows with the same value in the exercise. Your first choice survives a language change."),
         msg("V části Tabulka vyber jazyky otázek a pokynů zvlášť. Zkus němčinu a japonštinu se stejnými pokyny.",

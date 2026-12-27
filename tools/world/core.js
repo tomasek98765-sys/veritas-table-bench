@@ -19,6 +19,9 @@ const WorldCore = (() => {
   });
   const jsonl = rows => rows.map(v=>canonical(v)+"\n").join("");
   class Problem extends Error {
+    static size(limit) {
+      return Object.assign(new Problem("size"),{limit});
+    }
     constructor(code,line=0,part=0) {
       super(code);
       this.code=code;
@@ -58,11 +61,11 @@ const WorldCore = (() => {
       names.add(name);
       return {id:r.id,label:r.label,value:r.value,unit:r.unit};
     });
-    if (bytes(canonical(rows))>limits.table) throw new Problem("size");
+    if (bytes(canonical(rows))>limits.table) throw Problem.size(limits.table);
     return rows;
   }
   function csv(text,comma=false) {
-    if (typeof text!=="string"||bytes(text)>limits.csv) throw new Problem("size");
+    if (typeof text!=="string"||bytes(text)>limits.csv) throw Problem.size(limits.csv);
     const content=text.replace(/^\uFEFF/,""), first=content.split(/[\n\r]/,1)[0];
     const sep=Object.entries({comma:",",semicolon:";",tab:"\t"})
       .find(([,s])=>tableFields.join(s)===first);
@@ -120,7 +123,7 @@ const WorldCore = (() => {
         new Set(cases.map(c=>c.group)).size!==3*rows.length ||
         cases.length!==3*rows.length*languages.length) throw new Problem("selector");
     const packet=jsonl(requests);
-    if (bytes(packet)>limits.packet) throw new Problem("size");
+    if (bytes(packet)>limits.packet) throw Problem.size(limits.packet);
     const settings={protocol,rows,languages,prompts,track,requests_sha256:await sha(packet)};
     return {settings,cases,requests};
   }
@@ -138,7 +141,11 @@ const WorldCore = (() => {
   }
   function parseReply(r) {
     if (r.outcome!=="response") return [null,r.outcome];
-    const text=r.output.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g,"");
+    // Match the Python reader's four whitespace characters exactly, including on long replies.
+    let start=0, end=r.output.length;
+    while (start<end&&" \t\r\n".includes(r.output[start])) start++;
+    while (end>start&&" \t\r\n".includes(r.output[end-1])) end--;
+    const text=r.output.slice(start,end);
     if (!text) return [null,"empty"];
     if (/[\n\r]/.test(text)||text.startsWith("\ufeff")) return [null,"invalid_format"];
     try {
@@ -169,7 +176,7 @@ const WorldCore = (() => {
     } catch { throw new Problem("envelope",i); }
   }
   function read(p,text) {
-    if (typeof text!=="string"||bytes(text)>limits.output) throw new Problem("size");
+    if (typeof text!=="string"||bytes(text)>limits.output) throw Problem.size(limits.output);
     const content=text.replace(/^\ufeff/,"");
     const lines=content.split(/\r\n?|\n/,p.cases.length+2);
     if (lines.at(-1)==="") lines.pop();
@@ -236,9 +243,25 @@ const WorldCore = (() => {
     return stats;
   }
   function score(p,source) {
-    const {kind,predictions,failures}=own(source,"rule")
+    const records=own(source,"rule")
       ? {kind:source.rule,predictions:new Map(rules(p,source.rule).map(r=>[r.id,r])),failures:new Map()}
       : read(p,source.answers);
+    return scoreRecords(p,records);
+  }
+  function scoreReply(p,output) {
+    // A single paste has a byte limit of its own. Wrapping it in another JSON
+    // document would charge users for generated field names and escaping.
+    if (typeof output!=="string"||output.length>limits.output||bytes(output)>limits.output)
+      throw Problem.size(limits.output);
+    if (/[\uD800-\uDFFF]/u.test(output)) throw new Problem("envelope",1);
+    if (p.cases.length!==1||p.requests.length!==1||p.requests[0].id!==p.cases[0].id)
+      throw new Problem("identity",1);
+    const id=p.requests[0].id;
+    const [pred,failure]=parseReply({id,outcome:"response",output});
+    return scoreRecords(p,{kind:"raw",predictions:new Map([[id,pred]]),
+      failures:failure?new Map([[id,failure]]):new Map()});
+  }
+  function scoreRecords(p,{kind,predictions,failures}) {
     const items=Object.create(null), languages={}, summary={};
     for (const code of p.settings.languages) {
       const cases=p.cases.filter(c=>c.lang===code);
@@ -281,11 +304,11 @@ const WorldCore = (() => {
     report(p,sources);
     const payload={schema,project:p.settings,sources};
     const data=canonical({...payload,sha256:await sha(canonical(payload))})+"\n";
-    if (bytes(data)>limits.save) throw new Problem("size");
+    if (bytes(data)>limits.save) throw Problem.size(limits.save);
     return data;
   }
   async function restore(data) {
-    if (typeof data!=="string"||bytes(data)>limits.save) throw new Problem("size");
+    if (typeof data!=="string"||bytes(data)>limits.save) throw Problem.size(limits.save);
     try {
       const w=JSON.parse(data);
       if (w.schema!==schema||!shape(w.project,["protocol","rows","languages","prompts","track","requests_sha256"]))
@@ -297,5 +320,5 @@ const WorldCore = (() => {
     } catch(e) { throw new Problem(e.code==="crypto"?"crypto":"workspace"); }
   }
   return Object.freeze({bytes,canonical,jsonl,question,instructions,csv,build,rules,practice,
-    compare,score,report,save,restore,Problem,standard:VeritasCSV.standard,sample});
+    compare,score,scoreReply,report,save,restore,Problem,standard:VeritasCSV.standard,sample});
 })();

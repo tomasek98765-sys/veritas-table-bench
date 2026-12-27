@@ -36,10 +36,10 @@ In einem [dokumentierten Test mit mehreren Fragen pro Durchgang](../../docs/resu
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.2.0** · Entpacke die ZIP-Datei und öffne die angegebene Datei.
+Veritas **1.3.0** · Entpacke die ZIP-Datei und öffne die angegebene Datei.
 
-- [Offline-App (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [Alle 12 Fragensätze (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Offline-App (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [Alle 12 Fragensätze (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien und Prüfsummen (EN)](../../docs/downloads.md)
 
@@ -72,7 +72,7 @@ Veritas bewertete beide Antworten auf die zweite Frage als falsch. Die Zahl stim
 
 > Bei der [tschechischen Frage s09](../../experiments/constrained/README.md) nannten beide Modelle korrekt **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) verwies auf die ausdrücklich ausgeschlossene Zeile SVP-672 statt auf die gefragte Zeile SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) nannte keine Zeile.
 
-**[KI-Fehler ansehen](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#de)**
+**[KI-Fehler ansehen](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#de)** · [Wenn ID und Bezeichnung nicht übereinstimmen](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#de)
 
 ## Eigene KI testen
 
@@ -99,10 +99,10 @@ Im Quellverzeichnis verwendest du `python -BS -m tools.lab practice --out runs/t
 
 > In einem [separaten Test mit Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) stimmte der Wert für **B06** (**−0,120 m**). Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. Deshalb kam Veritas nicht mehr zur Prüfung der Quelle.
 
-[Bewertung](../../docs/scoring.md) · [Lab-Anleitung](../../docs/lab.md) · [Modell anbinden](../../docs/python-reader.md) · [Studie planen](../../docs/fresh-study.md) · [Ergebnisse einreichen](../../docs/submissions.md) · [Durchläufe vergleichen](../../docs/paired-review.md) · [Python-Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Quelltext von START.html](../../START.html)
+[Bewertung](../../docs/scoring.md) · [Lab-Anleitung](../../docs/lab.md) · [Modell anbinden](../../docs/python-reader.md) · [Studie planen](../../docs/fresh-study.md) · [Ergebnisse einreichen](../../docs/submissions.md) · [Durchläufe vergleichen](../../docs/paired-review.md) · [Python-Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [Quelltext von START.html](../../START.html)
 
 </details>
 
-[Studien (EN)](../../docs/research.md) · [Mitmachen (EN)](../../CONTRIBUTING.md)
+[Studien (EN)](../../docs/research.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#de) · [Mitmachen (EN)](../../CONTRIBUTING.md)
 
 [Entwicklung](../../DEVELOPMENT.md) · [Änderungen](../../CHANGELOG.md) · [Sicherheit](../../SECURITY.md) · [MIT-Lizenz](../../LICENSE) · [Datenquellen](../../NOTICE.md)

@@ -134,7 +134,7 @@
     "selector": "Keep spaces out of IDs. Avoid quotation marks in IDs and labels.",
     "decimal": "Check the decimal separator and leading zeros.",
     "duplicateRow": "Each ID and each label must be unique.",
-    "size": "File too large. Use a smaller set.",
+    "size": "The input exceeds the size limit.",
     "csv": "Check the separator, quotes and four columns.",
     "reply": "Each line must be a valid JSONL answer.",
     "envelope": "Check id, prompt_sha256, outcome and output.",

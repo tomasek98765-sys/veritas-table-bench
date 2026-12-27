@@ -15,7 +15,7 @@ from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG, question
-from veritas.world.engine import SAMPLE, build, parse_csv
+from veritas.world.engine import MAX_OUTPUT, SAMPLE, build, parse_csv
 from veritas.world.results import practice, report, restore, rules, save
 from .board import studies
 from .recording import build as recordings
@@ -516,6 +516,84 @@ def check_support(tab):
     other.close()
 
 
+def check_study_return(browser, data):
+    """Stay on the same public request, even when comparing a different pair."""
+    catalog = recordings()
+    sample = catalog["cases"]["s01"]
+    models = catalog["models"]
+    for study, case, key in (("matched", "s29", "small"), ("constrained", "s09", "qwen")):
+        with isolated(browser, data, mobile=True, shortcut=f"?models=1&study={study}#cs") as tab:
+            button = tab.locator("#board-replay")
+            source = tab.locator(".cases-link")
+            require(case in button.text_content() and "GitHub" in source.text_content()
+                    and source.get_attribute("href").endswith(f"/{study}/results/CASES.md"),
+                    "distinguish the external case list from the interactive example")
+            button.tap()
+            require(tab.locator("#replay-index").input_value() == case and
+                    tab.locator("#replay-model-" + key).get_attribute("aria-pressed") == "true" and
+                    tab.locator(".replay-summary.is-bad").is_visible() and
+                    tab.locator("#replay-number.is-good").is_visible(),
+                    "direct example opens a correct reading with a citation error")
+    with isolated(browser, data, mobile=True, shortcut="?replay=s01#cs") as tab:
+        for key, model in models.items():
+            tab.locator("#replay-model-" + key).tap()
+            tab.locator("#replay-board").tap()
+            require(tab.locator("#study-" + model["study"]).get_attribute("aria-pressed") == "true",
+                    "the table opens the selected model's own study")
+            back = tab.locator("#board-replay")
+            require("s01" in back.text_content() and model["name"].split()[0] in back.text_content(),
+                    "study return identifies case and model")
+            layout(tab, "return to " + key)
+            back.tap()
+            require(tab.locator("#replay-index").input_value() == "s01" and
+                    tab.locator("#replay-model-" + key).get_attribute("aria-pressed") == "true" and
+                    tab.locator(".replay-output").text_content() == sample["replies"][key]["output"],
+                    "exact original reply after a table visit")
+        for study in dict.fromkeys(model["study"] for model in models.values()):
+            tab.locator("#replay-board").tap()
+            if tab.locator("#study-" + study).get_attribute("aria-pressed") != "true":
+                tab.locator("#study-" + study).tap()
+            tab.locator("#board-replay").tap()
+            active = tab.locator(".replay-systems [aria-pressed=true]").get_attribute("id")
+            key = active.removeprefix("replay-model-")
+            require(models[key]["study"] == study and
+                    tab.locator("#replay-prompt").input_value() == sample["request"]["prompt"] and
+                    tab.locator(".replay-output").text_content() == sample["replies"][key]["output"],
+                    "same exact request after changing study")
+
+
+def check_feedback_destination(browser, data):
+    """Capture a keyboard activation in memory. Do not visit GitHub or create an issue."""
+    with isolated(browser, data, shortcut="?replay=s02&model=own&extra=PRIVATE_MARKER#cs") as tab:
+        tab.locator("#replay-input").fill("PRIVATE_DRAFT")
+        tab.locator("#replay-feedback summary").click()
+        tab.locator("#replay-subject").select_option("translation")
+        link = tab.locator("#replay-draft")
+        target = link.get_attribute("href")
+        require("PRIVATE" not in target and parse_qs(urlsplit(target).query) == {
+            "template": ["demo_feedback.yml"],
+            "context": [f"Veritas {__version__} · Signal-48 · "
+                        "https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s02&model=own#cs"],
+            "title": ["[Signal-48 / s02 / cs / translation] "],
+        }, "public details and no other fields")
+        requests = []
+
+        def capture(route):
+            req = route.request
+            requests.append((req.method, req.url, req.headers.get("referer"), req.post_data))
+            route.fulfill(content_type="text/html", body="<title>Public draft</title>")
+
+        tab.context.route(target, capture)
+        with tab.expect_popup() as popup:
+            link.press("Enter")
+        other = popup.value
+        require(other.title() == "Public draft" and other.evaluate("window.opener === null"),
+                "draft opens in an isolated tab")
+        require(requests == [("GET", target, None, None)], "no referrer, response text or submission")
+        require(tab.locator("#replay-input").input_value() == "PRIVATE_DRAFT", "draft remains local")
+        other.close()
+
+
 def replay_tour(tab, out: Path, *, mobile, hosted):
     """Check all four original first replies and a private attempt for both prompts."""
     data = recordings()
@@ -534,6 +612,12 @@ def replay_tour(tab, out: Path, *, mobile, hosted):
         local = data["labels"][code]
         description = f"{code} {case} {model}"
         require(tab.locator("#replay-question").text_content() == sample["item"]["question"], description)
+        if mobile:
+            shortcut = tab.locator("#replay-to-score")
+            spoken = shortcut.get_attribute("aria-label")
+            require(shortcut.is_visible() and local["jumpScore"] in spoken and
+                    data["models"][model]["name"] in spoken and
+                    (raw["failure"] or LOCALE[code]["citations"] in spoken), description + " spoken summary")
         require(tab.locator("#replay-prompt").input_value() == sample["request"]["prompt"], "prompt changed")
         require(tab.locator(".replay-output").text_content() == raw["output"], "archived first output changed")
         require(tab.locator("#replay-verdict .replay-summary.is-good").count() == int(raw["passed"]), description)
@@ -630,6 +714,8 @@ def replay_edges(browser, data: bytes, *, hosted):
         field.fill(samples["s10"]["replies"]["qwen"]["output"])
         tab.locator("#replay-evaluate").click()
         require(tab.locator(".replay-summary h2").text_content() == LOCALE["ar"]["wrong_id"], "wrong request")
+        require(samples["s09"]["request"]["id"] in tab.locator(".replay-summary p").first.text_content(),
+                "identify the expected request without echoing pasted content")
         tab.locator("#replay-case-s10").click()
         require(field.input_value() == value and tab.locator(".replay-summary h2").text_content()
                 == LOCALE["ar"]["invalid_format"], "restored draft with its grade")
@@ -640,7 +726,12 @@ def replay_edges(browser, data: bytes, *, hosted):
             tab.locator("#replay-board").click()
             require(tab.locator("#study-constrained").get_attribute("aria-pressed") == "true", "study")
             tab.locator("#board-replay").click()
-            require(parse_qs(urlsplit(tab.url).query) == {"replay": ["s09"]}, "only the recording selector")
+            require(parse_qs(urlsplit(tab.url).query) == {"replay": ["s10"], "model": ["own"]},
+                    "the question and draft selector survive a study visit")
+            require(field.input_value() == value and tab.locator(".replay-summary h2").text_content()
+                    == LOCALE["ar"]["invalid_format"], "a board visit keeps the private draft and verdict")
+            require("PRIVATE" not in tab.url and not tab.locator('a[href*="PRIVATE"]').count(),
+                    "no private content on return from the model table")
         tab.locator("#tab-build").click()
         require(tab.locator("#csv").is_visible() and not urlsplit(tab.url).query, "exit replay")
     with isolated(browser, data, shortcut="?replay=__proto__&model=toString#en") as tab:
@@ -654,6 +745,317 @@ def replay_edges(browser, data: bytes, *, hosted):
         tab.locator("#replay-copy").click()
         require(tab.locator("#replay-prompt").input_value() == samples["s09"]["request"]["prompt"],
                 "opaque document prompt")
+
+
+def replay_grid(tab, data, hosted):
+    """Check each rendered verdict against an independently replayed archive.
+
+    A single turn avoids the cost of hundreds of separate browser RPCs. Exercise
+    native inputs separately below, including focus and clipboard fallbacks.
+    """
+    observed = tab.evaluate("""() => {
+      const byId=id=>document.getElementById("replay-"+id);
+      const options=Array.from(byId("index").options, option=>option.value);
+      const results=[];
+      for (const id of options) {
+        byId("index").value=id;
+        byId("index").dispatchEvent(new Event("change"));
+        const rawRows=[...document.querySelectorAll(".replay-systems button")].map(b=>b.id);
+        for (const control of rawRows) {
+          if (control==="replay-model-own") continue;
+          document.getElementById(control).click();
+          const item=document.querySelector(".replay-summary");
+          const score=name=>byId(name)?.classList.contains("is-plain")?"neutral":
+            (byId(name)?.classList.contains("is-good")??null);
+          const rows=[...document.querySelectorAll("#replay-rows [data-row]")];
+          results.push({
+            id, model:control.slice("replay-model-".length), title:byId("question").textContent,
+            accessible:document.getElementById(control).getAttribute("aria-label"),
+            shortcut:byId("to-score").getAttribute("aria-label"),
+            lang:document.documentElement.lang.split("-")[0],
+            output:document.querySelector(".replay-output").textContent, prompt:byId("prompt").value,
+            passed:item.classList.contains("is-good"), decision:score("number"), citations:score("citation"),
+            sources:[...document.querySelectorAll("#replay-citation .replay-term")].map(e=>e.textContent),
+            focus:rows.map(r=>r.dataset.row),
+            cited:rows.filter(r=>r.classList.contains("is-cited")).map(r=>r.dataset.row),
+            witnesses:rows.filter(r=>r.querySelector(".replay-witness")).map(r=>r.dataset.row),
+            hrefs:[...document.querySelectorAll(".replay-links a")].map(a=>a.href),
+            error:document.getElementById("notice").textContent,
+            rendered:item.textContent
+          });
+        }
+      }
+      return results;
+    }""")
+    expected = {(case, model) for case in data["cases"] for model in data["models"]}
+    require(len(observed) == len(expected) and {(v["id"], v["model"]) for v in observed} == expected,
+            "all case and model combinations")
+    require([v["model"] for v in observed] == list(data["models"]) * len(data["cases"]),
+            "replay buttons follow both studies in their original column order")
+    for result in observed:
+        case, key = result["id"], result["model"]
+        label = f"{case} {key}"
+        sample = data["cases"][case]
+        request = sample["request"]
+        model = data["models"][key]
+        raw = sample["replies"][key]
+        item, gold = sample["item"], sample["item"]["gold"]
+        t = LOCALE[result["lang"]]
+        words = [t["exact"]] if raw["passed"] else [t[issue] for issue in raw["errors"]]
+        require(result["accessible"] == " · ".join([model["name"], *words]) and
+                model["name"] in result["shortcut"] and "undefined" not in result["shortcut"],
+                label + " spoken model and verdict")
+        require(not result["error"] and result["title"] == item["question"] and
+                result["prompt"] == request["prompt"] and result["output"] == raw["output"] and
+                result["passed"] == raw["passed"], label + " original and verdict")
+        require(not any(x in result["rendered"] for x in ("undefined", "{row}", "{id}", "{label}")),
+                label + " interpolation")
+        if gold["status"] == "conflict":
+            require(all(x in result["rendered"] for x in (*gold["citations"], item["query"]["label"])),
+                    label + " both sides of conflict")
+        if gold["status"] == "unknown":
+            missing = "label" if sample["byCode"] else "id"
+            require(item["query"][missing] in result["rendered"], label + " missing selector")
+        matches = {sample["byCode"], sample["byLabel"]} - {None}
+        required = set(gold["citations"])
+        cited = set()
+        wrong = set()
+        if raw["failure"]:
+            require(result["decision"] is result["citations"] is None, label + " ungraded invalid")
+        else:
+            p = json.loads(raw["output"])
+            require(result["sources"] == p["citations"], label + " individual row IDs in citation order")
+            cited = set(p["citations"])
+            wrong = cited - required
+            if gold["status"] == "conflict" and p["status"] == "answer":
+                wrong = cited
+            decision = p["status"] == gold["status"] and not (set(raw["errors"]) & {"wrong_unit", "wrong_value"})
+            evidence = "neutral" if not decision and not required and not cited else cited == required and not wrong
+            require(result["decision"] == decision and result["citations"] == evidence,
+                    label + " split verdict")
+            if gold["status"] == "answer":
+                explanation = data["labels"][result["lang"]]["extraRows"].format(id=item["query"]["id"])
+                require((explanation in result["rendered"]) == (decision and required < cited),
+                        label + " distinguish extra citations from wrong or missing rows")
+        existing = {row["id"] for row in json.loads(request["prompt"].splitlines()[-1])["rows"]}
+        focused = (matches | cited | {sample["excluded"]} | set(sample["tied"])) & existing
+        require(set(result["focus"]) == focused and set(result["cited"]) == wrong & existing, label + " evidence")
+        require(set(result["witnesses"]) == (matches if gold["status"] != "answer" else set()),
+                label + " partial matches")
+        if hosted:
+            root = "https://github.com/tomasek98765-sys/veritas-table-bench/blob/" + model["commit"] + "/"
+            require(result["hrefs"] == [
+                root + "experiments/signal48/frozen/suite/questions.jsonl#L" + str(sample["line"]),
+                root + model["path"] + "#L" + str(raw["line"]),
+                root + "experiments/" + model["study"] + "/README" +
+                (".cs.md" if result["lang"] == "cs" else ".md")], label + " sources")
+        else:
+            require(not result["hrefs"], label + " offline")
+    return len(observed)
+
+
+def replay_navigation(tab, data):
+    """Walk every single-filter change and check retained focus, request and location."""
+    def coordinates(case):
+        return case["topic"], case["style"], case["item"]["lang"], case["item"]["gold"]["status"]
+
+    cases = data["cases"]
+    steps = []
+    for current, sample in cases.items():
+        for other, target in cases.items():
+            change = [i for i, (a, b) in enumerate(zip(coordinates(sample), coordinates(target))) if a != b]
+            if len(change) != 1:
+                continue
+            topic, _, _, status = coordinates(target)
+            action = ("topic", "skip", "case-" + other, "kind-" + status)[change[0]]
+            steps.append([current, action, topic, other])
+    require(len(steps) == 48 * (3 + 1 + 1 + 2), "complete set of adjacent public questions")
+    # Keep one chosen reader, one draft per request and a harmless query marker.
+    # This also exercises re-rendering with a filled-in field under a different question.
+    observed = tab.evaluate("""([steps, questions]) => {
+      const byId=id=>document.getElementById("replay-"+id);
+      function set(id, value) {
+        const node=byId(id);
+        node.value=value;
+        node.dispatchEvent(new Event("change"));
+      }
+      byId("model-own").click();
+      for (const id of Object.keys(questions)) {
+        set("index",id);
+        const box=byId("input");
+        if (box.value) return "shared draft for "+id;
+        box.value="LOCAL_ONLY_"+id;
+        box.dispatchEvent(new Event("input"));
+      }
+      for (const [current, action, topic, next] of steps) {
+        set("index",current);
+        if (action==="topic") set("topic",topic);
+        else byId(action).click();
+        const share=byId("url");
+        const link=share?new URL(share.value):null;
+        if (byId("index").value!==next || byId("topic").value!==topic ||
+            document.activeElement!==byId(action) || byId("input").value!=="LOCAL_ONLY_"+next ||
+            byId("prompt").value!==questions[next] ||
+            byId("question").lang!==byId("prompt").lang ||
+            byId("case-"+next).getAttribute("aria-pressed")!=="true" ||
+            (link && (link.searchParams.get("replay")!==next || link.searchParams.get("model")!=="own" ||
+                      link.href.includes("LOCAL_ONLY_") || link.href.includes("PRIVATE_MARKER"))) ||
+            location.href.includes("LOCAL_ONLY_") || document.querySelector("a[href*='LOCAL_ONLY_']") ||
+            !document.getElementById("notice").hidden) return [current, action, next, document.activeElement.id];
+      }
+      return steps.length;
+    }""", [steps, {key: value["request"]["prompt"] for key, value in cases.items()}])
+    require(observed == len(steps), f"changing one filter loses selection, focus or privacy at {observed}")
+    # WebKit limits history writes. Check the final address after the burst settles.
+    tab.wait_for_function("""next => {
+      const url=new URL(location.href);
+      return url.searchParams.get("replay")===next && url.searchParams.get("model")==="own";
+    }""", arg=steps[-1][-1])
+    require("LOCAL_ONLY_" not in tab.url, "a draft reached the address bar")
+    return observed
+
+
+def check_feedback(tab, code, case, model):
+    """Build the public draft without opening GitHub or submitting an issue."""
+    base = "https://tomasek98765-sys.github.io/veritas-table-bench/"
+    href = f"{base}?replay={case}" + ("" if model == "qwen" else f"&model={model}") + "#" + code
+    expected = f"Veritas {__version__} · Signal-48 · {href}"
+    tab.evaluate("probe.copy=false")
+    tab.locator("#replay-link").click()
+    manual = tab.locator("#replay-url")
+    require(manual.input_value() == href and manual.evaluate(
+        "e=>e===document.activeElement&&e.readOnly&&e.selectionStart===0&&e.selectionEnd===e.value.length"),
+        "manual link copy")
+    tab.evaluate("probe.copy=true")
+    tab.locator("#replay-link").click()
+    require(manual.is_hidden() and tab.evaluate("probe.text") == href, "canonical public link")
+    tab.locator("#replay-feedback summary").click()
+    require(tab.locator(".replay-context").text_content() == expected, "visible context")
+    draft = tab.locator("#replay-draft")
+    for topic in ("scoring", "translation", "navigation"):
+        tab.locator("#replay-subject").select_option(topic)
+        url = urlsplit(draft.get_attribute("href"))
+        require((url.scheme, url.netloc, url.path, url.fragment) ==
+                ("https", "github.com", "/tomasek98765-sys/veritas-table-bench/issues/new", "") and
+                draft.get_attribute("rel") == "noopener noreferrer", "draft destination")
+        require(parse_qs(url.query) == {"template": ["demo_feedback.yml"], "context": [expected],
+                                       "title": [f"[Signal-48 / {case} / {code} / {topic}] "]}, "public fields only")
+    layout(tab, code + " review draft")
+    tab.locator("#replay-feedback summary").click()
+    require(tab.evaluate("probe.sent") == [], "no automatic sharing")
+
+
+def explore(browser, data, out, *, hosted):
+    samples = recordings()
+    with isolated(browser, data, shortcut="?replay=s09#en") as tab:
+        views = replay_grid(tab, samples, hosted)
+        print("all first replies", views, flush=True)
+    with isolated(browser, data, mobile=True, shortcut="?replay=s01&model=own&extra=PRIVATE_MARKER#ar") as tab:
+        steps = replay_navigation(tab, samples)
+        print("filter transitions", steps, flush=True)
+    with isolated(browser, data, mobile=True, shortcut="?replay=s09&other=PRIVATE_MARKER#cs") as tab:
+        tab.evaluate(LOCAL_CONTROLS)
+        def selected(case):
+            require(tab.locator("#replay-index").input_value() == case, "selected " + case)
+            require(tab.locator("#replay-prompt").input_value() == samples["cases"][case]["request"]["prompt"],
+                    "matched task " + case)
+        selected("s09")
+        tab.locator("#replay-kind-conflict").tap()
+        selected("s08")
+        require(tab.locator("#replay-kind-conflict").evaluate("e=>e===document.activeElement"), "choice focus")
+        tab.locator("#replay-kind-unknown").tap()
+        selected("s36")
+        tab.locator("#replay-skip").uncheck()
+        selected("s47")
+        tab.locator("#replay-topic").select_option("level")
+        selected("s02")
+        tab.locator("#replay-kind-conflict").tap()
+        selected("s01")
+        shot(tab, out, "touch-cs-conflict")
+        tab.locator("#replay-to-score").tap()
+        require(tab.locator("#replay-stage").evaluate("e=>e===document.activeElement"), "jump to replies")
+        tab.locator("#replay-to-source").tap()
+        require(tab.locator("#replay-source").evaluate("e=>e===document.activeElement"), "jump to evidence")
+        tab.locator("#replay-model-own").tap()
+        for case in ("s01", "s02", "s18"):
+            tab.locator("#replay-index").select_option(case)
+            selected(case)
+            field = tab.locator("#replay-input")
+            require(not field.input_value(), "a fresh draft")
+            sample = samples["cases"][case]
+            valid = {k: v for k, v in sample["item"]["gold"].items() if k != "pair"}
+            field.fill(encoded(valid).decode())
+            tab.locator("#replay-evaluate").tap()
+            require(tab.locator(".replay-summary.is-good").is_visible() and
+                    tab.locator(".replay-detail.is-good").count() == 2, case + " own correct answer")
+            if case == "s01":
+                # Both witnesses exist but neither can support a numeric answer to a conflict.
+                bad = dict(valid, status="answer", value="-11.32", unit="cm")
+                field.fill(encoded(bad).decode())
+                tab.locator("#replay-evaluate").tap()
+                require(tab.locator("tr.is-cited").count() == tab.locator(".replay-detail.is-bad").count() == 2,
+                        "both witnesses cannot support a number")
+            field.fill("PRIVATE_DRAFT_" + case)
+        for case in ("s02", "s01", "s18"):
+            tab.locator("#replay-index").select_option(case)
+            require(tab.locator("#replay-input").input_value() == "PRIVATE_DRAFT_" + case, "restore " + case)
+        if hosted:
+            check_feedback(tab, "cs", "s18", "own")
+            tab.locator("#replay-model-qwen").tap()
+            check_feedback(tab, "cs", "s18", "qwen")
+            for code in LANGUAGES:
+                switch(tab, code)
+                tab.locator("#replay-index").select_option("s02")
+                check_feedback(tab, code, "s02", "qwen")
+                require(not tab.locator('a[href*="PRIVATE"]').count(), "no private links")
+        else:
+            require(not tab.locator("#replay-feedback, #replay-link, a[href^='http']").count(), "offline only")
+    return dict(cases=list(samples["cases"]), models=list(samples["models"]), checked_views=views,
+                filter_transitions=steps, local_attempts=True, private_link_checks=hosted,
+                language_tour_views=len(LANGUAGES) * 2 * 4)
+
+
+def check_reply_limits(browser, data, *, hosted):
+    """Measure pasted UTF-8 bytes before adding generated JSON, then recover on edit."""
+    for form in (("replay", "one") if hosted else ("replay",)):
+        shortcut = "?try=1#en" if form == "one" else "?replay=s01&model=own#en"
+        with isolated(browser, data, shortcut=shortcut) as tab:
+            field = tab.locator("#one-reply" if form == "one" else "#replay-input")
+            grade = tab.locator("#" + form + "-evaluate")
+            alert = tab.locator("#notice")
+            field.fill("saved draft")
+            blocked = field.evaluate("""(e,n)=>{
+              e.select();
+              const paste=text=>e.dispatchEvent(new InputEvent("beforeinput",
+                {cancelable:true,inputType:"insertFromPaste",data:text}));
+              return [paste("a".repeat(n)),paste("č".repeat(n/2)+"!")];
+            }""", MAX_OUTPUT)
+            require(blocked == [True, False] and field.input_value() == "saved draft",
+                    form + " accept exact replacement and block oversized paste")
+            require(alert.is_visible() and "2 MiB" in alert.text_content(), form + " paste warning")
+            field.fill("second draft")
+            require(alert.is_hidden(), form + " clear error on edit")
+            field.evaluate("""(e,n)=>{
+              e.value="č".repeat(n/2)+"!";
+              e.dispatchEvent(new Event("input"));
+            }""", MAX_OUTPUT)
+            require(field.input_value() == "second draft" and alert.is_visible() and "2 MiB" in alert.text_content() and
+                    LOCALE["en"]["size"] in alert.text_content(), form + " UTF-8 paste limit")
+            require(alert.evaluate("e=>e===document.activeElement"), form + " error focus")
+            field.fill("{}")
+            require(alert.is_hidden(), form + " clear error on edit")
+            if form == "replay":
+                gold = recordings()["cases"]["s01"]["item"]["gold"]
+                reply = encoded({k: v for k, v in gold.items() if k != "pair"})
+                field.evaluate("""(e,[text,n])=>{
+                  e.value=text+" ".repeat(n);
+                  e.dispatchEvent(new Event("input"));
+                }""", [reply.decode(), MAX_OUTPUT - len(reply)])
+                grade.click()
+                require(alert.is_hidden() and tab.locator(".replay-summary.is-good").is_visible(),
+                        "grade original bytes at the exact limit")
+                tab.locator("#replay-clear").click()
+                require(not field.input_value() and field.evaluate("e=>e.wrap") == "soft", "large draft cleared")
 
 
 def check(browser, data: bytes, out: Path, *, hosted=False):
@@ -671,9 +1073,13 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
         with isolated(browser, data, mobile=mobile) as tab:
             replay_tour(tab, out, mobile=mobile, hosted=hosted)
     replay_edges(browser, data, hosted=hosted)
+    check_reply_limits(browser, data, hosted=hosted)
+    proof = explore(browser, data, out, hosted=hosted)
     if hosted:
         with isolated(browser, data) as tab:
             check_support(tab)
+        check_feedback_destination(browser, data)
+        check_study_return(browser, data)
         check_shortcuts(browser, data)
     print("static exercises", flush=True)
     with isolated(browser, data, scripts=False, mobile=True) as tab:
@@ -692,10 +1098,9 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     print("browser preferences", flush=True)
     selected = preferences(browser, data)
     return dict(html_sha256=digest(data), browser=browser.version, languages=list(LANGUAGES),
-                preferences=selected, recording=dict(cases=["s09", "s10"], models=["qwen", "smol"],
-                                                     views=len(LANGUAGES) * 2 * 4, local_attempts=True),
+                preferences=selected, recording=proof,
                 layouts=["1320x880", "320x760 touch simulation"], roundtrip=results,
-                external_network_requests=0, scripts_disabled=True)
+                external_network_requests=0, scripts_disabled=True, single_reply_bytes=MAX_OUTPUT)
 
 
 def main():

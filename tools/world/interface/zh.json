@@ -134,7 +134,7 @@
     "selector": "编号中不能有空格，编号和名称中不能有引号。",
     "decimal": "请检查小数分隔符及多余的前导零。",
     "duplicateRow": "每个编号和每个名称都必须唯一。",
-    "size": "文件过大，请减少数据量。",
+    "size": "输入数据超过大小限制。",
     "csv": "请检查分隔符、引号以及是否正好有四列。",
     "reply": "每行必须是有效的 JSONL 回答。",
     "envelope": "请检查 id、prompt_sha256、outcome 和 output。",

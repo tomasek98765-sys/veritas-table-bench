@@ -36,10 +36,10 @@ Veritas 根据表格核对 AI 的回答，检查数值、单位和引用的具�
 <details>
 <summary>下载</summary>
 
-Veritas **1.2.0** · 解压 ZIP 文件后，打开下方对应的文件。
+Veritas **1.3.0** · 解压 ZIP 文件后，打开下方对应的文件。
 
-- [离线应用 (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [离线应用 (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（英文）](../../docs/downloads.md)
 
@@ -72,7 +72,7 @@ Veritas 判定第二个问题的两个回答均有误。虽然引用行中的数
 
 > 在[捷克语问题 s09](../../experiments/constrained/README.md) 中，两个模型都给出了正确的压力 **99.32 kPa**。[Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) 引用了明确排除的 SVP-672，而题目要求的是 SVP-861。[SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) 没有引用任何行。
 
-**[回放 AI 的错误](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#zh)**
+**[回放 AI 的错误](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#zh)** · [当编号与名称冲突时](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#zh)
 
 ## 测试自己的 AI
 
@@ -99,10 +99,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 > 在[单独测试 Qwen3-1.7B 时（英文）](../../experiments/gguf/corrections.md)，模型给出了 **B06** 的正确数值 **−0.120 m**。多出的一个引号导致 JSON 格式无效，Veritas 因此在检查引用之前就停止了评分。
 
-[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [START.html 源代码](../../START.html)
+[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [START.html 源代码](../../START.html)
 
 </details>
 
-[研究资料（英文）](../../docs/research.md) · [参与贡献（英文）](../../CONTRIBUTING.md)
+[研究资料（英文）](../../docs/research.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#zh) · [参与贡献（英文）](../../CONTRIBUTING.md)
 
 [开发](../../DEVELOPMENT.md) · [更新记录](../../CHANGELOG.md) · [安全](../../SECURITY.md) · [MIT 许可证](../../LICENSE) · [数据来源](../../NOTICE.md)

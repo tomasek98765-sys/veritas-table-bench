@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 <details>
 <summary>Ke stažení</summary>
 
-Veritas **1.2.0** · Rozbal ZIP a otevři uvedený soubor.
+Veritas **1.3.0** · Rozbal ZIP a otevři uvedený soubor.
 
-- [Aplikace offline (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [Všech 12 sad otázek (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
+- [Aplikace offline (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [Všech 12 sad otázek (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
 
 Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další soubory a kontrolní součty](docs/downloads.md#jak-ověřit-stažený-soubor)
 
@@ -72,7 +72,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 > V [české otázce s09](experiments/constrained/README.cs.md) oba modely správně uvedly **99,32 kPa**. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) místo požadovaného SVP-861 citoval výslovně vyloučený řádek SVP-672. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) neuvedl žádnou citaci.
 
-**[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)**
+**[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)** · [Když název odporuje kódu](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s01#cs) · [Ověřit bez internetu](docs/replay-case.cs.md)
 
 ## Jak otestovat vlastní AI
 
@@ -99,10 +99,10 @@ Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --
 
 > V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
 
-[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
+[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 
 </details>
 
-[Přehled studií](docs/research.cs.md) · [Jak přispět](CONTRIBUTING.md)
+[Přehled studií](docs/research.cs.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#cs) · [Jak přispět](CONTRIBUTING.md)
 
 [Vývoj](DEVELOPMENT.md) · [Změny](CHANGELOG.md) · [Bezpečnost](SECURITY.md) · [Licence MIT](LICENSE) · [Původ dat](NOTICE.md)

@@ -8,8 +8,9 @@ from veritas.submission import check_conditions
 from .portable import ROOT
 
 # The order here is editorial. Never sort different tasks or decoding methods by score.
-GROUPS = ("constrained", "gguf", "districts", "signal48")
+GROUPS = ("constrained", "matched", "gguf", "districts", "signal48")
 ARCHIVE = "6c6c81e4de2cff9c0d417a120299240e45301e7f"
+SIZE_ARCHIVE = "febfcdfa1c05a364fe983630f5f2ba69c2ee95bc"
 PACKETS = {
     "Districts-576": (576, "2c90e7786511d4c7ff10a3f9c084102be0b5e2266798ef3ebb77bef6c013efdf",
                       "b240bf9a4ade85df36586e03fe4099f1ba4b934e751b0d4a614ab77aaff2e703"),
@@ -17,11 +18,14 @@ PACKETS = {
                   "f74cf26ba2e1d7914c065bbfcc05a284127339667d19d8fe1cdaf2942f617efe"),
 }
 PLANS = {
+    "matched": "a6a5bd40e639721fc00f23ea8cad1a7f4c12a90c6b1eb5b88c9fd602e7bf8739",
     "districts": "a0485d548356909ad7fbb3bc14476420f110b1a199450a73bb87a0e858dba998",
     "signal48": "5f07464d125af7cfe215fa63337e82daf0b9aa3d3128a9b02851c68f46ab78a2",
     "gguf": "401d87fab38501000c5652942a34b47b6f15dded8495fdf974b804112791f703",
     "constrained": "767d9fb534e872202aef2b37b519a31e348f68a383cf9f1fd64f26b99d8a4a4a",
 }
+SIZES = (("small", "qwen2.5-0.5b-instruct-q8_0.gguf", "Qwen2.5-0.5B Q8_0"),
+         ("large", "qwen2.5-1.5b-instruct-q8_0.gguf", "Qwen2.5-1.5B Q8_0"))
 SMALL = (("window", "Window 6 conditional LM", "Window 6"), ("gru", "GRU conditional LM", "GRU"))
 GGUF = (("qwen", "Qwen3-1.7B-Q8_0.gguf", "Qwen3-1.7B Q8_0"),
         ("smol", "SmolLM3-Q4_K_M.gguf", "SmolLM3-3B Q4_K_M"))
@@ -42,7 +46,7 @@ def group(name: str, report: dict) -> dict:
         raise ValueError(f"{name} requires its pinned packet, references and plan")
     systems = [r["manifest"]["system"] for r in report["runs"]]
     check_conditions(systems, require_known=True)
-    paired = GGUF if name in ("constrained", "gguf") else SMALL
+    paired = {"constrained": GGUF, "gguf": GGUF, "matched": SIZES}.get(name, SMALL)
     models = []
     for (folder, model, label), run in zip(paired, report["runs"], strict=True):
         manifest = run["manifest"]
@@ -82,9 +86,9 @@ def studies() -> list[dict]:
     for name in GROUPS:
         path = f"experiments/{name}/results/" + ("signal.json" if name == "gguf" else "study.json")
         data = group(name, json.loads(read_file(ROOT / path)))
-        data["commit"] = ARCHIVE
+        data["commit"] = SIZE_ARCHIVE if name == "matched" else ARCHIVE
         data["report"] = path
-        if name == "constrained":
-            data["cases"] = "experiments/constrained/results/CASES.md"
+        if name in ("constrained", "matched"):
+            data["cases"] = f"experiments/{name}/results/CASES.md"
         result.append(data)
     return result

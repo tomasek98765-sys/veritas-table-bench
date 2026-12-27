@@ -1,6 +1,6 @@
-# Veritas Table Bench 1.2.0 · Offline studies
+# Veritas Table Bench 1.3.0 · Offline studies
 
-[Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md)
+[Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md) · [Paired Qwen2.5 study](../experiments/matched/README.md)
 
 ## Open an example
 
@@ -12,12 +12,12 @@ Download [Districts-576.html](demo/Districts-576.html) and open it locally. On G
 
 ## One download
 
-Download [**Veritas-1.2.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP includes the examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Download [**Veritas-1.3.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP includes the examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Goal | Start in the research ZIP |
 | --- | --- |
 | Practice or test your CSV in 14 languages | **languages/Veritas-Languages.html** · The original study questions and results retain their recorded languages. |
-| Replay the 99.32 kPa citation error | **languages/Veritas-Languages.html** → **Replay the AI error** · Choose s09 or s10 and inspect the first replies. |
+| Replay the 99.32 kPa citation error | **languages/Veritas-Languages.html** → **Replay the AI error** · Start with s09 or s10, then compare s32, s15 and s05. All 48 questions are available. See **developer/docs/replay-case.md** for the terminal commands. |
 | Try three questions | **explore/FirstSteps.html** |
 | [Compare two rules or systems](lab.md) | **Lab.py** · **guides/lab.html** |
 | [Verify returns](returns.md) | **share/Veritas-Return.pyz** · **guides/returns.html** |
@@ -39,7 +39,7 @@ Download [**Veritas-1.2.0.zip**](https://raw.githubusercontent.com/tomasek98765-
 | Set up a new comparison | **guides/fresh-study.html** |
 | Compare word order or remove one municipality | **explore/Filters.html** · **guides/filters.html** |
 | Import existing data without sending a request | **guides/batch-responses.html** |
-| Install 1.2.0 or review the original release | **share/veritas_table_bench-1.2.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
+| Install 1.3.0 or review the original release | **share/veritas_table_bench-1.3.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
 
 Keep [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt) alongside **Names-240.zip**. Keep [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt) alongside **Beroun-576.zip** and **Placement-768.zip**. These share the same 12 municipalities. Keep [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt) alongside **Filters-756.zip** and **Order-1512.zip**. These share the same 55 source rows. Keep **CREDIT.txt** alongside **Districts-576.zip**. The [data credit](../experiments/districts/CREDIT.txt) describes the two Czech Statistical Office editions, the 100 selected cells and the changes. The Territories pilot has its own [credit](../examples/study/territories/README.md). Never give the full collection, source tree, reports or answer keys to a reader.
 
@@ -58,11 +58,20 @@ From a trusted **source checkout**, use `python -BS -m tools.recheck`. It checks
 
 A successful check retains measured errors, including the JUnit failures. The receipt counts 9,636 neural replies across Signal (96), Districts (1,152), row removal (684), Filters (1,512), Order (3,024), Beroun (1,152), Placement (1,536) and Names (480). It records 4,848 additional deterministic rule checks separately. The shared-error analysis reuses earlier responses and adds no new model calls. By default **regenerated_replies** is zero. To also run the two small local models again, use `python -B -m tools.recheck --inference` in the [pinned numerical environment](../experiments/signal48/MODELS.md). A replay verifies existing results. Report independent evaluations separately.
 
+The [Signal-48 replay](replay-case.md) covers two additional studies on the same public questions. Their first replies have separate records and do not enter the 9,636 above. From **developer/** or the repository root, verify both studies without loading any weights.
+
+~~~sh
+python -BS -m experiments.constrained.verify
+python -BS -m experiments.matched.verify
+~~~
+
+Separately, `python -BS -m experiments.size_pair.verify` checks the [93 preserved Qwen3 replies](../experiments/size_pair/README.md). One attempted request has an unknown outcome after an interruption. This pair has no score and does not appear in the replay.
+
 The [retrospective citation check](criteria.md) is a separate audit. Rebuild it with `python -BS -m experiments.criteria --out runs/criteria` and compare the generated **SHA256SUMS** to **audit/criteria/SHA256SUMS**. It shares the original first attempts.
 
 ## Build from source
 
-In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. The package and dashboard are at 1.2.0. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
+In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. The package and dashboard are at 1.3.0. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

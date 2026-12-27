@@ -36,10 +36,10 @@ Veritas एआई के जवाब का मिलान तालिका 
 <details>
 <summary>डाउनलोड</summary>
 
-Veritas **1.2.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
+Veritas **1.3.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
 
-- [ऑफ़लाइन ऐप (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [सवालों के सभी 12 सेट (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [ऑफ़लाइन ऐप (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [सवालों के सभी 12 सेट (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub पर **Source code (zip)** में सोर्स कोड मिलता है। [अन्य फ़ाइलें और चेकसम (अंग्रेज़ी)](../../docs/downloads.md)
 
@@ -72,7 +72,7 @@ Veritas ने दूसरे सवाल के दोनों जवाब 
 
 > [चेक भाषा के सवाल s09](../../experiments/constrained/README.md) में दोनों मॉडलों ने सही दबाव **99.32 kPa** बताया। [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) ने माँगी गई पंक्ति SVP-861 की जगह साफ़ तौर पर बाहर रखी गई पंक्ति SVP-672 का संदर्भ दिया। [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) ने किसी पंक्ति का संदर्भ नहीं दिया।
 
-**[AI की गलती देखें](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#hi)**
+**[AI की गलती देखें](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#hi)** · [जब आईडी और नाम मेल न खाएँ](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#hi)
 
 ## अपने AI को परखें
 
@@ -99,10 +99,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
 
-[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
+[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
 
 </details>
 
-[अध्ययन (अंग्रेज़ी में)](../../docs/research.md) · [योगदान कैसे दें (अंग्रेज़ी में)](../../CONTRIBUTING.md)
+[अध्ययन (अंग्रेज़ी में)](../../docs/research.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#hi) · [योगदान कैसे दें (अंग्रेज़ी में)](../../CONTRIBUTING.md)
 
 [विकास](../../DEVELOPMENT.md) · [बदलाव](../../CHANGELOG.md) · [सुरक्षा](../../SECURITY.md) · [MIT लाइसेंस](../../LICENSE) · [डेटा के स्रोत](../../NOTICE.md)

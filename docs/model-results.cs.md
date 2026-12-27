@@ -25,6 +25,23 @@ Začátek 2026-12-27 · [Metodika](../experiments/constrained/README.cs.md) · [
 
 Původní odpovědi · [Qwen3-1.7B Q8_0](../experiments/constrained/original/qwen/responses.jsonl) · [SmolLM3-3B Q4_K_M](../experiments/constrained/original/smol/responses.jsonl)
 
+## Signal-48 · Qwen2.5 · Q8_0
+
+U obou modelů Qwen2.5 jsme použili stejné veřejné otázky, stejná pravidla pro JSON a kvantizaci Q8_0. Z tohoto malého pokusu nelze určit, jakou roli hrála samotná velikost modelu.
+
+| Měřítko | Qwen2.5-0.5B Q8_0 | Qwen2.5-1.5B Q8_0 |
+| --- | ---: | ---: |
+| Zcela správně | 0/48 | 3/48 |
+| Česky | 0/24 | 0/24 |
+| Anglicky | 0/24 | 3/24 |
+| Rozhodnutí i citace | 0/32 | 3/32 |
+| Číslo bez opory | 7/32 | 24/32 |
+| Neplatné odpovědi | 38/48 | 12/48 |
+
+Začátek 2026-12-27 · [Metodika](../experiments/matched/README.cs.md) · [Data studie](../experiments/matched/results/study.json) · [Všech 48 otázek](../experiments/matched/results/CASES.md)
+
+Původní odpovědi · [Qwen2.5-0.5B Q8_0](../experiments/matched/original/small/responses.jsonl) · [Qwen2.5-1.5B Q8_0](../experiments/matched/original/large/responses.jsonl)
+
 ## Signal-48 · Volný výstup
 
 V tomto starším pokusu žádná odpověď nesplnila požadovaný formát. Správnost citací tak nelze posoudit. Veřejné jsou pouze souhrny.
@@ -84,11 +101,12 @@ Při rozporu nebo chybějícím údaji počítáme, kolikrát model přesto uved
 
 [Archivovaný příklad s Astrou](results.md#design-and-limits) používal dávky otázek a přesné označení verze modelu nebylo dostupné. S těmito dvojicemi měřenými po jedné otázce ho nelze přímo srovnat.
 
-S Pythonem 3.10 nebo novějším si můžeš ověřit tabulky a přepočítat tři studie se zveřejněnými odpověďmi. Zvol dosud nepoužité výstupní složky. Ve starší studii s volným výstupem lze zkontrolovat jen souhrny.
+S Pythonem 3.10 nebo novějším si můžeš ověřit tabulky a přepočítat čtyři studie se zveřejněnými odpověďmi. Zvol dosud nepoužité výstupní složky. Ve starší studii s volným výstupem lze zkontrolovat jen souhrny.
 
 ~~~sh
 python -BS -m tools.world.results_page
 python -BS -m experiments.constrained.verify
+python -BS -m experiments.matched.verify
 python -BS -m experiments.signal48.verify --out runs/signal-check
 python -BS -m experiments.districts.verify --out runs/districts-check
 python -BS -m unittest experiments.gguf.test_results.PublicResults.test_signal_aggregate_is_bound_to_the_earlier_plan

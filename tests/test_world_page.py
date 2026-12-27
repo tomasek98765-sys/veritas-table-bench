@@ -70,6 +70,23 @@ class WorldPageTests(unittest.TestCase):
         self.assertNotIn("<", script_data(hostile))
         self.assertNotIn("\u2028", script_data(hostile))
 
+    def test_field_boundaries_and_small_text_have_sufficient_palette_contrast(self):
+        palette = dict(re.findall(r"--([a-z]+):#([0-9a-f]{3,6})\b", self.css))
+
+        def luminance(rgb):
+            if len(rgb) == 3:
+                rgb = "".join(x * 2 for x in rgb)
+            self.assertEqual(len(rgb), 6)
+            channels = [v / 255 for v in bytes.fromhex(rgb)]
+            linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels]
+            return sum(c * weight for c, weight in zip(linear, (.2126, .7152, .0722), strict=True))
+
+        for foreground, threshold in (("soft", 4.5), ("ink", 4.5), ("green", 4.5), ("edge", 3), ("focus", 3)):
+            for background in (palette["paper"], palette["bg"], palette["tint"], "f9fbfa"):
+                low, high = sorted(map(luminance, (palette[foreground], background)))
+                with self.subTest(foreground=foreground, background=background):
+                    self.assertGreaterEqual((high + .05) / (low + .05), threshold)
+
     def test_hosted_links_are_localized_optional_and_isolated_from_the_offline_release(self):
         self.assertEqual(set(SUPPORT), set(LANGUAGES))
         self.assertNotIn("supportLinks", self.script)
@@ -115,8 +132,8 @@ class WorldPageTests(unittest.TestCase):
         self.assertEqual(data.count("href="), len(dom.network))
         self.assertNotRegex(data, r'href="(?!#)')
         self.assertEqual(set(dom.ids), {"top", *LANGUAGES})
-        self.assertEqual(len(dom.details), 1 + 4 * len(LANGUAGES))
-        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 27 + 8))
+        self.assertEqual(len(dom.details), 1 + 6 * len(LANGUAGES))
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 8))
         for code in LANGUAGES:
             self.assertEqual(data.count(code + " · SHA-256 · "), 1)
 

@@ -134,7 +134,7 @@
     "selector": "Pas d’espaces dans les identifiants ni de guillemets dans les identifiants et libellés.",
     "decimal": "Vérifiez le séparateur décimal et les zéros en tête.",
     "duplicateRow": "Chaque identifiant et chaque libellé doivent être uniques.",
-    "size": "Fichier trop volumineux. Réduisez le jeu de données.",
+    "size": "Les données dépassent la taille autorisée.",
     "csv": "Vérifiez le séparateur, les guillemets et les quatre colonnes.",
     "reply": "Chaque ligne doit contenir une réponse JSONL valide.",
     "envelope": "Vérifiez id, prompt_sha256, outcome et output.",

@@ -4,7 +4,7 @@
   border:1px solid var(--line);border-radius:.6rem;
   color:var(--ink);font-size:.9rem;font-weight:625;text-decoration:none;
 }
-.star {font:1.23rem/1 system-ui,sans-serif;color:#b57700}
+.star {font:1.23rem/1 system-ui,sans-serif;color:#946000}
 .support-short {display:none}
 .support:hover,.support:focus-visible {border-color:var(--edge);background:var(--bg)}
 .paper .support {margin-block-start:.8rem}
@@ -58,6 +58,21 @@
 .web-link:hover {text-decoration-thickness:2px}
 .issue {flex-basis:100%;display:flex;flex-wrap:wrap;column-gap:.7rem;align-items:baseline}
 .issue .web-link {display:inline-flex;align-items:center;min-block-size:2.75rem}
+.replay-follow {margin-block-start:.9rem;display:grid;grid-template-columns:auto 1fr;
+  align-items:start;gap:.6rem 1.1rem}
+.replay-follow .disclosure {border-radius:.8rem;box-shadow:none}
+.replay-follow summary {padding-block:.72rem}
+.replay-feedback-body {display:grid;gap:.55rem}
+.replay-context {padding:.58rem .72rem;background:var(--bg);border-radius:.48rem;
+  font:500 .84rem/1.53 var(--mono);overflow-wrap:anywhere}
+.replay-feedback-body select {flex:1 1 11rem}
+.replay-feedback-body a {display:inline-flex;align-items:center;min-block-size:2.8rem}
+#replay-url {inline-size:100%;border:1px solid var(--edge);background:white;
+  border-radius:.58rem;padding:.68rem;grid-column:1/-1;grid-row:2}
+@media (max-width:52rem) {
+  .replay-follow {grid-template-columns:1fr}
+}
+@media print {.replay-follow {display:none}}
 #share-reply {margin-block-start:.8rem}
 .card-dialog {inline-size:42rem;max-inline-size:min(42rem,96vw);padding:clamp(.85rem,3vw,1.4rem)}
 .card-art {display:block;inline-size:100%;block-size:auto;border-radius:.72rem;margin-block:1rem}
@@ -116,4 +131,8 @@
   .model-table tr:not(.measure-exact) th,.model-table .measure-exact .stat {font-size:.85rem}
   .board-panel>.help,.board-sources {padding:.78rem}
   .study-choice,.study-choice span+span {font-size:.88rem}
+}
+@media (forced-colors:active) {
+  .study-choice[aria-pressed=true] {border-color:Highlight;outline:2px solid Highlight;outline-offset:-3px}
+  .study-choice[aria-pressed=true]:focus-visible {outline:2px dashed ButtonText;outline-offset:2px}
 }

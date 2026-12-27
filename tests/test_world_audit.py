@@ -6,12 +6,42 @@ import unittest
 
 from veritas.world import LANGUAGES
 from tools.world.audit import matrix, verify
+from tools.world.review_fields import check_terms, inventory, revision
+from tools.world.review_page import review
+from tools.world.hosted import labels as hosted_labels
 from veritas.world.engine import SAMPLE, build, parse_csv
 from veritas.world.results import practice, report
 from veritas.protocol import Requests, digest, encoded
 
 
 class InternationalCoverage(unittest.TestCase):
+    def test_public_wording_and_its_fingerprint_are_included_in_the_review(self):
+        fields = inventory()
+        page = review().decode()
+        hosted = hosted_labels()
+        for code, groups in fields.items():
+            stamp = revision(code, groups)
+            self.assertIn(code + " · SHA-256 · " + stamp, page)
+            for k, v in hosted[code].items():
+                self.assertEqual(groups["web"].get(k, groups["replay"].get(k)), v)
+            changed = deepcopy(groups)
+            changed["web"]["privacy"] += "!"
+            self.assertNotEqual(stamp, revision(code, changed))
+
+    def test_factual_anchors_reject_plausible_but_incorrect_translation_changes(self):
+        original = inventory()["cs"]
+        for key, field, before, replacement in (
+            ("replay", "pairs", "48", "84"), ("replay", "chooseCase", "48", "28"),
+            ("web", "signalNote", "16", "15"), ("replay", "sizeNote", "Q8_0", "Q4_0"),
+            ("web", "privacy", "GitHub", "Web"), ("replay", "invalid", "null", "0"),
+            ("replay", "brief", "SVP-861", "SVP-672"), ("interface", "header", "id,label", "label,id"),
+        ):
+            groups = deepcopy(original)
+            self.assertIn(before, groups[key][field])
+            groups[key][field] = groups[key][field].replace(before, replacement)
+            with self.assertRaises(ValueError):
+                check_terms("cs", groups)
+
     def test_instruction_and_question_matrix(self):
         manifest = matrix()
         self.assertEqual(len(set(manifest["packet_sha256"].values())), 30)
@@ -19,7 +49,8 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual(manifest["sample"]["pairs"], 91)
         self.assertEqual(manifest["distinct_requests"], 4704)
         self.assertEqual(manifest["question_instruction_track_combinations"], 392)
-        self.assertEqual(set(manifest["replay_labels"].values()), {27})
+        self.assertEqual(set(manifest["replay_labels"].values()), {51})
+        self.assertEqual(set(manifest["web_labels"].values()), {43})
         self.assertEqual(set(manifest["interface_labels"].values()), {130})
         self.assertEqual(manifest["sample"]["statuses"], dict(answer=56, conflict=56, unknown=56))
 

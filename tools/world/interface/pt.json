@@ -134,7 +134,7 @@
     "selector": "Evite espaços nos IDs e aspas nos IDs e nomes.",
     "decimal": "Confira o separador decimal e os zeros à esquerda.",
     "duplicateRow": "Cada ID e cada nome devem ser únicos.",
-    "size": "Arquivo muito grande. Use menos dados.",
+    "size": "Os dados excedem o limite de tamanho.",
     "csv": "Confira o separador, as aspas e as quatro colunas.",
     "reply": "Cada linha deve conter uma resposta JSONL válida.",
     "envelope": "Confira id, prompt_sha256, outcome e output.",

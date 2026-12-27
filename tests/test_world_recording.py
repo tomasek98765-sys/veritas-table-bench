@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from itertools import product
 import shutil
 import subprocess
 import unittest
@@ -9,7 +10,7 @@ from unittest.mock import patch
 
 from experiments.constrained.verify import FROZEN, ORIGINAL
 from tools.world import recording
-from tools.world.portable import HERE, core, script_data
+from tools.world.portable import HERE, ROOT, core, script_data
 from tools.world.review_page import review
 from veritas.protocol import Study, digest, encoded, suites
 from veritas.scoring import _errors
@@ -57,7 +58,7 @@ class RecordingTests(unittest.TestCase):
     def test_exact_frozen_reader_inputs_no_answer_key(self):
         task = Study.create(suites(str(FROZEN / "suite")))
         task.verify(FROZEN / "Signal-48.zip")
-        self.assertEqual(list(self.samples), ["s09", "s10"])
+        self.assertEqual(list(self.samples), [f"s{i:02}" for i in range(1, 49)])
         for case, lang, line, pin in [
             ("s09", "cs", 9, "d150acc86c755d2799363a9a2358a5657a4575180e0edc0006f75515b1c9d556"),
             ("s10", "en", 10, "1c8908240cbc3444f0a99f19e4319e668fbb0fd45b4f032d767572dac01a66b8"),
@@ -87,9 +88,10 @@ class RecordingTests(unittest.TestCase):
             "s09": {"qwen": ["missing_citations", "bad_citations"], "smol": ["missing_citations"]},
             "s10": {"qwen": [], "smol": ["invalid_format"]},
         }
-        for case, sample in self.samples.items():
-            self.assertEqual(set(sample["replies"]), set(expected[case]))
-            for model, reply in sample["replies"].items():
+        for case, verdicts in expected.items():
+            sample = self.samples[case]
+            for model in verdicts:
+                reply = sample["replies"][model]
                 line = 25 if case == "s09" else 16
                 self.assertEqual(reply["line"], line)
                 source = ORIGINAL / model / "responses.jsonl"
@@ -101,6 +103,81 @@ class RecordingTests(unittest.TestCase):
                 self.assertEqual(reply["errors"], expected[case][model])
                 self.assertEqual(reply["passed"], not expected[case][model])
                 self.assertEqual(reply["failure"], parse_reply(record)[1])
+
+    def test_exact_grid_and_selectors_recovered_from_public_question(self):
+        task = Study.create(suites(str(FROZEN / "suite")))
+        cells = {}
+        for case, sample in self.samples.items():
+            request, item = sample["request"], sample["item"]
+            query, gold = item["query"], item["gold"]
+            self.assertEqual(int(case[1:]), sample["line"])
+            self.assertEqual(request["id"], task.ids["custom", case])
+            self.assertIn(request, task.packet.records)
+            self.assertEqual(request["prompt_sha256"], digest(request["prompt"].encode()))
+            body = json.loads(request["prompt"].splitlines()[-1])
+            self.assertEqual(set(body), {"document", "questions", "rows"})
+            self.assertEqual(body["questions"], [dict(lang=item["lang"], doc="signal-" + sample["topic"],
+                                                     question=item["question"], id=request["id"])])
+            self.assertEqual({row["unit"] for row in body["rows"]}, {sample["unit"]})
+            for key, field in (("id", "byCode"), ("label", "byLabel")):
+                self.assertIn(query[key], item["question"])
+                self.assertEqual([r["id"] for r in body["rows"] if r[key] == query[key]],
+                                 [sample[field]] if sample[field] else [])
+            matches = {sample["byCode"], sample["byLabel"]}
+            if None in matches:
+                self.assertEqual((gold["status"], gold["citations"]), ("unknown", []))
+            else:
+                self.assertEqual(gold["status"], "answer" if len(matches) == 1 else "conflict")
+                self.assertEqual(set(gold["citations"]), matches)
+            self.assertEqual(len(sample["tied"]), 2 if gold["status"] == "answer" else 0)
+            if sample["excluded"]:
+                self.assertNotIn(sample["excluded"], gold["citations"])
+                self.assertIn(sample["excluded"], item["question"])
+            self.assertEqual(sample["style"], "excluded" if sample["excluded"] else "direct")
+            cells[sample["topic"], item["lang"], sample["style"], gold["status"]] = item
+        self.assertEqual(set(cells), set(product(("illuminance", "temperature", "level", "pressure"),
+                         ("cs", "en"), ("direct", "excluded"), ("answer", "conflict", "unknown"))))
+        for (topic, lang, style, status), item in cells.items():
+            other = cells[topic, "en" if lang == "cs" else "cs", "direct" if style == "excluded"
+                          else "excluded", status]
+            self.assertEqual(item["query"], other["query"])
+            for k in ("status", "value", "unit", "citations"):
+                self.assertEqual(item["gold"][k], other["gold"][k])
+
+    def test_every_line_and_verdict_recoverable_from_an_unedited_journal(self):
+        stored = json.loads(script_data(self.data))
+        self.assertEqual(stored["modelOrder"], list(self.data["models"]))
+        self.assertEqual(stored["modelOrder"], list(recording.JOURNALS))
+        for key, model in self.data["models"].items():
+            self.assertRegex(model["commit"], r"^[0-9a-f]{40}$")
+            raw = (ROOT / model["path"]).read_bytes()
+            self.assertEqual(digest(raw), recording.JOURNALS[key])
+            rows = list(map(json.loads, raw.splitlines()))
+            self.assertEqual(len(rows), 48)
+            seen = set()
+            for sample in self.samples.values():
+                self.assertEqual(set(sample["replies"]), set(self.data["models"]))
+                r = sample["replies"][key]
+                seen.add(r["line"])
+                original = rows[r["line"] - 1]
+                self.assertEqual(original["id"], sample["request"]["id"])
+                self.assertEqual(original["prompt_sha256"], sample["request"]["prompt_sha256"])
+                self.assertEqual(original["output"], r["output"])
+                parsed, invalid = parse_reply(original)
+                expected = [invalid] if invalid else _errors(sample["item"]["gold"], parsed)
+                self.assertEqual((r["failure"], r["errors"], r["passed"]), (invalid, expected, not expected))
+            self.assertEqual(seen, set(range(1, 49)))
+
+    def test_untranslated_slots_and_extra_markup_stop_the_build(self):
+        original = json.loads((HERE / "recording.json").read_bytes())
+        real_read = recording.read_file
+        for bad in ("{id} {row}", "{id} {label} {row} {id}", "{id} {label} {row} {extra}",
+                    "{id} {label} {row} <img>", "{id} {label} {row} {"):
+            original["ar"]["conflictReason"] = bad
+            with patch.object(recording, "read_file", side_effect=lambda path:
+                              encoded(original) if path.name == "recording.json" else real_read(path)):
+                with self.assertRaisesRegex(ValueError, "placeholder"):
+                    recording.labels()
 
     def test_modified_study_cannot_silently_change_the_recording(self):
         with patch.dict(recording.JOURNALS, qwen="0" * 64):
@@ -125,11 +202,37 @@ class RecordingTests(unittest.TestCase):
         self.assertEqual(len({r["play"] for r in labels.values()}), len(LANGUAGES))
 
     @unittest.skipUnless(NODE, "Node.js is optional")
+    def test_single_reply_byte_limit_ignores_generated_wrapping_and_preserves_batch_limits(self):
+        sample = self.samples["s01"]
+        answer = encoded({k: v for k, v in sample["item"]["gold"].items() if k != "pair"}).decode()
+        source = "\n".join((core(), (HERE / "single.js").read_text(encoding="utf-8"),
+                            "const data=" + script_data(sample) + ",answer=" + script_data(answer) + ";", r"""
+          const cap=WorldData.limits.output, bytes=WorldCore.bytes;
+          const atMax=answer+" ".repeat(cap-bytes(answer)), accent="č".repeat(cap/2);
+          const answers=WorldCore.jsonl([{id:data.request.id,prompt_sha256:data.request.prompt_sha256,
+            outcome:"response",output:atMax}]);
+          function attempt(text,sample=data) {
+            try {const r=checkSingle(sample,text);return r.failure||r.passed;}
+            catch(e) {return e.code;}
+          }
+          const values=[attempt(atMax),attempt(atMax+" "),attempt(accent),attempt(accent+" "),
+            attempt("\t".repeat(cap)),attempt("\ufeff"+answer),attempt("\uD800"),
+            attempt(answer,{...data,request:{...data.request,id:"other"}})];
+          try {WorldCore.score({cases:[data.item],requests:[data.request]},{answers});}
+          catch(e) {values.push(e.code);}
+          process.stdout.write(JSON.stringify(values));
+        """))
+        run = subprocess.run([NODE, "-"], input=source.encode(), capture_output=True, timeout=30)
+        self.assertEqual(run.returncode, 0, run.stderr[:500])
+        self.assertEqual(json.loads(run.stdout), [True, "size", "invalid_format", "size", "empty",
+                                                  "invalid_format", "envelope", "identity", "size"])
+
+    @unittest.skipUnless(NODE, "Node.js is optional")
     def test_single_replies_match_the_study_parser_and_scorer(self):
         expected, groups = [], []
         for sample in self.samples.values():
             group = list(variants(sample))
-            self.assertEqual(len(group), 30)
+            self.assertEqual(len(group), 28 + len(self.data["models"]))
             groups.append([sample, group])
             for output in group:
                 prediction, failure = parse_reply(dict(id=sample["request"]["id"],

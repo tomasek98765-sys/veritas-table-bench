@@ -2,9 +2,10 @@
 const ModelBoard=(()=>{
   const fromUrl=new URLSearchParams(location.search).get("study");
   let selected=Math.max(0,WebData.studies.findIndex(s=>s.name===fromUrl));
-  const mode=s=>s.name==="gguf"?"plain":s.name==="constrained"?"constrained":"trained";
+  const mode=s=>({gguf:"plain",constrained:"constrained",matched:"size"}[s.name]||"trained");
+  const description=(s,w)=>s.name==="matched"?bdi("Qwen2.5 · Q8_0","ltr"):w[mode(s)];
 
-  function show(main,external,test) {
+  function show(main,external,test,returnTo) {
     const w=WebData.labels[S.ui];
     document.title="Veritas Table Bench · "+w.board+" · "+locale.name;
     const nav=el("fieldset","studies",el("legend","caption",w.study));
@@ -17,7 +18,7 @@ const ModelBoard=(()=>{
       const docs=WebData.repo+"/blob/"+current.commit+"/";
       for (const [i,b] of [...nav.querySelectorAll("button")].entries())
         b.setAttribute("aria-pressed",String(i===selected));
-      const cap=el("caption","",bdi(current.task,"ltr")," · ",w[key]);
+      const cap=el("caption","",bdi(current.task,"ltr")," · ",description(current,w));
       const row=el("tr","",el("th","",w.measure));
       for (const m of models) row.append(el("th","",bdi(m.model,"ltr")));
       for (const th of row.children) th.scope="col";
@@ -41,7 +42,7 @@ const ModelBoard=(()=>{
       }
       table.append(body);
       const note=el("p","help",w[key+"Note"]);
-      if (current.cases) note.prepend(el("strong","signal-warning",w.signalNote));
+      if (current.name==="constrained") note.prepend(el("strong","signal-warning",w.signalNote));
       const method="experiments/"+current.name+"/README"+(S.ui==="cs"?".cs":"")+".md";
       const source=el("section","board-sources",el("p","help",w.started," ",bdi(current.date,"ltr")," · ",
         external(w.method,docs+method)," · ",external(w.evidence,docs+current.report)));
@@ -51,11 +52,18 @@ const ModelBoard=(()=>{
         source.append(raw);
       }
       if (current.cases) {
-        const links=external(w.cases,docs+current.cases);
+        const links=external(el("span","",bdi("GitHub","ltr")," · ",w.cases),docs+current.cases);
         links.classList.add("cases-link");
-        source.append(group(links,button(RecordingData.labels[S.ui].play,"board-replay",()=>{
+        const words=RecordingData.labels[S.ui];
+        const id=returnTo?.id||(current.name==="matched"?"s29":"s09");
+        const first=RecordingData.modelOrder.find(k=>RecordingData.models[k].study===current.name);
+        const model=returnTo?.study===current.name?returnTo.key:first;
+        const play=returnTo?el("span","",returnTo.study===current.name?t.back:words.question," · ",
+          bdi(id,"ltr")," · ",model==="own"?words.open:bdi(RecordingData.models[model].name.split(" ")[0],"ltr")):
+          el("span","",words.play," · ",bdi(id,"ltr"));
+        source.append(group(links,button(play,"board-replay",()=>{
           WebDemo.leave();
-          SignalReplay.open();
+          SignalReplay.open(id,model);
         },"outline","arrow")));
       }
       content.replaceChildren(el("div","panel board-panel",table,note,source),help);
@@ -70,7 +78,7 @@ const ModelBoard=(()=>{
         } catch { /* The selected study is still available in memory. */ }
         draw();
       },"study-choice");
-      choice.append(el("span","",w[mode(s)]));
+      choice.append(el("span","",description(s,w)));
       choice.setAttribute("aria-controls",content.id);
       nav.append(choice);
     });

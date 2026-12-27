@@ -42,7 +42,17 @@
     "inBrowser": "Místní kontrola",
     "cases": "Všech 48 otázek",
     "started": "Začátek",
-    "signalNote": "Ani jeden model správně nevyřešil žádný z 32 případů s rozporem nebo chybějícím údajem. SmolLM3 měl v této skupině 16 neplatných odpovědí."
+    "signalNote": "Ani jeden model správně nevyřešil žádný z 32 případů s rozporem nebo chybějícím údajem. SmolLM3 měl v této skupině 16 neplatných odpovědí.",
+    "feedback": "Zpětná vazba k otázce",
+    "subject": "Čeho se připomínka týká?",
+    "scoring": "Hodnocení",
+    "translation": "Překlad",
+    "navigation": "Ovládání",
+    "draft": "Otevřít návrh na GitHubu",
+    "link": "Kopírovat odkaz na otázku",
+    "privacy": "Odkaz otevře veřejné zadání bez tvé odpovědi. GitHub předvyplní pouze téma a níže uvedené údaje. Zveřejnění potvrzuješ na GitHubu.",
+    "sizeNote": "U obou modelů Qwen2.5 jsme použili stejné veřejné otázky, stejná pravidla pro JSON a kvantizaci Q8_0. Z tohoto malého pokusu nelze určit, jakou roli hrála samotná velikost modelu.",
+    "pairs": "Ve dvou samostatných měřeních dostala každá dvojice modelů stejných 48 veřejných otázek. Vyber model a prohlédni si jeho první odpověď."
   },
   "de": {
     "open": "Eigene KI testen",
@@ -87,7 +97,17 @@
     "inBrowser": "Lokale Prüfung",
     "cases": "Alle 48 Fragen",
     "started": "Start",
-    "signalNote": "Keines der Modelle löste einen der 32 Fälle mit fehlenden oder widersprüchlichen Angaben vollständig. Bei SmolLM3 waren 16 dieser Antworten ungültig."
+    "signalNote": "Keines der Modelle löste einen der 32 Fälle mit fehlenden oder widersprüchlichen Angaben vollständig. Bei SmolLM3 waren 16 dieser Antworten ungültig.",
+    "feedback": "Feedback zu dieser Frage",
+    "subject": "Wozu möchtest du etwas anmerken?",
+    "scoring": "Bewertung",
+    "translation": "Übersetzung",
+    "navigation": "Bedienung",
+    "draft": "Entwurf auf GitHub öffnen",
+    "link": "Fragenlink kopieren",
+    "privacy": "Der Link öffnet die öffentliche Frage ohne deine Antwort. Nur das Thema und die folgenden Angaben werden vorausgefüllt. Du entscheidest auf GitHub über die Veröffentlichung.",
+    "sizeNote": "Beide Qwen2.5-Modelle nutzten dieselben öffentlichen Fragen, dieselben JSON-Regeln und die Quantisierung Q8_0. Diese kleine Studie kann den Einfluss der Modellgröße nicht isolieren.",
+    "pairs": "Die beiden Modellpaare beantworteten dieselben 48 öffentlichen Fragen in getrennten Studien. Wähle ein Modell, um seine erste Antwort zu sehen."
   },
   "en": {
     "open": "Test your AI",
@@ -132,7 +152,17 @@
     "inBrowser": "Scored locally",
     "cases": "All 48 questions",
     "started": "Started",
-    "signalNote": "Neither model passed any of the 32 cases with conflicting or missing data. SmolLM3 returned 16 invalid replies in this group."
+    "signalNote": "Neither model passed any of the 32 cases with conflicting or missing data. SmolLM3 returned 16 invalid replies in this group.",
+    "feedback": "Feedback on this question",
+    "subject": "What would you like to comment on?",
+    "scoring": "Scoring",
+    "translation": "Translation",
+    "navigation": "Navigation",
+    "draft": "Open a draft on GitHub",
+    "link": "Copy question link",
+    "privacy": "The link opens the public question without your reply. Only the topic and the details below are prefilled. You choose whether to publish on GitHub.",
+    "sizeNote": "Both Qwen2.5 models used the same public questions, JSON rules and Q8_0 quantization. This small study cannot isolate the effect of model size.",
+    "pairs": "The two pairs were recorded in separate studies on the same 48 public questions. Select a model to see its first reply."
   },
   "es": {
     "open": "Probar tu IA",
@@ -177,7 +207,17 @@
     "inBrowser": "Control local",
     "cases": "Las 48 preguntas",
     "started": "Inicio",
-    "signalNote": "Ningún modelo acertó en los 32 casos con datos contradictorios o ausentes. SmolLM3 dio 16 respuestas no válidas en este grupo."
+    "signalNote": "Ningún modelo acertó en los 32 casos con datos contradictorios o ausentes. SmolLM3 dio 16 respuestas no válidas en este grupo.",
+    "feedback": "Comentarios sobre esta pregunta",
+    "subject": "¿Sobre qué quieres opinar?",
+    "scoring": "Puntuación",
+    "translation": "Traducción",
+    "navigation": "Navegación",
+    "draft": "Abrir borrador en GitHub",
+    "link": "Copiar enlace a la pregunta",
+    "privacy": "El enlace abre la pregunta pública sin tu respuesta. Solo se rellenan el tema y los datos de abajo. Tú decides si publicas el comentario en GitHub.",
+    "sizeNote": "Ambos modelos Qwen2.5 usaron las mismas preguntas públicas, las mismas reglas de JSON y la cuantización Q8_0. Este pequeño estudio no permite aislar el efecto del tamaño del modelo.",
+    "pairs": "Las dos parejas se evaluaron en estudios separados con las mismas 48 preguntas públicas. Selecciona un modelo para ver su primera respuesta."
   },
   "fr": {
     "open": "Tester votre IA",
@@ -222,7 +262,17 @@
     "inBrowser": "Évaluation locale",
     "cases": "Les 48 questions",
     "started": "Début",
-    "signalNote": "Aucun des deux modèles n’a réussi un seul des 32 cas de données absentes ou contradictoires. SmolLM3 a produit 16 réponses invalides dans ce groupe."
+    "signalNote": "Aucun des deux modèles n’a réussi un seul des 32 cas de données absentes ou contradictoires. SmolLM3 a produit 16 réponses invalides dans ce groupe.",
+    "feedback": "Votre avis sur cette question",
+    "subject": "Sur quoi porte votre remarque ?",
+    "scoring": "Notation",
+    "translation": "Traduction",
+    "navigation": "Navigation",
+    "draft": "Ouvrir un brouillon sur GitHub",
+    "link": "Copier le lien de la question",
+    "privacy": "Le lien ouvre la question publique sans votre réponse. Seuls le sujet et les détails ci-dessous sont préremplis. Vous décidez de publier ou non sur GitHub.",
+    "sizeNote": "Les deux modèles Qwen2.5 ont utilisé les mêmes questions publiques, les mêmes règles JSON et la quantification Q8_0. Cette petite étude ne permet pas d’isoler l’effet de la taille du modèle.",
+    "pairs": "Les deux paires ont été évaluées séparément sur les mêmes 48 questions publiques. Choisissez un modèle pour voir sa première réponse."
   },
   "pt": {
     "open": "Testar sua IA",
@@ -267,7 +317,17 @@
     "inBrowser": "Avaliação local",
     "cases": "As 48 perguntas",
     "started": "Início",
-    "signalNote": "Nenhum dos modelos acertou qualquer um dos 32 casos com dados conflitantes ou ausentes. O SmolLM3 deu 16 respostas inválidas nesse grupo."
+    "signalNote": "Nenhum dos modelos acertou qualquer um dos 32 casos com dados conflitantes ou ausentes. O SmolLM3 deu 16 respostas inválidas nesse grupo.",
+    "feedback": "Comentário sobre esta pergunta",
+    "subject": "Sobre o que você quer comentar?",
+    "scoring": "Pontuação",
+    "translation": "Tradução",
+    "navigation": "Navegação",
+    "draft": "Abrir rascunho no GitHub",
+    "link": "Copiar link da pergunta",
+    "privacy": "O link abre a pergunta pública sem a sua resposta. Apenas o tema e os dados abaixo são preenchidos. Você decide se quer publicar no GitHub.",
+    "sizeNote": "Os dois modelos Qwen2.5 usaram as mesmas perguntas públicas, as mesmas regras de JSON e a quantização Q8_0. Este pequeno estudo não permite isolar o efeito do tamanho do modelo.",
+    "pairs": "Os dois pares foram avaliados em estudos separados com as mesmas 48 perguntas públicas. Selecione um modelo para ver a primeira resposta dele."
   },
   "ru": {
     "open": "Проверить свой ИИ",
@@ -312,7 +372,17 @@
     "inBrowser": "Проверка локально",
     "cases": "Все 48 вопросов",
     "started": "Начало",
-    "signalNote": "Ни одна из моделей не решила ни одного из 32 заданий с пропусками или противоречиями. В этой группе 16 ответов SmolLM3 имели неверный формат."
+    "signalNote": "Ни одна из моделей не решила ни одного из 32 заданий с пропусками или противоречиями. В этой группе 16 ответов SmolLM3 имели неверный формат.",
+    "feedback": "Отзыв об этом вопросе",
+    "subject": "Что вы хотите прокомментировать?",
+    "scoring": "Оценка",
+    "translation": "Перевод",
+    "navigation": "Навигация",
+    "draft": "Открыть черновик на GitHub",
+    "link": "Скопировать ссылку на вопрос",
+    "privacy": "По ссылке откроется общедоступный вопрос без вашего ответа. Заполняются только тема и сведения ниже. Решение о публикации на GitHub принимаете вы.",
+    "sizeNote": "Для обеих моделей Qwen2.5 использовали одни и те же открытые вопросы, правила JSON и квантование Q8_0. Это небольшое исследование не позволяет выделить влияние размера модели.",
+    "pairs": "Две пары моделей проверялись отдельно на одних и тех же 48 открытых вопросах. Выберите модель, чтобы увидеть её первый ответ."
   },
   "zh": {
     "open": "测试你的 AI",
@@ -357,7 +427,17 @@
     "inBrowser": "本地评分",
     "cases": "全部 48 道题",
     "started": "开始日期",
-    "signalNote": "在 32 道数据冲突或缺失的题目中，两个模型都没有完全答对任何一道。SmolLM3 在这组题中有 16 条无效回答。"
+    "signalNote": "在 32 道数据冲突或缺失的题目中，两个模型都没有完全答对任何一道。SmolLM3 在这组题中有 16 条无效回答。",
+    "feedback": "对这道题的反馈",
+    "subject": "你想反馈哪方面的问题？",
+    "scoring": "评分",
+    "translation": "翻译",
+    "navigation": "操作",
+    "draft": "在 GitHub 上打开草稿",
+    "link": "复制题目链接",
+    "privacy": "链接会打开公开题目，不含你的回复。草稿只会预填主题和下方信息。是否在 GitHub 上发布由你决定。",
+    "sizeNote": "两个 Qwen2.5 模型使用了相同的公开题目、JSON 规则和 Q8_0 量化方式。这项小规模研究无法单独衡量模型大小的影响。",
+    "pairs": "两组模型在不同的研究中回答了相同的 48 道公开题。选择模型即可查看它的首次回复。"
   },
   "ja": {
     "open": "AI を試す",
@@ -402,7 +482,17 @@
     "inBrowser": "端末内で採点",
     "cases": "全 48 問",
     "started": "開始日",
-    "signalNote": "データに矛盾や欠落がある 32 問では、両モデルとも完全正解が 0 件でした。このうち SmolLM3 の回答は 16 件が無効でした。"
+    "signalNote": "データに矛盾や欠落がある 32 問では、両モデルとも完全正解が 0 件でした。このうち SmolLM3 の回答は 16 件が無効でした。",
+    "feedback": "この問題へのフィードバック",
+    "subject": "どの点についてですか？",
+    "scoring": "採点",
+    "translation": "翻訳",
+    "navigation": "操作性",
+    "draft": "GitHub で下書きを開く",
+    "link": "問題のリンクをコピー",
+    "privacy": "リンク先には公開された問題だけが表示され、あなたの回答は含まれません。事前入力されるのは項目と下記の情報だけです。公開するかどうかは GitHub で決められます。",
+    "sizeNote": "二つの Qwen2.5 モデルで公開問題と JSON の規則をそろえ、どちらも Q8_0 で量子化しました。この小規模な調査だけではモデルの規模による影響を切り分けられません。",
+    "pairs": "同じ公開問題 48 問を使い、二組のモデルを別々に評価しました。モデルを選ぶと最初の回答を確認できます。"
   },
   "hi": {
     "open": "अपना AI जाँचें",
@@ -447,7 +537,17 @@
     "inBrowser": "स्थानीय जाँच",
     "cases": "सभी 48 सवाल",
     "started": "शुरुआत",
-    "signalNote": "विरोधाभासी या अधूरी जानकारी वाले 32 सवालों में से कोई भी सवाल किसी मॉडल ने पूरी तरह सही हल नहीं किया। इस समूह में SmolLM3 के 16 जवाब अमान्य थे।"
+    "signalNote": "विरोधाभासी या अधूरी जानकारी वाले 32 सवालों में से कोई भी सवाल किसी मॉडल ने पूरी तरह सही हल नहीं किया। इस समूह में SmolLM3 के 16 जवाब अमान्य थे।",
+    "feedback": "इस सवाल पर राय दें",
+    "subject": "आप किस बारे में राय देना चाहते हैं?",
+    "scoring": "मूल्यांकन",
+    "translation": "अनुवाद",
+    "navigation": "इस्तेमाल में आसानी",
+    "draft": "GitHub पर मसौदा खोलें",
+    "link": "सवाल का लिंक कॉपी करें",
+    "privacy": "लिंक में सार्वजनिक सवाल खुलेगा। आपका जवाब इसमें शामिल नहीं होगा। सिर्फ़ विषय और नीचे दी गई जानकारी पहले से भरी होगी। GitHub पर प्रकाशित करने का फैसला आपका है।",
+    "sizeNote": "दोनों Qwen2.5 मॉडलों के लिए वही सार्वजनिक सवाल, JSON के नियम और Q8_0 क्वांटाइज़ेशन इस्तेमाल हुए। इस छोटे अध्ययन से सिर्फ़ मॉडल के आकार का असर अलग नहीं किया जा सकता।",
+    "pairs": "दो अलग अध्ययनों में मॉडलों की दोनों जोड़ियों से वही 48 सार्वजनिक सवाल पूछे गए। किसी मॉडल का पहला जवाब देखने के लिए उसे चुनें।"
   },
   "bn": {
     "open": "নিজের AI পরীক্ষা করুন",
@@ -492,7 +592,17 @@
     "inBrowser": "স্থানীয় যাচাই",
     "cases": "সব ৪৮টি প্রশ্ন",
     "started": "শুরু",
-    "signalNote": "তথ্যে অমিল বা ঘাটতি থাকা ৩২টি প্রশ্নের একটিরও সম্পূর্ণ সঠিক উত্তর কোনো মডেল দেয়নি। এই দলে SmolLM3-এর ১৬টি উত্তর অবৈধ ছিল।"
+    "signalNote": "তথ্যে অমিল বা ঘাটতি থাকা ৩২টি প্রশ্নের একটিরও সম্পূর্ণ সঠিক উত্তর কোনো মডেল দেয়নি। এই দলে SmolLM3-এর ১৬টি উত্তর অবৈধ ছিল।",
+    "feedback": "এই প্রশ্ন নিয়ে মতামত",
+    "subject": "কোন বিষয়ে মতামত দিতে চান?",
+    "scoring": "মূল্যায়ন",
+    "translation": "অনুবাদ",
+    "navigation": "ব্যবহারের সুবিধা",
+    "draft": "GitHub-এ খসড়া খুলুন",
+    "link": "প্রশ্নের লিংক কপি করুন",
+    "privacy": "লিংকে প্রকাশ্য প্রশ্নটি খুলবে। আপনার উত্তর এতে থাকবে না। শুধু বিষয় ও নিচের তথ্যগুলো আগে থেকে পূরণ করা হবে। GitHub-এ প্রকাশ করবেন কি না তা আপনি ঠিক করবেন।",
+    "sizeNote": "দুটি Qwen2.5 মডেলেই একই প্রকাশ্য প্রশ্ন, JSON-এর নিয়ম ও Q8_0 কোয়ান্টাইজেশন ব্যবহার করা হয়েছে। এই ছোট গবেষণায় মডেলের আকারের প্রভাব আলাদাভাবে নির্ণয় করা যায় না।",
+    "pairs": "দুটি আলাদা গবেষণায় দুই জোড়া মডেলকে একই ৪৮টি প্রকাশ্য প্রশ্ন করা হয়েছে। কোনো মডেলের প্রথম উত্তর দেখতে সেটি বেছে নিন।"
   },
   "id": {
     "open": "Uji AI Anda",
@@ -537,7 +647,17 @@
     "inBrowser": "Dinilai lokal",
     "cases": "Semua 48 pertanyaan",
     "started": "Mulai",
-    "signalNote": "Tidak satu pun model berhasil menjawab dengan tepat satu pun dari 32 kasus dengan data yang bertentangan atau hilang. SmolLM3 memberi 16 jawaban tidak valid dalam kelompok ini."
+    "signalNote": "Tidak satu pun model berhasil menjawab dengan tepat satu pun dari 32 kasus dengan data yang bertentangan atau hilang. SmolLM3 memberi 16 jawaban tidak valid dalam kelompok ini.",
+    "feedback": "Masukan tentang pertanyaan ini",
+    "subject": "Apa yang ingin Anda komentari?",
+    "scoring": "Penilaian",
+    "translation": "Terjemahan",
+    "navigation": "Navigasi",
+    "draft": "Buka draf di GitHub",
+    "link": "Salin tautan pertanyaan",
+    "privacy": "Tautan membuka pertanyaan publik tanpa jawaban Anda. Hanya topik dan rincian di bawah ini yang diisi otomatis. Anda memutuskan apakah akan menerbitkannya di GitHub.",
+    "sizeNote": "Kedua model Qwen2.5 menggunakan pertanyaan publik, aturan JSON, dan kuantisasi Q8_0 yang sama. Studi kecil ini tidak dapat memisahkan pengaruh ukuran model dari faktor lain.",
+    "pairs": "Dua pasang model diuji secara terpisah dengan 48 pertanyaan publik yang sama. Pilih model untuk melihat jawaban pertamanya."
   },
   "ar": {
     "open": "اختبر الذكاء الاصطناعي",
@@ -582,7 +702,17 @@
     "inBrowser": "تقييم محلي",
     "cases": "الأسئلة الـ 48",
     "started": "بداية الدراسة",
-    "signalNote": "لم ينجح أي من النموذجين في أي حالة من الحالات الـ 32 ذات البيانات المتعارضة أو الناقصة. قدّم SmolLM3 في هذه المجموعة 16 إجابة غير صالحة."
+    "signalNote": "لم ينجح أي من النموذجين في أي حالة من الحالات الـ 32 ذات البيانات المتعارضة أو الناقصة. قدّم SmolLM3 في هذه المجموعة 16 إجابة غير صالحة.",
+    "feedback": "ملاحظات حول هذا السؤال",
+    "subject": "ما موضوع ملاحظتك؟",
+    "scoring": "التقييم",
+    "translation": "الترجمة",
+    "navigation": "التنقل",
+    "draft": "فتح مسودة على GitHub",
+    "link": "نسخ رابط السؤال",
+    "privacy": "يفتح الرابط السؤال العام من دون إجابتك. لا تُملأ مسبقًا إلا خانة الموضوع والتفاصيل أدناه. أنت من يقرر النشر على GitHub.",
+    "sizeNote": "استُخدمت الأسئلة العامة نفسها وقواعد JSON نفسها والتكميم Q8_0 في كلا نموذجي Qwen2.5. لا يمكن لهذه الدراسة الصغيرة عزل أثر حجم النموذج.",
+    "pairs": "اختبرنا مجموعتين من النماذج، في كل منهما نموذجان، في دراستين منفصلتين باستخدام الأسئلة المنشورة الـ٤٨ نفسها. اختر نموذجًا لعرض إجابته الأولى."
   },
   "ur": {
     "open": "اپنی اے آئی آزمائیں",
@@ -627,6 +757,16 @@
     "inBrowser": "مقامی جانچ",
     "cases": "تمام 48 سوالات",
     "started": "آغاز",
-    "signalNote": "متضاد یا نامکمل معلومات والے 32 سوالوں میں سے کسی ماڈل نے ایک بھی مکمل درست حل نہیں کیا۔ اس گروپ میں SmolLM3 کے 16 جواب غیر معتبر تھے۔"
+    "signalNote": "متضاد یا نامکمل معلومات والے 32 سوالوں میں سے کسی ماڈل نے ایک بھی مکمل درست حل نہیں کیا۔ اس گروپ میں SmolLM3 کے 16 جواب غیر معتبر تھے۔",
+    "feedback": "اس سوال پر رائے دیں",
+    "subject": "آپ کس بارے میں رائے دینا چاہتے ہیں؟",
+    "scoring": "درجہ بندی",
+    "translation": "ترجمہ",
+    "navigation": "استعمال میں آسانی",
+    "draft": "GitHub پر مسودہ کھولیں",
+    "link": "سوال کا لنک کاپی کریں",
+    "privacy": "لنک سے عوامی سوال کھلے گا۔ آپ کا جواب شامل نہیں ہوگا۔ صرف موضوع اور نیچے دی گئی معلومات پہلے سے درج ہوں گی۔ GitHub پر شائع کرنے کا فیصلہ آپ کا ہے۔",
+    "sizeNote": "دونوں Qwen2.5 ماڈلوں کے لیے ایک جیسے عوامی سوالات، JSON کے اصول اور Q8_0 کوانٹائزیشن استعمال کی گئی۔ اس مختصر مطالعے سے ماڈل کے حجم کا اثر الگ سے نہیں جانچا جا سکتا۔",
+    "pairs": "دو الگ مطالعوں میں ماڈلوں کی دونوں جوڑیوں سے وہی 48 عوامی سوالات پوچھے گئے۔ کسی ماڈل کا پہلا جواب دیکھنے کے لیے اسے منتخب کریں۔"
   }
 }

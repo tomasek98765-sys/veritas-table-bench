@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import unittest
 
-from tools.world.board import ARCHIVE, GROUPS, group, studies
+from tools.world.board import ARCHIVE, GROUPS, SIZE_ARCHIVE, group, studies
 from tools.world.hosted import labels, single_cases
 from tools.world.page import page, tutorial
 from tools.world.portable import HERE, ROOT, core, script_data
@@ -117,6 +117,12 @@ class DemoTests(unittest.TestCase):
         template = ROOT / ".github/ISSUE_TEMPLATE/bug_report.yml"
         self.assertIn("id: environment", template.read_text(encoding="utf-8"))
         self.assertIn('template:"bug_report.yml"', script)
+        feedback = ROOT / ".github/ISSUE_TEMPLATE/demo_feedback.yml"
+        self.assertIn("id: context", feedback.read_text(encoding="utf-8"))
+        self.assertIn('template:"demo_feedback.yml"', script)
+        for control in ("replay-feedback", "replay-subject", "replay-link-status", "replay-draft"):
+            self.assertIn(control, script)
+        self.assertNotIn('template:"demo_feedback.yml"', page().decode())
 
 
 class StudyTableTests(unittest.TestCase):
@@ -135,12 +141,12 @@ class StudyTableTests(unittest.TestCase):
     def test_follow_each_public_source_and_recount_the_displayed_fractions(self):
         data = studies()
         self.assertEqual([row["name"] for row in data], list(GROUPS))
-        self.assertEqual(set(GROUPS), {"districts", "signal48", "gguf", "constrained"})
+        self.assertEqual(set(GROUPS), {"districts", "signal48", "gguf", "constrained", "matched"})
         self.assertRegex(ARCHIVE, r"^[0-9a-f]{40}$")
         for study in data:
             name = study["name"]
-            self.assertEqual(study["commit"], ARCHIVE)
-            self.assertEqual("cases" in study, name == "constrained")
+            self.assertEqual(study["commit"], SIZE_ARCHIVE if name == "matched" else ARCHIVE)
+            self.assertEqual("cases" in study, name in ("constrained", "matched"))
             if "cases" in study:
                 self.assertEqual((ROOT / study["cases"]).read_bytes().count(b"| [s"), 48)
             report = json.loads((ROOT / study["report"]).read_bytes())

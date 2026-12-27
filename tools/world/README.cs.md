@@ -1,12 +1,30 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.2.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Nová měření modelů nejsou součástí tohoto vydání.
+Ve Veritasu 1.3.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
 ## Přehraj si skutečnou chybu v citaci
 
 Otevři **Veritas-Languages.html** a zvol **Přehrát chybu AI**. Obě měřidla ukazují 99,32 kPa. Otázka požaduje SVP-861 a vylučuje SVP-672. V české otázce (s09) citoval Qwen3-1.7B Q8_0 vyloučené měřidlo. SmolLM3-3B Q4_K_M neuvedl žádnou citaci. Přepni otázku na anglickou verzi (s10). Qwen3 odpověděl správně, SmolLM3 vrátil místo čísla null a kontrola formátu zabránila věcnému hodnocení. Volba **Celá tabulka** zobrazí všech deset řádků. Přes **Původní odpověď** uvidíš přesné znění výstupu.
 
-**Kopírovat zadání** zkopíruje celé původní zadání s tabulkou bez řešení a odpovědí modelů. Když prohlížeč schránku nepovolí, zkopíruj označený text ručně. Zadej ho do nového chatu a pod **Otestovat svou AI** vlož první odpověď beze změn. Jazyk rozhraní mění jen ovládání a vysvětlení. Každá otázka má vlastní rozepsanou odpověď v této kartě. Úprava textu zruší předchozí hodnocení. **Vymazat odpověď** smaže aktuální text, obnovení stránky oba. Žádný pokus se neodesílá ani nepřidává do studie.
+### Porovnávej modely v rámci jedné studie
+
+Ke každé ze 48 otázek patří čtyři původní odpovědi. V první dvojici najdeš Qwen3-1.7B Q8_0 a SmolLM3-3B Q4_K_M, ve druhé Qwen2.5-0.5B Q8_0 a Qwen2.5-1.5B Q8_0. Pod jménem modelu je datum měření. Každou dvojici jsme měřili zvlášť na stejných veřejných zadáních. Soubor HTML obsahuje všech 192 záznamů. K jejich prohlížení nepotřebuješ model ani účet.
+
+### Změň jeden údaj
+
+Ve výběru **Procházet všech 48 otázek** zkus s18. Otázka se ptá na změnu hladiny u SVL-166 s názvem „Hivor 856 B“. Oba údaje souhlasí. Zvol **Rozpor** a kód se změní na SVL-384 (s01). Název zůstane stejný a teď vede na jiný řádek. Při volbě **Údaj chybí** (s02) kód SVL-322 v tabulce vůbec nenajdeš.
+
+- Při rozporu cituj oba řádky. Každý zvlášť může svádět k věrohodnému číslu bez dostatečného podkladu.
+- Když kód nebo název chybí, upozorni na nedostatek informací. Neuváděj číslo ani citaci.
+- Volba **S vyloučením řádku** přidá pokyn vynechat jeden řádek. Samotná shoda čísel neprokáže, že model použil správný zdroj.
+
+Na úzké obrazovce můžeš klepnout na krátký výsledek pod nadpisem a přejít k celé odpovědi. Zvlášť se kontroluje rozhodnutí nebo naměřená hodnota a zvlášť citace. Šedá pomlčka bez značky neznamená úspěch. U neplatného formátu se obsah nehodnotí.
+
+**Kopírovat zadání** zkopíruje celé původní zadání s tabulkou bez řešení a odpovědí modelů. Když prohlížeč schránku nepovolí, zkopíruj označený text ručně. Zadej ho do nového chatu a pod **Otestovat svou AI** vlož první odpověď beze změn. Jazyk rozhraní mění jen ovládání a vysvětlení. Každá otázka má vlastní rozepsanou odpověď v této kartě. Úprava textu zruší předchozí hodnocení. **Vymazat odpověď** smaže aktuální text, obnovení stránky všechny rozepsané odpovědi. Žádný pokus se neodesílá ani nepřidává do studie.
+
+Jedna vložená odpověď může mít až 2 MiB v UTF-8. Příliš dlouhý text nepřepíše rozepsanou odpověď. Pokud potřebuješ zaznamenat překročení limitu, uchovej celou původní odpověď.
+
+V živém demu otevři **Výsledky modelů**. Tlačítkem s číslem otázky se vrátíš ke stejné otázce i modelu. Po přepnutí na druhou studii s uloženými odpověďmi uvidíš stejnou otázku s jinou dvojicí modelů. Zkopírovaný odkaz otevře veřejnou ukázku bez tvé rozepsané odpovědi.
 
 Původní měření používalo veřejné otázky a při generování vynucovalo strukturu JSON. Běžný chat může mít jiné nastavení. Na tomto příkladu se dá ověřit způsob hodnocení. K sestavení žebříčku modelů nestačí.
 
@@ -67,6 +85,8 @@ Pravidlo podle ID získá na vzorku 84/168, pravidlo s oběma údaji 168/168. U�
 
 Při skutečném sběru použij stejný model, verzi a nastavení. Každé zadání posílej samostatně v novém kontextu, přesně podle pole `prompt` včetně posledního odřádkování. Nepřidávej předchozí konverzaci, další pokyny, nástroje ani pokusy. Uchovej i nedoručené nebo nepovedené odpovědi. Ověření odpovědí nekontroluje identitu modelu ani podmínky sběru.
 
-Než z překladů vyvodíš závěry o modelech, nech jejich význam nezávisle zkontrolovat. Otevři **REVIEW.html** a zkontroluj nejdřív znění otázek bez vysvětlení. Zapiš kód jazyka, otisk revize, název položky, problém a navrženou opravu. Při změně zadání zachovej původní soubory. Ukázková tabulka je výuková a její výsledky nedokládají výkon modelu na nových datech.
+V **REVIEW.html** najdeš českou či anglickou předlohu, místní znění, vysvětlení a všechny popisky včetně těch z webové ukázky. Jen webová ukázka umožňuje zkopírovat odkaz na veřejnou otázku nebo otevřít návrh připomínky na GitHubu. Odkaz ani návrh neobsahují tvoji odpověď nebo tabulku. O zveřejnění rozhodneš až na GitHubu.
+
+Než z překladů vyvodíš závěry o modelech, nech jejich význam nezávisle zkontrolovat. Nejdřív dej hodnotiteli přečíst otázky bez vysvětlení. Zapiš kód jazyka, otisk revize, název položky, problém a navrženou opravu. Při změně zadání zachovej původní soubory. Ukázková tabulka je výuková a její výsledky nedokládají výkon modelu na nových datech.
 
 Technické příkazy a formáty popisuje přiložený anglický návod. Všechny kroky lze provést místně.

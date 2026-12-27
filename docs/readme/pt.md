@@ -36,10 +36,10 @@ Em um [teste em lote com respostas registradas](../../docs/results.md#design-and
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.2.0** · Descompacte o ZIP e abra o arquivo indicado.
+Veritas **1.3.0** · Descompacte o ZIP e abra o arquivo indicado.
 
-- [Aplicativo offline (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [Os 12 conjuntos de perguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplicativo offline (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [Os 12 conjuntos de perguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [Outros arquivos e somas de verificação (EN)](../../docs/downloads.md)
 
@@ -72,7 +72,7 @@ O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia �
 
 > Na [pergunta s09 em tcheco](../../experiments/constrained/README.md), os dois modelos acertaram a pressão de **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) citou a linha SVP-672, explicitamente excluída, em vez da solicitada SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) não citou nenhuma linha.
 
-**[Rever o erro da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#pt)**
+**[Rever o erro da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#pt)** · [Quando o ID e o nome não coincidem](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#pt)
 
 ## Teste sua IA
 
@@ -99,10 +99,10 @@ Se você estiver usando o código-fonte, execute `python -BS -m tools.lab practi
 
 > Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
 
-[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
+[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
 
 </details>
 
-[Estudos (em inglês)](../../docs/research.md) · [Como contribuir (em inglês)](../../CONTRIBUTING.md)
+[Estudos (em inglês)](../../docs/research.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#pt) · [Como contribuir (em inglês)](../../CONTRIBUTING.md)
 
 [Desenvolvimento](../../DEVELOPMENT.md) · [Histórico de alterações](../../CHANGELOG.md) · [Segurança](../../SECURITY.md) · [Licença MIT](../../LICENSE) · [Fontes dos dados](../../NOTICE.md)

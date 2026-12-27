@@ -1,6 +1,6 @@
 # Development checks
 
-## 1.2.0 · Recorded replies and multilingual workspace
+## 1.3.0 · Recorded replies and multilingual workspace
 
 From a clean source checkout use Python 3.10+ and an empty output directory. The standard library covers the workspace. Node enables the cross-engine tests. The last two commands require Playwright and local Chromium.
 
@@ -11,20 +11,29 @@ python -BS -m tools.world.audit
 python -BS -m unittest -v tests.test_readme_languages tests.test_world_languages tests.test_world_portable tests.test_world_results tests.test_world_audit tests.test_world_package tests.test_world_page tests.test_world_recording
 python -BS -m tools.check_history ../downloads
 python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/language-ui
-python -B -m tools.check_delivery ../Veritas-1.2.0
+python -B -m tools.check_delivery ../Veritas-1.3.0
 ~~~
 
-Use a local copy of the nine previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
+Use a local copy of the ten previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
 
 The README suite checks every language link against the catalog and both lead examples against the source rows and recorded responses. Check translated prose with a speaker of the relevant language. The [review instructions](CONTRIBUTING.md#review-a-translation) describe how to report changes.
 
-## Reproduce the pressure replay
+## Reproduce a recorded answer
 
-Run `python -BS -m experiments.constrained.verify` to recheck the plan, both journals, all 96 attempts and all four result files. Then run `python -BS -m unittest -v tests.test_world_recording`. The page builder looks up the original request by case, joins replies by the shuffled request ID and verifies the prompt and journal hashes. It refuses to build from a modified result file. The interface scores the original output again and checks the verdict against the recorded one.
+Run `python -BS -m experiments.constrained.verify` to recheck the plan, both journals, all 96 attempts and all four result files. For the separate [Qwen2.5 study](experiments/matched/README.md), run `python -BS -m experiments.matched.verify` to check the other 96 attempts and five result files. Then run `python -BS -m unittest -v experiments.matched.test_results tests.test_world_recording tests.test_replay_case`. The page builder looks up the original request by case, joins replies by the shuffled request ID and verifies the prompt and journal hashes. It refuses to build from a modified result file. The interface scores the original output again and checks the verdict against the recorded one.
 
-Open [the Czech recording](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en) or [the English recording](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s10&model=smol#en). The fragment selects the UI language. Only the original question selector changes the prompt. The data are public and include the keys, so give a reader only the copied prompt. The original run used JSON grammar constraints. A manual chat trial has its own conditions.
+Open [the Czech recording](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en) or [the English recording](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s10&model=smol#en). The fragment selects the UI language. A different case, language button, measurement, exclusion or decision type changes the prompt. The model selector keeps the request fixed. The data are public and include the keys, so give a reader only the copied prompt. The original run used JSON grammar constraints. A manual chat trial has its own conditions.
 
-The two `check_ui` commands exercise all four recorded first replies and local grading in 14 languages at two widths. They check that a draft follows the original request across translations, an edit clears its grade, a pasted response cannot enter the issue link, and copying still works manually when clipboard access fails. Run the independent translation review on the replay labels as well.
+Both browser checks verify the complete archive grid against the original transcripts. They exercise the original four pressure examples and local grading in 14 languages at two widths. The navigation check gives each question a distinct draft, then checks the exact prompt, focus and draft across all 336 single-filter changes. During rapid navigation the address bar can lag by a fraction of a second. The explicit copy link always uses the current public question. Also check that an edit clears the grade, a pasted response cannot enter the issue link and copying still works manually when clipboard access fails. Run the independent translation review on the replay labels as well.
+
+For an end-to-end example using only the standard library, [check the three water-level cases](docs/replay-case.md). Run the following in a source checkout or the full ZIP’s **developer/** directory.
+
+~~~sh
+python -BS -m unittest -v tests.test_replay_case
+python -BS -m tools.world.replay_case prompt s15 --out question.txt
+python -BS -m tools.world.replay_case first s15 qwen --out first.txt
+python -BS -m tools.world.replay_case score s15 first.txt
+~~~
 
 ## GitHub Pages
 
@@ -45,7 +54,7 @@ Compare both builds with the [download checksums](docs/downloads.md). Only the h
 
 The single-reply check copies one exact sample request and passes the unedited output through the regular response parser. The local browser checks exercise the clipboard fallback, both card types, the public issue link, the model tables and language switching at two sizes. Clipboard writes and native file sharing use in-memory test doubles. These checks never submit an issue or send a file. Real share destinations depend on the browser and operating system.
 
-`tools/world/board.py` reads only the listed paired reports. It checks the packet, reference and plan digests, the compared settings, denominators and links to the original replies when published. Keep decoding methods separate. The model table uses counts and source paths. The separate replay embeds the two original requests, their keys and four replies. Verify each new study against its original attempts before adding it. Use `python -BS -m tools.world.results_page --write` to update the [English](docs/model-results.md) and [Czech](docs/model-results.cs.md) tables for readers without JavaScript.
+`tools/world/board.py` reads only the listed paired reports. It checks the packet, reference and plan digests, the compared settings, denominators and links to the original replies when published. Keep decoding methods separate. The model table uses counts and source paths. The separate replay embeds 48 requests, their keys and the matching first replies. An independent pass reconstructs the two selectors and any excluded row from the actual prompt text. Verify each new study against its original attempts before adding it. Use `python -BS -m tools.world.results_page --write` to update the [English](docs/model-results.md) and [Czech](docs/model-results.cs.md) tables for readers without JavaScript.
 
 The ten-second README illustration uses the two published Districts replies to the Czech question that explicitly excludes Cheb. Run `python -BS -m tools.world.replay --write` after changing its captions. An embedded SVG may miss the reader's motion preference. Each guide uses `<picture>` to select the animation only when the page matches `prefers-reduced-motion: no-preference`. The default image is the final verdict with all animation rules removed. Check the image selected by the rendered guide in both modes. Watch the full ten seconds because the animation first changes after 1.5 seconds.
 

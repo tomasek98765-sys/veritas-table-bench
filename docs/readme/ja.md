@@ -36,10 +36,10 @@ Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠�
 <details>
 <summary>ダウンロード</summary>
 
-Veritas **1.2.0** · ZIP を展開し、下記のファイルを開いてください。
+Veritas **1.3.0** · ZIP を展開し、下記のファイルを開いてください。
 
-- [オフライン版 (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
-- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [オフライン版 (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub の **Source code (zip)** にはソースコードが入っています。 [その他のファイルとチェックサム（英語）](../../docs/downloads.md)
 
@@ -72,7 +72,7 @@ Veritas は 2 問目の両方の回答を誤りと判定しました。数値は
 
 > [チェコ語の設問 s09](../../experiments/constrained/README.md) では両モデルとも圧力 **99.32 kPa** を正しく答えました。[Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) は指定された SVP-861 ではなく、明示的に除外された SVP-672 を引用しました。[SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) は引用行を示しませんでした。
 
-**[AI の誤りを再生](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#ja)**
+**[AI の誤りを再生](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#ja)** · [ID と名称が矛盾する場合](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#ja)
 
 ## 自分の AI をテストする
 
@@ -99,10 +99,10 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B の別のテスト（英語）](../../experiments/gguf/corrections.md)では、**B06** の値は **−0.120 m** で正解でした。余分な引用符で JSON が無効になったため、Veritas は引用行を採点する前に処理を止めました。
 
-[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [START.html のソース](../../START.html)
+[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [START.html のソース](../../START.html)
 
 </details>
 
-[研究一覧（英語）](../../docs/research.md) · [開発に参加する（英語）](../../CONTRIBUTING.md)
+[研究一覧（英語）](../../docs/research.md) · [Qwen2.5-0.5B ↔ Qwen2.5-1.5B](https://tomasek98765-sys.github.io/veritas-table-bench/?models=1&study=matched#ja) · [開発に参加する（英語）](../../CONTRIBUTING.md)
 
 [開発](../../DEVELOPMENT.md) · [変更履歴](../../CHANGELOG.md) · [セキュリティ](../../SECURITY.md) · [MIT ライセンス](../../LICENSE) · [データの出典](../../NOTICE.md)

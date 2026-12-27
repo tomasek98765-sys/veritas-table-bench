@@ -122,7 +122,7 @@ function pick(id,name,accept,limit,handle) {
     file.value="";
     if (!f) return;
     perform(async()=>{
-      if (f.size>limit) throw new C.Problem("size");
+      if (f.size>limit) throw C.Problem.size(limit);
       let text;
       try { text=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer()); }
       catch { throw new C.Problem("read"); }
@@ -151,7 +151,7 @@ function questionText(code,query) {
   return q;
 }
 function displayError(e) {
-  S.warnings={code:e.code,line:e.line,part:e.part};
+  S.warnings={code:e.code,line:e.line,part:e.part,limit:e.limit};
   notice(true);
 }
 function notice(focus=false) {
@@ -160,11 +160,15 @@ function notice(focus=false) {
   n.replaceChildren();
   n.hidden=!S.warnings;
   if (!S.warnings) return;
-  const {code,line,part}=S.warnings;
+  const {code,line,part,limit}=S.warnings;
   const msg=Object.prototype.hasOwnProperty.call(UI.en,code)&&UI.en[code]?t[code]:t.generic;
   if (part) n.append(el("strong","",part===1?t.runA:t.runB)," · ");
   if (line) n.append(t.line," ",bdi(count(line))," · ");
   n.append(isolate(msg));
+  if (code==="size"&&Number.isSafeInteger(limit)&&limit>0) {
+    const [unit,scale]=limit%1048576===0?["MiB",1048576]:limit%1024===0?["KiB",1024]:["B",1];
+    n.append(" ",bdi("≤ "+count(limit/scale)+" "+unit,"ltr"));
+  }
   if (focus) n.focus();
 }
 async function perform(fn) {

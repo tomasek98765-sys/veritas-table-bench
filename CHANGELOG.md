@@ -1,5 +1,16 @@
 # Change log
 
+## 1.3.0
+
+- [Explore all 48 Signal questions](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en) in the live demo or **Veritas-Languages.html**. Change one ID to see when a row supports the answer, contradicts the label or goes missing. The number can match a cited row even when the answer is wrong.
+- Inspect 192 unedited first replies from two separate studies. The [new Qwen2.5 study](experiments/matched/README.md) adds two Q8_0 models on the same public questions. It includes the plan published before inference, both full journals and an offline recount. Older recordings, scores and question packets are unchanged. An [interrupted Qwen3 study](experiments/size_pair/README.md) is archived separately without a score.
+- Compare the decision, value and unit with the evidence. On narrow screens the result under the heading jumps to the reply. Keyboard and screen reader controls identify the question, model and verdict.
+- [Check a reply offline](docs/replay-case.md) using only Python 3.10+ and the source files. Export an exact prompt with no key, inspect a recorded first reply or return a JSON verdict without echoing the submitted text.
+- Apply the same 2 MiB UTF-8 limit to pasted and command-line replies. Generated JSON wrapping no longer consumes the paste allowance. Size errors show the applicable limit.
+- Return from the model results table to the same question and reader. Switch studies to inspect the same question with the other pair. Drafts stay in this tab.
+- On the live demo, copy a public question link or open a GitHub feedback draft for scoring, translation or navigation. Neither action includes a visitor’s answer or table. Posting an issue requires a separate action on GitHub.
+- Review every interface, replay and web label alongside the language materials in **REVIEW.html**. Automated checks protect technical terms, placeholders and counts. Independent translation review remains open.
+
 ## 1.2.0
 
 - [Replay a real citation error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en) online or in **Veritas-Languages.html**. Compare two gauges reading 99.32 kPa, expand the full table and inspect four original replies from Qwen3 and SmolLM3.
