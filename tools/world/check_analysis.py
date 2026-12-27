@@ -267,6 +267,42 @@ def resume_five(tab):
     require("case=" not in tab.url and "set=" not in tab.url, "no private case in the link")
 
 
+def storage_limits(browser, data):
+    """Simulate quota pressure in disposable, offline browser contexts."""
+    project, runs = controls()
+    model = guided.save(project, "stress", runs)
+    full = """() => {
+        for(const name of ["setItem","removeItem"])
+          Storage.prototype[name] = function() {throw new DOMException("Full", "QuotaExceededError");};
+    }"""
+    with isolated(browser, data, mobile=True, shortcut="?guide=1#cs") as tab:
+        upload(tab, "guide-file", "five.json", model)
+        open_panel(tab, "guide-history")
+        tab.fill("#history-series", "Lab")
+        tab.click("#history-save")
+        backup = download(tab, "history-export")
+        previous = tab.evaluate("Object.entries(localStorage)")
+        require(len(previous) == 1, "one saved series")
+        tab.evaluate(full)
+        tab.fill("#history-series", "Other")
+        tab.click("#history-save")
+        tab.locator("#history-status.guide-sensitive").wait_for()
+        require(download(tab, "history-export") == backup, "existing series survives quota error")
+        tab.click("#history-clear")
+        tab.click("#history-confirm")
+        require(tab.locator(".history-entry").count() == 1, "no false deletion confirmation")
+        require(tab.evaluate("Object.entries(localStorage)") == previous, "read-only profile untouched")
+    with isolated(browser, data, mobile=True, shortcut="?guide=1#en") as tab:
+        tab.evaluate(full)
+        open_panel(tab, "guide-history")
+        upload(tab, "history-import", "backup.json", backup)
+        tab.locator(".history-entry").wait_for()
+        require(tab.locator(".history-body .guide-sensitive").count(), "temporary import warning")
+        require(tab.evaluate("localStorage.length") == 0, "no persistent entry on full profile")
+        require(download(tab, "history-export") == backup, "temporary entries remain exportable")
+        layout(tab, "temporary history")
+
+
 def verify(browser, data, *, hosted):
     for mobile in (False, True):
         with isolated(browser, data, mobile=mobile, shortcut="?guide=1#cs") as tab:
@@ -284,6 +320,8 @@ def verify(browser, data, *, hosted):
         tab.click("#history-save")
         require(len(json.loads(download(tab, "history-export"))["entries"]) == 1, "no storage fallback")
         require(tab.locator(".history-body .guide-sensitive").count() > 0, "temporary warning")
+    if not hosted:
+        storage_limits(browser, data)
     print("Five rule controls, stability, graphs, history and report privacy OK", hosted, flush=True)
 
 
