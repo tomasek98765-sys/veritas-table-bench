@@ -2,11 +2,16 @@
 
 Veritas сверяет ответ ИИ с таблицей. Он проверяет число, единицу измерения и конкретную строку, на которую ссылается модель.
 
-**[Попробовать Veritas онлайн](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ru)** · Ответьте на три вопроса или вставьте свой CSV. Скачивать ничего не нужно.
+**[Попробовать Veritas онлайн](https://tomasek98765-sys.github.io/veritas-table-bench/#ru)** · Ответьте на три вопроса или вставьте свой CSV. Скачивать ничего не нужно.
 
 Демоверсия и это руководство доступны на 14 языках, а исходные вопросы тестов составлены на английском и чешском.
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · **Русский** · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 Русский · Сменить язык</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **Сколько стоит A12 Plus?**
 
@@ -40,13 +45,16 @@ Veritas **1.1.0** · Распакуйте ZIP-архив и откройте у�
 
 </details>
 
-> Для станции **B06** модель Qwen3-1.7B указала верное значение **−0,120 м**. В поле источника она повторила идентификатор вопроса и добавила лишнюю кавычку в конце JSON. [Исходный ответ и все 20 попыток (EN)](../../experiments/gguf/corrections.md)
-
 ## Верное число, неверный район
 
-Мы спросили две небольшие модели, Window и GRU, о среднем возрасте жителей района **Sokolov**. Обе сослались на правильный район. Когда мы добавили к вопросу «Не учитывай Cheb», обе модели сослались на **Cheb**.
+На 1 января 2024 года средний возраст жителей округов **Sokolov** и **Cheb** был одинаковым и составлял **43,2 года**. Мы спросили две небольшие модели об округе Sokolov. Обе каждый раз верно указали число и единицу измерения.
 
-На 1 января 2024 года средний возраст в обоих районах составлял **43,2 года**. Если просто сверить число с указанной в ответе строкой, ошибка останется незамеченной.
+| Запрос вкратце | Строка у обеих моделей | Первые ответы |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, исключи Cheb | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas отклонил оба ответа на второй вопрос. Число совпало со значением в указанной строке, но в вопросе этот округ был явно исключён.
 
 <details>
 <summary>Посмотреть исходный вопрос и обе строки</summary>
@@ -57,13 +65,15 @@ Veritas **1.1.0** · Распакуйте ZIP-архив и откройте у�
 
 [Исследование и исходные ответы](../../experiments/districts/README.md) · [Данные Чешского статистического управления](../../experiments/districts/CREDIT.txt)
 
+> В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
+
 ## Проверьте свою ИИ-модель
 
 1. В демоверсии выберите **Таблица** → **Только язык интерфейса** → **Подготовить вопросы**. По образцу таблицы приложение составит 12 вопросов. Первые оценки показывают, как справились два правила.
 2. Откройте раздел «**Просмотреть запрос**». Скопируйте каждый запрос вместе с таблицей в отдельный новый чат. Сохраните первый ответ из каждого чата без изменений.
 3. В разделе «**Свои ответы**» вставьте все 12 строк JSONL в поле «**Набор A**» и выберите «**Оценить**».
 
-[Работа с чатом в офлайн-версии (EN)](../../docs/walkthrough.md#test-through-chat) · [Тест по CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Исходный код START.html](../../START.html)
+[Работа с чатом в офлайн-версии (EN)](../../docs/walkthrough.md#test-through-chat) · [Тест по CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Исходный код демоверсии](../../Veritas-Languages.html)
 
 <details>
 <summary>Провести сравнение в Python или воспроизвести результаты</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 При работе с исходным кодом выполните `python -BS -m tools.lab practice --out runs/trial --lang en` и откройте **runs/trial/result/index.html**. Чтобы перепроверить сохранённые результаты, выполните `python -BS -m tools.recheck` из корня репозитория.
 
-[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
 
 </details>
 

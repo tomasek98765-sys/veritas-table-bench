@@ -2,11 +2,16 @@
 
 Veritas টেবিলের সঙ্গে এআইয়ের উত্তর মিলিয়ে দেখে। সংখ্যাটি ঠিক কি না, এককটি ঠিক কি না এবং উত্তরে সঠিক সারির উল্লেখ আছে কি না, সবই যাচাই করে।
 
-**[অনলাইনে Veritas চেষ্টা করুন](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#bn)** · ডাউনলোড ছাড়াই তিনটি প্রশ্নের উত্তর দিন বা নিজের CSV পেস্ট করুন।
+**[অনলাইনে Veritas চেষ্টা করুন](https://tomasek98765-sys.github.io/veritas-table-bench/#bn)** · ডাউনলোড ছাড়াই তিনটি প্রশ্নের উত্তর দিন বা নিজের CSV পেস্ট করুন।
 
 ডেমো ও এই নির্দেশিকা ১৪টি ভাষায় পাওয়া যায়, আর মূল পরীক্ষার প্রশ্নগুলো ইংরেজি ও চেক ভাষায় লেখা।
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · **বাংলা** · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 বাংলা · ভাষা বদলান</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **A12 Plus-এর দাম কত?**
 
@@ -40,13 +45,16 @@ GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড �
 
 </details>
 
-> স্টেশন **B06**-এর জন্য Qwen3-1.7B সঠিক মান **−০.১২০ মি** লিখেছে। উৎসের ঘরে প্রশ্নের আইডি দিয়েছে এবং JSON-এর শেষে একটি বাড়তি উদ্ধৃতি চিহ্ন যোগ করেছে। [মূল উত্তর ও ২০টি প্রচেষ্টা (ইংরেজি)](../../experiments/gguf/corrections.md)
-
 ## সংখ্যা ঠিক, জেলা ভুল
 
-আমরা Window ও GRU নামের দুটি ছোট মডেলকে **Sokolov** জেলার বাসিন্দাদের গড় বয়স জিজ্ঞেস করেছিলাম। দুটি মডেলই সঠিক জেলার সারি উল্লেখ করেছিল। প্রশ্নে “Cheb বাদ দিন” যোগ করার পর দুটিই **Cheb** জেলার সারি উল্লেখ করল।
+১ জানুয়ারি ২০২৪ তারিখে **Sokolov** ও **Cheb** দুই জেলাতেই গড় বয়স ছিল **৪৩.২ বছর**। আমরা দুটি ছোট মডেলকে Sokolov সম্পর্কে জিজ্ঞেস করেছিলাম। দুটিই প্রতিবার সঠিক সংখ্যা ও একক দিয়েছে।
 
-২০২৪ সালের ১ জানুয়ারি দুটি জেলারই গড় বয়স ছিল **৪৩.২ বছর**। উত্তরের সংখ্যাটি উল্লিখিত সারিতে আছে কি না, শুধু সেটুকু যাচাই করলে ভুলটি ধরা পড়বে না।
+| সংক্ষিপ্ত প্রশ্ন | দুটিরই উল্লেখ করা সারি | মূল উত্তর |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, Cheb বাদ দিন | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas দ্বিতীয় প্রশ্নের দুটি উত্তরই ভুল বলে চিহ্নিত করেছে। সংখ্যাটি উল্লিখিত সারির সঙ্গে মিললেও প্রশ্নে ওই জেলাকে স্পষ্টভাবে বাদ দেওয়া হয়েছিল।
 
 <details>
 <summary>মূল প্রশ্ন ও দুটি সারি দেখুন</summary>
@@ -57,13 +65,15 @@ GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড �
 
 [গবেষণা ও মূল উত্তর](../../experiments/districts/README.md) · [চেক পরিসংখ্যান দপ্তরের তথ্য](../../experiments/districts/CREDIT.txt)
 
+> [Qwen3-1.7B-এর আলাদা পরীক্ষায় (ইংরেজি)](../../experiments/gguf/corrections.md) **B06**-এর মান **−০.১২০ মি** সঠিক ছিল। একটি বাড়তি উদ্ধৃতি চিহ্নের কারণে JSON অবৈধ হওয়ায় Veritas সূত্র যাচাইয়ের আগেই মূল্যায়ন থামিয়ে দেয়।
+
 ## নিজের এআই পরীক্ষা করুন
 
 1. ডেমোতে **সারণি** → **শুধু ইন্টারফেসের ভাষা** → **প্রশ্ন প্রস্তুত করুন** বেছে নিন। নমুনা সারণি থেকে ১২টি প্রশ্ন তৈরি হবে। প্রথমে দুটি নিয়মের স্কোর দেখানো হবে।
 2. **অনুরোধের প্রিভিউ** খুলুন। প্রতিটি প্রম্পট সারণিসহ আলাদা নতুন চ্যাটে পেস্ট করুন। প্রতিটি চ্যাটের প্রথম উত্তর অপরিবর্তিত রাখুন।
 3. **আপনার উত্তর** বিভাগে **সেট A** ঘরে JSONL-এর ১২টি লাইন পেস্ট করে **মূল্যায়ন করুন** বেছে নিন।
 
-[অফলাইন সংস্করণে চ্যাট (ইংরেজি)](../../docs/walkthrough.md#test-through-chat) · [CSV দিয়ে পরীক্ষা (ইংরেজি)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html-এর সোর্স কোড](../../START.html)
+[অফলাইন সংস্করণে চ্যাট (ইংরেজি)](../../docs/walkthrough.md#test-through-chat) · [CSV দিয়ে পরীক্ষা (ইংরেজি)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [ডেমোর সোর্স কোড](../../Veritas-Languages.html)
 
 <details>
 <summary>Python দিয়ে তুলনা করুন বা ফলাফল পুনরায় যাচাই করুন</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 সোর্স কোড থেকে চালালে `python -BS -m tools.lab practice --out runs/trial --lang en` ব্যবহার করুন এবং **runs/trial/result/index.html** খুলুন। সংরক্ষিত ফলাফল আবার যাচাই করতে রিপোজিটরির মূল ফোল্ডারে `python -BS -m tools.recheck` চালান।
 
-[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html-এর সোর্স কোড](../../START.html)
 
 </details>
 

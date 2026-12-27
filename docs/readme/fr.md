@@ -2,11 +2,16 @@
 
 Veritas vérifie la réponse d’une IA à partir d’un tableau. Il contrôle la valeur, l’unité et la ligne exacte citée en référence.
 
-**[Essayer Veritas en ligne](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#fr)** · Répondez à trois questions ou collez votre propre CSV, sans téléchargement.
+**[Essayer Veritas en ligne](https://tomasek98765-sys.github.io/veritas-table-bench/#fr)** · Répondez à trois questions ou collez votre propre CSV, sans téléchargement.
 
 La démo et ce guide sont disponibles en 14 langues, et les questions des tests d’origine sont en anglais et en tchèque.
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 Français · Changer de langue</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **Combien coûte A12 Plus ?**
 
@@ -40,13 +45,16 @@ L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autr
 
 </details>
 
-> Pour la station **B06**, Qwen3-1.7B a indiqué la bonne valeur, **−0,120 m**. Le modèle a cité l’identifiant de la question et ajouté un guillemet de trop à la fin du JSON. [Réponse d’origine et les 20 essais (EN)](../../experiments/gguf/corrections.md)
-
 ## Bon chiffre, mauvais district
 
-Nous avons demandé à deux petits modèles, Window et GRU, l’âge moyen des habitants du district de **Sokolov**. Les deux ont cité le bon district. Quand nous avons ajouté « Ignorez Cheb » à la question, tous deux ont cité **Cheb**.
+Au 1ᵉʳ janvier 2024, l’âge moyen était de **43,2 ans** dans les deux districts de **Sokolov** et de **Cheb**. Nous avons interrogé deux petits modèles sur Sokolov. Tous deux ont donné la bonne valeur et la bonne unité à chaque fois.
 
-Au 1er janvier 2024, l’âge moyen était de **43,2 ans** dans les deux districts. Vérifier uniquement que la valeur figure sur la ligne citée ne permet pas de déceler l’erreur.
+| Consigne abrégée | Ligne citée par les deux | Réponses originales |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, exclure Cheb | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas a rejeté les deux réponses à la seconde question. Le chiffre correspondait bien à la ligne citée, mais la consigne excluait expressément ce district.
 
 <details>
 <summary>Voir la question originale et les deux lignes</summary>
@@ -57,13 +65,15 @@ Au 1er janvier 2024, l’âge moyen était de **43,2 ans** dans les deux distric
 
 [Étude et réponses originales](../../experiments/districts/README.md) · [Données de l’Office tchèque des statistiques](../../experiments/districts/CREDIT.txt)
 
+> Lors d’un [test distinct de Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), la valeur indiquée pour **B06** était correcte (**−0,120 m**). Un guillemet de trop a rendu le JSON invalide. Veritas s’est donc arrêté avant de vérifier la source.
+
 ## Testez votre IA
 
 1. Dans la démo, choisissez **Tableau** → **Langue de l’interface uniquement** → **Préparer les questions**. Le tableau d’exemple donne 12 questions. Les premiers scores sont ceux de deux règles.
 2. Ouvrez **Aperçu de la requête**. Copiez chaque requête avec le tableau dans une nouvelle conversation. Conservez chaque première réponse telle quelle.
 3. Dans **Vos réponses**, collez les 12 lignes JSONL dans **Jeu A** et choisissez **Évaluer**.
 
-[Guide de la version hors ligne (EN)](../../docs/walkthrough.md#test-through-chat) · [Tester un CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Code source de START.html](../../START.html)
+[Guide de la version hors ligne (EN)](../../docs/walkthrough.md#test-through-chat) · [Tester un CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Code source de la démo](../../Veritas-Languages.html)
 
 <details>
 <summary>Comparer deux méthodes en Python ou reproduire les résultats</summary>
@@ -78,7 +88,7 @@ Ouvrez **trial/result/index.html**. La règle qui vérifie uniquement l’identi
 
 Depuis le répertoire source, exécutez `python -BS -m tools.lab practice --out runs/trial --lang en` puis ouvrez **runs/trial/result/index.html**. Pour vérifier à nouveau les résultats archivés, lancez `python -BS -m tools.recheck` à la racine du dépôt.
 
-[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Code source de START.html](../../START.html)
 
 </details>
 

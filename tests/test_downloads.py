@@ -79,7 +79,8 @@ class DownloadTests(unittest.TestCase):
             with self.subTest(guide=name):
                 guide = (ROOT / name).read_text(encoding="utf-8")
                 self.assertIn(f"**{__version__}**", guide)
-                downloads = guide.split("<details>")[2].split("</details>", 1)[0]
+                panels = [part.split("</details>", 1)[0] for part in guide.split("<details>")[1:]]
+                downloads, = [body for body in panels if f"{BASE}Veritas-{PUBLISHED}.zip" in body]
                 self.assertLess(guide.index(downloads), guide.index("## "))
                 self.assertEqual(downloads.count("/heads/downloads/"), 2)
                 self.assertIn(f"]({BASE}Veritas-Languages-{PUBLISHED}.zip)", downloads)

@@ -2,11 +2,16 @@
 
 Veritas ověřuje, jestli AI správně přečetla číslo i jednotku a odkázala na správný řádek tabulky.
 
-**[Vyzkoušet Veritas online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#cs)** · Tři otázky nebo vlastní CSV, bez stahování.
+**[Vyzkoušet Veritas online](https://tomasek98765-sys.github.io/veritas-table-bench/#cs)** · Tři otázky nebo vlastní CSV, bez stahování.
 
 Demo a návod jsou ve 14 jazycích, původní testovací otázky v češtině a angličtině.
 
+<details>
+<summary>🌐 Čeština · Změnit jazyk</summary>
+
 [English](README.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [简体中文](docs/readme/zh.md) · [日本語](docs/readme/ja.md) · [हिन्दी](docs/readme/hi.md) · [বাংলা](docs/readme/bn.md) · [Bahasa Indonesia](docs/readme/id.md) · [العربية](docs/readme/ar.md) · [اردو](docs/readme/ur.md)
+
+</details>
 
 **Kolik stojí A12 Plus?**
 
@@ -40,13 +45,16 @@ Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další so
 
 </details>
 
-> U stanice **B06** napsal Qwen3-1.7B správnou hodnotu **−0,120 m**. Místo řádku tabulky citoval ID otázky a na konec přidal nadbytečnou uvozovku. [Původní odpověď a všech 20 pokusů](experiments/gguf/corrections.cs.md)
-
 ## Správné číslo, špatný okres
 
-Ptali jsme se na průměrný věk obyvatel okresu **Sokolov**. Dva malé modely, [Window](experiments/districts/original/window/responses.jsonl#L478) a [GRU](experiments/districts/original/gru/responses.jsonl#L478), nejdřív citovaly správný okres. Když jsme přidali pokyn „Okres Cheb vynech“, oba modely citovaly **Cheb**.
+V okresech **Sokolov** a **Cheb** byl k 1. lednu 2024 průměrný věk obyvatel shodně **43,2 roku**. Na Sokolov jsme se zeptali dvou malých modelů. Číslo i jednotku uvedly pokaždé správně.
 
-V tabulce k 1. lednu 2024 mají oba okresy stejný průměrný věk **43,2 roku**. Číslo v odpovědi tedy sedělo i v nesprávně citovaném řádku.
+| Zkrácené zadání | Citovaný řádek | Původní odpovědi |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](experiments/districts/original/window/responses.jsonl#L460) · [GRU](experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, vynech Cheb | **Cheb** · `CZ0411` | [Window](experiments/districts/original/window/responses.jsonl#L478) · [GRU](experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovaném řádku sedělo, ale zadání tento okres výslovně vyloučilo.
 
 <details>
 <summary>Ukázat snímek s původní otázkou a oběma řádky</summary>
@@ -57,13 +65,15 @@ V tabulce k 1. lednu 2024 mají oba okresy stejný průměrný věk **43,2 roku*
 
 [Studie a původní odpovědi](experiments/districts/README.cs.md) · [Zdroj dat ČSÚ](experiments/districts/CREDIT.txt)
 
+> V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
+
 ## Jak otestovat vlastní AI
 
 1. V demu zvol **Tabulka** → **Jen jazyk rozhraní** → **Připravit otázky**. Uvidíš 12 otázek z ukázkové tabulky a výsledky dvou jednoduchých pravidel.
 2. Otevři **Náhled zadání**. Každé zadání včetně tabulky vlož do nového chatu. První odpověď vždy ulož beze změn.
 3. V části **Vlastní odpovědi** vlož všech 12 řádků JSONL do pole **Sada A** a zvol **Vyhodnotit**.
 
-[Test přes chat v offline verzi](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) · [Test z CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Zdrojový kód START.html](START.html)
+[Test přes chat v offline verzi](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) · [Test z CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Zdrojový kód dema](Veritas-Languages.html)
 
 <details>
 <summary>Spustit porovnání v Pythonu nebo ověřit výsledky</summary>
@@ -78,7 +88,7 @@ Otevři **trial/result/index.cs.html**. Pravidlo, které kontroluje jen kód, zv
 
 Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --out runs/trial --lang cs` a otevři **runs/trial/result/index.cs.html**. Uložené výsledky ověříš příkazem `python -BS -m tools.recheck` v kořenové složce repozitáře.
 
-[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 
 </details>
 

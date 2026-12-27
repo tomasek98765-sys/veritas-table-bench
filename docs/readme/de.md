@@ -2,11 +2,16 @@
 
 Veritas prüft die Antwort einer KI direkt an der Tabelle. Stimmen Zahl, Einheit und die angegebene Zeile?
 
-**[Veritas online ausprobieren](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#de)** · Drei Fragen oder deine eigene CSV-Datei, ohne Download.
+**[Veritas online ausprobieren](https://tomasek98765-sys.github.io/veritas-table-bench/#de)** · Drei Fragen oder deine eigene CSV-Datei, ohne Download.
 
 Die Demo und diese Anleitung gibt es in 14 Sprachen, die ursprünglichen Testfragen auf Englisch und Tschechisch.
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 Deutsch · Sprache wechseln</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **Was kostet A12 Plus?**
 
@@ -40,13 +45,16 @@ GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien
 
 </details>
 
-> Für die Messstelle **B06** gab Qwen3-1.7B den richtigen Wert **−0,120 m** aus. Als Quelle nannte das Modell die ID der Frage. Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. [Originalantwort und alle 20 Versuche (EN)](../../experiments/gguf/corrections.md)
-
 ## Richtige Zahl, falscher Bezirk
 
-Wir haben zwei kleine Modelle, Window und GRU, nach dem Durchschnittsalter im Bezirk **Sokolov** gefragt. Beide nannten zuerst den richtigen Bezirk als Quelle. Als wir „Lass Cheb außer Acht“ ergänzten, verwiesen beide auf **Cheb**.
+Am 1. Januar 2024 lag das Durchschnittsalter in den Bezirken **Sokolov** und **Cheb** bei jeweils **43,2 Jahren**. Wir fragten zwei kleine Modelle nach Sokolov. Beide lieferten jedes Mal den richtigen Wert und die richtige Einheit.
 
-Am 1. Januar 2024 lag das Durchschnittsalter in beiden Bezirken bei **43,2 Jahren**. Wer nur prüft, ob die Zahl in der angegebenen Zeile steht, übersieht den Fehler.
+| Aufgabe (gekürzt) | Beide zitierten | Erste Antworten |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, Cheb auslassen | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas bewertete beide Antworten auf die zweite Frage als falsch. Die Zahl stimmte mit der zitierten Zeile überein, doch die Frage schloss diesen Bezirk ausdrücklich aus.
 
 <details>
 <summary>Originalfrage und beide Zeilen anzeigen</summary>
@@ -57,13 +65,15 @@ Am 1. Januar 2024 lag das Durchschnittsalter in beiden Bezirken bei **43,2 Jahre
 
 [Studie und ursprüngliche Antworten](../../experiments/districts/README.md) · [Daten des Tschechischen Statistikamts](../../experiments/districts/CREDIT.txt)
 
+> In einem [separaten Test mit Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) stimmte der Wert für **B06** (**−0,120 m**). Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. Deshalb kam Veritas nicht mehr zur Prüfung der Quelle.
+
 ## Eigene KI testen
 
 1. Wähle in der Demo **Tabelle** → **Nur Sprache der Oberfläche** → **Fragen vorbereiten**. Aus der Beispieltabelle entstehen 12 Fragen. Die ersten Ergebnisse stammen von zwei Regeln.
 2. Öffne **Anfrage anzeigen**. Kopiere jede Anfrage samt Tabelle in einen neuen Chat. Bewahre jeweils die erste Antwort unverändert auf.
 3. Füge unter **Eigene Antworten** alle 12 JSONL-Zeilen in **Satz A** ein und wähle **Auswerten**.
 
-[Chat mit der Offline-Version (EN)](../../docs/walkthrough.md#test-through-chat) · [CSV testen (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Quelltext von START.html](../../START.html)
+[Chat mit der Offline-Version (EN)](../../docs/walkthrough.md#test-through-chat) · [CSV testen (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Quellcode der Demo](../../Veritas-Languages.html)
 
 <details>
 <summary>Mit Python vergleichen oder Ergebnisse reproduzieren</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 Im Quellverzeichnis verwendest du `python -BS -m tools.lab practice --out runs/trial --lang en` und öffnest **runs/trial/result/index.html**. Mit `python -BS -m tools.recheck` im Stammverzeichnis des Repositorys prüfst du die archivierten Ergebnisse erneut.
 
-[Bewertung](../../docs/scoring.md) · [Lab-Anleitung](../../docs/lab.md) · [Modell anbinden](../../docs/python-reader.md) · [Studie planen](../../docs/fresh-study.md) · [Ergebnisse einreichen](../../docs/submissions.md) · [Durchläufe vergleichen](../../docs/paired-review.md) · [Python-Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Bewertung](../../docs/scoring.md) · [Lab-Anleitung](../../docs/lab.md) · [Modell anbinden](../../docs/python-reader.md) · [Studie planen](../../docs/fresh-study.md) · [Ergebnisse einreichen](../../docs/submissions.md) · [Durchläufe vergleichen](../../docs/paired-review.md) · [Python-Wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Quelltext von START.html](../../START.html)
 
 </details>
 

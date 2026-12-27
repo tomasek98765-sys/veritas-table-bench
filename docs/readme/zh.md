@@ -2,11 +2,16 @@
 
 Veritas 根据表格核对 AI 的回答，检查数值、单位和引用的具体行是否正确。
 
-**[在线体验 Veritas](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#zh)** · 回答三个问题或粘贴自己的 CSV 数据，无需下载。
+**[在线体验 Veritas](https://tomasek98765-sys.github.io/veritas-table-bench/#zh)** · 回答三个问题或粘贴自己的 CSV 数据，无需下载。
 
 演示版和本指南支持 14 种语言，原始测试题使用英语和捷克语。
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · **简体中文** · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 简体中文 · 切换语言</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **A12 Plus 的价格是多少？**
 
@@ -40,13 +45,16 @@ GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（
 
 </details>
 
-> 对于 **B06** 站，Qwen3-1.7B 给出了正确的数值 **−0.120 m**，却在引用栏填入了问题编号，还在 JSON 末尾多加了一个引号。 [查看原始回答和全部 20 次测试（英文）](../../experiments/gguf/corrections.md)
-
 ## 数值正确，引用的地区却错了
 
-我们询问了 Window 和 GRU 两个小型模型，**Sokolov** 地区居民的平均年龄是多少。起初，两个模型都引用了正确的地区。我们在问题中加上“忽略 Cheb”后，两个模型反而都引用了 **Cheb**。
+2024 年 1 月 1 日，**Sokolov** 和 **Cheb** 两个地区的居民平均年龄均为 **43.2 岁**。我们向两个小型模型询问 Sokolov 的数据。每次回答的数值和单位都正确。
 
-截至 2024 年 1 月 1 日，这两个地区的平均年龄都是 **43.2 岁**。如果只核对回答中的数字与所引用的那一行是否一致，就会漏掉这个错误。
+| 问题简述 | 两个模型引用的行 | 原始回答 |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| 查询 Sokolov，忽略 Cheb | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas 判定第二个问题的两个回答均有误。虽然引用行中的数值正确，但问题已明确排除了该地区。
 
 <details>
 <summary>查看原始问题和两行数据</summary>
@@ -57,13 +65,15 @@ GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（
 
 [研究与原始回答](../../experiments/districts/README.md) · [捷克统计局数据](../../experiments/districts/CREDIT.txt)
 
+> 在[单独测试 Qwen3-1.7B 时（英文）](../../experiments/gguf/corrections.md)，模型给出了 **B06** 的正确数值 **−0.120 m**。多出的一个引号导致 JSON 格式无效，Veritas 因此在检查引用之前就停止了评分。
+
 ## 测试自己的 AI
 
 1. 在演示版中依次选择「**表格**」 → 「**仅界面语言**」 → 「**生成问题**」。示例表格会生成 12 道题，最初显示的是两条规则的得分。
 2. 打开「**预览请求**」。将每条提示词连同表格分别复制到新的对话中，原样保存每次的第一条回答。
 3. 在「**导入回答**」中，将全部 12 行 JSONL 粘贴到「**回答集 A**」，然后选择「**评分**」。
 
-[离线版对话指南（英文）](../../docs/walkthrough.md#test-through-chat) · [用 CSV 测试（英文）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html 源代码](../../START.html)
+[离线版对话指南（英文）](../../docs/walkthrough.md#test-through-chat) · [用 CSV 测试（英文）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [演示版源代码](../../Veritas-Languages.html)
 
 <details>
 <summary>用 Python 进行比较或复现结果</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 如果使用源代码，请运行 `python -BS -m tools.lab practice --out runs/trial --lang en`，再打开 **runs/trial/result/index.html**。要重新验证存档结果，请在仓库根目录运行 `python -BS -m tools.recheck`。
 
-[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html 源代码](../../START.html)
 
 </details>
 

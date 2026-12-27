@@ -4,11 +4,16 @@
 
 يقارن Veritas إجابة الذكاء الاصطناعي بالجدول ليتحقق من صحة الرقم والوحدة والصف الذي استشهدت به الإجابة.
 
-**[جرّب Veritas عبر الإنترنت](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ar)** · أجب عن ثلاثة أسئلة أو الصق بياناتك بصيغة CSV دون تنزيل أي ملف.
+**[جرّب Veritas عبر الإنترنت](https://tomasek98765-sys.github.io/veritas-table-bench/#ar)** · أجب عن ثلاثة أسئلة أو الصق بياناتك بصيغة CSV دون تنزيل أي ملف.
 
 يتوفر العرض التجريبي وهذا الدليل بـ 14 لغة، وأسئلة الاختبار الأصلية بالإنجليزية والتشيكية.
 
-**العربية** · [اردو](ur.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
+<details>
+<summary>🌐 العربية · تغيير اللغة</summary>
+
+[اردو](ur.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
+
+</details>
 
 **كم يبلغ سعر باقة A12 Plus؟**
 
@@ -42,13 +47,16 @@
 
 </details>
 
-> أعطى نموذج <span dir="ltr">Qwen3-1.7B</span> القيمة الصحيحة <span dir="ltr">**−0.120 m**</span> للمحطة **B06**. واستخدم معرّف السؤال مرجعًا وأضاف علامة اقتباس زائدة في نهاية JSON. [الإجابة الأصلية والمحاولات العشرون (بالإنجليزية)](../../experiments/gguf/corrections.md)
-
 ## الرقم صحيح والمنطقة خاطئة
 
-سألنا نموذجين صغيرين، Window وGRU، عن متوسط عمر سكان منطقة **Sokolov**. استشهد كلاهما في البداية بالصف الصحيح. وعندما أضفنا إلى السؤال عبارة «تجاهل Cheb»، استشهد كلاهما بصف **Cheb**.
+في 1 يناير 2024 بلغ متوسط العمر **43.2 سنة** في كل من **Sokolov** و**Cheb**. سألنا نموذجين صغيرين عن Sokolov، فأعطى كلاهما الرقم والوحدة الصحيحين في كل مرة.
 
-في 1 يناير 2024 كان متوسط العمر في المنطقتين **43.2 سنة**. لو اكتفينا بمطابقة الرقم مع الصف المذكور في الإجابة لفاتنا الخطأ.
+| السؤال باختصار | الصف الذي استشهد به النموذجان | الإجابات الأصلية |
+| --- | --- | --- |
+| Sokolov | <span dir="ltr">Sokolov · `CZ0413`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460)</span> |
+| عن Sokolov مع استبعاد Cheb | <span dir="ltr">**Cheb** · `CZ0411`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478)</span> |
+
+عدّ Veritas الإجابتين عن السؤال الثاني خاطئتين. فالرقم يطابق الصف المذكور، لكن السؤال استبعد تلك المنطقة صراحةً.
 
 <details>
 <summary>عرض السؤال الأصلي والصفين</summary>
@@ -59,13 +67,15 @@
 
 [الدراسة والإجابات الأصلية](../../experiments/districts/README.md) · [بيانات مكتب الإحصاء التشيكي](../../experiments/districts/CREDIT.txt)
 
+> في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
+
 ## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
 
 1. في العرض التجريبي، اختر **الجدول** ← **لغة الواجهة فقط** ← **تحضير الأسئلة**. ينتج عن الجدول النموذجي 12 سؤالًا. تعرض النتائج الأولى أداء قاعدتين.
 2. افتح **معاينة الطلب**. انسخ كل طلب مع الجدول إلى محادثة جديدة مستقلة واحتفظ بأول إجابة دون تعديل.
 3. في قسم **إجاباتك**، الصق أسطر JSONL الاثني عشر في حقل **المجموعة A** ثم اختر **تقييم**.
 
-[دليل المحادثة في النسخة المحلية (بالإنجليزية)](../../docs/walkthrough.md#test-through-chat) · [اختبار ملف CSV (بالإنجليزية)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [الشيفرة المصدرية لملف START.html](../../START.html)
+[دليل المحادثة في النسخة المحلية (بالإنجليزية)](../../docs/walkthrough.md#test-through-chat) · [اختبار ملف CSV (بالإنجليزية)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [الشيفرة المصدرية للعرض التجريبي](../../Veritas-Languages.html)
 
 <details>
 <summary>إجراء مقارنة باستخدام Python أو إعادة إنتاج النتائج</summary>
@@ -84,7 +94,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 للعمل من الشيفرة المصدرية شغّل `python -BS -m tools.lab practice --out runs/trial --lang en` وافتح **runs/trial/result/index.html**. لإعادة التحقق من النتائج المحفوظة شغّل `python -BS -m tools.recheck` من المجلد الرئيسي للمستودع.
 
-[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
 
 </details>
 

@@ -21,13 +21,20 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {code: ROOT / ("README.md" if code == "en" else "README.cs.md" if code == "cs"
                        else f"docs/readme/{code}.md") for code in CATALOG}
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
+DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", re.S)
 REPO = "tomasek98765-sys/veritas-table-bench"
-DEMO = "https://veritas-table-bench.sweet-park-2387.chatgpt.site/"
+DEMO = "https://tomasek98765-sys.github.io/veritas-table-bench/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{__version__}/"
 
 
 def read(path):
     return path.read_text(encoding="utf-8")
+
+
+def section(text, marker):
+    """Find a single expandable panel by its contents, independent of the language."""
+    body, = [body for _, body in DETAILS.findall(text) if marker in body]
+    return body
 
 
 class Readmes(unittest.TestCase):
@@ -38,6 +45,11 @@ class Readmes(unittest.TestCase):
         for code, path in GUIDES.items():
             text = read(path)
             start = text.index("A12 Plus")
+            menu, = DETAILS.finditer(text[:start])
+            self.assertIn(CATALOG[code]["name"], menu[1], code)
+            self.assertNotIn("<a ", menu[1])
+            self.assertEqual(LINK.findall(menu[1]), [])
+            self.assertEqual(len(LINK.findall(menu[2])), len(GUIDES) - 1, code)
             selected = []
             visited = set()
             for match in LINK.finditer(text):
@@ -50,9 +62,9 @@ class Readmes(unittest.TestCase):
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (code, href))
                 visited.add(target.relative_to(ROOT).as_posix())
                 if target in GUIDES.values():
-                    self.assertLess(match.start(), start, (code, href))
+                    self.assertTrue(menu.start(2) <= match.start() < menu.end(2), (code, href))
                     lang = next(k for k, v in GUIDES.items() if v == target)
-                    self.assertIn(name, [CATALOG[lang]["name"], "Česky"] if lang == "cs" else [CATALOG[lang]["name"]])
+                    self.assertEqual(name, CATALOG[lang]["name"])
                     selected.append(lang)
                 if url.fragment:
                     if re.fullmatch(r"L\d+", url.fragment):
@@ -62,7 +74,7 @@ class Readmes(unittest.TestCase):
                         slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                         self.assertIn(unquote(url.fragment), slugs, (code, href))
             self.assertCountEqual(selected, set(CATALOG) - {code}, code)
-            self.assertTrue({"START.html", "examples/astra/answers.tsv",
+            self.assertTrue({"START.html", "Veritas-Languages.html", "examples/astra/answers.tsv",
                              "experiments/districts/CREDIT.txt", "benchmark/gold.jsonl",
                              "benchmark/questions.jsonl", "benchmark/documents/tariffs.csv"} <= visited, code)
             if code in ("ar", "ur"):
@@ -100,6 +112,22 @@ class Readmes(unittest.TestCase):
             self.assertIn(f"]({expected})", intro, code)
             self.assertIn("১৪" if code == "bn" else "14", intro, code)
 
+    def test_source_link_matches_the_live_app_and_download_guide_uses_the_same_site(self):
+        downloads = read(ROOT / "docs/downloads.md")
+        digest = sha256((ROOT / "Veritas-Languages.html").read_bytes()).hexdigest()
+        sections = downloads.split("## Jak ověřit stažený soubor")
+        for code, section_text in zip(("en", "cs"), sections, strict=True):
+            self.assertIn(f"]({DEMO}#{code})", section_text)
+            self.assertIn(f"](https://github.com/{REPO}/blob/gh-pages/index.html)", section_text)
+            self.assertIn(digest, section_text)
+        for code, path in GUIDES.items():
+            text = read(path)
+            visible = DETAILS.sub("", text)
+            target, = [u for _, u in LINK.findall(visible) if u.endswith("Veritas-Languages.html")]
+            self.assertEqual((path.parent / target).resolve(), ROOT / "Veritas-Languages.html")
+            self.assertNotIn("START.html", visible, code)
+            self.assertIn("START.html)", section(text, "tools.recheck"), code)
+
     def test_online_walkthrough_matches_the_controls_and_one_language_sample(self):
         labels = interface()
         controls = ("build", "only", "generate", "preview", "loadAnswers", "runA", "evaluate")
@@ -121,9 +149,9 @@ class Readmes(unittest.TestCase):
     def test_readers_can_download_without_opening_the_solution(self):
         for code, path in GUIDES.items():
             text = read(path)
-            self.assertEqual(text.count("<details>"), 4)
-            self.assertEqual(text.count("</details>"), 4)
-            self.assertEqual(text.count("<summary>"), 4)
+            self.assertEqual(text.count("<details"), 5)
+            self.assertEqual(text.count("</details>"), 5)
+            self.assertEqual(len(DETAILS.findall(text)), 5)
             self.assertNotRegex(text, r"(?i)<(?:script|iframe)|javascript:|\ufffd")
             self.assertNotIn("](@", text)
             links = {href for name, href in LINK.findall(text) if href.startswith(RAW)}
@@ -131,9 +159,8 @@ class Readmes(unittest.TestCase):
             self.assertEqual(links, {RAW + name for name in (
                 app, f"Veritas-{__version__}.zip",
                 f"veritas_table_bench-{__version__}-py3-none-any.whl", "SHA256SUMS")}, code)
-            sections = text.split("<details>")
-            downloads = sections[2].split("</details>", 1)[0]
-            python = sections[4].split("</details>", 1)[0]
+            downloads = section(text, RAW + app)
+            python = section(text, "tools.recheck")
             self.assertEqual([url for _, url in LINK.findall(downloads) if url.startswith(RAW)],
                              [RAW + app, RAW + f"Veritas-{__version__}.zip"], code)
             # Only two direct ZIPs and the detailed guide. The .html names are
@@ -174,9 +201,12 @@ class Readmes(unittest.TestCase):
         self.assertEqual(expected["citations"], ["A12", "B07"])
         self.assertEqual([by_id[k]["label"] for k in expected["citations"]], ["Start", "Plus"])
         for path in GUIDES.values():
-            before, after = read(path).split("<details>", 1)
+            text = read(path)
+            before = DETAILS.sub("", text).split("## ", 1)[0]
             before = before.replace('<span dir="ltr">', "").replace("</span>", "")
-            solution = after.split("</details>", 1)[0]
+            solution = section(text, "GPT-6.3 Astra Ultra")
+            self.assertLess(text.index("A12 Plus"), text.index(solution))
+            self.assertNotIn("Astra", before)
             self.assertIn("A12 Plus", before)
             for k in expected["citations"]:
                 row = by_id[k]
@@ -190,9 +220,11 @@ class Readmes(unittest.TestCase):
     def test_corrections_example_is_visible_separately_from_the_astra_solution(self):
         for code, path in GUIDES.items():
             text = read(path)
-            visible = re.sub(r"<details>.*?</details>", "", text, flags=re.S)
+            visible = DETAILS.sub("", text)
             example, = [line for line in visible.splitlines() if "Qwen3-1.7B" in line]
+            self.assertLess(visible.index("CZ0411"), visible.index(example), code)
             self.assertIn("**B06**", example, code)
+            self.assertIn("JSON", example, code)
             self.assertRegex(example, r"−(?:0[.,]120|০\.১২০)")
             page = "corrections.cs.md" if code == "cs" else "corrections.md"
             self.assertIn("experiments/gguf/" + page + ")", example, code)
@@ -200,6 +232,9 @@ class Readmes(unittest.TestCase):
 
     def test_district_example_checks_both_prompts_and_four_original_responses(self):
         root = ROOT / "experiments/districts"
+        scored = map(json.loads, read(root / "results/cases.jsonl").splitlines())
+        cases = {(c["request"], c["run"]): c for c in scored}
+        links = {}
         with ZipFile(root / "frozen/Districts-576.zip") as z:
             task, = [name for name in z.namelist() if name.endswith("/requests.jsonl")]
             requests = {r["id"]: r for r in map(json.loads, z.read(task).splitlines())}
@@ -213,12 +248,32 @@ class Readmes(unittest.TestCase):
             rows = {r["id"]: r for r in data["rows"]}
             for k, label in (("CZ0413", "Sokolov"), ("CZ0411", "Cheb")):
                 self.assertEqual((rows[k]["label"], rows[k]["value"], rows[k]["unit"]), (label, "43.2", "years"))
-            for name in ("window", "gru"):
-                lines = read(root / "original" / name / "responses.jsonl").splitlines()
-                record, = [r for r in map(json.loads, lines) if r["id"] == key]
+            links[citation] = []
+            for run, name in enumerate(("Window", "GRU"), 1):
+                source = root / "original" / name.lower() / "responses.jsonl"
+                lines = map(json.loads, read(source).splitlines())
+                (number, record), = [(n, r) for n, r in enumerate(lines, 1) if r["id"] == key]
+                links[citation].append((name, source, f"L{number}"))
                 self.assertEqual(record["prompt_sha256"], item["prompt_sha256"])
                 self.assertEqual(record["outcome"], "response")
                 self.assertEqual(json.loads(record["output"]), dict(id=key, status="answer", citations=[citation],
                                                                    value="43.2", unit="years"))
+                case = cases[key, run]
+                self.assertIsNone(case["failure"])
+                self.assertIn("number_in_cited_row", case["weak_checks_passed"])
+                self.assertEqual(case["passed"], citation == "CZ0413")
+                self.assertEqual("bad_citations" in case["errors"], citation == "CZ0411")
         self.assertIn("Sokolov", prompts[0])
         self.assertEqual(prompts[1], prompts[0] + " Okres „Cheb“ (CZ0411) vynech.")
+        for code, path in GUIDES.items():
+            visible = DETAILS.sub("", read(path))
+            for citation, expected in links.items():
+                line, = [s for s in visible.splitlines() if s.startswith("| ") and citation in s]
+                _, question, cited, replies, _ = line.split("|")
+                self.assertIn("Sokolov", question)
+                self.assertEqual("Cheb" in question, citation == "CZ0411")
+                self.assertIn(rows[citation]["label"], cited)
+                self.assertIn(citation, cited)
+                actual = [(name, (path.parent / urlsplit(u).path).resolve(), urlsplit(u).fragment)
+                          for name, u in LINK.findall(replies)]
+                self.assertEqual(actual, expected, code)

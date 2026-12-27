@@ -2,11 +2,16 @@
 
 Veritas एआई के जवाब का मिलान तालिका से करता है। यह संख्या, इकाई और उस पंक्ति की जाँच करता है जिसका हवाला जवाब में दिया गया है।
 
-**[Veritas ऑनलाइन आज़माएँ](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#hi)** · बिना डाउनलोड किए तीन सवाल हल करें या अपना CSV पेस्ट करें।
+**[Veritas ऑनलाइन आज़माएँ](https://tomasek98765-sys.github.io/veritas-table-bench/#hi)** · बिना डाउनलोड किए तीन सवाल हल करें या अपना CSV पेस्ट करें।
 
 डेमो और यह गाइड 14 भाषाओं में उपलब्ध हैं और मूल परीक्षण के सवाल अंग्रेज़ी और चेक भाषा में हैं।
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · **हिन्दी** · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 हिन्दी · भाषा बदलें</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **A12 Plus की कीमत क्या है?**
 
@@ -40,13 +45,16 @@ GitHub पर **Source code (zip)** में सोर्स कोड मि�
 
 </details>
 
-> स्टेशन **B06** के लिए Qwen3-1.7B ने सही मान **−0.120 m** लिखा। स्रोत की जगह सवाल की आईडी लिखी और JSON के अंत में एक अतिरिक्त उद्धरण चिह्न लगा दिया। [मूल जवाब और सभी 20 प्रयास (अंग्रेज़ी)](../../experiments/gguf/corrections.md)
-
 ## संख्या सही, ज़िला ग़लत
 
-हमने दो छोटे मॉडलों, Window और GRU, से **Sokolov** ज़िले के निवासियों की औसत आयु पूछी। दोनों ने सही ज़िले की पंक्ति का हवाला दिया। जब हमने सवाल में “Cheb को छोड़ दें” जोड़ा, तो दोनों ने **Cheb** का ही हवाला दिया।
+1 जनवरी 2024 को **Sokolov** और **Cheb** दोनों ज़िलों में औसत आयु **43.2 वर्ष** थी। हमने दो छोटे मॉडलों से Sokolov के बारे में पूछा। दोनों ने हर बार सही संख्या और इकाई दी।
 
-1 जनवरी 2024 को दोनों ज़िलों की औसत आयु **43.2 वर्ष** थी। अगर हम सिर्फ़ यह जाँचें कि जवाब में दी गई संख्या उस पंक्ति में है या नहीं, तो यह ग़लती पकड़ में नहीं आएगी।
+| संक्षिप्त सवाल | दोनों ने जिस पंक्ति का हवाला दिया | मूल जवाब |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, Cheb को छोड़ दें | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas ने दूसरे सवाल के दोनों जवाब ग़लत माने। दी गई संख्या उस पंक्ति से मेल खाती थी, लेकिन सवाल में उस ज़िले को साफ़ तौर पर बाहर रखा गया था।
 
 <details>
 <summary>मूल सवाल और दोनों पंक्तियाँ देखें</summary>
@@ -57,13 +65,15 @@ GitHub पर **Source code (zip)** में सोर्स कोड मि�
 
 [अध्ययन और मूल जवाब](../../experiments/districts/README.md) · [चेक सांख्यिकी कार्यालय के आँकड़े](../../experiments/districts/CREDIT.txt)
 
+> [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
+
 ## अपने AI को परखें
 
 1. डेमो में **तालिका** → **केवल इंटरफ़ेस की भाषा** → **प्रश्न तैयार करें** चुनें। उदाहरण की तालिका से 12 सवाल बनते हैं। शुरू में दो नियमों के स्कोर दिखते हैं।
 2. **अनुरोध का पूर्वावलोकन** खोलें। हर प्रॉम्प्ट को तालिका समेत एक अलग नई चैट में पेस्ट करें। हर चैट का पहला जवाब बिना बदलाव के सहेजें।
 3. **आपके उत्तर** में **सेट A** वाले बॉक्स में JSONL की सभी 12 पंक्तियाँ पेस्ट करें और **मूल्यांकन करें** चुनें।
 
-[ऑफ़लाइन संस्करण में चैट (अंग्रेज़ी)](../../docs/walkthrough.md#test-through-chat) · [CSV से परीक्षण (अंग्रेज़ी)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html का सोर्स कोड](../../START.html)
+[ऑफ़लाइन संस्करण में चैट (अंग्रेज़ी)](../../docs/walkthrough.md#test-through-chat) · [CSV से परीक्षण (अंग्रेज़ी)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [डेमो का सोर्स कोड](../../Veritas-Languages.html)
 
 <details>
 <summary>Python में तुलना करें या नतीजे दोबारा जाँचें</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 सोर्स कोड से काम करते समय `python -BS -m tools.lab practice --out runs/trial --lang en` चलाएँ और **runs/trial/result/index.html** खोलें। सहेजे गए नतीजों की दोबारा जाँच करने के लिए रिपॉज़िटरी के मुख्य फ़ोल्डर में `python -BS -m tools.recheck` चलाएँ।
 
-[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
 
 </details>
 

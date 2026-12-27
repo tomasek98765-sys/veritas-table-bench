@@ -2,11 +2,16 @@
 
 Veritas mencocokkan jawaban AI dengan tabel hingga ke angka, satuan, dan baris yang dirujuk.
 
-**[Coba Veritas secara online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#id)** · Jawab tiga pertanyaan atau tempel data CSV Anda tanpa mengunduh apa pun.
+**[Coba Veritas secara online](https://tomasek98765-sys.github.io/veritas-table-bench/#id)** · Jawab tiga pertanyaan atau tempel data CSV Anda tanpa mengunduh apa pun.
 
 Demo dan panduan ini tersedia dalam 14 bahasa, sedangkan soal tes aslinya ditulis dalam bahasa Inggris dan Ceko.
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · **Bahasa Indonesia** · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 Bahasa Indonesia · Ganti bahasa</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **Berapa harga A12 Plus?**
 
@@ -40,13 +45,16 @@ GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan che
 
 </details>
 
-> Untuk stasiun **B06**, Qwen3-1.7B menuliskan nilai yang benar, **−0,120 m**. Model ini mencantumkan ID pertanyaan sebagai sumber dan menambahkan tanda petik berlebih di akhir JSON. [Jawaban asli dan seluruh 20 percobaan (EN)](../../experiments/gguf/corrections.md)
-
 ## Angka tepat, distrik keliru
 
-Kami menanyakan usia rata-rata penduduk distrik **Sokolov** kepada dua model kecil, Window dan GRU. Keduanya merujuk distrik yang benar. Setelah kami menambahkan “Abaikan Cheb” pada pertanyaan, keduanya justru merujuk **Cheb**.
+Pada 1 Januari 2024, usia rata-rata penduduk **Sokolov** dan **Cheb** sama, yaitu **43,2 tahun**. Kami menanyakan usia rata-rata di Sokolov kepada dua model kecil. Keduanya selalu memberikan angka dan satuan yang benar.
 
-Pada 1 Januari 2024, usia rata-rata penduduk di kedua distrik sama, yaitu **43,2 tahun**. Jika hanya mencocokkan angka dengan baris yang dirujuk, kesalahan ini akan luput dari pemeriksaan.
+| Pertanyaan ringkas | Baris yang dikutip keduanya | Jawaban awal |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, abaikan Cheb | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas menandai kedua jawaban untuk pertanyaan kedua sebagai salah. Angka itu cocok dengan baris yang dikutip, tetapi pertanyaan secara tegas mengecualikan distrik tersebut.
 
 <details>
 <summary>Lihat pertanyaan asli dan kedua baris</summary>
@@ -57,13 +65,15 @@ Pada 1 Januari 2024, usia rata-rata penduduk di kedua distrik sama, yaitu **43,2
 
 [Studi dan jawaban asli](../../experiments/districts/README.md) · [Data Kantor Statistik Ceko](../../experiments/districts/CREDIT.txt)
 
+> Dalam [pengujian terpisah Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), nilai **B06** sudah benar (**−0,120 m**). Tanda petik berlebih membuat JSON tidak valid sehingga Veritas berhenti sebelum memeriksa kutipan.
+
 ## Uji AI Anda
 
 1. Di demo, pilih **Tabel** → **Hanya bahasa antarmuka** → **Siapkan pertanyaan**. Tabel contoh menghasilkan 12 pertanyaan. Skor awal menunjukkan hasil dua aturan.
 2. Buka **Pratinjau permintaan**. Salin setiap permintaan beserta tabelnya ke percakapan baru yang terpisah. Simpan setiap jawaban pertama tanpa mengubahnya.
 3. Di bagian **Jawaban Anda**, tempel semua 12 baris JSONL ke **Kumpulan A** lalu pilih **Nilai jawaban**.
 
-[Panduan percakapan versi luring (EN)](../../docs/walkthrough.md#test-through-chat) · [Uji CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Kode sumber START.html](../../START.html)
+[Panduan percakapan versi luring (EN)](../../docs/walkthrough.md#test-through-chat) · [Uji CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Kode sumber demo](../../Veritas-Languages.html)
 
 <details>
 <summary>Jalankan perbandingan dengan Python atau ulangi pengujian</summary>
@@ -78,7 +88,7 @@ Buka **trial/result/index.html**. Aturan yang hanya memeriksa ID menjawab **12/2
 
 Jika menggunakan kode sumber, jalankan `python -BS -m tools.lab practice --out runs/trial --lang en` dan buka **runs/trial/result/index.html**. Untuk memeriksa ulang hasil yang diarsipkan, jalankan `python -BS -m tools.recheck` dari direktori utama repositori.
 
-[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
 
 </details>
 

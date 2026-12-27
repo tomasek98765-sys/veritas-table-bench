@@ -2,11 +2,16 @@
 
 O Veritas confere a resposta de uma IA com a tabela e verifica o valor, a unidade e a linha exata citada como fonte.
 
-**[Experimentar o Veritas online](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#pt)** · Responda a três perguntas ou cole seu próprio CSV sem baixar nada.
+**[Experimentar o Veritas online](https://tomasek98765-sys.github.io/veritas-table-bench/#pt)** · Responda a três perguntas ou cole seu próprio CSV sem baixar nada.
 
 A demonstração e este guia estão disponíveis em 14 idiomas, e as perguntas dos testes originais estão em inglês e tcheco.
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · **Português** · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 Português · Mudar de idioma</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **Quanto custa o A12 Plus?**
 
@@ -40,13 +45,16 @@ O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [O
 
 </details>
 
-> Para a estação **B06**, o Qwen3-1.7B escreveu o valor correto, **−0,120 m**. Citou o ID da pergunta e acrescentou uma aspa a mais no fim do JSON. [Resposta original e as 20 tentativas (EN)](../../experiments/gguf/corrections.md)
-
 ## Número certo, distrito errado
 
-Perguntamos a dois modelos pequenos, Window e GRU, a idade média da população do distrito de **Sokolov**. Ambos citaram o distrito correto. Quando acrescentamos “Ignore Cheb” à pergunta, os dois passaram a citar **Cheb**.
+Em 1º de janeiro de 2024, a idade média era de **43,2 anos** tanto em **Sokolov** quanto em **Cheb**. Perguntamos a dois modelos pequenos sobre Sokolov. Ambos acertaram o valor e a unidade nas duas respostas.
 
-Em 1º de janeiro de 2024, a idade média era de **43,2 anos** nos dois distritos. Conferir apenas se o número consta na linha citada deixaria o erro passar.
+| Pergunta resumida | Linha citada por ambos | Respostas originais |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov, ignore Cheb | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia à linha citada, mas a pergunta excluía expressamente esse distrito.
 
 <details>
 <summary>Ver a pergunta original e as duas linhas</summary>
@@ -57,13 +65,15 @@ Em 1º de janeiro de 2024, a idade média era de **43,2 anos** nos dois distrito
 
 [Estudo e respostas originais](../../experiments/districts/README.md) · [Dados do Instituto Tcheco de Estatística](../../experiments/districts/CREDIT.txt)
 
+> Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
+
 ## Teste sua IA
 
 1. Na demonstração, selecione **Tabela** → **Apenas o idioma da interface** → **Preparar perguntas**. A tabela de exemplo gera 12 perguntas. As pontuações iniciais são de duas regras.
 2. Abra **Prévia da solicitação**. Copie cada solicitação com a tabela para uma nova conversa. Guarde a primeira resposta de cada conversa sem alterações.
 3. Em **Suas respostas**, cole as 12 linhas JSONL em **Conjunto A** e selecione **Avaliar**.
 
-[Guia da versão offline (EN)](../../docs/walkthrough.md#test-through-chat) · [Testar um CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Código-fonte de START.html](../../START.html)
+[Guia da versão offline (EN)](../../docs/walkthrough.md#test-through-chat) · [Testar um CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Código-fonte da demonstração](../../Veritas-Languages.html)
 
 <details>
 <summary>Comparar métodos em Python ou reproduzir os resultados</summary>
@@ -78,7 +88,7 @@ Abra **trial/result/index.html**. A regra que confere apenas o identificador ace
 
 Se você estiver usando o código-fonte, execute `python -BS -m tools.lab practice --out runs/trial --lang en` e abra **runs/trial/result/index.html**. Para conferir novamente os resultados arquivados, execute `python -BS -m tools.recheck` na raiz do repositório.
 
-[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
 
 </details>
 

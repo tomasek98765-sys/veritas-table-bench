@@ -2,11 +2,16 @@
 
 Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠として示した行が正しいかを確認します。
 
-**[Veritas をブラウザーで試す](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ja)** · ダウンロード不要で、3 問の練習や自分の CSV を使ったテストができます。
+**[Veritas をブラウザーで試す](https://tomasek98765-sys.github.io/veritas-table-bench/#ja)** · ダウンロード不要で、3 問の練習や自分の CSV を使ったテストができます。
 
 デモとこのガイドは 14 言語に対応しており、元のテスト問題は英語とチェコ語で書かれています。
 
-[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · **日本語** · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+<details>
+<summary>🌐 日本語 · 言語を変更</summary>
+
+[English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md) · [العربية](ar.md) · [اردو](ur.md)
+
+</details>
 
 **A12 Plus の料金はいくらですか？**
 
@@ -40,13 +45,16 @@ GitHub の **Source code (zip)** にはソースコードが入っています�
 
 </details>
 
-> 観測所 **B06** について、Qwen3-1.7B は正しい値 **−0.120 m** を出力しました。出典欄には質問の ID を記入し、JSON の末尾に余分な引用符を付けました。 [元の回答と全 20 件の結果（英語）](../../experiments/gguf/corrections.md)
-
 ## 数値は正しくても、参照した地区が違う
 
-小型モデルの Window と GRU に、**Sokolov** 地区の平均年齢を尋ねました。最初は両方とも正しい地区の行を示しました。ところが「Cheb は除外してください」と付け加えると、両方とも **Cheb** の行を示しました。
+2024 年 1 月 1 日時点の平均年齢は、**Sokolov** 地区と **Cheb** 地区のどちらも **43.2 歳**でした。2 つの小型モデルに Sokolov について尋ねると、どちらも毎回正しい数値と単位を返しました。
 
-2024 年 1 月 1 日時点の平均年齢は、どちらの地区も **43.2 歳** でした。回答の数値が引用された行と一致するかを調べるだけでは、この誤りを見逃します。
+| 質問の要約 | 両モデルの引用行 | 最初の回答 |
+| --- | --- | --- |
+| Sokolov | Sokolov · `CZ0413` | [Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460) |
+| Sokolov について、Cheb は除外 | **Cheb** · `CZ0411` | [Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478) |
+
+Veritas は 2 問目の両方の回答を誤りと判定しました。数値は引用行と一致しましたが、その地区は質問で明示的に除外されていました。
 
 <details>
 <summary>元の質問と両地区の行を見る</summary>
@@ -57,13 +65,15 @@ GitHub の **Source code (zip)** にはソースコードが入っています�
 
 [研究と元の回答](../../experiments/districts/README.md) · [チェコ統計局のデータ](../../experiments/districts/CREDIT.txt)
 
+> [Qwen3-1.7B の別のテスト（英語）](../../experiments/gguf/corrections.md)では、**B06** の値は **−0.120 m** で正解でした。余分な引用符で JSON が無効になったため、Veritas は引用行を採点する前に処理を止めました。
+
 ## 自分の AI をテストする
 
 1. デモで **表** → **表示言語のみ** → **問題を作成** の順に選択します。サンプルの表から 12 問が作成され、まず 2 つのルールの得点が表示されます。
 2. **リクエストを確認** を開きます。表を含む各プロンプトをそれぞれ新しいチャットに貼り付け、最初の回答をそのまま保存します。
 3. **自分の回答** の **回答 A** に JSONL の全 12 行を貼り付け、**採点** を選択します。
 
-[オフライン版でのチャット手順（英語）](../../docs/walkthrough.md#test-through-chat) · [CSV でテスト（英語）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [START.html のソース](../../START.html)
+[オフライン版でのチャット手順（英語）](../../docs/walkthrough.md#test-through-chat) · [CSV でテスト（英語）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [デモのソースコード](../../Veritas-Languages.html)
 
 <details>
 <summary>Python で比較を実行する、または結果を再現する</summary>
@@ -78,7 +88,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 ソースコードから実行する場合は `python -BS -m tools.lab practice --out runs/trial --lang en` を実行し、**runs/trial/result/index.html** を開きます。保存済みの結果を再検証するにはリポジトリのルートで `python -BS -m tools.recheck` を実行します。
 
-[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html のソース](../../START.html)
 
 </details>
 

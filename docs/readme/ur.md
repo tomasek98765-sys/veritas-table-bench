@@ -4,11 +4,16 @@
 
 جدول سے موازنہ کر کے Veritas جانچتا ہے کہ مصنوعی ذہانت کے جواب میں عدد اور اکائی درست ہیں اور حوالہ صحیح قطار کا ہے۔
 
-**[آن لائن Veritas آزمائیں](https://veritas-table-bench.sweet-park-2387.chatgpt.site/#ur)** · کچھ ڈاؤن لوڈ کیے بغیر تین سوالوں کے جواب دیں یا اپنا CSV ڈیٹا پیسٹ کریں۔
+**[آن لائن Veritas آزمائیں](https://tomasek98765-sys.github.io/veritas-table-bench/#ur)** · کچھ ڈاؤن لوڈ کیے بغیر تین سوالوں کے جواب دیں یا اپنا CSV ڈیٹا پیسٹ کریں۔
 
 ڈیمو اور یہ رہنما 14 زبانوں میں دستیاب ہیں، جبکہ اصل ٹیسٹ کے سوالات انگریزی اور چیک زبان میں ہیں۔
 
-**اردو** · [العربية](ar.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
+<details>
+<summary>🌐 اردو · زبان بدلیں</summary>
+
+[العربية](ar.md) · [English](../../README.md) · [Čeština](../../README.cs.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Português](pt.md) · [Русский](ru.md) · [简体中文](zh.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [বাংলা](bn.md) · [Bahasa Indonesia](id.md)
+
+</details>
 
 **پلان A12 Plus کی قیمت کیا ہے؟**
 
@@ -42,13 +47,16 @@
 
 </details>
 
-> اسٹیشن **B06** کے لیے <span dir="ltr">Qwen3-1.7B</span> نے درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ ماخذ کی جگہ سوال کی شناخت درج کی اور JSON کے آخر میں ایک اضافی واوین کا نشان لگا دیا۔ [اصل جواب اور تمام 20 کوششیں (انگریزی)](../../experiments/gguf/corrections.md)
-
 ## عدد درست، ضلع غلط
 
-ہم نے دو چھوٹے ماڈلوں، Window اور GRU، سے ضلع **Sokolov** کے رہائشیوں کی اوسط عمر پوچھی۔ دونوں نے پہلے درست ضلع کا حوالہ دیا۔ جب ہم نے سوال میں ”Cheb کو نظر انداز کریں“ کا اضافہ کیا تو دونوں نے **Cheb** کا حوالہ دے دیا۔
+یکم جنوری 2024 کو **Sokolov** اور **Cheb** دونوں اضلاع میں اوسط عمر **43.2 سال** تھی۔ ہم نے دو چھوٹے ماڈلوں سے Sokolov کے بارے میں پوچھا۔ دونوں نے ہر بار عدد اور اکائی درست بتائے۔
 
-یکم جنوری 2024 کو دونوں اضلاع میں اوسط عمر **43.2 سال** تھی۔ اگر ہم صرف یہ دیکھیں کہ جواب میں دیا گیا عدد اس قطار میں موجود ہے جس کا حوالہ دیا گیا ہے، تو یہ غلطی پکڑی نہیں جائے گی۔
+| مختصر سوال | دونوں کا حوالہ | اصل جوابات |
+| --- | --- | --- |
+| Sokolov | <span dir="ltr">Sokolov · `CZ0413`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L460) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L460)</span> |
+| ضلع Sokolov، ضلع Cheb کو چھوڑ دیں | <span dir="ltr">**Cheb** · `CZ0411`</span> | <span dir="ltr">[Window](../../experiments/districts/original/window/responses.jsonl#L478) · [GRU](../../experiments/districts/original/gru/responses.jsonl#L478)</span> |
+
+دوسرے سوال کے دونوں جوابات کو Veritas نے غلط قرار دیا۔ عدد حوالہ دی گئی قطار سے ملتا تھا، مگر سوال میں اس ضلع کو واضح طور پر خارج کیا گیا تھا۔
 
 <details>
 <summary>اصل سوال اور دونوں قطاریں دیکھیں</summary>
@@ -59,13 +67,15 @@
 
 [مطالعہ اور اصل جوابات](../../experiments/districts/README.md) · [چیک ادارہ شماریات کے اعداد و شمار](../../experiments/districts/CREDIT.txt)
 
+> ایک [الگ ٹیسٹ میں Qwen3-1.7B (انگریزی)](../../experiments/gguf/corrections.md) نے **B06** کی درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ آخر میں ایک اضافی علامتِ اقتباس کی وجہ سے JSON درست نہیں رہا اور Veritas نے حوالے کی جانچ سے پہلے ہی جواب مسترد کر دیا۔
+
 ## اپنا اے آئی ماڈل آزمائیں
 
 1. ڈیمو میں **جدول** ← **صرف انٹرفیس کی زبان** ← **سوال تیار کریں** منتخب کریں۔ نمونے کے جدول سے 12 سوال بنتے ہیں۔ شروع میں دو اصولوں کے اسکور نظر آتے ہیں۔
 2. حصہ **درخواست کا پیش منظر** کھولیں۔ ہر پرامپٹ کو جدول سمیت ایک الگ نئی چیٹ میں پیسٹ کریں۔ ہر چیٹ کا پہلا جواب بغیر ترمیم کے محفوظ کریں۔
 3. حصہ **آپ کے جوابات** میں JSONL کی تمام 12 سطریں **سیٹ A** میں پیسٹ کریں اور **جانچ کریں** منتخب کریں۔
 
-[آف لائن ورژن میں چیٹ کی رہنمائی (انگریزی)](../../docs/walkthrough.md#test-through-chat) · [فائل CSV سے ٹیسٹ (انگریزی)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [فائل START.html کا سورس کوڈ](../../START.html)
+[آف لائن ورژن میں چیٹ کی رہنمائی (انگریزی)](../../docs/walkthrough.md#test-through-chat) · [فائل CSV سے ٹیسٹ (انگریزی)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [ڈیمو کا سورس کوڈ](../../Veritas-Languages.html)
 
 <details>
 <summary>موازنہ کرنے یا نتائج دہرانے کے لیے Python استعمال کریں</summary>
@@ -84,7 +94,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 سورس کوڈ سے کام کرتے وقت `python -BS -m tools.lab practice --out runs/trial --lang en` چلائیں اور **runs/trial/result/index.html** کھولیں۔ محفوظ شدہ نتائج دوبارہ جانچنے کے لیے ریپوزٹری کے مرکزی فولڈر میں `python -BS -m tools.recheck` چلائیں۔
 
-[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
 
 </details>
 
