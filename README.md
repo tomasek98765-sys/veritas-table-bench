@@ -1,18 +1,42 @@
 # Veritas Table Bench
 
-**[14 languages · 14 jazyků · ZIP · 87 kB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip)**
+**[Replay the AI error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en)** · **[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)**
 
-**[Full collection · Celý balíček · ZIP · 24.9 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip)**
+| Download · Stažení | Open after extracting · Po rozbalení otevři |
+| --- | --- |
+| [Offline app · 14 languages · 106 kB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) | **Veritas-Languages.html** |
+| [Full collection · Celý balíček · 25.1 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) | **index.html** (EN) · **index.cs.html** (CS) |
 
-[English](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/README.md) · [Čeština](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/README.cs.md) · [Deutsch](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/de.md) · [Español](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/es.md) · [Français](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/fr.md) · [Português](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/pt.md) · [Русский](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ru.md) · [简体中文](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/zh.md) · [日本語](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ja.md) · [हिन्दी](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/hi.md) · [বাংলা](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/bn.md) · [Bahasa Indonesia](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/id.md) · [العربية](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ar.md) · [اردو](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.1.0/docs/readme/ur.md)
+[Classic dashboard · EN/CS](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.html) · [Python 3.10+ wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS)
 
-[Classic dashboard · EN/CS](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.html) · [Python 3.10+ wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS)
+<details>
+<summary>Guides in 14 languages · Návody ve 14 jazycích</summary>
 
-Open **Veritas-Languages.html** after extracting the small ZIP. Choose a language in the top bar. For the full collection, extract the full ZIP and open **index.html**.
+[English](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/README.md) · [Čeština](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/README.cs.md) · [Deutsch](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/de.md) · [Español](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/es.md) · [Français](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/fr.md) · [Português](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/pt.md) · [Русский](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ru.md) · [简体中文](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/zh.md) · [日本語](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ja.md) · [हिन्दी](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/hi.md) · [বাংলা](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/bn.md) · [Bahasa Indonesia](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/id.md) · [العربية](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ar.md) · [اردو](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ur.md)
 
-Rozbal malý ZIP a otevři **Veritas-Languages.html**. Jazyk změníš v horní nabídce. V celém balíčku začni po rozbalení souborem **index.cs.html**.
+</details>
 
 [Quick ZIP](Veritas-Languages.zip?raw=1) · [Full ZIP](Veritas.zip?raw=1) · [HTML](Veritas.html?raw=1) · [Checksums for these three copies](SHA256SUMS)
+
+## 1.2.0
+
+[14 languages](v1.2.0/Veritas-Languages-1.2.0.zip?raw=1) · [Full ZIP](v1.2.0/Veritas-1.2.0.zip?raw=1) · [HTML](v1.2.0/Veritas-1.2.0.html?raw=1) · [Python 3.10+ wheel](v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl?raw=1) · [SHA-256](v1.2.0/SHA256SUMS)
+
+Two gauges read **99.32 kPa**. The question asks for SVP-861 and excludes SVP-672. In Czech, Qwen3 cited the excluded gauge and SmolLM3 gave no citation. Switch to [the English question](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s10#en) to see a correct reply and a missing value.
+
+Select **Full table** to inspect all ten rows. **Copy prompt** gives you the original request without the key. Paste your AI’s first reply for local scoring. The recordings used constrained JSON on two public questions. A chat trial may use different settings. The replay uses four existing replies and leaves published scores unchanged.
+
+The two prepared downloads are above. GitHub’s **Source code (zip)** contains the repository snapshot.
+
+[Study and original replies](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/experiments/constrained/README.md) · [Offline guide](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/tools/world/README.md) · [Verify the download](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/downloads.md)
+
+Obě měřidla ukazují **99,32 kPa**. Otázka požaduje SVP-861 a vylučuje SVP-672. V češtině citoval Qwen3 vyloučené měřidlo a SmolLM3 neuvedl žádnou citaci. Přepni na [anglickou otázku](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s10#cs) a porovnej správnou odpověď s odpovědí bez hodnoty.
+
+Volba **Celá tabulka** zobrazí všech deset řádků. Přes **Kopírovat zadání** získáš původní zadání bez řešení. Vlož první odpověď své AI a ověř ji v prohlížeči. Původní měření u těchto dvou veřejných otázek vynucovalo strukturu JSON. Běžný chat může mít jiné nastavení. Ukázka používá čtyři uložené odpovědi a původní skóre se nemění.
+
+Hotové balíčky stáhneš z tabulky nahoře. Pod **Source code (zip)** nabízí GitHub kopii zdrojového kódu.
+
+[Studie a záznamy](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/experiments/constrained/README.cs.md) · [Průvodce offline](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/tools/world/README.cs.md) · [Ověření souborů](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/downloads.md#jak-ověřit-stažený-soubor)
 
 ## 1.1.0
 
