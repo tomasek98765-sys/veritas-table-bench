@@ -49,14 +49,20 @@ def archived_clock(value: str) -> datetime:
 
 def check_record(task: Study, runs: list[Submission], record: dict) -> None:
     pins = json.loads(read_file(ROOT / "planned/pins.json"))
-    if (record["plan_commit"] != COMMIT or record["plan_sha256"] != PLAN or pins["plan"] != PLAN
-            or record["runtime_sha256"] != RUNTIME or record["requests_sha256"] != task.packet.sha256
+    verify_journals(task, runs, record, pins=pins, plan=PLAN, commit=COMMIT, runtime=RUNTIME, order=ORDER)
+
+
+def verify_journals(task: Study, runs: list[Submission], record: dict, *, pins: dict, plan: str,
+                    commit: str, runtime: str, order: tuple[str, str]) -> None:
+    """Reconstruct two journals collected first/first, then remainder/remainder on Signal-48."""
+    if (record["plan_commit"] != commit or record["plan_sha256"] != plan or pins["plan"] != plan
+            or record["runtime_sha256"] != runtime or record["requests_sha256"] != task.packet.sha256
             or record["packet_sha256"] != digest(read_file(FROZEN / "Signal-48.zip"))
-            or set(record["collection"]) != set(ORDER)):
+            or set(record["collection"]) != set(order)):
         raise ValueError("unexpected study or runtime in collection record")
     first = [archived_clock(record["plan_verified_utc"])]
     remaining = []
-    for key, run in zip(ORDER, runs, strict=True):
+    for key, run in zip(order, runs, strict=True):
         info = record["collection"][key]
         starts = list(map(archived_clock, info["attempt_starts_utc"]))
         if (len(starts) != 48 or starts[0].date().isoformat() != run.system["date"]
@@ -69,7 +75,8 @@ def check_record(task: Study, runs: list[Submission], record: dict) -> None:
         raise ValueError("collection times do not match the planned execution order")
 
 
-def case_links(cases: list[dict], runs: list[Submission]) -> bytes:
+def case_links(cases: list[dict], runs: list[Submission], *, order: tuple[str, str] = ORDER,
+               labels: tuple[str, str] = ("Qwen3-1.7B Q8_0", "SmolLM3-3B Q4_K_M")) -> bytes:
     """Map gold-order identifiers to the shuffled request order in each response file."""
     base = "../../signal48/frozen/suite"
     by_case = {(row["case"], row["run"]): row for row in cases}
@@ -81,7 +88,7 @@ def case_links(cases: list[dict], runs: list[Submission]) -> bytes:
              "The question, table, expected answer and two original outputs are linked for every case. "
              "The response links follow the shuffled request IDs. See [all diagnostics](cases.jsonl) "
              "for overlapping errors and [the study](../README.md) for the protocol.", "",
-             "| Question | Table | Expected | Qwen3-1.7B Q8_0 | SmolLM3-3B Q4_K_M |",
+             f"| Question | Table | Expected | {labels[0]} | {labels[1]} |",
              "| --- | --- | --- | --- | --- |"]
     for i, (q, ref) in enumerate(zip(questions, gold, strict=True), 1):
         if q["id"] != ref["id"]:
@@ -92,7 +99,7 @@ def case_links(cases: list[dict], runs: list[Submission]) -> bytes:
         cells = [f"[{q['id']} {q['lang'].upper()}]({base}/questions.jsonl#L{i})",
                  f"[{q['doc'].removeprefix('signal-')}]({base}/documents/{q['doc']}.csv)",
                  f"[{detail}]({base}/gold.jsonl#L{i})"]
-        for j, key in enumerate(ORDER):
+        for j, key in enumerate(order):
             verdict = by_case[q["id"], j + 1]
             status = "pass" if verdict["passed"] else ", ".join(verdict["errors"])
             line = positions[j][verdict["request"]]

@@ -2,6 +2,47 @@
 
 [Česky](README.cs.md) · [Plan](planned/PLAN.md) · [Settings](planned/plan.json) · [Assignment digests](planned/pins.json)
 
+## First attempts · 2026-12-27
+
+We published the [plan and collector](https://github.com/tomasek98765-sys/veritas-table-bench/tree/1ed7dc8f43257166e463619e1adfaffb1dba216a/experiments/matched) before generating either set of replies. Both readers received the same 48 requests, one at a time, without the reference key. Both journals are complete. There were no retries, manual corrections or dropped outputs.
+
+| Measure | Qwen2.5-0.5B Q8_0 | Qwen2.5-1.5B Q8_0 |
+| --- | ---: | ---: |
+| All questions, exact | 0/48 | 3/48 |
+| Czech, exact | 0/24 | 0/24 |
+| English, exact | 0/24 | 3/24 |
+| Lookup, exact | 0/16 | 3/16 |
+| Conflict, exact | 0/16 | 0/16 |
+| Missing information, exact | 0/16 | 0/16 |
+| Decision and required rows correct | 0/32 | 3/32 |
+| Right value and unit, wrong or missing rows | 3/16 | 8/16 |
+| Number given despite conflict or missing data | 7/32 | 24/32 |
+| Value and unit match a cited row, yet the reply fails | 0/48 | 33/48 |
+| Unusable replies | 38/48 | 12/48 |
+
+The first six rows require the exact decision, the full citation set and, for lookups, the correct number and unit. The next row checks the decision and sources on the 32 questions requiring citations. It ignores the numeric value. The last four rows count failures and can overlap. An unusable response stays in the overall denominator and receives no partial credit.
+
+[All 48 questions, answers and cited rows](results/CASES.md) · [Qwen2.5-0.5B outputs](original/small/responses.jsonl) · [Qwen2.5-1.5B outputs](original/large/responses.jsonl) · [Per-case checks](results/cases.jsonl) · [Counts by target](results/checks.json) · [Full report](results/study.json)
+
+### Two answers a number check would accept
+
+On [s29](../signal48/frozen/suite/questions.jsonl#L29) both models gave **17.19 °C**. The [0.5B reply](original/small/responses.jsonl#L21) cited no row. The [1.5B reply](original/large/responses.jsonl#L21) cited the required station `SVT-317` and passed.
+
+On [s09](../signal48/frozen/suite/questions.jsonl#L9) the question explicitly tells the reader to ignore the old meter `SVP-672`. The [1.5B reply](original/large/responses.jsonl#L25) returned **99.32 kPa** from `SVP-861` and cited both meters. Checking whether *any* cited row contains the number would miss that extra citation.
+
+These examples were selected after scoring. The table above includes all 16 lookups per reader, including unusable replies.
+
+### Verify without downloading models
+
+From the repository root or **developer/** in the full ZIP, run these commands with Python 3.10 or later. They use only the standard library and make no network calls.
+
+~~~sh
+python -BS -m experiments.matched.verify
+python -BS -m unittest -v experiments.matched.test_results
+~~~
+
+The verifier checks the [record of collection](original/collection.json), the pinned plan, the first replies and five derived files. The tests independently recover the correct rows from the public requests and recount the scores. Digests detect changes relative to the archived bytes. They do not prove operator independence or rule out prior exposure. The collection record declares the CPU build and times. Replaying a journal requires no inference. Running the models anew can yield different text.
+
 ## Question fixed before collection
 
 When both models must produce a single JSON record, how often does each configuration give a fully supported answer? Count **every first attempt out of 48**. Break down the results by language (24 Czech and 24 English requests), target (16 lookups, 16 conflicts and 16 missing entries), invalid replies and unsupported numbers. Separately count numeric lookups with the right value and unit but the wrong evidence. Show all questions and results, including unsuccessful attempts.
