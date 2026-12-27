@@ -1,0 +1,215 @@
+"use strict";
+// Only the public view travels in the URL. Confirmed replies live in a separate in-memory session.
+const GuideUI=(()=>{
+  const G=WorldGuided;
+  const initialParams=new URLSearchParams(location.search);
+  const preset=initialParams.get("guide");
+  const direct=["1","matched","constrained"].includes(preset)&&!SignalReplay.active()&&
+    initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
+  let archive=direct&&preset!=="1"?preset:"";
+  let state=null, result=null, adding=false;
+  const blank=()=>({rows:null,count:1,language:"",mode:"quick",names:["",""]});
+  let setup=blank(), drafts=[];
+  const words=()=>RecordingData.labels[S.ui];
+
+  function navigate(tab) {
+    if (tab!=="guide") archive="";
+    try {
+      const url=new URL(location.href);
+      url.searchParams.delete("guide");
+      if (tab==="guide") url.searchParams.set("guide",archive||"1");
+      if (url.href!==location.href) history.replaceState(null,"",url);
+    } catch { /* Local previews can still switch screens. */ }
+  }
+  function showArchive(key) {
+    archive=key;
+    GuideReview.reset(key==="constrained"?"s09":"");
+    navigate("guide");
+    paint("heading");
+  }
+  function newTest() {
+    return confirmReplace(!!state,()=>{
+      state=null; result=null; drafts=[]; adding=false; setup=blank();
+      GuideReview.reset();paint("heading");
+    });
+  }
+  function install(next) {
+    const complete=next.runs.every(r=>r.replies.length===next.project.cases.length);
+    const scored=complete?G.evaluate(next):null;
+    state=next;
+    result=scored;
+    drafts=next.runs.map(()=>({text:"",outcome:"response"}));
+    adding=false;
+    GuideReview.reset();
+    paint("heading");
+  }
+  function openTest() {
+    return pick("guide-file",t.openTest,".json,application/json",limits.save,async text=>{
+      const parsed=await task(()=>G.restore(text));
+      return confirmReplace(!!state||!!setup.rows,()=>install(parsed));
+    });
+  }
+  async function saveTest() {
+    if (drafts.some(d=>d.text||d.outcome!=="response")) throw new C.Problem("draftNote");
+    const data=await task(()=>G.save(state));
+    download("Veritas-test.json",data);
+  }
+  function nameBox(i) {
+    const id="guide-name-"+i, field=tag(el("input","guide-text"),id);
+    field.dir="auto";field.type="text";field.value=setup.names[i];field.autocomplete="off";
+    field.addEventListener("input",()=>{setup.names[i]=field.value;});
+    return el("div","field",labelFor(t.readerName+" · "+(i?"B":"A"),id),field);
+  }
+  function optionsBox(id,label,options,value,apply) {
+    const box=el("fieldset","guide-choice",el("legend","caption",label));
+    for (const [k,name] of options) {
+      const b=button(name,id+"-"+k,()=>{apply(k);paint(id+"-"+k,true);},"guide-choose");
+      b.setAttribute("aria-pressed",String(k===value));
+      box.append(b);
+    }
+    return box;
+  }
+  async function begin() {
+    const {mode,names,rows,language}=setup;
+    const runs=names.slice(0,setup.count).map(name=>({name:name.trim(),replies:[]}));
+    const next=await task(async()=>{
+      const project=await G.select(rows||Tutorial.rows,language||S.ui,mode);
+      const next={mode,project,runs};
+      G.validate(next);
+      return next;
+    });
+    install(next);
+  }
+  function choose(main) {
+    const who=optionsBox("guide-count",t.readerChoice,[[1,t.oneAI],[2,t.twoAI]],setup.count,v=>{setup.count=v;});
+    const names=el("div",setup.count===2?"guide-grid":"",nameBox(0));
+    if (setup.count===2) names.append(nameBox(1));
+    const lengths=[["quick",t.shortSet],["six",t.mediumSet],["all",t.allSet]];
+    const rows=setup.rows||Tutorial.rows;
+    if (rows.length===2) lengths.splice(1,1);
+    const how=optionsBox("guide-mode",t.modeChoice,lengths,setup.mode,v=>{setup.mode=v;});
+    const selected=setup.language||S.ui;
+    const language=select("guide-language",langOptions(codes),selected,v=>{setup.language=v;mark(language,v);});
+    const lang=el("div","field",labelFor(t.questionLocale,language.id),mark(language,selected));
+    const start=button(t.beginTest,"guide-start",begin,"solid","arrow");
+    const countNow=setup.mode==="quick"?3:setup.mode==="six"?6:rows.length*3;
+    const number=el("span","guide-number",bdi(count(countNow))," · ",t.questionCount);
+    const form=el("section","panel inside stack guide-settings",who,names,how,lang,group(start,number));
+    const change=button(t.userTable,"guide-custom",()=>MapUI.open("",false,value=>{
+      setup.rows=value;
+      if (value.length===2&&setup.mode==="six") setup.mode="all";
+      paint("guide-custom");
+    }),"outline","up");
+    const switches=group(change);
+    if (setup.rows) switches.append(button(t.example,"guide-sample",()=>{
+      setup.rows=null;paint("guide-custom");
+    },"link","redo"));
+    const data=el("section","panel guide-table",el("div","guide-title",el("h2","",t.sourceChoice),switches),
+       table(rows,[],!setup.rows),el("p","help",t.copyNote));
+    const recorded=button(el("span","guide-archive-text",bdi("Signal-48","ltr"),
+      el("strong","",t.openPair)),"guide-pair",()=>showArchive("constrained"),"guide-archive","arrow");
+    const intro=heading(t.testTitle,t.testLead);
+    main.append(intro,el("div","guide-layout",el("div","stack",form,openTest()),
+      el("div","stack",data,recorded)));
+  }
+  function controls() {
+    return el("section","guide-files",group(button(t.saveTest,"guide-save",saveTest,"outline","down"),
+      openTest(),button(t.newTest,"guide-new",newTest,"link","redo")),el("p","fine",t.fileNote));
+  }
+  function editor(i) {
+    const label=GuideReport.labels({state},i,true);
+    const d=drafts[i], id="guide-reply-"+i;
+    const field=replyField(id,d,words().paste,()=>{});
+    const options=[["response",t.output],...["empty","timeout","refusal","context_limit","transport_error"]
+      .map(k=>[k,t[k]])];
+    const reason=select("guide-outcome-"+i,options,d.outcome,value=>{
+      if (value!=="response"&&d.text!=="") {
+        reason.value=d.outcome;
+        throw new C.Problem("draftNote",0,i+1);
+      }
+      d.outcome=value;
+      field.disabled=value!=="response";
+    });
+    reason.setAttribute("aria-label",t.status+" · "+(i?"B":"A"));
+    field.disabled=d.outcome!=="response";
+    field.setAttribute("aria-label",words().paste+" · "+(i?"B":"A"));
+    const row=el("div","guide-editor-title",label,reason);
+    return el("div","guide-editor stack",row,labelFor(words().paste,id),field);
+  }
+  function collect(main) {
+    const p=state.project, index=Math.min(...state.runs.map(r=>r.replies.length));
+    const request=p.requests[index], item=p.cases[index], total=p.cases.length;
+    const active=state.runs.map((r,i)=>r.replies.length===index?i:-1).filter(i=>i>=0);
+    const headingText=t.question+" "+count(index+1)+" / "+count(total);
+    const meter=el("progress","guide-progress");
+    meter.max=total;meter.value=index;meter.setAttribute("aria-label",t.questionCount);
+    const h=heading(headingText);
+    h.append(meter);
+    const q=mark(el("h2","guide-question",questionText(item.lang,item.query)),item.lang);
+    const full=mark(textArea("guide-prompt",request.prompt,t.preview,()=>{},8),item.lang);
+    full.readOnly=true;
+    const preview=details("guide-preview",t.preview,full);
+    const copied=tag(el("span","help"),"guide-copied");
+    copied.setAttribute("role","status");
+    const copy=button(t.copy,"guide-copy",async()=>{
+      try { await navigator.clipboard.writeText(request.prompt);copied.textContent=t.copied; }
+      catch { preview.open=true;full.focus();full.select();copied.textContent=t.manual; }
+    },"solid","copy");
+    const panel=el("section","panel inside stack guide-request",q,el("p","",t.fresh),
+      ...(active.length===2?[el("p","",t.samePrompt)]:[]),group(copy,copied),preview,
+      details("guide-data",t.viewTable,table(p.settings.rows)),el("p","fine",t.copyNote));
+    const editors=el("div",active.length===2?"guide-grid":"",...active.map(editor));
+    const next=button(index+1===total?t.seeAnswers:t.next,"guide-next",()=>{
+      // Ignore a second click on a detached control after advancing.
+      if (next!==get("guide-next")) return;
+      const entries=drafts.map((d,i)=>{
+        if (!active.includes(i)) return null;
+        if (d.outcome==="response") {
+          if (d.text==="") throw new C.Problem("pasteWarning",0,i+1);
+          return {outcome:"response",output:d.text};
+        }
+        if (d.outcome==="empty") return {outcome:"response",output:""};
+        return {outcome:d.outcome,output:null};
+      });
+      install(G.record(state,entries));
+    },"solid","arrow");
+    main.append(h,panel,el("section","panel inside stack guide-answers",editors,group(next)),controls());
+  }
+
+  function addReader(main) {
+    const begin=button(t.beginTest,"guide-start-b",()=>{
+      const reader={name:setup.names[1].trim(),replies:[]};
+      const next={...state,runs:[state.runs[0],reader]};
+      G.validate(next);
+      install(next);
+    },"solid","arrow");
+    main.append(heading(t.addAI,t.fresh),el("section","panel inside stack",nameBox(1),
+      group(begin,button(t.cancel,"guide-cancel",()=>{adding=false;paint("heading");},"link"))));
+  }
+  function comparisonActions() {
+    const add=button(t.addAI,"guide-add",()=>{adding=true;setup.names[1]="";paint("heading");},"outline","arrow");
+    const fromFile=pick("guide-join",t.compareFile,".json,application/json",limits.save,async raw=>{
+      const second=await task(()=>G.restore(raw));
+      install(G.combine(state,second));
+    });
+    return group(add,fromFile);
+  }
+  function screen(main) {
+    main.classList.add("guide-main");
+    if (archive) {
+      const matched=archive==="matched";
+      const other=matched?"constrained":"matched";
+      const switcher=group(button(t.back,"guide-return",()=>showArchive(""),"link","back"),
+        button(matched?"Qwen3 + SmolLM3":"Qwen2.5","guide-switch",()=>showArchive(other),"outline","table"));
+      main.append(switcher);
+      GuideReview.screen(main,archivedPair(archive));
+    } else if (!state) choose(main);
+    else if (adding) addReader(main);
+    else if (!result) collect(main);
+    else {
+      GuideReview.screen(main,{state,result},state.runs.length===1?comparisonActions():null);
+      main.append(controls());
+    }
+  }
+  return {initial:()=>direct?"guide":"practice",navigate,screen};
+})();

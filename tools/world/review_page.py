@@ -102,7 +102,7 @@ On narrow screens the translation follows each reference. Expand the sections yo
             parts.append(entry(f"explain.{i + 1}", ref["explain"][i], code, explanation, base))
         parts.append("</details>")
         for key, label in (("interface", "Rozhraní / Interface"), ("replay", "Záznamy / Recorded replies"),
-                           ("web", "Webové demo / Hosted demo")):
+                           ("guide", "Test vlastní AI / Test your AI"), ("web", "Webové demo / Hosted demo")):
             group = fields[code][key]
             parts.append(f'<details><summary>{label} · {len(group)}</summary>')
             for k, s in group.items():

@@ -1,0 +1,41 @@
+"""Shared interface vocabulary and sources for the guided test."""
+from __future__ import annotations
+
+from veritas.data import parse_jsonl
+from veritas.protocol import read_file
+from veritas.world import LANGUAGES
+from .portable import HERE, script_data
+
+FIELDS = frozenset("""
+    guide testTitle testLead oneAI twoAI shortSet mediumSet allSet readerName beginTest newTest
+    openTest saveTest fileNote copyNote fresh samePrompt output pasteWarning nameError testDamaged
+    testMismatch compareFile addAI reviewResults showDifferences openPair archiveTitle archiveNote
+    evidence userTable mapOpen mapLead mapError mapSelect mapPreview mapApply chooseOne constantUnit
+    separator autoSeparator tabSeparator report printReport privateReport shareSafe shareWarning
+    privateOnly draftNote sourceChoice modeChoice readerChoice questionLocale reportNote ready
+    seeAnswers
+""".split())
+SOURCES = ("map_ui.js", "archive_pair.js", "report_ui.js", "guide_review.js", "guide_ui.js")
+
+
+def labels() -> dict:
+    entries, = parse_jsonl([read_file(HERE / "guide.json").decode()], "guide.json")
+    if set(entries) != set(LANGUAGES):
+        raise ValueError("incomplete guide language list")
+    for code, row in entries.items():
+        if type(row) is not dict or set(row) != FIELDS or any(
+            type(s) is not str or not s or s.strip() != s or not s.isprintable() or "\ufffd" in s
+            for s in row.values()
+        ):
+            raise ValueError(f"{code}: incomplete guide labels")
+    return entries
+
+
+def script(ui: dict) -> str:
+    words = labels()
+    if any(set(words[code]) & set(ui[code]) for code in LANGUAGES):
+        raise ValueError("guide labels shadow interface labels")
+    style = read_file(HERE / "report.css").decode()
+    return "\n".join(("const GuideWords=" + script_data(words) + ";",
+                      "const GuideReportStyle=" + script_data(style) + ";",
+                      *(read_file(HERE / name).decode() for name in SOURCES)))

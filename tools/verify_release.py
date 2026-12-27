@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 LANGUAGE_PAGE = "Veritas-Languages.html"
@@ -31,6 +31,7 @@ LANGUAGE_DIGESTS = {
     "1.1.0": "031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc",
     "1.2.0": "8438fc3e5bba4968e20b7ba9840719d4a0494a308f5d6e8e27a9bc080fa17f80",
     "1.3.0": "301bc76c32e95dbe9f6a87f976946fd13c87d644c3e86fad357a2a638ca512b4",
+    "1.4.0": "316f743f232ac7ae25d85f9f5d93945b90891dca5c7c2afe2a67c5fbcf00a77b",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -368,6 +369,8 @@ def check_languages(files, source, version):
     expected = {"LICENSE", *(f"veritas/{name}.py" for name in modules.split()),
                 *(f"veritas/world/{name}.py" for name in ("__init__", "__main__", "catalog", "engine", "results", "cli")),
                 *(f"veritas/world/languages/{code}.json" for code in LANGUAGE_CODES)}
+    if version == "1.4.0":
+        expected.update(f"veritas/world/{name}.py" for name in ("columns", "guided", "gate"))
     program = contents(parts["Veritas-Languages.pyz"], limit=1024 * 1024)
     require(program.pop("__main__.py", None) == b"from veritas.world.cli import main\nraise SystemExit(main())\n"
             and set(program) == expected and all(program[k] == source.get(k) for k in expected),
@@ -438,11 +441,11 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0"):
+    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0"):
         check_stable(files, source)
     if version in LANGUAGE_DIGESTS:
         check_languages(files, source, version)
-    if version == "1.3.0":
+    if version in ("1.3.0", "1.4.0"):
         check_replay(source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")

@@ -4,7 +4,7 @@ const {codes,catalog,limits}=WorldData;
 const app=document.getElementById("app");
 const root=document.documentElement;
 const S={
-  ui:WorldLocale.initial(window), tab:"practice", lesson:0, picks:[],
+  ui:WorldLocale.initial(window), tab:GuideUI.initial(), lesson:0, picks:[],
   draft:{table:C.sample,comma:false,languages:[...codes],prompts:"match",track:"text"},
   project:null, sources:[], result:null, editors:["",""], run:0, left:null, right:null,
   offset:0, prompt:0, previewLang:null, filter:"allResults", warnings:null, busy:false, dirty:false, draftDirty:false
@@ -161,7 +161,7 @@ function notice(focus=false) {
   n.hidden=!S.warnings;
   if (!S.warnings) return;
   const {code,line,part,limit}=S.warnings;
-  const msg=Object.prototype.hasOwnProperty.call(UI.en,code)&&UI.en[code]?t[code]:t.generic;
+  const msg=Object.prototype.hasOwnProperty.call(t,code)?t[code]:t.generic;
   if (part) n.append(el("strong","",part===1?t.runA:t.runB)," · ");
   if (line) n.append(t.line," ",bdi(count(line))," · ");
   n.append(isolate(msg));
@@ -206,8 +206,10 @@ function confirmReplace(needed,action) {
   document.body.append(dlg); dlg.showModal();
 }
 function go(tab) {
+  MapUI.close();
   SignalReplay.leave();
   /*@navigate*/if (tab==="results"&&!S.project) return demo();
+  GuideUI.navigate(tab);
   S.tab=tab;
   paint("heading");
 }
@@ -227,7 +229,7 @@ function header() {
   const globe=el("div","locale",icon("globe"),chosen);
   const band=el("div","bar wrap",logo,el("div","right",el("span","online",/*@local*/t.local),/*@support*/globe));
   const nav=el("nav","wrap steps");
-  ["practice","build","results"].forEach((key,i)=>{
+  ["practice","guide","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");
     control.prepend(el("b","",count(i+1)));
     if (!SignalReplay.active()&&S.tab===key/*@current*/) control.setAttribute("aria-current","page");
@@ -338,7 +340,8 @@ function practice(main) {
   }
   if (actions.childElementCount) quiz.append(actions);
   const link=button(t.start,"toBuild",()=>go("build"),"link","arrow");
-  main.append(intro,el("div","columns practice",el("div","stack",source,link),quiz));
+  const guided=button(t.testTitle,"guide-open",()=>go("guide"),"solid","arrow");
+  main.append(intro,el("div","columns practice",el("div","stack",source,group(guided,link)),quiz));
   if (S.picks.length) main.append(SignalReplay.invite());
 }
 
@@ -396,7 +399,9 @@ function buildPanel(main) {
   a.setAttribute("aria-describedby","csvHint");
   const input=el("section","panel inside stack",
     labelFor(t.tableInput,"csv"),
-    group(upload,button(t.example,"sample",()=>setText(C.sample,false),"ghost","redo")),
+    group(upload,button(t.mapOpen,"build-map",()=>MapUI.open(d.table,d.comma,rows=>{
+      d.table=C.standard(rows); d.comma=false; changed();paint("generate");
+    }),"outline","table"),button(t.example,"sample",()=>setText(C.sample,false),"ghost","redo")),
     a,check("comma",t.comma,d.comma,x=>{d.comma=x;changed();}),help,
     bdi("id,label,value,unit","ltr","schema"));
   const choices=el("fieldset","languages",el("legend","caption",t.languages));
@@ -673,7 +678,7 @@ function results(main) {
 function paint(focus="",keep=false) {
   const y=window.scrollY;
   const opened=keep?Array.from(app.querySelectorAll("details[open]"),d=>d.id):[];
-  t=UI[S.ui];
+  t={...UI[S.ui],...GuideWords[S.ui]};
   locale=catalog[S.ui];
   mark(root,S.ui);
   document.title="Veritas Table Bench · "+t[S.tab]+" · "+locale.name;
@@ -682,8 +687,10 @@ function paint(focus="",keep=false) {
   const error=tag(el("div","error"),"notice");
   error.setAttribute("role","alert"); error.tabIndex=-1; error.hidden=true;
   main.append(error);
-  if (SignalReplay.active()) SignalReplay.screen(main);
+  if (MapUI.active()) MapUI.screen(main);
+  else if (SignalReplay.active()) SignalReplay.screen(main);
   else /*@screen*/if (S.tab==="practice") practice(main);
+  else if (S.tab==="guide") GuideUI.screen(main);
   else if (S.tab==="build") buildPanel(main);
   else results(main);
   const footer=el("footer","wrap",el("span","version",icon("lock"),bdi("Veritas "+WorldData.version,"ltr")),

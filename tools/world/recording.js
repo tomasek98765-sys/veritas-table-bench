@@ -20,7 +20,7 @@ const SignalReplay=(()=>{
     lastWrite=performance.now();
     try {
       const url=new URL(location.href);
-      for (const name of ["replay","model","try","models","study"]) url.searchParams.delete(name);
+      for (const name of ["replay","model","try","models","study","guide"]) url.searchParams.delete(name);
       if (selected) {
         url.searchParams.set("replay",selected);
         if (key!=="qwen") url.searchParams.set("model",key);

@@ -56,8 +56,10 @@ const WorldGuided=(()=>{
   function record(state,entries) {
     // Atomically accept a question. An error on side B must not consume side A.
     if (!Array.isArray(entries)||entries.length!==state.runs.length) bad();
+    const next=Math.min(...state.runs.map(r=>r.replies.length));
     const runs=state.runs.map((r,i)=>{
-      if (r.replies.length===state.project.requests.length&&entries[i]===null) return r;
+      if (r.replies.length>next&&entries[i]===null) return r;
+      if (r.replies.length!==next) bad();
       const request=state.project.requests[r.replies.length];
       if (!request||!C.shape(entries[i],["outcome","output"])) bad();
       const row={...entries[i],id:request.id,prompt_sha256:request.prompt_sha256};

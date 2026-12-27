@@ -99,6 +99,7 @@ def matrix() -> dict:
     counts = Counter(c["gold"]["status"] for c in project.cases)
     return dict(protocol=PROTOCOL, note="Mechanical checks only. No human approval or model measurement.",
                 languages=list(LANGUAGES), tracks=["text", "structured"],
+                guide_labels={code: len(fields[code]["guide"]) for code in LANGUAGES},
                 replay_labels={code: len(fields[code]["replay"]) for code in LANGUAGES},
                 interface_labels={code: len(fields[code]["interface"]) for code in LANGUAGES},
                 web_labels={code: len(fields[code]["web"]) for code in LANGUAGES},

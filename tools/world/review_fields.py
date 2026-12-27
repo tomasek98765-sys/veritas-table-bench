@@ -8,7 +8,7 @@ from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG
 
-from . import hosted, recording
+from . import guide, hosted, recording
 from .page import SUPPORT, interface
 
 
@@ -25,6 +25,14 @@ def check_terms(code, groups):
             if (not value or value != value.strip() or not value.isprintable()
                     or "\ufffd" in value or unicodedata.normalize("NFC", value) != value):
                 raise ValueError(f"{code}: unsafe or unnormalized {name}.{key}")
+    help_text = groups["guide"]
+    for field, term in (("userTable", "CSV"), ("report", "HTML"), ("printReport", "PDF")):
+        if term not in help_text[field]:
+            raise ValueError(f"{code}: missing technical term in {field}")
+    for field, expected in (("shortSet", [3]), ("mediumSet", [6]), ("mapError", [3, 128]),
+                            ("nameError", [60]), ("archiveNote", [48])):
+        if _numbers(help_text[field]) != expected:
+            raise ValueError(f"{code}: changed guided-test count in {field}")
     for term in ("id,label,value,unit", "prompt_sha256", "workspace.json", "Web Crypto"):
         if sum(v.count(term) for v in ui.values()) != 1:
             raise ValueError(f"{code}: missing or repeated {term}")
@@ -50,11 +58,12 @@ def check_terms(code, groups):
 
 def inventory():
     ui, replay, web = interface(), recording.labels(), hosted.labels()
+    guided = guide.labels()
     result = {}
     for code in LANGUAGES:
         specific = {k: v for k, v in web[code].items() if k not in recording.REUSE}
         specific["support"] = SUPPORT[code]
-        groups = dict(interface=ui[code], replay=replay[code], web=specific)
+        groups = dict(interface=ui[code], replay=replay[code], web=specific, guide=guided[code])
         check_terms(code, groups)
         result[code] = groups
     return result

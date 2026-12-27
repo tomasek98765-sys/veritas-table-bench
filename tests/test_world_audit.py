@@ -31,6 +31,8 @@ class InternationalCoverage(unittest.TestCase):
     def test_factual_anchors_reject_plausible_but_incorrect_translation_changes(self):
         original = inventory()["cs"]
         for key, field, before, replacement in (
+            ("guide", "archiveNote", "48", "84"), ("guide", "report", "HTML", "TXT"),
+            ("guide", "mapError", "128", "256"), ("guide", "shortSet", "3", "7"),
             ("replay", "pairs", "48", "84"), ("replay", "chooseCase", "48", "28"),
             ("web", "signalNote", "16", "15"), ("replay", "sizeNote", "Q8_0", "Q4_0"),
             ("web", "privacy", "GitHub", "Web"), ("replay", "invalid", "null", "0"),
@@ -49,6 +51,7 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual(manifest["sample"]["pairs"], 91)
         self.assertEqual(manifest["distinct_requests"], 4704)
         self.assertEqual(manifest["question_instruction_track_combinations"], 392)
+        self.assertEqual(set(manifest["guide_labels"].values()), {56})
         self.assertEqual(set(manifest["replay_labels"].values()), {51})
         self.assertEqual(set(manifest["web_labels"].values()), {43})
         self.assertEqual(set(manifest["interface_labels"].values()), {130})
