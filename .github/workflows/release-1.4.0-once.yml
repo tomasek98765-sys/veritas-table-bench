@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   publish:
-    if: github.event.created && github.run_attempt == 1 && github.repository == 'tomasek98765-sys/veritas-table-bench' && github.repository_id == '1510667792' && github.ref == 'refs/heads/publish/v1.4.0-once'
+    if: github.event.before == 'dc26f7d20f370172937008658c5d429c11057dd9' && github.run_attempt == 1 && github.repository == 'tomasek98765-sys/veritas-table-bench' && github.repository_id == '1510667792' && github.ref == 'refs/heads/publish/v1.4.0-once'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:
@@ -58,12 +58,12 @@ jobs:
               return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
 
 
-          def request(method, path, body=None, *, status=200, upload=False, binary=False):
+          def request(method, path, body=None, *, status=200, upload=False):
               # Only the two GitHub API hosts ever receive the ephemeral job credential.
               host = "uploads.github.com" if upload else "api.github.com"
               headers = {"User-Agent": "Veritas-release-1.4.0", "Authorization": "Bearer " + TOKEN,
                          "X-GitHub-Api-Version": "2022-11-28",
-                         "Accept": "application/octet-stream" if binary else "application/vnd.github+json"}
+                         "Accept": "application/vnd.github+json"}
               if body is not None:
                   if isinstance(body, bytes):
                       headers["Content-Type"] = "application/octet-stream"
@@ -135,7 +135,7 @@ jobs:
                       and not a["expired"] and a["name"] == "verified-downloads"
                       and a["size_in_bytes"] == P["artifact_size"] and a["digest"] == "sha256:" + P["artifact_sha"],
                       "artifact identity")
-              url = request("GET", path + "/zip", status=302, binary=True)
+              url = request("GET", path + "/zip", status=302)
               data = public_bytes(url, P["artifact_size"], P["artifact_sha"], "CI archive")
               with zipfile.ZipFile(io.BytesIO(data)) as archive:
                   require(sorted(archive.namelist()) == sorted(P["contents"]), "artifact file set")
