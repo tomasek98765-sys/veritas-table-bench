@@ -9,7 +9,46 @@ from veritas.world import LANGUAGES
 from .check_ui import download, isolated, layout, require, switch
 
 
+def all_questions(browser, data: bytes, registered: dict):
+    """Check all public case links through the rendered user controls, including row order."""
+    for code, block in registered.items():
+        with isolated(browser, data, mobile=True, shortcut=f"?guide=relay&set={code}#cs") as tab:
+            tab.locator("#guide-bar-4").wait_for()
+            seen = tab.evaluate("""() => {
+              const get = k => document.querySelector(k);
+              const all = k => [...document.querySelectorAll(k)];
+              const observations = [];
+              for (let n=0; n<48; n++) {
+                const next=get('#guide-pagerNext');
+                observations.push({
+                  key: new URLSearchParams(location.search).get("case"),
+                  question: get('.guide-question').textContent,
+                  prompt: get('#guide-detail-prompt').value,
+                  rows: all('#guide-evidence tbody th').map(x=>x.textContent),
+                  outputs: all('.guide-side pre').map(x=>x.textContent),
+                  passed: all('.guide-side').map(x=>x.classList.contains("positive")),
+                  last: next.disabled
+                });
+                if (next.disabled) break;
+                next.click();
+              }
+              return observations;
+            }""")
+            require(len(seen) == 48, "all 48 case links reachable")
+            for n, item in enumerate(seen):
+                key = f"r{n + 1:02d}"
+                prompt, outcomes = block["links"][key]
+                body = json.loads(prompt.splitlines()[-1])
+                index = block["requests"].index(prompt)
+                expected = dict(key=key, question=body["questions"][0]["question"], prompt=prompt,
+                                rows=[r["id"] for r in body["rows"]], last=(n == 47), passed=outcomes,
+                                outputs=[reader[index] for reader in block["outputs"]])
+                require(item == expected, f"display mismatch for {code} {key}")
+            require(tab.evaluate("localStorage.length") == 0, "archive browsing must not save scores")
+
+
 def verify(browser, data: bytes, *, hosted, registered: dict):
+    all_questions(browser, data, registered)
     for mobile in (False, True):
         start = "?guide=relay&set=en&case=r17#cs"
         with isolated(browser, data, mobile=mobile, shortcut=start) as tab:
@@ -92,6 +131,12 @@ def reference(result):
     out = {}
     for code, raw in result["sessions"].items():
         project, mode, runs = guided.restore(raw)
-        out[code] = {"digest": digest(raw), "requests": [r["prompt"] for r in project.packet.records],
+        _, report = guided.evaluate(raw)
+        ordered = sorted(project.cases, key=lambda case: (case["selector"], case["variant"]))
+        requests = {r["id"]: r["prompt"] for r in project.packet.records}
+        links = {f"r{i + 1:02d}": (requests[c["id"]], [r["items"][c["id"]]["passed"] for r in report["runs"]])
+                 for i, c in enumerate(ordered)}
+        out[code] = {"digest": digest(raw), "links": links,
+                     "requests": [r["prompt"] for r in project.packet.records],
                      "outputs": [[r["output"] for r in reader["replies"]] for reader in runs]}
     return out
