@@ -1,7 +1,7 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.4.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.5.0    /    Source checkout    /    Zdrojové soubory
 
 14 languages  →  Veritas-Languages.html
 English · Čeština · Deutsch · Español · Français · Português · Русский
@@ -11,6 +11,13 @@ EN  Choose your language in the top bar. In the full ZIP this page is in
     languages/. The links at the top of README.md open all translated guides.
 CS  Jazyk změníš v horní nabídce. V celém ZIPu je stránka ve složce
     languages/. Odkazy na překlady najdeš nahoře v README.cs.md.
+
+EN  Open Test AI and choose Relay-48 to inspect five recorded models.
+    Choose a metric, then a bar, to compare the cited rows. Test stability
+    changes the row order and wording of each question in a private test.
+CS  V části Test AI zvol Relay-48 a porovnej pět zaznamenaných modelů.
+    Výběrem sloupce grafu otevřeš citace. V soukromém testu zvol
+    Otestovat odolnost pro změny pořadí řádků a znění otázek.
 
 EN  In Veritas-Languages.html choose “Replay the AI error” to see why
     99.32 kPa passed a number check but failed the citation check.

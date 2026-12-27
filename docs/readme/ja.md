@@ -36,10 +36,10 @@ Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠�
 <details>
 <summary>ダウンロード</summary>
 
-Veritas **1.4.0** · ZIP を展開し、下記のファイルを開いてください。
+Veritas **1.5.0** · ZIP を展開し、下記のファイルを開いてください。
 
-- [オフライン版 (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
-- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [オフライン版 (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
+- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub の **Source code (zip)** にはソースコードが入っています。 [その他のファイルとチェックサム（英語）](../../docs/downloads.md)
 
@@ -76,7 +76,9 @@ Veritas は 2 問目の両方の回答を誤りと判定しました。数値は
 
 ## 自分の AI をテストする
 
-**[お使いの AI をテストする](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ja)** · まずは 1 つか 2 つの AI に 3 問を出します。毎回新しいチャットを開き、最初の回答をそのまま貼り付けてください。結果は HTML または PDF で保存できます。
+**[お使いの AI をテストする](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ja)** · 最初は最大五つのモデルに三問ずつ出します。設問ごとに新しいチャットを開き、最初の回答をそのまま貼り付けます。グラフの棒を選んで引用行を確認し、レポートを HTML または PDF で保存できます。
+
+[同じテストで五つのモデルを見る](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ja) · Relay-48 · EN/CS · Q8_0
 
 [記録済みの比較を見る](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ja) · [AI の回答を 1 件チェックする](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ja) · [同じ質問で4モデルを比較 · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
@@ -103,7 +105,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B の別のテスト（英語）](../../experiments/gguf/corrections.md)では、**B06** の値は **−0.120 m** で正解でした。余分な引用符で JSON が無効になったため、Veritas は引用行を採点する前に処理を止めました。
 
-[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [START.html のソース](../../START.html)
+[採点方法](../../docs/scoring.md) · [Lab ガイド](../../docs/lab.md) · [モデルの接続](../../docs/python-reader.md) · [研究の計画](../../docs/fresh-study.md) · [結果の提出](../../docs/submissions.md) · [実行結果の比較](../../docs/paired-review.md) · [Python 用 wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [START.html のソース](../../START.html)
 
 </details>
 

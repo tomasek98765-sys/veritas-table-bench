@@ -1,16 +1,35 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.4.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.5.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
-## Otestuj jednu nebo dvě AI
+## Porovnej až pět modelů
 
-1. Otevři **Veritas-Languages.html** a zvol **Test AI**. Vyber jednu nebo dvě AI. Začni volbou **3 otázky**. Dostaneš jeden přímý dotaz, jeden rozpor a jeden chybějící údaj. Volba **6 otázek** nabídne od každého typu dva příklady. **Celá tabulka** připraví tři otázky na každý řádek. U dvou řádků tedy rovnou šest. Před spuštěním vyber jazyk otázek.
-2. Zkontroluj náhled. Zadání obsahuje všechny vybrané řádky. Posílej jen údaje, které smíš svěřit dané službě. Pro každou otázku a každou AI otevři nový chat. Zachovej stejné nastavení. Při porovnání dostanou obě AI přesně stejné zadání.
-3. Vlož první odpověď beze změn. Ponech i vysvětlení navíc nebo chybný JSON. Pokud AI nic nevrátila, vyber důvod. Odpověď potvrď. **Uložit soukromý test** uloží potvrzené odpovědi do **Veritas-test.json**. Tento soubor chraň. Volba **Pokračovat v uloženém testu** ho ověří a naváže na poslední potvrzenou odpověď. Ukládání je ruční.
-4. U každé otázky uvidíš tabulku, očekávanou odpověď a původní znění odpovědí. Po dokončení testu jedné AI můžeš přidat druhou nebo načíst druhý hotový test se stejnými zadáními. Změna jazyka, pořadí, hodnoty nebo ID může spojení znemožnit. Krátký test ukáže jednotlivé chyby. K sestavení žebříčku nestačí.
-5. **Stáhnout přehled v HTML** uloží výsledky všech otázek i při zapnutém filtru. Ve výchozím nastavení vynechá tvoji tabulku, názvy modelů, texty otázek a odpovědi. Počty, jazyky, očekávané typy rozhodnutí a chyby u jednotlivých otázek zůstanou viditelné. Před sdílením je zkontroluj. Volba **Zahrnout soukromé údaje** přidá názvy, zdrojové řádky a úplné odpovědi. **Vytisknout nebo uložit jako PDF** využívá nabídku tisku podle možností prohlížeče. Pro další práci si ponech samostatný soubor testu JSON.
+1. Otevři **Veritas-Languages.html** a zvol **Test AI**. Vyber počet modelů. Začni volbou **3 otázky**. Dostaneš jeden přímý dotaz, jeden rozpor a jeden chybějící údaj. Volba **6 otázek** přidá od každého typu ještě jeden případ. **Celá tabulka** dává tři otázky na řádek. U dvou řádků už má celý test šest otázek.
+2. Vyber jazyk otázek a zkontroluj náhled. Posílej jen údaje, které smíš svěřit dané službě. Pro každou otázku a každý model otevři nový chat. Pokud možno zachovej stejné nastavení, instrukce i nástroje. Rozdíly si poznamenej zvlášť.
+3. Vlož první odpověď beze změn. Ponech i vysvětlení navíc nebo chybný JSON. Pokud AI nic nevrátila, vyber důvod. Každou otázku potvrď. **Uložit soukromý test** zapíše vstupy a potvrzené odpovědi do **Veritas-test.json**. Soubor si nech pro sebe. Přes **Pokračovat v uloženém testu** ho zkontroluješ a navážeš na něj. Po zavření karty se neuložené odpovědi ztratí.
+4. V části **Prozkoumat výsledky** vyber ukazatel a klikni na sloupec grafu. Zobrazí se příslušné otázky a citace zvoleného modelu. Fajfka označuje požadovaný řádek. Písmena A až E ukazují, kdo který řádek citoval. Nadbytečný řádek nedokládá odpověď, i když se číslo a jednotka shodují. U každé otázky lze rozbalit původní odpovědi i přesné zadání.
+5. Přidej další model nebo spoj dokončené testy. Dohromady můžeš porovnat až pět modelů. Změna obsahu, pořadí řádků, znění otázky nebo jazyka zabrání spojení. Souhrn celého testu najdeš pod **Všechny ukazatele**.
+6. **Stáhnout přehled v HTML** uloží výsledky všech otázek i při zapnutém filtru. Ve výchozím nastavení vynechá tvoji tabulku, názvy modelů, text otázek a původní odpovědi. V přehledu zůstanou jazyky, hodnocení a typy chyb. Před sdílením ho zkontroluj. Volba **Zahrnout soukromé údaje** přidá jména, řádky i první odpovědi. **Vytisknout nebo uložit jako PDF** otevře tiskový dialog. K přepočtu si ponech samostatný soubor testu JSON.
 
-Přes **Prohlédnout zaznamenané porovnání** otevřeš u každé ze 48 otázek Signal-48 dvě skutečné první odpovědi vedle sebe. Mezi dvěma původními dvojicemi můžeš přepínat. Názvy veřejných modelů zůstávají v těchto přehledech viditelné. S vlastními testy se tyto studie nemíchají.
+### Otestuj odolnost
+
+Před spuštěním zaškrtni **Otestovat odolnost**. Krátká a střední sada teď obsahují 12 a 24 zadání pro každý model. Celá sada má 12 zadání na řádek. U každé otázky zůstávají ve všech čtyřech variantách stejné viditelné ID i správná odpověď. Mění se pořadí řádků, znění otázky nebo obojí. Obrácená tabulka obsahuje všechny původní řádky. Přeformulování může změnit skladbu věty i pořadí kódu a názvu.
+
+V části **Odolnost** se každá skupina započítá do dvou porovnání pořadí a dvou porovnání znění. Při zhoršení se správná odpověď změní na chybnou, při zlepšení se chybná změní na správnou. Neplatné pokusy se počítají jako chyby. Ukazatel **Změna odpovědi** porovnává jen dvojice platných odpovědí. Pomíjí pořadí citací a různé zápisy stejného čísla. Model může odpovídat stále stejně špatně. Sleduj proto zároveň **Správně ve všech čtyřech variantách** i **Žádná správně**. Po kliknutí na nenulový sloupec změn uvidíš každou dotčenou dvojici jednou. Čtyři tlačítka umožní přepínat varianty téhož případu.
+
+**Chyby citací** zahrnují chybějící a nadbytečné řádky. Pokud si kód a název odporují, žádný citovaný řádek nepodpoří volbu konkrétní hodnoty. Ukazatel **Správná hodnota a jednotka, chybná citace** počítáme jen z přímých dotazů. Nepodložená čísla sledujeme při rozporu a chybějícím údaji. Neplatná odpověď nemůže uspět a může zakrýt obsahovou chybu.
+
+### Volitelná historie
+
+Po dokončení testu otevři **Místní historie**. Vyber jeden model, napiš krátký název řady a klikni na **Uložit skóre**. Stejný název a totožná zadání ti umožní sledovat výsledky modelu v čase. Změny ukazují rozdíly v počtech oproti předchozímu záznamu. Importovaná skóre jsou souhrny dodané uživatelem. K nezávislé kontrole použij původní soukromé testy.
+
+Historie pojme 250 záznamů v tomto profilu prohlížeče. Ukládá zvolený název řady, čas, otisk SHA-256 zadání a souhrnná skóre. Podle otisku lze zjistit shodu se známou sadou zadání. Záznamy uvidí i další uživatelé stejného profilu. Zvol neutrální název. Volby **Stáhnout historii** a **Načíst historii** přenesou tyto souhrny bez testovacích dat. Stažený soubor JSON ponech beze změn. Pokud místní úložiště není dostupné, stáhni historii před zavřením karty. **Smazat historii** odstraní záznamy skóre v aplikaci. Volba jazyka i stažené soubory zůstanou zachované.
+
+### Otevři zaznamenaný test
+
+Přes **Prohlédnout pět modelů na stejném testu** otevři Relay-48 a přepínej mezi českými a anglickými otázkami. Zůstaneš u stejného případu i varianty. Každý jazyk má 48 zadání nad 12 smyšlenými případy. Modely běžely místně s předepsaným formátem výstupu. Opakovaná pozorování pomáhají rozebrat chyby. Obecnou schopnost modelů z nich nelze určit.
+
+Přes **Prohlédnout zaznamenané porovnání** otevřeš u každé ze 48 otázek Signal-48 dvě skutečné první odpovědi vedle sebe. Mezi dvěma původními dvojicemi můžeš přepínat. Názvy veřejných modelů zůstanou v přehledech zaznamenaných testů viditelné. Vlastní testy jsou oddělené.
 
 ### Jak vybrat sloupce bez úprav původního souboru
 
@@ -24,7 +43,19 @@ Ve složce jazykové sady použij nový cílový adresář. Za **Veritas-test.js
 python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out ../checks
 ~~~
 
-U dvou AI přidej `--max-regressions 0`, pokud nesmí druhá AI ztratit žádnou správně zodpovězenou otázku. Kontroluje se poslední sada, tedy B u dvojice a A u samostatného testu. Výchozí hranice jsou 100 % přesných odpovědí a žádná neplatná odpověď. Návratový kód 0 znamená úspěch, 1 nesplněnou hranici a 2 chybu vstupu nebo výstupu. Při 0 a 1 vzniknou v určené nové složce souhrny **gate.json** a **junit.xml**. Volba `--requests-sha256` s nezávisle ověřeným otiskem zkontroluje shodu zadání. Samotný otisk neprokazuje, kdo odpovědi vytvořil.
+U dvou a více modelů přidej `--max-regressions 0`, pokud nesmí poslední model ztratit žádnou správně zodpovězenou otázku. Kontroluje se poslední sada, tedy B u dvojice a A u samostatného testu. Výchozí hranice jsou 100 % přesných odpovědí a žádná neplatná odpověď. Návratový kód 0 znamená úspěch, 1 nesplněnou hranici a 2 chybu vstupu nebo výstupu. Při 0 a 1 vzniknou v určené nové složce souhrny **gate.json** a **junit.xml**. Volba `--requests-sha256` s nezávisle ověřeným otiskem zkontroluje shodu zadání. Samotný otisk neprokazuje, kdo odpovědi vytvořil.
+
+### Připrav test odolnosti v Pythonu
+
+~~~sh
+python -IBS Veritas-Languages.pyz guide --demo --language cs --mode stress --out ../zkouska
+~~~
+
+V průvodci otevři **../zkouska/test.json**. Pro samostatný sběr odpovědí stačí **../zkouska/reader/requests.jsonl**. Každé zadání má vnější ID začínající `v-` a otisk zadání. Tyto údaje patří do vnějšího záznamu. Modelu předej pouze dekódovaný obsah pole `prompt`. Otázka uvnitř má ID začínající `r-`. Právě toto ID má model vrátit v první odpovědi. Opakování vnitřních ID je záměrné. Nepáruj odpovědi jen podle vráceného ID ani jen podle čísla řádku.
+
+Větší sady získáš volbami `--mode stress-six` a `--mode stress-all`. Pro vyhodnocení přidej ke stejnému příkazu `--answers A.jsonl B.jsonl`, nezávisle ověřený otisk za `--requests-sha256` a novou výstupní složku. Můžeš předat jeden až pět souborů v pořadí porovnání. Každý obsahuje úplné záznamy prvních odpovědí jednoho modelu v pořadí zadání. Získáš soukromý **test.json**, podrobný **report.json** s klíčem a **metrics.json** s dvojicemi počtu a celkového základu pro každý ukazatel.
+
+Volba `--max-citation-errors` omezuje počet odpovědí s chybnými citacemi. Volba `--max-wrong-evidence` samostatně omezí počet správných hodnot s odpovídající jednotkou a chybnou citací. U testu odolnosti navíc fungují `--max-order-flips` a `--max-wording-flips`. Počítají změny správnosti oběma směry. Kontrola se vztahuje na poslední model. Ztrátu správných odpovědí porovnává s prvním. Kromě výslovně uvedených procent se limity zadávají jako počty.
 
 ## Přehraj si skutečnou chybu v citaci
 
@@ -56,7 +87,7 @@ Původní měření používalo veřejné otázky a při generování vynucovalo
 
 V úplném ZIPu najdeš aplikaci ve složce **languages/**. Při prvním otevření se použije první podporovaný jazyk prohlížeče. Pokud žádný neodpovídá, aplikace se otevře anglicky. Jazyk změníš v horní nabídce. Volba **Podle prohlížeče** obnoví automatický výběr. Odkaz s koncovkou `#ja` nebo `#de` zvolí japonštinu nebo němčinu pro toto otevření.
 
-Pokud to prohlížeč umožní, zapamatuje si jen dvoupísmenný kód ručně vybraného jazyka. U místních souborů záleží na prohlížeči, umístění a nastavení soukromí. Tabulky ani odpovědi se do úložiště prohlížeče neukládají.
+Pokud to prohlížeč umožní, zapamatuje si dvoupísmenný kód ručně vybraného jazyka. Záznamy v historii vznikají jen po výslovném uložení nebo načtení zálohy. U místních souborů záleží na prohlížeči, umístění a nastavení soukromí. Tabulky ani odpovědi se do úložiště prohlížeče neukládají.
 
 1. Rozbal balíček a otevři **Veritas-Languages.html** v běžném prohlížeči. Soubor funguje i samostatně bez internetu. Pokud náhled zobrazuje pouze cvičení, stáhni soubor a otevři ho v prohlížeči s povoleným JavaScriptem.
 2. V horní nabídce zvol jazyk. Přepnutí rozhraní zachová první odpovědi i rozepsanou tabulku. V ukázce rozhoduje také správný řádek, protože dvě hmotnosti jsou stejné.

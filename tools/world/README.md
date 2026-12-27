@@ -1,16 +1,35 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.4.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
+Veritas 1.5.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
-## Test one or two AIs
+## Compare up to five models
 
-1. Open **Veritas-Languages.html** and choose **Test AI**. Pick one AI or two. Start with **3 questions** for one lookup, one conflict and one missing selector. Choose **6 questions** for two of each, or **Full table** for three questions per row. With two rows the full test already has six. Pick the question language before starting.
-2. Check the preview. Each prompt contains all selected rows. Send data only to services you trust and are allowed to use. Start a fresh conversation for each question and each AI. Keep the model settings fixed. For a comparison both AIs receive exactly the same prompt.
-3. Paste each first reply unchanged. Leave extra text or bad JSON intact. If a reader produced no output, select the reason. Confirm before continuing. **Save private test** stores confirmed replies in **Veritas-test.json**. Keep the file private. Use **Resume or open a test** to check it and continue. The app does not save work automatically.
-4. See the table, expected answer and raw replies for each question. **Only one correct** shows disagreements in exact passes. After a single run, try another AI or import a completed single-AI test with matching prompts. A changed language, order, value or ID can prevent a match. Scores for short tests are examples. They cannot establish a ranking.
-5. **Download HTML report** saves all questions’ outcomes even if a filter is active. The default omits your table, model names, question text and replies. The counts, languages, per-question status and error types remain visible. Review those before sharing. Enable **Include private details** to keep names, rows and raw replies. **Print or save PDF** uses the browser print dialog where available. To rescore or resume, keep the separate test JSON.
+1. Open **Veritas-Languages.html** and choose **Test AI**. Pick the number of models. Start with **3 questions** for one lookup, one conflict and one missing selector. Choose **6 questions** for two of each. **Full table** gives three questions per row. With two rows the full test already has six.
+2. Choose a question language. Check the preview and share only rows you are allowed to send. Open a fresh chat for each question and each model. Keep the same settings, instructions and tools wherever possible. Record any differences separately.
+3. Paste each first response unchanged, including extra text or bad JSON. Select the reason if no reply arrived. Confirm each question. **Save private test** stores your inputs and confirmed replies in **Veritas-test.json**. Keep it private. Use **Resume or open a test** to check it and continue. Unsaved replies disappear when you close the tab.
+4. Choose **Explore results** and select a bar. Check the expected answer and the cited rows for that model. A tick marks required evidence. Letters A through E show which models cited a row. A highlighted extra row cannot support the answer, even when the value and unit match. The full prompt and original response are available under each question.
+5. You can add another model or combine completed tests, up to five in total. Changed prompt bytes, including a different table, wording, row order or language, block a merge. Use **All metrics** for counts across the full test.
+6. **Download HTML report** includes every question even with a filter active. It omits your table, model names, question text and replies by default. Languages, verdicts and error types remain visible. Review the report before sharing. Enable **Include private details** to keep names, rows and first replies. **Print or save PDF** uses the print dialog. Preserve the separate test JSON if you need to recheck scores.
 
-**Explore a recorded comparison** to inspect two original first replies side by side for each of 48 Signal-48 prompts. Switch between the two recorded pairs. Names of the public models remain visible in their reports. These comparisons and your private tests stay separate.
+### Test stability
+
+Enable **Test stability** before starting. The short and medium sets now have 12 and 24 prompts per model. The full set has 12 per row. Each question keeps the same visible ID and answer across four versions. Only the order of the rows, the wording or both change. The reversed version contains every row. The rewording can change both syntax and selector order.
+
+Under **Stability**, each group contributes two order comparisons and two wording comparisons. A lost pass becomes a failure, a new pass was previously wrong. Invalid attempts count as failures. **Answer changed** uses only pairs of valid replies and ignores citation order and equivalent decimal spellings. A model can be consistently wrong. Check **Correct in all four variants** together with **None correct**. Select a nonzero change bar to inspect each affected pair once. The four buttons keep the same target in view.
+
+**Citation errors** includes missing or extra rows. Giving a number for conflicting selectors also misuses any cited evidence. **Right value and unit, wrong evidence** counts only direct lookups. **Unsupported values** counts numeric answers to conflicts and missing information. Check invalid attempts separately. An invalid reply cannot earn a pass, and can hide a content error.
+
+### Optional history
+
+Open **Local history** after a test. Choose one reader, give the series a short label and select **Save score**. Repeat with the same label and identical prompts to track a model over time. Changes are differences in counts from the previous entry. Imported scores are user-supplied summaries. Use the original private tests for an audit.
+
+The history holds up to 250 entries in this browser profile. It stores a label you enter, time, SHA-256 fingerprint of the requests and aggregate scores. A fingerprint can reveal whether a known set of prompts matches. Other users of the same profile may see the history. Use a neutral label. **Export history** and **Import history** move these summaries without moving the test data. Save the original JSON file unchanged. If storage is unavailable, export before closing the tab. **Clear history** removes this app's score entries. It leaves exported files and language settings alone.
+
+### Open a recorded test
+
+Select **See five models on the same test** for Relay-48, then switch between Czech and English prompts. The same case and variant stay selected. Each language contains 48 prompts on 12 synthetic cases. The models were run locally with a constrained output grammar. Use these repeated examples to diagnose specific errors. They cannot establish general model ability.
+
+Choose **Explore a recorded comparison** to inspect two original first replies side by side for each of 48 Signal-48 prompts. Switch between the two recorded pairs. Public model names remain visible in reports for recorded tests. Your own tests stay separate.
 
 ### Choose columns without editing the original
 
@@ -24,7 +43,19 @@ From the extracted language folder, use a fresh destination. Put your completed 
 python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out ../checks
 ~~~
 
-For two readers add `--max-regressions 0` to reject any lost pass. The last reader is the candidate. A single reader is A. Default thresholds are 100% exact and zero invalid replies. The exit code is 0 for pass, 1 for a missed threshold and 2 for an input or output error. Both 0 and 1 produce aggregate **gate.json** and **junit.xml** in the requested new folder. To bind a recorded test to a trusted request set, also pass `--requests-sha256` with its independent digest. A checksum alone cannot verify the model identity.
+With two or more readers add `--max-regressions 0` to reject any lost pass. The last reader is the candidate. A single reader is A. Default thresholds are 100% exact and zero invalid replies. The exit code is 0 for pass, 1 for a missed threshold and 2 for an input or output error. Both 0 and 1 produce aggregate **gate.json** and **junit.xml** in the requested new folder. To bind a recorded test to a trusted request set, also pass `--requests-sha256` with its independent digest. A checksum alone cannot verify the model identity.
+
+### Prepare a stability test from Python
+
+~~~sh
+python -IBS Veritas-Languages.pyz guide --demo --language en --mode stress --out ../trial
+~~~
+
+Open **../trial/test.json** in the guide or use only **../trial/reader/requests.jsonl** for collection. Each request has a routing ID beginning with `v-` and a request hash. Keep those fields on the outer capture record. Give the reader only the decoded `prompt` string. Its inner question has an ID beginning with `r-`. The model must echo that ID in its first reply. Keep the two IDs separate. Repeated IDs inside prompts are intentional. Never align captures by row number or by the echoed ID alone.
+
+Use `--mode stress-six` or `--mode stress-all` to expand the larger sets. To score captured outputs, repeat the same command with `--answers A.jsonl B.jsonl`, an independent `--requests-sha256` value and a new output directory. You can supply one to five files, one per reader, in the order to compare. Each file needs complete, ordered raw captures. The output includes a private **test.json**, a detailed **report.json** with the key and **metrics.json** with count and denominator pairs in reader order.
+
+The options `--max-citation-errors` and `--max-wrong-evidence` set separate limits on replies with citation errors and correct values with correct units but faulty citations. A stability test also supports `--max-order-flips` and `--max-wording-flips`. A change in either direction counts. Results in the gate refer to the last reader, with the first as the baseline for lost passes. Each limit is a count unless explicitly a percentage.
 
 ## Replay a real citation error
 
@@ -56,7 +87,7 @@ The recorded runs used grammar-constrained JSON on public questions. A chat serv
 
 Open **Veritas-Languages.html** in a modern browser. In the full ZIP the file is in **languages/**. The app uses the first supported language in your browser preferences and falls back to English. Choose a language in the top bar to override it. Choose **Use browser language** to reset. A shortcut such as `#de` or `#ja` opens this page in German or Japanese without changing your preference.
 
-The app makes no network requests. It stores only the two-letter language choice in browser storage when permitted. Storage for local HTML files varies by browser, file location and privacy settings. Tables, drafts and answers stay in this tab until you export them. Copying a prompt puts the table on the system clipboard. JavaScript enables the interactive tools. If a viewer shows only the static exercises, open the saved file in your browser.
+The app makes no network requests. It can store the two-letter language choice. History entries require an explicit save or import. Storage for local HTML files varies by browser, file location and privacy settings. Tables, drafts and answers stay in this tab until you export them. Copying a prompt puts the table on the system clipboard. JavaScript enables the interactive tools. If a viewer shows only the static exercises, open the saved file in your browser.
 
 1. Try the three **Practice** questions. Two rows have the same weight. Only the correct source row supports an answer.
 2. In **Table**, paste a table or use the sample. Choose question languages separately from the instruction language. Fix instructions to one language to vary only the question wording. With **Match each question**, both change. The text track exposes the natural-language question. The structured track also includes both selectors in `query`.

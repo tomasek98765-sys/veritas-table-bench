@@ -1,6 +1,6 @@
 # Development checks
 
-## 1.4.0 · Guided tests and multilingual workspace
+## 1.5.0 · Five readers, matched stability tests and citation checks
 
 From a clean source checkout use Python 3.10+ and an empty output directory. The standard library covers the workspace. Node enables the cross-engine tests. The last three commands require Playwright and a local sandboxed Chrome or Chromium.
 
@@ -9,14 +9,17 @@ python -BS -m tools.world.page
 git diff --exit-code -- Veritas-Languages.html
 python -BS -m tools.world.audit
 python -BS -m unittest -v tests.test_readme_languages tests.test_world_languages tests.test_world_portable tests.test_world_results tests.test_world_audit tests.test_world_package tests.test_world_page tests.test_world_recording
-python -BS -m unittest -v tests.test_world_guided tests.test_ci_suite
+python -BS -m unittest -v tests.test_world_guided tests.test_world_robust tests.test_world_indicators tests.test_ci_suite
+python -BS -m unittest -v experiments.relay.test_plan experiments.relay.test_audit
 python -BS -m tools.check_history ../downloads
 python -B -m tools.world.check_guide
 python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/language-ui
-python -B -m tools.check_delivery ../Veritas-1.4.0
+python -B -m tools.check_delivery ../Veritas-1.5.0
 ~~~
 
-Use a local copy of the eleven previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
+The guided test compares the Python and JavaScript engines on the same captured bytes. Exercise the four variants, all five output positions, default report redaction, explicit history saves, a denied storage read, export and restore. Verify the downloadable HTML and its hosted counterpart separately. Update both pins in **docs/downloads.md** and only the new entry in **tools/verify_release.py** when the reviewed page changes.
+
+Use a local copy of the twelve previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
 
 The README suite checks every language link against the catalog and both lead examples against the source rows and recorded responses. Check translated prose with a speaker of the relevant language. The [review instructions](CONTRIBUTING.md#review-a-translation) describe how to report changes.
 

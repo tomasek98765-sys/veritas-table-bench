@@ -36,10 +36,10 @@ En una [prueba por lotes que quedó registrada](../../docs/results.md#design-and
 <details>
 <summary>Descargas</summary>
 
-Veritas **1.4.0** · Descomprime el ZIP y abre el archivo indicado.
+Veritas **1.5.0** · Descomprime el ZIP y abre el archivo indicado.
 
-- [Aplicación sin conexión (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
-- [Las 12 series de preguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplicación sin conexión (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
+- [Las 12 series de preguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub ofrece los archivos fuente en **Source code (zip)**. [Otros archivos y sumas de verificación (EN)](../../docs/downloads.md)
 
@@ -76,7 +76,9 @@ Veritas marcó como incorrectas las dos respuestas a la segunda pregunta. La cif
 
 ## Pon a prueba tu IA
 
-**[Pon a prueba tu IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#es)** · Empieza con tres preguntas para una o dos IA. Abre un chat nuevo para cada pregunta y pega la primera respuesta sin editarla. Guarda el informe en HTML o PDF.
+**[Pon a prueba tu IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#es)** · Empieza con tres preguntas para un máximo de cinco modelos. Abre un chat nuevo por instrucción y pega la primera respuesta sin cambios. Pulsa una barra para revisar las filas citadas. Guarda el informe como HTML o PDF.
+
+[Ver cinco modelos en la misma prueba](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#es) · Relay-48 · EN/CS · Q8_0
 
 [Explorar una comparación registrada](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#es) · [Comprobar una respuesta de IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#es) · [Cuatro modelos, las mismas preguntas · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
@@ -103,7 +105,7 @@ Desde la raíz del código fuente, ejecuta `python -BS -m tools.lab practice --o
 
 > En una [prueba aparte con Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), el valor de **B06** era correcto (**−0,120 m**). Una comilla de más invalidó el JSON y Veritas se detuvo antes de evaluar la cita.
 
-[Puntuación](../../docs/scoring.md) · [Guía de Lab](../../docs/lab.md) · [Conectar un modelo](../../docs/python-reader.md) · [Planificar un estudio](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar ejecuciones](../../docs/paired-review.md) · [Paquete wheel de Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Código de START.html](../../START.html)
+[Puntuación](../../docs/scoring.md) · [Guía de Lab](../../docs/lab.md) · [Conectar un modelo](../../docs/python-reader.md) · [Planificar un estudio](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar ejecuciones](../../docs/paired-review.md) · [Paquete wheel de Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [Código de START.html](../../START.html)
 
 </details>
 

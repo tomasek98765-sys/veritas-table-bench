@@ -64,6 +64,8 @@ class Readmes(unittest.TestCase):
                     allowed = {f"{DEMO}{part}#{code}" for part in
                                ("", "?try=1", "?models=1", "?models=1&study=matched", "?guide=1",
                                 "?guide=constrained", "?replay=s09", "?replay=" + conflict)}
+                    question_lang = "cs" if code == "cs" else "en"
+                    allowed.add(f"{DEMO}?guide=relay&set={question_lang}#{code}")
                     allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
@@ -150,6 +152,10 @@ class Readmes(unittest.TestCase):
                 direct = f"{DEMO}?guide={preset}#{code}"
                 self.assertEqual([name for name, url in links if url == direct], [copy[key]], code)
                 self.assertLess(visible.index(direct), visible.index("?try=1#"), code)
+            question_lang = "cs" if code == "cs" else "en"
+            relay = f"{DEMO}?guide=relay&set={question_lang}#{code}"
+            self.assertEqual([name for name, url in links if url == relay], [copy["relayOpen"]], code)
+            self.assertIn("Relay-48 · EN/CS · Q8_0", visible, code)
             self.assertIn("PDF", visible, code)
             example = DEMO + ("meters/cs.html" if code == "cs" else "meters/")
             examples = [label for label, href in links if href == example]

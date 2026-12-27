@@ -19,7 +19,7 @@ PAGE = "Veritas-Languages.html"
 MODULES = ("__init__", "data", "scoring", "batches", "ingest", "datasets", "baselines",
            "prompts", "packets", "protocol", "study_files", "submission", "report", "cli",
            "territories", "languages")
-WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "gate", "cli")
+WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "indicators", "gate", "cli")
 
 
 def program() -> bytes:

@@ -36,10 +36,10 @@ Veritas 根据表格核对 AI 的回答，检查数值、单位和引用的具�
 <details>
 <summary>下载</summary>
 
-Veritas **1.4.0** · 解压 ZIP 文件后，打开下方对应的文件。
+Veritas **1.5.0** · 解压 ZIP 文件后，打开下方对应的文件。
 
-- [离线应用 (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
-- [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [离线应用 (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
+- [全部 12 套试题 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub 的 **Source code (zip)** 提供源代码。 [其他文件和校验和（英文）](../../docs/downloads.md)
 
@@ -76,7 +76,9 @@ Veritas 判定第二个问题的两个回答均有误。虽然引用行中的数
 
 ## 测试自己的 AI
 
-**[测试你使用的 AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#zh)** · 先让一个或两个 AI 回答三道题。每道题都要新开对话，原样粘贴第一次回复。报告可保存为 HTML 或 PDF。
+**[测试你使用的 AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#zh)** · 先给最多五个模型各出三道题。每条提示都新建对话，原样粘贴首次回答。点击图表中的横条查看引用行。报告可保存为 HTML 或 PDF。
+
+[查看五个模型在同一测试中的表现](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#zh) · Relay-48 · EN/CS · Q8_0
 
 [查看已记录的对比](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#zh) · [检查一条 AI 回答](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#zh) · [四个模型，同一组问题 · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
@@ -103,7 +105,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > 在[单独测试 Qwen3-1.7B 时（英文）](../../experiments/gguf/corrections.md)，模型给出了 **B06** 的正确数值 **−0.120 m**。多出的一个引号导致 JSON 格式无效，Veritas 因此在检查引用之前就停止了评分。
 
-[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [START.html 源代码](../../START.html)
+[评分规则](../../docs/scoring.md) · [Lab 指南](../../docs/lab.md) · [接入模型](../../docs/python-reader.md) · [规划研究](../../docs/fresh-study.md) · [提交结果](../../docs/submissions.md) · [比较运行结果](../../docs/paired-review.md) · [Python wheel 包](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [START.html 源代码](../../START.html)
 
 </details>
 

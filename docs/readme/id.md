@@ -36,10 +36,10 @@ Dalam [pengujian terdokumentasi dengan beberapa pertanyaan sekaligus](../../docs
 <details>
 <summary>Unduhan</summary>
 
-Veritas **1.4.0** · Ekstrak ZIP lalu buka berkas yang tertera di bawah ini.
+Veritas **1.5.0** · Ekstrak ZIP lalu buka berkas yang tertera di bawah ini.
 
-- [Aplikasi luring (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
-- [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplikasi luring (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
+- [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan checksum (EN)](../../docs/downloads.md)
 
@@ -76,7 +76,9 @@ Veritas menandai kedua jawaban untuk pertanyaan kedua sebagai salah. Angka itu c
 
 ## Uji AI Anda
 
-**[Uji AI Anda sendiri](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#id)** · Mulai dengan tiga pertanyaan untuk satu atau dua AI. Buka percakapan baru untuk setiap pertanyaan dan tempel jawaban pertama apa adanya. Simpan laporan sebagai HTML atau PDF.
+**[Uji AI Anda sendiri](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#id)** · Mulai dengan tiga pertanyaan untuk maksimal lima model. Buka percakapan baru untuk setiap perintah dan tempel jawaban pertama tanpa perubahan. Pilih batang pada grafik untuk memeriksa baris rujukan. Simpan laporan sebagai HTML atau PDF.
+
+[Lihat lima model pada tes yang sama](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#id) · Relay-48 · EN/CS · Q8_0
 
 [Lihat contoh perbandingan](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#id) · [Periksa satu jawaban AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#id) · [Empat model dengan pertanyaan yang sama · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
@@ -103,7 +105,7 @@ Jika menggunakan kode sumber, jalankan `python -BS -m tools.lab practice --out r
 
 > Dalam [pengujian terpisah Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), nilai **B06** sudah benar (**−0,120 m**). Tanda petik berlebih membuat JSON tidak valid sehingga Veritas berhenti sebelum memeriksa kutipan.
 
-[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
+[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
 
 </details>
 

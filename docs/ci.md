@@ -2,7 +2,7 @@
 
 [Česky](ci.cs.md) · [Guided browser test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) · [Scoring](scoring.md)
 
-Use Python 3.10+ in a Veritas 1.4 source checkout. These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
+Use Python 3.10+ in a Veritas 1.5 source checkout. These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
 
 ## See both outcomes locally
 
@@ -54,7 +54,19 @@ For a completed browser test, use **Save private test**. Keep the first replies 
 python -BS -m veritas.world gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out runs/checked
 ~~~
 
-For a two-reader test add `--max-regressions 0` to forbid losing a single exact pass. The population is every question in the test. On three questions, even two passes fall short of 67%.
+For two to five readers add `--max-regressions 0` to forbid losing a single exact pass. The population is every question in the test. On three questions, even two passes fall short of 67%.
+
+## Prepare a stability test from Python
+
+~~~sh
+python -BS -m veritas.world guide --demo --language en --mode stress --out runs/stability
+~~~
+
+Open **runs/stability/test.json** in the guide or use only **runs/stability/reader/requests.jsonl** for collection. Each request has a routing ID beginning with `v-` and a request hash. Keep those fields on the outer capture record. Give the reader only the decoded `prompt` string. Its inner question has an ID beginning with `r-`. The model must echo that ID in its first reply. Keep the two IDs separate. Repeated IDs inside prompts are intentional. Never align captures by row number or by the echoed ID alone.
+
+Use `--mode stress-six` or `--mode stress-all` to expand the larger sets. To score captured outputs, repeat the same command with `--answers A.jsonl B.jsonl`, an independent `--requests-sha256` value and a new output directory. You can supply one to five files, one per reader, in the order to compare. Each file needs complete, ordered raw captures. The output includes a private **test.json**, a detailed **report.json** with the key and **metrics.json** with count and denominator pairs in reader order.
+
+The options `--max-citation-errors` and `--max-wrong-evidence` set separate limits on replies with citation errors and correct values with correct units but faulty citations. A stability test also supports `--max-order-flips` and `--max-wording-flips`. A change in either direction counts. Results in the gate refer to the last reader, with the first as the baseline for lost passes. Each limit is a count unless explicitly a percentage.
 
 ## Use a CI step
 
@@ -72,11 +84,14 @@ This example assumes a Linux runner with Python, the trusted Veritas checkout, a
 
 | Check | Policy |
 | --- | --- |
-| Candidate | Last reader, A alone or B in a pair |
+| Candidate | Last reader, from A alone to E in a five-reader test |
 | Exact | Default 100%. Compares integers before rounding |
 | Invalid | Default zero. Invalid output, missing responses and reader failures remain in the denominator |
 | Unsupported | Optional count of numeric answers to conflicts and unknowns |
-| Regressions | Optional count of A’s exact passes lost by B. Requires two readers |
+| Citation errors | Optional count of valid replies with missing or misused evidence |
+| Right value, wrong evidence | Optional count of exact values and units with a missing or incorrect citation |
+| Stability | Optional maximum number of pass changes on each axis. Requires the four-variant design |
+| Regressions | Optional count of A’s exact passes lost by the last reader. Requires at least two readers |
 | Requests | Optional digest of the complete requests file. Required in the example. Practice workspaces with built-in rules cannot satisfy this option |
 
 Exit **0** means all thresholds passed. Exit **1** means at least one threshold failed. Both emit aggregate JSON and, with **--out**, write **gate.json** and **junit.xml**. Exit **2** signals bad input, mismatched requests, unusable limits or a file error. An existing output folder is never overwritten.

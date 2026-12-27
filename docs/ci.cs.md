@@ -2,7 +2,7 @@
 
 [English](ci.md) · [Průvodce v prohlížeči](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs) · [Hodnocení (EN)](scoring.md)
 
-Použij Python 3.10 nebo novější v kořenovém adresáři zdrojových souborů Veritas 1.4. Stačí standardní knihovna a nové výstupní složky. Po instalaci balíčku můžeš místo `python -BS -m veritas.world` psát `veritas-languages`. Příkaz žádné AI nevolá.
+Použij Python 3.10 nebo novější v kořenovém adresáři zdrojových souborů Veritas 1.5. Stačí standardní knihovna a nové výstupní složky. Po instalaci balíčku můžeš místo `python -BS -m veritas.world` psát `veritas-languages`. Příkaz žádné AI nevolá.
 
 ## Vyzkoušej úspěch i chybu
 
@@ -54,7 +54,19 @@ Po dokončení testu v prohlížeči použij **Uložit soukromý test**. První 
 python -BS -m veritas.world gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out runs/checked
 ~~~
 
-Pro dvě AI přidej `--max-regressions 0`, pokud nechceš přijít ani o jednu dříve správnou odpověď. Do výsledku vstupují všechny otázky. U tří otázek dvě správné na hranici 67 % nestačí.
+Pro dva až pět modelů přidej `--max-regressions 0`, pokud nechceš přijít ani o jednu dříve správnou odpověď. Do výsledku vstupují všechny otázky. U tří otázek dvě správné na hranici 67 % nestačí.
+
+## Připrav test odolnosti v Pythonu
+
+~~~sh
+python -BS -m veritas.world guide --demo --language cs --mode stress --out runs/odolnost
+~~~
+
+V průvodci otevři **runs/odolnost/test.json**. Pro samostatný sběr odpovědí stačí **runs/odolnost/reader/requests.jsonl**. Každé zadání má vnější ID začínající `v-` a otisk zadání. Tyto údaje patří do vnějšího záznamu. Modelu předej pouze dekódovaný obsah pole `prompt`. Otázka uvnitř má ID začínající `r-`. Právě toto ID má model vrátit v první odpovědi. Opakování vnitřních ID je záměrné. Nepáruj odpovědi jen podle vráceného ID ani jen podle čísla řádku.
+
+Větší sady získáš volbami `--mode stress-six` a `--mode stress-all`. Pro vyhodnocení přidej ke stejnému příkazu `--answers A.jsonl B.jsonl`, nezávisle ověřený otisk za `--requests-sha256` a novou výstupní složku. Můžeš předat jeden až pět souborů v pořadí porovnání. Každý obsahuje úplné záznamy prvních odpovědí jednoho modelu v pořadí zadání. Získáš soukromý **test.json**, podrobný **report.json** s klíčem a **metrics.json** s dvojicemi počtu a celkového základu pro každý ukazatel.
+
+Volba `--max-citation-errors` omezuje počet odpovědí s chybnými citacemi. Volba `--max-wrong-evidence` samostatně omezí počet správných hodnot s odpovídající jednotkou a chybnou citací. U testu odolnosti navíc fungují `--max-order-flips` a `--max-wording-flips`. Počítají změny správnosti oběma směry. Kontrola se vztahuje na poslední model. Ztrátu správných odpovědí porovnává s prvním. Kromě výslovně uvedených procent se limity zadávají jako počty.
 
 ## Zapojení do průběžného testování
 
@@ -72,11 +84,14 @@ Ukázka pro Linux předpokládá Python, ověřený zdrojový kód, soukromý pr
 
 | Kontrola | Význam |
 | --- | --- |
-| Kontrolovaná sada | Poslední sada, tedy A u samostatného testu a B u dvojice |
+| Kontrolovaná sada | Poslední sada, od A u samostatného testu po E u pěti modelů |
 | Přesnost | Výchozí hranice je 100 %. Porovnávají se celá čísla před zaokrouhlením |
 | Neplatné odpovědi | Výchozí maximum je nula. Neplatné odpovědi, výpadky i chybějící odpovědi zůstanou v celkovém počtu |
 | Nepodložená čísla | Volitelný limit počtu číselných odpovědí při rozporu nebo chybějících údajích |
-| Zhoršení | Volitelný limit počtu správných odpovědí A, které B ztratí. Vyžaduje dvě sady |
+| Chyby citací | Volitelný limit počtu platných odpovědí s chybějícími či chybně použitými řádky |
+| Správná hodnota, chybná citace | Volitelný limit počtu správných hodnot a jednotek s chybným či chybějícím zdrojem |
+| Odolnost | Volitelný limit změn správnosti pro každý druh změny. Vyžaduje test se čtyřmi variantami |
+| Zhoršení | Volitelný limit počtu správných odpovědí A, které poslední sada ztratí. Vyžaduje nejméně dvě sady |
 | Otisk | Volitelný otisk celého souboru zadání. V ukázce je povinný. Projekt s vestavěnými cvičnými pravidly tento požadavek nesplní |
 
 Kód **0** znamená splnění všech podmínek. Kód **1** znamená nejméně jednu nesplněnou podmínku. V obou případech vznikne souhrnný JSON a při zadání **--out** také soubory **gate.json** a **junit.xml**. Kód **2** znamená chybný vstup, jiná zadání, nepoužitelné podmínky nebo chybu souboru. Existující složku příkaz nepřepíše.

@@ -1,5 +1,15 @@
 # Change log
 
+## 1.5.0
+
+- [Compare up to five readers](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) on byte-identical prompts. Combine completed tests and keep older guided sessions readable.
+- Test each question four ways by changing row order, wording or both. Inspect where a pass became a failure and where the content changed among comparable replies.
+- Select a metric and a model to open the matching questions. Check the ID, label and each cited row. The compact view keeps required and reported evidence visible on narrow screens.
+- Save scores only when requested. A local trend joins a series name with an exact request fingerprint. Export, import or delete entries without saving a table or model reply to the history.
+- Export script-free reports with charts, a scoring explanation and specific checks to try next. The default omits private names, entered data and raw replies.
+- Rebuild guided tests with the [command line](docs/ci.md). Set limits for citation errors, right numbers with wrong evidence, and pass changes after reversing rows or rewording a question.
+- [Relay-48](experiments/relay/README.md) freezes the same twelve synthetic selectors for five local Q8_0 configurations in Czech and English. Its registration, prompts and separate answer key are public. The [Twin rows log](experiments/twins/STATUS.md) preserves the unscored interrupted attempt.
+
 ## 1.4.0
 
 - [Test one or two assistants](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) using the sample or your own CSV. Copy one prompt at a time, keep each first reply and resume from a private file. The 3- and 6-question options balance lookups, conflicts and missing information. Use the full table for wider coverage.
