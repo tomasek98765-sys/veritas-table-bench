@@ -158,6 +158,11 @@ def exercise(tab, browser, *, mobile, thorough):
     require(tab.locator(".guide-side").count() == 5, "five-reader evidence")
     check_bars(tab, "exact", [(12, 12), (8, 12), (6, 12), (8, 12), (3, 12)])
     check_bars(tab, "unsafe", [(0, 8), (4, 8), (0, 8), (0, 8), (0, 8)])
+    tab.click("#guide-bar-1")
+    require(tab.inner_text("#guide-matches .stat") == "4 / 8", "unsupported denominator")
+    require(tab.locator("#guide-evidence .gr-needed").count() == 2, "both conflict witnesses required")
+    require(tab.locator("#guide-evidence .gr-needed .gr-no").all_text_contents() == ["B ×"],
+            "a genuine row cannot support a numeric answer to a conflict")
     check_bars(tab, "formatErrors", [(0, 12)] * 4 + [(6, 12)])
     check_bars(tab, "invalid", [(0, 12)] * 4 + [(9, 12)])
     check_bars(tab, "rightNumber", [(0, 4)] * 3 + [(4, 4), (0, 4)])
@@ -167,6 +172,8 @@ def exercise(tab, browser, *, mobile, thorough):
     require(tab.inner_text("#guide-matches .stat") == "4 / 4", "use all four numeric targets")
     require(tab.locator("#guide-evidence .gr-stray").count() >= 1, "wrong witness")
     require(tab.locator("#guide-evidence .gr-needed").count() == 1, "target row")
+    require(tab.locator("#guide-evidence .gr-stray .gr-no").all_text_contents() == ["D ×"],
+            "non-colour marker for an extra row")
     require(tab.locator(".gr-evidence").evaluate("n=>n.scrollWidth<=n.clientWidth+1"), "all evidence visible")
     require(tab.locator(".guide-side").nth(3).locator(".gr-diagnosis strong").count() == 1, "numeric-only trap")
     tab.click("#guide-order-2")

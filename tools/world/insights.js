@@ -197,7 +197,16 @@ const GuideInsights=(()=>{
       const id=rows[j].id, needed=row.entry.gold.citations.includes(id);
       const cited=el("td","gr-markers");
       row.items.forEach((item,i)=>{
-        if(item.prediction?.citations.includes(id)) cited.append(bdi(letters[i],"ltr",needed?"gr-yes":"gr-no"));
+        if(!item.prediction?.citations.includes(id)) return;
+        // A conflict needs both witnesses. Neither row justifies giving a
+        // number, even when it is a genuine row from the required pair.
+        const unsupported=row.entry.gold.status==="conflict"&&item.prediction.status==="answer";
+        const supports=needed&&!unsupported;
+        const badge=bdi(letters[i]+(supports?"":" ×"),"ltr",supports?"gr-yes":"gr-no");
+        badge.title=letters[i]+" · "+(supports?t.requiredRows:t.noSupport);
+        badge.setAttribute("aria-label",badge.title);
+        badge.setAttribute("role","img");
+        cited.append(badge);
       });
       if(needed) line.classList.add("gr-needed");
       else if(cited.childElementCount) line.classList.add("gr-stray");
