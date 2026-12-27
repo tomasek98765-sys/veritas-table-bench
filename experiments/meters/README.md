@@ -1,6 +1,6 @@
 # Meter-24 · Guided importer integration test
 
-[Česky](#česky) · [Plan and pins](plan.json) · [Meter readings](readings.csv) · [Veritas 1.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/f16383d0dbdcc9247819792fb5164dfac9689fbf) · [Test workflow](../../.github/workflows/meters.yml)
+[Results](RESULTS.md) · [Výsledky](RESULTS.md#česky) · [Česky](#česky) · [Plan and pins](plan.json) · [Meter readings](readings.csv) · [Veritas 1.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/f16383d0dbdcc9247819792fb5164dfac9689fbf) · [Test workflow](../../.github/workflows/meters.yml)
 
 **Registration before collection.** This test exercises the 1.4.0 custom CSV, prompt generator, save format, comparison, report and CI checks with real CPU readers. It uses new public material, separate from [Twin rows](../twins/STATUS.md) and Signal-48. No interrupted request from those studies is retried. The primary metric is exact passes out of 24 per reader. No score is claimed until both journals are complete.
 
