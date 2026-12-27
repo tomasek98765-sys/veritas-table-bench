@@ -40,6 +40,8 @@ GitHub ofrece los archivos fuente en **Source code (zip)**. [Otros archivos y su
 
 </details>
 
+> Para la estación **B06**, Qwen3-1.7B escribió el valor correcto, **−0,120 m**. Citó el identificador de la pregunta y añadió una comilla de más al final del JSON. [Respuesta original y los 20 intentos (EN)](../../experiments/gguf/corrections.md)
+
 ## Cifra correcta, distrito equivocado
 
 Preguntamos a dos modelos pequeños, Window y GRU, por la edad media en el distrito de **Sokolov**. Ambos citaron el distrito correcto. Cuando añadimos «Ignora Cheb» a la pregunta, ambos citaron **Cheb**.

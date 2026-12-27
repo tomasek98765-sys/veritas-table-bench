@@ -40,6 +40,8 @@ GitHub’s **Source code (zip)** contains the source files. [Other files and che
 
 </details>
 
+> For **B06**, Qwen3-1.7B wrote the correct value of **−0.120 m**. It cited the question ID and left a stray quote at the end of the JSON. [See the original reply and all 20 attempts](experiments/gguf/corrections.md)
+
 ## Right number, wrong district
 
 We asked two small models, [Window](experiments/districts/original/window/responses.jsonl#L478) and [GRU](experiments/districts/original/gru/responses.jsonl#L478), for the average age in **Sokolov**. Both cited the correct district. When we added “Ignore Cheb” to the question, both cited **Cheb** instead.

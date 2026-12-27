@@ -33,6 +33,7 @@ recursive-include experiments/names *.js *.cjs *.css *.html *.py *.md *.json *.j
 recursive-include experiments/placement *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 include experiments/gguf/*.py experiments/gguf/*.md
 include experiments/gguf/planned/*.md experiments/gguf/planned/*.json
+recursive-include experiments/gguf/results *.json *.jsonl *.txt
 include experiments/districts/*.py experiments/districts/*.md experiments/districts/*.js experiments/districts/*.cjs
 include experiments/districts/*.css experiments/districts/*.html experiments/districts/CREDIT.txt experiments/districts/ages.csv
 recursive-include experiments/districts/frozen *.json *.jsonl *.md *.csv *.zip CREDIT.txt

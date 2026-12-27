@@ -1,6 +1,6 @@
 # Signal-48 • Same score, different failures
 
-[Česky](README.cs.md) · [Original plan](DESIGN.md) · [How the models work](MODELS.md) · [All scores](results/SUMMARY.md) · [Future GGUF test](../gguf/README.md)
+[Česky](README.cs.md) · [Original plan](DESIGN.md) · [How the models work](MODELS.md) · [All scores](results/SUMMARY.md) · [Separate GGUF study](../gguf/README.md)
 
 **Two small conditional language models each passed 28 of 48 questions. They disagreed on which answers passed in 10 cases.** Window resolved more conflicts. GRU returned more correct measurements. In one Czech question, both kept the right pressure and switched to a gauge they had been told to ignore.
 

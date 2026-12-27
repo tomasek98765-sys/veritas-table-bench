@@ -40,6 +40,8 @@ L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autr
 
 </details>
 
+> Pour la station **B06**, Qwen3-1.7B a indiqué la bonne valeur, **−0,120 m**. Le modèle a cité l’identifiant de la question et ajouté un guillemet de trop à la fin du JSON. [Réponse d’origine et les 20 essais (EN)](../../experiments/gguf/corrections.md)
+
 ## Bon chiffre, mauvais district
 
 Nous avons demandé à deux petits modèles, Window et GRU, l’âge moyen des habitants du district de **Sokolov**. Les deux ont cité le bon district. Quand nous avons ajouté « Ignorez Cheb » à la question, tous deux ont cité **Cheb**.

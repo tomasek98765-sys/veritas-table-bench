@@ -56,7 +56,7 @@ python -BS -m experiments.districts.verify --out runs/district-check
 python -B -m unittest discover -s experiments -t . -v
 ~~~
 
-Standard discovery from the repository root includes the research tests. The last command above runs them in isolation. Archive checks work without extra libraries. Numerical model checks skip when NumPy is unavailable. The JavaScript parity test skips when Node is unavailable. The GGUF tests validate the planned operator without performing inference on either external model.
+Standard discovery from the repository root includes the research tests. The last command above runs them in isolation. Archive checks work without extra libraries. Numerical model checks skip when NumPy is unavailable. The JavaScript parity test skips when Node is unavailable. The GGUF tests check the operator and Signal-48 aggregates and [rescore the 20 public Qwen3 replies](experiments/gguf/corrections.md#recheck-without-a-model) without running either external model.
 
 The [shared error audit](docs/agreement.md) pins a keyless comparison of six historical pairs. The [row removal follow-up](docs/omission.md) adds two modified public prompts per retained number. These commands require no site packages or credentials.
 

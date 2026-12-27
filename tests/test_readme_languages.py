@@ -187,6 +187,17 @@ class Readmes(unittest.TestCase):
                            "benchmark/gold.jsonl#L2", "docs/results.md#design-and-limits"):
                 self.assertIn(target + ")", solution)
 
+    def test_corrections_example_is_visible_separately_from_the_astra_solution(self):
+        for code, path in GUIDES.items():
+            text = read(path)
+            visible = re.sub(r"<details>.*?</details>", "", text, flags=re.S)
+            example, = [line for line in visible.splitlines() if "Qwen3-1.7B" in line]
+            self.assertIn("**B06**", example, code)
+            self.assertRegex(example, r"−(?:0[.,]120|০\.১২০)")
+            page = "corrections.cs.md" if code == "cs" else "corrections.md"
+            self.assertIn("experiments/gguf/" + page + ")", example, code)
+            self.assertNotIn("Astra", example, code)
+
     def test_district_example_checks_both_prompts_and_four_original_responses(self):
         root = ROOT / "experiments/districts"
         with ZipFile(root / "frozen/Districts-576.zip") as z:

@@ -1,12 +1,18 @@
-# Plán místní zkoušky Qwen3 a SmolLM3
+# Qwen3 a SmolLM3 nad sadou Signal-48
 
-[English and commands](README.md) · [Plán včetně parametrů](planned/PLAN.md) · [Dokončený test malých modelů](../signal48/README.cs.md)
+[English and commands](README.md) · [Plán včetně parametrů](planned/PLAN.md) · [Starší studie modelů Window a GRU](../signal48/README.cs.md)
 
-**Počet vygenerovaných odpovědí Qwen3, SmolLM3 i GPT je zde nula.** Ve veřejných záznamech jsem ověřil názvy, velikosti a uvedené otisky souborů. Běžné spojení s Hugging Face selhalo před stažením manifestu. V prostředí chyběly potřebné váhy, program pro GGUF i přístup ke dvěma schváleným modelům. Žádné zadání neopustilo místní prostředí. Pět testů ověřuje předávání dat, včetně přerušení. Používají prázdný text s mezerami bez jakéhokoli bodování. Skutečné načtení obou modelů a jejich chování zbývá vyzkoušet.
+U samostatného běhu Qwen3 si můžeš [prohlédnout chybu u B06 a všech 20 původních odpovědí](corrections.cs.md). Liší se sada otázek i šablona chatu.
+
+**Ani jedna konfigurace nevrátila požadovaný jednořádkový JSON.** Ve dnech 26. a 27. prosince 2026 podle UTC dostal každý místní model všech 48 otázek právě jednou. Všech 96 prvních odpovědí začínalo značkou `<think>` a pokračovalo na více řádcích. Každý model měl 48 neplatných výstupů a **0/48 přesných odpovědí**. Neprošel žádný z 24 českých ani 24 anglických výstupů. Původní texty jsme zachovali beze změn. Z doprovodného textu jsme žádnou odpověď nevybírali.
+
+Měření ukázalo problém s formátem. Z těchto výstupů **nelze posoudit správnost čtení tabulek**. V každém běhu bylo 16 otázek s hodnotou, 16 rozporů, 16 chybějících údajů a 24 dvojic formulací. Nula zachycených nepodložených čísel ani nula výslovných odmítnutí tu nic nevypovídá o spolehlivosti modelu.
+
+[Plán](planned/PLAN.md) byl součástí [verze 0.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/v0.4.0/experiments/gguf/planned). Oba modely dostaly totožný archiv zadání a každou otázku v novém kontextu na stejném procesoru se stejnou verzí programu. Veřejné jsou [výsledky a parametry](results/signal.json) a [otisky souborů, prostředí a časy](results/signal-receipt.json). Původní víceřádkové výstupy jsme uložili soukromě. K přesnému přepočtu původního běhu jsou potřeba tyto soubory. Podle návodu lze zopakovat postup s novými odpověďmi.
 
 ## Co lze porovnat
 
-Stejných 48 veřejných otázek ze sady Signal-48 má dostat [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/main/Qwen3-1.7B-Q8_0.gguf) a [SmolLM3-3B Q4_K_M](https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/blob/main/SmolLM3-Q4_K_M.gguf). Vydavatelé uvádějí licenci Apache 2.0 a velikosti přibližně 1,83 a 1,92 GB. Soubory nejsou součástí balíčku. Obě konfigurace se liší velikostí, způsobem uložení vah i tréninkem. [Qwen3 uvádí češtinu](https://qwenlm.github.io/blog/qwen3/), mezi [šesti nativně podporovanými jazyky SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) čeština chybí. Výsledky rozděl podle jazyka a uváděj je jen pro tyto dvě konkrétní konfigurace.
+Stejných 48 veřejných otázek ze sady Signal-48 dostaly modely [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/main/Qwen3-1.7B-Q8_0.gguf) a [SmolLM3-3B Q4_K_M](https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/blob/main/SmolLM3-Q4_K_M.gguf). Vydavatelé uvádějí licenci Apache 2.0 a velikosti přibližně 1,83 a 1,92 GB. Soubory nejsou součástí balíčku. Obě konfigurace se liší velikostí, způsobem uložení vah i tréninkem. [Qwen3 uvádí češtinu](https://qwenlm.github.io/blog/qwen3/), mezi [šesti nativně podporovanými jazyky SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) čeština chybí. Výsledky rozděl podle jazyka a uváděj je jen pro tyto dvě konkrétní konfigurace.
 
 ## Postup
 

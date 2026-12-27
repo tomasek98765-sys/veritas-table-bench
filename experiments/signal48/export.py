@@ -36,7 +36,7 @@ python -BS -m experiments.signal48.verify --out runs/signal
 Pouze zadání bez řešení / Task only, no answer key
 source/experiments/signal48/frozen/Signal-48.zip
 
-Pouze plán, bez výsledků Qwen3 či SmolLM3 / Plan only, no Qwen3 or SmolLM3 results
+Samostatná zkouška Qwen3 a SmolLM3 / Separate Qwen3 and SmolLM3 study
 source/experiments/gguf/README.cs.md
 source/experiments/gguf/README.md
 

@@ -40,6 +40,8 @@ GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan che
 
 </details>
 
+> Untuk stasiun **B06**, Qwen3-1.7B menuliskan nilai yang benar, **−0,120 m**. Model ini mencantumkan ID pertanyaan sebagai sumber dan menambahkan tanda petik berlebih di akhir JSON. [Jawaban asli dan seluruh 20 percobaan (EN)](../../experiments/gguf/corrections.md)
+
 ## Angka tepat, distrik keliru
 
 Kami menanyakan usia rata-rata penduduk distrik **Sokolov** kepada dua model kecil, Window dan GRU. Keduanya merujuk distrik yang benar. Setelah kami menambahkan “Abaikan Cheb” pada pertanyaan, keduanya justru merujuk **Cheb**.

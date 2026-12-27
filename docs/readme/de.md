@@ -40,6 +40,8 @@ GitHub stellt den Quellcode unter **Source code (zip)** bereit. [Weitere Dateien
 
 </details>
 
+> Für die Messstelle **B06** gab Qwen3-1.7B den richtigen Wert **−0,120 m** aus. Als Quelle nannte das Modell die ID der Frage. Ein überflüssiges Anführungszeichen machte die JSON-Ausgabe ungültig. [Originalantwort und alle 20 Versuche (EN)](../../experiments/gguf/corrections.md)
+
 ## Richtige Zahl, falscher Bezirk
 
 Wir haben zwei kleine Modelle, Window und GRU, nach dem Durchschnittsalter im Bezirk **Sokolov** gefragt. Beide nannten zuerst den richtigen Bezirk als Quelle. Als wir „Lass Cheb außer Acht“ ergänzten, verwiesen beide auf **Cheb**.

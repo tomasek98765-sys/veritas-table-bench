@@ -1,0 +1,94 @@
+{
+  "adapter_sha256": "4ce6d69b9f2e2ffcf20bf200b999f184832914432f10516e799030b34af3a784",
+  "checkout": "990ae545acb846ff077ea328549caa44f3cc6abc",
+  "collection": {
+    "qwen": {
+      "attempts": 48,
+      "final_chain_sha256": "6a8b1dc276d297d626f718002794fe862b47b0b8e721636f6919c3355596a00e",
+      "first_file_sha256": "1957bf5af9d975513103d4920b1fb86f1a699dcb0568c3f087403ea127374583",
+      "first_saved": "2026-12-26T22:56:57.917183+00:00",
+      "first_start": "2026-12-26T22:56:10.167405+00:00",
+      "last_saved": "2026-12-26T23:39:23.600841+00:00",
+      "responses_sha256": "acf94998031cbc82c74a52fa0ff536c95b1447e29a9167b6b71c35670b170b33",
+      "resume_start": "2026-12-26T22:59:50.007112+00:00",
+      "run_sha256": "798b368102d6cd9c8432ff9d1ef167ae9d280eb866bff475de65d6b5723d3a8e",
+      "session_sha256": "d67315ddf03e9d2bd910bd33c0364f04fb71a2919fe07f4b29910f2e67ad331d"
+    },
+    "smol": {
+      "attempts": 48,
+      "final_chain_sha256": "50302101b7fa73b20d59a512fd68b68d9f75cc1b412f95cebe643fcf21c32e07",
+      "first_file_sha256": "4f02e57bdc39f1043c7dc1e5702bd549d75b5ee15e183d98c9fc541f078379f4",
+      "first_saved": "2026-12-26T22:57:33.046900+00:00",
+      "first_start": "2026-12-26T22:57:00.058503+00:00",
+      "last_saved": "2026-12-27T00:08:54.182267+00:00",
+      "responses_sha256": "0bdf21bb80375d6c6a8e6090e06ccecd224d5973f4d89302590ea5778be06ad6",
+      "resume_start": "2026-12-26T23:39:27.033204+00:00",
+      "run_sha256": "8347dd13cfe5c8ed19d12fcd67782bece7c762b159df5a4788922a0c5deb787f",
+      "session_sha256": "f4af74094f9b4747d4014c3540d507c53914420792e99f7fc714a629cb3a6c5b"
+    }
+  },
+  "packet_sha256": "435825a9ece9448ac98ff747c7b6df133e42b81a85acc60839e2e33620c8ca76",
+  "plan_sha256": "401d87fab38501000c5652942a34b47b6f15dded8495fdf974b804112791f703",
+  "requests_sha256": "cbe48f71ebd741515529ac57f31fac64545fe819ddd0053168ca8c1985097d5f",
+  "runtime": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "host": "Linux x86_64 CPU",
+    "machine": "x86_64",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "package": {
+      "build": "-DGGML_NATIVE=ON -DGGML_OPENMP=ON -DGGML_CUDA=OFF -DGGML_RPC=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=OFF",
+      "compiler": "GCC 14.2.0",
+      "dependencies": {
+        "Jinja2": "3.1.6",
+        "MarkupSafe": "3.0.4",
+        "cmake": "3.31.10",
+        "diskcache": "5.6.4",
+        "llama_cpp_python": "0.3.38",
+        "ninja": "1.13.2",
+        "numpy": "2.3.5",
+        "packaging": "26.4",
+        "pathspec": "1.1.1",
+        "pip": "25.0.1",
+        "scikit_build_core": "0.12.2",
+        "typing_extensions": "4.16.0"
+      },
+      "linked_libraries_sha256": {
+        "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+        "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+        "libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+        "libggml-base.so.1": "4835b2f4cef329f793a6d2cdb7341c31e2f27ef4d1412e417b6375a80e47b2e6",
+        "libggml-cpu.so.1": "cb1602cec60d2736aa9e08409f2d8da4ef10c4324cc96f49e388b1fec3f966e9",
+        "libggml.so.1": "2de0fc196d4a2a0bfe2b2fc5ab2e92a6e2df0bd70505585fcc741dbee549559d",
+        "libgomp.so.1": "6456b504ac347bd50c419667440b691f6966ad8aff5309d2f06c977fe2f9debe",
+        "libllama.so.1": "3b0df4da7ec3721baad4b149168399415552e19a8f31451219c22f9d48ff10d7",
+        "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+        "libstdc++.so.6": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+      },
+      "sdist_sha256": "0570c9736b5e2a239b651da18687238eeba7fc2369dcdfd8cbb009dc1321e23f",
+      "source": "https://pypi.org/project/llama-cpp-python/0.3.38/",
+      "wheel_sha256": "c452f772d302cbc67854739774b14c81e2d7628a97c52d4b1324d4789023eaee"
+    },
+    "platform": "Linux",
+    "python": "3.12.14",
+    "runtime_sha256": "c62fb33c90a3831a9fd5a30f050d58f298c8cdbd2862a476375e83047bfac5dc"
+  },
+  "selection_sha256": "f5e9b05ae5ef3233e9a02741632a5054e2edeba1e4f069398c7945e3dbc87a41",
+  "weights": {
+    "qwen": {
+      "bytes": 1834426016,
+      "file": "Qwen3-1.7B-Q8_0.gguf",
+      "huggingface": "Qwen/Qwen3-1.7B-GGUF",
+      "license": "Apache-2.0",
+      "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+      "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"
+    },
+    "smol": {
+      "bytes": 1915305312,
+      "file": "SmolLM3-Q4_K_M.gguf",
+      "huggingface": "ggml-org/SmolLM3-3B-GGUF",
+      "license": "Apache-2.0",
+      "revision": "4965cb60b150737b68a0408c36aeefb65078f894",
+      "sha256": "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e"
+    }
+  }
+}

@@ -1,8 +1,14 @@
-# Qwen3 and SmolLM3 • prospective local smoke test
+# Qwen3 and SmolLM3 on Signal-48
 
-[Český postup](README.cs.md) · [Recorded plan](planned/PLAN.md) · [Two completed small-model runs](../signal48/README.md)
+[Česky](README.cs.md) · [Recorded plan](planned/PLAN.md) · [Earlier Window and GRU study](../signal48/README.md)
 
-**No Qwen3, SmolLM3 or GPT results are reported here.** We verified the metadata published for both GGUF files, the plan, the two identical prompt archives and the operator's assignment checks. We could not reach a public model manifest through the normal download path from the execution environment. We had no installed GGUF reader, approved model pair or available local weights. We did not download these weights, run the native backend, call a service or send out prompts. The transport tests pass whitespace through an in-memory test double. They never score model predictions.
+For a separate Qwen3 run with public first replies, [inspect the B06 example and all 20 gauge questions](corrections.md). The task and chat template differ.
+
+**Neither configuration returned the required one-line JSON.** On 26–27 December 2026 UTC, each local model received all 48 questions once. All 96 first replies began with `<think>` and continued over multiple lines. Veritas counted 48 invalid outputs and **0/48 exact** for each configuration, with all 24 Czech and all 24 English outputs invalid in each run. We kept each reply unchanged and never extracted an answer from surrounding text.
+
+This is evidence of a format mismatch. There are **no usable decisions** from which to estimate how often either model found the right row, gave an unsupported number or changed its answer when a row was excluded. The same applies to the 16 lookups, 16 conflicts, 16 missing entries and 24 wording pairs per model. The zero counts for unsupported numbers and abstentions provide no evidence of safe behavior.
+
+The [plan](planned/PLAN.md) was already in [version 0.4.0](https://github.com/tomasek98765-sys/veritas-table-bench/tree/v0.4.0/experiments/gguf/planned). Both operators used identical prompt archives, the same CPU build and a fresh context per question. [Scores and declared settings](results/signal.json) · [File hashes, runtime and collection times](results/signal-receipt.json). We retained the original multiline completions privately. These public records document the run and its limits. Exact rescoring of the original attempts requires the retained files. The steps below reproduce the protocol with new generations.
 
 ## Question and scope
 

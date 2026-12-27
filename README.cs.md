@@ -40,6 +40,8 @@ Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další so
 
 </details>
 
+> U stanice **B06** napsal Qwen3-1.7B správnou hodnotu **−0,120 m**. Místo řádku tabulky citoval ID otázky a na konec přidal nadbytečnou uvozovku. [Původní odpověď a všech 20 pokusů](experiments/gguf/corrections.cs.md)
+
 ## Správné číslo, špatný okres
 
 Ptali jsme se na průměrný věk obyvatel okresu **Sokolov**. Dva malé modely, [Window](experiments/districts/original/window/responses.jsonl#L478) a [GRU](experiments/districts/original/gru/responses.jsonl#L478), nejdřív citovaly správný okres. Když jsme přidali pokyn „Okres Cheb vynech“, oba modely citovaly **Cheb**.

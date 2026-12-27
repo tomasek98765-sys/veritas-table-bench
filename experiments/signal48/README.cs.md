@@ -1,6 +1,6 @@
 # Signal-48 • Stejné skóre, různé chyby
 
-[English](README.md) · [Původní plán](DESIGN.md) · [Popis modelů](MODELS.md) · [Výsledky](results/SUMMARY.md) · [Plán pro Qwen3 a SmolLM3](../gguf/README.cs.md)
+[English](README.md) · [Původní plán](DESIGN.md) · [Popis modelů](MODELS.md) · [Výsledky](results/SUMMARY.md) · [Samostatný test Qwen3 a SmolLM3](../gguf/README.cs.md)
 
 **Oba modely vyřešily 28 ze 48 otázek. U deseti případů uspěl jen jeden z nich.** Window lépe zvládal rozpory. GRU častěji správně určil měřenou hodnotu. V českém příkladu níže oba zachovaly správné číslo, ale po přidání jediné věty citovaly výslovně vyloučené měřidlo.
 

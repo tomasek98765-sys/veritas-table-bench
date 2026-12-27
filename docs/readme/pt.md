@@ -40,6 +40,8 @@ O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [O
 
 </details>
 
+> Para a estação **B06**, o Qwen3-1.7B escreveu o valor correto, **−0,120 m**. Citou o ID da pergunta e acrescentou uma aspa a mais no fim do JSON. [Resposta original e as 20 tentativas (EN)](../../experiments/gguf/corrections.md)
+
 ## Número certo, distrito errado
 
 Perguntamos a dois modelos pequenos, Window e GRU, a idade média da população do distrito de **Sokolov**. Ambos citaram o distrito correto. Quando acrescentamos “Ignore Cheb” à pergunta, os dois passaram a citar **Cheb**.
