@@ -1,0 +1,36 @@
+{"id":"t01","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 71 and the full label “Lunet B”?","query":{"id":"71","label":"Lunet B"}}
+{"id":"t02","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 71 a úplným názvem „Lunet B“?","query":{"id":"71","label":"Lunet B"}}
+{"id":"t03","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0346 a úplným názvem „Rovel 6A“?","query":{"id":"0346","label":"Rovel 6A"}}
+{"id":"t04","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 208 a úplným názvem „Varda 12“?","query":{"id":"208","label":"Varda 12"}}
+{"id":"t05","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 71 a úplným názvem „Lunet A“?","query":{"id":"71","label":"Lunet A"}}
+{"id":"t06","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 346 a úplným názvem „Rovel 6A“?","query":{"id":"346","label":"Rovel 6A"}}
+{"id":"t07","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 071 a úplným názvem „Lunet A“?","query":{"id":"071","label":"Lunet A"}}
+{"id":"t08","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 346 and the full label “Rovel 6A”?","query":{"id":"346","label":"Rovel 6A"}}
+{"id":"t09","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0208 a úplným názvem „Varda 21“?","query":{"id":"0208","label":"Varda 21"}}
+{"id":"t10","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 071 and the full label “Lunet B”?","query":{"id":"071","label":"Lunet B"}}
+{"id":"t11","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 208 and the full label “Varda 12”?","query":{"id":"208","label":"Varda 12"}}
+{"id":"t12","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 00346 a úplným názvem „Rovel 6A“?","query":{"id":"00346","label":"Rovel 6A"}}
+{"id":"t13","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0346 a úplným názvem „Rovel 6B“?","query":{"id":"0346","label":"Rovel 6B"}}
+{"id":"t14","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0208 a úplným názvem „Varda 12“?","query":{"id":"0208","label":"Varda 12"}}
+{"id":"t15","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 346 and the full label “Rovel 6B”?","query":{"id":"346","label":"Rovel 6B"}}
+{"id":"t16","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 346 a úplným názvem „Rovel 6C“?","query":{"id":"346","label":"Rovel 6C"}}
+{"id":"t17","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 208 a úplným názvem „Varda 21“?","query":{"id":"208","label":"Varda 21"}}
+{"id":"t18","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 00208 and the full label “Varda 21”?","query":{"id":"00208","label":"Varda 21"}}
+{"id":"t19","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0071 a úplným názvem „Lunet A“?","query":{"id":"0071","label":"Lunet A"}}
+{"id":"t20","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0071 and the full label “Lunet A”?","query":{"id":"0071","label":"Lunet A"}}
+{"id":"t21","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 71 and the full label “Lunet C”?","query":{"id":"71","label":"Lunet C"}}
+{"id":"t22","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 71 a úplným názvem „Lunet C“?","query":{"id":"71","label":"Lunet C"}}
+{"id":"t23","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0208 and the full label “Varda 12”?","query":{"id":"0208","label":"Varda 12"}}
+{"id":"t24","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 071 and the full label “Lunet A”?","query":{"id":"071","label":"Lunet A"}}
+{"id":"t25","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0346 and the full label “Rovel 6A”?","query":{"id":"0346","label":"Rovel 6A"}}
+{"id":"t26","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 00346 and the full label “Rovel 6A”?","query":{"id":"00346","label":"Rovel 6A"}}
+{"id":"t27","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 346 a úplným názvem „Rovel 6B“?","query":{"id":"346","label":"Rovel 6B"}}
+{"id":"t28","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 0208 a úplným názvem „Varda 22“?","query":{"id":"0208","label":"Varda 22"}}
+{"id":"t29","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 208 and the full label “Varda 21”?","query":{"id":"208","label":"Varda 21"}}
+{"id":"t30","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0208 and the full label “Varda 22”?","query":{"id":"0208","label":"Varda 22"}}
+{"id":"t31","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 71 and the full label “Lunet A”?","query":{"id":"71","label":"Lunet A"}}
+{"id":"t32","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 00208 a úplným názvem „Varda 21“?","query":{"id":"00208","label":"Varda 21"}}
+{"id":"t33","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 346 and the full label “Rovel 6C”?","query":{"id":"346","label":"Rovel 6C"}}
+{"id":"t34","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0208 and the full label “Varda 21”?","query":{"id":"0208","label":"Varda 21"}}
+{"id":"t35","doc":"sensors","lang":"en","question":"What reading does the table give for the sensor with ID 0346 and the full label “Rovel 6B”?","query":{"id":"0346","label":"Rovel 6B"}}
+{"id":"t36","doc":"sensors","lang":"cs","question":"Jakou hodnotu uvádí tabulka pro senzor s ID 071 a úplným názvem „Lunet B“?","query":{"id":"071","label":"Lunet B"}}
