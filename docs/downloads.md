@@ -12,8 +12,8 @@ The [live demo](https://github.com/tomasek98765-sys/veritas-table-bench/blob/gh-
 
 The demo opens GitHub links in a new tab. The issue form starts with the demo version, view and language. It leaves out your table and reply. Review anything you add before submitting a public issue. You can also [read the results without JavaScript](model-results.md) and [rebuild both files](../DEVELOPMENT.md#github-pages) to check their SHA-256 values.
 
-- GitHub Pages **index.html** — `f333483893192a8eb281b3ff7adecddf58b39e8f75bb669a083db88b2c25b5ff`
-- Offline **Veritas-Languages.html** from the 1.2.0 ZIP — `e4ed2c44519e86afd8712aed68c9937242128afe69428ef603bf5063941fe4a4`
+- GitHub Pages **index.html** — `4d18a13ab0e102df435ac8b6bafff4909b6c9e590c702758c2fa1766d0c3a03a`
+- Offline **Veritas-Languages.html** from the 1.2.0 ZIP — `8438fc3e5bba4968e20b7ba9840719d4a0494a308f5d6e8e27a9bc080fa17f80`
 
 For all twelve tasks, the interactive examples and the audit tools, [download Veritas-1.2.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.2.0) contains all four files and the checksum list.
 
@@ -69,8 +69,8 @@ Pro tři otázky nebo vlastní CSV ve 14 jazycích si [stáhni malý ZIP](https:
 
 Odkazy na GitHub se v demu otevírají v nové kartě. Formulář hlášení chyby má předvyplněnou verzi, obrazovku a jazyk dema. Tvoje tabulka i odpověď zůstanou v prohlížeči. Před odesláním veřejného hlášení si zkontroluj, co do něj doplníš. Můžeš si také [přečíst výsledky bez JavaScriptu](model-results.cs.md) a oba soubory [znovu sestavit](../DEVELOPMENT.md#github-pages) pro porovnání jejich kontrolních součtů SHA-256.
 
-- GitHub Pages **index.html** — `f333483893192a8eb281b3ff7adecddf58b39e8f75bb669a083db88b2c25b5ff`
-- Offline **Veritas-Languages.html** ze ZIPu verze 1.2.0 — `e4ed2c44519e86afd8712aed68c9937242128afe69428ef603bf5063941fe4a4`
+- GitHub Pages **index.html** — `4d18a13ab0e102df435ac8b6bafff4909b6c9e590c702758c2fa1766d0c3a03a`
+- Offline **Veritas-Languages.html** ze ZIPu verze 1.2.0 — `8438fc3e5bba4968e20b7ba9840719d4a0494a308f5d6e8e27a9bc080fa17f80`
 
 Po kontrole celého ZIPu [ověř čistou kopii](compatibility.cs.md) příkazem `python -IBS verify.py --strict --json` z rozbalené složky. Otisk souboru **SHA256SUMS** uvnitř ZIPu se liší od otisku vnějšího seznamu čtyř souborů ke stažení.
 

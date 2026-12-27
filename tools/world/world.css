@@ -255,7 +255,9 @@ dialog::backdrop {background:#0d282d69}
   .brandmark {inline-size:1.76rem;block-size:1.76rem;margin-inline-end:.08rem}
   .bar {min-block-size:3.72rem;gap:.38rem;padding-block:.48rem}
   .right {flex:0 1 auto}
-  .locale select {min-inline-size:0;inline-size:9.55rem;font-size:.94rem}
+  .locale select {min-inline-size:0;inline-size:10.25rem;font-size:.94rem}
+  .locale:lang(id) .icon {display:none}
+  .locale:lang(id) select {inline-size:11.25rem;padding-inline:.6rem}
   .steps {justify-content:space-between;gap:.35rem}
   .tab {font-size:.9rem;gap:.34rem;padding-block:.43rem .63rem}
   .tab b {inline-size:1.35rem;block-size:1.35rem;font-size:.75rem}
@@ -300,7 +302,6 @@ dialog::backdrop {background:#0d282d69}
   .tab {font-size:.87rem}
   .quiz,.inside,.metrics:not(.compact) {padding:.78rem}
   th,td,caption,#fallback td,#fallback th {padding:.45rem .45rem}
-  .locale select {inline-size:8.77rem}
   #fallback .paper {padding-inline:.5rem}
   h1 {font-size:1.56rem}
   h2 {font-size:1.15rem}

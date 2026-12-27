@@ -29,7 +29,7 @@ LANGUAGE_PAGE = "Veritas-Languages.html"
 # The minimal download must contain only this reviewed offline HTML file.
 LANGUAGE_DIGESTS = {
     "1.1.0": "031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc",
-    "1.2.0": "e4ed2c44519e86afd8712aed68c9937242128afe69428ef603bf5063941fe4a4",
+    "1.2.0": "8438fc3e5bba4968e20b7ba9840719d4a0494a308f5d6e8e27a9bc080fa17f80",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"

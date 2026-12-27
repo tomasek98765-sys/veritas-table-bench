@@ -26,7 +26,7 @@ LOCALE = interface()
 ORIGIN = "https://veritas.invalid/"
 LAYOUT = """() => {
   const width = document.documentElement.clientWidth;
-  const cut = [...document.querySelectorAll('button,summary,h1,h2,h3,main,td,th,legend,.metric,.pill,.brand,.panel,footer')]
+  const cut = [...document.querySelectorAll('button,summary,h1,h2,h3,main,td,th,legend,.metric,.pill,.brand,.locale,.panel,footer')]
     .filter(x=>x.getClientRects().length && x.clientWidth>0 && x.scrollWidth>x.clientWidth+2)
     .map(x=>[x.id||x.className||x.tagName,x.scrollWidth,x.clientWidth]);
   return {page:[document.documentElement.scrollWidth,width],cut};
