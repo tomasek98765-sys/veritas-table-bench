@@ -1,5 +1,14 @@
 # Change log
 
+## 1.4.0
+
+- [Test one or two assistants](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) using the sample or your own CSV. Copy one prompt at a time, keep each first reply and resume from a private file. The 3- and 6-question options balance lookups, conflicts and missing information. Use the full table for wider coverage.
+- [Inspect an original pair](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#en) on all 48 Signal-48 prompts. Filter paired results and check exact rows, expected answers and raw replies side by side. The 192 recordings come from the same two earlier studies.
+- Match column names in the CSV preview, choose a fixed unit and preserve ID strings such as 071. Only the four selected fields reach prompts and exports. The strict four-column import still works.
+- Export a script-free HTML report or open the print dialog for PDF. The default omits private inputs and includes per-question outcomes. An explicit option adds source rows, names and replies.
+- Recheck complete tests and workspaces with the [local CI command](tools/world/README.md#a-local-pass-or-fail-check). Emit aggregate JSON and JUnit results. Test coverage includes both engines, the checked-in and hosted builds, and all 14 interfaces.
+- Keep the separate [Twin rows registration](experiments/twins/DESIGN.md) and [interruption record](experiments/twins/STATUS.md) available for audit. No score is claimed for a collection with unverified final journals. Earlier measurements and the 0.3.0 study engine remain unchanged.
+
 ## 1.3.0
 
 - [Explore all 48 Signal questions](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en) in the live demo or **Veritas-Languages.html**. Change one ID to see when a row supports the answer, contradicts the label or goes missing. The number can match a cited row even when the answer is wrong.

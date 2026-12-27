@@ -1,22 +1,32 @@
 # Development checks
 
-## 1.3.0 · Recorded replies and multilingual workspace
+## 1.4.0 · Guided tests and multilingual workspace
 
-From a clean source checkout use Python 3.10+ and an empty output directory. The standard library covers the workspace. Node enables the cross-engine tests. The last two commands require Playwright and local Chromium.
+From a clean source checkout use Python 3.10+ and an empty output directory. The standard library covers the workspace. Node enables the cross-engine tests. The last three commands require Playwright and a local sandboxed Chrome or Chromium.
 
 ~~~sh
 python -BS -m tools.world.page
 git diff --exit-code -- Veritas-Languages.html
 python -BS -m tools.world.audit
 python -BS -m unittest -v tests.test_readme_languages tests.test_world_languages tests.test_world_portable tests.test_world_results tests.test_world_audit tests.test_world_package tests.test_world_page tests.test_world_recording
+python -BS -m unittest -v tests.test_world_guided tests.test_ci_suite
 python -BS -m tools.check_history ../downloads
+python -B -m tools.world.check_guide
 python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/language-ui
-python -B -m tools.check_delivery ../Veritas-1.3.0
+python -B -m tools.check_delivery ../Veritas-1.4.0
 ~~~
 
-Use a local copy of the ten previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
+Use a local copy of the eleven previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
 
 The README suite checks every language link against the catalog and both lead examples against the source rows and recorded responses. Check translated prose with a speaker of the relevant language. The [review instructions](CONTRIBUTING.md#review-a-translation) describe how to report changes.
+
+## Run the complete test suite
+
+Use `python -B -m tools.ci_suite --workers 2` from the repository root or `python -B -m unittest discover -v` for one process. The former groups entire modules and checks the ordered test IDs again in each process. Any import error, changed inventory, incomplete group or failed test fails the command. The estimates in **tools/ci_suite.py** only affect scheduling.
+
+The browser test serves the two trusted page builds from memory with external requests blocked. It uses rule outputs, malformed input and a timeout to exercise the UI. It checks all 14 languages at two screen widths, resumes a private file, compares aligned runs, reopens reports without scripts, renders PDF and checks both recorded comparisons. The host print dialog and user devices still need manual assessment.
+
+On version branches the package job checks two pinned original files, rebuilds all four downloads and verifies a fresh extraction. Its temporary review artifact contains the downloads and their manifest. Publication remains a separate operation. Check the exact source SHA and all jobs before promotion.
 
 ## Reproduce a recorded answer
 

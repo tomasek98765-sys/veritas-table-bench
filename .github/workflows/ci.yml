@@ -128,3 +128,52 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0
           python -B -m tools.world.check_guide
+
+  package:
+    name: Rebuild and verify the four public download formats
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/versions/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Fetch only the two pinned public 0.3.0 inputs
+        run: |
+          set -eu
+          base=https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/24d72dc45142d68a1a68696609648455e6edb35a/v0.3.0
+          mkdir "$RUNNER_TEMP/frozen"
+          cd "$RUNNER_TEMP/frozen"
+          curl --proto '=https' --fail --show-error --silent --retry 2 -O "$base/Veritas-0.3.0.zip"
+          curl --proto '=https' --fail --show-error --silent --retry 2 -O "$base/veritas_table_bench-0.3.0-py3-none-any.whl"
+          sha256sum --check <<'SUMS'
+          93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a  Veritas-0.3.0.zip
+          bea74e49e29ba543f7c4a4da4035e20f0f09d9876e04e5b73c628c54c61777ef  veritas_table_bench-0.3.0-py3-none-any.whl
+          SUMS
+      - name: Build from a clean checkout and recheck all downloads
+        run: |
+          python -m pip install setuptools==80.9.0 wheel==0.45.1 playwright==1.56.0
+          python -B -m tools.public_release --baseline "$RUNNER_TEMP/frozen" --out "$RUNNER_TEMP/dist"
+          python -IBS tools/verify_release.py "$RUNNER_TEMP/dist" --commit "$GITHUB_SHA"
+          (cd "$RUNNER_TEMP/dist" && sha256sum -c SHA256SUMS && cat SHA256SUMS)
+          python -BS -m tools.world.page --hosted "$RUNNER_TEMP/index.html"
+          sha256sum Veritas-Languages.html "$RUNNER_TEMP/index.html"
+      - name: Exercise the extracted ZIP and command line
+        run: |
+          version=$(python -BS -c 'from veritas import __version__; print(__version__)')
+          python -m zipfile -e "$RUNNER_TEMP/dist/Veritas-$version.zip" "$RUNNER_TEMP/unpacked"
+          kit="$RUNNER_TEMP/unpacked/Veritas-$version"
+          python -B -m tools.check_delivery "$kit"
+          python -IBS "$kit/languages/Veritas-Languages.pyz" gate "$kit/languages/example/workspace.json" --max-regressions 0 --out "$RUNNER_TEMP/example-gate"
+          test -s "$RUNNER_TEMP/example-gate/junit.xml"
+      - name: Keep the exact inspected files together for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: verified-downloads
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

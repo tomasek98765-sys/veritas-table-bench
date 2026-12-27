@@ -1115,7 +1115,8 @@ def main():
     if cli.page is not None:
         require(read_file(cli.page) == data, "rebuild mismatch")
     with _new_output(cli.out) as out, sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"),
+        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("google-chrome")
+                                     or shutil.which("chromium"),
                                      chromium_sandbox=True)
         try:
             proof = check(browser, data, out, hosted=cli.hosted)

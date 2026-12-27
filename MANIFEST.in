@@ -42,3 +42,4 @@ recursive-include experiments/districts/frozen *.json *.jsonl *.md *.csv *.zip C
 recursive-include experiments/districts/original *.json *.jsonl
 recursive-include experiments/districts/results *.json *.jsonl *.md
 recursive-include experiments/matched *.py *.md *.json *.jsonl
+recursive-include experiments/twins *.py *.md *.json *.jsonl *.csv

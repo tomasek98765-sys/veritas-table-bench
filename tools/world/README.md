@@ -2,6 +2,30 @@
 
 Veritas 1.4.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
+## Test one or two AIs
+
+1. Open **Veritas-Languages.html** and choose **Test AI**. Pick one AI or two. Start with **3 questions** for one lookup, one conflict and one missing selector. Choose **6 questions** for two of each, or **Full table** for three questions per row. With two rows the full test already has six. Pick the question language before starting.
+2. Check the preview. Each prompt contains all selected rows. Send data only to services you trust and are allowed to use. Start a fresh conversation for each question and each AI. Keep the model settings fixed. For a comparison both AIs receive exactly the same prompt.
+3. Paste each first reply unchanged. Leave extra text or bad JSON intact. If a reader produced no output, select the reason. Confirm before continuing. **Save private test** stores confirmed replies in **Veritas-test.json**. Keep the file private. Use **Resume or open a test** to check it and continue. The app does not save work automatically.
+4. See the table, expected answer and raw replies for each question. **Only one correct** shows disagreements in exact passes. After a single run, try another AI or import a completed single-AI test with matching prompts. A changed language, order, value or ID can prevent a match. Scores for short tests are examples. They cannot establish a ranking.
+5. **Download HTML report** saves all questions’ outcomes even if a filter is active. The default omits your table, model names, question text and replies. The counts, languages, per-question status and error types remain visible. Review those before sharing. Enable **Include private details** to keep names, rows and raw replies. **Print or save PDF** uses the browser print dialog where available. To rescore or resume, keep the separate test JSON.
+
+**Explore a recorded comparison** to inspect two original first replies side by side for each of 48 Signal-48 prompts. Switch between the two recorded pairs. Names of the public models remain visible in their reports. These comparisons and your private tests stay separate.
+
+### Choose columns without editing the original
+
+Choose **Use my own CSV** or **Choose columns** in Table. Pick the ID, label, value and unit by their printed header names. You can also set one fixed unit. Use 3–128 distinct columns and 2–40 data rows, one line per record. If the separator is ambiguous, select comma, semicolon or tab. Enable decimal commas when needed. Preview the selected cells and check leading zeros. Unselected columns stay out of requests, saved tests and exports. The table limits below apply to the selected fields. The 64 KiB limit applies to the whole input.
+
+### A local pass or fail check
+
+From the extracted language folder, use a fresh destination. Put your completed test file in place of **Veritas-test.json**.
+
+~~~sh
+python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out ../checks
+~~~
+
+For two readers add `--max-regressions 0` to reject any lost pass. The last reader is the candidate. A single reader is A. Default thresholds are 100% exact and zero invalid replies. The exit code is 0 for pass, 1 for a missed threshold and 2 for an input or output error. Both 0 and 1 produce aggregate **gate.json** and **junit.xml** in the requested new folder. To bind a recorded test to a trusted request set, also pass `--requests-sha256` with its independent digest. A checksum alone cannot verify the model identity.
+
 ## Replay a real citation error
 
 Open **Veritas-Languages.html** and choose **Replay the AI error**. Two gauges both read 99.32 kPa. The question asks for SVP-861 and excludes SVP-672. In the Czech recording (s09), Qwen3-1.7B Q8_0 cited the excluded gauge. SmolLM3-3B Q4_K_M gave no citation. Switch to English (s10) to see a correct Qwen3 reply and a SmolLM3 reply with a missing value. The latter fails validation before content scoring. Use **Full table** to inspect all ten rows and **Original reply** for the unedited output.
@@ -64,7 +88,7 @@ python -IBS Veritas-Languages.pyz verify ../scored/workspace.json --requests ../
 
 ### Table contract
 
-Use UTF-8, an exact `id,label,value,unit` header and 2–40 data rows. A semicolon or tab can replace the commas in the header and all rows. Use one physical line per row. Decimal commas require `--decimal-comma`. Avoid thousands separators, scientific notation, padding, empty cells, hidden controls and quotation marks in IDs or labels. Case-sensitive IDs cannot contain spaces. Labels must remain unambiguous after folding case and repeated spaces. Canonically equivalent duplicate IDs or labels are rejected.
+For direct import without column selection, use UTF-8, an exact `id,label,value,unit` header and 2–40 data rows. A semicolon or tab can replace the commas in the header and all rows. Use one physical line per row. Decimal commas require `--decimal-comma`. Avoid thousands separators, scientific notation, padding, empty cells, hidden controls and quotation marks in IDs or labels. Case-sensitive IDs cannot contain spaces. Labels must remain unambiguous after folding case and repeated spaces. Canonically equivalent duplicate IDs or labels are rejected.
 
 The import normalizes Arabic-Indic, Eastern Arabic-Indic, Devanagari, Bengali and fullwidth digits in the value column. It also recognizes the minus sign, fullwidth minus and full stop, and the Arabic decimal separator. Numeric strings retain their precision. ID and label matching uses the original data. Use up to 64 characters per ID and 160 per other cell. CSV, normalized JSON table and request file limits are 64 KiB, 12,000 bytes and 32 MiB respectively. Keep the same Unicode version when working with newly assigned code points.
 

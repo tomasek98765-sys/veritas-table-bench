@@ -45,8 +45,9 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertEqual(__version__, "1.4.0")
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
-        self.assertEqual(REPORT_VERSIONS[-11:], (
-            STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", __version__))
+        self.assertEqual(REPORT_VERSIONS[-12:], (
+            STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0",
+            "1.3.0", __version__))
         self.assertEqual(public_release.BASE, "Veritas-1.4.0")
         self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.4.0-py3-none-any.whl")
 

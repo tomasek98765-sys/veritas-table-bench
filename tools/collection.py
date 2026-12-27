@@ -64,7 +64,9 @@ ADDITIONS = frozenset("veritas/review/" + name for name in (
     "__init__.py", "__main__.py", "visible_rules.py", "excluded_phrases.py", "excluded_rows.py",
     "excluded_rows.json", "queue_rules.py", "review_queue.py", "packet_overlap.py", "packet_signatures.py",
 )) | {"examples/value-exercise.csv"} | frozenset(
-    f"veritas/world/{module}.py" for module in ("__init__", "__main__", "catalog", "cli", "engine", "results")
+    f"veritas/world/{module}.py" for module in (
+        "__init__", "__main__", "catalog", "cli", "engine", "results", "guided", "columns", "gate",
+    )
 ) | frozenset(f"veritas/world/languages/{code}.json" for code in WORKSPACE_LANGUAGES)
 
 

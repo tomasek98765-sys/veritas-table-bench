@@ -94,14 +94,16 @@ const GuideReport=(()=>{
     mark(doc.documentElement,S.ui);
     const meta=el("meta");meta.setAttribute("charset","utf-8");
     const policy=el("meta");policy.httpEquiv="Content-Security-Policy";
-    policy.content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'";
+    policy.content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-"+GuideReportHash+"'";
     const viewport=el("meta");
     viewport.name="viewport";viewport.content="width=device-width, initial-scale=1";
     doc.head.prepend(meta,policy,viewport);
-    doc.head.append(el("style","",GuideReportStyle));
     doc.body.append(build(view,full));
+    // A detached document still inherits this page's CSP. Insert only the pinned,
+    // build-time CSS after serialization. All user data remain escaped DOM text.
+    const html=doc.documentElement.outerHTML.replace("</head>",()=>"<style>"+GuideReportStyle+"</style></head>");
     download(full?"Veritas-private-report.html":"Veritas-report.html",
-      "<!doctype html>\n"+doc.documentElement.outerHTML+"\n","text/html");
+      "<!doctype html>\n"+html+"\n","text/html");
   }
   function print(view,full) {
     const sheet=tag(build(view,full),"guide-print");

@@ -1,6 +1,9 @@
 """Shared interface vocabulary and sources for the guided test."""
 from __future__ import annotations
 
+from base64 import b64encode
+from hashlib import sha256
+
 from veritas.data import parse_jsonl
 from veritas.protocol import read_file
 from veritas.world import LANGUAGES
@@ -36,6 +39,10 @@ def script(ui: dict) -> str:
     if any(set(words[code]) & set(ui[code]) for code in LANGUAGES):
         raise ValueError("guide labels shadow interface labels")
     style = read_file(HERE / "report.css").decode()
+    if "</style" in style.lower() or "\r" in style:
+        raise ValueError("unexpected report stylesheet")
+    fingerprint = b64encode(sha256(style.encode()).digest()).decode("ascii")
     return "\n".join(("const GuideWords=" + script_data(words) + ";",
                       "const GuideReportStyle=" + script_data(style) + ";",
+                      "const GuideReportHash=" + script_data(fingerprint) + ";",
                       *(read_file(HERE / name).decode() for name in SOURCES)))

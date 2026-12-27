@@ -60,6 +60,10 @@ def welcome(lang: str) -> bytes:
                 "Find the right value, spot conflicts and cite the exact supporting row. "
                 "Just use a browser. All data stay on your device.")
     tips = [
+        msg("V části Test AI zvol jednu nebo dvě AI. Pro každou otázku otevři nový chat a zkopíruj zpět "
+            "první odpověď. Výsledky si můžeš uložit jako HTML nebo PDF.",
+            "Choose Test AI to try one or two assistants. Use a fresh chat for each question and paste back "
+            "the first reply. Save the results as HTML or PDF."),
         msg("Zvol „Přehrát chybu AI“. U všech 48 otázek můžeš přepínat mezi uloženými odpověďmi. "
             "V otázce s01 porovnej řádek podle kódu s řádkem podle názvu.",
             "Choose “Replay the AI error” to explore first replies to all 48 questions. "

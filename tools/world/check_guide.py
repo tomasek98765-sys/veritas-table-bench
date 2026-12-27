@@ -34,6 +34,7 @@ def verify_report(browser, data, size, *, full, personal=False):
     """Check the downloaded document, independent of the exporting tab."""
     doc = data.decode()
     require("Content-Security-Policy" in doc and "default-src 'none'" in doc, "report CSP")
+    require("unsafe-inline" not in doc and "style-src 'sha256-" in doc, "unrestricted styles")
     require("<script" not in doc.lower() and "<img" not in doc.lower(), "active report content")
     if personal:
         require(UNUSED not in doc, "unexpected unselected data")
@@ -43,6 +44,7 @@ def verify_report(browser, data, size, *, full, personal=False):
         require(report.locator("article.gr-page .gr-item").count() == size, "question count")
         require(not report.locator("script,img,iframe,object,a,form,link").count(), "external content")
         require(bool(report.locator(".gr-item pre").count()) == full, "reply disclosure")
+        require(report.eval_on_selector(".gr-page", "el=>getComputedStyle(el).maxWidth") != "none", "report styles")
         layout(report, "report mobile")
         require(report.pdf(format="A4").startswith(b"%PDF-"), "printable report")
 

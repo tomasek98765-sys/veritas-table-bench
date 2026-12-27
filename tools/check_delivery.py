@@ -144,7 +144,8 @@ def check(folder):
         route.fulfill(status=200, content_type="text/html; charset=utf-8", body=files[url])
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"))
+        browser = pw.chromium.launch(headless=True, executable_path=shutil.which("google-chrome")
+                                     or shutil.which("chromium"), chromium_sandbox=True)
         try:
             for lang, start, locale in (("cs", "index.cs.html", "en-US"), ("en", "index.html", "cs-CZ")):
                 ctx = browser.new_context(offline=True, locale=locale, service_workers="block", accept_downloads=True)

@@ -2,6 +2,30 @@
 
 Ve Veritasu 1.4.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
+## Otestuj jednu nebo dvě AI
+
+1. Otevři **Veritas-Languages.html** a zvol **Test AI**. Vyber jednu nebo dvě AI. Začni volbou **3 otázky**. Dostaneš jeden přímý dotaz, jeden rozpor a jeden chybějící údaj. Volba **6 otázek** nabídne od každého typu dva příklady. **Celá tabulka** připraví tři otázky na každý řádek. U dvou řádků tedy rovnou šest. Před spuštěním vyber jazyk otázek.
+2. Zkontroluj náhled. Zadání obsahuje všechny vybrané řádky. Posílej jen údaje, které smíš svěřit dané službě. Pro každou otázku a každou AI otevři nový chat. Zachovej stejné nastavení. Při porovnání dostanou obě AI přesně stejné zadání.
+3. Vlož první odpověď beze změn. Ponech i vysvětlení navíc nebo chybný JSON. Pokud AI nic nevrátila, vyber důvod. Odpověď potvrď. **Uložit soukromý test** uloží potvrzené odpovědi do **Veritas-test.json**. Tento soubor chraň. Volba **Pokračovat v uloženém testu** ho ověří a naváže na poslední potvrzenou odpověď. Ukládání je ruční.
+4. U každé otázky uvidíš tabulku, očekávanou odpověď a původní znění odpovědí. Po dokončení testu jedné AI můžeš přidat druhou nebo načíst druhý hotový test se stejnými zadáními. Změna jazyka, pořadí, hodnoty nebo ID může spojení znemožnit. Krátký test ukáže jednotlivé chyby. K sestavení žebříčku nestačí.
+5. **Stáhnout přehled v HTML** uloží výsledky všech otázek i při zapnutém filtru. Ve výchozím nastavení vynechá tvoji tabulku, názvy modelů, texty otázek a odpovědi. Počty, jazyky, očekávané typy rozhodnutí a chyby u jednotlivých otázek zůstanou viditelné. Před sdílením je zkontroluj. Volba **Zahrnout soukromé údaje** přidá názvy, zdrojové řádky a úplné odpovědi. **Vytisknout nebo uložit jako PDF** využívá nabídku tisku podle možností prohlížeče. Pro další práci si ponech samostatný soubor testu JSON.
+
+Přes **Prohlédnout zaznamenané porovnání** otevřeš u každé ze 48 otázek Signal-48 dvě skutečné první odpovědi vedle sebe. Mezi dvěma původními dvojicemi můžeš přepínat. Názvy veřejných modelů zůstávají v těchto přehledech viditelné. S vlastními testy se tyto studie nemíchají.
+
+### Jak vybrat sloupce bez úprav původního souboru
+
+Zvol **Použít vlastní CSV** nebo **Vybrat sloupce** na kartě Tabulka. Podle názvů v záhlaví vyber ID, název, hodnotu a jednotku. Jednotku můžeš zadat také jako společnou pro všechny řádky. Soubor může mít 3 až 128 různě pojmenovaných sloupců a 2 až 40 datových řádků. Použij jeden řádek na záznam. Pokud je formát nejednoznačný, vyber čárku, středník nebo tabulátor. Podle potřeby zapni desetinnou čárku. V náhledu ověř zejména úvodní nuly v ID. Nevybrané sloupce se do zadání, uloženého testu ani přehledu nedostanou. Níže uvedená pravidla platí pro vybrané údaje. Limit 64 KiB platí pro celý vstup.
+
+### Automatická kontrola výsledků
+
+Ve složce jazykové sady použij nový cílový adresář. Za **Veritas-test.json** dosaď svůj dokončený test.
+
+~~~sh
+python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-invalid 0 --max-unsupported 0 --out ../checks
+~~~
+
+U dvou AI přidej `--max-regressions 0`, pokud nesmí druhá AI ztratit žádnou správně zodpovězenou otázku. Kontroluje se poslední sada, tedy B u dvojice a A u samostatného testu. Výchozí hranice jsou 100 % přesných odpovědí a žádná neplatná odpověď. Návratový kód 0 znamená úspěch, 1 nesplněnou hranici a 2 chybu vstupu nebo výstupu. Při 0 a 1 vzniknou v určené nové složce souhrny **gate.json** a **junit.xml**. Volba `--requests-sha256` s nezávisle ověřeným otiskem zkontroluje shodu zadání. Samotný otisk neprokazuje, kdo odpovědi vytvořil.
+
 ## Přehraj si skutečnou chybu v citaci
 
 Otevři **Veritas-Languages.html** a zvol **Přehrát chybu AI**. Obě měřidla ukazují 99,32 kPa. Otázka požaduje SVP-861 a vylučuje SVP-672. V české otázce (s09) citoval Qwen3-1.7B Q8_0 vyloučené měřidlo. SmolLM3-3B Q4_K_M neuvedl žádnou citaci. Přepni otázku na anglickou verzi (s10). Qwen3 odpověděl správně, SmolLM3 vrátil místo čísla null a kontrola formátu zabránila věcnému hodnocení. Volba **Celá tabulka** zobrazí všech deset řádků. Přes **Původní odpověď** uvidíš přesné znění výstupu.
@@ -61,7 +85,7 @@ Přeložené jsou nové cvičení, sestavení otázek z tabulky, instrukce, vyho
 
 ## Vlastní tabulka
 
-Použij UTF-8 a přesně čtyři sloupce v uvedeném pořadí. Každá položka je na jednom řádku.
+Při přímém načtení bez výběru sloupců použij UTF-8 a přesně čtyři sloupce v uvedeném pořadí. Každá položka je na jednom řádku.
 
 ~~~csv
 id,label,value,unit
