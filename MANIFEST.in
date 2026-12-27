@@ -32,6 +32,7 @@ recursive-include experiments/cells *.py *.md *.json *.jsonl *.zip *.csv CREDIT.
 recursive-include experiments/names *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/placement *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/constrained *.py *.md *.gbnf *.json *.jsonl
+recursive-include experiments/size_pair *.py *.md *.json *.jsonl
 include experiments/gguf/*.py experiments/gguf/*.md
 include experiments/gguf/planned/*.md experiments/gguf/planned/*.json
 recursive-include experiments/gguf/results *.json *.jsonl *.txt
