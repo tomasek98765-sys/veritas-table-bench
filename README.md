@@ -1,22 +1,46 @@
 # Veritas Table Bench
 
-**[Replay the AI error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en)** · **[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)**
+**[Try a conflict](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en)** · **[Vyzkoušet rozpor](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s01#cs)**
 
 | Download · Stažení | Open after extracting · Po rozbalení otevři |
 | --- | --- |
-| [Offline app · 14 languages · 106 kB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) | **Veritas-Languages.html** |
-| [Full collection · Celý balíček · 25.1 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) | **index.html** (EN) · **index.cs.html** (CS) |
+| [Offline app · 14 languages · 130 kB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) | **Veritas-Languages.html** |
+| [Full collection · Celý balíček · 25.3 MB](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) | **index.html** (EN) · **index.cs.html** (CS) |
 
-[Classic dashboard · EN/CS](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.html) · [Python 3.10+ wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS)
+[Classic dashboard · EN/CS](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.html) · [Python 3.10+ wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS)
 
 <details>
 <summary>Guides in 14 languages · Návody ve 14 jazycích</summary>
 
-[English](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/README.md) · [Čeština](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/README.cs.md) · [Deutsch](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/de.md) · [Español](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/es.md) · [Français](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/fr.md) · [Português](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/pt.md) · [Русский](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ru.md) · [简体中文](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/zh.md) · [日本語](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ja.md) · [हिन्दी](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/hi.md) · [বাংলা](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/bn.md) · [Bahasa Indonesia](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/id.md) · [العربية](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ar.md) · [اردو](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.2.0/docs/readme/ur.md)
+[English](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/README.md) · [Čeština](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/README.cs.md) · [Deutsch](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/de.md) · [Español](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/es.md) · [Français](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/fr.md) · [Português](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/pt.md) · [Русский](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/ru.md) · [简体中文](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/zh.md) · [日本語](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/ja.md) · [हिन्दी](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/hi.md) · [বাংলা](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/bn.md) · [Bahasa Indonesia](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/id.md) · [العربية](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/ar.md) · [اردو](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/readme/ur.md)
 
 </details>
 
 [Quick ZIP](Veritas-Languages.zip?raw=1) · [Full ZIP](Veritas.zip?raw=1) · [HTML](Veritas.html?raw=1) · [Checksums for these three copies](SHA256SUMS)
+
+## 1.3.0
+
+[14 languages](v1.3.0/Veritas-Languages-1.3.0.zip?raw=1) · [Full ZIP](v1.3.0/Veritas-1.3.0.zip?raw=1) · [HTML](v1.3.0/Veritas-1.3.0.html?raw=1) · [Python 3.10+ wheel](v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl?raw=1) · [SHA-256](v1.3.0/SHA256SUMS)
+
+The table lists **−11.32 cm** for **SVL-384**. The requested name ends in **B** and belongs to **SVL-166**. Qwen3-1.7B returned a number that matches the cited row and missed the conflict. [Change just the ID](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/replay-case.md) to compare a match, a conflict and a missing record.
+
+Explore **48 public questions and 192 first replies**. Select a table, wording and Czech or English question. Check the original response, copy the exact prompt or score your own reply locally. The interface and guides support 14 languages.
+
+The [new pair](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/matched/README.md) used the same JSON grammar and CPU runtime. Qwen2.5-0.5B Q8_0 passed **0/48** and Qwen2.5-1.5B Q8_0 passed **3/48**. These related questions reuse four fictional tables. Compare within each study. The [earlier records](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/constrained/README.md) remain unchanged. A separate [interrupted Qwen3 run](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/size_pair/README.md) has 93 saved replies and no score.
+
+Use one of the prepared downloads above. GitHub’s **Source code (zip)** contains the repository snapshot.
+
+[All first replies in the new study](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/matched/results/CASES.md) · [Verify the download](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/downloads.md)
+
+Řádek **SVL-384** skutečně uvádí **−11,32 cm**. Název v otázce ale končí písmenem **B** a patří k řádku **SVL-166**. Qwen3-1.7B opsal číslo z citovaného řádku a přehlédl rozpor. [Změň jen kód](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/replay-case.cs.md) a porovnej shodu, rozpor a chybějící záznam.
+
+Prozkoumej **48 veřejných otázek a 192 původních odpovědí**. Vyber tabulku, formulaci a českou nebo anglickou otázku. Můžeš si prohlédnout první odpověď, zkopírovat přesné zadání nebo ověřit vlastní odpověď přímo v prohlížeči. Ovládání i návody jsou ve 14 jazycích.
+
+V [novém měření](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/matched/README.cs.md) měly oba modely stejná pravidla pro JSON i stejné prostředí na CPU. Qwen2.5-0.5B Q8_0 uspěl v **0 ze 48** případů a Qwen2.5-1.5B Q8_0 v **3 ze 48**. Příbuzné otázky vycházejí ze čtyř smyšlených tabulek. Výsledky porovnávej v rámci jednotlivých studií. [Dřívější záznamy](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/constrained/README.cs.md) zůstávají beze změny. Zvlášť jsme uložili [93 odpovědí z přerušeného měření s Qwen3](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/size_pair/README.cs.md) bez skóre.
+
+Hotové balíčky stáhneš z tabulky nahoře. Pod **Source code (zip)** nabízí GitHub kopii zdrojového kódu.
+
+[Všechny první odpovědi v novém měření](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/experiments/matched/results/CASES.md) · [Ověření souborů](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.3.0/docs/downloads.md#jak-ověřit-stažený-soubor)
 
 ## 1.2.0
 
