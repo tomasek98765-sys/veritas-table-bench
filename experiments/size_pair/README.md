@@ -1,6 +1,14 @@
-# Two more Qwen3 configurations on Signal-48
+# Qwen3 on Signal-48 · Interrupted, excluded from scoring
 
 [Česky](README.cs.md) · [Plan](planned/PLAN.md) · [Settings](planned/plan.json) · [Assignment digests](planned/pins.json)
+
+## What happened on 27 December 2026
+
+The [plan and collector](https://github.com/tomasek98765-sys/veritas-table-bench/tree/dc6b9bad70d3b8a8e87939df425e32583ce890c8/experiments/size_pair) were public before collection. Qwen3-0.6B saved [48 first replies](interrupted/small.jsonl). Qwen3-4B saved [45](interrupted/large.jsonl). The cloud runtime stopped during the next request. Its reservation is present but no original response or definitive no-text outcome could be recovered. The final two requests were never issued.
+
+**No score or model comparison is reported for this pair.** Request 46 in shuffled order remains pending. It was never retried, marked as an incorrect answer or replaced with a guess. The [status and journal digests](interrupted/status.json) preserve the distinction between the 93 replies, one unresolved attempt and two unissued requests. The two JSONL files are extracts, not complete submissions. The unmodified operator records stay private.
+
+Use `python -BS -m experiments.size_pair.verify` to validate both prefixes, the order, request hashes and the unresolved marker. No model is loaded. A pending attempt with an unknown outcome [must remain unresolved](../../docs/python-reader.md#after-an-interruption). The original protocol follows for reproducibility.
 
 ## Question fixed before collection
 

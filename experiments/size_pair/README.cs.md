@@ -1,6 +1,14 @@
-# Dvě další varianty Qwen3 na otázkách Signal-48
+# Qwen3 na otázkách Signal-48 · Přerušené měření bez skóre
 
 [English](README.md) · [Plán](planned/PLAN.md) · [Nastavení](planned/plan.json) · [Kontrolní součty](planned/pins.json)
+
+## Co se stalo 27. prosince 2026
+
+[Plán a program pro sběr odpovědí](https://github.com/tomasek98765-sys/veritas-table-bench/tree/dc6b9bad70d3b8a8e87939df425e32583ce890c8/experiments/size_pair) jsme zveřejnili před spuštěním modelů. U Qwen3-0.6B se uložilo [48 prvních odpovědí](interrupted/small.jsonl) a u Qwen3-4B [45](interrupted/large.jsonl). Při dalším pokusu přestalo běžet cloudové prostředí. Zůstal záznam o zahájení, ale původní odpověď ani jednoznačné potvrzení výsledku bez textu se nepodařilo získat. Poslední dvě zadání model nedostal.
+
+**Tuto dvojici nehodnotíme ani nesrovnáváme.** Pokus číslo 46 v promíchaném pořadí zůstává nevyřešený. Neopakovali jsme ho, nepočítali jako chybu a odpověď jsme nedoplňovali. [Přehled a kontrolní součty](interrupted/status.json) odlišují 93 uložených odpovědí, jeden nevyřešený pokus a dvě nezadané otázky. Soubory JSONL jsou výpisy z měření. Úplná pracovní historie zůstává soukromá.
+
+Příkaz `python -BS -m experiments.size_pair.verify` zkontroluje oba záznamy, pořadí, shodu zadání i nevyřešený pokus bez načítání modelů. [Postup po přerušení](../../docs/python-reader.cs.md) vyžaduje zachovat neznámý výsledek. Následuje původní plán měření.
 
 ## Otázka před měřením
 
