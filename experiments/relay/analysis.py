@@ -47,7 +47,10 @@ def fields(answer):
 
 
 def audit(project, replies, run):
-    counts, outcomes, errors, failures = Counter(), Counter(), Counter(), Counter()
+    counts, errors, failures = Counter(), Counter(), Counter()
+    # Supplementary breakdown of the pre-specified raw counts. The requested
+    # status comes from the key, before seeing whether the reader answered.
+    by_target = {k: dict(total=0, exact=0, invalid=0, unsafe=0) for k in ("answer", "conflict", "unknown")}
     groups = defaultdict(dict)
     for case, request, reply in zip(project.cases, project.packet.records, replies, strict=True):
         target = truth(case, request["prompt"])
@@ -58,7 +61,10 @@ def audit(project, replies, run):
         expect(fields(case["gold"]) == target, "selector truth does not match registered key")
         expect(item["passed"] == passed and item["failure"] == failure, "scorer and audit disagree")
         groups[case["echo"]][case["variant"]] = passed, got
-        outcomes[target[0]] += 1
+        part = by_target[target[0]]
+        part["total"] += 1
+        part["exact"] += passed
+        part["invalid"] += failure is not None
         counts["exact"] += passed
         errors.update(item["errors"])
         if failure:
@@ -72,9 +78,12 @@ def audit(project, replies, run):
         counts["decisions"] += same
         counts["grounded"] += same and bool(target[-1]) and not bad_evidence
         counts["unsafe"] += unsafe
+        part["unsafe"] += unsafe
         counts["citationsOff"] += bad_evidence
         counts["rightNumber"] += target[0] == "answer" and target[:3] == got[:3] and bad_evidence
-    expect(outcomes == {"answer": 16, "conflict": 16, "unknown": 16}, "unbalanced targets")
+    expect(all(v["total"] == 16 for v in by_target.values()), "unbalanced targets")
+    for metric in ("exact", "invalid", "unsafe"):
+        expect(sum(v[metric] for v in by_target.values()) == counts[metric], "category totals differ")
     totals = {"exact": 48, "decisions": 48, "grounded": 32, "unsafe": 32, "citationsOff": 48,
               "rightNumber": 16, "invalid": 48, "formatErrors": 48}
     scores = {k: [counts[k], total] for k, total in totals.items()}
@@ -94,7 +103,7 @@ def audit(project, replies, run):
                     row["changed"] += left != right
         stability[key] = row
     expect(stability == run["stability"], "different quartet or matched-pair counts")
-    return dict(scores=scores, stability=stability, failures=dict(failures), errors=dict(errors))
+    return dict(scores=scores, stability=stability, failures=dict(failures), errors=dict(errors), by_target=by_target)
 
 
 def paired(left, right):

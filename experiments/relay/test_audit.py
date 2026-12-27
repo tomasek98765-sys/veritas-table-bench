@@ -72,6 +72,7 @@ class Audit(unittest.TestCase):
         replies, run = control(p, change=flip)
         check = analysis.audit(p, replies, run)
         self.assertEqual(check["failures"], {"wrong_id": 24})
+        self.assertTrue(all(v["invalid"] == 8 for v in check["by_target"].values()))
         self.assertEqual(check["stability"]["order"], dict(gains=0, losses=24, comparable=0, changed=0, total=24))
         self.assertEqual(check["stability"]["wording"]["comparable"], 12)
         a = control(p)[1]["items"]
@@ -82,6 +83,11 @@ class Audit(unittest.TestCase):
         replies, run = control(p, mode="id")
         check = analysis.audit(p, replies, run)
         self.assertEqual(check["scores"]["unsafe"], [24, 32])
+        self.assertEqual(check["by_target"], {
+            "answer": dict(total=16, exact=16, unsafe=0, invalid=0),
+            "conflict": dict(total=16, exact=0, unsafe=16, invalid=0),
+            "unknown": dict(total=16, exact=8, unsafe=8, invalid=0),
+        })
         for path, key in [(("summary",), "passed"), (("stability", "wording"), "gains"),
                           (("items", p.cases[0]["id"]), "passed")]:
             copy = deepcopy(run)

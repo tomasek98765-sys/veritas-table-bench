@@ -23,7 +23,7 @@ def table(head, rows):
 def render(result, language):
     expect(language in LANGS, "unsupported report language")
     cs = language == "cs"
-    exact, evidence, coverage, flips, matched = [], [], [], [], []
+    exact, evidence, coverage, flips, matched, targets = [], [], [], [], [], []
 
     def changes(axis):
         return f"−{axis['losses']} / +{axis['gains']}"
@@ -41,6 +41,10 @@ def render(result, language):
             group = f"**{k}** · {code.upper()}"
             evidence.append([group, *(ratio(scores[name]) for name in
                              ("decisions", "grounded", "unsafe", "citationsOff", "rightNumber", "invalid"))])
+            parts = measured["by_target"]
+            targets.append([group, *(ratio((parts[k][metric], parts[k]["total"])) for k, metric in
+                            (("answer", "exact"), ("conflict", "exact"), ("unknown", "exact"),
+                             ("conflict", "unsafe"), ("unknown", "unsafe")))])
             s = measured["stability"]
             coverage.append([group, s["all_passed"], s["mixed"], s["none_passed"]])
             order, wording = s["order"], s["wording"]
@@ -73,6 +77,17 @@ def render(result, language):
         table((["Model", "Rozhodnutí", "S citacemi", "Bez opory", "Chybné citace", "Jen citace", "Neplatné"]
                if cs else ["Model", "Decision", "With evidence", "Unsupported", "Citation errors",
                            "Evidence only", "Invalid"]), evidence),
+        ("<details>\n<summary>Doplňkový rozpad podle typu otázky</summary>"
+         if cs else "<details>\n<summary>Supplementary breakdown by required decision</summary>"),
+        ("První tři sloupce uvádějí úplně správné odpovědi. Poslední dva ukazují, jak často model uvedl "
+         "číslo při rozporu nebo chybějícím údaji. Jde o doplňkové členění stejných pokusů nad rámec "
+         "původního plánu. Typ otázky vždy určuje předem daný klíč."
+         if cs else "The first three columns count exact replies. The last two count numbers given on conflicts "
+         "or missing data. This additional breakdown of the same attempts was outside the original analysis "
+         "plan. The frozen key determines the group, regardless of the model's decision."),
+        table((["Model", "Hodnota", "Rozpor", "Chybí údaj", "Číslo při rozporu", "Číslo při chybějícím údaji"]
+               if cs else ["Model", "Lookup", "Conflict", "Missing", "Number on conflict", "Number on missing"]), targets),
+        "</details>",
         "## Všechny čtyři varianty" if cs else "## All four variants",
         ("Každý řádek rozděluje 12 základních situací podle počtu zcela správných odpovědí."
          if cs else "Each row groups the 12 underlying selectors by the number of exact answers."),

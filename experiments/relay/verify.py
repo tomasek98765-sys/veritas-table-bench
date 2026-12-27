@@ -6,6 +6,7 @@ from pathlib import Path
 
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
+from veritas.world import guided
 from .analysis import replay
 from .receipts import HOME, LANGS, LETTERS, archive, expect, frozen
 from .register import lines
@@ -31,17 +32,33 @@ def checked():
     return result
 
 
+def export(result, destination):
+    """Keep inputs, captures and inspectable tests in separate locations in a fresh directory."""
+    docs = documents(result)
+    files = {name: docs[name] for name in ("results.json", "verdicts.jsonl")}
+    for code in LANGS:
+        raw = result["sessions"][code]
+        project, mode, runs = guided.restore(raw)
+        expect(mode == "stress-all" and list(project.codes) == [code], "unexpected session")
+        files[f"Relay-48-{code}.json"] = raw
+        files[f"{code}/reader/requests.jsonl"] = project.requests()
+        for letter, run in zip(LETTERS, runs, strict=True):
+            files[f"{code}/captures/{letter}.jsonl"] = lines(run["replies"])
+    files["SHA256SUMS"] = "".join(f"{digest(blob)}  {path}\n" for path, blob in sorted(files.items())).encode()
+    with _new_output(destination) as folder:
+        for name, blob in files.items():
+            path = folder / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(blob)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--out", type=Path, help="new directory for two read-only copies of the original tests")
+    parser.add_argument("--out", type=Path, help="new directory for reader prompts, first replies, results and two browser tests")
     args = parser.parse_args()
     result = checked()
     if args.out:
-        with _new_output(args.out) as folder:
-            for code in LANGS:
-                (folder / f"Relay-48-{code}.json").write_bytes(result["sessions"][code])
-            for name in ("results.json", "verdicts.jsonl"):
-                (folder / name).write_bytes(documents(result)[name])
+        export(result, args.out)
     report = result["summary"]
     print(f"Verified 96 prompts, 480 first replies. Results SHA-256 {digest(documents(result)['results.json'])}")
     for letter in LETTERS:
