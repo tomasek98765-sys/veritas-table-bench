@@ -7,18 +7,22 @@ const GuideUI=(()=>{
   const direct=["1","matched","constrained"].includes(preset)&&!SignalReplay.active()&&
     initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
   let archive=direct&&preset!=="1"?preset:"";
-  if (archive) GuideReview.reset("s09");
+  const official=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(RecordingData.cases,id);
+  const target=initialParams.get("case");
+  if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",names:["",""]});
   let setup=blank(), drafts=[];
   const words=()=>RecordingData.labels[S.ui];
 
-  function navigate(tab) {
+  function navigate(tab,caseId="") {
     if (tab!=="guide") archive="";
     try {
       const url=new URL(location.href);
       url.searchParams.delete("guide");
+      url.searchParams.delete("case");
       if (tab==="guide") url.searchParams.set("guide",archive||"1");
+      if (archive&&official(caseId)) url.searchParams.set("case",caseId);
       if (url.href!==location.href) history.replaceState(null,"",url);
     } catch { /* Local previews can still switch screens. */ }
   }
@@ -26,7 +30,7 @@ const GuideUI=(()=>{
     const target=archive&&key?GuideReview.selected():"";
     archive=key;
     GuideReview.reset(key?target||"s09":"");
-    navigate("guide");
+    navigate("guide",target);
     paint("heading");
   }
   function newTest() {

@@ -63,7 +63,10 @@ const GuideReview=(()=>{
       visibleId="";
       counter.replaceChildren(stat(shown.length,cases.length));
       area.replaceChildren();
-      if (!shown.length) { area.append(el("p","",t.noItems));return; }
+      if (!shown.length) {
+        if (view.study) GuideUI.navigate("guide");
+        area.append(el("p","",t.noItems));return;
+      }
       if (focusCase) {
         const pos=shown.findIndex(c=>c.source===focusCase);
         cursor=Math.max(pos,0);focusCase="";
@@ -71,6 +74,7 @@ const GuideReview=(()=>{
       if (cursor>=shown.length) cursor=0;
       const row=shown[cursor], item=row.entry, rows=row.rows||view.state.project.settings.rows;
       visibleId=view.study?row.source:"";
+      if (view.study) GuideUI.navigate("guide",visibleId);
       const name=view.study?row.source:count(row.index+1);
       const h=tag(el("h3","",t.question," ",bdi(name)," · ",mark(bdi(catalog[item.lang].name),item.lang)),
         "guide-detail-question");
@@ -85,7 +89,26 @@ const GuideReview=(()=>{
       const tableBox=details("guide-evidence",t.evidence,table(rows,item.gold.citations));
       const prompt=mark(textArea("guide-detail-prompt",view.state.project.requests[row.index].prompt,t.preview,()=>{},8),item.lang);
       prompt.readOnly=true;
-      area.append(el("div","guide-line",h,nav),question,source,sides,tableBox,
+      area.append(el("div","guide-line",h,nav));
+      if (view.study) {
+        const input=RecordingData.cases[row.source];
+        const related=cases.filter(x=>{
+          const other=RecordingData.cases[x.source];
+          return input.topic===other.topic&&item.lang===x.entry.lang&&
+            item.gold.status===x.entry.gold.status&&input.style!==other.style;
+        });
+        if (related.length!==1) throw new WorldCore.Problem("generic");
+        const other=related[0];
+        const text=RecordingData.labels[S.ui];
+        const toggle=check("guide-exclusion",text.withSkip,input.style==="excluded",()=>{
+          // Reveal the counterpart even if it is outside the current result filter.
+          if (!matches(other,filter)) { filter="allResults";picker.value=filter; }
+          focusCase=other.source;
+          draw();get("guide-exclusion").focus();
+        });
+        area.append(toggle);
+      }
+      area.append(question,source,sides,tableBox,
         details("guide-ask",t.preview,prompt));
     }
     draw();

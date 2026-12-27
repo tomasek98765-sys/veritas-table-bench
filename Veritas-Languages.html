@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-m9mC9W9sITX/dtk+BrS1Jrz9ZZnyJP30G9xHSp2fqqU='; style-src 'sha256-rwpJJvqRwRcKRt4EvzrxaUiGhforrHCbnBoeuxs0DvI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-iOTGOvWxhDjYy/ORo1E3Mqh0epcoWcHSe3eVFbUj7H8='; style-src 'sha256-rwpJJvqRwRcKRt4EvzrxaUiGhforrHCbnBoeuxs0DvI='">
 <title>Veritas Table Bench · 14</title>
 <style>:root {
   color-scheme:light;
@@ -2878,7 +2878,7 @@ const SignalReplay=(()=>{
     lastWrite=performance.now();
     try {
       const url=new URL(location.href);
-      for (const name of ["replay","model","try","models","study","guide"]) url.searchParams.delete(name);
+      for (const name of ["replay","model","try","models","study","guide","case"]) url.searchParams.delete(name);
       if (selected) {
         url.searchParams.set("replay",selected);
         if (key!=="qwen") url.searchParams.set("model",key);
@@ -3593,7 +3593,10 @@ const GuideReview=(()=>{
       visibleId="";
       counter.replaceChildren(stat(shown.length,cases.length));
       area.replaceChildren();
-      if (!shown.length) { area.append(el("p","",t.noItems));return; }
+      if (!shown.length) {
+        if (view.study) GuideUI.navigate("guide");
+        area.append(el("p","",t.noItems));return;
+      }
       if (focusCase) {
         const pos=shown.findIndex(c=>c.source===focusCase);
         cursor=Math.max(pos,0);focusCase="";
@@ -3601,6 +3604,7 @@ const GuideReview=(()=>{
       if (cursor>=shown.length) cursor=0;
       const row=shown[cursor], item=row.entry, rows=row.rows||view.state.project.settings.rows;
       visibleId=view.study?row.source:"";
+      if (view.study) GuideUI.navigate("guide",visibleId);
       const name=view.study?row.source:count(row.index+1);
       const h=tag(el("h3","",t.question," ",bdi(name)," · ",mark(bdi(catalog[item.lang].name),item.lang)),
         "guide-detail-question");
@@ -3615,7 +3619,26 @@ const GuideReview=(()=>{
       const tableBox=details("guide-evidence",t.evidence,table(rows,item.gold.citations));
       const prompt=mark(textArea("guide-detail-prompt",view.state.project.requests[row.index].prompt,t.preview,()=>{},8),item.lang);
       prompt.readOnly=true;
-      area.append(el("div","guide-line",h,nav),question,source,sides,tableBox,
+      area.append(el("div","guide-line",h,nav));
+      if (view.study) {
+        const input=RecordingData.cases[row.source];
+        const related=cases.filter(x=>{
+          const other=RecordingData.cases[x.source];
+          return input.topic===other.topic&&item.lang===x.entry.lang&&
+            item.gold.status===x.entry.gold.status&&input.style!==other.style;
+        });
+        if (related.length!==1) throw new WorldCore.Problem("generic");
+        const other=related[0];
+        const text=RecordingData.labels[S.ui];
+        const toggle=check("guide-exclusion",text.withSkip,input.style==="excluded",()=>{
+          // Reveal the counterpart even if it is outside the current result filter.
+          if (!matches(other,filter)) { filter="allResults";picker.value=filter; }
+          focusCase=other.source;
+          draw();get("guide-exclusion").focus();
+        });
+        area.append(toggle);
+      }
+      area.append(question,source,sides,tableBox,
         details("guide-ask",t.preview,prompt));
     }
     draw();
@@ -3646,18 +3669,22 @@ const GuideUI=(()=>{
   const direct=["1","matched","constrained"].includes(preset)&&!SignalReplay.active()&&
     initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
   let archive=direct&&preset!=="1"?preset:"";
-  if (archive) GuideReview.reset("s09");
+  const official=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(RecordingData.cases,id);
+  const target=initialParams.get("case");
+  if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",names:["",""]});
   let setup=blank(), drafts=[];
   const words=()=>RecordingData.labels[S.ui];
 
-  function navigate(tab) {
+  function navigate(tab,caseId="") {
     if (tab!=="guide") archive="";
     try {
       const url=new URL(location.href);
       url.searchParams.delete("guide");
+      url.searchParams.delete("case");
       if (tab==="guide") url.searchParams.set("guide",archive||"1");
+      if (archive&&official(caseId)) url.searchParams.set("case",caseId);
       if (url.href!==location.href) history.replaceState(null,"",url);
     } catch { /* Local previews can still switch screens. */ }
   }
@@ -3665,7 +3692,7 @@ const GuideUI=(()=>{
     const target=archive&&key?GuideReview.selected():"";
     archive=key;
     GuideReview.reset(key?target||"s09":"");
-    navigate("guide");
+    navigate("guide",target);
     paint("heading");
   }
   function newTest() {

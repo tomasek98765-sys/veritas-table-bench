@@ -4,6 +4,7 @@
 
 - [Test one or two assistants](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) using the sample or your own CSV. Copy one prompt at a time, keep each first reply and resume from a private file. The 3- and 6-question options balance lookups, conflicts and missing information. Use the full table for wider coverage.
 - [Inspect an original pair](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#en) on all 48 Signal-48 prompts. Filter paired results and check exact rows, expected answers and raw replies side by side. The 192 recordings come from the same two earlier studies.
+- Toggle an exclusion in the recorded comparison. [Check all 24 matched wording pairs](docs/wording-pairs.md), including two Czech questions where four correct numbers produced only two exact citations. This analysis reuses verified first replies.
 - Match column names in the CSV preview, choose a fixed unit and preserve ID strings such as 071. Only the four selected fields reach prompts and exports. The strict four-column import still works.
 - Export a script-free HTML report or open the print dialog for PDF. The default omits private inputs and includes per-question outcomes. An explicit option adds source rows, names and replies.
 - Recheck complete tests and workspaces with the [local CI command](tools/world/README.md#a-local-pass-or-fail-check). Emit aggregate JSON and JUnit results. Test coverage includes both engines, the checked-in and hosted builds, and all 14 interfaces.

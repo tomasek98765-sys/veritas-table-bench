@@ -72,7 +72,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 > V [české otázce s09](experiments/constrained/README.cs.md) oba modely správně uvedly **99,32 kPa**. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) místo požadovaného SVP-861 citoval výslovně vyloučený řádek SVP-672. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) neuvedl žádnou citaci.
 
-**[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)** · [Když název odporuje kódu](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s01#cs) · [Ověřit bez internetu](docs/replay-case.cs.md)
+**[Přehrát chybu AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#cs)** · [Když název odporuje kódu](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s01#cs) · [Ověřit bez internetu](docs/replay-case.cs.md) · [Čtyři správná čísla, dvě správné citace](docs/wording-pairs.cs.md)
 
 ## Jak otestovat vlastní AI
 

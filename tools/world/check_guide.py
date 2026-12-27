@@ -182,6 +182,11 @@ def recorded(tab, browser):
             layout(tab, name + " " + code)
         if name == "constrained":
             require("s09" in tab.inner_text("#guide-detail-question"), "citation example")
+            tab.uncheck("#guide-exclusion")
+            require("s14" in tab.inner_text("#guide-detail-question") and "case=s14" in tab.url,
+                    "same target without the exclusion")
+            tab.check("#guide-exclusion")
+            require("s09" in tab.inner_text("#guide-detail-question"), "return to the citation example")
             tab.check("#guide-full")
             verify_report(browser, download(tab, "guide-report"), 48, full=True)
             click(tab, "guide-pagerNext")
@@ -215,6 +220,19 @@ def main():
                             mapped_session(tab, browser)
                 with isolated(browser, data, mobile=True, shortcut="?guide=constrained#cs") as tab:
                     recorded(tab, browser)
+                with isolated(browser, data, shortcut="?guide=constrained&case=s40#cs") as tab:
+                    view(tab, "guide-exclusion")
+                    for case, winner in (("s40", 1), ("s28", 0)):
+                        require(case in tab.inner_text("#guide-detail-question"), "paired wording anchor")
+                        require(tab.locator(".guide-side").nth(winner).evaluate(
+                            "node=>node.classList.contains('positive')"), "wording verdict")
+                        require(tab.locator(".guide-side.positive").count() == 1, "one exact citation")
+                        if case == "s40":
+                            tab.select_option("#guide-filter", "rightOnly")
+                            tab.check("#guide-exclusion")
+                            require(tab.input_value("#guide-filter") == "allResults", "show counterpart")
+                    click(tab, "guide-return")
+                    require("case=" not in tab.url, "clear public ID before starting a private test")
                 print(json.dumps(dict(hosted=hosted, html_sha256=digest(data), browser=browser.version,
                                       languages=list(LANGUAGES), external_requests=0)), flush=True)
         finally:

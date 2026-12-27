@@ -72,7 +72,7 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 > In [Czech question s09](experiments/constrained/README.md) both models got **99.32 kPa** right. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) cited the explicitly excluded SVP-672 instead of the requested SVP-861. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) cited no row.
 
-**[Replay the AI error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en)** · [When ID and label disagree](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en) · [Verify offline](docs/replay-case.md)
+**[Replay the AI error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en)** · [When ID and label disagree](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en) · [Verify offline](docs/replay-case.md) · [Four correct numbers, two correct citations](docs/wording-pairs.md)
 
 ## Test your own AI
 
