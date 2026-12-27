@@ -29,7 +29,7 @@ recursive-include experiments/omission *.py *.md *.json *.jsonl *.zip CREDIT.txt
 recursive-include experiments/filters *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/order *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/cells *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
-recursive-include experiments/names *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
+recursive-include experiments/names *.js *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/placement *.js *.cjs *.css *.html *.py *.md *.json *.jsonl *.zip *.csv CREDIT.txt
 recursive-include experiments/constrained *.py *.md *.gbnf *.json *.jsonl
 recursive-include experiments/size_pair *.py *.md *.json *.jsonl
@@ -41,3 +41,4 @@ include experiments/districts/*.css experiments/districts/*.html experiments/dis
 recursive-include experiments/districts/frozen *.json *.jsonl *.md *.csv *.zip CREDIT.txt
 recursive-include experiments/districts/original *.json *.jsonl
 recursive-include experiments/districts/results *.json *.jsonl *.md
+recursive-include experiments/matched *.py *.md *.json *.jsonl
