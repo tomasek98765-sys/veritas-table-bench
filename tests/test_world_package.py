@@ -14,10 +14,10 @@ from tools.collection_verify import audit
 from tools.world.portable import ROOT
 from veritas import __version__
 from veritas.world.catalog import CATALOG
-from veritas.world import LANGUAGES
+from veritas.world import LANGUAGES, guided, indicators, results
 from tools.world.package import KIT, PAGE, PROGRAM, write
 from veritas.world.results import restore
-from veritas.protocol import digest
+from veritas.protocol import digest, encoded
 
 
 class LanguagePackage(unittest.TestCase):
@@ -102,6 +102,50 @@ class LanguagePackage(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         rows = [line.split("\t")[:2] for line in result.stdout.decode("utf-8").splitlines()]
         self.assertEqual(rows, [[code, CATALOG[code]["name"]] for code in LANGUAGES])
+
+    def test_standalone_five_reader_stress_and_gate(self):
+        """Use only the portable program in a directory with no checkout or site packages."""
+        def run(*cmd):
+            completed = subprocess.run([sys.executable, "-IBS", "-X", "utf8", self.folder / PROGRAM, *cmd],
+                                       cwd=work, capture_output=True, timeout=60)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "source.csv").write_bytes(
+                'id,label,value,unit\r\n01,"Žďár, dům",4.50,kW\r\n1,Žďár,4.50,kW\r\n3,Čáslav,-2.5,kW\r\n'.encode())
+            base = ["guide", "--table", "source.csv", "--language", "cs", "--mode", "stress"]
+            run(*base, "--out", "issued")
+            project, mode, _ = guided.restore((work / "issued/test.json").read_bytes())
+            self.assertEqual(mode, "stress")
+            self.assertEqual(project.requests(), (work / "issued/reader/requests.jsonl").read_bytes())
+            packet = project.packet.sha256
+            paths = []
+            for n, strategy in enumerate(("id", "both", "id", "id", "both")):
+                rows = []
+                for case, request, pred in zip(project.cases, project.packet.records,
+                                                results.rules(project, strategy), strict=True):
+                    output = encoded(dict(pred, id=case["echo"])).decode()
+                    rows.append(encoded(dict(id=request["id"], prompt_sha256=request["prompt_sha256"],
+                                             outcome="response", output=output)))
+                path = work / f"{n}.jsonl"
+                path.write_bytes(b"\r\n".join(rows) + b"\r\n")
+                paths.append(path)
+            run(*base, "--answers", *paths, "--requests-sha256", packet, "--out", "scored")
+            session = work / "scored/test.json"
+            _, report = guided.evaluate(session.read_bytes())
+            metrics = json.loads((work / "scored/metrics.json").read_bytes())
+            self.assertEqual(metrics, indicators.aggregate(report))
+            self.assertEqual([r["reader"] for r in metrics["runs"]], list("ABCDE"))
+            self.assertEqual(metrics["runs"][-1]["scores"]["exact"], [12, 12])
+            self.assertNotIn("Žďár", json.dumps(metrics, ensure_ascii=False))
+            run("gate", session, "--requests-sha256", packet, "--max-regressions", "0",
+                "--max-citation-errors", "0", "--max-wrong-evidence", "0",
+                "--max-order-flips", "0", "--max-wording-flips", "0", "--out", "checked")
+            outcome = json.loads((work / "checked/gate.json").read_bytes())
+            self.assertTrue(outcome["passed"])
+            self.assertEqual(outcome["candidate"], "E")
+            self.assertGreater(outcome["changes"]["improvements"], 0)
 
     def test_extracted_cli_walkthrough(self):
         def run(*cmd):

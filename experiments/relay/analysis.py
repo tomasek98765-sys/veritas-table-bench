@@ -115,6 +115,16 @@ def add(a, b):
     return {k: add(a.get(k, 0), b.get(k, 0)) for k in sorted(a.keys() | b.keys())}
 
 
+def case_links(project):
+    """Match the demo across languages without changing any registered request ID or order."""
+    selectors = sorted({c["selector"] for c in project.cases})
+    links = {c["id"]: f'r{1 + 4 * selectors.index(c["selector"]) + c["variant"]:02d}'
+             for c in project.cases}
+    expect(len(links) == 48 and set(links.values()) == {f"r{i:02d}" for i in range(1, 49)},
+           "duplicate or missing case link")
+    return links
+
+
 def replay(plan, projects, outputs, checksums):
     expect(sorted(outputs) == list(LETTERS) and all(len(v) == 96 for v in outputs.values()), "incomplete readers")
     summary = dict(schema="relay-48-results-v1", registration=REGISTRATION, plan_sha256=PLAN,
@@ -135,10 +145,11 @@ def replay(plan, projects, outputs, checksums):
         measured = {k: audit(p, reader["replies"], runs[k]) for k, reader in zip(LETTERS, readers, strict=True)}
         matched = {pair: paired(runs[pair[0]]["items"], runs[pair[1]]["items"]) for pair in PAIRS}
         summary[code] = dict(models=measured, pairs=matched)
+        links = case_links(p)
         for n, c in enumerate(p.cases):
             key = c["id"]
             items = {k: runs[k]["items"][key] for k in LETTERS}
-            verdicts.append(dict(language=code, number=n + 1, id=key, echo=c["echo"],
+            verdicts.append(dict(language=code, number=n + 1, case=links[key], id=key, echo=c["echo"],
                                  variant=c["variant"], target=c["gold"]["status"],
                                  readers={k: dict(passed=r["passed"], errors=r["errors"]) for k, r in items.items()}))
     summary["combined"] = add(summary["cs"], summary["en"])

@@ -29,6 +29,22 @@ class Audit(unittest.TestCase):
     def setUpClass(cls):
         cls.plan, cls.projects, cls.requests = receipts.frozen()
 
+    def test_case_shortcuts_follow_selectors_not_packet_positions(self):
+        def projection(p):
+            links = analysis.case_links(p)
+            return {links[c["id"]]: (c["selector"], c["variant"], c["gold"]["status"]) for c in p.cases}
+
+        en = projection(self.projects["en"])
+        self.assertEqual(en, projection(self.projects["cs"]))
+        for i in range(1, 49, 4):
+            group = [en[f"r{n:02d}"] for n in range(i, i + 4)]
+            self.assertEqual(len({selector for selector, _, _ in group}), 1)
+            self.assertEqual([variant for _, variant, _ in group], [0, 1, 2, 3])
+        damaged = deepcopy(self.projects["en"])
+        damaged.cases[0].update(damaged.cases[1])
+        with self.assertRaises(ValueError):
+            analysis.case_links(damaged)
+
     def test_complete_rule_and_decimal_equivalence(self):
         def comma(case, pred):
             if case["variant"] & 2:
