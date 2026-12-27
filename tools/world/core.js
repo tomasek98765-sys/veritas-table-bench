@@ -186,17 +186,18 @@ const WorldCore = (() => {
     const failures=new Map();
     if (object(first)&&own(first,"prompt_sha256")) {
       const expected=new Map(p.requests.map(r=>[r.id,r.prompt_sha256])), predictions=new Map();
+      const echoes=new Map(p.cases.filter(c=>c.echo).map(c=>[c.id,c.echo]));
       lines.forEach((line,i)=>{
         const r=strictEnvelope(line,i+1);
         if (!expected.has(r.id)||expected.get(r.id)!==r.prompt_sha256||predictions.has(r.id))
           throw new Problem("identity",i+1);
-        const [pred,failure]=parseReply(r);
-        predictions.set(r.id,pred);
+        const [pred,failure]=parseReply(echoes.has(r.id)?{...r,id:echoes.get(r.id)}:r);
+        predictions.set(r.id,pred&&echoes.has(r.id)?{...pred,id:r.id}:pred);
         if (failure) failures.set(r.id,failure);
       });
       return {kind:"raw",predictions,failures};
     }
-    if (content.startsWith("\ufeff")) throw new Problem("reply",1);
+    if (p.cases[0].echo||content.startsWith("\ufeff")) throw new Problem("reply",1);
     try { return {kind:"predictions",predictions:VeritasScore.responses(p.cases,content),failures}; }
     catch (e) { throw new Problem(["extra","duplicate"].includes(e.code)?"identity":"reply",e.line); }
   }

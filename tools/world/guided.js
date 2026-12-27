@@ -2,12 +2,14 @@
 // The Python peer in veritas.world.guided rebuilds and checks exactly these bytes.
 const WorldGuided=(()=>{
   const C=WorldCore;
-  const schema="veritas-guided-test-v1";
+  const v1="veritas-guided-test-v1",v2="veritas-guided-test-v2",maxReaders=5;
   const bad=()=>{throw new C.Problem("testDamaged");};
-  const modes=["quick","six","all"];
+  const modes=["quick","six","all",...WorldRobust.modes];
 
   async function select(rows,language,mode) {
     if (!modes.includes(mode)||!WorldData.codes.includes(language)) bad();
+    if(WorldRobust.modes.includes(mode))
+      return WorldRobust.expand(await select(rows,language,mode==="stress"?"quick":"all"));
     const p=await C.build(rows,[language]);
     if (mode==="all") return p;
     const n=mode==="quick"?1:2;
@@ -46,7 +48,8 @@ const WorldGuided=(()=>{
 
   function validate(state,complete=false) {
     const {project,mode,runs}=state;
-    if (!modes.includes(mode)||!Array.isArray(runs)||runs.length<1||runs.length>2) bad();
+    if (!modes.includes(mode)||!Array.isArray(runs)||runs.length<1||runs.length>maxReaders) bad();
+    if(WorldRobust.modes.includes(mode)!==(project.cases[0].variant!==undefined)) bad();
     return runs.map((r,i)=>{
       try { return source(project,r,complete); }
       catch(e) { e.part=i+1; throw e; }
@@ -72,6 +75,7 @@ const WorldGuided=(()=>{
 
   async function save(state) {
     validate(state);
+    const schema=WorldRobust.modes.includes(state.mode)||state.runs.length>2?v2:v1;
     const payload={schema,mode:state.mode,project:state.project.settings,runs:state.runs};
     const data=C.canonical({...payload,sha256:await C.sha(C.canonical(payload))})+"\n";
     if (C.bytes(data)>WorldData.limits.save) throw C.Problem.size(WorldData.limits.save);
@@ -82,7 +86,7 @@ const WorldGuided=(()=>{
     if (typeof data!=="string"||C.bytes(data)>WorldData.limits.save) throw C.Problem.size(WorldData.limits.save);
     try {
       const w=JSON.parse(data);
-      if (w.schema!==schema||!Array.isArray(w.project.languages)||w.project.languages.length!==1) bad();
+      if (![v1,v2].includes(w.schema)||!Array.isArray(w.project.languages)||w.project.languages.length!==1) bad();
       const project=await select(w.project.rows,w.project.languages[0],w.mode);
       const state={project,mode:w.mode,runs:w.runs};
       if (await save(state)!==data) bad();
@@ -95,31 +99,42 @@ const WorldGuided=(()=>{
 
   function combine(first,second) {
     const n=first.project.cases.length;
-    if ([first,second].some(v=>v.runs.length!==1||v.runs[0].replies.length!==n)||
+    if (first.runs.length+second.runs.length>maxReaders||
+        [first,second].some(v=>v.runs.some(run=>run.replies.length!==n))||
         C.canonical(first.project.settings)!==C.canonical(second.project.settings)||
         C.jsonl(first.project.requests)!==C.jsonl(second.project.requests)) throw new C.Problem("testMismatch");
-    const joined={...first,runs:[first.runs[0],second.runs[0]]};
+    const joined={...first,runs:[...first.runs,...second.runs]};
     validate(joined,true);
     return joined;
   }
 
   function evaluate(state) {
     const sources=validate(state,true);
-    const scored=C.report(state.project,sources);
+    const scored={runs:sources.map(source=>C.score(state.project,source))};
+    if(WorldRobust.modes.includes(state.mode)) for(const run of scored.runs)
+      run.stability=WorldRobust.summarize(state.project.cases,run.items);
     const changes={bothPass:0,leftOnly:0,rightOnly:0,bothFail:0,different:0};
     const cases=state.project.cases.map((c,index)=>{
       const items=scored.runs.map(r=>r.items[c.id]);
       const [a,b]=items;
       let group="",different=false;
-      if (b) {
+      if (items.length>2) {
+        const n=items.filter(i=>i.passed).length;
+        group=n===items.length?"allPass":n===0?"allFail":"mixedPass";
+        different=items.slice(1).some(x=>a.failure||x.failure?a.failure!==x.failure:C.compare(a.prediction,x.prediction).length);
+        changes[group]=(changes[group]||0)+1;
+        if(different) changes.different++;
+      } else if (b) {
         group=a.passed?(b.passed?"bothPass":"leftOnly"):(b.passed?"rightOnly":"bothFail");
         changes[group]++;
         different=!!(a.failure||b.failure?a.failure!==b.failure:C.compare(a.prediction,b.prediction).length);
         if (different) changes.different++;
       }
-      return {entry:c,index,items,group,different};
+      const row={entry:c,index,items,group,different};
+      if(c.variant!==undefined) row.rows=c.variant&1?[...state.project.settings.rows].reverse():state.project.settings.rows;
+      return row;
     });
     return {runs:scored.runs,cases,changes};
   }
-  return Object.freeze({select,validate,record,save,restore,combine,evaluate});
+  return Object.freeze({select,validate,record,save,restore,combine,evaluate,maxReaders});
 })();

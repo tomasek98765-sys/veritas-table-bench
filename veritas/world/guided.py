@@ -6,16 +6,22 @@ from dataclasses import replace
 from veritas.protocol import Requests, digest, encoded, object_from
 from veritas.submission import validate_responses
 from .engine import MAX_OUTPUT, MAX_SAVE, Project, build
-from .results import report
+from . import robust
+from .results import report, score
 
 SCHEMA = "veritas-guided-test-v1"
+V2 = "veritas-guided-test-v2"
 MODES = ("quick", "six", "all")
+ALL_MODES = MODES + robust.MODES
+MAX_READERS = 5
 
 
 def select(rows: list[dict], language: str, mode: str) -> Project:
     """Select whole answer/conflict pairs and missing selectors identically across languages."""
-    if mode not in MODES or type(language) is not str:
+    if mode not in ALL_MODES or type(language) is not str:
         raise ValueError("invalid test selection")
+    if mode in robust.MODES:
+        return robust.expand(select(rows, language, "quick" if mode == "stress" else "all"))
     project = build(rows, [language])
     if mode == "all":
         return project
@@ -55,11 +61,14 @@ def _source(project: Project, run: dict, *, complete: bool) -> dict:
 
 def save(project: Project, mode: str, runs: list[dict]) -> bytes:
     """Store only inputs. The checksum detects accidental edits, not a resubmitted forgery."""
-    if mode not in MODES or type(runs) is not list or not 1 <= len(runs) <= 2:
-        raise ValueError("expected one or two readers")
+    if mode not in ALL_MODES or type(runs) is not list or not 1 <= len(runs) <= MAX_READERS:
+        raise ValueError("expected one to five readers")
+    if (mode in robust.MODES) != ("variant" in project.cases[0]):
+        raise ValueError("test design does not match the project")
     for run in runs:
         _source(project, run, complete=False)
-    state = dict(schema=SCHEMA, mode=mode, project=project.settings(), runs=runs)
+    schema = V2 if mode in robust.MODES or len(runs) > 2 else SCHEMA
+    state = dict(schema=schema, mode=mode, project=project.settings(), runs=runs)
     data = encoded(dict(state, sha256=digest(encoded(state)))) + b"\n"
     if len(data) > MAX_SAVE:
         raise ValueError("test exceeds 12 MiB")
@@ -71,7 +80,7 @@ def restore(data: bytes) -> tuple[Project, str, list[dict]]:
         raise ValueError("expected a private test under 12 MiB")
     obj = object_from(data.decode("utf-8"), "test")
     settings = obj.get("project")
-    if (obj.get("schema") != SCHEMA or type(settings) is not dict or "mode" not in obj
+    if (obj.get("schema") not in (SCHEMA, V2) or type(settings) is not dict or "mode" not in obj
             or "runs" not in obj or "rows" not in settings or type(settings.get("languages")) is not list
             or len(settings["languages"]) != 1):
         raise ValueError("expected a Veritas guided test")
@@ -84,4 +93,21 @@ def restore(data: bytes) -> tuple[Project, str, list[dict]]:
 def evaluate(data: bytes) -> tuple[Project, dict]:
     project, _, runs = restore(data)
     sources = [_source(project, run, complete=True) for run in runs]
-    return project, report(project, sources)
+    if len(runs) <= 2 and "variant" not in project.cases[0]:
+        return project, report(project, sources)
+    assessed = [score(project, source) for source in sources]
+    if "variant" in project.cases[0]:
+        for run in assessed:
+            run["stability"] = robust.summarize(project.cases, run["items"])
+    return project, dict(schema="veritas-guided-report-v2", project=project.settings(),
+                         cases=project.cases, runs=assessed)
+
+
+def combine(first: bytes, second: bytes) -> bytes:
+    """Append completed tests in order. Never align different prompts by question count."""
+    p, mode, a = restore(first)
+    other, _, b = restore(second)
+    if (p.settings() != other.settings() or p.requests() != other.requests()
+            or any(len(r["replies"]) != len(p.cases) for r in a + b)):
+        raise ValueError("expected completed tests on identical requests")
+    return save(p, mode, a + b)

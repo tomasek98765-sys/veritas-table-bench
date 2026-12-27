@@ -8,6 +8,7 @@ from veritas import __version__
 from veritas.protocol import encoded, read_file
 from veritas.world import LANGUAGES, PROTOCOL, REPORT, SCHEMA
 from veritas.world.catalog import CATALOG
+from veritas.world.robust import ALTERNATE
 from veritas.world.engine import (CONVERT, MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_ROWS, MAX_SAVE, MAX_TABLE,
                      SAMPLE)
 
@@ -18,7 +19,7 @@ PAGE = "Veritas-Languages.html"
 MODULES = ("__init__", "data", "scoring", "batches", "ingest", "datasets", "baselines",
            "prompts", "packets", "protocol", "study_files", "submission", "report", "cli",
            "territories", "languages")
-WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "gate", "cli")
+WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "gate", "cli")
 
 
 def program() -> bytes:
@@ -32,7 +33,8 @@ def program() -> bytes:
 
 
 def data() -> dict:
-    return dict(version=__version__, codes=LANGUAGES, catalog=CATALOG, protocol=PROTOCOL, schema=SCHEMA,
+    return dict(version=__version__, codes=LANGUAGES, catalog=CATALOG, alternate=ALTERNATE,
+                protocol=PROTOCOL, schema=SCHEMA,
                 reportSchema=REPORT, digits={chr(k): chr(v) for k, v in CONVERT.items()}, sample=SAMPLE,
                 limits=dict(csv=MAX_CSV, rows=MAX_ROWS, table=MAX_TABLE, output=MAX_OUTPUT,
                             save=MAX_SAVE, packet=MAX_PACKET))
@@ -92,5 +94,5 @@ def core() -> str:
     sources.append("const WorldBuild=((crypto)=>{\n" + read_file(assets / "build.js").decode()
                    + "\nreturn VeritasBuild;\n})(WorldIntegrity);")
     sources.append("const WorldData=" + script_data(data()) + ";\n")
-    sources.extend(read_file(HERE / name).decode() for name in ("core.js", "columns.js", "guided.js"))
+    sources.extend(read_file(HERE / name).decode() for name in ("core.js", "columns.js", "robust.js", "guided.js"))
     return "\n".join(sources)

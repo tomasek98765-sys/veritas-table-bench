@@ -37,6 +37,16 @@ def rules(project: Project, mode: str) -> list[dict]:
     return outputs
 
 
+def _parse_case(case: dict, response: dict) -> tuple[dict | None, str | None]:
+    if "echo" not in case:
+        return parse_reply(response)
+    # First validate the ID the model actually saw. Never accept a routing ID as the echo.
+    value, failure = parse_reply(dict(response, id=case["echo"]))
+    if value is not None:
+        value = dict(value, id=case["id"])
+    return value, failure
+
+
 def _read(project: Project, raw: str) -> tuple[str, list[dict | None], list[str | None]]:
     if type(raw) is not str or len(raw.encode()) > MAX_OUTPUT:
         raise ValueError("expected at most 2 MiB of UTF-8 JSONL")
@@ -48,8 +58,10 @@ def _read(project: Project, raw: str) -> tuple[str, list[dict | None], list[str 
     data = parse_jsonl(lines, "answers")
     if all(r.keys() == _ENVELOPE for r in data):
         checked = validate_responses(project.packet, data)
-        values, failures = zip(*(parse_reply(checked[c["id"]]) for c in project.cases))
+        values, failures = zip(*(_parse_case(c, checked[c["id"]]) for c in project.cases))
         return "raw", list(values), list(failures)
+    if "echo" in project.cases[0]:
+        raise ValueError("stability tests require complete captured responses")
     if not all(r.keys() == _FIELDS for r in data):
         raise ValueError("use one complete file of predictions or captured responses")
     by_id = {}

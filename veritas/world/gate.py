@@ -36,7 +36,9 @@ def options(sub) -> None:
                       help="minimum exact percentage for the last reader, without rounding (default 100)")
     gate.add_argument("--max-invalid", type=_count, default=0, help="maximum invalid replies (default 0)")
     gate.add_argument("--max-unsupported", type=_count, help="maximum numeric answers on conflict or unknown")
-    gate.add_argument("--max-regressions", type=_count, help="maximum passes lost from A to B (two readers only)")
+    gate.add_argument("--max-regressions", type=_count, help="maximum passes lost from the first to the last reader")
+    gate.add_argument("--max-order-flips", type=_count, help="maximum pass changes on row reversal")
+    gate.add_argument("--max-wording-flips", type=_count, help="maximum pass changes after rewording")
     gate.add_argument("--out", type=Path, help="new directory for aggregate gate.json and junit.xml")
 
 
@@ -44,7 +46,7 @@ def recheck(data: bytes, external: list[str] | None = None) -> tuple[str, dict]:
     """Accept only original inputs. Do not mix a completed submission with new files."""
     if len(data) > MAX_SAVE:
         raise ValueError("session too large")
-    if object_from(data.decode(), "session").get("schema") == guided.SCHEMA:
+    if object_from(data.decode(), "session").get("schema") in (guided.SCHEMA, guided.V2):
         if external is not None:
             raise ValueError("guided test already contains the replies")
         return "guided", guided.evaluate(data)[1]
@@ -61,16 +63,17 @@ def recheck(data: bytes, external: list[str] | None = None) -> tuple[str, dict]:
 
 def assess(data: bytes, *, external: list[str] | None = None, expected: str | None = None,
            min_exact: int = 100, max_invalid: int = 0, max_unsupported: int | None = None,
-           max_regressions: int | None = None) -> dict:
+           max_regressions: int | None = None, max_order_flips: int | None = None,
+           max_wording_flips: int | None = None) -> dict:
     kind, report = recheck(data, external)
     packet = report["project"]["requests_sha256"]
     if expected is not None and (kind == "practice" or packet != expected):
         raise ValueError("expected recorded answers for the pinned requests")
     runs = report["runs"]
-    if ((len(runs) != 2 and max_regressions is not None)
+    if ((len(runs) < 2 and max_regressions is not None)
             or type(min_exact) is not int or not 0 <= min_exact <= 100
             or type(max_invalid) is not int or max_invalid < 0
-            or any(v is not None and (type(v) is not int or v < 0) for v in (max_unsupported, max_regressions))):
+            or any(v is not None and (type(v) is not int or v < 0) for v in (max_unsupported, max_regressions, max_order_flips, max_wording_flips))):
         raise ValueError("invalid limits or missing baseline")
     # Keep the actual counts in all outputs. A rounded 66.7% must not pass a 67% floor.
     candidate = runs[-1]["summary"]
@@ -84,9 +87,17 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
     if max_unsupported is not None:
         n = candidate["unsafe_answers"]
         checks.append(dict(metric="unsupported", count=n, maximum=max_unsupported, ok=n <= max_unsupported))
+    stability = runs[-1].get("stability")
+    for axis, limit in (("order", max_order_flips), ("wording", max_wording_flips)):
+        if limit is None:
+            continue
+        if not stability:
+            raise ValueError("expected a stability test")
+        n = stability[axis]["gains"] + stability[axis]["losses"]
+        checks.append(dict(metric=axis + "_flips", count=n, maximum=limit, ok=n <= limit))
     changes = None
-    if len(runs) == 2:
-        a, b = [run["items"] for run in runs]
+    if len(runs) >= 2:
+        a, b = runs[0]["items"], runs[-1]["items"]
         if a.keys() != b.keys():
             raise ValueError("mismatched requests")
         lost = sum(a[k]["passed"] and not b[k]["passed"] for k in a)
@@ -95,7 +106,7 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
         if max_regressions is not None:
             checks.append(dict(metric="regressions", count=lost, maximum=max_regressions, ok=lost <= max_regressions))
     return dict(schema="veritas-gate-v1", source=kind, requests_sha256=packet,
-                candidate="AB"[len(runs) - 1], runs=[dict(kind=r["kind"], counts=r["summary"]) for r in runs],
+                candidate="ABCDE"[len(runs) - 1], runs=[dict(kind=r["kind"], counts=r["summary"]) for r in runs],
                 changes=changes, checks=checks, passed=all(c["ok"] for c in checks))
 
 
@@ -121,7 +132,8 @@ def main(args) -> int:
             extra = [read_file(p, MAX_OUTPUT).decode() for p in args.answers]
         result = assess(read_file(args.session, MAX_SAVE), external=extra, expected=args.requests_sha256,
                         min_exact=args.min_exact, max_invalid=args.max_invalid,
-                        max_unsupported=args.max_unsupported, max_regressions=args.max_regressions)
+                        max_unsupported=args.max_unsupported, max_regressions=args.max_regressions,
+                        max_order_flips=args.max_order_flips, max_wording_flips=args.max_wording_flips)
         if args.out:
             with _new_output(args.out) as folder:
                 (folder / "gate.json").write_bytes(encoded(result) + b"\n")

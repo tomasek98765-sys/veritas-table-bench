@@ -8,7 +8,7 @@ import sys
 
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
-from . import LANGUAGES, columns, gate
+from . import LANGUAGES, columns, gate, guided
 from .catalog import CATALOG, question
 from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
 from .results import practice, report, restore, rules, save
@@ -20,9 +20,10 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("languages", help="list available question and prompt languages")
     gate.options(sub)
     for action, help_text in (("build", "create key-free requests and a separate private workspace"),
-                              ("practice", "compare deterministic rules on the sample or your own CSV")):
+                              ("practice", "compare deterministic rules on the sample or your own CSV"),
+                              ("guide", "create browser tests or replay one to five raw captures")):
         cmd = sub.add_parser(action, help=help_text, allow_abbrev=False)
-        inputs = cmd.add_mutually_exclusive_group(required=action == "build")
+        inputs = cmd.add_mutually_exclusive_group(required=action != "practice")
         inputs.add_argument("--table", type=Path, help="UTF-8 CSV with id,label,value,unit")
         inputs.add_argument("--demo", action="store_true", help="use the sample exercise table")
         cmd.add_argument("--decimal-comma", action="store_true", help="fractions use a comma")
@@ -30,10 +31,16 @@ def parser() -> argparse.ArgumentParser:
                          help="select ID, label, value, unit headers in order, or three with --fixed-unit")
         cmd.add_argument("--fixed-unit", help="shared unit for a three-column mapping")
         cmd.add_argument("--separator", choices=("auto", *columns.SEPARATORS), default="auto")
-        cmd.add_argument("--languages", default="all", help="comma-separated codes or all")
-        cmd.add_argument("--prompts", choices=("match", *LANGUAGES), default="match",
-                         help="match question language, or fix the instruction language")
-        cmd.add_argument("--track", choices=("text", "structured"), default="text")
+        if action == "guide":
+            cmd.add_argument("--language", choices=LANGUAGES, required=True)
+            cmd.add_argument("--mode", choices=guided.ALL_MODES, default="quick")
+            cmd.add_argument("--answers", type=Path, nargs="+", help="ordered, complete raw JSONL per reader")
+            cmd.add_argument("--requests-sha256", help="check the expected prompt digest before import")
+        else:
+            cmd.add_argument("--languages", default="all", help="comma-separated codes or all")
+            cmd.add_argument("--prompts", choices=("match", *LANGUAGES), default="match",
+                             help="match question language, or fix the instruction language")
+            cmd.add_argument("--track", choices=("text", "structured"), default="text")
         cmd.add_argument("--out", type=Path, required=True, help="new directory")
     score = sub.add_parser("score", help="evaluate one or two new answer files", allow_abbrev=False)
     score.add_argument("workspace", type=Path)
@@ -53,12 +60,40 @@ def _write(path: Path, project, sources) -> None:
     if sources == practice():
         for name in ("id", "both"):
             data[f"practice-{name}.jsonl"] = b"".join(encoded(row) + b"\n" for row in rules(project, name))
+    _deliver(path, data)
+
+
+def _deliver(path: Path, data: dict[str, bytes]):
     with _new_output(path) as out:
         (out / "reader").mkdir()
         for name, body in data.items():
             (out / name).write_bytes(body)
         (out / "SHA256SUMS").write_bytes("".join(
             digest(data[name]) + "  " + name + "\n" for name in sorted(data)).encode())
+
+
+def _guide(args, rows):
+    from veritas.data import parse_jsonl
+
+    project = guided.select(rows, args.language, args.mode)
+    pin = project.packet.sha256
+    if args.requests_sha256 is not None and args.requests_sha256 != pin:
+        raise ValueError("the requests do not match the supplied digest")
+    if len(args.answers or []) > guided.MAX_READERS:
+        raise ValueError("use at most five complete captures")
+    runs = []
+    for path in args.answers or []:
+        text = read_file(path, MAX_OUTPUT).decode("utf-8-sig")
+        lines = text.replace("\r\n", "\n").replace("\r", "\n").removesuffix("\n").split("\n")
+        runs.append(dict(name="", replies=parse_jsonl(lines, "capture")))
+    private = guided.save(project, args.mode, runs or [dict(name="", replies=[])])
+    data = {"test.json": private, "reader/requests.jsonl": project.requests()}
+    if runs:
+        _, result = guided.evaluate(private)
+        data["report.json"] = encoded(result) + b"\n"
+    _deliver(args.out, data)
+    print(f"{len(project.cases)} requests | {len(runs)} complete captures | {pin}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
                 sample = question(code, dict(id="K-22", label="Bříza"))
                 print(f"{code}\t{lang['name']}\t{lang['dir']}\t{sample}")
             return 0
-        if args.action in ("build", "practice"):
+        if args.action in ("build", "practice", "guide"):
             if not args.table and args.decimal_comma:
                 raise ValueError("use --decimal-comma with your own CSV only")
             text = read_file(args.table, MAX_CSV).decode() if args.table else SAMPLE
@@ -87,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
                 if args.fixed_unit is not None or args.separator != "auto":
                     raise ValueError("choose --columns to use a fixed unit or separator")
                 rows = parse_csv(text, comma=args.decimal_comma)
+            if args.action == "guide":
+                return _guide(args, rows)
             codes = LANGUAGES if args.languages == "all" else args.languages.split(",")
             project = build(rows, codes, prompts=args.prompts, track=args.track)
             sources = practice() if args.action == "practice" else []
@@ -111,6 +148,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{i}. {run['kind']} | {s['passed']}/{s['total']} exact | {s['invalid']} invalid")
         return 0
     except (ValueError, OSError, RecursionError) as exc:
+        if args.action == "guide":
+            print("Veritas | Check the selected columns, request digest, complete ordered captures"
+                  " and unused output path.", file=sys.stderr)
+            return 2
         # ASCII escaping keeps data-file control characters out of terminals.
         print("Veritas | " + ascii(str(exc))[:500], file=sys.stderr)
         return 2
