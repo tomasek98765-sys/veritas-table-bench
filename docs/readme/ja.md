@@ -78,7 +78,7 @@ Veritas は 2 問目の両方の回答を誤りと判定しました。数値は
 
 **[お使いの AI をテストする](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ja)** · まずは 1 つか 2 つの AI に 3 問を出します。毎回新しいチャットを開き、最初の回答をそのまま貼り付けてください。結果は HTML または PDF で保存できます。
 
-[記録済みの比較を見る](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ja) · [AI の回答を 1 件チェックする](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ja)
+[記録済みの比較を見る](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ja) · [AI の回答を 1 件チェックする](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ja) · [同じ質問で4モデルを比較 · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [オフライン版でのチャット手順（英語）](../../docs/walkthrough.md#test-through-chat) · [CSV でテスト（英語）](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [デモのソースコード](../../Veritas-Languages.html)
 

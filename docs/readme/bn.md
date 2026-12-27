@@ -78,7 +78,7 @@ Veritas দ্বিতীয় প্রশ্নের দুটি উত্
 
 **[নিজের AI পরীক্ষা করুন](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#bn)** · একটি বা দুটি AI-কে তিনটি প্রশ্ন দিয়ে শুরু করুন। প্রতিটি প্রশ্নের জন্য নতুন চ্যাট খুলুন এবং প্রথম উত্তরটি হুবহু এখানে পেস্ট করুন। প্রতিবেদনটি HTML বা PDF হিসেবে সংরক্ষণ করুন।
 
-[সংরক্ষিত তুলনা দেখুন](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#bn) · [এআইয়ের একটি উত্তর যাচাই করুন](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#bn)
+[সংরক্ষিত তুলনা দেখুন](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#bn) · [এআইয়ের একটি উত্তর যাচাই করুন](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#bn) · [একই প্রশ্নে চারটি মডেল · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 
 [অফলাইন সংস্করণে চ্যাট (ইংরেজি)](../../docs/walkthrough.md#test-through-chat) · [CSV দিয়ে পরীক্ষা (ইংরেজি)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [ডেমোর সোর্স কোড](../../Veritas-Languages.html)
 

@@ -64,6 +64,7 @@ class Readmes(unittest.TestCase):
                     allowed = {f"{DEMO}{part}#{code}" for part in
                                ("", "?try=1", "?models=1", "?models=1&study=matched", "?guide=1",
                                 "?guide=constrained", "?replay=s09", "?replay=" + conflict)}
+                    allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
@@ -150,6 +151,12 @@ class Readmes(unittest.TestCase):
                 self.assertEqual([name for name, url in links if url == direct], [copy[key]], code)
                 self.assertLess(visible.index(direct), visible.index("?try=1#"), code)
             self.assertIn("PDF", visible, code)
+            example = DEMO + ("meters/cs.html" if code == "cs" else "meters/")
+            examples = [label for label, href in links if href == example]
+            self.assertEqual(len(examples), 1, code)
+            self.assertIn("Meter-24", examples[0], code)
+            if code not in ("en", "cs"):
+                self.assertIn("EN/CS", examples[0], code)
 
     def test_quick_test_and_model_table_are_visible_with_matching_language(self):
         copy = labels()

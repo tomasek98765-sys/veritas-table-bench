@@ -22,6 +22,16 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 
 Očekávej kód **1**, dvanáct ztracených správných odpovědí a dvanáct nepodložených čísel. Obě chyby nastaly na stejných dvanácti otázkách. V **runs/rejected/junit.xml** selžou tři ze čtyř kontrol. Chybný formát sledujeme samostatně a body za něj nedáváme.
 
+## Meter-24
+
+[Otevři čtyři zaznamenané testy](https://tomasek98765-sys.github.io/veritas-table-bench/meters/cs.html) · [Záznamy SmolLM2](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/RESULTS.md#česky) · [Navazující test Qwen3](https://github.com/tomasek98765-sys/veritas-table-bench/blob/studies/guided-meters-qwen-1.4.0/experiments/meters/RESULTS.md#česky)
+
+Veřejná ukázka vznikla v průvodci verze 1.4.0. Dva smyšlené elektroměry ukazují 8,25 kWh. Podle samotného čísla a jednotky nepoznáš, jestli model našel VX-14, VX-41, nebo přehlédl rozpor mezi nimi.
+
+Stáhni si **anglický** test SmolLM2 jako **Meter-24-smol-en.json**. Spusť `python -BS -m veritas.world gate Meter-24-smol-en.json --max-unsupported 0 --max-regressions 0`. Příkaz má skončit kódem **1**. Model B nezískal ani jeden bod a ve 12 otázkách uvedl osm nepodložených čísel. Obě varianty měly nula bodů, takže samotná kontrola zhoršení by problém nezachytila.
+
+Otisk anglických zadání je `0d817212e92a8a814d4f5b9996cd65f2b69d3ae37c4590ba95b0cd5e3802da38`. [Soubor zadání](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/requests.jsonl) obsahuje nejdřív 12 českých otázek a potom stejných 12 v angličtině. K přepočtu nepotřebuješ model.
+
 ## Použij vlastní údaje
 
 Ulož si tento příklad v UTF-8 jako **readings.csv**. První sloupec obsahuje dva různé kódy. Rozhoduje úvodní nula.
