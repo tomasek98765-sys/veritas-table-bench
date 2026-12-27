@@ -1,0 +1,31 @@
+{
+  "name": "Meter-24",
+  "source": "f16383d0dbdcc9247819792fb5164dfac9689fbf",
+  "csv": "3c7699e637020c80371d822b159a095d5dd4787f2723f2788e752fe27c776e76",
+  "packet": {
+    "cs": "60de0124d8f1a09b998189f82687536faff2ef4c651d79b5e2cf005d1fcfd392",
+    "en": "0d817212e92a8a814d4f5b9996cd65f2b69d3ae37c4590ba95b0cd5e3802da38"
+  },
+  "keys": {
+    "cs": "302dcd735d9e549ee3ea0c621259021dfd51105100649ff9a152507b0dee51d1",
+    "en": "1198cda1b5d46f899bb0422dc3e004a099dbc0b91b941653635dc7e4083e9d72"
+  },
+  "flat": "e359b19cf968f692d8eb2a1220a6a75edae11656ec6f85139ac171e94ffaf6bf",
+  "adapter": {
+    "experiments/gguf/local_reader.py": "4ce6d69b9f2e2ffcf20bf200b999f184832914432f10516e799030b34af3a784",
+    "experiments/constrained/constrained.py": "22eed01eaee419e11d84afc5f11a731f1feb3b0d8a30d66fd5a3d59aae8cc896",
+    "experiments/constrained/reply.gbnf": "86b1311e2ef53ec1005a05e5dbd22fe7c8d9198f45be0e2db5df0f8e0f93fea1"
+  },
+  "models": {
+    "A": {
+      "name": "SmolLM2-135M-Instruct Q8_0",
+      "url": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q8_0.gguf",
+      "digest": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83"
+    },
+    "B": {
+      "name": "SmolLM2-360M-Instruct Q8_0",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f/smollm2-360m-instruct-q8_0.gguf",
+      "digest": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+name: Reproduce a guided comparison with two local readers
+
+"on":
+  push:
+    branches: [studies/guided-meters-1.4.0]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    if: github.repository == 'tomasek98765-sys/veritas-table-bench' && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      CMAKE_ARGS: '-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_CUDA=OFF -DLLAMA_CURL=OFF'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check the published source and two identical reader packets
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 'f16383d0dbdcc9247819792fb5164dfac9689fbf'
+          git diff --exit-code HEAD^ HEAD -- veritas tools experiments/constrained experiments/gguf Veritas-Languages.html
+          python -BS -m experiments.meters.check issue "$RUNNER_TEMP/test"
+          cmp "$RUNNER_TEMP/test/A/requests.jsonl" "$RUNNER_TEMP/test/B/requests.jsonl"
+          python -BS -m unittest -v experiments.meters.test_check
+      - name: Verify the two pinned public model files before either reader starts
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -eu
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 --max-time 180 --max-filesize 490000000 -o A.gguf 'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q8_0.gguf'
+          echo '5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83  A.gguf' | sha256sum -c -
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 --max-time 180 --max-filesize 490000000 -o B.gguf 'https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f/smollm2-360m-instruct-q8_0.gguf'
+          echo '48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201  B.gguf' | sha256sum -c -
+      - name: Build the pinned CPU adapter and test tools without caching weights
+        run: |
+          python -m pip install --no-cache-dir 'playwright==1.56.0' 'https://files.pythonhosted.org/packages/6c/50/e3eba8a25c3927659da15d80bdc3f5ce8692f4f7cda16eeabde5185e1164/llama_cpp_python-0.3.38.tar.gz#sha256=0570c9736b5e2a239b651da18687238eeba7fc2369dcdfd8cbb009dc1321e23f'
+          python -m pip list --format=json > "$RUNNER_TEMP/test/packages.json"
+      - name: Inspect both readers then capture one untouched reply per prompt
+        working-directory: ${{ runner.temp }}/test
+        run: |
+          set -eu
+          for phase in inspect record; do
+            for key in A B; do
+              (cd "$key" && python -IB collect.py "$key" "$phase" "$RUNNER_TEMP/$key.gguf")
+            done
+          done
+      - name: Recompute both sessions and verify the exit code and JUnit results
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/test"
+          python -BS -m experiments.meters.check score "$dir"
+          python -BS -m experiments.meters.check replay "$dir"
+          for code in cs en; do
+            pin=$(python -BS -c 'import json,sys; print(json.load(open("experiments/meters/plan.json"))["packet"][sys.argv[1]])' "$code")
+            rc=0
+            python -BS -m veritas.world gate "$dir/results/$code.json" --requests-sha256 "$pin" --max-regressions 0 --max-unsupported 0 --out "$RUNNER_TEMP/$code" || rc=$?
+            test "$rc" = "$(python -BS -c 'import json,sys;print(int(not json.load(open(sys.argv[1]))["passed"]))' "$dir/results/$code-gate.json")"
+            cmp "$dir/results/$code-gate.json" "$RUNNER_TEMP/$code/gate.json"
+            cmp "$dir/results/$code-junit.xml" "$RUNNER_TEMP/$code/junit.xml"
+          done
+      - name: Reopen the sessions in the offline and hosted apps with the network disabled
+        run: python -B -m experiments.meters.browser "$RUNNER_TEMP/test"
+      - name: Preserve receipts even for an interrupted collection
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: meter-test-receipts
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/test/packages.json
+            ${{ runner.temp }}/test/[AB]/inspection.json
+            ${{ runner.temp }}/test/[AB]/journal.jsonl
+            ${{ runner.temp }}/test/results/*
+            ${{ runner.temp }}/test/reports/*.html
+      - name: Match the published Pages file to the tested hosted build
+        run: |
+          curl --proto '=https' --fail --show-error --silent --retry 2 -o "$RUNNER_TEMP/live.html" https://tomasek98765-sys.github.io/veritas-table-bench/
+          echo 'b505ee51303d68892fa44d1b55fa9b2149730c23415f39e399bde367b8f05526  '"$RUNNER_TEMP/live.html" | sha256sum -c -
