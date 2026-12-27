@@ -39,7 +39,7 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 Veritas **1.5.0** · Extract the ZIP and open the file shown below.
 
 - [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [All 12 question sets (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [All 12 question sets (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 

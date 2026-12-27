@@ -39,7 +39,7 @@ Veritas টেবিলের সঙ্গে এআইয়ের উত্ত
 Veritas **1.5.0** · ZIP ফাইলটি আনজিপ করে নিচে দেওয়া ফাইলটি খুলুন।
 
 - [অফলাইন অ্যাপ (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [প্রশ্নের ১২টি সেট (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন। [অন্যান্য ফাইল ও চেকসাম (ইংরেজি)](../../docs/downloads.md)
 

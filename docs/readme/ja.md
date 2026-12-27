@@ -39,7 +39,7 @@ Veritas は AI の回答を表と照らし合わせ、数値、単位、根拠�
 Veritas **1.5.0** · ZIP を展開し、下記のファイルを開いてください。
 
 - [オフライン版 (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [全 12 問題セット (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [全 12 問題セット (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub の **Source code (zip)** にはソースコードが入っています。 [その他のファイルとチェックサム（英語）](../../docs/downloads.md)
 

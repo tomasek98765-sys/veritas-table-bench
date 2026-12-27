@@ -39,7 +39,7 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 Veritas **1.5.0** · Распакуйте ZIP-архив и откройте указанный файл.
 
 - [Приложение для работы офлайн (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Все 12 наборов вопросов (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 Архив **Source code (zip)** на GitHub содержит исходный код. [Другие файлы и контрольные суммы (EN)](../../docs/downloads.md)
 

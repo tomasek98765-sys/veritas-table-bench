@@ -39,7 +39,7 @@ Veritas एआई के जवाब का मिलान तालिका 
 Veritas **1.5.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
 
 - [ऑफ़लाइन ऐप (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [सवालों के सभी 12 सेट (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [सवालों के सभी 12 सेट (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub पर **Source code (zip)** में सोर्स कोड मिलता है। [अन्य फ़ाइलें और चेकसम (अंग्रेज़ी)](../../docs/downloads.md)
 

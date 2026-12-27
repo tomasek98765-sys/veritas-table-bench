@@ -39,7 +39,7 @@ Lors d’un [test par lots dont les réponses ont été conservées](../../docs/
 Veritas **1.5.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
 
 - [Application hors ligne (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Les 12 séries de questions (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md)
 
