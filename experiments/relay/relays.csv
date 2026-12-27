@@ -1,0 +1,5 @@
+id,label,value,unit
+R-17,Orin Vale,4.60,kW
+R-71,Orin Hill,4.60,kW
+K-28,Elan East,0,kW
+K-82,Elan West,-1.25,kW
