@@ -202,10 +202,13 @@ def recorded(tab, browser):
 
 
 def main():
+    from experiments.relay.verify import checked
     from .check_analysis import verify as verify_analysis
+    from .check_relay import reference, verify as verify_relay
     from playwright.sync_api import sync_playwright
 
     words = labels()
+    registered = reference(checked())
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=shutil.which("google-chrome")
                                      or shutil.which("chromium"), chromium_sandbox=True)
@@ -235,6 +238,7 @@ def main():
                     click(tab, "guide-return")
                     require("case=" not in tab.url, "clear public ID before starting a private test")
                 verify_analysis(browser, data, hosted=hosted)
+                verify_relay(browser, data, hosted=hosted, registered=registered)
                 print(json.dumps(dict(hosted=hosted, html_sha256=digest(data), browser=browser.version,
                                       languages=list(LANGUAGES), external_requests=0)), flush=True)
         finally:

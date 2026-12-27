@@ -13,7 +13,7 @@ const GuideUI=(()=>{
   let relayLang=initialParams.get("set");
   if (relayLang!=="cs"&&relayLang!=="en") relayLang="";
   const relayCode=()=>relayLang||(S.ui==="cs"?"cs":"en");
-  if (archive==="relay") GuideReview.reset(GuideRelay.valid(target)?target:"r01");
+  if (archive==="relay") GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
   else if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",stress:false,names:Array(G.maxReaders).fill("")});
@@ -40,7 +40,7 @@ const GuideUI=(()=>{
     archive=key;
     if(key==="relay") {
       relayLang=relayCode();
-      GuideReview.reset(GuideRelay.valid(target)?target:"r01");
+      GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
     } else GuideReview.reset(key?target||"s09":"");
     navigate("guide",target);
     paint("heading");

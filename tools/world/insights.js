@@ -62,7 +62,7 @@ const GuideInsights=(()=>{
     }
     draw(key);
     return el("section","stack guide-explorer",
-      el("div","guide-line",labelFor(t.explore,selectMetric.id),selectMetric),area,note);
+      el("div","guide-line",labelFor(t.explore,selectMetric.id),selectMetric),note,area);
   }
   function stability(view,full,choose=null) {
     const body=el("section","gr-stability",el("h2","",t.stability),el("p","gr-meta",t.flipsNote));

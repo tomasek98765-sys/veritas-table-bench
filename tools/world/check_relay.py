@@ -14,6 +14,9 @@ def all_questions(browser, data: bytes, registered: dict):
     for code, block in registered.items():
         with isolated(browser, data, mobile=True, shortcut=f"?guide=relay&set={code}#cs") as tab:
             tab.locator("#guide-bar-4").wait_for()
+            require(tab.input_value("#guide-metric") == "rightNumber", "open citation diagnostic")
+            totals = tab.locator(".relay-totals dd").all_inner_texts()
+            require(totals == block["totals"], "primary scores must remain visible for all five readers")
             seen = tab.evaluate("""() => {
               const get = k => document.querySelector(k);
               const all = k => [...document.querySelectorAll(k)];
@@ -26,6 +29,7 @@ def all_questions(browser, data: bytes, registered: dict):
                   prompt: get('#guide-detail-prompt').value,
                   rows: all('#guide-evidence tbody th').map(x=>x.textContent),
                   outputs: all('.guide-side pre').map(x=>x.textContent),
+                  links: all('.guide-side a,.guide-side pre *').length,
                   passed: all('.guide-side').map(x=>x.classList.contains("positive")),
                   last: next.disabled
                 });
@@ -41,10 +45,13 @@ def all_questions(browser, data: bytes, registered: dict):
                 body = json.loads(prompt.splitlines()[-1])
                 index = block["requests"].index(prompt)
                 expected = dict(key=key, question=body["questions"][0]["question"], prompt=prompt,
-                                rows=[r["id"] for r in body["rows"]], last=(n == 47), passed=outcomes,
+                                rows=[r["id"] for r in body["rows"]], links=0, last=(n == 47), passed=outcomes,
                                 outputs=[reader[index] for reader in block["outputs"]])
                 require(item == expected, f"display mismatch for {code} {key}")
             require(tab.evaluate("localStorage.length") == 0, "archive browsing must not save scores")
+            tab.select_option("#guide-filter", "rightNumber")
+            tab.select_option("#guide-focus", "3")
+            layout(tab, "long citation label with full count " + code)
 
 
 def verify(browser, data: bytes, *, hosted, registered: dict):
@@ -136,7 +143,8 @@ def reference(result):
         requests = {r["id"]: r["prompt"] for r in project.packet.records}
         links = {f"r{i + 1:02d}": (requests[c["id"]], [r["items"][c["id"]]["passed"] for r in report["runs"]])
                  for i, c in enumerate(ordered)}
-        out[code] = {"digest": digest(raw), "links": links,
+        totals = [f'{r["summary"]["passed"]} / {r["summary"]["total"]}' for r in report["runs"]]
+        out[code] = {"digest": digest(raw), "links": links, "totals": totals,
                      "requests": [r["prompt"] for r in project.packet.records],
                      "outputs": [[r["output"] for r in reader["replies"]] for reader in runs]}
     return out

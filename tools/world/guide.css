@@ -177,6 +177,14 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .guide-picked {display:none;color:var(--ink);font-weight:690}
 .guide-summary .guide-picked {margin-bottom:.24rem}
 .guide-filter .fine .guide-picked {margin-inline-end:.6rem}
+.guide-filter .fine>.stat {flex:none}
+.relay-totals {display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap;margin-top:.85rem}
+.relay-totals dl {display:flex;flex-wrap:wrap;gap:.38rem;margin:0}
+.relay-totals dl>div {display:flex;align-items:baseline;gap:.45rem;padding:.28rem .58rem;
+  background:#e2edeb;border-radius:.45rem;color:var(--ink);font-size:.92rem}
+.relay-totals :is(dt,dd) {margin:0}
+.relay-totals dt {font-weight:770}
+.relay-totals dd {font-variant-numeric:tabular-nums}
 .guide-filter .guide-select:first-child {flex-grow:1.55}
 .guide-main select {text-overflow:ellipsis}
 @media (max-width:60rem) {

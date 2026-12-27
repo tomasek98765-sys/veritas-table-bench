@@ -18,7 +18,7 @@ python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/langu
 python -B -m tools.check_delivery ../Veritas-1.5.0
 ~~~
 
-The guided test compares the Python and JavaScript engines on the same captured bytes. Exercise the four variants, all five output positions, default report redaction, explicit history saves, a denied storage read, export and restore. Verify the downloadable HTML and its hosted counterpart separately. Update both pins in **docs/downloads.md** and only the new entry in **tools/verify_release.py** when the reviewed page changes.
+The guided test compares the Python and JavaScript engines on the same captured bytes. Exercise the four variants, all five output positions, default report redaction, explicit history saves, denied storage reads, quota errors, export and restore. Walk all 96 Relay-48 links and compare the visible wording, source order, first outputs and verdicts with the verified records. Verify the downloadable HTML and its hosted counterpart separately. Update both pins in **docs/downloads.md** and only the new entry in **tools/verify_release.py** when the reviewed page changes.
 
 The [Relay-48 review](experiments/relay/RESULTS.md) must reproduce all 480 receipt-backed first replies, every per-prompt result and both sets of charts. Validate the original plan, manifests and report digests before rebuilding the demo. Check the English and Czech reproduction commands in fresh directories. For original inputs, keep the prompt-only reader folder separate from captures, scores, tests and answer keys. New measurements need their own identity.
 

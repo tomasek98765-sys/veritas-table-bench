@@ -2,8 +2,8 @@
 const GuideReview=(()=>{
   const I=GuideInsights;
   let filter="allResults",cursor=0,focusCase="",visibleId="",model=-1,metric="exact";
-  function reset(target="") {
-    filter="allResults";cursor=0;focusCase=target;visibleId="";model=-1;metric="exact";
+  function reset(target="",initial="exact") {
+    filter="allResults";cursor=0;focusCase=target;visibleId="";model=-1;metric=initial;
   }
   function exportPanel(view) {
     // Opt in per render. Switching tests, languages or reports restores the privacy default.
@@ -186,9 +186,21 @@ const GuideReview=(()=>{
     return {box,charts,stability,toQuestion};
   }
   function screen(main,view,extra=null) {
-    const title=view.relay?t.relayOpen:view.study?t.archiveTitle:t.reviewResults;
+    const title=view.relay?bdi("Relay-48","ltr"):view.study?t.archiveTitle:t.reviewResults;
     const lead=view.relay?t.relayNote:view.study?t.archiveNote:t.ownNote;
     const intro=heading(title,lead);
+    if(view.relay) {
+      // Keep every exact score visible alongside the initial citation diagnostic.
+      const strip=el("dl","");
+      strip.setAttribute("aria-label",t.exact);
+      view.result.runs.forEach((run,i)=>{
+        const id=el("dt","",bdi(I.letters[i],"ltr"));
+        id.title=view.state.runs[i].name;
+        id.setAttribute("aria-label",I.letters[i]+" · "+id.title);
+        strip.append(el("div","",id,el("dd","",stat(run.summary.passed,run.summary.total))));
+      });
+      intro.append(el("div","relay-totals",el("strong","",t.exact),strip));
+    }
     const {box,charts,stability,toQuestion}=review(view);
     const summary=el("section","panel inside guide-summary",charts,group(toQuestion),
       details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
