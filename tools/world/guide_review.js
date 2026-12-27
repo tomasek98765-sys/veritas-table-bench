@@ -37,11 +37,29 @@ const GuideReview=(()=>{
       ()=>SignalReplay.open(row.source,view.keys[i]),"link","arrow"));
     return block;
   }
+  function focusQuestion() {
+    const target=get("guide-detail-question")||get("guide-filter");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  }
   function review(view) {
     const {runs,cases}=view.result;
     const recorded=!!(view.study||view.relay);
     const box=el("section","panel inside stack guide-drill");
+    const back=button(t.explore,"guide-to-metrics",()=>{
+      get("guide-metric").focus({preventScroll:true});
+      get("guide-metric").scrollIntoView({block:"center"});
+    },"link","back");
+    const detailLabel=el("span","");
+    const toQuestion=button(detailLabel,"guide-to-question",focusQuestion,"link","arrow");
     const groups=I.byVariant(cases);
+    // Each reader sees the same prompts. A chart and its detail view must
+    // use the same eligible questions, or the same matched pairs for flips.
+    const base=I.measure(view,0);
+    function denominator(key) {
+      if(key==="order"||key==="wording") return runs[0].stability[key].total;
+      return I.metrics.includes(key)?base[key][1]:cases.length;
+    }
     const keys=["allResults","failed","invalid","bad_citations","unsafe","rightNumber","formatErrors",
       "exact","grounded","decisions"];
     if(groups.size) keys.push("order","wording");
@@ -98,9 +116,10 @@ const GuideReview=(()=>{
       visibleId="";
       const chosen=el("span","guide-picked",names[filter]||t[filter]);
       if(model>=0) chosen.append(" · ",bdi(I.letters[model],"ltr"));
-      counter.replaceChildren(chosen,stat(shown.length,cases.length));
+      counter.replaceChildren(chosen,stat(shown.length,denominator(filter)));
       area.replaceChildren();
       if (!shown.length) {
+        detailLabel.textContent=t.details;
         if (recorded) GuideUI.navigate("guide");
         area.append(el("p","",t.noItems));return;
       }
@@ -116,6 +135,7 @@ const GuideReview=(()=>{
       const h=tag(el("h3","",t.question," ",bdi(name)," · ",mark(bdi(catalog[item.lang].name),item.lang)),
         "guide-detail-question");
       h.tabIndex=-1;
+      detailLabel.replaceChildren(t.details," · ",bdi(name));
       const nav=pageControls(shown.length,cursor,n=>{
         cursor=n;draw();get("guide-detail-question").focus();
       },"guide-pager");
@@ -127,7 +147,7 @@ const GuideReview=(()=>{
       tableBox.open=rows.length<=8||row.items.some((_,i)=>I.flags(row,i).citationsOff);
       const prompt=mark(textArea("guide-detail-prompt",view.state.project.requests[row.index].prompt,t.preview,()=>{},8),item.lang);
       prompt.readOnly=true;
-      area.append(el("div","guide-line",h,nav));
+      area.append(el("div","guide-line guide-item-bar",h,nav,back));
       if (view.study) {
         const input=RecordingData.cases[row.source];
         const related=cases.filter(x=>{
@@ -154,15 +174,15 @@ const GuideReview=(()=>{
     box.append(controls,area);
     const charts=I.explorer(view,metric,k=>{metric=k;},choose);
     const stability=groups.size?details("guide-stability",t.stability,I.stability(view,true,choose)):null;
-    if(stability) stability.open=true;
-    return {box,charts,stability};
+    if(stability) stability.open=!view.relay;
+    return {box,charts,stability,toQuestion};
   }
   function screen(main,view,extra=null) {
     const title=view.relay?t.relayOpen:view.study?t.archiveTitle:t.reviewResults;
     const lead=view.relay?t.relayNote:view.study?t.archiveNote:t.ownNote;
     const intro=heading(title,lead);
-    const {box,charts,stability}=review(view);
-    const summary=el("section","panel inside guide-summary",charts,
+    const {box,charts,stability,toQuestion}=review(view);
+    const summary=el("section","panel inside guide-summary",charts,group(toQuestion),
       details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
       details("guide-analysis",t.nextSteps,I.advice(view,true)));
     if (stability) summary.append(stability);
@@ -173,5 +193,5 @@ const GuideReview=(()=>{
     summary.append(context);
     main.append(intro,summary,exportPanel(view),box);
   }
-  return {screen,reset,selected:()=>visibleId};
+  return {screen,reset,focusQuestion,selected:()=>visibleId};
 })();

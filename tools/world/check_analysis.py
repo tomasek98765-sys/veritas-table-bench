@@ -143,13 +143,14 @@ def exercise(tab, browser, *, mobile, thorough):
     tab.click("#guide-bar-3")
     require(tab.input_value("#guide-focus") == "3" and tab.input_value("#guide-filter") == "rightNumber",
             "chart focuses matching model and predicate")
+    require(tab.inner_text("#guide-matches .stat") == "4 / 4", "use all four numeric targets")
     require(tab.locator("#guide-evidence .gr-stray").count() >= 1, "wrong witness")
     require(tab.locator("#guide-evidence .gr-needed").count() == 1, "target row")
     require(tab.locator(".gr-evidence").evaluate("n=>n.scrollWidth<=n.clientWidth+1"), "all evidence visible")
     require(tab.locator(".guide-side").nth(3).locator(".gr-diagnosis strong").count() == 1, "numeric-only trap")
     tab.click("#guide-order-2")
     require(tab.input_value("#guide-filter") == "order", "paired flip filter")
-    require(tab.locator("#guide-matches .stat").inner_text() == "6 / 12", "count changed pair once")
+    require(tab.locator("#guide-matches .stat").inner_text() == "6 / 6", "use the six matched pairs")
     prompts = []
     for v in range(4):
         tab.click(f"#guide-variant-{v}")

@@ -30,7 +30,7 @@ const GuideRelay=(()=>{
     }
     return view;
   }
-  function show(main,code) {
+  function show(main,code,linked) {
     if(loaded.has(code)) {GuideReview.screen(main,loaded.get(code));return;}
     const waiting=el("p","panel inside",t.busy);
     waiting.setAttribute("role","status");
@@ -40,7 +40,8 @@ const GuideRelay=(()=>{
       if(!waiting.isConnected) return;
       waiting.remove();
       GuideReview.screen(main,view);
-      get("heading").focus({preventScroll:true});
+      if(linked) GuideReview.focusQuestion();
+      else get("heading").focus({preventScroll:true});
     }).catch(error=>{
       if(!main.isConnected) return;
       waiting.remove();

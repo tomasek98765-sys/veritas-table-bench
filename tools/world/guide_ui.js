@@ -9,6 +9,7 @@ const GuideUI=(()=>{
   let archive=direct&&preset!=="1"?preset:"";
   const official=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(RecordingData.cases,id);
   const target=initialParams.get("case");
+  let linked=archive==="relay"&&GuideRelay.valid(target);
   let relayLang=initialParams.get("set");
   if (relayLang!=="cs"&&relayLang!=="en") relayLang="";
   const relayCode=()=>relayLang||(S.ui==="cs"?"cs":"en");
@@ -230,7 +231,8 @@ const GuideUI=(()=>{
         button(t.back,"guide-return",()=>showArchive(""),"link","back"),
         group(labelFor(t.relaySwitch,change.id),change));
       main.append(toolbar);
-      GuideRelay.show(main,relayLang);
+      GuideRelay.show(main,relayLang,linked);
+      linked=false;
     } else if (archive) {
       const matched=archive==="matched";
       const other=matched?"constrained":"matched";

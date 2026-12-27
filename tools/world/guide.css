@@ -197,3 +197,7 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 @media (max-width:38rem) {
   .guide-relay-tools .actions,.guide-relay-tools select {width:100%}
 }
+
+.guide-item-bar h3 {scroll-margin-block-start:1rem}
+.guide-item-bar .pager {margin-inline-start:auto}
+.guide-item-bar .link {min-height:2.75rem}

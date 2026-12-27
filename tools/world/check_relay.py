@@ -34,8 +34,21 @@ def verify(browser, data: bytes, *, hosted, registered: dict):
                 return body
 
             original = active("r17", "en")
+            def on_screen(key):
+                return tab.locator("#" + key).evaluate(
+                    "n=>document.activeElement===n&&n.getBoundingClientRect().top>=-1"
+                    "&&n.getBoundingClientRect().bottom<=innerHeight+1")
+
+            require(on_screen("guide-detail-question"), "case link shows the actual question")
+            tab.click("#guide-to-metrics")
+            require(on_screen("guide-metric"), "return to chart by keyboard")
+            require("r17" in tab.inner_text("#guide-to-question"), "named destination")
+            tab.focus("#guide-to-question")
+            tab.keyboard.press("Enter")
+            require(on_screen("guide-detail-question"), "return to named case by keyboard")
             tab.click("#guide-variant-3")
             changed = active("r20", "en")
+            require("r20" in tab.inner_text("#guide-to-question"), "update named destination")
             require(original["questions"][0]["id"] == changed["questions"][0]["id"] and
                     original["rows"] == changed["rows"][::-1], "reversal and stable echo")
             tab.select_option("#guide-relay-language", "cs")
@@ -54,6 +67,11 @@ def verify(browser, data: bytes, *, hosted, registered: dict):
             tab.click("#guide-relay")
             tab.locator("#guide-bar-4").wait_for()
             require("r01" in tab.inner_text("#guide-detail-question"), "recover original public view")
+            for key, total in (("unsafe", 32), ("grounded", 32), ("rightNumber", 16),
+                               ("order", 24), ("wording", 24), ("allResults", 48)):
+                tab.select_option("#guide-filter", key)
+                observed = tab.inner_text("#guide-matches .stat")
+                require(observed.endswith(f" / {total}"), f"denominator for {key} in {observed}")
     with isolated(browser, data, mobile=True, shortcut="?guide=relay&case=x&set=unknown#de") as tab:
         tab.locator("#guide-bar-4").wait_for()
         require("r01" in tab.inner_text("#guide-detail-question"), "reject unknown selectors")
