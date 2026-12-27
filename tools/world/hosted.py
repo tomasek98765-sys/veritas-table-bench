@@ -1,4 +1,4 @@
-"""Assemble the public demo without changing the signed-off 1.1.0 offline bytes."""
+"""Assemble the public demo, keeping web-only links and controls out of the offline build."""
 from __future__ import annotations
 
 import re
@@ -17,7 +17,7 @@ FIELDS = set("""
     inBrowser cases started signalNote
 """.split())
 
-# Empty slots must reproduce the archived source exactly, down to whitespace.
+# Each hook occurs once in the shared interface and disappears from the offline build.
 HOOKS = {
     "local": "WebData.labels[S.ui].inBrowser||",
     "support": "supportLinks[S.ui],",

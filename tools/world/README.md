@@ -1,6 +1,14 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.1.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. No new model evaluations are included.
+Veritas 1.2.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. No new model evaluations are included.
+
+## Replay a real citation error
+
+Open **Veritas-Languages.html** and choose **Replay the AI error**. Two gauges both read 99.32 kPa. The question asks for SVP-861 and excludes SVP-672. In the Czech recording (s09), Qwen3-1.7B Q8_0 cited the excluded gauge. SmolLM3-3B Q4_K_M gave no citation. Switch to English (s10) to see a correct Qwen3 reply and a SmolLM3 reply with a missing value. The latter fails validation before content scoring. Use **Full table** to inspect all ten rows and **Original reply** for the unedited output.
+
+**Copy prompt** copies the entire original request, including the table, without the key or recorded replies. If clipboard access is blocked, copy the selected text manually. Use a fresh conversation, then paste the first reply unchanged under **Test your AI**. The language menu changes only the interface and explanation. The two questions keep separate drafts in this tab. Changing the text clears the previous grade. **Clear reply** erases the selected draft. Reloading clears both. No attempt is uploaded or added to the study.
+
+The recorded runs used grammar-constrained JSON on public questions. A chat service can use different settings. This exercise illustrates the grading rule and cannot establish a model ranking.
 
 ## Use the page
 

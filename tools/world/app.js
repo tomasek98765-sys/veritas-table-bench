@@ -202,6 +202,7 @@ function confirmReplace(needed,action) {
   document.body.append(dlg); dlg.showModal();
 }
 function go(tab) {
+  SignalReplay.leave();
   /*@navigate*/if (tab==="results"&&!S.project) return demo();
   S.tab=tab;
   paint("heading");
@@ -225,7 +226,7 @@ function header() {
   ["practice","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");
     control.prepend(el("b","",count(i+1)));
-    if (S.tab===key/*@current*/) control.setAttribute("aria-current","page");
+    if (!SignalReplay.active()&&S.tab===key/*@current*/) control.setAttribute("aria-current","page");
     nav.append(control);
   });
   return el("header","mast",skip,band,nav);
@@ -276,6 +277,7 @@ function answer(reply,localized=false) {
   return body;
 }
 function practice(main) {
+  if (!S.picks.length) main.append(SignalReplay.invite());
   const {lessons,rows}=Tutorial, index=S.lesson;
   const current=lessons[index], picked=S.picks[index], done=picked!==undefined;
   const right=current.choices.find(c=>c.passed);
@@ -333,6 +335,7 @@ function practice(main) {
   if (actions.childElementCount) quiz.append(actions);
   const link=button(t.start,"toBuild",()=>go("build"),"link","arrow");
   main.append(intro,el("div","columns practice",el("div","stack",source,link),quiz));
+  if (S.picks.length) main.append(SignalReplay.invite());
 }
 
 function showProject(project,sources,fromFile=false) {
@@ -675,14 +678,15 @@ function paint(focus="",keep=false) {
   const error=tag(el("div","error"),"notice");
   error.setAttribute("role","alert"); error.tabIndex=-1; error.hidden=true;
   main.append(error);
-  /*@screen*/if (S.tab==="practice") practice(main);
+  if (SignalReplay.active()) SignalReplay.screen(main);
+  else /*@screen*/if (S.tab==="practice") practice(main);
   else if (S.tab==="build") buildPanel(main);
   else results(main);
   const footer=el("footer","wrap",el("span","version",icon("lock"),bdi("Veritas "+WorldData.version,"ltr")),
                   el("span","",t.note));
   /*@extras*/app.replaceChildren(header(),main,footer);
   for (const id of opened) if (get(id)) get(id).open=true;
-  if (S.tab==="results"&&!S.result.runs.length) get("import").open=true;
+  if (S.tab==="results"&&get("import")&&!S.result.runs.length) get("import").open=true;
   notice();
   const target=focus?get(focus):null;
   if (target) {

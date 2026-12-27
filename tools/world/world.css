@@ -20,8 +20,8 @@ body {overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%
 :lang(ja) {font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif}
 :lang(zh),:lang(ja) {line-height:1.65;line-break:strict}
 button,select,input,textarea {font:inherit;color:inherit;max-inline-size:100%}
-button,select,summary,.check {cursor:pointer;touch-action:manipulation}
-button,.check,select {min-block-size:2.8rem}
+button,select,summary,label.check {cursor:pointer;touch-action:manipulation}
+button,label.check,select {min-block-size:2.8rem}
 button {border:1px solid transparent;background:transparent;padding:.57rem .94rem;
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
   color:var(--green);font-weight:655;border-radius:.68rem;transition:background .12s,border-color .12s}
@@ -103,7 +103,7 @@ h3 {font-size:1.12rem}
 .source .id {white-space:nowrap}
 .cit,.token,.feedback bdi,.paper bdi {display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 .reply .cit,.questionText .token {vertical-align:baseline}
-:lang(ur):is(.lead,.cites,.caption,.help,.tab,.feedback,.option,.check) {font-size:1.04rem}
+:lang(ur):is(.lead,.cites,.caption,.help,.tab,.feedback,.option,label.check) {font-size:1.04rem}
 :lang(ur):is(th,.pill,.metric dt,.verdict,.sequence,.fine) {font-size:.98rem}
 table {border-collapse:collapse;inline-size:100%;font-variant-numeric:tabular-nums}
 th,td,caption {text-align:start;padding:.96rem clamp(.58rem,1.45vw,1.25rem);overflow-wrap:anywhere}
@@ -155,7 +155,7 @@ textarea {resize:vertical;min-block-size:6rem;background:#f9fbfa;
   font:500 .93rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:3}
 #csv {min-block-size:13rem}
 #prompt {font:inherit;font-size:.95rem;}
-.check {display:inline-flex;align-items:center;gap:.62rem;font-weight:555}
+label.check {display:inline-flex;align-items:center;gap:.62rem;font-weight:555}
 .check input {accent-color:var(--green);inline-size:1.13rem;block-size:1.13rem;flex:none;margin:0}
 .help,.fine {color:var(--soft);font-size:.92rem}
 .schema {font:500 .83rem/1.55 var(--mono);color:var(--soft);overflow-wrap:anywhere}
@@ -221,7 +221,7 @@ dialog::backdrop {background:#0d282d69}
 #fallback :is(h2,h3,p) {margin-block:.8rem}
 #fallback table {table-layout:fixed}
 @media (hover:hover) {
-  button:not(:disabled,:is(.tile,.solid,.tab)):hover,.check:hover {background:var(--tint)}
+  button:not(:disabled,:is(.tile,.solid,.tab,.replay-invite,.replay-choice)):hover,label.check:hover {background:var(--tint)}
   button.solid:hover {background:#004d40}
   .option:not(:disabled):hover,.tile[aria-pressed=false]:hover {border-color:var(--green)}
   .tab:hover,summary:hover {color:var(--green);text-decoration:underline;text-underline-offset:.32rem}

@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.1.0** · Extract the ZIP and open the file shown below.
+Veritas **1.2.0** · Extract the ZIP and open the file shown below.
 
-- [Offline app (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
-- [All 12 question sets (ZIP, 24.9 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Offline app (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
+- [All 12 question sets (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 
@@ -72,6 +72,8 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 > In [Czech question s09](experiments/constrained/README.md) both models got **99.32 kPa** right. [Qwen3-1.7B](experiments/constrained/original/qwen/responses.jsonl#L25) cited the explicitly excluded SVP-672 instead of the requested SVP-861. [SmolLM3-3B](experiments/constrained/original/smol/responses.jsonl#L25) cited no row.
 
+**[Replay the AI error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en)**
+
 ## Test your own AI
 
 **[Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en)** · Copy the prompt into a fresh chat and paste the first reply unchanged. For the full set of 12 questions, follow these steps.
@@ -97,7 +99,7 @@ From a source checkout, use `python -BS -m tools.lab practice --out runs/trial -
 
 > In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
 
-[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html source](START.html)
+[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [START.html source](START.html)
 
 </details>
 

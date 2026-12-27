@@ -1,5 +1,12 @@
 # Change log
 
+## 1.2.0
+
+- [Replay a real citation error](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#en) online or in **Veritas-Languages.html**. Compare two gauges reading 99.32 kPa, expand the full table and inspect four original replies from Qwen3 and SmolLM3.
+- Switch between the recorded Czech and English questions independently of the 14 interface languages. Row labels and icons make the distinction visible without color. Reduced motion shows the verdict immediately.
+- Copy the exact question and table to try another AI. Paste its first reply for local scoring. The app keeps the two drafts separate in memory and clears the grade after an edit.
+- The builder verifies the published Signal-48 study before embedding the examples. The replay runs no new inference. Earlier scores, reader packets and the 0.3.0 study engine remain unchanged. The dashboard can still open 1.1.0 reports.
+
 ## 1.1.0
 
 - Choose from 14 languages at the top of each README and in the [offline app](Veritas-Languages.html). Start in a supported browser language, override it in the menu or reset the choice. Only a language code is saved automatically when storage is available. Arabic and Urdu use a right-to-left layout.

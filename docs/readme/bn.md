@@ -36,10 +36,10 @@ Veritas টেবিলের সঙ্গে এআইয়ের উত্ত
 <details>
 <summary>ডাউনলোড</summary>
 
-Veritas **1.1.0** · ZIP ফাইলটি আনজিপ করে নিচে দেওয়া ফাইলটি খুলুন।
+Veritas **1.2.0** · ZIP ফাইলটি আনজিপ করে নিচে দেওয়া ফাইলটি খুলুন।
 
-- [অফলাইন অ্যাপ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
-- [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [অফলাইন অ্যাপ (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
+- [প্রশ্নের ১২টি সেট (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub-এর **Source code (zip)** ফাইলে সোর্স কোড পাবেন। [অন্যান্য ফাইল ও চেকসাম (ইংরেজি)](../../docs/downloads.md)
 
@@ -72,6 +72,8 @@ Veritas দ্বিতীয় প্রশ্নের দুটি উত্
 
 > [চেক ভাষার প্রশ্ন s09](../../experiments/constrained/README.md)-এ দুটি মডেলই সঠিক চাপ **৯৯.৩২ kPa** জানিয়েছে। [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) চাওয়া সারি SVP-861-এর বদলে স্পষ্টভাবে বাদ দেওয়া SVP-672 দেখিয়েছে। [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) কোনো সারির উল্লেখ করেনি।
 
+**[AI-এর ভুলটি দেখুন](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#bn)**
+
 ## নিজের এআই পরীক্ষা করুন
 
 **[এআইয়ের একটি উত্তর যাচাই করুন](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#bn)** · নতুন চ্যাটে নির্দেশটি কপি করে প্রথম উত্তরটি হুবহু এখানে পেস্ট করুন। ১২টি প্রশ্নের সবগুলো যাচাই করতে এই ধাপগুলো অনুসরণ করুন।
@@ -97,7 +99,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B-এর আলাদা পরীক্ষায় (ইংরেজি)](../../experiments/gguf/corrections.md) **B06**-এর মান **−০.১২০ মি** সঠিক ছিল। একটি বাড়তি উদ্ধৃতি চিহ্নের কারণে JSON অবৈধ হওয়ায় Veritas সূত্র যাচাইয়ের আগেই মূল্যায়ন থামিয়ে দেয়।
 
-[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [START.html-এর সোর্স কোড](../../START.html)
+[মূল্যায়ন](../../docs/scoring.md) · [Lab নির্দেশিকা](../../docs/lab.md) · [মডেল যুক্ত করুন](../../docs/python-reader.md) · [গবেষণার পরিকল্পনা](../../docs/fresh-study.md) · [ফলাফল জমা দিন](../../docs/submissions.md) · [পরীক্ষার ফলাফল তুলনা করুন](../../docs/paired-review.md) · [Python-এর wheel প্যাকেজ](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [START.html-এর সোর্স কোড](../../START.html)
 
 </details>
 

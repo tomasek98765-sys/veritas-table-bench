@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from tools.world.hosted import labels
+from tools.world.recording import labels as replay_labels
 from tools.world.page import interface, page
 from tools.world.replay import CAPTIONS, OUT, alternative, files
 from veritas import __version__
@@ -59,7 +60,7 @@ class Readmes(unittest.TestCase):
                 name, href = match.groups()
                 url = urlsplit(href)
                 if url.scheme:
-                    allowed = {f"{DEMO}{part}#{code}" for part in ("", "?try=1", "?models=1")}
+                    allowed = {f"{DEMO}{part}#{code}" for part in ("", "?try=1", "?models=1", "?replay=s09")}
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
@@ -301,6 +302,9 @@ class Readmes(unittest.TestCase):
             visible = DETAILS.sub("", read(path))
             example, = [line for line in visible.splitlines() if "Qwen3-1.7B" in line]
             self.assertLess(visible.index("CZ0411"), visible.index(example), code)
+            replay = f"{DEMO}?replay=s09#{code}"
+            self.assertEqual([a for a, url in LINK.findall(visible) if url == replay], [replay_labels()[code]["play"]])
+            self.assertLess(visible.index(example), visible.index(replay), code)
             for term in ("s09", "SVP-861", "SVP-672", "kPa"):
                 self.assertIn(term, example)
             self.assertRegex(example, r"(?:99[.,]32|৯৯\.৩২)")

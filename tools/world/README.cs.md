@@ -1,6 +1,14 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.1.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Nová měření modelů nejsou součástí tohoto vydání.
+Ve Veritasu 1.2.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Nová měření modelů nejsou součástí tohoto vydání.
+
+## Přehraj si skutečnou chybu v citaci
+
+Otevři **Veritas-Languages.html** a zvol **Přehrát chybu AI**. Obě měřidla ukazují 99,32 kPa. Otázka požaduje SVP-861 a vylučuje SVP-672. V české otázce (s09) citoval Qwen3-1.7B Q8_0 vyloučené měřidlo. SmolLM3-3B Q4_K_M neuvedl žádnou citaci. Přepni otázku na anglickou verzi (s10). Qwen3 odpověděl správně, SmolLM3 vrátil místo čísla null a kontrola formátu zabránila věcnému hodnocení. Volba **Celá tabulka** zobrazí všech deset řádků. Přes **Původní odpověď** uvidíš přesné znění výstupu.
+
+**Kopírovat zadání** zkopíruje celé původní zadání s tabulkou bez řešení a odpovědí modelů. Když prohlížeč schránku nepovolí, zkopíruj označený text ručně. Zadej ho do nového chatu a pod **Otestovat svou AI** vlož první odpověď beze změn. Jazyk rozhraní mění jen ovládání a vysvětlení. Každá otázka má vlastní rozepsanou odpověď v této kartě. Úprava textu zruší předchozí hodnocení. **Vymazat odpověď** smaže aktuální text, obnovení stránky oba. Žádný pokus se neodesílá ani nepřidává do studie.
+
+Původní měření používalo veřejné otázky a při generování vynucovalo strukturu JSON. Běžný chat může mít jiné nastavení. Na tomto příkladu se dá ověřit způsob hodnocení. K sestavení žebříčku modelů nestačí.
 
 ## Začni v prohlížeči
 

@@ -22,12 +22,15 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 LANGUAGE_PAGE = "Veritas-Languages.html"
 # The minimal download must contain only this reviewed offline HTML file.
-LANGUAGE_DIGESTS = {"1.1.0": "031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc"}
+LANGUAGE_DIGESTS = {
+    "1.1.0": "031a44b29fd08c273f3781726806784331bb87fdaef70517ef98f234b017d8dc",
+    "1.2.0": "e4ed2c44519e86afd8712aed68c9937242128afe69428ef603bf5063941fe4a4",
+}
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
 STARTER_ONLY = {"0.3.0.dev10", "0.3.0.dev11", "0.3.0.dev12"}
@@ -420,7 +423,7 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version in ("1.0.0", "1.1.0"):
+    if version in ("1.0.0", "1.1.0", "1.2.0"):
         check_stable(files, source)
     if version in LANGUAGE_DIGESTS:
         check_languages(files, source, version)

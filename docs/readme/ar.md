@@ -38,10 +38,10 @@
 <details>
 <summary>التنزيلات</summary>
 
-الإصدار **1.1.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
+الإصدار **1.2.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
 
-- [التطبيق دون اتصال (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) ← **Veritas-Languages.html**
-- [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
+- [التطبيق دون اتصال (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) ← **Veritas-Languages.html**
+- [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
 يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**. [ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md)
 
@@ -74,6 +74,8 @@
 
 > في [السؤال التشيكي s09](../../experiments/constrained/README.md) أعطى النموذجان الضغط الصحيح **<span dir="ltr">99.32 kPa</span>**. استشهد [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) بالصف المستبعد صراحةً SVP-672 بدلًا من الصف المطلوب SVP-861. ولم يستشهد [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) بأي صف.
 
+**[شاهد خطأ الذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#ar)**
+
 ## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
 
 **[تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar)** · انسخ التعليمات إلى محادثة جديدة والصق الإجابة الأولى كما وردت. لاختبار الأسئلة الاثني عشر كلها اتبع الخطوات التالية.
@@ -103,7 +105,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
 
-[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
+[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
 
 </details>
 

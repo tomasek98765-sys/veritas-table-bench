@@ -86,8 +86,8 @@ class DemoTests(unittest.TestCase):
                 text = "\n".join(encoded(row).decode() for row in batch.values())
                 result = score(p, {"answers": text})["items"][target]
                 expected.append([result[k] for k in ("passed", "failure", "errors", "prediction")])
-        script = "\n".join((core(), 'const document={querySelector:()=>null},location={search:""};',
-                            (HERE / "hosted.js").read_text(encoding="utf-8"),
+        script = "\n".join((core(),
+                            (HERE / "single.js").read_text(encoding="utf-8"),
                             "const groups=" + script_data(groups) + ";", """
           const items=groups.flatMap(([data,inputs])=>inputs.map(text=>{
             const r=checkSingle(data,text);

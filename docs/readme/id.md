@@ -36,10 +36,10 @@ Dalam [pengujian terdokumentasi dengan beberapa pertanyaan sekaligus](../../docs
 <details>
 <summary>Unduhan</summary>
 
-Veritas **1.1.0** · Ekstrak ZIP lalu buka berkas yang tertera di bawah ini.
+Veritas **1.2.0** · Ekstrak ZIP lalu buka berkas yang tertera di bawah ini.
 
-- [Aplikasi luring (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
-- [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplikasi luring (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
+- [Semua 12 set pertanyaan (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub menyediakan kode sumber dalam **Source code (zip)**. [Berkas lain dan checksum (EN)](../../docs/downloads.md)
 
@@ -72,6 +72,8 @@ Veritas menandai kedua jawaban untuk pertanyaan kedua sebagai salah. Angka itu c
 
 > Pada [pertanyaan s09 dalam bahasa Ceko](../../experiments/constrained/README.md), kedua model memberikan tekanan yang benar, **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) merujuk ke SVP-672 yang secara tegas dikecualikan, padahal yang diminta adalah SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) tidak merujuk ke baris mana pun.
 
+**[Putar ulang kesalahan AI](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#id)**
+
 ## Uji AI Anda
 
 **[Periksa satu jawaban AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#id)** · Salin perintah ke percakapan baru dan tempel jawaban pertama tanpa perubahan. Untuk menguji seluruh 12 pertanyaan, ikuti langkah berikut.
@@ -97,7 +99,7 @@ Jika menggunakan kode sumber, jalankan `python -BS -m tools.lab practice --out r
 
 > Dalam [pengujian terpisah Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), nilai **B06** sudah benar (**−0,120 m**). Tanda petik berlebih membuat JSON tidak valid sehingga Veritas berhenti sebelum memeriksa kutipan.
 
-[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
+[Penilaian](../../docs/scoring.md) · [Panduan Lab](../../docs/lab.md) · [Hubungkan model](../../docs/python-reader.md) · [Rancang studi](../../docs/fresh-study.md) · [Kirim hasil](../../docs/submissions.md) · [Bandingkan pengujian](../../docs/paired-review.md) · [Paket wheel Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Kode sumber START.html](../../START.html)
 
 </details>
 

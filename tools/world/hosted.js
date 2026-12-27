@@ -2,22 +2,12 @@
 const supportLinks = Object.fromEntries(WorldData.codes.map(code =>
   [code, document.querySelector("#lang-" + code + " .support")]));
 
-function checkSingle(data, output) {
-  const {item,request}=data;
-  if (output.length>WorldData.limits.output) throw new WorldCore.Problem("size");
-  const project={settings:{languages:[item.lang]},cases:[item],requests:[request]};
-  // Keep the entire first reply opaque, including any fences, extra lines or wrong ID.
-  const answers=WorldCore.jsonl([{id:request.id,prompt_sha256:request.prompt_sha256,
-    outcome:"response",output}]);
-  return WorldCore.score(project,{answers}).items[item.id];
-}
-
 const WebDemo=(()=>{
   // Each translation has its own request ID. Switching languages never relabels a draft.
   const drafts=new Map();
   const copy=()=>WebData.labels[S.ui];
   const search=new URLSearchParams(location.search);
-  let active=search.get("try")==="1"?"try":search.get("models")==="1"?"models":"";
+  let active=SignalReplay.active()?"":search.get("try")==="1"?"try":search.get("models")==="1"?"models":"";
 
   function changeView(next) {
     if (active===next) return;
@@ -145,7 +135,7 @@ const WebDemo=(()=>{
 
   function issue() {
     // This allowlist is the entire report context. Never forward a URL, a table or a reply.
-    const view=active==="try"?"quick":active||S.tab;
+    const view=SignalReplay.active()?"replay":active==="try"?"quick":active||S.tab;
     const context="Veritas "+WorldData.version+" · GitHub Pages · "+view+" · "+S.ui;
     const query=new URLSearchParams({template:"bug_report.yml",environment:context,
       title:"[Demo / "+view+" / "+S.ui+"] "});
@@ -155,7 +145,22 @@ const WebDemo=(()=>{
   }
 
   function extras(main,footer) {
-    if (S.tab==="practice"&&!active) offer(main);
+    if (SignalReplay.active()) {
+      // Cite a pinned first reply only for the two recorded systems, never for a visitor.
+      const {sample,key}=SignalReplay.current();
+      const model=RecordingData.models[key];
+      const root=WebData.repo+"/blob/"+RecordingData.commit+"/";
+      const words=RecordingData.labels[S.ui];
+      const links=main.querySelector(".replay-links");
+      links.append(external(words.question,root+"experiments/signal48/frozen/suite/questions.jsonl#L"+sample.line));
+      if (model) links.append(external(words.original,root+model.path+"#L"+sample.replies[key].line));
+      links.append(external(words.method,root+"experiments/constrained/README"+(S.ui==="cs"?".cs":"")+".md"));
+      main.querySelector(".replay-nav").append(button(copy().board,"replay-board",()=>{
+        SignalReplay.leave();
+        ModelBoard.choose("constrained");
+        begin("models");
+      },"link","table"));
+    } else if (S.tab==="practice"&&!active) offer(main);
     footer.prepend(issue());
   }
 

@@ -36,10 +36,10 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 <details>
 <summary>Скачать</summary>
 
-Veritas **1.1.0** · Распакуйте ZIP-архив и откройте указанный файл.
+Veritas **1.2.0** · Распакуйте ZIP-архив и откройте указанный файл.
 
-- [Приложение для работы офлайн (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
-- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Приложение для работы офлайн (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
+- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 Архив **Source code (zip)** на GitHub содержит исходный код. [Другие файлы и контрольные суммы (EN)](../../docs/downloads.md)
 
@@ -72,6 +72,8 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 > В [чешском вопросе s09](../../experiments/constrained/README.md) обе модели верно указали **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) сослалась на явно исключённую строку SVP-672 вместо запрошенной SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) не указала ни одной строки.
 
+**[Посмотреть ошибку ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#ru)**
+
 ## Проверьте свою ИИ-модель
 
 **[Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru)** · Скопируйте задание в новый чат и вставьте первый ответ без изменений. Чтобы проверить все 12 вопросов, выполните следующие шаги.
@@ -97,7 +99,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
 
-[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
+[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
 
 </details>
 

@@ -1,7 +1,7 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.1.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.2.0    /    Source checkout    /    Zdrojové soubory
 
 14 languages  →  Veritas-Languages.html
 English · Čeština · Deutsch · Español · Français · Português · Русский
@@ -11,6 +11,11 @@ EN  Choose your language in the top bar. In the full ZIP this page is in
     languages/. The links at the top of README.md open all translated guides.
 CS  Jazyk změníš v horní nabídce. V celém ZIPu je stránka ve složce
     languages/. Odkazy na překlady najdeš nahoře v README.cs.md.
+
+EN  In Veritas-Languages.html choose “Replay the AI error” to see why
+    99.32 kPa passed a number check but failed the citation check.
+CS  Ve Veritas-Languages.html zvol „Přehrát chybu AI“. Uvidíš, proč údaj
+    99,32 kPa prošel kontrolou čísla a selhal při kontrole citace.
 
 EN  Start with docs/demo/FirstSteps.html for three short questions.
     Open START.html for the offline dashboard. Try docs/demo/Districts-576.html

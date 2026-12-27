@@ -53,7 +53,10 @@ const ModelBoard=(()=>{
       if (current.cases) {
         const links=external(w.cases,docs+current.cases);
         links.classList.add("cases-link");
-        source.append(links);
+        source.append(group(links,button(RecordingData.labels[S.ui].play,"board-replay",()=>{
+          WebDemo.leave();
+          SignalReplay.open();
+        },"outline","arrow")));
       }
       content.replaceChildren(el("div","panel board-panel",table,note,source),help);
     }
@@ -76,5 +79,8 @@ const ModelBoard=(()=>{
     main.append(heading(w.board,w.boardLead),el("div","columns board",aside,content));
   }
 
-  return {show,study:()=>WebData.studies[selected].name};
+  function choose(name) {
+    selected=Math.max(0,WebData.studies.findIndex(s=>s.name===name));
+  }
+  return {show,choose,study:()=>WebData.studies[selected].name};
 })();

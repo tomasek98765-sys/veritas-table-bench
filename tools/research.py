@@ -27,7 +27,7 @@ from .key_sheet import render as render_review
 from .package_release import git, write_zip
 from .world import package as language_kit
 
-NAME = "Veritas-1.1.0-research"
+NAME = "Veritas-1.2.0-research"
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review",
           "overlap", "lab", "returns", "compatibility")
@@ -45,12 +45,12 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 1.1.0   /   Offline collection
+INTRO = """Veritas Table Bench 1.2.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Pro cvičení a vlastní tabulku ve 14 jazycích otevři languages/Veritas-Languages.html.
-Jazyk změníš v horní nabídce. Návod je v languages/index.cs.html.
+Zvol „Přehrát chybu AI“ nebo otevři návod v languages/index.cs.html.
 Bez instalace si vyzkoušej tři otázky v explore/FirstSteps.cs.html.
 Pro vlastní tabulku otevři explore/START.html a zvol Vlastní CSV.
 Návod ke kontrole balíčku a podporovaných verzí je v guides/compatibility.cs.html.
@@ -69,7 +69,7 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 English
 Extract the entire folder and open index.html.
 For practice and custom tables in 14 languages open languages/Veritas-Languages.html.
-Choose your language in the top menu. See languages/index.html for a guide.
+Choose “Replay the AI error” or read the guide in languages/index.html.
 Try three questions without installing anything in explore/FirstSteps.html.
 To use your own table, open explore/START.html and choose Build from CSV.
 See guides/compatibility.html for release checks and supported versions.
@@ -331,7 +331,7 @@ def assemble(release, commit, source, tmp):
         if name.startswith("share/") and name != "share/SHA256SUMS"
     })
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 1.1.0 · source {commit}\n"
+        f"Veritas Table Bench 1.2.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

@@ -6,6 +6,7 @@ from html import escape
 from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG, instructions, question
+from .recording import labels as replay_labels
 from .page import _isolate, _policy, interface, tutorial
 
 CSS = """
@@ -48,6 +49,7 @@ def entry(name: str, a: str, code: str, b: str, base: str) -> str:
 
 def review() -> bytes:
     ui = interface()
+    replay = replay_labels()
     exercise = tutorial()
     policy = "; ".join(("default-src 'none'", "base-uri 'none'", "form-action 'none'",
                         "connect-src 'none'", _policy("style", CSS)))
@@ -87,7 +89,7 @@ On narrow screens the translation follows each reference. Expand the sections yo
         titles = [f'<bdi lang="{m["tag"]}" dir="{m["dir"]}">{escape(m["name"])}</bdi>' for m in (ref, lang)]
         parts.append(f'<section id="{code}"><h2>' + " → ".join(titles) + "</h2>")
         parts.append(f'<p class="label" lang="{lang["tag"]}" dir="{lang["dir"]}">{escape(ui[code]["note"])}</p>')
-        fingerprint = digest(encoded([lang, ui[code]]))
+        fingerprint = digest(encoded([lang, ui[code], replay[code]]))
         parts.append(f'<p><code>{code} · SHA-256 · {fingerprint}</code></p>')
         for i, lesson in enumerate(exercise["lessons"], 1):
             q = lesson["query"]
@@ -100,9 +102,11 @@ On narrow screens the translation follows each reference. Expand the sections yo
         for i, explanation in enumerate(lang["explain"]):
             parts.append(entry(f"explain.{i + 1}", ref["explain"][i], code, explanation, base))
         parts.append("</details>")
-        parts.append(f'<details><summary>Rozhraní / Interface · {len(ui[code])}</summary>')
+        parts.append(f'<details><summary>Rozhraní / Interface · {len(ui[code]) + len(replay[code])}</summary>')
         for k, s in ui[code].items():
             parts.append(entry(k, ui[base][k], code, s, base))
+        for k, s in replay[code].items():
+            parts.append(entry("replay." + k, replay[base][k], code, s, base))
         parts.append('</details><p class="top"><a href="#top">Nahoru / Back to top</a></p></section>')
     parts.append("</main></body></html>\n")
     return "\n".join(parts).encode()

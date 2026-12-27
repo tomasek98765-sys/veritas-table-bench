@@ -11,7 +11,7 @@ Choose a language at the top of the [README](README.md) or open [Veritas-Languag
 
 For a correction, include the language and region, the file or screen, the original phrase, your proposed wording and how it changes the reader’s interpretation. Give a public example from the sample table. Omit private workspaces, responses, clipboard contents and personal data. Say which parts you reviewed. Structural checks alone cannot establish fluent wording or equivalence.
 
-The translated guides live in **docs/readme/**, with English and Czech at the root. Edit interface labels in **tools/world/interface/** and prompts in **veritas/world/languages/**. Rebuild the page with `python -BS -m tools.world.page`. Follow the [language checks](DEVELOPMENT.md) before proposing a change. Never replace archived prompts or use a changed translation to update a recorded result.
+The translated guides live in **docs/readme/**, with English and Czech at the root. Edit interface labels in **tools/world/interface/** and prompts in **veritas/world/languages/**. The pressure replay uses **tools/world/recording.json** and shared labels from **tools/world/hosted.json**. Check the original question and the explanation separately. Keep the two archived prompts and replies intact. Rebuild the page with `python -BS -m tools.world.page`. Follow the [language checks](DEVELOPMENT.md) before proposing a change. Never replace archived prompts or use a changed translation to update a recorded result.
 
 ## First contribution
 

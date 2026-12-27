@@ -38,10 +38,10 @@
 <details>
 <summary>ڈاؤن لوڈ</summary>
 
-ورژن **1.1.0** · فائلیں ZIP سے نکالیں اور نیچے دی گئی فائل کھولیں۔
+ورژن **1.2.0** · فائلیں ZIP سے نکالیں اور نیچے دی گئی فائل کھولیں۔
 
-- [آف لائن ایپ (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) ← **Veritas-Languages.html**
-- [سوالوں کے تمام 12 مجموعے (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
+- [آف لائن ایپ (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) ← **Veritas-Languages.html**
+- [سوالوں کے تمام 12 مجموعے (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
 سورس کوڈ GitHub پر **Source code (zip)** میں ملتا ہے۔ [دیگر فائلیں اور چیک سم (انگریزی)](../../docs/downloads.md)
 
@@ -74,6 +74,8 @@
 
 > [چیک زبان کے سوال s09](../../experiments/constrained/README.md) میں دونوں ماڈلوں نے درست دباؤ **<span dir="ltr">99.32 kPa</span>** بتایا۔ [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) نے مطلوبہ قطار SVP-861 کی جگہ واضح طور پر خارج کی گئی قطار SVP-672 کا حوالہ دیا۔ [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) نے کسی قطار کا حوالہ نہیں دیا۔
 
+**[اے آئی کی غلطی دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#ur)**
+
 ## اپنا اے آئی ماڈل آزمائیں
 
 **[اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur)** · نئی گفتگو میں ہدایات نقل کریں اور پہلا جواب بغیر تبدیلی کے یہاں چسپاں کریں۔ تمام 12 سوال جانچنے کے لیے یہ مراحل اپنائیں۔
@@ -103,7 +105,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > ایک [الگ ٹیسٹ میں Qwen3-1.7B (انگریزی)](../../experiments/gguf/corrections.md) نے **B06** کی درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ آخر میں ایک اضافی علامتِ اقتباس کی وجہ سے JSON درست نہیں رہا اور Veritas نے حوالے کی جانچ سے پہلے ہی جواب مسترد کر دیا۔
 
-[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
+[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
 
 </details>
 

@@ -10,6 +10,7 @@ from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES, PROTOCOL
 from veritas.world.catalog import CATALOG, instructions
 from veritas.world.engine import Project, SAMPLE, build, parse_csv
+from .recording import labels as replay_labels
 from .page import interface
 from veritas.world.results import practice, report
 
@@ -76,6 +77,7 @@ def matrix() -> dict:
     """Check all prompt choices in both tracks plus the two automatic mixed sets."""
     rows = parse_csv(SAMPLE)
     ui = interface()
+    replay = replay_labels()
     condition_hashes = {}
     seen = set()
     for track in ("text", "structured"):
@@ -99,13 +101,14 @@ def matrix() -> dict:
     counts = Counter(c["gold"]["status"] for c in project.cases)
     return dict(protocol=PROTOCOL, note="Mechanical checks only. No human approval or model measurement.",
                 languages=list(LANGUAGES), tracks=["text", "structured"],
+                replay_labels={code: len(replay[code]) for code in LANGUAGES},
                 interface_labels={code: len(ui[code]) for code in LANGUAGES},
                 question_instruction_track_combinations=len(LANGUAGES) ** 2 * 2,
                 distinct_requests=len(seen), packet_sha256=condition_hashes,
                 sample=dict(rows=len(rows), questions=len(project.cases), statuses=dict(counts),
                             pairs=len(checks["runs"][0]["pairs"]),
                             practice=[r["summary"] for r in checks["runs"]]),
-                locale_sha256={c: digest(encoded([CATALOG[c], ui[c]])) for c in LANGUAGES})
+                locale_sha256={c: digest(encoded([CATALOG[c], ui[c], replay[c]])) for c in LANGUAGES})
 
 
 if __name__ == "__main__":

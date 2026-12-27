@@ -36,10 +36,10 @@ Lors d’un [test par lots dont les réponses ont été conservées](../../docs/
 <details>
 <summary>Téléchargements</summary>
 
-Veritas **1.1.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
+Veritas **1.2.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
 
-- [Application hors ligne (ZIP, 87 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-Languages-1.1.0.zip) → **Veritas-Languages.html**
-- [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/Veritas-1.1.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Application hors ligne (ZIP, 106 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-Languages-1.2.0.zip) → **Veritas-Languages.html**
+- [Les 12 séries de questions (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/Veritas-1.2.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md)
 
@@ -72,6 +72,8 @@ Veritas a rejeté les deux réponses à la seconde question. Le chiffre correspo
 
 > Pour la [question s09 en tchèque](../../experiments/constrained/README.md), les deux modèles ont donné la bonne pression de **99,32 kPa**. [Qwen3-1.7B](../../experiments/constrained/original/qwen/responses.jsonl#L25) a cité la ligne SVP-672, explicitement exclue, au lieu de SVP-861. [SmolLM3-3B](../../experiments/constrained/original/smol/responses.jsonl#L25) n’a cité aucune ligne.
 
+**[Revoir l’erreur de l’IA](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s09#fr)**
+
 ## Testez votre IA
 
 **[Vérifier une réponse de votre IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#fr)** · Copiez la consigne dans une nouvelle conversation et collez la première réponse telle quelle. Pour tester les 12 questions, suivez ces étapes.
@@ -97,7 +99,7 @@ Depuis le répertoire source, exécutez `python -BS -m tools.lab practice --out 
 
 > Lors d’un [test distinct de Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), la valeur indiquée pour **B06** était correcte (**−0,120 m**). Un guillemet de trop a rendu le JSON invalide. Veritas s’est donc arrêté avant de vérifier la source.
 
-[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/veritas_table_bench-1.1.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.1.0/SHA256SUMS) · [Code source de START.html](../../START.html)
+[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/veritas_table_bench-1.2.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.2.0/SHA256SUMS) · [Code source de START.html](../../START.html)
 
 </details>
 

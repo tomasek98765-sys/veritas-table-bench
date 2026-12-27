@@ -18,6 +18,7 @@ from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
 from veritas.world.results import practice, report, restore, rules, save
 from .board import studies
+from .recording import build as recordings
 from .hosted import labels, single_cases
 from .page import SUPPORT, interface, page, tutorial
 
@@ -515,6 +516,146 @@ def check_support(tab):
     other.close()
 
 
+def replay_tour(tab, out: Path, *, mobile, hosted):
+    """Check all four original first replies and a private attempt for both prompts."""
+    data = recordings()
+    tab.evaluate(LOCAL_CONTROLS)
+    action = "tap" if mobile else "click"
+
+    def click(name):
+        getattr(tab.locator("#replay-" + name), action)()
+
+    def row(role):
+        return tab.locator("#replay-rows tr.is-" + role).get_attribute("data-row")
+
+    def check_model(case, model, code):
+        sample = data["cases"][case]
+        raw = sample["replies"][model]
+        local = data["labels"][code]
+        description = f"{code} {case} {model}"
+        require(tab.locator("#replay-question").text_content() == sample["item"]["question"], description)
+        require(tab.locator("#replay-prompt").input_value() == sample["request"]["prompt"], "prompt changed")
+        require(tab.locator(".replay-output").text_content() == raw["output"], "archived first output changed")
+        require(tab.locator("#replay-verdict .replay-summary.is-good").count() == int(raw["passed"]), description)
+        if raw["failure"]:
+            require(not tab.locator(".replay-detail").count(), "must not score malformed contents")
+            reason = "invalid"
+        else:
+            require(tab.locator("#replay-number.is-good").count() == 1, description + " measurement")
+            require(tab.locator("#replay-citation.is-good").count() == int(raw["passed"]), description)
+            reason = "matched" if raw["passed"] else "same" if model == "qwen" else "missing"
+        require(tab.locator(".replay-summary p").first.text_content() == local[reason], description + " reason")
+        require(row("both" if raw["passed"] else "expected") == "SVP-861", description + " requested")
+        require(row("cited" if reason == "same" else "excluded") == "SVP-672", description + " excluded")
+        if hosted:
+            links = tab.locator(".replay-links a").evaluate_all("list=>list.map(x=>x.href)")
+            require(len(links) == 3 and all("/blob/" + data["commit"] + "/" in href for href in links),
+                    "immutable sources")
+            require(links[0].endswith("questions.jsonl#L" + str(sample["line"])) and
+                    links[1].endswith(data["models"][model]["path"] + "#L" + str(raw["line"])), description)
+            report_link(tab, code, "replay")
+        else:
+            require(not tab.locator('a[href^="http"]').count(), "an offline recording must not link out")
+        layout(tab, description)
+
+    click("open")
+    for code in LANGUAGES:
+        switch(tab, code)
+        print("replay", "touch" if mobile else "desktop", code, flush=True)
+        for case in ("s09", "s10"):
+            click("case-" + case)
+            for model in ("qwen", "smol"):
+                click("model-" + model)
+                check_model(case, model, code)
+                if case == "s09" and model == "qwen" and code in ("cs", "en", "ar", "ja"):
+                    shot(tab, out, ("touch-" if mobile else "desktop-") + code + "-replay")
+            tab.locator("#replay-raw summary").click()
+            layout(tab, code + " original")
+            tab.locator("#replay-raw summary").click()
+            click("table")
+            require(tab.locator("#replay-rows tbody tr").count() == 10, "full table")
+            require(tab.locator("#replay-table").get_attribute("aria-expanded") == "true", "expanded")
+            layout(tab, code + " rows")
+            click("table")
+            require(tab.locator("#replay-rows tbody tr").count() == 2, "focused rows")
+            click("copy")
+            sample = data["cases"][case]
+            require(tab.evaluate("probe.text") == sample["request"]["prompt"], "copy the original only")
+            require(tab.locator("#replay-copied").text_content() == LOCALE[code]["copied"], "copy status")
+            if hosted:
+                require(tab.locator(".replay-links a").count() == 2, "no attribution to a model for user input")
+            field = tab.locator("#replay-input")
+            require(field.input_value() == "", "no pre-filled answer")
+            valid = {k: v for k, v in sample["item"]["gold"].items() if k != "pair"}
+            field.fill(encoded(valid).decode())
+            click("evaluate")
+            require(tab.locator(".replay-summary.is-good").is_visible() and row("both") == "SVP-861", "correct")
+            layout(tab, code + " own reply")
+            field.fill(encoded(dict(valid, citations=["SVP-792"])).decode())
+            require(not tab.locator("#replay-verdict").count(), "editing must clear stale grades")
+            click("evaluate")
+            require(row("cited") == "SVP-792" and row("expected") == "SVP-861", "show other cited row")
+            require(tab.locator("#replay-rows tbody tr").count() == 3, "extra evidence")
+            layout(tab, code + " new citation")
+            click("clear")
+            require(not tab.locator("#replay-verdict").count() and not field.input_value(), "cleared")
+    click("back")
+    require(tab.locator("#task").is_visible() and not urlsplit(tab.url).query, "back to practice")
+
+
+def replay_edges(browser, data: bytes, *, hosted):
+    samples = recordings()["cases"]
+    with isolated(browser, data, mobile=True, shortcut="?replay=s10&model=smol#ja") as tab:
+        tab.evaluate(LOCAL_CONTROLS)
+        require(tab.locator("#language").input_value() == "ja", "UI shortcut")
+        require(tab.locator(".replay-output").text_content() == samples["s10"]["replies"]["smol"]["output"],
+                "case and model shortcut")
+        tab.locator("#replay-repeat").click()
+        require(tab.locator("#replay-rows tr.is-cited").count() == 0, "invalid is not a citation error")
+        tab.evaluate("probe.copy=false")
+        tab.locator("#replay-copy").click()
+        require(tab.locator("#replay-prompt").evaluate(
+            "e=>e===document.activeElement&&e.selectionStart===0&&e.selectionEnd===e.value.length"),
+            "manual copy selects original prompt")
+        value = "PRIVATE_SENTINEL <img src=x onerror=alert(1)>"
+        field = tab.locator("#replay-input")
+        field.fill(value)
+        tab.locator("#replay-evaluate").click()
+        require(not tab.locator("img").count() and not tab.locator(".replay-detail").count(),
+                "invalid reply is never markup")
+        switch(tab, "ar")
+        require(field.input_value() == value, "UI switch preserves the same task")
+        tab.locator("#replay-case-s09").click()
+        require(not field.input_value() and not tab.locator("#replay-verdict").count(), "isolated drafts")
+        field.fill(samples["s10"]["replies"]["qwen"]["output"])
+        tab.locator("#replay-evaluate").click()
+        require(tab.locator(".replay-summary h2").text_content() == LOCALE["ar"]["wrong_id"], "wrong request")
+        tab.locator("#replay-case-s10").click()
+        require(field.input_value() == value and tab.locator(".replay-summary h2").text_content()
+                == LOCALE["ar"]["invalid_format"], "restored draft with its grade")
+        require(tab.evaluate("Object.values(localStorage)") == ["ar"], "only language persists")
+        require("PRIVATE" not in tab.url and tab.locator('a[href*="PRIVATE"]').count() == 0, "no private links")
+        if hosted:
+            report_link(tab, "ar", "replay")
+            tab.locator("#replay-board").click()
+            require(tab.locator("#study-constrained").get_attribute("aria-pressed") == "true", "study")
+            tab.locator("#board-replay").click()
+            require(parse_qs(urlsplit(tab.url).query) == {"replay": ["s09"]}, "only the recording selector")
+        tab.locator("#tab-build").click()
+        require(tab.locator("#csv").is_visible() and not urlsplit(tab.url).query, "exit replay")
+    with isolated(browser, data, shortcut="?replay=__proto__&model=toString#en") as tab:
+        require(tab.locator("#task").is_visible(), "unknown selectors do not run")
+        tab.locator("#choice-1").click()
+        tab.locator("#replay-open").click()
+        tab.locator("#replay-back").click()
+        require(tab.locator("#choice-1.positive").is_disabled(), "quiz retained")
+    with isolated(browser, data, secure=False) as tab:
+        tab.locator("#replay-open").click()
+        tab.locator("#replay-copy").click()
+        require(tab.locator("#replay-prompt").input_value() == samples["s09"]["request"]["prompt"],
+                "opaque document prompt")
+
+
 def check(browser, data: bytes, out: Path, *, hosted=False):
     results = {}
     for secure in (True, False):
@@ -527,6 +668,9 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     for mobile in (False, True):
         with isolated(browser, data, mobile=mobile) as tab:
             tour(tab, out, mobile=mobile, hosted=hosted)
+        with isolated(browser, data, mobile=mobile) as tab:
+            replay_tour(tab, out, mobile=mobile, hosted=hosted)
+    replay_edges(browser, data, hosted=hosted)
     if hosted:
         with isolated(browser, data) as tab:
             check_support(tab)
@@ -548,7 +692,8 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     print("browser preferences", flush=True)
     selected = preferences(browser, data)
     return dict(html_sha256=digest(data), browser=browser.version, languages=list(LANGUAGES),
-                preferences=selected,
+                preferences=selected, recording=dict(cases=["s09", "s10"], models=["qwen", "smol"],
+                                                     views=len(LANGUAGES) * 2 * 4, local_attempts=True),
                 layouts=["1320x880", "320x760 touch simulation"], roundtrip=results,
                 external_network_requests=0, scripts_disabled=True)
 
