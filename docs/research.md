@@ -2,6 +2,12 @@
 
 [Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md) · [Paired Qwen2.5 study](../experiments/matched/README.md)
 
+## Relay-48
+
+[Open five recorded models](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · [Evidence and independent checks](../experiments/relay/RESULTS.md)
+
+The same four fictional rows produce 12 questions. Reverse the rows, rephrase the prompt or make both changes. Switch between Czech and English while keeping the same case. The five model configurations contributed 480 first replies. The variants share the same source rows, so treat them as repeated observations.
+
 ## Open an example
 
 Start with [three questions](demo/FirstSteps.html) without installation. Choose an answer for a tied value, a conflict and a missing name. Without JavaScript, open the explanation after each question. Continue with [your own CSV](lab.md), [return checks](returns.md) or [version support](compatibility.md).

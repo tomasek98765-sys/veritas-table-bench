@@ -10,7 +10,8 @@ git diff --exit-code -- Veritas-Languages.html
 python -BS -m tools.world.audit
 python -BS -m unittest -v tests.test_readme_languages tests.test_world_languages tests.test_world_portable tests.test_world_results tests.test_world_audit tests.test_world_package tests.test_world_page tests.test_world_recording
 python -BS -m unittest -v tests.test_world_guided tests.test_world_robust tests.test_world_indicators tests.test_ci_suite
-python -BS -m unittest -v experiments.relay.test_plan experiments.relay.test_audit
+python -BS -m unittest -v experiments.relay.test_plan experiments.relay.test_audit experiments.relay.test_results tests.test_relay_delivery
+python -BS -m experiments.relay.verify --out runs/relay
 python -BS -m tools.check_history ../downloads
 python -B -m tools.world.check_guide
 python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/language-ui
@@ -18,6 +19,8 @@ python -B -m tools.check_delivery ../Veritas-1.5.0
 ~~~
 
 The guided test compares the Python and JavaScript engines on the same captured bytes. Exercise the four variants, all five output positions, default report redaction, explicit history saves, a denied storage read, export and restore. Verify the downloadable HTML and its hosted counterpart separately. Update both pins in **docs/downloads.md** and only the new entry in **tools/verify_release.py** when the reviewed page changes.
+
+The [Relay-48 review](experiments/relay/RESULTS.md) must reproduce all 480 receipt-backed first replies, every per-prompt result and both sets of charts. Validate the original plan, manifests and report digests before rebuilding the demo. Check the English and Czech reproduction commands in fresh directories. For original inputs, keep the prompt-only reader folder separate from captures, scores, tests and answer keys. New measurements need their own identity.
 
 Use a local copy of the twelve previous stable version directories for the history check. Run the delivery check on a verified extraction of the new full ZIP. For the small download, run `python -IBS tools/verify_release.py runs/dist --only languages` from trusted source. The app bytes must match across source, small ZIP and full ZIP. Check the sample packet and review its prompts before updating the approved digests. Retain the original case IDs, selector values, units and response files when reviewing earlier studies.
 

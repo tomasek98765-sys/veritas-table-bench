@@ -78,7 +78,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 **[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Začni třemi otázkami pro jeden až pět modelů. Každé zadání pošli do nového chatu a vlož první odpověď beze změn. V grafu vyber chybu a zkontroluj citované řádky. Přehled si ulož jako HTML nebo PDF.
 
-[Prohlédnout pět modelů na stejném testu](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs) · Relay-48 · EN/CS · Q8_0
+[Prohlédnout pět modelů na stejném testu](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.cs.md)
 
 [Prohlédnout zaznamenané porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#cs) · [Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs) · [Čtyři modely na stejných otázkách · Meter-24](https://tomasek98765-sys.github.io/veritas-table-bench/meters/cs.html)
 

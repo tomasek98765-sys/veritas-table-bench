@@ -128,6 +128,10 @@ Rebuild the studies and demos from the original replies
 
 cd developer
 python -BS -m tools.recheck --collection
+
+Relay-48 · Přepočet bez spuštění modelů / Recheck without running models
+python -BS -m experiments.relay.verify
+experiments/relay/RESULTS.cs.md · experiments/relay/RESULTS.md
 """
 
 

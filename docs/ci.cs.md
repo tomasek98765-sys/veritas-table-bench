@@ -22,6 +22,10 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 
 Očekávej kód **1**, dvanáct ztracených správných odpovědí a dvanáct nepodložených čísel. Obě chyby nastaly na stejných dvanácti otázkách. V **runs/rejected/junit.xml** selžou tři ze čtyř kontrol. Chybný formát sledujeme samostatně a body za něj nedáváme.
 
+## Relay-48
+
+[Porovnej dvojici modelů z původních odpovědí](../experiments/relay/RESULTS.cs.md) bez nového běhu modelu či API. V kořeni repozitáře spusť `python -BS -m experiments.relay.verify --out runs/relay`. Příkaz ověří všech pět modelů a vytvoří dva testy pro průvodce. Každý jazyk dostane vlastní složku **reader/** pouze se zadáními a složku **captures/** s původními odpověďmi. Průvodce zobrazí výsledky všech pěti modelů. Při automatické kontrole se limity vztahují na poslední model a případná zhoršení se porovnávají s prvním.
+
 ## Meter-24
 
 [Otevři čtyři zaznamenané testy](https://tomasek98765-sys.github.io/veritas-table-bench/meters/cs.html) · [Záznamy SmolLM2](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/RESULTS.md#česky) · [Navazující test Qwen3](https://github.com/tomasek98765-sys/veritas-table-bench/blob/studies/guided-meters-qwen-1.4.0/experiments/meters/RESULTS.md#česky)

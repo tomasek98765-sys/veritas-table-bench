@@ -402,6 +402,18 @@ def check_replay(source):
             "different Signal-48 prompts, collection protocol, first replies or results")
 
 
+def check_relay(source):
+    """Match the registered materials, every first reply and the replay without executing the ZIP."""
+    records = {name: data for name, data in source.items()
+               if name.startswith("experiments/relay/") and not name.endswith(".md")}
+    require(sha256(inventory(records)).hexdigest() == "7bdfd171adc42cf9547bd401eb6226c9f12e8c1228287032044f864a4cd59e2d",
+            "different Relay-48 plan, evidence, auditor or results")
+    results = sha256(records["experiments/relay/results.json"]).hexdigest().encode()
+    for lang in ("", ".cs"):
+        require(results in source.get(f"experiments/relay/RESULTS{lang}.md", b""),
+                "missing Relay-48 report or results digest")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -450,6 +462,8 @@ def collection_source(files, version, wheel):
         check_languages(files, source, version)
     if version in ("1.3.0", "1.4.0", "1.5.0"):
         check_replay(source)
+    if version == "1.5.0":
+        check_relay(source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

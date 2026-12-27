@@ -9,6 +9,10 @@ that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
 Open [a case with conflicting evidence](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en). Under **Feedback on this question**, choose scoring, translation or navigation. Check the public example, open the GitHub draft and describe one thing that was hard to understand. Any language is welcome. GitHub publishes only after you submit. To keep the example private, use [the offline commands](docs/replay-case.md) instead.
 
+For [Relay-48](experiments/relay/RESULTS.md), open a case in the public demo and copy the address after selecting the question. Include the model letter (A–E), the question language and the case number. For an order or wording change, include both case numbers. You can compare the first replies with the [recorded verdicts](experiments/relay/verdicts.jsonl) without running a model.
+
+For a problem with your own table, reproduce it with fictional rows before sharing. Saved tests can include prompts and replies. History exports include timestamps, series labels and request fingerprints. Keep those files private.
+
 ## Review a translation
 
 Choose a language at the top of the [README](README.md) or open [Veritas-Languages.html](Veritas-Languages.html) locally. The full ZIP includes **languages/REVIEW.html** with side-by-side examples. Try the three questions first. Check that the ID, name, unit, missing field and contradiction mean the same thing in the two languages. Pay special attention to Arabic and Urdu numbers, commands and table direction.

@@ -80,7 +80,7 @@
 
 **[اپنے AI کو آزمائیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ur)** · شروع میں زیادہ سے زیادہ پانچ ماڈلز کو تین سوال دیں۔ ہر ہدایت کے لیے نئی چیٹ کھولیں اور پہلا جواب جوں کا توں پیسٹ کریں۔ چارٹ کی پٹی منتخب کر کے حوالہ دی گئی قطاریں دیکھیں۔ رپورٹ HTML یا PDF میں محفوظ کریں۔
 
-[ایک ہی ٹیسٹ میں پانچ ماڈل دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ur) · Relay-48 · EN/CS · Q8_0
+[ایک ہی ٹیسٹ میں پانچ ماڈل دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ur) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [ریکارڈ شدہ موازنہ دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ur) · [اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur) · [ایک جیسے سوالات پر چار ماڈل · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 

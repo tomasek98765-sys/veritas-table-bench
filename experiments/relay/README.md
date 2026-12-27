@@ -4,6 +4,10 @@
 
 R-17 and R-71 both read 4.60 kW. Can a reader cite the right one when the name comes first? Does a change of row order affect the decision when the two selectors disagree?
 
+**[Results and replay](RESULTS.md) · [Výsledky a přepočet](RESULTS.cs.md)** · [Five recorded models](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · [Pět modelů česky](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs)
+
+All five readers completed the registered run. The [original plan](https://github.com/tomasek98765-sys/veritas-table-bench/tree/d31d05251552544da7b3222f10ba293cf9572eab/experiments/relay) and the procedure below describe the design before collection. Each of the 480 outputs is retained.
+
 ## Registration
 
 Freeze these files on GitHub and verify the plan digest there before the first completion. This public probe is separate from [Twin rows](../twins/STATUS.md) and Meter-24. No interrupted attempt is repeated here. The data are synthetic, deliberately small and public, with no claim of a hidden holdout.

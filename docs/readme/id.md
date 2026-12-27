@@ -78,7 +78,7 @@ Veritas menandai kedua jawaban untuk pertanyaan kedua sebagai salah. Angka itu c
 
 **[Uji AI Anda sendiri](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#id)** · Mulai dengan tiga pertanyaan untuk maksimal lima model. Buka percakapan baru untuk setiap perintah dan tempel jawaban pertama tanpa perubahan. Pilih batang pada grafik untuk memeriksa baris rujukan. Simpan laporan sebagai HTML atau PDF.
 
-[Lihat lima model pada tes yang sama](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#id) · Relay-48 · EN/CS · Q8_0
+[Lihat lima model pada tes yang sama](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#id) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [Lihat contoh perbandingan](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#id) · [Periksa satu jawaban AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#id) · [Empat model dengan pertanyaan yang sama · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 

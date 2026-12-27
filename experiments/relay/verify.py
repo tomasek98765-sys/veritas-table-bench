@@ -11,6 +11,8 @@ from .analysis import replay
 from .receipts import HOME, LANGS, LETTERS, archive, expect, frozen
 from .register import lines
 
+RESULTS_SHA256 = "ef95e313b670cdb8cad9201f367ebc3cd60136bea89abe9f56c28083afd9f91a"
+
 
 def derive(folder=HOME / "original"):
     plan, projects, requests = frozen()
@@ -27,7 +29,9 @@ def documents(result):
 
 def checked():
     result = derive()
-    for path, data in documents(result).items():
+    docs = documents(result)
+    expect(digest(docs["results.json"]) == RESULTS_SHA256, "evidence differs from the published results")
+    for path, data in docs.items():
         expect(read_file(HOME / path) == data, f"changed evidence or results for {path}")
     return result
 

@@ -78,7 +78,7 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 **[Test your own AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en)** · Start with three questions for up to five models. Use a fresh chat for every prompt and paste back the first reply unchanged. Select a bar to check the cited rows. Save a report as HTML or PDF.
 
-[See five models on the same test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · Relay-48 · EN/CS · Q8_0
+[See five models on the same test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.md)
 
 [Explore a recorded comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#en) · [Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en) · [Four models on the same questions · Meter-24](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
 

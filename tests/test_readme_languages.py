@@ -155,7 +155,9 @@ class Readmes(unittest.TestCase):
             question_lang = "cs" if code == "cs" else "en"
             relay = f"{DEMO}?guide=relay&set={question_lang}#{code}"
             self.assertEqual([name for name, url in links if url == relay], [copy["relayOpen"]], code)
-            self.assertIn("Relay-48 · EN/CS · Q8_0", visible, code)
+            evidence = "RESULTS.cs.md" if code == "cs" else "RESULTS.md"
+            reports = [(GUIDES[code].parent / href).resolve() for name, href in links if name == "Relay-48 · EN/CS · Q8_0"]
+            self.assertEqual(reports, [ROOT / "experiments" / "relay" / evidence], code)
             self.assertIn("PDF", visible, code)
             example = DEMO + ("meters/cs.html" if code == "cs" else "meters/")
             examples = [label for label, href in links if href == example]

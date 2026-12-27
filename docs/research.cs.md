@@ -2,6 +2,12 @@
 
 [English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md) · [Dvojice Qwen2.5](../experiments/matched/README.cs.md)
 
+## Relay-48
+
+[Otevři pět zaznamenaných modelů](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs) · [Doklady a přepočet](../experiments/relay/RESULTS.cs.md)
+
+Čtyři smyšlené řádky stačí na 12 otázek. Otoč pořadí řádků, změň znění otázky nebo použij obě změny. U stejného případu můžeš přepínat mezi češtinou a angličtinou. Pět konfigurací poskytlo 480 prvních odpovědí. Varianty sdílejí zdrojové řádky, proto jde o opakovaná pozorování.
+
 ## Otevři si ukázku
 
 Zkus [tři otázky](demo/FirstSteps.cs.html) bez instalace. Každá nabízí tři odpovědi. Ověř si správný řádek, rozpor a chybějící údaj. Když nemáš JavaScript, otevři vysvětlení pod otázkou. Pokračuj [vlastní tabulkou](lab.cs.md), [kontrolou odevzdaných souborů](returns.cs.md) nebo [ověřením balíčku](compatibility.cs.md).

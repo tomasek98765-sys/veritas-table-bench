@@ -22,6 +22,10 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 
 Expect exit **1**, 12 lost passes and 12 unsupported numeric answers. The same 12 questions account for both counts. In **runs/rejected/junit.xml**, three of four checks fail. A raw format error is a separate failure and earns no credit.
 
+## Relay-48
+
+[Replay a pair of recorded readers](../experiments/relay/RESULTS.md) without a model or API. From the repository root, `python -BS -m experiments.relay.verify --out runs/relay` validates all five readers and creates two tests for the guide. Each language has a separate **reader/** directory with only the requests and a **captures/** directory with the original replies. The guide evaluates all five. A CI gate checks the final reader and uses the first one as the baseline for regressions.
+
 ## Meter-24
 
 [Open four recorded tests](https://tomasek98765-sys.github.io/veritas-table-bench/meters/) · [SmolLM2 records](https://github.com/tomasek98765-sys/veritas-table-bench/blob/b6ea8dae3305d925419b0cb875c57396a3dc058c/experiments/meters/RESULTS.md) · [Qwen3 follow-up](https://github.com/tomasek98765-sys/veritas-table-bench/blob/studies/guided-meters-qwen-1.4.0/experiments/meters/RESULTS.md)
