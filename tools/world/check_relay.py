@@ -1,0 +1,71 @@
+"""Verify read-only public shortcuts with the same prompts in both language blocks."""
+from __future__ import annotations
+
+import json
+from urllib.parse import parse_qs, urlsplit
+
+from veritas.world import LANGUAGES
+from .check_ui import download, isolated, layout, require, switch
+
+
+def verify(browser, data: bytes, *, hosted, registered: dict):
+    for mobile in (False, True):
+        start = "?guide=relay&set=en&case=r17#cs"
+        with isolated(browser, data, mobile=mobile, shortcut=start) as tab:
+            def active(case, code):
+                tab.locator("#guide-bar-4").wait_for()
+                heading = tab.inner_text("#guide-detail-question")
+                require(case in heading, f"relay case {case}, found {heading}")
+                require(tab.locator(".guide-side").count() == 5, "five public readers")
+                require(not tab.locator("#guide-save,#guide-file,#guide-join,#guide-history").count(),
+                        "read only")
+                require(not tab.locator("main img").count(), "escaped raw strings")
+                require(tab.locator("#guide-relay-language").input_value() == code, "prompt language")
+                params = parse_qs(urlsplit(tab.url).query)
+                require(params == {"guide": ["relay"], "set": [code], "case": [case]}, "public-only link")
+                question = tab.locator("#guide-detail-prompt").input_value()
+                body = json.loads(question.splitlines()[-1])
+                require(body["questions"][0]["lang"] == code, "original prompt")
+                n = registered[code]["requests"].index(question)
+                for i, reader in enumerate(registered[code]["outputs"]):
+                    raw = tab.locator(f"#guide-raw-{i} pre").text_content()
+                    require(raw == reader[n], "unchanged reply from the correct row")
+                layout(tab, "relay " + case + code)
+                return body
+
+            original = active("r17", "en")
+            tab.click("#guide-variant-3")
+            changed = active("r20", "en")
+            require(original["questions"][0]["id"] == changed["questions"][0]["id"] and
+                    original["rows"] == changed["rows"][::-1], "reversal and stable echo")
+            tab.select_option("#guide-relay-language", "cs")
+            translated = active("r20", "cs")
+            require(changed["rows"] == translated["rows"], "same rows in other language")
+            require(tab.evaluate("localStorage.length") == 0, "no automatic record of a replay")
+            for ui in (LANGUAGES if mobile and not hosted else ["ar", "ja"]):
+                switch(tab, ui)
+                require(translated == active("r20", "cs"), "interface language cannot change prompt")
+            if mobile and not hosted:
+                compact = download(tab, "guide-report").decode()
+                require("Relay-48" in compact and "<script" not in compact.lower(), "standalone report")
+                require(compact.count('class="gr-item"') == 48 and "<pre" not in compact, "48 public outcomes")
+            tab.click("#guide-return")
+            require(parse_qs(urlsplit(tab.url).query) == {"guide": ["1"]}, "leave recorded view")
+            tab.click("#guide-relay")
+            tab.locator("#guide-bar-4").wait_for()
+            require("r01" in tab.inner_text("#guide-detail-question"), "recover original public view")
+    with isolated(browser, data, mobile=True, shortcut="?guide=relay&case=x&set=unknown#de") as tab:
+        tab.locator("#guide-bar-4").wait_for()
+        require("r01" in tab.inner_text("#guide-detail-question"), "reject unknown selectors")
+        require(tab.locator("#guide-relay-language").input_value() == "en", "safe language default")
+    print("Both sets of five recorded readers, four views and read-only links OK", hosted, flush=True)
+
+
+def reference(result):
+    from veritas.world import guided
+    out = {}
+    for code, raw in result["sessions"].items():
+        project, mode, runs = guided.restore(raw)
+        out[code] = {"requests": [r["prompt"] for r in project.packet.records],
+                     "outputs": [[r["output"] for r in reader["replies"]] for reader in runs]}
+    return out

@@ -188,3 +188,12 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
   .guide-main .guide-drill #guide-evidence {padding-inline:.55rem}
   .guide-main .guide-drill #guide-evidence summary {margin-inline:-.55rem;padding-inline:.7rem}
 }
+
+.guide-relay,.guide-relay:hover {background:#075a4e}
+.guide-relay .guide-archive-text bdi {color:#b4f4d8}
+.guide-relay-tools {margin-block-end:1.55rem}
+.guide-relay-tools select {inline-size:auto;min-width:9.6rem}
+.guide-relay-tools .caption {font-size:.92rem}
+@media (max-width:38rem) {
+  .guide-relay-tools .actions,.guide-relay-tools select {width:100%}
+}

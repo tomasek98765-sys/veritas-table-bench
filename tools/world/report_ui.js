@@ -75,7 +75,7 @@ const GuideReport=(()=>{
     section.append(el("h2","",t.details));
     for (const row of cases) {
       const {entry:c,index}=row;
-      const name=view.study?bdi(row.source,"ltr"):bdi(count(index+1));
+      const name=view.study||view.relay?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
       group.append(el("h3","",t.question," ",name," · ",bdi(catalog[c.lang].name)," · ",t[c.gold.status]));
       if(c.variant!==undefined) group.append(el("p","gr-meta",t[I.variants[c.variant]],full?bdi(" · "+c.echo):""));

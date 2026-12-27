@@ -7,10 +7,11 @@ const GuideReview=(()=>{
   }
   function exportPanel(view) {
     // Opt in per render. Switching tests, languages or reports restores the privacy default.
-    const note=tag(el("p","help",t.shareSafe),"guide-share-note");
+    const compact=view.study||view.relay?t.reportNote:t.shareSafe;
+    const note=tag(el("p","help",compact),"guide-share-note");
     note.setAttribute("role","status");
     const option=check("guide-full",t.privateReport,false,yes=>{
-      note.textContent=yes?t.shareWarning+" "+t.privateNote:t.shareSafe;
+      note.textContent=yes?t.shareWarning+" "+t.privateNote:compact;
       note.classList.toggle("guide-sensitive",yes);
     });
     const field=option.querySelector("input");
@@ -38,6 +39,7 @@ const GuideReview=(()=>{
   }
   function review(view) {
     const {runs,cases}=view.result;
+    const recorded=!!(view.study||view.relay);
     const box=el("section","panel inside stack guide-drill");
     const groups=I.byVariant(cases);
     const keys=["allResults","failed","invalid","bad_citations","unsafe","rightNumber","formatErrors",
@@ -72,7 +74,8 @@ const GuideReview=(()=>{
     }
     function jump(row) {
       if (!matches(row,filter)) filter="allResults";
-      cursor=cases.filter(r=>matches(r,filter)).indexOf(row);
+      if (recorded) focusCase=row.source;
+      else cursor=cases.filter(r=>matches(r,filter)).indexOf(row);
       draw();
       get("guide-variant-"+row.entry.variant).focus();
     }
@@ -91,14 +94,14 @@ const GuideReview=(()=>{
         picker.options[i].textContent=(names[k]||t[k])+" · "+count(cases.filter(r=>matches(r,k)).length);
       });
       const shown=cases.filter(r=>matches(r,filter));
-      if (view.study) shown.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);
+      if (recorded) shown.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);
       visibleId="";
       const chosen=el("span","guide-picked",names[filter]||t[filter]);
       if(model>=0) chosen.append(" · ",bdi(I.letters[model],"ltr"));
       counter.replaceChildren(chosen,stat(shown.length,cases.length));
       area.replaceChildren();
       if (!shown.length) {
-        if (view.study) GuideUI.navigate("guide");
+        if (recorded) GuideUI.navigate("guide");
         area.append(el("p","",t.noItems));return;
       }
       if (focusCase) {
@@ -107,9 +110,9 @@ const GuideReview=(()=>{
       }
       if (cursor>=shown.length) cursor=0;
       const row=shown[cursor], item=row.entry, rows=row.rows||view.state.project.settings.rows;
-      visibleId=view.study?row.source:"";
-      if (view.study) GuideUI.navigate("guide",visibleId);
-      const name=view.study?row.source:count(row.index+1);
+      visibleId=recorded?row.source:"";
+      if (recorded) GuideUI.navigate("guide",visibleId);
+      const name=recorded?row.source:count(row.index+1);
       const h=tag(el("h3","",t.question," ",bdi(name)," · ",mark(bdi(catalog[item.lang].name),item.lang)),
         "guide-detail-question");
       h.tabIndex=-1;
