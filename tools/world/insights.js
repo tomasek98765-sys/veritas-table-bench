@@ -10,8 +10,8 @@ const GuideInsights=(()=>{
     const gold=row.entry.gold, item=row.items[i], p=item.prediction;
     const valid=!!p&&!item.failure, answer=gold.status==="answer";
     const decisions=valid&&gold.status===p.status;
-    const citationsOff=valid&&(gold.citations.length!==p.citations.length||
-      gold.citations.some(id=>!p.citations.includes(id)));
+    // A numeric answer citing both sides of a conflict also misuses the evidence.
+    const citationsOff=valid&&item.errors.some(k=>k==="missing_citations"||k==="bad_citations");
     return {
       exact:item.passed,decisions,grounded:decisions&&!!gold.citations.length&&!citationsOff,
       unsafe:!answer&&valid&&p.status==="answer",citationsOff,
@@ -168,7 +168,7 @@ const GuideInsights=(()=>{
       else box.append(el("p","",item.failure==="invalid_format"?t.formatHelp:t.unavailable));
     } else if(!item.passed&&p) {
       const f=flags(row,i);
-      if(f.unsafe) box.append(el("strong","",t.unsafe));
+      if(f.unsafe) box.append(el("strong","",t.unsafe),el("p","",t.adviseRisk));
       if(f.rightNumber) box.append(el("strong","",t.rightNumber));
       const missing=expected.filter(x=>!p.citations.includes(x));
       const extra=p.citations.filter(x=>!expected.includes(x));

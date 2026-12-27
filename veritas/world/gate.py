@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from veritas.cli import _new_output
 from veritas.protocol import encoded, object_from, read_file
-from . import guided, results
+from . import guided, indicators, results
 from .engine import MAX_OUTPUT, MAX_SAVE
 
 
@@ -37,6 +37,8 @@ def options(sub) -> None:
     gate.add_argument("--max-invalid", type=_count, default=0, help="maximum invalid replies (default 0)")
     gate.add_argument("--max-unsupported", type=_count, help="maximum numeric answers on conflict or unknown")
     gate.add_argument("--max-regressions", type=_count, help="maximum passes lost from the first to the last reader")
+    gate.add_argument("--max-citation-errors", type=_count, help="maximum replies with missing or bad evidence")
+    gate.add_argument("--max-wrong-evidence", type=_count, help="maximum right values and units with wrong citations")
     gate.add_argument("--max-order-flips", type=_count, help="maximum pass changes on row reversal")
     gate.add_argument("--max-wording-flips", type=_count, help="maximum pass changes after rewording")
     gate.add_argument("--out", type=Path, help="new directory for aggregate gate.json and junit.xml")
@@ -64,16 +66,19 @@ def recheck(data: bytes, external: list[str] | None = None) -> tuple[str, dict]:
 def assess(data: bytes, *, external: list[str] | None = None, expected: str | None = None,
            min_exact: int = 100, max_invalid: int = 0, max_unsupported: int | None = None,
            max_regressions: int | None = None, max_order_flips: int | None = None,
-           max_wording_flips: int | None = None) -> dict:
+           max_wording_flips: int | None = None, max_citation_errors: int | None = None,
+           max_wrong_evidence: int | None = None) -> dict:
     kind, report = recheck(data, external)
     packet = report["project"]["requests_sha256"]
     if expected is not None and (kind == "practice" or packet != expected):
         raise ValueError("expected recorded answers for the pinned requests")
     runs = report["runs"]
+    limits = (max_unsupported, max_regressions, max_order_flips, max_wording_flips,
+              max_citation_errors, max_wrong_evidence)
     if ((len(runs) < 2 and max_regressions is not None)
             or type(min_exact) is not int or not 0 <= min_exact <= 100
             or type(max_invalid) is not int or max_invalid < 0
-            or any(v is not None and (type(v) is not int or v < 0) for v in (max_unsupported, max_regressions, max_order_flips, max_wording_flips))):
+            or any(v is not None and (type(v) is not int or v < 0) for v in limits)):
         raise ValueError("invalid limits or missing baseline")
     # Keep the actual counts in all outputs. A rounded 66.7% must not pass a 67% floor.
     candidate = runs[-1]["summary"]
@@ -87,6 +92,13 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
     if max_unsupported is not None:
         n = candidate["unsafe_answers"]
         checks.append(dict(metric="unsupported", count=n, maximum=max_unsupported, ok=n <= max_unsupported))
+    if max_citation_errors is not None or max_wrong_evidence is not None:
+        score = indicators.measures(runs[-1])
+        for key, name, limit in (("citationsOff", "citation_errors", max_citation_errors),
+                                 ("rightNumber", "wrong_evidence", max_wrong_evidence)):
+            if limit is not None:
+                n = score[key][0]
+                checks.append(dict(metric=name, count=n, maximum=limit, ok=n <= limit))
     stability = runs[-1].get("stability")
     for axis, limit in (("order", max_order_flips), ("wording", max_wording_flips)):
         if limit is None:
@@ -133,7 +145,8 @@ def main(args) -> int:
         result = assess(read_file(args.session, MAX_SAVE), external=extra, expected=args.requests_sha256,
                         min_exact=args.min_exact, max_invalid=args.max_invalid,
                         max_unsupported=args.max_unsupported, max_regressions=args.max_regressions,
-                        max_order_flips=args.max_order_flips, max_wording_flips=args.max_wording_flips)
+                        max_order_flips=args.max_order_flips, max_wording_flips=args.max_wording_flips,
+                        max_citation_errors=args.max_citation_errors, max_wrong_evidence=args.max_wrong_evidence)
         if args.out:
             with _new_output(args.out) as folder:
                 (folder / "gate.json").write_bytes(encoded(result) + b"\n")

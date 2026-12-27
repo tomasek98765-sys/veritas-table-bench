@@ -8,7 +8,7 @@ import sys
 
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
-from . import LANGUAGES, columns, gate, guided
+from . import LANGUAGES, columns, gate, guided, indicators
 from .catalog import CATALOG, question
 from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
 from .results import practice, report, restore, rules, save
@@ -91,6 +91,7 @@ def _guide(args, rows):
     if runs:
         _, result = guided.evaluate(private)
         data["report.json"] = encoded(result) + b"\n"
+        data["metrics.json"] = encoded(indicators.aggregate(result)) + b"\n"
     _deliver(args.out, data)
     print(f"{len(project.cases)} requests | {len(runs)} complete captures | {pin}")
     return 0
