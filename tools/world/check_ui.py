@@ -494,6 +494,17 @@ def check_shortcuts(browser, data):
         require(tab.locator("#task").is_visible() and tab.url == ORIGIN + "#en", "back to practice")
 
 
+def check_popup(other, target, title):
+    """The popup event may arrive while Chromium still has the initial blank page."""
+    try:
+        # Match the entire URL literally, including the feedback query string.
+        other.wait_for_url(lambda url: url == target, wait_until="domcontentloaded", timeout=12000)
+        require(other.title() == title and other.evaluate("window.opener === null"),
+                "expected destination in an isolated tab")
+    finally:
+        other.close()
+
+
 def check_support(tab):
     """Intercept the explicit click in memory. No real GitHub request or account action."""
     target = "https://github.com/tomasek98765-sys/veritas-table-bench"
@@ -509,11 +520,9 @@ def check_support(tab):
     tab.locator("#csv").fill("local draft")
     with tab.expect_popup() as popup:
         tab.get_by_role("link", name=SUPPORT["cs"], exact=True).press("Enter")
-    other = popup.value
-    require(other.title() == "Repository" and other.evaluate("window.opener === null"), "isolated tab")
+    check_popup(popup.value, target, "Repository")
     require(requests == [("GET", target, None, None)], "plain repository link without referrer")
     require(tab.locator("#csv").input_value() == "local draft", "preserved local CSV")
-    other.close()
 
 
 def check_study_return(browser, data):
@@ -586,12 +595,9 @@ def check_feedback_destination(browser, data):
         tab.context.route(target, capture)
         with tab.expect_popup() as popup:
             link.press("Enter")
-        other = popup.value
-        require(other.title() == "Public draft" and other.evaluate("window.opener === null"),
-                "draft opens in an isolated tab")
+        check_popup(popup.value, target, "Public draft")
         require(requests == [("GET", target, None, None)], "no referrer, response text or submission")
         require(tab.locator("#replay-input").input_value() == "PRIVATE_DRAFT", "draft remains local")
-        other.close()
 
 
 def replay_tour(tab, out: Path, *, mobile, hosted):
