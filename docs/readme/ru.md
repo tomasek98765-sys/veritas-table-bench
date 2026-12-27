@@ -36,10 +36,10 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 <details>
 <summary>Скачать</summary>
 
-Veritas **1.3.0** · Распакуйте ZIP-архив и откройте указанный файл.
+Veritas **1.4.0** · Распакуйте ZIP-архив и откройте указанный файл.
 
-- [Приложение для работы офлайн (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
-- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Приложение для работы офлайн (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
+- [Все 12 наборов вопросов (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 Архив **Source code (zip)** на GitHub содержит исходный код. [Другие файлы и контрольные суммы (EN)](../../docs/downloads.md)
 
@@ -76,16 +76,20 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 ## Проверьте свою ИИ-модель
 
-**[Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru)** · Скопируйте задание в новый чат и вставьте первый ответ без изменений. Чтобы проверить все 12 вопросов, выполните следующие шаги.
+**[Проверьте свой ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ru)** · Начните с трёх вопросов для одной или двух моделей. Для каждого вопроса откройте новый чат и вставьте первый ответ без изменений. Сохраните отчёт в формате HTML или PDF.
 
-1. В демоверсии выберите **Таблица** → **Только язык интерфейса** → **Подготовить вопросы**. По образцу таблицы приложение составит 12 вопросов. Первые оценки показывают, как справились два правила.
-2. Откройте раздел «**Просмотреть запрос**». Скопируйте каждый запрос вместе с таблицей в отдельный новый чат. Сохраните первый ответ из каждого чата без изменений.
-3. В разделе «**Свои ответы**» вставьте все 12 строк JSONL в поле «**Набор A**» и выберите «**Оценить**».
+[Открыть записанное сравнение](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ru) · [Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru)
 
 [Работа с чатом в офлайн-версии (EN)](../../docs/walkthrough.md#test-through-chat) · [Тест по CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Исходный код демоверсии](../../Veritas-Languages.html)
 
 <details>
 <summary>Провести сравнение в Python или воспроизвести результаты</summary>
+
+**Чтобы загрузить ответы на все 12 примеров в формате JSONL**
+
+1. В демоверсии выберите **Таблица** → **Только язык интерфейса** → **Подготовить вопросы**. По образцу таблицы приложение составит 12 вопросов. Первые оценки показывают, как справились два правила.
+2. Откройте раздел «**Просмотреть запрос**». Скопируйте каждый запрос вместе с таблицей в отдельный новый чат. Сохраните первый ответ из каждого чата без изменений.
+3. В разделе «**Свои ответы**» вставьте все 12 строк JSONL в поле «**Набор A**» и выберите «**Оценить**».
 
 Распакуйте полный архив и откройте терминал в папке с **Lab.py**. Используйте Python 3.10 или новее и укажите новую папку для результатов.
 
@@ -99,7 +103,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
 
-[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
+[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
 
 </details>
 

@@ -38,7 +38,7 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 
 Veritas **1.3.0** · Rozbal ZIP a otevři uvedený soubor.
 
-- [Aplikace offline (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
+- [Aplikace offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
 - [Všech 12 sad otázek (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
 
 Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další soubory a kontrolní součty](docs/downloads.md#jak-ověřit-stažený-soubor)
@@ -76,16 +76,20 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 ## Jak otestovat vlastní AI
 
-**[Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs)** · Zkopíruj zadání do nového chatu a vlož zpět první odpověď beze změn. Pro celou sadu 12 otázek postupuj takto.
+**[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Pro jednu nebo dvě AI začni třemi otázkami. Pokaždé otevři nový chat a vrať první odpověď beze změn. Výsledky si můžeš uložit jako HTML nebo PDF.
 
-1. V demu zvol **Tabulka** → **Jen jazyk rozhraní** → **Připravit otázky**. Uvidíš 12 otázek z ukázkové tabulky a výsledky dvou jednoduchých pravidel.
-2. Otevři **Náhled zadání**. Každé zadání včetně tabulky vlož do nového chatu. První odpověď vždy ulož beze změn.
-3. V části **Vlastní odpovědi** vlož všech 12 řádků JSONL do pole **Sada A** a zvol **Vyhodnotit**.
+[Prohlédnout zaznamenané porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#cs) · [Otestovat jednu odpověď AI](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#cs)
 
 [Test přes chat v offline verzi](docs/walkthrough.cs.md#otestuj-asistenta-přes-chat) · [Test z CSV](docs/walkthrough.cs.md#vytvoř-test-z-vlastního-csv-bez-instalace) · [Zdrojový kód dema](Veritas-Languages.html)
 
 <details>
 <summary>Spustit porovnání v Pythonu nebo ověřit výsledky</summary>
+
+**Pro dávkový test všech 12 ukázkových otázek s vlastními odpověďmi ve formátu JSONL**
+
+1. V demu zvol **Tabulka** → **Jen jazyk rozhraní** → **Připravit otázky**. Uvidíš 12 otázek z ukázkové tabulky a výsledky dvou jednoduchých pravidel.
+2. Otevři **Náhled zadání**. Každé zadání včetně tabulky vlož do nového chatu. První odpověď vždy ulož beze změn.
+3. V části **Vlastní odpovědi** vlož všech 12 řádků JSONL do pole **Sada A** a zvol **Vyhodnotit**.
 
 Rozbal celý ZIP a ve složce se souborem **Lab.py** spusť následující příkaz. Použij Python 3.10 nebo novější a novou výstupní složku.
 

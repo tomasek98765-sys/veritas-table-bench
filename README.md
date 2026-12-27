@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.3.0** · Extract the ZIP and open the file shown below.
+Veritas **1.4.0** · Extract the ZIP and open the file shown below.
 
-- [Offline app (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
-- [All 12 question sets (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
+- [All 12 question sets (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 
@@ -76,16 +76,20 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 ## Test your own AI
 
-**[Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en)** · Copy the prompt into a fresh chat and paste the first reply unchanged. For the full set of 12 questions, follow these steps.
+**[Test your own AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en)** · Start with three questions for one or two AIs. Use a fresh chat for each prompt and paste back the first reply unchanged. Save the results as HTML or PDF.
 
-1. In the demo, select **Table** → **Interface language only** → **Prepare questions**. You’ll see 12 questions about the sample table and scores for two simple rules.
-2. Open **Preview request**. Copy each prompt, including the table, into a fresh chat. Keep each first reply unchanged.
-3. Under **Your answers**, paste all 12 JSONL lines into **Set A** and select **Evaluate**.
+[Explore a recorded comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#en) · [Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en)
 
 [Offline chat guide](docs/walkthrough.md#test-through-chat) · [Test a CSV](docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Demo source](Veritas-Languages.html)
 
 <details>
 <summary>Run a comparison in Python or reproduce the results</summary>
+
+**To import a batch of replies to all 12 sample questions as JSONL**
+
+1. In the demo, select **Table** → **Interface language only** → **Prepare questions**. You’ll see 12 questions about the sample table and scores for two simple rules.
+2. Open **Preview request**. Copy each prompt, including the table, into a fresh chat. Keep each first reply unchanged.
+3. Under **Your answers**, paste all 12 JSONL lines into **Set A** and select **Evaluate**.
 
 After extracting the full ZIP, open a terminal in the folder containing **Lab.py**. Use Python 3.10 or later and a new output folder.
 
@@ -99,7 +103,7 @@ From a source checkout, use `python -BS -m tools.lab practice --out runs/trial -
 
 > In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
 
-[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [START.html source](START.html)
+[Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [START.html source](START.html)
 
 </details>
 

@@ -1,5 +1,7 @@
 # Twin rows · study design
 
+[Collection status and limits](STATUS.md) · [Stav sběru](STATUS.md#stav-sběru)
+
 Can a model distinguish two sensor IDs when a spreadsheet could turn both into the same number? The [invented readings](suite/documents/sensors.csv) deliberately give `071` and `71` the same value and unit. Only one row belongs to Lunet A. This test is about evidence, including when a number would look plausible.
 
 ## Frozen before inference

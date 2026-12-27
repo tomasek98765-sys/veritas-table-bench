@@ -38,10 +38,10 @@
 <details>
 <summary>التنزيلات</summary>
 
-الإصدار **1.3.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
+الإصدار **1.4.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
 
-- [التطبيق دون اتصال (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) ← **Veritas-Languages.html**
-- [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
+- [التطبيق دون اتصال (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) ← **Veritas-Languages.html**
+- [مجموعات الأسئلة الـ 12 (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
 يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**. [ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md)
 
@@ -78,16 +78,20 @@
 
 ## اختبر نموذج الذكاء الاصطناعي الذي تستخدمه
 
-**[تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar)** · انسخ التعليمات إلى محادثة جديدة والصق الإجابة الأولى كما وردت. لاختبار الأسئلة الاثني عشر كلها اتبع الخطوات التالية.
+**[اختبر نموذج الذكاء الاصطناعي لديك](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ar)** · ابدأ بثلاثة أسئلة لنموذج واحد أو نموذجين. افتح محادثة جديدة لكل سؤال والصق الإجابة الأولى دون تعديل. احفظ التقرير بصيغة HTML أو PDF.
 
-1. في العرض التجريبي، اختر **الجدول** ← **لغة الواجهة فقط** ← **تحضير الأسئلة**. ينتج عن الجدول النموذجي 12 سؤالًا. تعرض النتائج الأولى أداء قاعدتين.
-2. افتح **معاينة الطلب**. انسخ كل طلب مع الجدول إلى محادثة جديدة مستقلة واحتفظ بأول إجابة دون تعديل.
-3. في قسم **إجاباتك**، الصق أسطر JSONL الاثني عشر في حقل **المجموعة A** ثم اختر **تقييم**.
+[استعراض مقارنة مسجلة](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ar) · [تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar)
 
 [دليل المحادثة في النسخة المحلية (بالإنجليزية)](../../docs/walkthrough.md#test-through-chat) · [اختبار ملف CSV (بالإنجليزية)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [الشيفرة المصدرية للعرض التجريبي](../../Veritas-Languages.html)
 
 <details>
 <summary>إجراء مقارنة باستخدام Python أو إعادة إنتاج النتائج</summary>
+
+**لاستيراد إجابات الأسئلة النموذجية الاثني عشر دفعة واحدة بصيغة JSONL**
+
+1. في العرض التجريبي، اختر **الجدول** ← **لغة الواجهة فقط** ← **تحضير الأسئلة**. ينتج عن الجدول النموذجي 12 سؤالًا. تعرض النتائج الأولى أداء قاعدتين.
+2. افتح **معاينة الطلب**. انسخ كل طلب مع الجدول إلى محادثة جديدة مستقلة واحتفظ بأول إجابة دون تعديل.
+3. في قسم **إجاباتك**، الصق أسطر JSONL الاثني عشر في حقل **المجموعة A** ثم اختر **تقييم**.
 
 بعد فك ضغط الملف الكامل، افتح الطرفية في المجلد الذي يحتوي على **Lab.py**. استخدم Python 3.10 أو إصدارًا أحدث وحدد مجلدًا جديدًا للنتائج.
 
@@ -105,7 +109,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
 
-[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
+[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
 
 </details>
 

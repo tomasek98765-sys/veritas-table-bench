@@ -62,7 +62,8 @@ class Readmes(unittest.TestCase):
                 if url.scheme:
                     conflict = "s01" if code == "cs" else "s15"
                     allowed = {f"{DEMO}{part}#{code}" for part in
-                               ("", "?try=1", "?models=1", "?models=1&study=matched", "?replay=s09", "?replay=" + conflict)}
+                               ("", "?try=1", "?models=1", "?models=1&study=matched", "?guide=1",
+                                "?guide=constrained", "?replay=s09", "?replay=" + conflict)}
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
                 target = (path.parent / unquote(url.path)).resolve()
@@ -138,6 +139,18 @@ class Readmes(unittest.TestCase):
             self.assertNotIn("START.html", visible, code)
             self.assertIn("START.html)", section(text, "tools.recheck"), code)
 
+    def test_guided_test_and_recorded_comparison_use_the_readers_language(self):
+        from tools.world.guide import labels as guided_labels
+
+        for code, copy in guided_labels().items():
+            visible = DETAILS.sub("", read(GUIDES[code]))
+            links = LINK.findall(visible)
+            for preset, key in (("1", "testTitle"), ("constrained", "openPair")):
+                direct = f"{DEMO}?guide={preset}#{code}"
+                self.assertEqual([name for name, url in links if url == direct], [copy[key]], code)
+                self.assertLess(visible.index(direct), visible.index("?try=1#"), code)
+            self.assertIn("PDF", visible, code)
+
     def test_quick_test_and_model_table_are_visible_with_matching_language(self):
         copy = labels()
         for code, path in GUIDES.items():
@@ -148,7 +161,8 @@ class Readmes(unittest.TestCase):
                 label, = [name for name, url in links if url == target]
                 if name == "models":
                     self.assertEqual(label, copy[code]["board"])
-                self.assertLess(visible.index(target), visible.index("\n1. "), code)
+                self.assertLess(read(path).index(target), read(path).index("\n1. "), code)
+                self.assertIn("JSONL", section(read(path), "tools.recheck"), code)
 
     def test_each_localized_guide_opens_the_second_pair_in_the_same_language(self):
         from tools.world.board import studies

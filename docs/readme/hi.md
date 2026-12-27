@@ -36,10 +36,10 @@ Veritas एआई के जवाब का मिलान तालिका 
 <details>
 <summary>डाउनलोड</summary>
 
-Veritas **1.3.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
+Veritas **1.4.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
 
-- [ऑफ़लाइन ऐप (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
-- [सवालों के सभी 12 सेट (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [ऑफ़लाइन ऐप (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
+- [सवालों के सभी 12 सेट (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub पर **Source code (zip)** में सोर्स कोड मिलता है। [अन्य फ़ाइलें और चेकसम (अंग्रेज़ी)](../../docs/downloads.md)
 
@@ -76,16 +76,20 @@ Veritas ने दूसरे सवाल के दोनों जवाब 
 
 ## अपने AI को परखें
 
-**[एआई का एक जवाब जाँचें](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#hi)** · नई चैट में निर्देश कॉपी करें और पहला जवाब बिना बदलाव के यहाँ पेस्ट करें। सभी 12 सवाल जाँचने के लिए ये चरण अपनाएँ।
+**[अपने AI को परखें](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#hi)** · एक या दो AI से तीन सवाल पूछकर शुरुआत करें। हर सवाल के लिए नई चैट खोलें और पहला जवाब बिना बदलाव के यहाँ पेस्ट करें। रिपोर्ट HTML या PDF में सहेजें।
 
-1. डेमो में **तालिका** → **केवल इंटरफ़ेस की भाषा** → **प्रश्न तैयार करें** चुनें। उदाहरण की तालिका से 12 सवाल बनते हैं। शुरू में दो नियमों के स्कोर दिखते हैं।
-2. **अनुरोध का पूर्वावलोकन** खोलें। हर प्रॉम्प्ट को तालिका समेत एक अलग नई चैट में पेस्ट करें। हर चैट का पहला जवाब बिना बदलाव के सहेजें।
-3. **आपके उत्तर** में **सेट A** वाले बॉक्स में JSONL की सभी 12 पंक्तियाँ पेस्ट करें और **मूल्यांकन करें** चुनें।
+[दर्ज की गई तुलना देखें](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#hi) · [एआई का एक जवाब जाँचें](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#hi)
 
 [ऑफ़लाइन संस्करण में चैट (अंग्रेज़ी)](../../docs/walkthrough.md#test-through-chat) · [CSV से परीक्षण (अंग्रेज़ी)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [डेमो का सोर्स कोड](../../Veritas-Languages.html)
 
 <details>
 <summary>Python में तुलना करें या नतीजे दोबारा जाँचें</summary>
+
+**सभी 12 नमूना सवालों के जवाब JSONL में एक साथ लोड करें**
+
+1. डेमो में **तालिका** → **केवल इंटरफ़ेस की भाषा** → **प्रश्न तैयार करें** चुनें। उदाहरण की तालिका से 12 सवाल बनते हैं। शुरू में दो नियमों के स्कोर दिखते हैं।
+2. **अनुरोध का पूर्वावलोकन** खोलें। हर प्रॉम्प्ट को तालिका समेत एक अलग नई चैट में पेस्ट करें। हर चैट का पहला जवाब बिना बदलाव के सहेजें।
+3. **आपके उत्तर** में **सेट A** वाले बॉक्स में JSONL की सभी 12 पंक्तियाँ पेस्ट करें और **मूल्यांकन करें** चुनें।
 
 पूरी ZIP फ़ाइल निकालने के बाद **Lab.py** वाले फ़ोल्डर में टर्मिनल खोलें। Python 3.10 या उसके बाद का संस्करण इस्तेमाल करें। नतीजों के लिए नया फ़ोल्डर चुनें।
 
@@ -99,7 +103,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
 
-[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
+[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
 
 </details>
 

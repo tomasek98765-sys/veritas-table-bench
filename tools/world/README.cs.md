@@ -1,6 +1,6 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.3.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.4.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
 ## Přehraj si skutečnou chybu v citaci
 

@@ -36,10 +36,10 @@ Em um [teste em lote com respostas registradas](../../docs/results.md#design-and
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.3.0** · Descompacte o ZIP e abra o arquivo indicado.
+Veritas **1.4.0** · Descompacte o ZIP e abra o arquivo indicado.
 
-- [Aplicativo offline (ZIP, 130 kB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-Languages-1.3.0.zip) → **Veritas-Languages.html**
-- [Os 12 conjuntos de perguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/Veritas-1.3.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplicativo offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-Languages-1.4.0.zip) → **Veritas-Languages.html**
+- [Os 12 conjuntos de perguntas (ZIP, 25 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/Veritas-1.4.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [Outros arquivos e somas de verificação (EN)](../../docs/downloads.md)
 
@@ -76,16 +76,20 @@ O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia �
 
 ## Teste sua IA
 
-**[Verificar uma resposta da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#pt)** · Copie a pergunta para uma nova conversa e cole a primeira resposta sem alterações. Para testar as 12 perguntas, siga estas etapas.
+**[Teste sua própria IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#pt)** · Comece com três perguntas para uma ou duas IAs. Abra uma conversa nova para cada pergunta e cole a primeira resposta sem editar. Salve o relatório em HTML ou PDF.
 
-1. Na demonstração, selecione **Tabela** → **Apenas o idioma da interface** → **Preparar perguntas**. A tabela de exemplo gera 12 perguntas. As pontuações iniciais são de duas regras.
-2. Abra **Prévia da solicitação**. Copie cada solicitação com a tabela para uma nova conversa. Guarde a primeira resposta de cada conversa sem alterações.
-3. Em **Suas respostas**, cole as 12 linhas JSONL em **Conjunto A** e selecione **Avaliar**.
+[Explorar uma comparação registrada](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#pt) · [Verificar uma resposta da IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#pt)
 
 [Guia da versão offline (EN)](../../docs/walkthrough.md#test-through-chat) · [Testar um CSV (EN)](../../docs/walkthrough.md#turn-a-csv-into-a-test-in-your-browser) · [Código-fonte da demonstração](../../Veritas-Languages.html)
 
 <details>
 <summary>Comparar métodos em Python ou reproduzir os resultados</summary>
+
+**Para importar as respostas às 12 perguntas de exemplo em JSONL**
+
+1. Na demonstração, selecione **Tabela** → **Apenas o idioma da interface** → **Preparar perguntas**. A tabela de exemplo gera 12 perguntas. As pontuações iniciais são de duas regras.
+2. Abra **Prévia da solicitação**. Copie cada solicitação com a tabela para uma nova conversa. Guarde a primeira resposta de cada conversa sem alterações.
+3. Em **Suas respostas**, cole as 12 linhas JSONL em **Conjunto A** e selecione **Avaliar**.
 
 Extraia o ZIP completo e abra um terminal na pasta que contém **Lab.py**. Use Python 3.10 ou posterior e uma nova pasta de saída.
 
@@ -99,7 +103,7 @@ Se você estiver usando o código-fonte, execute `python -BS -m tools.lab practi
 
 > Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
 
-[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/veritas_table_bench-1.3.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.3.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
+[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.4.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
 
 </details>
 

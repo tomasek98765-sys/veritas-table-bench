@@ -6,12 +6,12 @@
 
 | What you want to do | Start here | Requirements |
 | --- | --- | --- |
-| Practice or use a CSV in 14 languages | Extract **Veritas-Languages-1.3.0.zip** and open **Veritas-Languages.html** | A modern browser with JavaScript |
-| Browse the studies in English or Czech | Extract **Veritas-1.3.0.zip** and open **index.html** | A modern browser |
+| Practice or use a CSV in 14 languages | Extract **Veritas-Languages-1.4.0.zip** and open **Veritas-Languages.html** | A modern browser with JavaScript |
+| Browse the studies in English or Czech | Extract **Veritas-1.4.0.zip** and open **index.html** | A modern browser |
 | Compare two readers and review evidence | **Lab.py** at the top of the full ZIP | Python 3.10+ |
-| Carry a single dashboard | **Veritas-1.3.0.html** | A browser with JavaScript |
-| Install the command line tools | **veritas_table_bench-1.3.0-py3-none-any.whl** | Python 3.10+ and pip |
-| Work on the code | **developer/** or the v1.3.0 source checkout | Python 3.10+ and the relevant test dependencies |
+| Carry a single dashboard | **Veritas-1.4.0.html** | A browser with JavaScript |
+| Install the command line tools | **veritas_table_bench-1.4.0-py3-none-any.whl** | Python 3.10+ and pip |
+| Work on the code | **developer/** or the v1.4.0 source checkout | Python 3.10+ and the relevant test dependencies |
 
 The small ZIP contains one offline HTML file. The same file appears at **languages/Veritas-Languages.html** in the full ZIP. It uses the first supported language in your browser settings, with English as the fallback. Change the language in the top menu. Where local storage is available, the browser remembers only the language code. Save your workspace before leaving the page. A saved workspace contains the table and your responses. Share only the requests with readers, after checking every table row for sensitive data.
 
@@ -21,7 +21,7 @@ The home page, instructions and three questions have a script-free path. Use a b
 
 ## Verify the download before running it
 
-Compare the SHA-256 of the entire ZIP with the value for that filename in a trusted release record. Use `Get-FileHash Veritas-1.3.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 Veritas-1.3.0.zip` on macOS or `sha256sum Veritas-1.3.0.zip` on Linux. A checksum delivered with a modified file can also be modified. Preserve a trusted copy of the expected value separately.
+Compare the SHA-256 of the entire ZIP with the value for that filename in a trusted release record. Use `Get-FileHash Veritas-1.4.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 Veritas-1.4.0.zip` on macOS or `sha256sum Veritas-1.4.0.zip` on Linux. A checksum delivered with a modified file can also be modified. Preserve a trusted copy of the expected value separately.
 
 After this check, extract the full ZIP into an empty folder. Run the first command there. For the second, replace `INTERNAL` with the recorded SHA-256 of **SHA256SUMS inside the ZIP** from an independent release record. It differs from the ZIP hash and the external list of four downloads.
 
@@ -50,7 +50,7 @@ To regenerate the separate four-row exercise, use `python -BS -m experiments.val
 
 - Back up original inputs, first replies, plans, assignment digests and result digests. Keep versions in separate folders. Finish an in-progress collection with the runtime used to start it.
 - Dashboard JSON and the registered study format serve different purposes. A dashboard uses the distribution version. The registered study engine remains **0.3.0**. Changing its scoring rules would require a separate evaluation.
-- The dashboard accepts supported report versions from 0.2.0 through 1.3.0, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
+- The dashboard accepts supported report versions from 0.2.0 through 1.4.0, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
 - Verify a completed 0.9.0 Lab comparison with the saved project and result digests. Leave out `--return-sha256` on earlier records. For new planned runs, [record both operators’ digests](returns.md) before transfer.
 - To extend the project with another language, preserve the original prompts and paired IDs. Create a separate task, review each translation independently, check overlap and record the language conditions before measuring. Do not mix the resulting counts with CS/EN pairs.
 
