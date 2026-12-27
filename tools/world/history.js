@@ -47,6 +47,20 @@ const GuideHistory=(()=>{
     const list=el("div","stack");
     const label=tag(el("input","guide-text"),"history-series");
     label.autocomplete="off";label.dir="auto";label.spellcheck=false;label.type="text";
+    label.required=true;
+    label.setAttribute("aria-describedby","history-len history-status");
+    const length=tag(bdi("","ltr","fine"),"history-len");
+    function counter() {
+      const n=Array.from(label.value.trim().normalize("NFC")).length;
+      length.textContent=count(n)+" / "+count(48);
+      length.classList.toggle("guide-sensitive",n>48);
+      label.setAttribute("aria-invalid",String(n>48));
+    }
+    label.addEventListener("input",()=>{
+      counter();
+      if(status.classList.contains("guide-sensitive")) notify("");
+    });
+    counter();
     const records=el("div","history-records");
     const guide=el("p","fine",t.historyGrouping);
     function save(entries) {
@@ -65,12 +79,18 @@ const GuideHistory=(()=>{
       const picker=select("history-model",view.state.runs.map((r,i)=>
         [String(i),I.letters[i]+" · "+(r.name||t.focusModel)]),"0",()=>{});
       const add=button(t.historySave,"history-save",()=>protect(()=>{
-        const entry=store.create(label.value,view.state.project.settings.requests_sha256,
-          I.measure(view,Number(picker.value)),Date.now());
+        let entry;
+        try {
+          entry=store.create(label.value,view.state.project.settings.requests_sha256,
+            I.measure(view,Number(picker.value)),Date.now());
+        } catch(error) {
+          label.setAttribute("aria-invalid","true");label.focus();
+          throw error;
+        }
         save([entry]);
       }),"solid");
       return el("div","history-editor",el("div","field",labelFor(t.focusModel,picker.id),picker),
-        el("div","field",labelFor(t.historyLabel,label.id),label),add);
+        el("div","field",el("div","guide-line",labelFor(t.historyLabel,label.id),length),label),add);
     }
     function tools(hasEntries) {
       const backup=button(t.historyBackup,"history-export",()=>protect(()=>{

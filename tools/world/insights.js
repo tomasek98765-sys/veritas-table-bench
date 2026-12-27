@@ -40,7 +40,8 @@ const GuideInsights=(()=>{
       el("span","gr-track",bar),el("span","gr-numbers",total?stat(value,total):"—",bdi(pct)));
     if (!click) return line;
     const action=button(line,id,click,"gr-bar");
-    action.setAttribute("aria-label",[name.textContent,t[key],line.lastChild.firstChild.textContent,pct].join(" · "));
+    const caption=name.classList.contains("gr-name")?Array.from(name.children,n=>n.textContent).join(" · "):name.textContent;
+    action.setAttribute("aria-label",[caption,t[key],line.lastChild.firstChild.textContent,pct].join(" · "));
     action.disabled=!value;
     return action;
   }
