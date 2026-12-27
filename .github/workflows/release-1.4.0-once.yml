@@ -1,0 +1,252 @@
+name: Publish only Veritas 1.4.0 from the verified build
+
+"on":
+  push:
+    branches: [publish/v1.4.0-once]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.event.created && github.run_attempt == 1 && github.repository == 'tomasek98765-sys/veritas-table-bench' && github.repository_id == '1510667792' && github.ref == 'refs/heads/publish/v1.4.0-once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check the release, place the ZIP and publish the five verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Publish exactly one already tested release. This job never executes repository or artifact code."""
+          import base64
+          import hashlib
+          import http.client
+          import io
+          import json
+          import os
+          import time
+          import urllib.parse
+          import urllib.request
+          import zipfile
+
+
+          P = json.loads("{\"repo\":\"tomasek98765-sys/veritas-table-bench\",\"repo_id\":1510667792,\"source\":\"f16383d0dbdcc9247819792fb5164dfac9689fbf\",\"old\":\"8c4840686ad81da962f318a4618b9c6c24470f9b\",\"base\":\"24d72dc45142d68a1a68696609648455e6edb35a\",\"pages\":\"a41d566e9f7d135e992d4ec41c1df976a4e08cef\",\"hostsha\":\"b505ee51303d68892fa44d1b55fa9b2149730c23415f39e399bde367b8f05526\",\"run\":52162651246,\"jobs\":[161298951425,161298951659,161298951682,161298951713,161298951729,161298951753,161298951985],\"artifact\":17997481847,\"artifact_size\":30931005,\"artifact_sha\":\"cd97a9984a0c2ae9a1b16112038ff811994bd2dc6d5d03070206e52fa23bc487\",\"contents\":{\"Veritas-1.4.0.html\":[4664386,\"0d0141286cc917e40704e8808d80be9efddb90aef6fd9750da98f5d153867b01\"],\"Veritas-1.4.0.zip\":[25521239,\"5984c3e586b0ee6f87e107515d80663b510eae8da31b47f1a5c0b1894b6125b6\"],\"SHA256SUMS\":[372,\"7910eafb105dec7226aa13616bed2da9b782d07e659a0dc351f3350cd53a065a\"],\"Veritas-Languages-1.4.0.zip\":[162964,\"7f0f9c553e20c8686cb6f7a10f9c33e3bc914b56dfe370d800d0c7f4bf5158c1\"],\"veritas_table_bench-1.4.0-py3-none-any.whl\":[581334,\"b3a0bd17d89813c0f5559758a1c7baab853b8faa176db2f95c20c5a73bf09919\"]},\"blobs\":{\"Veritas-Languages.zip\":\"683cf5f06cd4b2872c004a952621c6ab83c1fdc1\",\"Veritas.html\":\"b2d6bd1427a44ad73210a43582a2c2ddcdfc8a20\",\"Veritas.zip\":\"676af3133c734329211ae1b062a6bf013aa34ddb\",\"v1.4.0/Veritas-1.4.0.html\":\"b2d6bd1427a44ad73210a43582a2c2ddcdfc8a20\",\"v1.4.0/Veritas-1.4.0.zip\":\"676af3133c734329211ae1b062a6bf013aa34ddb\",\"v1.4.0/Veritas-Languages-1.4.0.zip\":\"683cf5f06cd4b2872c004a952621c6ab83c1fdc1\",\"v1.4.0/veritas_table_bench-1.4.0-py3-none-any.whl\":\"1e22d2427556f551fdd20aa7b38ca83ede4a386c\",\"v1.4.0/SHA256SUMS\":\"b9f8aac63c4e65fac59c4f8f278e09b2928f87ec\",\"README.md\":\"70c501a727330f4341a21f27141e287d07258e31\",\"SHA256SUMS\":\"424733e158c2d51dff4e546984172ff0dccb1d94\"},\"body\":\"[**Test your AI**](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) · [**Otestovat vlastní AI**](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs) · [Compare two recorded replies](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained&case=s40#en)\\n\\nTwo models read **732.77 lx**. Only one cited the right sensor. Change the wording and the other one gets the citation right. [Inspect all 24 wording pairs](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/docs/wording-pairs.md) from the 192 earlier Signal-48 replies.\\n\\n- Try three questions, six or a full table. Copy one prompt at a time into a fresh chat and paste the first reply. Add a second reader to compare the same questions side by side.\\n- Choose your CSV columns, preserve identifiers and supply a fixed unit. The app works locally. Review the selected data before sharing a prompt with any provider.\\n- Save and resume a private test. Export a script-free HTML summary or print to PDF. Including inputs and raw answers is optional.\\n- [Check regressions in CI](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/docs/ci.md) with one command, request hashes and JUnit output.\\n\\n### Downloads · Stažení\\n\\n| Ready to use · Připraveno k použití | Open · Otevři |\\n| --- | --- |\\n| [Offline app · Aplikace ve 14 jazycích · 163 kB](https://github.com/tomasek98765-sys/veritas-table-bench/releases/download/v1.4.0/Veritas-Languages-1.4.0.zip) | `Veritas-Languages.html` |\\n| [Complete kit · Celý balíček · 25.5 MB](https://github.com/tomasek98765-sys/veritas-table-bench/releases/download/v1.4.0/Veritas-1.4.0.zip) | `index.html` (EN) · `index.cs.html` (CS) |\\n\\nExtract the ZIP first. GitHub’s automatic “Source code” archives are for developers. The classic dashboard, Python wheel and [SHA-256 checksums](https://github.com/tomasek98765-sys/veritas-table-bench/releases/download/v1.4.0/SHA256SUMS) are also attached.\\n\\n### Česky\\n\\nVyzkoušej jednu nebo dvě AI na stejných otázkách. Zvol sloupce vlastní tabulky, ulož rozpracovaný test a připrav přehled v HTML nebo PDF. [Český příklad se dvěma čidly](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained&case=s40#cs) ukazuje, proč samotná shoda čísla nestačí. [Jak testovat změny v CI](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/docs/ci.cs.md)\\n\\nPro běžné použití stáhni a rozbal jeden ze dvou balíčků výše. Automatický archiv „Source code“ obsahuje zdrojové soubory.\\n\\n[Changelog](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/CHANGELOG.md) · [Český návod](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/README.cs.md) · [Tests and verified builds](https://github.com/tomasek98765-sys/veritas-table-bench/actions/runs/52162651246) · [Separate interrupted Twin rows study](https://github.com/tomasek98765-sys/veritas-table-bench/blob/v1.4.0/experiments/twins/STATUS.md)\"}")
+          TAG = "v1.4.0"
+          REPO = P["repo"]
+          SOURCE = P["source"]
+          ROOT = "/repos/" + REPO
+          TOKEN = os.environ.pop("GH_TOKEN")
+          assert os.environ["GITHUB_REPOSITORY"] == REPO
+          assert os.environ["GITHUB_REF"] == "refs/heads/publish/v1.4.0-once"
+          assert os.environ["GITHUB_RUN_ATTEMPT"] == "1"
+          assert len(P["contents"]) == 5 and len(P["blobs"]) == 10
+
+
+          def require(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+
+
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+
+
+          def blob(data):
+              return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+
+
+          def request(method, path, body=None, *, status=200, upload=False, binary=False):
+              # Only the two GitHub API hosts ever receive the ephemeral job credential.
+              host = "uploads.github.com" if upload else "api.github.com"
+              headers = {"User-Agent": "Veritas-release-1.4.0", "Authorization": "Bearer " + TOKEN,
+                         "X-GitHub-Api-Version": "2022-11-28",
+                         "Accept": "application/octet-stream" if binary else "application/vnd.github+json"}
+              if body is not None:
+                  if isinstance(body, bytes):
+                      headers["Content-Type"] = "application/octet-stream"
+                  else:
+                      body = json.dumps(body, separators=(",", ":")).encode()
+                      headers["Content-Type"] = "application/json"
+              conn = http.client.HTTPSConnection(host, timeout=100)
+              try:
+                  conn.request(method, ROOT + path, body=body, headers=headers)
+                  r = conn.getresponse()
+                  data = r.read()
+                  if r.status != status:
+                      print("GitHub API", method, path, r.status, "expected", status, flush=True)
+                      raise RuntimeError("unexpected GitHub response")
+                  if status == 302:
+                      return r.getheader("Location")
+                  if status == 404:
+                      return None
+                  return json.loads(data)
+              finally:
+                  conn.close()
+
+
+          def public_bytes(url, size, digest, label, attempts=1):
+              # Fresh unauthenticated GET, including the signed Actions download redirect.
+              require(urllib.parse.urlsplit(url).scheme == "https", "HTTPS required")
+              for i in range(attempts):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Veritas-release-verification"})
+                      with urllib.request.urlopen(req, timeout=80) as r:
+                          body = r.read(size + 1)
+                          require(r.status == 200 and r.geturl().startswith("https://"), "download status")
+                      if len(body) == size and sha(body) == digest:
+                          print("Verified", label, size, digest, flush=True)
+                          return body
+                  except Exception as exc:
+                      print("Read failed", label, type(exc).__name__, flush=True)
+                  if i + 1 < attempts:
+                      time.sleep(5)
+              raise RuntimeError("download mismatch for " + label)
+
+
+          def ref(name):
+              value = request("GET", "/git/ref/heads/" + name)
+              require(value["ref"] == "refs/heads/" + name, "unexpected branch")
+              return value["object"]["sha"]
+
+
+          def check_state():
+              require(ref("main") == P["old"] and ref("versions/" + TAG) == SOURCE, "unexpected source")
+              require(ref("downloads") == P["base"] and ref("gh-pages") == P["pages"], "unexpected distribution")
+              request("GET", "/git/ref/tags/" + TAG, status=404)
+              request("GET", "/releases/tags/" + TAG, status=404)
+              require(all(x["tag_name"] != TAG for x in request("GET", "/releases?per_page=100")), "draft exists")
+
+
+          def verified_bundle():
+              run = request("GET", "/actions/runs/" + str(P["run"]))
+              require(run["repository"]["id"] == P["repo_id"] and run["head_repository"]["id"] == P["repo_id"]
+                      and run["head_sha"] == SOURCE and run["head_branch"] == "versions/" + TAG
+                      and run["event"] == "push" and run["status"] == "completed" and run["conclusion"] == "success",
+                      "source checks not green")
+              jobs = request("GET", "/actions/runs/" + str(P["run"]) + "/jobs?per_page=100")["jobs"]
+              require(sorted(x["id"] for x in jobs) == sorted(P["jobs"]) and len(jobs) == 7
+                      and all(x["conclusion"] == "success" for x in jobs), "unexpected job result")
+              path = "/actions/artifacts/" + str(P["artifact"])
+              a = request("GET", path)
+              require(a["workflow_run"]["id"] == P["run"] and a["workflow_run"]["head_sha"] == SOURCE
+                      and not a["expired"] and a["name"] == "verified-downloads"
+                      and a["size_in_bytes"] == P["artifact_size"] and a["digest"] == "sha256:" + P["artifact_sha"],
+                      "artifact identity")
+              url = request("GET", path + "/zip", status=302, binary=True)
+              data = public_bytes(url, P["artifact_size"], P["artifact_sha"], "CI archive")
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  require(sorted(archive.namelist()) == sorted(P["contents"]), "artifact file set")
+                  files = {name: archive.read(name) for name in archive.namelist()}
+              for name, data in files.items():
+                  require([len(data), sha(data)] == P["contents"][name]
+                          and blob(data) == P["blobs"][TAG + "/" + name], "byte mismatch")
+              expected = "".join(sha(files[n]) + "  " + n + "\n" for n in sorted(files) if n != "SHA256SUMS")
+              require(files["SHA256SUMS"] == expected.encode(), "manifest mismatch")
+              with zipfile.ZipFile(io.BytesIO(files["Veritas-1.4.0.zip"])) as kit:
+                  require(("Git commit " + SOURCE + "\n").encode() in kit.read("Veritas-1.4.0/BUILD.txt"), "kit source")
+                  require(kit.testzip() is None and len(kit.namelist()) == 1679, "kit inventory")
+              print("All seven source jobs and five delivery files verified.", flush=True)
+              return files
+
+
+          def stage_downloads(files):
+              base = request("GET", "/git/commits/" + P["base"])["tree"]["sha"]
+              before = request("GET", "/git/trees/" + base + "?recursive=1")
+              require(not before["truncated"], "partial tree")
+              old = {x["path"]: x["sha"] for x in before["tree"] if x["type"] != "tree"}
+              require(not any(k.startswith(TAG + "/") for k in old), "version already exists")
+              big = files["Veritas-1.4.0.zip"]
+              obj = request("POST", "/git/blobs", dict(encoding="base64", content=base64.b64encode(big).decode()), status=201)
+              require(obj["sha"] == P["blobs"]["Veritas.zip"], "large file not stored")
+              entries = [dict(path=key, mode="100644", type="blob", sha=value) for key, value in P["blobs"].items()]
+              tree = request("POST", "/git/trees", dict(base_tree=base, tree=entries), status=201)
+              after = request("GET", "/git/trees/" + tree["sha"] + "?recursive=1")
+              actual = {x["path"]: x["sha"] for x in after["tree"] if x["type"] != "tree"}
+              require(not after["truncated"] and actual == {**old, **P["blobs"]}, "unexpected distribution diff")
+              message = "Veritas 1.4.0 · Test Your AI, guided comparisons and offline reports\n\nSource " + SOURCE
+              commit = request("POST", "/git/commits", dict(message=message, tree=tree["sha"], parents=[P["base"]]), status=201)
+              require(commit["tree"]["sha"] == tree["sha"] and [p["sha"] for p in commit["parents"]] == [P["base"]],
+                      "unexpected distribution commit")
+              print("Prepared all downloads", commit["sha"], flush=True)
+              return commit["sha"]
+
+
+          def verify_assets(release, files):
+              assets = release["assets"]
+              require(sorted(x["name"] for x in assets) == sorted(files), "incomplete release")
+              for x in assets:
+                  data = files[x["name"]]
+                  require(x["state"] == "uploaded" and x["size"] == len(data)
+                          and x["digest"] == "sha256:" + sha(data), "asset mismatch")
+
+
+          def prepare_draft(files):
+              data = dict(tag_name=TAG, name="Veritas 1.4.0 · Test Your AI", target_commitish=SOURCE,
+                          body=P["body"], draft=True, prerelease=False)
+              r = request("POST", "/releases", data, status=201)
+              require(r["draft"] and r["tag_name"] == TAG and r["target_commitish"] == SOURCE, "unexpected draft")
+              path = "/releases/" + str(int(r["id"]))
+              print("Created draft", r["id"], flush=True)
+              for name in sorted(files):
+                  asset = request("POST", path + "/assets?name=" + urllib.parse.quote(name),
+                                  files[name], status=201, upload=True)
+                  require(asset["name"] == name and asset["state"] == "uploaded" and asset["size"] == len(files[name]),
+                          "upload not confirmed")
+                  print("Attached", name, asset["size"], flush=True)
+              draft = request("GET", path)
+              require(draft["draft"] and draft["tag_name"] == TAG and draft["target_commitish"] == SOURCE, "draft changed")
+              verify_assets(draft, files)
+              return path
+
+
+          def publish():
+              check_state()
+              files = verified_bundle()
+              commit = stage_downloads(files)
+              check_state()
+              require(ref("downloads") == P["base"] and ref("main") == P["old"] and ref("gh-pages") == P["pages"]
+                      and ref("versions/" + TAG) == SOURCE, "branch changed")
+              result = request("PATCH", "/git/refs/heads/downloads", dict(sha=commit, force=False))
+              require(result["object"]["sha"] == commit and ref("downloads") == commit, "branch update")
+              print("Downloads ready", commit, flush=True)
+              for name, data in sorted(files.items()):
+                  url = "https://raw.githubusercontent.com/" + REPO + "/refs/heads/downloads/" + TAG + "/" + name
+                  public_bytes(url, len(data), sha(data), "downloads/" + name, attempts=4)
+              # The operator updates main separately with a lease after inspecting downloads.
+              # This job is not allowed to update main or the Pages branch.
+              for attempt in range(60):
+                  current = ref("main")
+                  if current == SOURCE:
+                      break
+                  require(current == P["old"], "main moved elsewhere")
+                  time.sleep(8)
+              require(current == SOURCE and ref("downloads") == commit and ref("gh-pages") == P["pages"]
+                      and ref("versions/" + TAG) == SOURCE, "source not approved on main")
+              request("GET", "/git/ref/tags/" + TAG, status=404)
+              require(all(x["tag_name"] != TAG for x in request("GET", "/releases?per_page=100")), "draft exists")
+              path = prepare_draft(files)
+              draft = request("GET", path)
+              require(draft["draft"] and draft["target_commitish"] == SOURCE and draft["tag_name"] == TAG
+                      and draft["body"].replace("\r\n", "\n").strip() == P["body"].strip(), "review draft")
+              verify_assets(draft, files)
+              result = request("PATCH", path, dict(draft=False, prerelease=False, make_latest="true"))
+              require(result["tag_name"] == TAG and not result["draft"] and not result["prerelease"], "not published")
+              print("Published", result["html_url"], flush=True)
+              released = request("GET", "/releases/tags/" + TAG)
+              require(released["id"] == result["id"], "release identity")
+              verify_assets(released, files)
+              refobj = request("GET", "/git/ref/tags/" + TAG)["object"]
+              if refobj["type"] == "tag":
+                  refobj = request("GET", "/git/tags/" + refobj["sha"])["object"]
+              require(refobj["type"] == "commit" and refobj["sha"] == SOURCE, "tag mismatch")
+              require(request("GET", "/releases/latest")["id"] == result["id"], "latest release")
+              for name, data in sorted(files.items()):
+                  link = "https://github.com/" + REPO + "/releases/download/" + TAG + "/" + name
+                  public_bytes(link, len(data), sha(data), "asset/" + name, attempts=5)
+              print("Verified latest, tag, five public downloads and five release assets", SOURCE, commit, flush=True)
+
+
+          publish()
