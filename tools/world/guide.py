@@ -32,7 +32,13 @@ ANALYSIS = frozenset("""
     historyInvalid historyDate historyChange historySession joinHint relayOpen relayNote
     relaySwitch privateNote summaryOnly
 """.split())
-SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js",
+TRIAL = frozenset("""
+    trialTitle trialIntro extraInstruction trialHint useExample trialInvalid newUnsafe resolvedUnsafe
+    saveFailures retestTitle retestNote targetCases controlCases rowInId questionInCitations sameAmount
+    halfConflict localGuide localHelp newTrial trialChoice modelsChoice anchorOpen anchorNote originalOnly
+    filterIDs fromSet
+""".split())
+SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js", "trial_ui.js",
            "relay_ui.js", "report_ui.js",
            "guide_review.js", "guide_ui.js")
 
@@ -40,12 +46,16 @@ SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "h
 def labels() -> dict:
     entries, = parse_jsonl([read_file(HERE / "guide.json").decode()], "guide.json")
     analysis, = parse_jsonl([read_file(HERE / "analysis.json").decode()], "analysis.json")
-    if set(entries) != set(LANGUAGES) or set(analysis) != set(LANGUAGES) or FIELDS & ANALYSIS:
+    trial, = parse_jsonl([read_file(HERE / "trial.json").decode()], "trial.json")
+    if (any(set(x) != set(LANGUAGES) for x in (entries, analysis, trial))
+            or FIELDS & ANALYSIS or TRIAL & (FIELDS | ANALYSIS)):
         raise ValueError("incomplete guide language list")
     for code, row in entries.items():
-        if type(row) is not dict or set(row) != FIELDS or set(analysis[code]) != ANALYSIS:
+        if (type(row) is not dict or set(row) != FIELDS or set(analysis[code]) != ANALYSIS
+                or set(trial[code]) != TRIAL):
             raise ValueError(f"{code}: unknown or missing guide labels")
         row.update(analysis[code])
+        row.update(trial[code])
         if any(
             type(s) is not str or not s or s.strip() != s or not s.isprintable() or "\ufffd" in s
             for s in row.values()

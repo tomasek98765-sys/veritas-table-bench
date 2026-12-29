@@ -14,7 +14,7 @@ REMINDERS = {
     "hi": "id में “{qid}” को हूबहू लिखें। citations में केवल rows की पंक्तियों के आईडी दें। कोड और पूरा नाम अलग-अलग खोजें। कोई एक न मिले तो unknown दें। अगर वे अलग पंक्तियों को दर्शाते हैं तो conflict दें और दोनों पंक्तियों का हवाला दें।",
     "bn": "id-তে “{qid}” হুবহু লিখুন। citations-এ কেবল rows থেকে সারির আইডি দিন। কোড ও সম্পূর্ণ নাম আলাদাভাবে খুঁজুন। যেকোনো একটি না পেলে unknown দিন। ভিন্ন সারি নির্দেশ করলে conflict দিন এবং দুটি সারিই উল্লেখ করুন।",
     "id": "Salin “{qid}” persis ke id. Dalam citations, gunakan hanya ID dari rows. Cari kode dan nama lengkap secara terpisah. Jika salah satunya tidak ada, kembalikan unknown. Jika keduanya menunjuk baris berbeda, kembalikan conflict dan rujuk kedua baris.",
-    "ar": "انسخ «{qid}» كما هو في id. ضع في citations معرّفات الصفوف من rows فقط. ابحث عن الرمز والاسم الكامل كلًّا على حدة. إذا غاب أحدهما فأرجع unknown. وإذا أشارا إلى صفين مختلفين فأرجع conflict واستشهد بكليهما.",
+    "ar": "انسخ «{qid}» كما هو في id. ضع في citations معرّفات الصفوف من rows فقط. ابحث عن الرمز والاسم الكامل كلًّا على حدة. إذا غاب أحدهما فأرجع unknown. وإذا أشارا إلى صفين مختلفين فأرجع conflict واستشهد بكليهما.",
     "ur": "id میں «{qid}» بالکل اسی طرح نقل کریں۔ citations میں صرف rows کی قطاروں کے شناختی نمبر دیں۔ کوڈ اور پورا نام الگ الگ تلاش کریں۔ اگر کوئی ایک نہ ملے تو unknown دیں۔ اگر دونوں مختلف قطاروں کی طرف اشارہ کریں تو conflict دیں اور دونوں کے حوالے دیں۔",
 }
 

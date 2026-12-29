@@ -1,0 +1,163 @@
+"""Exercise both A/B routes with explicit controls, entirely offline in Chromium."""
+from __future__ import annotations
+
+from veritas.protocol import encoded
+from veritas.world import LANGUAGES, trial
+from veritas.world.engine import SAMPLE, parse_csv
+from veritas.world.reminders import REMINDERS
+
+from .check_analysis import open_panel
+from .check_ui import download, isolated, layout, require, switch, upload
+
+NAME = "PRIVATE_READER"
+NOTE = "PRIVATE_NOTE {qid}\n</textarea><img src=x onerror=alert(1)>"
+RAW = "PRIVATE_RAW</pre><script>alert(1)</script>"
+
+
+def controls():
+    p = trial.design(parse_csv(SAMPLE), "cs", "quick", ["", NOTE])
+    runs = p.blank(NAME)
+    for i, c in enumerate(p.base.cases):
+        for j, arm in enumerate(p.arms):
+            r = arm.packet.records[i]
+            response = {k: c["gold"][k] for k in ("status", "value", "unit", "citations")}
+            response["id"] = c["id"]
+            # One ID swap fixed, one loss, and one new unsupported number within two failures.
+            status = response["status"]
+            if status == "answer" and not j:
+                response.update(id="K-17", citations=[c["id"]])
+            if status in ("unknown", "conflict") and j:
+                response.update(status="answer", value="1", unit="kg", citations=["K-22"])
+            output = RAW if status == "conflict" and not j else encoded(response).decode()
+            runs[j]["replies"].append(dict(id=r["id"], prompt_sha256=r["prompt_sha256"],
+                                           outcome="response", output=output))
+    return p, runs
+
+
+def local(tab, p):
+    open_panel(tab, "trial-local")
+    require("python -IBS Veritas-Languages.pyz run-local" in tab.inner_text("#trial-local"), "ZIP command")
+    tab.select_option("#trial-local-engine", "lm-studio")
+    tab.select_option("#trial-local-format", "1")
+    require("python -m veritas.world run-local test.json --engine lm-studio" in tab.inner_text("#trial-local"),
+            "wheel command")
+    layout(tab, "local directions")
+    require(download(tab, "trial-local-save") == trial.save(p, p.blank(NAME)), "local inputs")
+    tab.fill("#guide-reply-1", RAW)
+    tab.click("#trial-local-save")
+    require(tab.locator("#notice").is_visible() and tab.input_value("#guide-reply-1") == RAW,
+            "a draft is never silently discarded")
+
+
+def comparison(tab, p, runs):
+    for i, c in enumerate(p.base.cases):
+        for j in (0, 1):
+            require(tab.input_value(f"#trial-prompt-{j}") == p.arms[j].packet.records[i]["prompt"],
+                    "the same question with the correct additional instruction")
+            tab.fill(f"#guide-reply-{j}", runs[j]["replies"][i]["output"])
+        if not i:
+            layout(tab, "paired collection")
+        tab.click("#guide-next")
+    tab.wait_for_selector("#trial-retest")
+    layout(tab, "paired results")
+    raw = download(tab, "guide-save")
+    require(raw == trial.save(p, runs), "strict trial parity")
+    require(not tab.locator("#guide-add,#guide-join,img,script[src]").count(), "no mixing or active markup")
+    for key, n in (("rightOnly", 1), ("leftOnly", 1), ("newUnsafe", 2), ("resolvedUnsafe", 0)):
+        button = tab.locator("#trial-" + key)
+        require(button.locator("strong").inner_text() == str(n), "transition tally " + key)
+        if n:
+            button.click()
+            require(tab.input_value("#guide-filter") == key, "transition drilldown " + key)
+            require(tab.locator("#guide-focus").is_disabled(), "paired count for both arms")
+    tab.select_option("#guide-filter", "filterIDs")
+    require(tab.locator(".trial-pattern").count() == 2, "ID swap hints")
+    open_panel(tab, "guide-ask")
+    i = next(i for i, c in enumerate(p.base.cases) if c["gold"]["status"] == "answer")
+    for j in (0, 1):
+        require(tab.input_value(f"#trial-detail-{j}") == p.arms[j].packet.records[i]["prompt"],
+                "detail shows the matched prompt")
+    tab.select_option("#guide-focus", "1")
+    require(not tab.locator("#guide-detail-question").count(), "filter by condition without ID swaps")
+    tab.select_option("#guide-filter", "allResults")
+    return raw
+
+
+def exports(tab, browser, p):
+    require(all(x not in tab.url for x in ("PRIVATE", p.pin, p.base.cases[0]["id"])), "private URL")
+    for full, aggregate in ((False, False), (True, False), (False, True)):
+        tab.set_checked("#guide-summary-only", aggregate)
+        if not aggregate:
+            tab.set_checked("#guide-full", full)
+        else:
+            require(tab.is_disabled("#guide-full") and not tab.is_checked("#guide-full"), "aggregate override")
+        doc = download(tab, "guide-report")
+        for marker in (NAME, "PRIVATE_NOTE", "PRIVATE_RAW", p.pin, p.base.cases[0]["id"]):
+            require((marker.encode() in doc) == full, "report privacy")
+        require(b"<script" not in doc and b"<img" not in doc, "untrusted note in static report")
+        with isolated(browser, doc, mobile=True, scripts=False) as report:
+            layout(report, "private trial report")
+            require(report.locator("article .gr-item").count() == (0 if aggregate else 3), "aggregate export")
+            require(report.locator(".trial-delta").count() == 4, "paired report")
+            require("undefined" not in report.inner_text("body"), "all report text")
+    open_panel(tab, "guide-history")
+    for j in (0, 1):
+        tab.fill("#history-series", "same")
+        tab.select_option("#history-model", str(j))
+        tab.click("#history-save")
+    backup = download(tab, "history-export")
+    require(b"PRIVATE" not in backup and p.pin.encode() not in backup, "history privacy")
+    require(all(a.packet.sha256.encode() in backup for a in p.arms), "independent prompt histories")
+
+
+def retest(tab, raw):
+    b = trial.regressions(raw, 1)
+    require(len(b.targets) == 2 and len(b.base.cases) == 3, "a paired control is included")
+    require(download(tab, "trial-retest") == trial.save(b, b.blank()), "keep the chosen instruction")
+    tab.select_option("#trial-reader", "0")
+    selected = trial.regressions(raw, 0)
+    data = download(tab, "trial-retest")
+    require(data == trial.save(selected, selected.blank()) and b"PRIVATE" not in data, "fresh retest")
+    open_panel(tab, "trial-edit")
+    tab.click("#trial-again")
+    tab.click("#cancel")
+    require(download(tab, "guide-save") == raw, "cancel leaves full original intact")
+    tab.click("#trial-again")
+    tab.click("#confirm")
+    tab.wait_for_selector("#trial-copy-1")
+    plan, runs = trial.restore(download(tab, "guide-save"))
+    require(plan.notes == ["", REMINDERS["cs"]] and runs == plan.blank(NAME), "retry has no replies")
+    upload(tab, "guide-file", "regression.json", data)
+    tab.click("#confirm")
+    tab.wait_for_selector("#guide-copy")
+    for i, r in enumerate(selected.arms[0].packet.records):
+        require(tab.input_value("#guide-prompt") == r["prompt"], "retained original request")
+        tab.select_option("#guide-outcome-0", "timeout")
+        tab.click("#guide-next")
+    tab.wait_for_selector("#guide-report")
+    require(not tab.locator("#guide-history").count(), "avoid biased history for a failure subset")
+    tab.select_option("#guide-filter", "targetCases")
+    require(tab.locator("#guide-detail-question").is_visible(), "target drilldown")
+
+
+def verify(browser, data, *, hosted):
+    print("Prompt comparison", "hosted" if hosted else "offline", flush=True)
+    with isolated(browser, data, mobile=hosted, shortcut="?guide=trial#cs") as tab:
+        tab.wait_for_selector("#trial-note-0")
+        for code in LANGUAGES:
+            switch(tab, code)
+            require(tab.input_value("#trial-note-1") == REMINDERS[code], "localized example " + code)
+            layout(tab, "trial " + code)
+        switch(tab, "cs")
+        tab.fill("#guide-name-0", NAME)
+        tab.fill("#trial-note-1", "")
+        tab.click("#guide-start")
+        require(tab.locator("#notice").is_visible(), "cannot start with two identical instructions")
+        tab.fill("#trial-note-1", NOTE)
+        tab.click("#guide-start")
+        tab.wait_for_selector("#trial-copy-1")
+        p, runs = controls()
+        local(tab, p)
+        raw = comparison(tab, p, runs)
+        exports(tab, browser, p)
+        retest(tab, raw)

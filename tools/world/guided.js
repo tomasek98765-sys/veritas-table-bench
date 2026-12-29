@@ -49,9 +49,10 @@ const WorldGuided=(()=>{
   function validate(state,complete=false) {
     const {project,mode,runs}=state;
     if (!modes.includes(mode)||!Array.isArray(runs)||runs.length<1||runs.length>maxReaders) bad();
+    if(state.trial&&(state.trial.arms.length!==runs.length||runs.some(r=>r?.name!==runs[0]?.name))) bad();
     if(WorldRobust.modes.includes(mode)!==(project.cases[0].variant!==undefined)) bad();
     return runs.map((r,i)=>{
-      try { return source(project,r,complete); }
+      try { return source(state.trial?.arms[i]||project,r,complete); }
       catch(e) { e.part=i+1; throw e; }
     });
   }
@@ -63,7 +64,7 @@ const WorldGuided=(()=>{
     const runs=state.runs.map((r,i)=>{
       if (r.replies.length>next&&entries[i]===null) return r;
       if (r.replies.length!==next) bad();
-      const request=state.project.requests[r.replies.length];
+      const request=(state.trial?.arms[i]||state.project).requests[r.replies.length];
       if (!request||!C.shape(entries[i],["outcome","output"])) bad();
       const row={...entries[i],id:request.id,prompt_sha256:request.prompt_sha256};
       return {...r,replies:[...r.replies,row]};
@@ -76,7 +77,7 @@ const WorldGuided=(()=>{
   async function save(state) {
     validate(state);
     const schema=WorldRobust.modes.includes(state.mode)||state.runs.length>2?v2:v1;
-    const payload={schema,mode:state.mode,project:state.project.settings,runs:state.runs};
+    const payload=state.trial?WorldTrial.payload(state):{schema,mode:state.mode,project:state.project.settings,runs:state.runs};
     const data=C.canonical({...payload,sha256:await C.sha(C.canonical(payload))})+"\n";
     if (C.bytes(data)>WorldData.limits.save) throw C.Problem.size(WorldData.limits.save);
     return data;
@@ -86,6 +87,7 @@ const WorldGuided=(()=>{
     if (typeof data!=="string"||C.bytes(data)>WorldData.limits.save) throw C.Problem.size(WorldData.limits.save);
     try {
       const w=JSON.parse(data);
+      if(w.schema===WorldTrial.schema) return await WorldTrial.restore(w,data);
       if (![v1,v2].includes(w.schema)||!Array.isArray(w.project.languages)||w.project.languages.length!==1) bad();
       const project=await select(w.project.rows,w.project.languages[0],w.mode);
       const state={project,mode:w.mode,runs:w.runs};
@@ -99,7 +101,7 @@ const WorldGuided=(()=>{
 
   function combine(first,second) {
     const n=first.project.cases.length;
-    if (first.runs.length+second.runs.length>maxReaders||
+    if (first.trial||second.trial||first.runs.length+second.runs.length>maxReaders||
         [first,second].some(v=>v.runs.some(run=>run.replies.length!==n))||
         C.canonical(first.project.settings)!==C.canonical(second.project.settings)||
         C.jsonl(first.project.requests)!==C.jsonl(second.project.requests)) throw new C.Problem("testMismatch");
@@ -110,7 +112,7 @@ const WorldGuided=(()=>{
 
   function evaluate(state) {
     const sources=validate(state,true);
-    const scored={runs:sources.map(source=>C.score(state.project,source))};
+    const scored={runs:sources.map((source,i)=>C.score(state.trial?.arms[i]||state.project,source))};
     if(WorldRobust.modes.includes(state.mode)) for(const run of scored.runs)
       run.stability=WorldRobust.summarize(state.project.cases,run.items);
     const changes={bothPass:0,leftOnly:0,rightOnly:0,bothFail:0,different:0};
@@ -132,6 +134,10 @@ const WorldGuided=(()=>{
       }
       const row={entry:c,index,items,group,different};
       if(c.variant!==undefined) row.rows=c.variant&1?[...state.project.settings.rows].reverse():state.project.settings.rows;
+      if(state.project.settings.rows) {
+        Object.assign(row,WorldTrial.classify(row,row.rows||state.project.settings.rows,state.runs));
+        if(state.trial) row.target=state.trial.targets.includes(c.id);
+      }
       return row;
     });
     return {runs:scored.runs,cases,changes};

@@ -52,7 +52,7 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual(manifest["sample"]["pairs"], 91)
         self.assertEqual(manifest["distinct_requests"], 4704)
         self.assertEqual(manifest["question_instruction_track_combinations"], 392)
-        self.assertEqual(set(manifest["guide_labels"].values()), {129})
+        self.assertEqual(set(manifest["guide_labels"].values()), {157})
         self.assertEqual(set(manifest["replay_labels"].values()), {51})
         self.assertEqual(set(manifest["web_labels"].values()), {43})
         self.assertEqual(set(manifest["interface_labels"].values()), {130})

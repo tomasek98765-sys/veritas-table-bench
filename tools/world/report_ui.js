@@ -69,6 +69,10 @@ const GuideReport=(()=>{
     if(summary) section.append(el("p","gr-meta",t.summaryOnly));
     const langNames=view.state.project.settings.languages.map(c=>catalog[c].name).join(" · ");
     section.append(el("p","gr-meta",t.questionLocale," · ",bdi(langNames)," · ",t.questionCount," ",bdi(count(cases.length))));
+    if(view.state.trial) {
+      section.append(TrialUI.comparison(view));
+      if(full) section.append(TrialUI.conditions(view.state,true));
+    }
     const charts=el("div","gr-charts");
     for(const key of ["exact","unsafe","rightNumber","invalid"])
       charts.append(el("section","gr-mini",el("h3","",t[key]),I.chart(view,key,full)));
@@ -83,6 +87,7 @@ const GuideReport=(()=>{
       const name=view.study||view.relay?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
       group.append(el("h3","",t.question," ",name," · ",bdi(catalog[c.lang].name)," · ",t[c.gold.status]));
+      if(view.state.trial?.targets.length) group.append(el("p","gr-meta",row.target?t.targetCases:t.controlCases));
       if(c.variant!==undefined) group.append(el("p","gr-meta",t[I.variants[c.variant]],full?bdi(" · "+c.echo):""));
       const rows=row.rows||view.state.project.settings.rows;
       if (full) {

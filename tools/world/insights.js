@@ -164,8 +164,12 @@ const GuideInsights=(()=>{
     const item=row.items[i], p=item.prediction;
     const {gold,echo,id}=row.entry, expected=gold.citations;
     const box=el("div","gr-diagnosis");
+    const patterns=row.patterns?.[i]||[];
+    for(const key of ["rowInId","questionInCitations","sameAmount","halfConflict"])
+      if(patterns.includes(key)) box.append(el("p","trial-pattern",t[key]));
     if(item.failure) {
-      if(item.failure==="wrong_id") box.append(el("p","",t.echoError," ",t.expected," ",bdi(echo||id,"ltr")));
+      if(item.failure==="wrong_id") box.append(el("p","",patterns.includes("rowInId")?"":t.echoError+" ",
+        t.expected," ",bdi(echo||id,"ltr")));
       else box.append(el("p","",item.failure==="invalid_format"?t.formatHelp:t.unavailable));
     } else if(!item.passed&&p) {
       const f=flags(row,i);

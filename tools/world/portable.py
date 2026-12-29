@@ -96,5 +96,6 @@ def core() -> str:
     sources.append("const WorldBuild=((crypto)=>{\n" + read_file(assets / "build.js").decode()
                    + "\nreturn VeritasBuild;\n})(WorldIntegrity);")
     sources.append("const WorldData=" + script_data(data()) + ";\n")
-    sources.extend(read_file(HERE / name).decode() for name in ("core.js", "columns.js", "robust.js", "guided.js"))
+    sources.extend(read_file(HERE / name).decode() for name in (
+        "core.js", "columns.js", "robust.js", "trial.js", "guided.js"))
     return "\n".join(sources)

@@ -184,3 +184,28 @@
   .gr-page footer {break-before:avoid;break-inside:avoid}
   .gr-page .gr-pin {font-size:8pt;line-height:1.55}
 }
+
+/* Pair counts are disjoint by verdict. Risk changes can overlap them. */
+.trial-deltas {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.62rem}
+.trial-delta {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;
+  text-align:start;gap:.45rem;padding:.9rem 1rem;background:#edf3f2;color:#234850;border-radius:.75rem;
+  font-size:.94rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.trial-delta>strong {font-size:1.8rem;line-height:1.1;font-weight:740;font-variant-numeric:tabular-nums}
+.trial-deltas>:is(:first-child,:last-child) .trial-delta,
+.trial-deltas>.trial-delta:is(:first-child,:last-child) {color:#075440;background:#e1f4ec}
+.trial-deltas>:is(:nth-child(2),:nth-child(3)) .trial-delta,
+.trial-deltas>.trial-delta:is(:nth-child(2),:nth-child(3)) {color:#762d12;background:#fff1e7}
+.trial-deltas>button:disabled .trial-delta {background:#f1f5f4;color:#48636a}
+.trial-note {white-space:pre-wrap;overflow-wrap:anywhere}
+.trial-meta,.trial-condition .hash {color:#48636a;font-size:.92em;overflow-wrap:anywhere}
+.gr-page .trial-condition {margin:.8rem 0;break-inside:avoid}
+.gr-page .trial-diff {margin:1rem 0;break-inside:avoid}
+.gr-page .trial-diff h2 {margin-bottom:.4rem}
+.gr-page .trial-deltas {margin-top:.75rem}
+@media (max-width:740px) { .trial-deltas {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:410px) { .trial-delta {padding:.72rem .6rem;font-size:.88rem} }
+@media print {
+  .gr-page .trial-deltas {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gr-page .trial-delta {border:1px solid #8da49e;font-size:9pt;padding:.55rem}
+  .gr-page .trial-delta>strong {font-size:14pt}
+}

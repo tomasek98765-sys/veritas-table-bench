@@ -199,6 +199,7 @@ class Trials(unittest.TestCase):
             self.assertEqual(invoke("trial", "--demo", "--language", "cs", "--out", start)[0], 0)
             f = start / "test.json"
             plan, _ = trial.restore(f.read_bytes())
+            self.assertEqual(invoke("trial", "--test", f, "--compare", "--out", root / "bad")[0], 2)
             runs = complete(plan, "")
             runs[1]["replies"][0]["output"] = "do not log this"
             paths = [root / f"{n}.jsonl" for n in range(2)]

@@ -209,3 +209,35 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .guide-item-bar h3 {scroll-margin-block-start:1rem}
 .guide-item-bar .pager {margin-inline-start:auto}
 .guide-item-bar .link {min-height:2.75rem}
+
+/* Only the two labeled cards below contain copy buttons during an A/B test. */
+#guide-kind-models,#guide-kind-trial {flex-basis:10rem}
+.trial-edit,.trial-copy {gap:.72rem}
+.trial-edit {border-inline-start:3px solid var(--bright);padding-inline-start:1rem}
+.trial-edit textarea {font:inherit;background:#fcfdfc;min-block-size:3.75rem;line-height:1.55}
+.trial-edit .field {gap:.36rem}
+.trial-edit .link {min-height:44px;padding:.42rem .3rem}
+.trial-settings {display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  align-items:end}
+.trial-copy {flex:1 0 auto;border-block-end:1px solid var(--line);padding-block-end:.94rem}
+.trial-copy>details {margin-block-start:auto}
+.trial-copy .trial-note {line-height:1.52}
+.trial-copy+.guide-editor-title {margin-block-start:.45rem}
+.trial-actions .guide-line select {max-width:100%;width:auto}
+.trial-actions .disclosure>div,#trial-local>div,#trial-conditions>div,#guide-ask>.guide-cards {padding:1rem}
+#trial-local .guide-raw {background:white;border:1px solid var(--line);direction:ltr;text-align:start}
+.trial-diff {padding-bottom:1.2rem;margin-bottom:1rem;border-block-end:1px solid var(--line)}
+.trial-diff>.guide-line>bdi {letter-spacing:.1em;color:var(--soft);font-weight:730}
+.trial-change {text-align:start;display:block;padding:0;border:1px solid transparent;
+  background:transparent;color:var(--ink);height:100%;min-height:44px}
+.trial-change:not(:disabled):hover {border-color:var(--green);background:var(--tint)}
+.trial-change:disabled {opacity:1;color:var(--soft);cursor:default}
+.trial-change>span {display:block;height:100%}
+.trial-change:not(:disabled) .trial-delta>span {text-decoration:underline;text-underline-offset:.2em}
+.trial-pattern {font-weight:660}
+@media (max-width:570px) {
+  .trial-edit {padding-inline-start:.55rem}
+  .trial-actions .guide-line {align-items:stretch}
+  .trial-actions .guide-line select {width:100%}
+  #trial-local>div,#trial-conditions>div,.trial-actions .disclosure>div,#guide-ask>.guide-cards {padding:.72rem}
+}

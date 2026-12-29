@@ -81,7 +81,8 @@ const GuideHistory=(()=>{
       const add=button(t.historySave,"history-save",()=>protect(()=>{
         let entry;
         try {
-          entry=store.create(label.value,view.state.project.settings.requests_sha256,
+          const project=view.state.trial?.arms[Number(picker.value)]||view.state.project;
+          entry=store.create(label.value,project.settings.requests_sha256,
             I.measure(view,Number(picker.value)),Date.now());
         } catch(error) {
           label.setAttribute("aria-invalid","true");label.focus();

@@ -70,17 +70,24 @@ const GuideReview=(()=>{
     }
     const keys=["allResults","failed","invalid","bad_citations","unsafe","rightNumber","formatErrors",
       "exact","grounded","decisions"];
+    if(!view.study) keys.push("filterIDs");
+    if(view.state.trial?.targets.length) keys.push("targetCases","controlCases");
+    if(TrialUI.pair(view.state)) keys.push("newUnsafe","resolvedUnsafe","bothPass","bothFail");
     if(groups.size) keys.push("order","wording");
     if (runs.length===2) keys.push("showDifferences","leftOnly","rightOnly","differentOnly");
     if (runs.length>2) keys.push("allPass","mixedPass","allFail","differentOnly");
     const names={leftOnly:t.correctA,rightOnly:t.correctB,bad_citations:t.citationsOff,
       order:t.passFlips+" · "+t.rowOrder,wording:t.passFlips+" · "+t.wording};
+    if(TrialUI.pair(view.state)) Object.assign(names,{leftOnly:t.losses,rightOnly:t.gains});
     function matches(row,key) {
+      if(key==="newUnsafe"||key==="resolvedUnsafe") return row[key];
+      if(key==="targetCases"||key==="controlCases") return row.target===(key==="targetCases");
       if(key==="differentOnly") return row.different;
       if(key==="showDifferences") return ["leftOnly","rightOnly"].includes(row.group);
       if(key==="allResults"||key===row.group) return true;
       return row.items.some((_,i)=>{
         if(model>=0&&model!==i) return false;
+        if(key==="filterIDs") return row.patterns[i].some(k=>k==="rowInId"||k==="questionInCitations");
         if(key==="order"||key==="wording") return I.flip(row,groups,key,i);
         return I.flags(row,i)[key==="bad_citations"?"citationsOff":key];
       });
@@ -111,7 +118,8 @@ const GuideReview=(()=>{
     if(runs.length>1) controls.append(el("div","guide-select",labelFor(t.focusModel,readers.id),readers));
     controls.append(counter);
     function draw() {
-      const global=["showDifferences","leftOnly","rightOnly","allPass","mixedPass","allFail","differentOnly","allResults"];
+      const global=["showDifferences","leftOnly","rightOnly","allPass","mixedPass","allFail","differentOnly","allResults",
+        "targetCases","controlCases","newUnsafe","resolvedUnsafe","bothPass","bothFail"];
       if(global.includes(filter)) model=-1;
       readers.value=String(model);
       readers.disabled=global.includes(filter);
@@ -156,6 +164,7 @@ const GuideReview=(()=>{
       const prompt=mark(textArea("guide-detail-prompt",view.state.project.requests[row.index].prompt,t.preview,()=>{},8),item.lang);
       prompt.readOnly=true;
       area.append(el("div","guide-line guide-item-bar",h,nav,back));
+      if(view.state.trial?.targets.length) h.append(" · ",row.target?t.targetCases:t.controlCases);
       if (view.study) {
         const input=RecordingData.cases[row.source];
         const related=cases.filter(x=>{
@@ -175,15 +184,23 @@ const GuideReview=(()=>{
         area.append(toggle);
       }
       if (groups.size) area.append(I.versions(row,groups,jump));
-      area.append(question,source,I.explain(row,rows),tableBox,sides,
-        details("guide-ask",t.preview,prompt));
+      area.append(question,source,I.explain(row,rows),tableBox,sides);
+      if(TrialUI.pair(view.state)) {
+        const cards=el("div","guide-cards");
+        for(const i of [0,1]) {
+          const id="trial-detail-"+i;
+          cards.append(el("div","field",labelFor(t.preview+" · "+"AB"[i],id),
+            TrialUI.preview(view.state,row.index,i,item.lang,id)));
+        }
+        area.append(details("guide-ask",t.preview,cards));
+      } else area.append(details("guide-ask",t.preview,prompt));
     }
     draw();
     box.append(controls,area);
     const charts=I.explorer(view,metric,k=>{metric=k;},choose);
     const stability=groups.size?details("guide-stability",t.stability,I.stability(view,true,choose)):null;
     if(stability) stability.open=!view.relay;
-    return {box,charts,stability,toQuestion};
+    return {box,charts,stability,toQuestion,choose};
   }
   function screen(main,view,extra=null) {
     const title=view.relay?bdi("Relay-48","ltr"):view.study?t.archiveTitle:t.reviewResults;
@@ -201,17 +218,22 @@ const GuideReview=(()=>{
       });
       intro.append(el("div","relay-totals",el("strong","",t.exact),strip));
     }
-    const {box,charts,stability,toQuestion}=review(view);
+    const {box,charts,stability,toQuestion,choose}=review(view);
     const summary=el("section","panel inside guide-summary",charts,group(toQuestion),
       details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
       details("guide-analysis",t.nextSteps,I.advice(view,true)));
     if (stability) summary.append(stability);
+    if(view.state.trial) {
+      summary.prepend(TrialUI.comparison(view,choose));
+      summary.append(details("trial-conditions",t.extraInstruction,TrialUI.conditions(view.state,true)));
+    }
     if (extra) summary.append(extra);
     const context=view.study?el("p","fine",RecordingData.labels[S.ui][
       view.study==="matched"?"sizeNote":"constrainedNote"]):el("div","hash",
       bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr"));
     summary.append(context);
     main.append(intro,summary,exportPanel(view),box);
+    if(view.relay) main.append(TrialUI.actions(view,null));
   }
   return {screen,reset,focusQuestion,selected:()=>visibleId};
 })();

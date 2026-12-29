@@ -40,6 +40,8 @@ def note(path):
 
 
 def prepare(args):
+    if args.compare and not args.failures:
+        raise ValueError("--compare requires --failures")
     targets = []
     a = note(args.a_file) if args.a_file else ""
     if args.test:

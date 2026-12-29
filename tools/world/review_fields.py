@@ -8,6 +8,7 @@ from veritas.protocol import digest, encoded
 from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG
 from veritas.world.robust import ALTERNATE
+from veritas.world.reminders import REMINDERS
 
 from . import guide, hosted, recording
 from .page import SUPPORT, interface
@@ -27,6 +28,12 @@ def check_terms(code, groups):
                     or "\ufffd" in value or unicodedata.normalize("NFC", value) != value):
                 raise ValueError(f"{code}: unsafe or unnormalized {name}.{key}")
     help_text = groups["guide"]
+    for key in ("trialHint", "trialInvalid", "trialExample"):
+        if help_text[key].count("{qid}") != 1:
+            raise ValueError(f"{code}: question-ID placeholder changed in {key}")
+    if "800" not in help_text["trialInvalid"] or "Ollama" not in help_text["localGuide"] or (
+            "LM Studio" not in help_text["localGuide"] or "result/test.json" not in help_text["localHelp"]):
+        raise ValueError(f"{code}: missing trial limits or local runner terms")
     for field, term in (("userTable", "CSV"), ("report", "HTML"), ("printReport", "PDF")):
         if term not in help_text[field]:
             raise ValueError(f"{code}: missing technical term in {field}")
@@ -67,7 +74,8 @@ def inventory():
     for code in LANGUAGES:
         specific = {k: v for k, v in web[code].items() if k not in recording.REUSE}
         specific["support"] = SUPPORT[code]
-        groups = dict(interface=ui[code], replay=replay[code], web=specific, guide=guided[code])
+        groups = dict(interface=ui[code], replay=replay[code], web=specific,
+                      guide=dict(guided[code], trialExample=REMINDERS[code]))
         check_terms(code, groups)
         result[code] = groups
     return result

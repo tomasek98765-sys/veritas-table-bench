@@ -1,0 +1,154 @@
+"use strict";
+// Prompts, labels, diagnostics and server examples remain plain text in the DOM.
+const TrialUI=(()=>{
+  const pair=state=>state.trial?.arms.length===2;
+  const label=i=>"AB"[i]+" · "+t.extraInstruction;
+  function instructions(notes,code,prefix) {
+    const wrap=el("div","trial-edit stack",el("p","help",t.trialHint));
+    for(let i=0;i<2;i++) {
+      const id=prefix+"-"+i, meter=el("span","fine");
+      const field=mark(textArea(id,notes[i]??WorldData.reminders[code],label(i),value=>{
+        notes[i]=value;update();
+      },i?5:2),code);
+      field.placeholder=t.originalOnly;
+      field.setAttribute("aria-describedby",prefix+"-budget-"+i);
+      meter.id=prefix+"-budget-"+i;
+      function update() {
+        const used=Array.from(field.value).length;
+        meter.replaceChildren(bdi(count(used)+" / "+count(800),"ltr"));
+        meter.classList.toggle("guide-sensitive",used>800);
+      }
+      update();
+      wrap.append(el("div","field",el("div","guide-line",labelFor(label(i),id),meter),field));
+      if(i) wrap.append(button(t.useExample,prefix+"-example",()=>{
+        field.value=WorldData.reminders[code];notes[i]=field.value;update();field.focus();
+      },"link","redo"));
+    }
+    return wrap;
+  }
+  function preview(state,index,i,code,id) {
+    const req=state.trial.arms[i].requests[index];
+    const full=mark(textArea(id,req.prompt,t.preview+" · "+"AB"[i],()=>{},9),code);
+    full.readOnly=true;
+    return full;
+  }
+  function copyCard(state,index,i) {
+    const arm=state.trial.arms[i], req=arm.requests[index], code=arm.cases[index].lang;
+    const full=preview(state,index,i,code,"trial-prompt-"+i);
+    const disclosure=details("trial-preview-"+i,t.preview+" · "+"AB"[i],full);
+    const note=state.trial.notes[i], status=tag(el("span","help"),"trial-copied-"+i);
+    status.setAttribute("role","status");
+    const copy=button(t.copy+" "+"AB"[i],"trial-copy-"+i,async()=>{
+      try { await navigator.clipboard.writeText(req.prompt);status.textContent=t.copied; }
+      catch { disclosure.open=true;full.focus();full.select();status.textContent=t.manual; }
+    },"solid","copy");
+    return el("div","trial-copy stack",el("div","guide-line",copy,status),
+      note?mark(el("p","trial-note",note.replace("{qid}",()=>arm.cases[index].echo||req.id)),code):
+        el("p","help",t.originalOnly),disclosure);
+  }
+  function local(saveBlank) {
+    const box=el("div","stack",el("p","",t.localHelp));
+    box.append(button(t.saveTest+" · test.json","trial-local-save",saveBlank,"outline","down"));
+    const examples=el("div","stack");
+    const formats=[["ZIP","python -IBS Veritas-Languages.pyz"],["Wheel","python -m veritas.world"]];
+    const engines=[["ollama","Ollama"],["lm-studio","LM Studio"]];
+    const render=()=>{
+      const prefix=formats[Number(format.value)][1];
+      const cmd=el("code","", prefix+" run-local test.json --engine "+engine.value+
+        " --model MODEL --out run-"+engine.value);
+      cmd.dir="ltr";
+      examples.replaceChildren(el("pre","guide-raw",cmd),
+        bdi("run-"+engine.value+"/result/test.json","ltr","hash"));
+    };
+    const format=select("trial-local-format",formats.map(([name],i)=>[String(i),name]),"0",render);
+    const engine=select("trial-local-engine",engines,"ollama",render);
+    format.setAttribute("aria-label","ZIP / Wheel");
+    engine.setAttribute("aria-label","Ollama / LM Studio");
+    examples.setAttribute("aria-live","polite");
+    render();
+    box.append(el("div","trial-settings",engine,format),examples);
+    return details("trial-local",t.localGuide,box);
+  }
+  function counts(state) {
+    const n=state.trial.targets.length;
+    return el("p","trial-meta",t.targetCases," ",bdi(count(n))," · ",t.controlCases," ",
+      bdi(count(state.project.cases.length-n)));
+  }
+  function comparison(view,choose=null) {
+    const {state,result}=view;
+    const section=el("section","trial-diff stack");
+    if(state.trial?.targets.length) section.append(counts(state));
+    if(!pair(state)) return section;
+    const grid=el("div","trial-deltas");
+    for(const [key,title,n] of [
+      ["rightOnly",t.gains,result.changes.rightOnly],
+      ["leftOnly",t.losses,result.changes.leftOnly],
+      ["newUnsafe",t.newUnsafe,result.cases.filter(row=>row.newUnsafe).length],
+      ["resolvedUnsafe",t.resolvedUnsafe,result.cases.filter(row=>row.resolvedUnsafe).length]
+    ]) {
+      const tile=el("span","trial-delta",el("strong","",count(n)),el("span","",title));
+      if(choose) {
+        const b=button(tile,"trial-"+key,()=>choose(key,-1),"trial-change");
+        b.disabled=!n;
+        grid.append(b);
+      } else grid.append(tile);
+    }
+    section.append(el("div","guide-line",el("h2","",t.trialTitle),bdi("A → B","ltr")),grid);
+    return section;
+  }
+  function conditions(state,showPin) {
+    const box=el("div","stack");
+    state.trial.arms.forEach((arm,i)=>{
+      const s=state.trial.notes[i];
+      const block=el("section","trial-condition",el("strong","",label(i)),
+        s?mark(el("p","trial-note",s),arm.settings.languages[0]):el("p","help",t.originalOnly));
+      if(showPin) block.append(el("p","hash",bdi("SHA-256 · "+arm.settings.requests_sha256,"ltr")));
+      box.append(block);
+    });
+    return box;
+  }
+  function actions(view,start) {
+    const {state,result}=view, {mode,project}=state, code=project.settings.languages[0];
+    const n=result.runs.length;
+    const failed=result.runs.map((r,i)=>WorldTrial.failures(view,i));
+    const first=failed.findIndex(ids=>ids.length);
+    let pick=n===2&&failed[1].length?1:Math.max(0,first);
+    const body=el("div","stack");
+    function refresh() {
+      const targets=failed[pick], keep=WorldTrial.selected(project,targets);
+      const note=state.trial?.notes[pick]||"";
+      const notes=[note,note===WorldData.reminders[code]?"":null];
+      body.replaceChildren();
+      if(targets.length) {
+        const sizes=el("p","fine",t.targetCases," ",bdi(count(targets.length))," · ",
+          t.controlCases," ",bdi(count(keep.length-targets.length)));
+        const save=button(t.saveFailures,"trial-retest",async()=>{
+          const raw=await task(async()=>WorldGuided.save(await WorldTrial.retest(view,pick)));
+          download("Veritas-regression.json",raw);
+        },"outline","down");
+        body.append(el("div","guide-line",save,sizes),el("p","help",t.retestNote));
+      }
+      if(start) {
+        const edit=details("trial-edit",t.newTrial,el("div","stack",
+          el("p","help",t.trialIntro),instructions(notes,code,"trial-new"),
+          button(t.beginTest,"trial-again",async()=>{
+            const model=state.runs[pick].name;
+            const next=await task(()=>WorldTrial.design(project.settings.rows,code,mode,
+              [notes[0],notes[1]??WorldData.reminders[code]],state.trial?.targets||[],model));
+            confirmReplace(true,()=>start(next));
+          },"solid","arrow")));
+        body.append(edit);
+      }
+    }
+    const header=el("div","guide-line",el("h2","",t.retestTitle));
+    if(n>1) {
+      const choice=select("trial-reader",state.runs.map((r,i)=>[String(i),"ABCDE"[i]+
+        (r.name?" · "+r.name:"")]),String(pick),s=>{pick=Number(s);refresh();});
+      choice.setAttribute("aria-label",t.focusModel);
+      header.append(choice);
+    }
+    refresh();
+    return el("section","panel inside stack trial-actions",header,body);
+  }
+  return {pair,instructions,copyCard,preview,local,counts,comparison,conditions,actions};
+})();
