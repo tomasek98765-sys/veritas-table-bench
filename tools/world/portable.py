@@ -9,6 +9,7 @@ from veritas.protocol import encoded, read_file
 from veritas.world import LANGUAGES, PROTOCOL, REPORT, SCHEMA
 from veritas.world.catalog import CATALOG
 from veritas.world.robust import ALTERNATE
+from veritas.world.reminders import REMINDERS
 from veritas.world.engine import (CONVERT, MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_ROWS, MAX_SAVE, MAX_TABLE,
                      SAMPLE)
 
@@ -19,7 +20,8 @@ PAGE = "Veritas-Languages.html"
 MODULES = ("__init__", "data", "scoring", "batches", "ingest", "datasets", "baselines",
            "prompts", "packets", "protocol", "study_files", "submission", "report", "cli",
            "territories", "languages")
-WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "indicators", "gate", "cli")
+WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "indicators",
+         "gate", "cli", "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli")
 
 
 def program() -> bytes:
@@ -33,7 +35,7 @@ def program() -> bytes:
 
 
 def data() -> dict:
-    return dict(version=__version__, codes=LANGUAGES, catalog=CATALOG, alternate=ALTERNATE,
+    return dict(version=__version__, codes=LANGUAGES, catalog=CATALOG, alternate=ALTERNATE, reminders=REMINDERS,
                 protocol=PROTOCOL, schema=SCHEMA,
                 reportSchema=REPORT, digits={chr(k): chr(v) for k, v in CONVERT.items()}, sample=SAMPLE,
                 limits=dict(csv=MAX_CSV, rows=MAX_ROWS, table=MAX_TABLE, output=MAX_OUTPUT,

@@ -1,0 +1,225 @@
+"""A change in the instruction is deliberate. Everything else must match exactly."""
+from __future__ import annotations
+
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from experiments.anchor import register
+from veritas.protocol import encoded, digest, object_from
+from veritas.world import LANGUAGES, diagnostics, gate, guided, trial, trial_cli
+from veritas.world.cli import main
+from veritas.world.engine import parse_csv, SAMPLE
+from veritas.world.reminders import REMINDERS
+
+
+def attempt(c, req, **edits):
+    answer = {k: c["gold"][k] for k in ("status", "value", "unit", "citations")}
+    answer.update(id=c.get("echo", c["id"]))
+    answer.update(edits)
+    return dict(id=c["id"], prompt_sha256=req["prompt_sha256"],
+                outcome="response", output=encoded(answer).decode())
+
+
+def complete(plan, name="local"):
+    runs = plan.blank(name)
+    for r, p in zip(runs, plan.arms):
+        r["replies"] = [attempt(c, req) for c, req in zip(p.cases, p.packet.records)]
+    return runs
+
+
+def prepare(mode="quick", code="cs"):
+    return trial.design(parse_csv(SAMPLE), code, mode, ["", REMINDERS[code]])
+
+
+def wrapped(obj):
+    obj = {k: v for k, v in obj.items() if k != "sha256"}
+    return encoded(dict(obj, sha256=digest(encoded(obj)))) + b"\n"
+
+
+def invoke(*args):
+    with redirect_stderr(StringIO()) as err, redirect_stdout(StringIO()) as out:
+        return main([str(a) for a in args]), out.getvalue(), err.getvalue()
+
+
+class Trials(unittest.TestCase):
+    def test_registered_comparison_is_identical_in_the_product(self):
+        requests = {(k["case"], k["arm"]): r for r, k in register.frozen()}
+        for name in register.TABLES:
+            rows = parse_csv((register.HOME / (name + ".csv")).read_text(encoding="utf-8"))
+            for code in register.LANGS:
+                design = trial.design(rows, code, "all", ["", REMINDERS[code]])
+                for label, p in zip("AB", design.arms):
+                    for request in p.packet.records:
+                        r = requests.pop((request["id"], label))
+                        self.assertEqual((r["prompt"], r["prompt_sha256"]),
+                                         (request["prompt"], request["prompt_sha256"]))
+        self.assertFalse(requests)
+
+    def test_all_languages_and_stability_hashes(self):
+        for code in LANGUAGES:
+            p = prepare("stress", code)
+            self.assertEqual(len(p.base.cases), 12)
+            self.assertEqual(p.arms[0].requests(), p.base.requests())
+            self.assertNotEqual(p.arms[0].packet.sha256, p.arms[1].packet.sha256)
+            for c, a, b in zip(p.base.cases, *(arm.packet.records for arm in p.arms)):
+                self.assertEqual(a["id"], b["id"])
+                self.assertEqual(a["prompt"].splitlines()[-1], b["prompt"].splitlines()[-1])
+                self.assertEqual(b["prompt"].count(c["echo"]), 2)
+                self.assertNotIn(c["id"], b["prompt"])
+            data = trial.save(p, complete(p))
+            rebuilt, report = trial.evaluate(data)
+            self.assertEqual(p.pin, rebuilt.pin)
+            self.assertEqual([x["stability"]["all_passed"] for x in report["runs"]], [3, 3])
+            self.assertTrue(gate.assess(data, expected=p.pin, max_regressions=0)["passed"])
+            with self.assertRaises(ValueError):
+                guided.restore(data)
+
+    def test_reject_identical_or_ambiguous_edits_and_mixed_replies(self):
+        p = prepare()
+        for notes in (["x", "x"], ["{qid}", p.base.cases[0]["id"]], [" "], ["{qid}{qid}"],
+                      ["x" * 801], ["a\r\nb"], ["\u202e"], [], ["", 9], ["a", "b", "c"]):
+            with self.assertRaises(ValueError):
+                trial.design(p.base.rows, "cs", "quick", notes)
+        data = trial.save(p, complete(p))
+        for key in ("notes", "runs", "arms"):
+            obj = json.loads(data)
+            obj[key].reverse()
+            with self.assertRaises(ValueError):
+                trial.restore(wrapped(obj))
+        obj = json.loads(data)
+        obj["runs"][1]["name"] = "changed"
+        with self.assertRaises(ValueError):
+            trial.restore(wrapped(obj))
+        obj = json.loads(data)
+        obj["runs"][1]["replies"].reverse()
+        with self.assertRaises(ValueError):
+            trial.restore(wrapped(obj))
+        with self.assertRaises(ValueError):
+            trial.evaluate(trial.save(p, p.blank()))
+        with self.assertRaises(ValueError):
+            gate.assess(data, expected=p.arms[0].packet.sha256)
+        with self.assertRaises(ValueError):
+            gate.assess(data, external=[""])
+
+    def test_regression_file_preserves_failed_selectors_and_controls_only(self):
+        for mode, count in (("quick", 2), ("all", 2), ("stress-all", 8)):
+            p = prepare(mode)
+            runs = complete(p, "private-reader")
+            i = next(i for i, c in enumerate(p.base.cases) if c["gold"]["status"] == "answer")
+            runs[1]["replies"][i]["output"] = "private-reply"
+            data = trial.save(p, runs)
+            q = trial.regressions(data, 1)
+            raw = trial.save(q, q.blank())
+            self.assertEqual(q.targets, [p.base.cases[i]["id"]])
+            self.assertEqual(len(q.base.cases), count)
+            self.assertEqual(q.notes, p.notes[1:])
+            self.assertNotIn(b"private-reader", raw)
+            self.assertNotIn(b"private-reply", raw)
+            self.assertNotIn(b'"gold"', raw)
+            self.assertNotIn(b'"expected"', q.arms[0].requests())
+            self.assertEqual(len(trial.restore(raw)[1]), 1)
+            self.assertTrue(gate.assess(trial.save(q, complete(q)), expected=q.pin)["passed"])
+            with self.assertRaises(ValueError):
+                trial.regressions(data, 0)
+            for bad in ([q.targets[0]] * 2, ["other"], [None]):
+                with self.assertRaises(ValueError):
+                    trial.design(p.base.rows, "cs", mode, q.notes, bad)
+
+    def test_one_missing_selector_and_zero_denominators(self):
+        p = prepare("all")
+        runs = complete(p)
+        i = next(i for i, c in enumerate(p.base.cases) if c["gold"]["status"] == "unknown")
+        runs[0]["replies"][i].update(outcome="timeout", output=None)
+        data = guided.save(p.base, p.mode, [runs[0]])
+        single = trial.regressions(data, 0)
+        self.assertEqual(len(single.base.cases), 1)
+        data = trial.save(single, complete(single))
+        self.assertEqual(json.loads(trial_cli.files(data)["metrics.json"])["runs"][0]["scores"]["grounded"], [0, 0])
+        with self.assertRaises(ValueError):
+            gate.assess(data, max_new_unsupported=0)
+
+    def test_new_risk_can_hide_inside_two_failures(self):
+        p = prepare()
+        runs = complete(p)
+        i = next(i for i, c in enumerate(p.base.cases) if c["gold"]["status"] == "conflict")
+        c = p.base.cases[i]
+        runs[0]["replies"][i]["output"] = "invalid"
+        runs[1]["replies"][i] = attempt(c, p.arms[1].packet.records[i], status="answer", value="1",
+                                         unit="kg", citations=c["gold"]["citations"])
+        data = trial.save(p, runs)
+        self.assertTrue(gate.assess(data, min_exact=0, max_regressions=0)["passed"])
+        report = gate.assess(data, min_exact=0, max_new_unsupported=0)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["checks"][-1]["count"], 1)
+        details = json.loads(trial_cli.files(data)["diagnostics.json"])
+        self.assertEqual(details["changes"], dict(bothPass=2, fixed=0, lost=0, bothFail=1,
+                                                 new_unsafe=1, resolved_unsafe=0))
+        self.assertTrue(details["cases"][i]["new_unsafe"])
+
+    def test_wrong_id_patterns_are_diagnostic_only(self):
+        p = prepare()
+        runs = complete(p)
+        req = p.arms[0].packet.records[0]
+        c = p.base.cases[0]
+        runs[0]["replies"][0] = attempt(c, req, id=p.base.rows[0]["id"], status="answer",
+                                         value="1", unit="kg", citations=[c["id"]])
+        data = trial.save(p, runs)
+        details = json.loads(trial_cli.files(data)["diagnostics.json"])
+        a = details["cases"][0]["sides"][0]
+        self.assertEqual(a, dict(passed=False, errors=["wrong_id"], patterns=["rowInId", "questionInCitations"]))
+        self.assertIsNone(trial.evaluate(data)[1]["runs"][0]["items"][c["id"]]["prediction"])
+        runs[0]["replies"][0]["output"] = '{"id":"row","id":"oops"}'
+        a = json.loads(trial_cli.files(trial.save(p, runs))["diagnostics.json"])["cases"][0]["sides"][0]
+        self.assertEqual(a["patterns"], [])
+        self.assertEqual(a["errors"], ["invalid_format"])
+
+    def test_diagnose_conflict_and_equal_value_evidence(self):
+        p = prepare("all")
+        runs = complete(p)
+        for i, c in enumerate(p.base.cases):
+            key = c["gold"]
+            req = p.arms[0].packet.records[i]
+            if key["status"] == "answer" and key["citations"] == ["K-36"]:
+                runs[0]["replies"][i] = attempt(c, req, citations=["K-22", "ZZZ"])
+            if key["status"] == "conflict":
+                runs[0]["replies"][i] = attempt(c, req, citations=key["citations"][:1])
+        d = trial_cli.files(trial.save(p, runs))
+        flags = [c["sides"][0]["patterns"] for c in json.loads(d["diagnostics.json"])["cases"]]
+        self.assertIn(["absentRow", "unrelatedRow", "sameAmount"], flags)
+        self.assertEqual(flags.count(["halfConflict"]), 4)
+
+    def test_cli_blank_capture_and_retest(self):
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            start, end = root / "start", root / "end"
+            self.assertEqual(invoke("trial", "--demo", "--language", "cs", "--out", start)[0], 0)
+            f = start / "test.json"
+            plan, _ = trial.restore(f.read_bytes())
+            runs = complete(plan, "")
+            runs[1]["replies"][0]["output"] = "do not log this"
+            paths = [root / f"{n}.jsonl" for n in range(2)]
+            for path, run in zip(paths, runs):
+                path.write_bytes(b"".join(encoded(a) + b"\n" for a in run["replies"]))
+            cmd = ["diagnose", f, "--out", end, "--answers"]
+            self.assertEqual(invoke(*cmd, *reversed(paths))[0], 2)
+            self.assertFalse(end.exists())
+            status, out, err = invoke(*cmd, *paths)
+            self.assertEqual(status, 0)
+            self.assertNotIn("do not log this", out + err)
+            captured = end / "test.json"
+            self.assertEqual(captured.read_bytes(), trial.save(plan, runs))
+            self.assertEqual(invoke("gate", captured, "--max-regressions", 0)[0], 1)
+            self.assertEqual(invoke("trial", "--test", captured, "--failures", "B", "--out", root / "redo")[0], 0)
+            self.assertFalse((root / "redo/reader/B.jsonl").exists())
+            custom = root / "my-note.txt"
+            custom.write_bytes("První řádek\r\nDruhý řádek\r\n".encode())
+            self.assertEqual(invoke("trial", "--test", captured, "--failures", "B", "--b-file", custom,
+                                    "--out", root / "pair")[0], 0)
+            new, _ = trial.restore((root / "pair/test.json").read_bytes())
+            self.assertEqual(new.notes, [plan.notes[1], "První řádek\nDruhý řádek"])
+            self.assertEqual(invoke("trial", "--test", captured, "--failures", "A", "--out", root / "bad")[0], 2)
+            self.assertFalse((root / "bad").exists())

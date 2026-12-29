@@ -8,7 +8,7 @@ import sys
 
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
-from . import LANGUAGES, columns, gate, guided, indicators
+from . import LANGUAGES, columns, gate, guided, indicators, local_run, trial_cli
 from .catalog import CATALOG, question
 from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
 from .results import practice, report, restore, rules, save
@@ -19,6 +19,8 @@ def parser() -> argparse.ArgumentParser:
     sub = root.add_subparsers(dest="action", required=True)
     sub.add_parser("languages", help="list available question and prompt languages")
     gate.options(sub)
+    trial_cli.options(sub)
+    local_run.options(sub)
     for action, help_text in (("build", "create key-free requests and a separate private workspace"),
                               ("practice", "compare deterministic rules on the sample or your own CSV"),
                               ("guide", "create browser tests or replay one to five raw captures")):
@@ -100,8 +102,12 @@ def _guide(args, rows):
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.action == "run-local":
+            return local_run.main(args)
         if args.action == "gate":
             return gate.main(args)
+        if args.action in ("trial", "diagnose"):
+            return trial_cli.main(args)
         if args.action == "languages":
             # Redirected output must preserve every script even under a legacy locale.
             if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():

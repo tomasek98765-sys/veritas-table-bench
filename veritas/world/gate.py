@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from veritas.cli import _new_output
 from veritas.protocol import encoded, object_from, read_file
-from . import guided, indicators, results
+from . import guided, indicators, results, trial
 from .engine import MAX_OUTPUT, MAX_SAVE
 
 
@@ -36,6 +36,8 @@ def options(sub) -> None:
                       help="minimum exact percentage for the last reader, without rounding (default 100)")
     gate.add_argument("--max-invalid", type=_count, default=0, help="maximum invalid replies (default 0)")
     gate.add_argument("--max-unsupported", type=_count, help="maximum numeric answers on conflict or unknown")
+    gate.add_argument("--max-new-unsupported", type=_count,
+                      help="maximum newly unsupported numbers, including changes between two failures")
     gate.add_argument("--max-regressions", type=_count, help="maximum passes lost from the first to the last reader")
     gate.add_argument("--max-citation-errors", type=_count, help="maximum replies with missing or bad evidence")
     gate.add_argument("--max-wrong-evidence", type=_count, help="maximum right values and units with wrong citations")
@@ -48,9 +50,12 @@ def recheck(data: bytes, external: list[str] | None = None) -> tuple[str, dict]:
     """Accept only original inputs. Do not mix a completed submission with new files."""
     if len(data) > MAX_SAVE:
         raise ValueError("session too large")
-    if object_from(data.decode(), "session").get("schema") in (guided.SCHEMA, guided.V2):
+    schema = object_from(data.decode(), "session").get("schema")
+    if schema in (guided.SCHEMA, guided.V2, trial.SCHEMA):
         if external is not None:
             raise ValueError("guided test already contains the replies")
+        if schema == trial.SCHEMA:
+            return "trial", trial.evaluate(data)[1]
         return "guided", guided.evaluate(data)[1]
     project, sources = results.restore(data)
     if external is not None:
@@ -67,15 +72,15 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
            min_exact: int = 100, max_invalid: int = 0, max_unsupported: int | None = None,
            max_regressions: int | None = None, max_order_flips: int | None = None,
            max_wording_flips: int | None = None, max_citation_errors: int | None = None,
-           max_wrong_evidence: int | None = None) -> dict:
+           max_wrong_evidence: int | None = None, max_new_unsupported: int | None = None) -> dict:
     kind, report = recheck(data, external)
     packet = report["project"]["requests_sha256"]
     if expected is not None and (kind == "practice" or packet != expected):
         raise ValueError("expected recorded answers for the pinned requests")
     runs = report["runs"]
     limits = (max_unsupported, max_regressions, max_order_flips, max_wording_flips,
-              max_citation_errors, max_wrong_evidence)
-    if ((len(runs) < 2 and max_regressions is not None)
+              max_citation_errors, max_wrong_evidence, max_new_unsupported)
+    if ((len(runs) < 2 and (max_regressions is not None or max_new_unsupported is not None))
             or type(min_exact) is not int or not 0 <= min_exact <= 100
             or type(max_invalid) is not int or max_invalid < 0
             or any(v is not None and (type(v) is not int or v < 0) for v in limits)):
@@ -115,6 +120,14 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
         lost = sum(a[k]["passed"] and not b[k]["passed"] for k in a)
         gained = sum(b[k]["passed"] and not a[k]["passed"] for k in a)
         changes = dict(regressions=lost, improvements=gained)
+        if max_new_unsupported is not None:
+            def unsafe(items, uid):
+                return (items[uid]["prediction"] or {}).get("status") == "answer"
+
+            count = sum(unsafe(b, c["id"]) and not unsafe(a, c["id"])
+                        for c in report["cases"] if c["gold"]["status"] != "answer")
+            checks.append(dict(metric="new_unsupported", count=count, maximum=max_new_unsupported,
+                               ok=count <= max_new_unsupported))
         if max_regressions is not None:
             checks.append(dict(metric="regressions", count=lost, maximum=max_regressions, ok=lost <= max_regressions))
     return dict(schema="veritas-gate-v1", source=kind, requests_sha256=packet,
@@ -145,6 +158,7 @@ def main(args) -> int:
         result = assess(read_file(args.session, MAX_SAVE), external=extra, expected=args.requests_sha256,
                         min_exact=args.min_exact, max_invalid=args.max_invalid,
                         max_unsupported=args.max_unsupported, max_regressions=args.max_regressions,
+                        max_new_unsupported=args.max_new_unsupported,
                         max_order_flips=args.max_order_flips, max_wording_flips=args.max_wording_flips,
                         max_citation_errors=args.max_citation_errors, max_wrong_evidence=args.max_wrong_evidence)
         if args.out:
