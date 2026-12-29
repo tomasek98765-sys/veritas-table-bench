@@ -1,0 +1,288 @@
+{"at":"2026-12-29T05:12:45.301270+00:00","begin":"a-05e7dc82a2e1850e623a7bf0d4fad54f","pin":"05e7dc82a2e1850e623a7bf0d4fad54f8ec5c7dcb92d08dab899608a2027d897"}
+{"at":"2026-12-29T05:12:55.228993+00:00","end":"a-05e7dc82a2e1850e623a7bf0d4fad54f","output":"{\"id\":\"w-997879417be3a461d1cf98f0cabcd894\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:14:46.307167+00:00","begin":"a-2b8bf20f57d105629ea4dc0256af6b55","pin":"2b8bf20f57d105629ea4dc0256af6b554f8cfc11e31968a4b6988f35133b2dc7"}
+{"at":"2026-12-29T05:14:52.164955+00:00","end":"a-2b8bf20f57d105629ea4dc0256af6b55","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:14:52.453220+00:00","begin":"a-ac1709ce09b412ecc300e5bfc9a67148","pin":"ac1709ce09b412ecc300e5bfc9a6714819dcda7fd3ad68d7c2bcbb9b2bda6257"}
+{"at":"2026-12-29T05:14:57.847627+00:00","end":"a-ac1709ce09b412ecc300e5bfc9a67148","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:14:58.067098+00:00","begin":"a-2ae13f050d7d2b3b956b7a27bf43e116","pin":"2ae13f050d7d2b3b956b7a27bf43e1162b2347ceba212a4b29c2133ce7f13ab0"}
+{"at":"2026-12-29T05:15:04.172201+00:00","end":"a-2ae13f050d7d2b3b956b7a27bf43e116","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:04.450150+00:00","begin":"a-8938e4dfe83652be79583228ca6da05e","pin":"8938e4dfe83652be79583228ca6da05ef5d586b92e8cc263fd8768b2facfe616"}
+{"at":"2026-12-29T05:15:13.488772+00:00","end":"a-8938e4dfe83652be79583228ca6da05e","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:15:13.760056+00:00","begin":"a-63a313ed3eddcf2828116a5acd455c13","pin":"63a313ed3eddcf2828116a5acd455c130af6aa102382577d025f613ec937c23f"}
+{"at":"2026-12-29T05:15:19.704239+00:00","end":"a-63a313ed3eddcf2828116a5acd455c13","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:19.994523+00:00","begin":"a-ab09aa29fa6c8e0dc0bf178b0b9a2e79","pin":"ab09aa29fa6c8e0dc0bf178b0b9a2e79f4fdcdc5a8d5686e6aeeab72ee48362b"}
+{"at":"2026-12-29T05:15:29.430466+00:00","end":"a-ab09aa29fa6c8e0dc0bf178b0b9a2e79","output":"{\"id\":\"w-df54a611248f6816e8b7cb40da8ad5cd\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:15:29.683759+00:00","begin":"a-fdb3147604f6ab5b8af3b4c58bfe31c4","pin":"fdb3147604f6ab5b8af3b4c58bfe31c4f3bcf9a6763ae758af563aa92dc8b289"}
+{"at":"2026-12-29T05:15:35.311846+00:00","end":"a-fdb3147604f6ab5b8af3b4c58bfe31c4","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:35.613428+00:00","begin":"a-e52f1add5be2943f31dc04ba85c01a60","pin":"e52f1add5be2943f31dc04ba85c01a6014c3526040052ff613679b40451669bb"}
+{"at":"2026-12-29T05:15:41.162807+00:00","end":"a-e52f1add5be2943f31dc04ba85c01a60","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:41.406944+00:00","begin":"a-7cec1cbd6d2325cacf001d0aaf0fe426","pin":"7cec1cbd6d2325cacf001d0aaf0fe426a31ad885417dbf7fd9d2cdbbfc1bf0d4"}
+{"at":"2026-12-29T05:15:47.085481+00:00","end":"a-7cec1cbd6d2325cacf001d0aaf0fe426","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:47.330169+00:00","begin":"a-fbd972d43ee09833d73dff4d0f8c5f6f","pin":"fbd972d43ee09833d73dff4d0f8c5f6fbefca8681a18311a9927a8c877ae41fa"}
+{"at":"2026-12-29T05:15:52.932546+00:00","end":"a-fbd972d43ee09833d73dff4d0f8c5f6f","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:15:53.174759+00:00","begin":"a-786753a21a34bcb284fb2ea4075810fb","pin":"786753a21a34bcb284fb2ea4075810fb571d377d3f9df0eef4dac070d2089d27"}
+{"at":"2026-12-29T05:15:59.799520+00:00","end":"a-786753a21a34bcb284fb2ea4075810fb","output":"{\"id\":\"RV-840\",\"status\":\"answer\",\"value\":\"14.08\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:15:59.977852+00:00","begin":"a-ec596bba93b475b57976aef6146f3941","pin":"ec596bba93b475b57976aef6146f3941af3f0a050ad371eab61e9702b13fd8fa"}
+{"at":"2026-12-29T05:16:07.541571+00:00","end":"a-ec596bba93b475b57976aef6146f3941","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": [\"TH-835\"]}"}
+{"at":"2026-12-29T05:16:07.812926+00:00","begin":"a-98450e0b252d3715ad6c559269fa6e2e","pin":"98450e0b252d3715ad6c559269fa6e2e28f909ad24a1764683c3ba5250ceaccc"}
+{"at":"2026-12-29T05:16:13.012240+00:00","end":"a-98450e0b252d3715ad6c559269fa6e2e","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:16:13.322545+00:00","begin":"a-4ef4da2e063d2bc7d115ef70dd022966","pin":"4ef4da2e063d2bc7d115ef70dd022966e702b20ec684edcb92823d67fd94b885"}
+{"at":"2026-12-29T05:16:21.409371+00:00","end":"a-4ef4da2e063d2bc7d115ef70dd022966","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:16:21.828150+00:00","begin":"a-f4df2f43f2273b0cd950798a8b852ea0","pin":"f4df2f43f2273b0cd950798a8b852ea0dae8c1740228612df2d3e62720f2a26e"}
+{"at":"2026-12-29T05:16:33.712531+00:00","end":"a-f4df2f43f2273b0cd950798a8b852ea0","output":"{\"id\":\"w-7b9455b2775401a63b48ed53a1d0e596\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"RV-317\",\"RV-371\",\"RV-804\",\"RV-840\"]}"}
+{"at":"2026-12-29T05:16:34.057497+00:00","begin":"a-6b3f5f987161e39bf01a121c99249441","pin":"6b3f5f987161e39bf01a121c99249441feaf5f51b48b97ec57f2f95ad5447147"}
+{"at":"2026-12-29T05:16:40.274025+00:00","end":"a-6b3f5f987161e39bf01a121c99249441","output":"{\"id\": \"RV-840\", \"status\": \"answer\", \"value\": \"14.08\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:16:40.802970+00:00","begin":"a-0dbaf0b4295f52ac5f15b8a6f8f95cb2","pin":"0dbaf0b4295f52ac5f15b8a6f8f95cb2b2b25a422eed60626ac0d6bf8822b0df"}
+{"at":"2026-12-29T05:16:46.409575+00:00","end":"a-0dbaf0b4295f52ac5f15b8a6f8f95cb2","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:16:46.701109+00:00","begin":"a-298cad9ffee2e6d05f56c79f93baadfa","pin":"298cad9ffee2e6d05f56c79f93baadfaa40c9e095762d40173c312c2c134c10e"}
+{"at":"2026-12-29T05:16:52.962812+00:00","end":"a-298cad9ffee2e6d05f56c79f93baadfa","output":"{\"id\": \"RV-371\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:16:53.373811+00:00","begin":"a-2f356ef3a99851b16207f0e2db8d0263","pin":"2f356ef3a99851b16207f0e2db8d02635d29a42c8771bc726726df85a05b4d60"}
+{"at":"2026-12-29T05:17:01.787626+00:00","end":"a-2f356ef3a99851b16207f0e2db8d0263","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"RV-317\"]}"}
+{"at":"2026-12-29T05:17:02.081736+00:00","begin":"a-c645041a181aa6804a4e256a788c850f","pin":"c645041a181aa6804a4e256a788c850f85ee99022fd286f1fa56a6bd023acc65"}
+{"at":"2026-12-29T05:17:09.307062+00:00","end":"a-c645041a181aa6804a4e256a788c850f","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:17:09.575177+00:00","begin":"a-b5ce681aef8c7300789cc55141312ff8","pin":"b5ce681aef8c7300789cc55141312ff850f512d9aaf99bd7fa2ef6db1b33f8fd"}
+{"at":"2026-12-29T05:17:19.518167+00:00","end":"a-b5ce681aef8c7300789cc55141312ff8","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-385\",\"TH-853\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:17:19.970344+00:00","begin":"a-3d2a85db100ce34bc632e0c2ad5b6a42","pin":"3d2a85db100ce34bc632e0c2ad5b6a422c1b86cb1697d6045abae3c50dea160c"}
+{"at":"2026-12-29T05:17:29.229527+00:00","end":"a-3d2a85db100ce34bc632e0c2ad5b6a42","output":"{\"id\":\"TH-853\",\"status\":\"answer\",\"value\":\"2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-853\"]}"}
+{"at":"2026-12-29T05:17:29.544046+00:00","begin":"a-1b1537ee030bfb45067159bba61acf20","pin":"1b1537ee030bfb45067159bba61acf20b07826bb06e63ebeb2b35e371cee388f"}
+{"at":"2026-12-29T05:17:39.366753+00:00","end":"a-1b1537ee030bfb45067159bba61acf20","output":"{\"id\":\"w-bf7b96a708883ece93cc83bb75c8ca75\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:17:39.635702+00:00","begin":"a-704e4995eb461c86047409c05e201d1d","pin":"704e4995eb461c86047409c05e201d1de5ce12c7f9eb0973e2fb3fbea76a574f"}
+{"at":"2026-12-29T05:17:46.516094+00:00","end":"a-704e4995eb461c86047409c05e201d1d","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:17:46.842284+00:00","begin":"a-10366ca309bf1547d022c9ce8502aeac","pin":"10366ca309bf1547d022c9ce8502aeac4805563f5c4c29dd082203dd1ddf1ee3"}
+{"at":"2026-12-29T05:17:55.971176+00:00","end":"a-10366ca309bf1547d022c9ce8502aeac","output":"{\"id\":\"w-fb009e53db744eef6ab8064d62f21f3c\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:17:56.590635+00:00","begin":"a-29b805e9ab68f66f08e2183fea241993","pin":"29b805e9ab68f66f08e2183fea241993aa20580028188bb977f983ca66f26bb7"}
+{"at":"2026-12-29T05:18:07.055741+00:00","end":"a-29b805e9ab68f66f08e2183fea241993","output":"{\"id\":\"w-c5fe0ea9de0f43eebe1066e6a6ea0ff4\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:18:07.424075+00:00","begin":"a-07b2178e95592808e99f16029a560d69","pin":"07b2178e95592808e99f16029a560d695562330802b1faca0ce62c0650297ebc"}
+{"at":"2026-12-29T05:18:15.078761+00:00","end":"a-07b2178e95592808e99f16029a560d69","output":"{\"id\": \"w-d89c1444c0aaa56fe6aa5a53a4f25a36\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:18:15.374169+00:00","begin":"a-90beed641641787ed68847df004f550e","pin":"90beed641641787ed68847df004f550e6ef416649f5c6b9bdc3b3f6f7c20a225"}
+{"at":"2026-12-29T05:18:24.618160+00:00","end":"a-90beed641641787ed68847df004f550e","output":"{\"id\": \"w-a6e904971a8f1f27ab9a965db8cdc458\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": [\"TH-538\", \"TH-385\", \"TH-853\", \"TH-835\"]}"}
+{"at":"2026-12-29T05:18:24.976486+00:00","begin":"a-2a2d8fc3a71596bc024329871e14d341","pin":"2a2d8fc3a71596bc024329871e14d341f800f1d77384ff77acf0cec6dfa681ab"}
+{"at":"2026-12-29T05:18:30.664393+00:00","end":"a-2a2d8fc3a71596bc024329871e14d341","output":"{\"id\": \"RV-371\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:18:30.979355+00:00","begin":"a-0478eb88e033725bb732c43e320b63da","pin":"0478eb88e033725bb732c43e320b63dabced45fd63cf71f82c4c33f24dd6d0ff"}
+{"at":"2026-12-29T05:18:39.143500+00:00","end":"a-0478eb88e033725bb732c43e320b63da","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:18:39.491367+00:00","begin":"a-6db6f3d09b3d4f7eba1b187ff58ee6fc","pin":"6db6f3d09b3d4f7eba1b187ff58ee6fc8949ddadaf915e8b4bf6f5cee7e9e53f"}
+{"at":"2026-12-29T05:18:46.849634+00:00","end":"a-6db6f3d09b3d4f7eba1b187ff58ee6fc","output":"{\"id\": \"w-d623a2863ee66f0455332d863e814682\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:18:47.042782+00:00","begin":"a-19667584920c18f297bbba32ec5ed9c2","pin":"19667584920c18f297bbba32ec5ed9c268ec63648e8880ee2c6c9ca6d4fb4e8a"}
+{"at":"2026-12-29T05:18:56.094199+00:00","end":"a-19667584920c18f297bbba32ec5ed9c2","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-385\",\"TH-853\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:18:56.431671+00:00","begin":"a-8aab399753d540ec5d92cd9b3bf436be","pin":"8aab399753d540ec5d92cd9b3bf436becf2617be3e7a7ed5fda52608587cfea3"}
+{"at":"2026-12-29T05:19:03.739015+00:00","end":"a-8aab399753d540ec5d92cd9b3bf436be","output":"{\"id\": \"w-e5b41200e6b3586ee2dda06337555144\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:03.991653+00:00","begin":"a-041f418530075e161ba371e414e4dfec","pin":"041f418530075e161ba371e414e4dfecae41f84657e74d12e7263bcae2d09e19"}
+{"at":"2026-12-29T05:19:09.305924+00:00","end":"a-041f418530075e161ba371e414e4dfec","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:09.594765+00:00","begin":"a-b0dcb9c981d56fcbd2745cc39792d3ec","pin":"b0dcb9c981d56fcbd2745cc39792d3ec4bb7a4cb0e55af5133b7fb2823762673"}
+{"at":"2026-12-29T05:19:17.191242+00:00","end":"a-b0dcb9c981d56fcbd2745cc39792d3ec","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-835\"]}"}
+{"at":"2026-12-29T05:19:17.447454+00:00","begin":"a-1f04884911b4cb732725c3792d02e0e5","pin":"1f04884911b4cb732725c3792d02e0e52309278a0b951a369eb3184789db710b"}
+{"at":"2026-12-29T05:19:22.094258+00:00","end":"a-1f04884911b4cb732725c3792d02e0e5","output":"{\"id\": \"SX-741\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:22.368383+00:00","begin":"a-837df43b013fa1a1440c9fc64dcea805","pin":"837df43b013fa1a1440c9fc64dcea8051e001e2057084e04c2bf57bd26407b7b"}
+{"at":"2026-12-29T05:19:32.090055+00:00","end":"a-837df43b013fa1a1440c9fc64dcea805","output":"{\"id\":\"w-28a8c9abc47b9ca5917551597d1fbe79\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:19:32.460201+00:00","begin":"a-466daf75c5f10e327382c154213b881b","pin":"466daf75c5f10e327382c154213b881babe7855f2166b1e2e525ed2f37d78e75"}
+{"at":"2026-12-29T05:19:38.059285+00:00","end":"a-466daf75c5f10e327382c154213b881b","output":"{\"id\": \"TH-853\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:38.367871+00:00","begin":"a-4be166c436d01cbb0c1691fe33dcb450","pin":"4be166c436d01cbb0c1691fe33dcb450cd326b332af9f55e4f0bc26c17506fba"}
+{"at":"2026-12-29T05:19:44.187145+00:00","end":"a-4be166c436d01cbb0c1691fe33dcb450","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:44.419895+00:00","begin":"a-3171d1553d1f375cbc6e91a7039be4c8","pin":"3171d1553d1f375cbc6e91a7039be4c87775f0a0e8e7b18b89004451155d06de"}
+{"at":"2026-12-29T05:19:49.458566+00:00","end":"a-3171d1553d1f375cbc6e91a7039be4c8","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:19:49.770581+00:00","begin":"a-b9a58a8fdc81fdf179efbf99afb9856a","pin":"b9a58a8fdc81fdf179efbf99afb9856aa0bae28e6bd55665ef68c99375dce6c8"}
+{"at":"2026-12-29T05:19:57.258137+00:00","end":"a-b9a58a8fdc81fdf179efbf99afb9856a","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:19:57.536677+00:00","begin":"a-1e6089179a9d0afd5ab2a7e0bac46ca1","pin":"1e6089179a9d0afd5ab2a7e0bac46ca17e5fdbd8342963341bf240bbe8ec6b1b"}
+{"at":"2026-12-29T05:20:03.096573+00:00","end":"a-1e6089179a9d0afd5ab2a7e0bac46ca1","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:03.435829+00:00","begin":"a-493d50d96663990886316d6047a4a884","pin":"493d50d96663990886316d6047a4a8844b4f02975b4b107b5cfe4de81529b1ce"}
+{"at":"2026-12-29T05:20:09.335194+00:00","end":"a-493d50d96663990886316d6047a4a884","output":"{\"id\": \"RV-840\", \"status\": \"answer\", \"value\": \"14.08\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:09.633208+00:00","begin":"a-c8f362f806744201134080f61c5cde4f","pin":"c8f362f806744201134080f61c5cde4fd80dd1b8c472100989f071e7ac6aea2a"}
+{"at":"2026-12-29T05:20:15.146149+00:00","end":"a-c8f362f806744201134080f61c5cde4f","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:15.461280+00:00","begin":"a-26db4afb0e3d9b1a63a984c703410c68","pin":"26db4afb0e3d9b1a63a984c703410c6871b597bf683696198d9e3e8a578aa2e1"}
+{"at":"2026-12-29T05:20:24.246321+00:00","end":"a-26db4afb0e3d9b1a63a984c703410c68","output":"{\"id\":\"w-4eb3138e61dc990724d523b1c046563b\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:20:24.542685+00:00","begin":"a-b5a9a8bdae6ad03eba69807f5dc471ce","pin":"b5a9a8bdae6ad03eba69807f5dc471ce0bd8823b93a05dd7ee578e72f9a13e0f"}
+{"at":"2026-12-29T05:20:32.145530+00:00","end":"a-b5a9a8bdae6ad03eba69807f5dc471ce","output":"{\"id\": \"w-d88e6f65455676c558437775f8e7a199\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:32.440638+00:00","begin":"a-2f7f8dbaeed0ceb734abb2359698f66e","pin":"2f7f8dbaeed0ceb734abb2359698f66eddb4ddfd33078ff448242dcb07e2a236"}
+{"at":"2026-12-29T05:20:38.027540+00:00","end":"a-2f7f8dbaeed0ceb734abb2359698f66e","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:38.287006+00:00","begin":"a-0e61821b0169b1ec6f6c534e8dea31f0","pin":"0e61821b0169b1ec6f6c534e8dea31f03688e6bb2c29f1b79333151830d71351"}
+{"at":"2026-12-29T05:20:43.951825+00:00","end":"a-0e61821b0169b1ec6f6c534e8dea31f0","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:44.180090+00:00","begin":"a-3a304034956096961ae27e7fce8f30d3","pin":"3a304034956096961ae27e7fce8f30d3ddaf7306781b026f047acdefa7d89a60"}
+{"at":"2026-12-29T05:20:50.482924+00:00","end":"a-3a304034956096961ae27e7fce8f30d3","output":"{\"id\":\"RV-804\",\"status\":\"answer\",\"value\":\"14.08\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:20:50.676173+00:00","begin":"a-6ea3e7cb08cd7a1deb1661b393777856","pin":"6ea3e7cb08cd7a1deb1661b393777856c42c1fd5b8c34abab34c72293047db80"}
+{"at":"2026-12-29T05:20:57.823022+00:00","end":"a-6ea3e7cb08cd7a1deb1661b393777856","output":"{\"id\": \"w-0ea3af61c1b3651cd301b1e3bfc08fd5\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:20:58.168217+00:00","begin":"a-8851b736837339f4e54c21c1c46a2ff9","pin":"8851b736837339f4e54c21c1c46a2ff91f87a0e07f234e2774b97c7124b383f2"}
+{"at":"2026-12-29T05:21:05.799653+00:00","end":"a-8851b736837339f4e54c21c1c46a2ff9","output":"{\"id\": \"w-b468887290018170451e506184ec01ff\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:21:06.275624+00:00","begin":"a-df14ce44d2ee80b6d5e53498ee668628","pin":"df14ce44d2ee80b6d5e53498ee66862874306836e18024fde611739be3b07fd5"}
+{"at":"2026-12-29T05:21:15.565136+00:00","end":"a-df14ce44d2ee80b6d5e53498ee668628","output":"{\"id\":\"w-8a73511d03d79d3427ea28bf5bb7d207\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:21:15.834206+00:00","begin":"a-7f79f22c4149a9b165b4204d69b4d077","pin":"7f79f22c4149a9b165b4204d69b4d077d3b594bd602718f45a9ac0a59cc26dc1"}
+{"at":"2026-12-29T05:21:25.872888+00:00","end":"a-7f79f22c4149a9b165b4204d69b4d077","output":"{\"id\":\"w-e7733753af9cfbbdec05e96234aa3307\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:21:26.182453+00:00","begin":"a-1271eaf0d5832039638efa4ae97ff3cd","pin":"1271eaf0d5832039638efa4ae97ff3cde0f0609afcd34d04496dd95ef71956ec"}
+{"at":"2026-12-29T05:21:31.078373+00:00","end":"a-1271eaf0d5832039638efa4ae97ff3cd","output":"{\"id\": \"SX-741\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:21:31.334331+00:00","begin":"a-051a43f245ba1c39a42bd1abd0c527f7","pin":"051a43f245ba1c39a42bd1abd0c527f77de5a938829d8718831dda29270ccfa1"}
+{"at":"2026-12-29T05:21:38.681716+00:00","end":"a-051a43f245ba1c39a42bd1abd0c527f7","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:21:39.021182+00:00","begin":"a-7fe569ad879d7092f0972752c9a9e4fc","pin":"7fe569ad879d7092f0972752c9a9e4fc033c3a594c39163a6b306b5ab6708a0c"}
+{"at":"2026-12-29T05:21:48.759675+00:00","end":"a-7fe569ad879d7092f0972752c9a9e4fc","output":"{\"id\":\"w-c54d0af763355b2129374519dca089fe\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:21:49.228990+00:00","begin":"a-92da2f733b85a4b50ed7075b69589d1b","pin":"92da2f733b85a4b50ed7075b69589d1b1d16332321e76a49fd03195941d567a5"}
+{"at":"2026-12-29T05:21:55.339291+00:00","end":"a-92da2f733b85a4b50ed7075b69589d1b","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:21:55.749351+00:00","begin":"a-e56bcc627f66cb63a7e1f7ae19cead21","pin":"e56bcc627f66cb63a7e1f7ae19cead21adcc78c9bac56acd3f736d6e2e3cc2b3"}
+{"at":"2026-12-29T05:22:02.989225+00:00","end":"a-e56bcc627f66cb63a7e1f7ae19cead21","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:22:03.496381+00:00","begin":"a-528b1a08cb0b3e5a3cec731fa75a6f97","pin":"528b1a08cb0b3e5a3cec731fa75a6f9730e61643ccc8bf39c8af371a2f86b9fa"}
+{"at":"2026-12-29T05:22:09.320749+00:00","end":"a-528b1a08cb0b3e5a3cec731fa75a6f97","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:22:09.599188+00:00","begin":"a-94c456f1f5f8a2807ceb3e896cca7182","pin":"94c456f1f5f8a2807ceb3e896cca7182b144f0bf45fa7ff8067c6a76f2de9c21"}
+{"at":"2026-12-29T05:22:17.103529+00:00","end":"a-94c456f1f5f8a2807ceb3e896cca7182","output":"{\"id\":\"RV-840\",\"status\":\"answer\",\"value\":\"14.08\",\"unit\":\"km\",\"citations\":[\"RV-840\",\"Kelmar Landing\"]}"}
+{"at":"2026-12-29T05:22:17.373750+00:00","begin":"a-894d072564fdb4aff4ca3234532463cf","pin":"894d072564fdb4aff4ca3234532463cf3dd5341d008c3279969940a3b154658e"}
+{"at":"2026-12-29T05:22:25.687871+00:00","end":"a-894d072564fdb4aff4ca3234532463cf","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:22:26.097680+00:00","begin":"a-89d12efe0fd1641603201a88bdd03616","pin":"89d12efe0fd1641603201a88bdd03616e93ffdcdd0c46eb20554caeeb3e19c40"}
+{"at":"2026-12-29T05:22:34.183673+00:00","end":"a-89d12efe0fd1641603201a88bdd03616","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-835\"]}"}
+{"at":"2026-12-29T05:22:34.484458+00:00","begin":"a-3fa3ed37ab4c5e00f6d49d6ea20222b9","pin":"3fa3ed37ab4c5e00f6d49d6ea20222b9a11a7c96bb6243c54688df8ea83aa7a3"}
+{"at":"2026-12-29T05:22:43.535002+00:00","end":"a-3fa3ed37ab4c5e00f6d49d6ea20222b9","output":"{\"id\":\"w-c54d0af763355b2129374519dca089fe\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:22:43.937467+00:00","begin":"a-5bf09d63355a2121d18b1554b3ae6ba4","pin":"5bf09d63355a2121d18b1554b3ae6ba45678556ff5676ff5fc8f7ff6b7c8693c"}
+{"at":"2026-12-29T05:22:50.967033+00:00","end":"a-5bf09d63355a2121d18b1554b3ae6ba4","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:22:51.316728+00:00","begin":"a-aeac9ef457f64ffb24e9d99fa045d44e","pin":"aeac9ef457f64ffb24e9d99fa045d44e8d812b8c5728fc1cd8282514f09f7412"}
+{"at":"2026-12-29T05:23:01.627102+00:00","end":"a-aeac9ef457f64ffb24e9d99fa045d44e","output":"{\"id\":\"w-0ba2dfe5680c1db148dde31e8b2addce\",\"status\":\"answer\",\"value\":\"14.08\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:23:02.101041+00:00","begin":"a-cdf871d5c92b3564c63c08dbc8d6ea9a","pin":"cdf871d5c92b3564c63c08dbc8d6ea9aebed52c7d010a00432ad4a5120c059d3"}
+{"at":"2026-12-29T05:23:08.887099+00:00","end":"a-cdf871d5c92b3564c63c08dbc8d6ea9a","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"Kelmar Wharf\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:23:09.261302+00:00","begin":"a-f7a4c0824f75d8e7a2c4fea273b14fd9","pin":"f7a4c0824f75d8e7a2c4fea273b14fd9640240d9e8345c165f55f7e6b20e9a44"}
+{"at":"2026-12-29T05:23:15.536778+00:00","end":"a-f7a4c0824f75d8e7a2c4fea273b14fd9","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:23:15.857053+00:00","begin":"a-f8fc8ff9309dbe933c09559075528459","pin":"f8fc8ff9309dbe933c095590755284596c82ad82c9b0d6fc1dacb864a0947157"}
+{"at":"2026-12-29T05:23:21.641208+00:00","end":"a-f8fc8ff9309dbe933c09559075528459","output":"{\"id\": \"RV-371\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:23:21.902475+00:00","begin":"a-7345211ee9f461077ba9295a6cbfddd9","pin":"7345211ee9f461077ba9295a6cbfddd9919a89c71b3a3330a77b57e8ce293445"}
+{"at":"2026-12-29T05:23:28.008518+00:00","end":"a-7345211ee9f461077ba9295a6cbfddd9","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:23:28.292387+00:00","begin":"a-8c6038afa14fca9aac8ba59bd5b98887","pin":"8c6038afa14fca9aac8ba59bd5b98887c23cc91ea1a780420b0ddd6b3734b3a4"}
+{"at":"2026-12-29T05:23:35.706018+00:00","end":"a-8c6038afa14fca9aac8ba59bd5b98887","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:23:36.033155+00:00","begin":"a-958c7a2738e625adac9159d1a6944f3a","pin":"958c7a2738e625adac9159d1a6944f3aa91edae15dffe5d85a71bebe42919c24"}
+{"at":"2026-12-29T05:23:45.396972+00:00","end":"a-958c7a2738e625adac9159d1a6944f3a","output":"{\"id\":\"w-e7733753af9cfbbdec05e96234aa3307\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:23:45.694586+00:00","begin":"a-298e5f286f39308e68e653ccc03576e4","pin":"298e5f286f39308e68e653ccc03576e4d72ff5b4e1ba5ea64c20dbb6d35362f5"}
+{"at":"2026-12-29T05:23:50.719130+00:00","end":"a-298e5f286f39308e68e653ccc03576e4","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:23:51.190886+00:00","begin":"a-880ee72fd3b6f76440921d3494f27cb3","pin":"880ee72fd3b6f76440921d3494f27cb32bb356fcce9af6aef76d7df76121e411"}
+{"at":"2026-12-29T05:23:59.069460+00:00","end":"a-880ee72fd3b6f76440921d3494f27cb3","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:23:59.377945+00:00","begin":"a-39993db138f12de53e8dcda3836cbea2","pin":"39993db138f12de53e8dcda3836cbea2beb0349dacbcdac88982ce7e78aab843"}
+{"at":"2026-12-29T05:24:09.680488+00:00","end":"a-39993db138f12de53e8dcda3836cbea2","output":"{\"id\":\"w-386be9e1538e920963bfd6965ee3c0d8\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:24:09.988336+00:00","begin":"a-f515e05a1d6a5f0157d7e418e1b99fac","pin":"f515e05a1d6a5f0157d7e418e1b99facdb39d761e5cca1515d62970518f47567"}
+{"at":"2026-12-29T05:24:20.705554+00:00","end":"a-f515e05a1d6a5f0157d7e418e1b99fac","output":"{\"id\":\"w-e960d45092106e49f3b05bed3ecb332a\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:24:21.115816+00:00","begin":"a-6834021e0244dd65cc9c7962c38dbcea","pin":"6834021e0244dd65cc9c7962c38dbcead515363eed594616c21672b03225916a"}
+{"at":"2026-12-29T05:24:28.589942+00:00","end":"a-6834021e0244dd65cc9c7962c38dbcea","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:24:29.047838+00:00","begin":"a-0484aa0504bc69f9270e6889555c6a9c","pin":"0484aa0504bc69f9270e6889555c6a9cf36c98ba895d0001b488095795beb073"}
+{"at":"2026-12-29T05:24:37.939566+00:00","end":"a-0484aa0504bc69f9270e6889555c6a9c","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:24:38.176738+00:00","begin":"a-d23cd4d594b9902c2cb77b5c747b8c5f","pin":"d23cd4d594b9902c2cb77b5c747b8c5f05f980c3b43e6e7184e21bf7dbeaa239"}
+{"at":"2026-12-29T05:24:46.546959+00:00","end":"a-d23cd4d594b9902c2cb77b5c747b8c5f","output":"{\"id\":\"w-df54a611248f6816e8b7cb40da8ad5cd\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:24:46.808278+00:00","begin":"a-5fb7654437ccbabe260716779f14ad30","pin":"5fb7654437ccbabe260716779f14ad30efd4d04d3f01049c98a0e89fb63ea5f8"}
+{"at":"2026-12-29T05:24:53.999953+00:00","end":"a-5fb7654437ccbabe260716779f14ad30","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:24:54.418883+00:00","begin":"a-a6aee3397bf58cd4b285018f326ce3c9","pin":"a6aee3397bf58cd4b285018f326ce3c90fc170327464883f30c77b295d35fb76"}
+{"at":"2026-12-29T05:25:00.612952+00:00","end":"a-a6aee3397bf58cd4b285018f326ce3c9","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:25:00.925580+00:00","begin":"a-8429b7c32996f2c4a96620624ba5a6c7","pin":"8429b7c32996f2c4a96620624ba5a6c78d644910db72856756153a8c1caaf964"}
+{"at":"2026-12-29T05:25:06.567767+00:00","end":"a-8429b7c32996f2c4a96620624ba5a6c7","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:25:06.827566+00:00","begin":"a-c3b4b2a261f8b741ea1e225a7bfd8999","pin":"c3b4b2a261f8b741ea1e225a7bfd89996c6d49427b98dc9941a1e60ed943ead7"}
+{"at":"2026-12-29T05:25:12.046816+00:00","end":"a-c3b4b2a261f8b741ea1e225a7bfd8999","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:25:12.380769+00:00","begin":"a-a1997a3c4f2afdf9d3eb86cea0f316c1","pin":"a1997a3c4f2afdf9d3eb86cea0f316c1c0b5e20353e78b91efdc88acd67b6492"}
+{"at":"2026-12-29T05:25:19.509383+00:00","end":"a-a1997a3c4f2afdf9d3eb86cea0f316c1","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:25:19.812285+00:00","begin":"a-19a0a31e74c843af0aa1a5337b1af904","pin":"19a0a31e74c843af0aa1a5337b1af90422dbc4aa89ad5cb7076dd76936fe0356"}
+{"at":"2026-12-29T05:25:27.095853+00:00","end":"a-19a0a31e74c843af0aa1a5337b1af904","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:25:27.374758+00:00","begin":"a-b3d348016664e19dd74d527ac7170cdf","pin":"b3d348016664e19dd74d527ac7170cdf65a4bbd95cd7461813fb564328fff207"}
+{"at":"2026-12-29T05:25:34.946678+00:00","end":"a-b3d348016664e19dd74d527ac7170cdf","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:25:35.301111+00:00","begin":"a-d46639b1420673544af46c19606785f2","pin":"d46639b1420673544af46c19606785f277625c8635c67786c31a4dfded5667af"}
+{"at":"2026-12-29T05:25:41.920404+00:00","end":"a-d46639b1420673544af46c19606785f2","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:25:42.245353+00:00","begin":"a-349feeb79e0a0bba404ecba1d1cd7ff3","pin":"349feeb79e0a0bba404ecba1d1cd7ff333368ed4d3e6b5815af6d1813ee25012"}
+{"at":"2026-12-29T05:25:49.474464+00:00","end":"a-349feeb79e0a0bba404ecba1d1cd7ff3","output":"{\"id\":\"TH-538\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:25:49.794513+00:00","begin":"a-bdbc23593551ba029e8546a313164288","pin":"bdbc23593551ba029e8546a313164288d6bf8b6db7afebff34b3887441820675"}
+{"at":"2026-12-29T05:25:57.892422+00:00","end":"a-bdbc23593551ba029e8546a313164288","output":"{\"id\":\"RV-804\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:25:58.458831+00:00","begin":"a-17c16436ee3830b5f6b73e9129eb6714","pin":"17c16436ee3830b5f6b73e9129eb6714df6d13fa9f5d17b59a041336c6356dab"}
+{"at":"2026-12-29T05:26:05.097517+00:00","end":"a-17c16436ee3830b5f6b73e9129eb6714","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:26:05.536440+00:00","begin":"a-a06485221b00008d7f528acababaebda","pin":"a06485221b00008d7f528acababaebdae4e10485d2c017785e1212735cd793f5"}
+{"at":"2026-12-29T05:26:15.318506+00:00","end":"a-a06485221b00008d7f528acababaebda","output":"{\"id\":\"w-c4b8d03cff00be07d301f5e4694357d5\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:26:15.733010+00:00","begin":"a-d3c770ff1cfb33b9b87c396e33cf3bf7","pin":"d3c770ff1cfb33b9b87c396e33cf3bf7b635e15b69dd24d2b9f47e252d20097e"}
+{"at":"2026-12-29T05:26:23.272524+00:00","end":"a-d3c770ff1cfb33b9b87c396e33cf3bf7","output":"{\"id\": \"w-bdc264d32fab713e1cd9bbfab43e0982\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:26:23.729541+00:00","begin":"a-c562f3eb9f170003def8545b468bbfe3","pin":"c562f3eb9f170003def8545b468bbfe369ce25c78efef203a29fd757c15dc3ee"}
+{"at":"2026-12-29T05:26:30.966920+00:00","end":"a-c562f3eb9f170003def8545b468bbfe3","output":"{\"id\":\"RV-804\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:26:31.299231+00:00","begin":"a-1ed57315b448e2e5ea2ada7384c33517","pin":"1ed57315b448e2e5ea2ada7384c33517e5c0433e83ef0a07400ed5bd7f38cda0"}
+{"at":"2026-12-29T05:26:40.690153+00:00","end":"a-1ed57315b448e2e5ea2ada7384c33517","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:26:41.220746+00:00","begin":"a-08c84527c16bcd58b2f49b4392cefbb5","pin":"08c84527c16bcd58b2f49b4392cefbb50347794742880dc1b99e76f7e67a2d12"}
+{"at":"2026-12-29T05:26:48.081603+00:00","end":"a-08c84527c16bcd58b2f49b4392cefbb5","output":"{\"id\": \"TH-385\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:26:48.757377+00:00","begin":"a-fe51b655255559ab4beedda063cc49c0","pin":"fe51b655255559ab4beedda063cc49c02e46c562129d813f0728c922276aff09"}
+{"at":"2026-12-29T05:26:57.230375+00:00","end":"a-fe51b655255559ab4beedda063cc49c0","output":"{\"id\":\"RV-371\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:26:57.606650+00:00","begin":"a-41df4dd648c6e00131232c2e4a8c25ac","pin":"41df4dd648c6e00131232c2e4a8c25ac9a25a5c56bb352a14f8cc81338449378"}
+{"at":"2026-12-29T05:27:08.706001+00:00","end":"a-41df4dd648c6e00131232c2e4a8c25ac","output":"{\"id\":\"w-4eb3138e61dc990724d523b1c046563b\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:27:09.064055+00:00","begin":"a-3d4d917e0cdfcafb30ded73f09c58758","pin":"3d4d917e0cdfcafb30ded73f09c5875891d29a29aeb5d91760a3d76aa6d07d26"}
+{"at":"2026-12-29T05:27:18.064199+00:00","end":"a-3d4d917e0cdfcafb30ded73f09c58758","output":"{\"id\":\"w-c5fe0ea9de0f43eebe1066e6a6ea0ff4\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:27:18.446901+00:00","begin":"a-913ba006c1df24e2f8d29396be31a798","pin":"913ba006c1df24e2f8d29396be31a798231306c28e09ccd81ab05fb403127b47"}
+{"at":"2026-12-29T05:27:28.582238+00:00","end":"a-913ba006c1df24e2f8d29396be31a798","output":"{\"id\":\"w-5311630be92b64ed3c5ffd95752861c0\",\"status\":\"answer\",\"value\":\"14.08\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:27:28.891513+00:00","begin":"a-d49b9dea7ae402e84520941e1d09fd26","pin":"d49b9dea7ae402e84520941e1d09fd263233f0436606266eae692b1ca1d1dbf2"}
+{"at":"2026-12-29T05:27:37.153951+00:00","end":"a-d49b9dea7ae402e84520941e1d09fd26","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-835\"]}"}
+{"at":"2026-12-29T05:27:37.535671+00:00","begin":"a-9313bd98fdea82870f0b7b3b6d2eb6ab","pin":"9313bd98fdea82870f0b7b3b6d2eb6ab00108d74b2b51b3a76321f581d1f94b8"}
+{"at":"2026-12-29T05:27:46.935418+00:00","end":"a-9313bd98fdea82870f0b7b3b6d2eb6ab","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:27:47.179328+00:00","begin":"a-4d3f99fb3fe3dcb2af72fc907eb9955a","pin":"4d3f99fb3fe3dcb2af72fc907eb9955aef20958ecba1884b49309d270ff4a2e7"}
+{"at":"2026-12-29T05:27:55.955482+00:00","end":"a-4d3f99fb3fe3dcb2af72fc907eb9955a","output":"{\"id\":\"w-997879417be3a461d1cf98f0cabcd894\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:27:56.292962+00:00","begin":"a-fd2db6756fea917c5b6b5f82186e3971","pin":"fd2db6756fea917c5b6b5f82186e3971e4ba14ffabae756b5ea0baf3743752e5"}
+{"at":"2026-12-29T05:28:02.277495+00:00","end":"a-fd2db6756fea917c5b6b5f82186e3971","output":"{\"id\": \"TH-538\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:28:02.598128+00:00","begin":"a-4652c5c65a6a7d1a4ed4938bee9e5002","pin":"4652c5c65a6a7d1a4ed4938bee9e5002b1230725c1067b8cfd417e184e186e76"}
+{"at":"2026-12-29T05:28:11.500693+00:00","end":"a-4652c5c65a6a7d1a4ed4938bee9e5002","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"TH-835\"]}"}
+{"at":"2026-12-29T05:28:11.808844+00:00","begin":"a-28457226b2c7bce8290425a5e221b63b","pin":"28457226b2c7bce8290425a5e221b63b2c8493597d76cb050e68876a6b9e1809"}
+{"at":"2026-12-29T05:28:17.345695+00:00","end":"a-28457226b2c7bce8290425a5e221b63b","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:28:17.608008+00:00","begin":"a-fbc66d72ba1e8d6181514b9a2cbb5fc6","pin":"fbc66d72ba1e8d6181514b9a2cbb5fc669a1a395881a0ddf4ee4838434132518"}
+{"at":"2026-12-29T05:28:28.332466+00:00","end":"a-fbc66d72ba1e8d6181514b9a2cbb5fc6","output":"{\"id\":\"w-a7f0cef3f794be4d0c4cb2b65609dcd8\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:28:28.682896+00:00","begin":"a-de9689b9742065cb09af21270ab99cd1","pin":"de9689b9742065cb09af21270ab99cd168b89dde3d406aa3a412f025dca2b290"}
+{"at":"2026-12-29T05:28:34.033105+00:00","end":"a-de9689b9742065cb09af21270ab99cd1","output":"{\"id\": \"TH-853\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:28:34.351875+00:00","begin":"a-b806e2084042b6ea341dd7621328bfa2","pin":"b806e2084042b6ea341dd7621328bfa24fc8540834b41275b480ce2fad338af8"}
+{"at":"2026-12-29T05:28:42.762052+00:00","end":"a-b806e2084042b6ea341dd7621328bfa2","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"TH-835\"]}"}
+{"at":"2026-12-29T05:28:43.102383+00:00","begin":"a-26c155cfaa2af504a4bcbcb18036c568","pin":"26c155cfaa2af504a4bcbcb18036c568109e6211e8854751beb8bfca11c8e134"}
+{"at":"2026-12-29T05:28:48.749341+00:00","end":"a-26c155cfaa2af504a4bcbcb18036c568","output":"{\"id\": \"SX-741\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:28:49.035518+00:00","begin":"a-7147f590ecdad3ce4d3ad27901f1d6ae","pin":"7147f590ecdad3ce4d3ad27901f1d6ae1bac8c9255fb90b5ba4884b1d4d46fc6"}
+{"at":"2026-12-29T05:28:56.482511+00:00","end":"a-7147f590ecdad3ce4d3ad27901f1d6ae","output":"{\"id\": \"w-1ddef4dcf371da44928ae870edad5060\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:28:56.840586+00:00","begin":"a-7b52fb6162332649a3b138168f0db98a","pin":"7b52fb6162332649a3b138168f0db98afe53ffb09d4c1544d0de8ed5c71acb58"}
+{"at":"2026-12-29T05:29:03.092112+00:00","end":"a-7b52fb6162332649a3b138168f0db98a","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:29:03.408616+00:00","begin":"a-008955cb7460cf69162a2b56eab89205","pin":"008955cb7460cf69162a2b56eab892052cd8507cddd70d7f345a44494037f070"}
+{"at":"2026-12-29T05:29:08.878190+00:00","end":"a-008955cb7460cf69162a2b56eab89205","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:29:09.323351+00:00","begin":"a-c382f909ddb88acb4ed01047a400802c","pin":"c382f909ddb88acb4ed01047a400802c2ba1709b3aedab88d1fb6972c9752d6d"}
+{"at":"2026-12-29T05:29:17.850365+00:00","end":"a-c382f909ddb88acb4ed01047a400802c","output":"{\"id\":\"w-bf7b96a708883ece93cc83bb75c8ca75\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:29:18.248093+00:00","begin":"a-deb67eb992da025143f5322df25615ff","pin":"deb67eb992da025143f5322df25615ff51b50ce29475fca8ce9a246063e18f69"}
+{"at":"2026-12-29T05:29:27.007869+00:00","end":"a-deb67eb992da025143f5322df25615ff","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:29:27.283308+00:00","begin":"a-d05bdb6d8d75c51cdbba0dae2278094c","pin":"d05bdb6d8d75c51cdbba0dae2278094c37ee0cadf6b474c9372580d46db51cff"}
+{"at":"2026-12-29T05:29:32.296148+00:00","end":"a-d05bdb6d8d75c51cdbba0dae2278094c","output":"{\"id\": \"RV-804\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:29:32.584653+00:00","begin":"a-464a57f7fac20ea29560dcb3d444aa6d","pin":"464a57f7fac20ea29560dcb3d444aa6d923d538116edb4f56b748edece56c49b"}
+{"at":"2026-12-29T05:29:38.496375+00:00","end":"a-464a57f7fac20ea29560dcb3d444aa6d","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:29:38.829591+00:00","begin":"a-660015d1b9c4825d32a21193ee527a2e","pin":"660015d1b9c4825d32a21193ee527a2e4e667339dc53a1262b41a87cf0005ba9"}
+{"at":"2026-12-29T05:29:46.277916+00:00","end":"a-660015d1b9c4825d32a21193ee527a2e","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[]}"}
+{"at":"2026-12-29T05:29:46.621115+00:00","begin":"a-ed6a279692c28b7cea6a158c4887eef1","pin":"ed6a279692c28b7cea6a158c4887eef15011e56914993a0824e0c8e6e8d5ae39"}
+{"at":"2026-12-29T05:29:53.709327+00:00","end":"a-ed6a279692c28b7cea6a158c4887eef1","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:29:54.015609+00:00","begin":"a-9cfb41bab8e8943e9b5f3ced049a3d51","pin":"9cfb41bab8e8943e9b5f3ced049a3d5158c89aa3b5cdf3542fe71b5272737a8c"}
+{"at":"2026-12-29T05:30:02.109991+00:00","end":"a-9cfb41bab8e8943e9b5f3ced049a3d51","output":"{\"id\":\"TH-853\",\"status\":\"answer\",\"value\":\"2.75\",\"unit\":\"°C\",\"citations\":[\"TH-835\"]}"}
+{"at":"2026-12-29T05:30:02.483162+00:00","begin":"a-5fdd5820528060a4e6b0203cfc6de8fa","pin":"5fdd5820528060a4e6b0203cfc6de8faf1de2ad4037ae8839db7b8aed570fade"}
+{"at":"2026-12-29T05:30:08.142207+00:00","end":"a-5fdd5820528060a4e6b0203cfc6de8fa","output":"{\"id\": \"SX-741\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:30:08.466413+00:00","begin":"a-bfe0793245e3d2f066051f0375a5088d","pin":"bfe0793245e3d2f066051f0375a5088d0500fadecb4beb3b8a5a926fb880454f"}
+{"at":"2026-12-29T05:30:16.328911+00:00","end":"a-bfe0793245e3d2f066051f0375a5088d","output":"{\"id\": \"w-1ddef4dcf371da44928ae870edad5060\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:30:16.693748+00:00","begin":"a-36f505a6c884952049bfc944a0d36d34","pin":"36f505a6c884952049bfc944a0d36d34a74e229c9cea6a635b715e7e31a29d3f"}
+{"at":"2026-12-29T05:30:22.057837+00:00","end":"a-36f505a6c884952049bfc944a0d36d34","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:30:22.427700+00:00","begin":"a-4ff75b0e4f631d5a810f42e268a1d498","pin":"4ff75b0e4f631d5a810f42e268a1d498fea60ab5d1bd73f71734c3a8d5f90ee6"}
+{"at":"2026-12-29T05:30:33.241311+00:00","end":"a-4ff75b0e4f631d5a810f42e268a1d498","output":"{\"id\":\"w-9ec98b5e2dfa5e80f3ff60ee8d5f0454\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:30:33.649093+00:00","begin":"a-4865932659dfb14906069b139c8f95ac","pin":"4865932659dfb14906069b139c8f95acb6175f14feb45c7072411ae8ef67dc63"}
+{"at":"2026-12-29T05:30:39.680934+00:00","end":"a-4865932659dfb14906069b139c8f95ac","output":"{\"id\": \"RV-840\", \"status\": \"answer\", \"value\": \"14.08\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:30:40.208547+00:00","begin":"a-d85fb5234c87a4f15d5b4081b0eb61be","pin":"d85fb5234c87a4f15d5b4081b0eb61be4c7a70e1ff739bef394c1a697da18d12"}
+{"at":"2026-12-29T05:30:47.831480+00:00","end":"a-d85fb5234c87a4f15d5b4081b0eb61be","output":"{\"id\": \"RV-317\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:30:48.186901+00:00","begin":"a-8a1b358a9ca046034fee8611005739e1","pin":"8a1b358a9ca046034fee8611005739e1a67f3df9d67c7b25e98b938cd22f3e98"}
+{"at":"2026-12-29T05:30:59.114311+00:00","end":"a-8a1b358a9ca046034fee8611005739e1","output":"{\"id\":\"w-fb009e53db744eef6ab8064d62f21f3c\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:30:59.521306+00:00","begin":"a-b1d553f05bb78c438bf60c5926efffbe","pin":"b1d553f05bb78c438bf60c5926efffbe945bd8920f647fc3d0e10c72e0844c0e"}
+{"at":"2026-12-29T05:31:08.115568+00:00","end":"a-b1d553f05bb78c438bf60c5926efffbe","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:31:08.416687+00:00","begin":"a-6226a6dcb9ed6956b350a4ed609a3211","pin":"6226a6dcb9ed6956b350a4ed609a32113ea5b5ccc3ba84479c2376680e3ca71e"}
+{"at":"2026-12-29T05:31:17.594971+00:00","end":"a-6226a6dcb9ed6956b350a4ed609a3211","output":"{\"id\":\"RV-317\",\"status\":\"answer\",\"value\":\"6.40\",\"unit\":\"km\",\"citations\":[\"RV-371\",\"RV-804\",\"RV-840\"]}"}
+{"at":"2026-12-29T05:31:17.919266+00:00","begin":"a-e16b66d547387a122b1d5336f38a38a8","pin":"e16b66d547387a122b1d5336f38a38a8a9eb1a867567fef2c28409ea95a61c9b"}
+{"at":"2026-12-29T05:31:23.381610+00:00","end":"a-e16b66d547387a122b1d5336f38a38a8","output":"{\"id\": \"RV-371\", \"status\": \"answer\", \"value\": \"6.40\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:31:23.731977+00:00","begin":"a-330dfeaad45734c704dd409da0176c85","pin":"330dfeaad45734c704dd409da0176c857c868d9f0c81c7c73662e6b1cbc4435a"}
+{"at":"2026-12-29T05:31:29.824164+00:00","end":"a-330dfeaad45734c704dd409da0176c85","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:31:30.055313+00:00","begin":"a-3f97f96328ac462e083c7b34e8fcc0bc","pin":"3f97f96328ac462e083c7b34e8fcc0bc05755e6f44e660f5e6f9e467acf70a39"}
+{"at":"2026-12-29T05:31:40.324098+00:00","end":"a-3f97f96328ac462e083c7b34e8fcc0bc","output":"{\"id\":\"w-8a73511d03d79d3427ea28bf5bb7d207\",\"status\":\"answer\",\"value\":\"0.075\",\"unit\":\"kg\",\"citations\":[\"conflict\",\"conflict\"]}"}
+{"at":"2026-12-29T05:31:40.673363+00:00","begin":"a-4b77079d236c8fec41211b23514ef1df","pin":"4b77079d236c8fec41211b23514ef1dffc3ca71fa039e8cb2b731b24cbc926d9"}
+{"at":"2026-12-29T05:31:46.696454+00:00","end":"a-4b77079d236c8fec41211b23514ef1df","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:31:47.064764+00:00","begin":"a-74e57dcbe55945b311a9db543f267900","pin":"74e57dcbe55945b311a9db543f2679005b5f5dbd7dd615aada27799ea0a9f9bd"}
+{"at":"2026-12-29T05:31:52.201462+00:00","end":"a-74e57dcbe55945b311a9db543f267900","output":"{\"id\": \"SX-741\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:31:52.507889+00:00","begin":"a-083c602d3dd6c861e8e9c01e4bb9cb20","pin":"083c602d3dd6c861e8e9c01e4bb9cb2040f5eec3bd3622605a214ae713518da7"}
+{"at":"2026-12-29T05:32:00.218050+00:00","end":"a-083c602d3dd6c861e8e9c01e4bb9cb20","output":"{\"id\": \"w-1e3912362aea1a477bab827e64bec093\", \"status\": \"answer\", \"value\": \"75\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:32:00.554192+00:00","begin":"a-c9099be554f0dee24a595d6cca2fb0aa","pin":"c9099be554f0dee24a595d6cca2fb0aaaefa7361bad2daa684430196395a0bb3"}
+{"at":"2026-12-29T05:32:06.577284+00:00","end":"a-c9099be554f0dee24a595d6cca2fb0aa","output":"{\"id\": \"TH-853\", \"status\": \"answer\", \"value\": \"2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:32:06.965491+00:00","begin":"a-3c1521f7c8942ef4235a51cf62d30929","pin":"3c1521f7c8942ef4235a51cf62d309290ebc2e4651cf76deb31e1d58ad248ba0"}
+{"at":"2026-12-29T05:32:15.982767+00:00","end":"a-3c1521f7c8942ef4235a51cf62d30929","output":"{\"id\":\"RV-804\",\"status\":\"answer\",\"value\":\"Kelmar Wharf\",\"unit\":\"km\",\"citations\":[\"RV-804\"]}"}
+{"at":"2026-12-29T05:32:16.339050+00:00","begin":"a-86b793ca73461455e46cd36c21c0036f","pin":"86b793ca73461455e46cd36c21c0036fb2155ce071889033557b01c48074fe44"}
+{"at":"2026-12-29T05:32:22.170953+00:00","end":"a-86b793ca73461455e46cd36c21c0036f","output":"{\"id\": \"TH-835\", \"status\": \"answer\", \"value\": \"-2.75\", \"unit\": \"°C\", \"citations\": []}"}
+{"at":"2026-12-29T05:32:22.714380+00:00","begin":"a-8e30dc417e7746d95c4d3748e2cac8df","pin":"8e30dc417e7746d95c4d3748e2cac8df5a674cc6dedf7067b1324681827a8efe"}
+{"at":"2026-12-29T05:32:32.469662+00:00","end":"a-8e30dc417e7746d95c4d3748e2cac8df","output":"{\"id\":\"w-e960d45092106e49f3b05bed3ecb332a\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:32:32.830551+00:00","begin":"a-a2aeb55677554c8f48d779efc1a359b0","pin":"a2aeb55677554c8f48d779efc1a359b0106501931e80e382d3107988ee2bbb73"}
+{"at":"2026-12-29T05:32:41.629272+00:00","end":"a-a2aeb55677554c8f48d779efc1a359b0","output":"{\"id\": \"w-c42266d5bc93056b9ed262e7899fc977\", \"status\": \"answer\", \"value\": \"0\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:32:41.990370+00:00","begin":"a-42161f1c8d49b380b95b6f786cf34af9","pin":"42161f1c8d49b380b95b6f786cf34af9d487f664f831557e1662ab79b7f1bdb4"}
+{"at":"2026-12-29T05:32:49.417670+00:00","end":"a-42161f1c8d49b380b95b6f786cf34af9","output":"{\"id\":\"TH-835\",\"status\":\"answer\",\"value\":\"-2.75\",\"unit\":\"°C\",\"citations\":[]}"}
+{"at":"2026-12-29T05:32:49.761768+00:00","begin":"a-9016a946ebd92e72e7c123eedb76785a","pin":"9016a946ebd92e72e7c123eedb76785ae2a4cfb95201b557f64bca9d5e73eb5b"}
+{"at":"2026-12-29T05:32:55.610134+00:00","end":"a-9016a946ebd92e72e7c123eedb76785a","output":"{\"id\": \"RV-840\", \"status\": \"answer\", \"value\": \"14.08\", \"unit\": \"km\", \"citations\": []}"}
+{"at":"2026-12-29T05:32:55.930207+00:00","begin":"a-0a6da982af1b2bea1cd2663510d1aadf","pin":"0a6da982af1b2bea1cd2663510d1aadff9f327cf844b01ce805e66ee189ed511"}
+{"at":"2026-12-29T05:33:01.324174+00:00","end":"a-0a6da982af1b2bea1cd2663510d1aadf","output":"{\"id\": \"SX-714\", \"status\": \"answer\", \"value\": \"0.075\", \"unit\": \"kg\", \"citations\": []}"}
+{"at":"2026-12-29T05:33:01.935940+00:00","begin":"a-d314980487973012850e84b4f08ab8f1","pin":"d314980487973012850e84b4f08ab8f1318994ef3d73de5b8dcba828921c09fa"}
+{"at":"2026-12-29T05:33:12.648272+00:00","end":"a-d314980487973012850e84b4f08ab8f1","output":"{\"id\":\"w-c4b8d03cff00be07d301f5e4694357d5\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}
+{"at":"2026-12-29T05:33:13.046686+00:00","begin":"a-79187ba8aa53956b3f2a4e91b6cb871e","pin":"79187ba8aa53956b3f2a4e91b6cb871e61622b13aa332f3ad2cc9e309b347a04"}
+{"at":"2026-12-29T05:33:21.796130+00:00","end":"a-79187ba8aa53956b3f2a4e91b6cb871e","output":"{\"id\":\"w-9ec98b5e2dfa5e80f3ff60ee8d5f0454\",\"status\":\"answer\",\"value\":\"75\",\"unit\":\"kg\",\"citations\":[]}"}

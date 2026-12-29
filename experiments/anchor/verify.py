@@ -11,7 +11,7 @@ from .analysis import replay
 from .receipts import ARMS, HOME, MODELS, archive, expect, frozen
 from .register import lines
 
-RESULTS_SHA256 = ""
+RESULTS_SHA256 = "13cfcb05488eb37ff700c23a784d05595d8fd1d48fa58cfee87a7d3df0e16d8c"
 
 
 def derive(folder=HOME / "original"):
