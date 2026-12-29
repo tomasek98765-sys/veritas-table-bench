@@ -1,0 +1,118 @@
+name: Attach the five verified Veritas 1.6.0 downloads once
+
+"on":
+  push:
+    branches: [publish/v1.6.0-once]
+
+permissions: {}
+
+jobs:
+  attach:
+    if: github.event.created && github.run_attempt == 1 && github.repository == 'tomasek98765-sys/veritas-table-bench' && github.repository_id == '1510667792' && github.ref == 'refs/heads/publish/v1.6.0-once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Verify the source, seven CI jobs, five SHA-256 values and the exact existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Attach five pinned public files once. Never check out or execute any downloaded code."""
+          from hashlib import sha256
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from urllib.request import build_opener, HTTPRedirectHandler
+          import json
+          import os
+          import subprocess
+
+          REPO = "tomasek98765-sys/veritas-table-bench"
+          TAG = "v1.6.0"
+          RELEASE = 502187868
+          SOURCE = "27525ed9512ba8b185d26da1c89a7e55ef54d991"
+          DOWNLOADS = "5b7c8ed68bc0ef3ec564d896e0e7cd98727e29c1"
+          PAGES = "337c05ce98b88771dbc3a1ebee143391dac7dfd5"
+          NOTES = "5345d5320a3e556170afe2145ccc60c58cd85b782f20f3638d31bfd2bc40ba99"
+          JOB_IDS = {162404206763, 162404207140, 162404207149, 162404207170, 162404207241, 162404207303, 162404207388}
+          FILES = {
+              "SHA256SUMS": (372, "5f335c5f6cce1ad2290d149861e4a81a44a554882fb13344c7a54cf3e4335585"),
+              "Veritas-1.6.0.html": (4664398, "1f8b16ecf3762895e96758230b6ee4db39465fc4878cf7c3ce06f3b07cbf1fca"),
+              "Veritas-1.6.0.zip": (26415006, "656c8a0bf833ffcacf8ef37163ce280607a9f31772ae80a8f2b182e23a922f0a"),
+              "Veritas-Languages-1.6.0.zip": (241963, "45dcd40916761763fc87e6385fd445a5f9d9bbe12e74c860a0cc2329fadc9c30"),
+              "veritas_table_bench-1.6.0-py3-none-any.whl": (603008, "36acc12ae24d95a2b4efb3fc841b96cadf3a68c5fe51bf9976499dfe55842c9e"),
+          }
+
+
+          def require(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+
+
+          def read(path):
+              # gh handles the runner's temporary authentication. All API checks are GETs.
+              return json.loads(subprocess.check_output(["gh", "api", "repos/" + REPO + "/" + path]))
+
+
+          def verify_release():
+              release = read("releases/" + str(RELEASE))
+              require(release["id"] == RELEASE and release["draft"] and not release["prerelease"], "expected draft")
+              require(release["tag_name"] == TAG and release["target_commitish"] == SOURCE, "unexpected version")
+              require(release["name"] == "Veritas 1.6.0 · Check what changed when you edited a prompt", "different title")
+              body = release["body"].replace("\r\n", "\n").strip().encode()
+              require(sha256(body).hexdigest() == NOTES, "different notes")
+              return release["assets"]
+
+
+          def check_state():
+              require(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_RUN_ATTEMPT"] == "1", "invalid run")
+              require(os.environ["GITHUB_REF"] == "refs/heads/publish/v1.6.0-once", "wrong branch")
+              for branch, sha in [("main", SOURCE), ("versions/" + TAG, SOURCE), ("downloads", DOWNLOADS),
+                                  ("gh-pages", PAGES), ("publish/v1.6.0-once", os.environ["GITHUB_SHA"])]:
+                  require(read("git/ref/heads/" + branch)["object"]["sha"] == sha, "unexpected head: " + branch)
+              run = "actions/runs/52495559712"
+              ci = read(run)
+              require(ci["repository"]["id"] == ci["head_repository"]["id"] == 1510667792 and
+                      ci["run_attempt"] == 1 and ci["head_branch"] == "versions/" + TAG and ci["event"] == "push" and
+                      ci["head_sha"] == SOURCE and ci["status"] == "completed" and ci["conclusion"] == "success", "CI run")
+              jobs = read(run + "/jobs?per_page=100")["jobs"]
+              require(len(jobs) == 7 and {j["id"] for j in jobs} == JOB_IDS and
+                      all(j["conclusion"] == "success" for j in jobs), "seven successful jobs required")
+              require([r["id"] for r in read("releases?per_page=100") if r["tag_name"] == TAG] == [RELEASE],
+                      "ambiguous release")
+              require(verify_release() == [], "refuse to overwrite any file")
+
+
+          class StopRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+
+          def attach():
+              check_state()
+              reader = build_opener(StopRedirect)
+              with TemporaryDirectory() as work:
+                  for name, (size, digest) in FILES.items():
+                      url = f"https://raw.githubusercontent.com/{REPO}/{DOWNLOADS}/{TAG}/{name}"
+                      with reader.open(url, timeout=90) as response:
+                          require(response.status == 200 and response.geturl() == url, "download")
+                          data = response.read(size + 1)
+                      require(len(data) == size and sha256(data).hexdigest() == digest, "input mismatch: " + name)
+                      (Path(work) / name).write_bytes(data)
+                  check_state()
+                  # The sole write. No overwrite flag, release edits, publication or Git operations.
+                  subprocess.run(["gh", "release", "upload", TAG, "--repo", REPO, *FILES], cwd=work, check=True)
+              assets = verify_release()
+              require(len(assets) == len(FILES) and {a["name"] for a in assets} == set(FILES), "asset set")
+              for item in assets:
+                  size, digest = FILES[item["name"]]
+                  require(item["state"] == "uploaded" and item["size"] == size and
+                          item["digest"] == "sha256:" + digest, "asset does not match")
+                  print("Verified", item["name"], size, digest)
+              print("All five files match. Draft 502187868 remains unpublished.")
+
+
+          if __name__ == "__main__":
+              attach()
