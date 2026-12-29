@@ -73,6 +73,8 @@ python -BS -m veritas.world diagnose run-ollama/result/test.json --out rescored
 
 When `diagnose`, `run-local` or `verify-local` finishes, it lists detected patterns by side and suggests what to try next. For example, `A=1 B=0 | Row ID in id` means that one A response put a table row ID in the question ID field. Several patterns can occur in one reply. The terminal summary omits names, table rows and replies.
 
+If both sides score zero, check how the answers arrived. A timeout, a refused request, an empty reply and a malformed answer lead to different next steps. For example, `A=0 B=1 | 1 multiline` means that one B reply had an internal line break. A server may produce indented JSON even with `--json-schema`. Keep that reply intact. Try asking for one compact line in a new test and keep the original conditions in the record.
+
 ## Supply your own responses
 
 Use `--table table.csv` instead of `--demo` for UTF-8 data with the headers `id,label,value,unit`. The choices for `--mode` are `quick`, `six`, `all`, `stress`, `stress-six` and `stress-all`. Add `--a-file` and/or `--b-file` for UTF-8 instructions of up to 800 printable characters including line breaks. Avoid leading or trailing whitespace. Use at most one literal `{qid}`. The two rendered prompts must differ for every selected question.

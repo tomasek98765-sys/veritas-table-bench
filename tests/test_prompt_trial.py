@@ -304,7 +304,28 @@ class Trials(unittest.TestCase):
             source.write_bytes(data)
             status, text, _ = invoke("diagnose", source, "--out", folder / "new")
             self.assertEqual(status, 0)
-            self.assertIn("1 multiline", text)
-            self.assertIn("1 with Markdown fences", text)
+            self.assertIn("A=1 B=0 | 1 multiline", text)
+            self.assertIn("A=0 B=1 | 1 with Markdown fences", text)
             self.assertEqual((folder / "new/test.json").read_bytes(), data)
             self.assertEqual(text.count("2/3 exact | 1 invalid"), 2)
+
+    def test_collection_problems_retain_side_and_do_not_leak_a_reply(self):
+        p = prepare()
+        runs = complete(p, "PRIVATE_READER")
+        for r, reason in zip(runs[0]["replies"], ["timeout", "refusal", "context_limit"], strict=True):
+            r.update(outcome=reason, output=None)
+        runs[1]["replies"][0].update(outcome="transport_error", output=None)
+        runs[1]["replies"][1]["output"] = " \t\r\n"
+        runs[1]["replies"][2]["output"] = "PRIVATE_PAYLOAD"
+        original = trial.save(p, runs)
+        parts = trial_cli.files(original)
+        with redirect_stdout(StringIO()) as output:
+            trial_cli.show(parts)
+        text = output.getvalue()
+        for label in ("Timeout", "Refusal", "Context limit"):
+            self.assertIn("A=1 B=0 | " + label, text)
+        for label in ("Transport error", "Empty reply", "Other format error"):
+            self.assertIn("A=0 B=1 | " + label, text)
+        self.assertNotIn("PRIVATE", text)
+        self.assertEqual(text.count("0/3 exact | 3 invalid"), 2)
+        self.assertEqual(parts["test.json"], original)

@@ -8,7 +8,8 @@
 - [Run a local trial](docs/prompt-trials.md) on an installed Ollama or LM Studio model. Pause between calls, preserve first attempts and check a completed journal offline. Only the explicit `run-local` command uses a loopback connection.
 - [Recheck prompt trials in CI](docs/ci.md#anchor-72) using packet fingerprints, JSONL captures and `--max-new-unsupported` alongside invalid-response and regression limits.
 - [Replay Anchor-72 II](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) or [audit the first replies](experiments/anchor/RESULTS.md). The preregistered study compares two instructions across 360 matched pairs on three new fictional tables in Czech and English. The [interrupted first series](experiments/anchor/interrupted/README.md) retains the original incomplete record. Its replies stay separate. The historical benchmark and its 12 task downloads stay unchanged.
-- Make the Python wheel reproducible across file creation masks. Verify the source and every recorded file before packaging it.
+- Jump from the summary to a regression test with the keyboard. See which side had a timeout, refusal, empty reply, context limit, transport problem or formatting error.
+- Restrict new private CLI test files, local journals and diagnosis reports to the owner on POSIX. Make wheel builds reproducible across file creation masks.
 
 ## 1.5.0
 

@@ -158,14 +158,26 @@ def main(args):
         return 2
 
 
-def _advice(details, readers):
+def _advice(details, readers, captures):
     """Offer observable next steps without printing any captured or user-supplied text."""
     counts = [Counter() for _ in readers]
-    for row in details["cases"]:
-        for n, side in zip(counts, row["sides"], strict=True):
+    for i, row in enumerate(details["cases"]):
+        for n, side, run in zip(counts, row["sides"], captures, strict=True):
             n.update(side["patterns"])
             if "wrong_id" in side["errors"] and "rowInId" not in side["patterns"]:
                 n["otherId"] += 1
+            if side["errors"] == ["invalid_format"]:
+                # Inspection only. Never feed an extracted or edited response to the scorer.
+                text = (run["replies"][i]["output"] or "").strip(" \t\r\n")
+                if text.startswith(("```", "~~~")):
+                    n["fence"] += 1
+                elif "\n" in text or "\r" in text:
+                    n["multiline"] += 1
+                else:
+                    n["otherFormat"] += 1
+            elif len(side["errors"]) == 1 and side["errors"][0] in (
+                    "empty", "refusal", "timeout", "context_limit", "transport_error"):
+                n[side["errors"][0]] += 1
     hints = (
         ("rowInId", "Row ID in id", "Copy the question ID shown in the prompt."),
         ("otherId", "Other ID mismatch", "Copy the visible question ID exactly."),
@@ -175,6 +187,14 @@ def _advice(details, readers):
         ("sameAmount", "Same value and unit on another row", "Verify the selected row even if the number matches."),
         ("halfConflict", "One side of a conflict cited", "Cite both conflicting rows."),
         ("unsupported", "Number on a conflict or missing data", "Withhold the value unless both selectors agree."),
+        ("fence", "with Markdown fences", "Request plain JSON on the next run."),
+        ("multiline", "multiline", "Request a single line of JSON on the next run."),
+        ("otherFormat", "Other format error", "Check the five fields, types and allowed status values."),
+        ("empty", "Empty reply", "Check the output budget and response capture."),
+        ("refusal", "Refusal", "Keep refusals separate from abstentions."),
+        ("timeout", "Timeout", "Check server latency before a new run."),
+        ("context_limit", "Context limit", "Check that the full prompt and reply fit."),
+        ("transport_error", "Transport error", "Check the server, endpoint and model settings."),
     )
     shown = False
     for key, title, action in hints:
@@ -184,6 +204,8 @@ def _advice(details, readers):
             print("For the next run | Pattern counts may overlap. Original scores are unchanged.")
             shown = True
         by_reader = " ".join(f"{letter}={n[key]}" for letter, n in zip(readers, counts, strict=True))
+        if key in ("fence", "multiline"):
+            title = f"{sum(n[key] for n in counts)} {title}"
         print(f"{by_reader} | {title} | {action}")
 
 
@@ -200,21 +222,5 @@ def show(parts):
               f'{c["resolved_unsafe"]} no longer counted')
         if missing := c["resolved_to_invalid"]:
             print(f"{missing} of these now invalid | Safety remains unknown.")
-    _advice(details, [row["reader"] for row in metrics["runs"]])
-
-    # Inspect the unmodified text for advice only. The scorer remains authoritative.
     captures = object_from(parts["test.json"].decode(), "test")["runs"]
-    fences, multiline = 0, 0
-    for i, case in enumerate(details["cases"]):
-        for run, side in zip(captures, case["sides"], strict=True):
-            if side["errors"] != ["invalid_format"]:
-                continue
-            text = (run["replies"][i]["output"] or "").strip()
-            if text.startswith(("```", "~~~")):
-                fences += 1
-            elif "\n" in text or "\r" in text:
-                multiline += 1
-    if fences:
-        print(f"{fences} with Markdown fences | Request plain JSON on the next run.")
-    if multiline:
-        print(f"{multiline} multiline | Request a single line of JSON on the next run.")
+    _advice(details, [row["reader"] for row in metrics["runs"]], captures)

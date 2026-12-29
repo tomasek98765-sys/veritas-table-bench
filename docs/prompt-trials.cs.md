@@ -73,6 +73,8 @@ python -BS -m veritas.world diagnose run-ollama/result/test.json --out prepocten
 
 Příkazy `diagnose`, `run-local` a `verify-local` po dokončení vypíšou u rozpoznaných chyb také počty pro jednotlivé varianty a návrh na další pokus. Například `A=1 B=0 | Row ID in id` znamená, že se v jednom výstupu A objevil v poli ID otázky kód řádku. Jedna odpověď může mít několik chyb. Příkazy nevypisují jména, zdrojové řádky ani samotné odpovědi.
 
+Při nulovém skóre u obou variant zkontroluj, jak odpovědi dorazily. Překročení časového limitu, odmítnutí, prázdná odpověď a chybný formát vyžadují různé kroky. Například `A=0 B=1 | 1 multiline` znamená, že jedna odpověď ve variantě B obsahovala vnitřní zalomení řádku. I s volbou `--json-schema` může server vrátit odsazený JSON na více řádcích. Původní odpověď i podmínky měření uschovej. V novém testu zkus výslovně požádat o kompaktní JSON na jediném řádku.
+
 ## Přenes vlastní odpovědi
 
 Místo `--demo` lze použít `--table table.csv` pro soubor UTF-8 se záhlavím `id,label,value,unit`. Volba `--mode` přijímá `quick`, `six`, `all`, `stress`, `stress-six` a `stress-all`. Přes `--a-file` a `--b-file` přidej vlastní pokyny v UTF-8. Každý smí mít do 800 tisknutelných znaků včetně zalomení řádků, žádné mezery na okrajích a nejvýše jednu značku `{qid}`. U každé vybrané otázky se musí výsledná zadání lišit.
