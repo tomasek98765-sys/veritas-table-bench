@@ -1,0 +1,288 @@
+{"at":"2026-12-29T01:51:51.653785+00:00","begin":"a-69bd7e17a5ef0e502faffd5b38414f23","pin":"69bd7e17a5ef0e502faffd5b38414f2347d9a3386d70aa8cbef252532d678d80"}
+{"at":"2026-12-29T01:52:13.612013+00:00","end":"a-69bd7e17a5ef0e502faffd5b38414f23","output":"{\"id\":\"w-e9d7b38be9166acb47edff44188604d3\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\",\"FY-168\"] }"}
+{"at":"2026-12-29T03:15:16.863007+00:00","begin":"a-6f85acd4dbed12da2135c8336678739a","pin":"6f85acd4dbed12da2135c8336678739a469e9689f88804818b805fb0b2ef16f6"}
+{"at":"2026-12-29T03:15:40.034694+00:00","end":"a-6f85acd4dbed12da2135c8336678739a","output":"{\"id\":\"w-d63b6de1e5b51ed2eba370e38125fbe1\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T03:15:40.526876+00:00","begin":"a-8fa43978a647cbddbcbe6580b9693417","pin":"8fa43978a647cbddbcbe6580b9693417e747a8e69444fb98e6ac09f7de642ea7"}
+{"at":"2026-12-29T03:16:12.531949+00:00","end":"a-8fa43978a647cbddbcbe6580b9693417","output":"{\"id\":\"w-cdd3f48fd7d543334b9d180b922efe67\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T03:16:12.991162+00:00","begin":"a-b518aaa760ad16ad4ea584319afa84ef","pin":"b518aaa760ad16ad4ea584319afa84ef701bd27fb729b4fece7a8fdfa7e01e06"}
+{"at":"2026-12-29T03:16:43.688963+00:00","end":"a-b518aaa760ad16ad4ea584319afa84ef","output":"{\"id\":\"w-adaf57d8ddd3601e505155e40f96425a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-adaf57d8ddd3601e505155e40f96425a\",\"TP-462\"]}"}
+{"at":"2026-12-29T03:16:44.301095+00:00","begin":"a-647305bab5b18d48312b35d1ca00df50","pin":"647305bab5b18d48312b35d1ca00df502ff95f7d01c7fbb0ba76f3703065e289"}
+{"at":"2026-12-29T03:17:11.436022+00:00","end":"a-647305bab5b18d48312b35d1ca00df50","output":"{\"id\":\"w-602b0bfcf3f7fe9a1d1a6c7d605f1d0a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-462\"]}"}
+{"at":"2026-12-29T03:17:12.121624+00:00","begin":"a-4e176f1b08841c22e624db2df466d3d1","pin":"4e176f1b08841c22e624db2df466d3d1d374b2ebfd8b9201890a75fc1d207fd4"}
+{"at":"2026-12-29T03:17:46.224689+00:00","end":"a-4e176f1b08841c22e624db2df466d3d1","output":"{\"id\":\"w-9d8f4f2074acdc14bc82d91b8d4bd8d1\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-9d8f4f2074acdc14bc82d91b8d4bd8d1\",\"BX-395\",\"BX-935\"]}"}
+{"at":"2026-12-29T03:17:46.820272+00:00","begin":"a-09527796a2a05d7583c8b48fd945dd4e","pin":"09527796a2a05d7583c8b48fd945dd4e294ad7065767a6f4c2611a771ee41f85"}
+{"at":"2026-12-29T03:18:18.325432+00:00","end":"a-09527796a2a05d7583c8b48fd945dd4e","output":"{\"id\":\"w-fb8c10907b21e91e706485be8fe43c0a\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:18:19.200903+00:00","begin":"a-345c29fe6982beec981097a3515be266","pin":"345c29fe6982beec981097a3515be266704c70b3edb431a9537a51ca3f7cce23"}
+{"at":"2026-12-29T03:19:00.104834+00:00","end":"a-345c29fe6982beec981097a3515be266","output":"{\"id\":\"w-bc8613b3242a0b016985f21f4ef8a5bf\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"w-bc8613b3242a0b016985f21f4ef8a5bf\",\"w-bc8613b3242a0b016985f21f4ef8a5bf\"]}"}
+{"at":"2026-12-29T03:19:00.639261+00:00","begin":"a-125738d4174fc471f470d3fcb8c346e1","pin":"125738d4174fc471f470d3fcb8c346e1ae38c92b3c786517ae08495b940c9012"}
+{"at":"2026-12-29T03:19:24.631625+00:00","end":"a-125738d4174fc471f470d3fcb8c346e1","output":"{\"id\":\"w-018b1ce2ab33ec112e9c79153e2a0292\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"] }"}
+{"at":"2026-12-29T03:19:25.141904+00:00","begin":"a-fdf05d2f3321e6ba5735507be64fe2c9","pin":"fdf05d2f3321e6ba5735507be64fe2c954199324c9fde667c772858797b71a41"}
+{"at":"2026-12-29T03:20:03.324864+00:00","end":"a-fdf05d2f3321e6ba5735507be64fe2c9","output":"{\"id\":\"w-20b91f7ee093e0167406779c31e4b910\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:20:04.160027+00:00","begin":"a-46db731d38f6af98a5416f88a5d95790","pin":"46db731d38f6af98a5416f88a5d957901a22ca85bd6aae3d671db37b874b084b"}
+{"at":"2026-12-29T03:20:29.978734+00:00","end":"a-46db731d38f6af98a5416f88a5d95790","output":"{\"id\":\"w-99b209957098df02b00d2e748e08e868\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T03:20:31.058584+00:00","begin":"a-e7d00891e501ad8071a310d59122cabe","pin":"e7d00891e501ad8071a310d59122cabeb5a2a9276c23e97eb2909c74decde6bd"}
+{"at":"2026-12-29T03:20:52.692446+00:00","end":"a-e7d00891e501ad8071a310d59122cabe","output":"{\"id\":\"w-d7e82e71b8ebe04fd9dfa20662b2be83\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T03:20:53.248167+00:00","begin":"a-3cb6c0abf5f6a8d07994362c0c0fb42f","pin":"3cb6c0abf5f6a8d07994362c0c0fb42f88fe76408d7f61ab7c2edbc87c9e493d"}
+{"at":"2026-12-29T03:21:13.792070+00:00","end":"a-3cb6c0abf5f6a8d07994362c0c0fb42f","output":"{\"id\":\"w-acaa98096768e934ffe0d610d6390927\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"BX-953\"]}"}
+{"at":"2026-12-29T03:21:14.274754+00:00","begin":"a-9f1311a83a0a7c746855c7692532b1fc","pin":"9f1311a83a0a7c746855c7692532b1fc1a90b9bf9ab2902d8589f3c4e936b09e"}
+{"at":"2026-12-29T03:21:46.920107+00:00","end":"a-9f1311a83a0a7c746855c7692532b1fc","output":"{\"id\":\"w-2af8f447735cdaf01cd97352ad245274\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T03:21:47.332259+00:00","begin":"a-c5001469fc993e51f773aa3499c12a9f","pin":"c5001469fc993e51f773aa3499c12a9f31d94dcf76e87043045f5fc554e41063"}
+{"at":"2026-12-29T03:22:15.082036+00:00","end":"a-c5001469fc993e51f773aa3499c12a9f","output":"{\"id\":\"w-dc687b3523a1091acfa834af04e14664\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"]}"}
+{"at":"2026-12-29T03:22:15.470710+00:00","begin":"a-51859b06b68d271e172c58355685e37c","pin":"51859b06b68d271e172c58355685e37c554441a9d7098cf0f77d7d72e7f15898"}
+{"at":"2026-12-29T03:22:57.396623+00:00","end":"a-51859b06b68d271e172c58355685e37c","output":"{\"id\":\"w-1afa621a7c46c04a0942de3136f06a96\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-1afa621a7c46c04a0942de3136f06a96\",\"BX-395\",\"BX-953\",\"BX-359\",\"BX-935\"] }"}
+{"at":"2026-12-29T03:22:58.350685+00:00","begin":"a-eb4d713c1f05db28a7699c157dfeca21","pin":"eb4d713c1f05db28a7699c157dfeca21d7b6295b6cf478661ef550a2ad3a7bbf"}
+{"at":"2026-12-29T03:23:34.703926+00:00","end":"a-eb4d713c1f05db28a7699c157dfeca21","output":"{\"id\":\"w-20b91f7ee093e0167406779c31e4b910\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-20b91f7ee093e0167406779c31e4b910\"] }"}
+{"at":"2026-12-29T03:23:36.006713+00:00","begin":"a-b1f5841836999ce7bb1fb07a325e6307","pin":"b1f5841836999ce7bb1fb07a325e6307c119f92905a7026530286880c273f19e"}
+{"at":"2026-12-29T03:24:09.806439+00:00","end":"a-b1f5841836999ce7bb1fb07a325e6307","output":"{\"id\":\"w-e784b20c482c5a49319c515f65ce1ac1\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\",\"FY-168\"]}"}
+{"at":"2026-12-29T03:24:10.824150+00:00","begin":"a-23f086a2ba18adfb396afee73e402482","pin":"23f086a2ba18adfb396afee73e402482c2c14978e28de86aad2c9bc446157abb"}
+{"at":"2026-12-29T03:24:45.735380+00:00","end":"a-23f086a2ba18adfb396afee73e402482","output":"{\"id\":\"w-9e8a0b85547e8d11b9c4840bd26c3869\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-9e8a0b85547e8d11b9c4840bd26c3869\"]}"}
+{"at":"2026-12-29T03:24:46.165110+00:00","begin":"a-6ade6354a080a9f3222092e8065380dd","pin":"6ade6354a080a9f3222092e8065380ddb1d14fd6ed573526587956cecfa6c5be"}
+{"at":"2026-12-29T03:25:14.702746+00:00","end":"a-6ade6354a080a9f3222092e8065380dd","output":"{\"id\":\"w-a168aff917f7536db02f21997a3ae524\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T03:25:15.441722+00:00","begin":"a-b37150e308de679156098125e55b9ce4","pin":"b37150e308de679156098125e55b9ce4d6f109ce714ed4afcde3e8e262704d8a"}
+{"at":"2026-12-29T03:26:00.413963+00:00","end":"a-b37150e308de679156098125e55b9ce4","output":"{\"id\":\"w-5a2d85c97fc9093e6433753625e1e96c\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:26:01.283583+00:00","begin":"a-4f403d16ac5fbf2067c174756baf6750","pin":"4f403d16ac5fbf2067c174756baf6750083efa9c1038a8a25ea79e8f69e619da"}
+{"at":"2026-12-29T03:26:34.376268+00:00","end":"a-4f403d16ac5fbf2067c174756baf6750","output":"{\"id\":\"w-0beabbd336ba65978ff113572c41efec\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-0beabbd336ba65978ff113572c41efec\",\"BX-395\"]}"}
+{"at":"2026-12-29T03:26:35.765196+00:00","begin":"a-6b8dfad1945275c3b76c122011c5a0d6","pin":"6b8dfad1945275c3b76c122011c5a0d691404590f669348d6aa255d53d987cdb"}
+{"at":"2026-12-29T03:26:57.730819+00:00","end":"a-6b8dfad1945275c3b76c122011c5a0d6","output":"{\"id\":\"w-edb80dbc6e5bc576c6c289a0ce564a7a\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"]}"}
+{"at":"2026-12-29T03:26:58.183807+00:00","begin":"a-fa1cebf5becc4afe63e4b936d186bec7","pin":"fa1cebf5becc4afe63e4b936d186bec7a8ccec3eb1e815c431f38a02a6ea7135"}
+{"at":"2026-12-29T03:27:32.348266+00:00","end":"a-fa1cebf5becc4afe63e4b936d186bec7","output":"{\"id\":\"w-e784b20c482c5a49319c515f65ce1ac1\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T03:27:32.854710+00:00","begin":"a-9e15ee236d14225f06e5eabb6b3711d1","pin":"9e15ee236d14225f06e5eabb6b3711d167898785da4207d3940a38858bc48013"}
+{"at":"2026-12-29T03:28:12.618929+00:00","end":"a-9e15ee236d14225f06e5eabb6b3711d1","output":"{\"id\":\"w-9fa20d9d9bc0014048b884b521d3f079\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"w-9fa20d9d9bc0014048b884b521d3f079\",\"FY-186\"]}"}
+{"at":"2026-12-29T03:28:13.175486+00:00","begin":"a-dbfcb6fcc80b43aad648b15a887c1597","pin":"dbfcb6fcc80b43aad648b15a887c15975ef7ffdea2c83954990c8f566c141145"}
+{"at":"2026-12-29T03:28:43.174028+00:00","end":"a-dbfcb6fcc80b43aad648b15a887c1597","output":"{\"id\":\"w-1c909a315757d33f75b9297f4c3bec19\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-1c909a315757d33f75b9297f4c3bec19\"] }"}
+{"at":"2026-12-29T03:28:44.346003+00:00","begin":"a-09a1fb596f28a1dc16b416205976a492","pin":"09a1fb596f28a1dc16b416205976a492a2ada046b195122b43136e647c29fb46"}
+{"at":"2026-12-29T03:29:06.733366+00:00","end":"a-09a1fb596f28a1dc16b416205976a492","output":"{\"id\":\"w-acaa98096768e934ffe0d610d6390927\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"BX-953\"] }"}
+{"at":"2026-12-29T03:29:07.470414+00:00","begin":"a-58b6f98f42a28c9d23402f860a86055d","pin":"58b6f98f42a28c9d23402f860a86055d885742c5ee1b8de2df24653d7c8ed094"}
+{"at":"2026-12-29T03:29:32.116426+00:00","end":"a-58b6f98f42a28c9d23402f860a86055d","output":"{\"id\":\"w-dfc368e69cd3803155a8c71438a09d77\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T03:29:33.189391+00:00","begin":"a-21453373641360b8bec7d2a310636a0d","pin":"21453373641360b8bec7d2a310636a0d803c6ea488451d59b68a06efcf3067a8"}
+{"at":"2026-12-29T03:30:11.885701+00:00","end":"a-21453373641360b8bec7d2a310636a0d","output":"{\"id\":\"w-43e163ea2eae3c27e2756e3a27da3e30\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-43e163ea2eae3c27e2756e3a27da3e30\",\"w-43e163ea2eae3c27e2756e3a27da3e30\"]}"}
+{"at":"2026-12-29T03:30:12.612486+00:00","begin":"a-2858d3a90d18454725bc28c1259759d0","pin":"2858d3a90d18454725bc28c1259759d032992b0f90ff976c51c8f650bbbf4b36"}
+{"at":"2026-12-29T03:30:35.419131+00:00","end":"a-2858d3a90d18454725bc28c1259759d0","output":"{\"id\":\"w-16c894b61ea7577ad37c6dfcf6a1123a\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T03:30:35.926305+00:00","begin":"a-6a4c9b90edeec4954f3abfc1068b54e7","pin":"6a4c9b90edeec4954f3abfc1068b54e7ba378051cc7d68bd50c1e20a5c0c9c6d"}
+{"at":"2026-12-29T03:31:11.605337+00:00","end":"a-6a4c9b90edeec4954f3abfc1068b54e7","output":"{\"id\":\"w-9ca8592a78eb9100ff4a278b2372446b\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"w-9ca8592a78eb9100ff4a278b2372446b\",\"TP-426\"]}"}
+{"at":"2026-12-29T03:31:12.756402+00:00","begin":"a-d7d6a870aece14b2ce2c1843056d7f60","pin":"d7d6a870aece14b2ce2c1843056d7f607c87cee5195db07258983f355e54cfeb"}
+{"at":"2026-12-29T03:31:32.936930+00:00","end":"a-d7d6a870aece14b2ce2c1843056d7f60","output":"{\"id\":\"w-d7e82e71b8ebe04fd9dfa20662b2be83\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"]}"}
+{"at":"2026-12-29T03:31:33.356130+00:00","begin":"a-56a8fa28409e4c7050c75a1f77b40397","pin":"56a8fa28409e4c7050c75a1f77b40397f95caffa2b5b0d52c2f5826944e3f0af"}
+{"at":"2026-12-29T03:31:54.219350+00:00","end":"a-56a8fa28409e4c7050c75a1f77b40397","output":"{\"id\":\"w-9dfa271b0124ab20182c552c2d61a399\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T03:31:54.646974+00:00","begin":"a-cfc72e3fe2a126c2d0c2bb2d349246cb","pin":"cfc72e3fe2a126c2d0c2bb2d349246cb01d78102530d26e05801f560253c4b09"}
+{"at":"2026-12-29T03:32:15.254432+00:00","end":"a-cfc72e3fe2a126c2d0c2bb2d349246cb","output":"{\"id\":\"w-16c894b61ea7577ad37c6dfcf6a1123a\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T03:32:15.746825+00:00","begin":"a-04993a2441462de918e23b0e92a28335","pin":"04993a2441462de918e23b0e92a28335d2fac320eb6cdf3f71f3d9d5cd381f65"}
+{"at":"2026-12-29T03:32:48.237716+00:00","end":"a-04993a2441462de918e23b0e92a28335","output":"{\"id\":\"w-c89b3543decd3e4fa23562d4aac00ca6\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"w-c89b3543decd3e4fa23562d4aac00ca6\",\"BX-359\"]}"}
+{"at":"2026-12-29T03:32:48.716824+00:00","begin":"a-dddf4bc3c508e9ae944059ce5852d0f6","pin":"dddf4bc3c508e9ae944059ce5852d0f6c634838bbcb75064b091bde9a0473f5c"}
+{"at":"2026-12-29T03:33:21.857599+00:00","end":"a-dddf4bc3c508e9ae944059ce5852d0f6","output":"{\"id\":\"w-1d35b89d6687309c62de8a5ad078c2ba\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"w-1d35b89d6687309c62de8a5ad078c2ba\"]}"}
+{"at":"2026-12-29T03:33:22.363030+00:00","begin":"a-1c5e05c41836a6ac93005e900b2b3960","pin":"1c5e05c41836a6ac93005e900b2b39605e5c1c4b574ba59567441c676c13e230"}
+{"at":"2026-12-29T03:33:47.315723+00:00","end":"a-1c5e05c41836a6ac93005e900b2b3960","output":"{\"id\":\"w-f3d9b930a7a5616ef9fe873d0e1d73a3\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T03:33:48.011043+00:00","begin":"a-bed95ed2824534325df2764bbdd97591","pin":"bed95ed2824534325df2764bbdd9759137080f12f4b95b7af68d0ded0bd4aed9"}
+{"at":"2026-12-29T03:34:09.385907+00:00","end":"a-bed95ed2824534325df2764bbdd97591","output":"{\"id\":\"w-19c90a6ed2eea1f1b65b8b30a120f640\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"]}"}
+{"at":"2026-12-29T03:34:10.432579+00:00","begin":"a-53e133e95238d194dedf0ed90fe84567","pin":"53e133e95238d194dedf0ed90fe84567ad5d2946fe4cfb362f19bb30356cc4cb"}
+{"at":"2026-12-29T03:34:48.004298+00:00","end":"a-53e133e95238d194dedf0ed90fe84567","output":"{\"id\":\"w-43e163ea2eae3c27e2756e3a27da3e30\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-43e163ea2eae3c27e2756e3a27da3e30\",\"BX-395\"]}"}
+{"at":"2026-12-29T03:34:48.707943+00:00","begin":"a-9312b6776458c942e01685c72fdcb159","pin":"9312b6776458c942e01685c72fdcb159c9371fb06fa584ca35ea23c25e0f9dd4"}
+{"at":"2026-12-29T03:35:11.799526+00:00","end":"a-9312b6776458c942e01685c72fdcb159","output":"{\"id\":\"w-8eb9c22b110cb08f8e58bbe81794e120\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T03:35:12.367923+00:00","begin":"a-951c498f24c80359d1499fb42d7e9c6b","pin":"951c498f24c80359d1499fb42d7e9c6be326852a6321da514aa01ad44b49c6d8"}
+{"at":"2026-12-29T03:35:48.571729+00:00","end":"a-951c498f24c80359d1499fb42d7e9c6b","output":"{\"id\":\"w-6d4ee295046ccabcbde30e9e5f384026\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:35:49.780550+00:00","begin":"a-0a180e69d71c0020ebbc223a99fdaa71","pin":"0a180e69d71c0020ebbc223a99fdaa7146535e1d7afdd9781d12d5571814f766"}
+{"at":"2026-12-29T03:36:15.181543+00:00","end":"a-0a180e69d71c0020ebbc223a99fdaa71","output":"{\"id\":\"w-19c90a6ed2eea1f1b65b8b30a120f640\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T03:36:15.712556+00:00","begin":"a-41233b55a5c4d1115c8d6c7ac581b812","pin":"41233b55a5c4d1115c8d6c7ac581b812a853105913a5e67d91caaa850d5f1c6b"}
+{"at":"2026-12-29T03:36:45.137645+00:00","end":"a-41233b55a5c4d1115c8d6c7ac581b812","output":"{\"id\":\"w-c0ffc278ca27f2fec68e56ec4cd77ed4\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\",\"FY-186\"]}"}
+{"at":"2026-12-29T03:36:45.945529+00:00","begin":"a-6c1e030a59b2cc03d4186d1f9b062c5a","pin":"6c1e030a59b2cc03d4186d1f9b062c5a07b660a3f84f7d1b3c9c738c7b086af0"}
+{"at":"2026-12-29T03:37:07.992877+00:00","end":"a-6c1e030a59b2cc03d4186d1f9b062c5a","output":"{\"id\":\"w-d63b6de1e5b51ed2eba370e38125fbe1\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T03:37:08.970668+00:00","begin":"a-f4ae26387206d7b482fc097e3eb2e913","pin":"f4ae26387206d7b482fc097e3eb2e913e4b8215a5931e0792309cf442db36fa4"}
+{"at":"2026-12-29T03:37:53.951780+00:00","end":"a-f4ae26387206d7b482fc097e3eb2e913","output":"{\"id\":\"w-9433d4cc6d2ddd0ba7ab6177f3e47e98\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T03:37:54.901779+00:00","begin":"a-e7bef8a0aa2dc1b75abdaedc37c1bb2c","pin":"e7bef8a0aa2dc1b75abdaedc37c1bb2cc8d77e27f06477b1e9fcfd4c6b64bf97"}
+{"at":"2026-12-29T03:38:35.644534+00:00","end":"a-e7bef8a0aa2dc1b75abdaedc37c1bb2c","output":"{\"id\":\"w-9d8f4f2074acdc14bc82d91b8d4bd8d1\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-935\"] }"}
+{"at":"2026-12-29T03:38:36.268450+00:00","begin":"a-a8c1e0ab7065c0c2f7a8089fe7f975f0","pin":"a8c1e0ab7065c0c2f7a8089fe7f975f08f1629c6d1c76a88c5760228bf612ca2"}
+{"at":"2026-12-29T03:39:09.797946+00:00","end":"a-a8c1e0ab7065c0c2f7a8089fe7f975f0","output":"{\"id\":\"w-9f98e030c3015b43d49a19057323e77a\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"w-9f98e030c3015b43d49a19057323e77a\"]}"}
+{"at":"2026-12-29T03:39:10.609206+00:00","begin":"a-20879a5720fd33240b1f9d56cceb7eea","pin":"20879a5720fd33240b1f9d56cceb7eea5a029cb26e5f08f1c8ac688f8d96ad39"}
+{"at":"2026-12-29T03:39:44.025388+00:00","end":"a-20879a5720fd33240b1f9d56cceb7eea","output":"{\"id\":\"w-f30021821761c52d6f4eaf802532405e\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-f30021821761c52d6f4eaf802532405e\"]}"}
+{"at":"2026-12-29T03:39:44.566718+00:00","begin":"a-a64c3327a6363d62a3d9fb3617ec54fe","pin":"a64c3327a6363d62a3d9fb3617ec54fed9ff30b1abd42f401384bac24e882dba"}
+{"at":"2026-12-29T03:40:20.598858+00:00","end":"a-a64c3327a6363d62a3d9fb3617ec54fe","output":"{\"id\":\"w-20a7a0721371d44ae557b132b5c3c005\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-20a7a0721371d44ae557b132b5c3c005\"]}"}
+{"at":"2026-12-29T03:40:21.129632+00:00","begin":"a-a7fa5bc3f29b05b8ad23bcd66bece27a","pin":"a7fa5bc3f29b05b8ad23bcd66bece27acbdc5b13181bcdc0c3dc6344a2b75526"}
+{"at":"2026-12-29T03:40:57.631394+00:00","end":"a-a7fa5bc3f29b05b8ad23bcd66bece27a","output":"{\"id\":\"w-7413507259df8a94ad582d42da6cfd46\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"w-7413507259df8a94ad582d42da6cfd46\",\"w-7413507259df8a94ad582d42da6cfd46\"] }"}
+{"at":"2026-12-29T03:40:58.021942+00:00","begin":"a-f08d98edd3d03c1a11e3450ff0887fab","pin":"f08d98edd3d03c1a11e3450ff0887fab39322971d6e69c0a75c4747796424e17"}
+{"at":"2026-12-29T03:41:18.728085+00:00","end":"a-f08d98edd3d03c1a11e3450ff0887fab","output":"{\"id\":\"w-6541b0ac547ab23b18e253a018fc27f5\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-462\"] }"}
+{"at":"2026-12-29T03:41:19.150031+00:00","begin":"a-2c6dba03d67f3d45598a6003646fa2c4","pin":"2c6dba03d67f3d45598a6003646fa2c4d3938b0686d4a7bd0df15d534c38ad7f"}
+{"at":"2026-12-29T03:41:46.640400+00:00","end":"a-2c6dba03d67f3d45598a6003646fa2c4","output":"{\"id\":\"w-cdd3f48fd7d543334b9d180b922efe67\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"]}"}
+{"at":"2026-12-29T03:41:47.059195+00:00","begin":"a-03cc567d92f873a2cfa6770ac013efc2","pin":"03cc567d92f873a2cfa6770ac013efc2370d54b2b65ed55128710d2f018ef019"}
+{"at":"2026-12-29T03:42:22.661842+00:00","end":"a-03cc567d92f873a2cfa6770ac013efc2","output":"{\"id\":\"w-5a2d85c97fc9093e6433753625e1e96c\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-5a2d85c97fc9093e6433753625e1e96c\"]}"}
+{"at":"2026-12-29T03:42:23.138512+00:00","begin":"a-244400164b6d684624dddb7f3abd0f10","pin":"244400164b6d684624dddb7f3abd0f105d4617d20c8fac15849ecfdbbc4f498c"}
+{"at":"2026-12-29T03:42:43.312224+00:00","end":"a-244400164b6d684624dddb7f3abd0f10","output":"{\"id\":\"w-f3d9b930a7a5616ef9fe873d0e1d73a3\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"]}"}
+{"at":"2026-12-29T03:42:43.948949+00:00","begin":"a-fe33ba93d789413b3ddceceb3a0e96ba","pin":"fe33ba93d789413b3ddceceb3a0e96bad2a82a2b7d2462045f789664459ba8d7"}
+{"at":"2026-12-29T03:43:06.042279+00:00","end":"a-fe33ba93d789413b3ddceceb3a0e96ba","output":"{\"id\":\"w-b2b8c0e77f2e4ea621e803e2dbb862d5\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T03:43:07.012522+00:00","begin":"a-9b11080909f9a1e64d382eb99e897ab5","pin":"9b11080909f9a1e64d382eb99e897ab532a4821aa7a034e8b01f8dd9f793b637"}
+{"at":"2026-12-29T03:43:28.482975+00:00","end":"a-9b11080909f9a1e64d382eb99e897ab5","output":"{\"id\":\"w-99b209957098df02b00d2e748e08e868\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"]}"}
+{"at":"2026-12-29T03:43:29.007532+00:00","begin":"a-7f229dece47751e1badc66e35a55d0ea","pin":"7f229dece47751e1badc66e35a55d0eae4d9d32de75d58990cc4e9bf81aa00ad"}
+{"at":"2026-12-29T03:43:53.627146+00:00","end":"a-7f229dece47751e1badc66e35a55d0ea","output":"{\"id\":\"w-1b0273325c90202a46c66c01f6bb185e\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"BX-953\"] }"}
+{"at":"2026-12-29T03:43:54.507354+00:00","begin":"a-f31e19fe64661427e0d774da3f33ae70","pin":"f31e19fe64661427e0d774da3f33ae706477a1897f57c1e03e1e82347c8d087e"}
+{"at":"2026-12-29T03:44:26.132206+00:00","end":"a-f31e19fe64661427e0d774da3f33ae70","output":"{\"id\":\"w-bb8bcdc972d5b611a8869305420be68a\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-bb8bcdc972d5b611a8869305420be68a\"]}"}
+{"at":"2026-12-29T03:44:26.740313+00:00","begin":"a-5ba9823d8fdd088be3922217c5dab589","pin":"5ba9823d8fdd088be3922217c5dab589c0374302f5435f0ee2af57f9cb867c15"}
+{"at":"2026-12-29T03:44:54.287321+00:00","end":"a-5ba9823d8fdd088be3922217c5dab589","output":"{\"id\":\"w-5b113234bf257b93a756117a158afdf6\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T03:44:54.768467+00:00","begin":"a-ca44c26d7044bb0925e6ecc7a71c544c","pin":"ca44c26d7044bb0925e6ecc7a71c544c974185583da27de74ca26a1019b1dc0a"}
+{"at":"2026-12-29T03:45:18.311353+00:00","end":"a-ca44c26d7044bb0925e6ecc7a71c544c","output":"{\"id\":\"w-3f662d75ab7e7eda5426a454ff9ed9af\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:45:18.856488+00:00","begin":"a-452e00e248a5611c1a5c38ce0261ec06","pin":"452e00e248a5611c1a5c38ce0261ec06b7bebb126b4597f2493cfb87501a7ae6"}
+{"at":"2026-12-29T03:45:42.628661+00:00","end":"a-452e00e248a5611c1a5c38ce0261ec06","output":"{\"id\":\"w-7d693a844d38ec552c6e7296018133b3\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T03:45:43.087673+00:00","begin":"a-ea3dd4c2eaeef18920bc95579701e0b7","pin":"ea3dd4c2eaeef18920bc95579701e0b73583c415a5b25dd61ad45ead1fcc8172"}
+{"at":"2026-12-29T03:46:05.619474+00:00","end":"a-ea3dd4c2eaeef18920bc95579701e0b7","output":"{\"id\":\"w-edb80dbc6e5bc576c6c289a0ce564a7a\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:46:06.039068+00:00","begin":"a-32e93a30e1bc2a4c7f2d7b1b87b3e2bf","pin":"32e93a30e1bc2a4c7f2d7b1b87b3e2bfcfe104fd2c8e2e0fac475c43bd4c3387"}
+{"at":"2026-12-29T03:46:39.402467+00:00","end":"a-32e93a30e1bc2a4c7f2d7b1b87b3e2bf","output":"{\"id\":\"w-20a7a0721371d44ae557b132b5c3c005\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-462\"]}"}
+{"at":"2026-12-29T03:46:39.926594+00:00","begin":"a-1914253d535b33fc569e90d21f645562","pin":"1914253d535b33fc569e90d21f645562c0e3ee54aac9f23d3b8ffe29a0475e89"}
+{"at":"2026-12-29T03:47:02.006287+00:00","end":"a-1914253d535b33fc569e90d21f645562","output":"{\"id\":\"w-1c909a315757d33f75b9297f4c3bec19\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:47:02.444955+00:00","begin":"a-675e6efaacee51076719ca2aa240a9e4","pin":"675e6efaacee51076719ca2aa240a9e45f1b8c1185eed0894b003684ce436715"}
+{"at":"2026-12-29T03:47:36.430252+00:00","end":"a-675e6efaacee51076719ca2aa240a9e4","output":"{\"id\":\"w-0de7a901951b118cfb4997c20c14146f\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}
+{"at":"2026-12-29T03:47:36.934044+00:00","begin":"a-aa7fc9a0f967c53d8c84801f8d9275e7","pin":"aa7fc9a0f967c53d8c84801f8d9275e7393e3cbbd105e871241b188adfe72c79"}
+{"at":"2026-12-29T03:48:10.831906+00:00","end":"a-aa7fc9a0f967c53d8c84801f8d9275e7","output":"{\"id\":\"w-8a9dac2d3a89b277a19d24cfeee5b20a\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"w-8a9dac2d3a89b277a19d24cfeee5b20a\",\"FY-186\"]}"}
+{"at":"2026-12-29T03:48:11.325336+00:00","begin":"a-59f4abc7b4427023bfdd859858e219c6","pin":"59f4abc7b4427023bfdd859858e219c6c6a8a81cd6b3d5fa1b7adf09d4173caa"}
+{"at":"2026-12-29T03:48:44.440928+00:00","end":"a-59f4abc7b4427023bfdd859858e219c6","output":"{\"id\":\"w-0123f8fdeab90c7f5488977c4dfb1084\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"w-0123f8fdeab90c7f5488977c4dfb1084\",\"BX-359\"]}"}
+{"at":"2026-12-29T03:48:45.494728+00:00","begin":"a-d74064924b4c8105fa9bb3123e945e55","pin":"d74064924b4c8105fa9bb3123e945e55358144f4bf958497af0b8a86d180f25a"}
+{"at":"2026-12-29T03:49:16.717771+00:00","end":"a-d74064924b4c8105fa9bb3123e945e55","output":"{\"id\":\"w-8a9dac2d3a89b277a19d24cfeee5b20a\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"]}"}
+{"at":"2026-12-29T03:49:17.078093+00:00","begin":"a-d973ad7d7106bf8246e0e24deea1ac13","pin":"d973ad7d7106bf8246e0e24deea1ac1390c0c21f7480b567f99a3e9e8fa9e750"}
+{"at":"2026-12-29T03:49:49.802535+00:00","end":"a-d973ad7d7106bf8246e0e24deea1ac13","output":"{\"id\":\"w-a3b4811dffb8c8dd501f41191da97d75\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-a3b4811dffb8c8dd501f41191da97d75\"]}"}
+{"at":"2026-12-29T03:49:50.307489+00:00","begin":"a-b90bbce8996ceceb6a7a9abbea30822e","pin":"b90bbce8996ceceb6a7a9abbea30822e2c6948165c18ec48fdb8f727d879fa09"}
+{"at":"2026-12-29T03:50:13.843745+00:00","end":"a-b90bbce8996ceceb6a7a9abbea30822e","output":"{\"id\":\"w-b22c7fdd16fa1cf820727313cc8e65e9\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-359\",\"BX-935\"]}"}
+{"at":"2026-12-29T03:50:14.357192+00:00","begin":"a-c909c437807a329b39eee1a1a426a9cc","pin":"c909c437807a329b39eee1a1a426a9cce36c7fa73a66e06a1f895f1f16478690"}
+{"at":"2026-12-29T03:50:54.193327+00:00","end":"a-c909c437807a329b39eee1a1a426a9cc","output":"{\"id\":\"w-bb8bcdc972d5b611a8869305420be68a\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-bb8bcdc972d5b611a8869305420be68a\",\"w-bb8bcdc972d5b611a8869305420be68a\"] }"}
+{"at":"2026-12-29T03:50:54.676737+00:00","begin":"a-422243b6a0cec1efb3507ec190463bc0","pin":"422243b6a0cec1efb3507ec190463bc05cb99178db851756d20e0c70cdc3d0df"}
+{"at":"2026-12-29T03:51:27.355838+00:00","end":"a-422243b6a0cec1efb3507ec190463bc0","output":"{\"id\":\"w-9433d4cc6d2ddd0ba7ab6177f3e47e98\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"w-9433d4cc6d2ddd0ba7ab6177f3e47e98\",\"TP-426\"]}"}
+{"at":"2026-12-29T03:51:27.862562+00:00","begin":"a-ebb0cba096f54617d5ab45116c123510","pin":"ebb0cba096f54617d5ab45116c1235102232a2ff4319cc8841244e94d2ba34d4"}
+{"at":"2026-12-29T03:52:01.567604+00:00","end":"a-ebb0cba096f54617d5ab45116c123510","output":"{\"id\":\"w-fec4fa19381c1097f94f1d9f6f4c6c76\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:52:02.095198+00:00","begin":"a-e5736f58c2f6a5c88c66e4929d2f8624","pin":"e5736f58c2f6a5c88c66e4929d2f86247a8a5612cb7d660c39f9df8e90bae500"}
+{"at":"2026-12-29T03:52:24.183316+00:00","end":"a-e5736f58c2f6a5c88c66e4929d2f8624","output":"{\"id\":\"w-7d693a844d38ec552c6e7296018133b3\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T03:52:24.759019+00:00","begin":"a-7fc78f81a26098ff67261d19b6ea610e","pin":"7fc78f81a26098ff67261d19b6ea610eea8bd84ddfbf7ba87a6b71d17192de69"}
+{"at":"2026-12-29T03:52:47.934332+00:00","end":"a-7fc78f81a26098ff67261d19b6ea610e","output":"{\"id\":\"w-d154f44b547f37d7581fa98df9f89ff8\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:52:48.437191+00:00","begin":"a-4fd47c89ee8a67474b1ea5d23b030ebd","pin":"4fd47c89ee8a67474b1ea5d23b030ebdd67a1ad2af677e79b99b71407aea8c03"}
+{"at":"2026-12-29T03:53:22.915924+00:00","end":"a-4fd47c89ee8a67474b1ea5d23b030ebd","output":"{\"id\":\"w-6d4ee295046ccabcbde30e9e5f384026\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-6d4ee295046ccabcbde30e9e5f384026\",\"TP-264\"]}"}
+{"at":"2026-12-29T03:53:24.223757+00:00","begin":"a-30ee6728eadee6fd8750df2fda82766f","pin":"30ee6728eadee6fd8750df2fda82766f11c6dd4f2c02a1671ff4dcf995471617"}
+{"at":"2026-12-29T03:53:57.893993+00:00","end":"a-30ee6728eadee6fd8750df2fda82766f","output":"{\"id\":\"w-f30021821761c52d6f4eaf802532405e\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:53:58.686143+00:00","begin":"a-c2e5f18ca4363b274b808c1a39b1c608","pin":"c2e5f18ca4363b274b808c1a39b1c608249d4baae7d5d2861705d419d009f1dd"}
+{"at":"2026-12-29T03:54:22.751679+00:00","end":"a-c2e5f18ca4363b274b808c1a39b1c608","output":"{\"id\":\"w-0730d68555e1c4610db18ca1c9f7d28a\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}
+{"at":"2026-12-29T03:54:23.350434+00:00","begin":"a-02108a3f7228e633e9daf7323f12abcc","pin":"02108a3f7228e633e9daf7323f12abcc627f22a085912bbd25581050c9d3a763"}
+{"at":"2026-12-29T03:54:45.097012+00:00","end":"a-02108a3f7228e633e9daf7323f12abcc","output":"{\"id\":\"w-62c72ed25124687e88e9ea5e7cf20a8f\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:54:45.650998+00:00","begin":"a-945fc35aa18b4437f4194d6ea9d106d7","pin":"945fc35aa18b4437f4194d6ea9d106d71f07e6ced081103d65fb507cb4211f7b"}
+{"at":"2026-12-29T03:55:14.200086+00:00","end":"a-945fc35aa18b4437f4194d6ea9d106d7","output":"{\"id\":\"w-fec4fa19381c1097f94f1d9f6f4c6c76\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:55:14.761306+00:00","begin":"a-a864e1c17ec94e0d4bb1f2ce9a16aa60","pin":"a864e1c17ec94e0d4bb1f2ce9a16aa6056003f4f3d628375848b929ae9aacfe1"}
+{"at":"2026-12-29T03:55:37.828004+00:00","end":"a-a864e1c17ec94e0d4bb1f2ce9a16aa60","output":"{\"id\":\"w-d42216fc5b3a80389cb4e34ec567287c\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"] }"}
+{"at":"2026-12-29T03:55:38.398947+00:00","begin":"a-f62c4fc7bb721ba8989e6e4ab4443a2e","pin":"f62c4fc7bb721ba8989e6e4ab4443a2ea5822474fb96c87f2045b0968286f77c"}
+{"at":"2026-12-29T03:55:58.822925+00:00","end":"a-f62c4fc7bb721ba8989e6e4ab4443a2e","output":"{\"id\":\"w-2df44fd19414e4150550c4132a727449\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T03:55:59.310721+00:00","begin":"a-09d6eacd57c27cd8fd5eda544ec79e71","pin":"09d6eacd57c27cd8fd5eda544ec79e71e1f95a94dd01b654c42ad6999a49ccca"}
+{"at":"2026-12-29T03:56:19.612613+00:00","end":"a-09d6eacd57c27cd8fd5eda544ec79e71","output":"{\"id\":\"w-8eb9c22b110cb08f8e58bbe81794e120\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"]}"}
+{"at":"2026-12-29T03:56:20.096680+00:00","begin":"a-8f49f3e314de6c18cef603d596b9815a","pin":"8f49f3e314de6c18cef603d596b9815a23ec86cd88b78c0c2ec47be3d70f98c7"}
+{"at":"2026-12-29T03:56:40.431680+00:00","end":"a-8f49f3e314de6c18cef603d596b9815a","output":"{\"id\":\"w-3f662d75ab7e7eda5426a454ff9ed9af\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:56:40.910003+00:00","begin":"a-16fd62db65e470c5865b2571b011768f","pin":"16fd62db65e470c5865b2571b011768ff47d06c3ee271dad65f406a7cb19f0ef"}
+{"at":"2026-12-29T03:57:01.721827+00:00","end":"a-16fd62db65e470c5865b2571b011768f","output":"{\"id\":\"w-0730d68555e1c4610db18ca1c9f7d28a\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}
+{"at":"2026-12-29T03:57:02.401749+00:00","begin":"a-890e67c3733f1a8194c92e3f450c5f3f","pin":"890e67c3733f1a8194c92e3f450c5f3facd493e22a9bf57fd5feb9fed0aaaedd"}
+{"at":"2026-12-29T03:57:31.615286+00:00","end":"a-890e67c3733f1a8194c92e3f450c5f3f","output":"{\"id\":\"w-602b0bfcf3f7fe9a1d1a6c7d605f1d0a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"w-602b0bfcf3f7fe9a1d1a6c7d605f1d0a\",\"TP-462\"]}"}
+{"at":"2026-12-29T03:57:32.139986+00:00","begin":"a-8018bff4a2e1b0405a9aaa218b87832b","pin":"8018bff4a2e1b0405a9aaa218b87832bf8905dad5008a75ffdd49a49fa3a7073"}
+{"at":"2026-12-29T03:57:58.048084+00:00","end":"a-8018bff4a2e1b0405a9aaa218b87832b","output":"{\"id\":\"w-0732fc62963b681b4565cd06e8f85e2a\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"] }"}
+{"at":"2026-12-29T03:57:59.144649+00:00","begin":"a-c3ea1a12398429e81e89b1ee1edfbf19","pin":"c3ea1a12398429e81e89b1ee1edfbf19be2068e495b6d706082738765d2349af"}
+{"at":"2026-12-29T03:58:33.449837+00:00","end":"a-c3ea1a12398429e81e89b1ee1edfbf19","output":"{\"id\":\"w-9e8a0b85547e8d11b9c4840bd26c3869\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\",\"BX-953\",\"BX-359\",\"BX-935\"] }"}
+{"at":"2026-12-29T03:58:34.190772+00:00","begin":"a-85c26ae70fbb3d61bb87693f6f166a3c","pin":"85c26ae70fbb3d61bb87693f6f166a3c65b9a018c587f24da2755e2e55c5065a"}
+{"at":"2026-12-29T03:58:54.207267+00:00","end":"a-85c26ae70fbb3d61bb87693f6f166a3c","output":"{\"id\":\"w-adaf57d8ddd3601e505155e40f96425a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T03:58:54.605699+00:00","begin":"a-da41b6517aed64382974fa5f0408794a","pin":"da41b6517aed64382974fa5f0408794a7740e2551b0fd816205fb596c2802c08"}
+{"at":"2026-12-29T03:59:14.985630+00:00","end":"a-da41b6517aed64382974fa5f0408794a","output":"{\"id\":\"w-1b0273325c90202a46c66c01f6bb185e\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"BX-953\"] }"}
+{"at":"2026-12-29T03:59:15.487110+00:00","begin":"a-e3174550d703e6bd299201d976b57fe0","pin":"e3174550d703e6bd299201d976b57fe0f5d386a827c29665b7052dd615bb6438"}
+{"at":"2026-12-29T03:59:44.206774+00:00","end":"a-e3174550d703e6bd299201d976b57fe0","output":"{\"id\":\"w-fb8c10907b21e91e706485be8fe43c0a\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"] }"}
+{"at":"2026-12-29T03:59:44.750782+00:00","begin":"a-19c048cba1daa8df7e5549c15bb6ee41","pin":"19c048cba1daa8df7e5549c15bb6ee4116c3dac25e174d0bdf3d85c117c0da1e"}
+{"at":"2026-12-29T04:00:04.899480+00:00","end":"a-19c048cba1daa8df7e5549c15bb6ee41","output":"{\"id\":\"w-bb932166b05f82ca715bdd0eb32834ed\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T04:00:05.544803+00:00","begin":"a-6ed61dc741ec49f75adf7a11d7799ce5","pin":"6ed61dc741ec49f75adf7a11d7799ce59925465dc4e27fb8c24dfd44458172c4"}
+{"at":"2026-12-29T04:00:31.760004+00:00","end":"a-6ed61dc741ec49f75adf7a11d7799ce5","output":"{\"id\":\"w-bb932166b05f82ca715bdd0eb32834ed\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-bb932166b05f82ca715bdd0eb32834ed\"] }"}
+{"at":"2026-12-29T04:00:32.312944+00:00","begin":"a-9af2c5d8398a1f268a22de9dba2842b3","pin":"9af2c5d8398a1f268a22de9dba2842b3d4ae7947a8df2e1e31451eb807796c84"}
+{"at":"2026-12-29T04:00:56.805968+00:00","end":"a-9af2c5d8398a1f268a22de9dba2842b3","output":"{\"id\":\"w-97e8c95e2194dc37ec26c1402c1c6bfc\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T04:00:57.270826+00:00","begin":"a-496e4d3f1b67ef0301a93752bab4c163","pin":"496e4d3f1b67ef0301a93752bab4c1630d503bbff1f4503b4a30e7119eaa25c7"}
+{"at":"2026-12-29T04:01:25.727164+00:00","end":"a-496e4d3f1b67ef0301a93752bab4c163","output":"{\"id\":\"w-b517ccd05e874e5bcf7cee95f26dc48a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\"] }"}
+{"at":"2026-12-29T04:01:26.069342+00:00","begin":"a-255edc9f2358414a297ded7834daf401","pin":"255edc9f2358414a297ded7834daf4015957db5eb2c09b428ac8ef7b2c600326"}
+{"at":"2026-12-29T04:01:59.198123+00:00","end":"a-255edc9f2358414a297ded7834daf401","output":"{\"id\":\"w-1803e8e7a9505290dc8b2d2bc3d1f15f\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T04:01:59.804435+00:00","begin":"a-95fcfc597ed45bb0a95d49e499bc3094","pin":"95fcfc597ed45bb0a95d49e499bc3094c97eeecdb06abf5d2f40b152b2422abd"}
+{"at":"2026-12-29T04:02:19.989942+00:00","end":"a-95fcfc597ed45bb0a95d49e499bc3094","output":"{\"id\":\"w-b22c7fdd16fa1cf820727313cc8e65e9\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-935\"] }"}
+{"at":"2026-12-29T04:02:20.653414+00:00","begin":"a-95e1c6e2a49e47759f8e5e1915cc1ba2","pin":"95e1c6e2a49e47759f8e5e1915cc1ba28679156db3baad155fc9c6861e9ab05e"}
+{"at":"2026-12-29T04:02:57.229734+00:00","end":"a-95e1c6e2a49e47759f8e5e1915cc1ba2","output":"{\"id\":\"w-0beabbd336ba65978ff113572c41efec\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-0beabbd336ba65978ff113572c41efec\",\"BX-395\",\"BX-935\"] }"}
+{"at":"2026-12-29T04:02:58.103206+00:00","begin":"a-f1a82f91ff668ce01c27f97a85cae984","pin":"f1a82f91ff668ce01c27f97a85cae984e9bc543bf0b62f27a4729b06e875fec1"}
+{"at":"2026-12-29T04:03:21.016541+00:00","end":"a-f1a82f91ff668ce01c27f97a85cae984","output":"{\"id\":\"w-747bcdae94b7a6449ec5c7821bf9e5e6\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-935\"] }"}
+{"at":"2026-12-29T04:03:21.556267+00:00","begin":"a-8740d7da6905bc92ed9ab39d4a3a69e3","pin":"8740d7da6905bc92ed9ab39d4a3a69e318f26e72edad92bfccea8236ade54bc5"}
+{"at":"2026-12-29T04:03:52.776040+00:00","end":"a-8740d7da6905bc92ed9ab39d4a3a69e3","output":"{\"id\":\"w-a3b4811dffb8c8dd501f41191da97d75\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T04:03:53.278082+00:00","begin":"a-ab9689a28b88036cd66554b393959e68","pin":"ab9689a28b88036cd66554b393959e68802ba3d4c4eba0cd073d7f1b52411f4c"}
+{"at":"2026-12-29T04:04:25.861123+00:00","end":"a-ab9689a28b88036cd66554b393959e68","output":"{\"id\":\"w-1d35b89d6687309c62de8a5ad078c2ba\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"]}"}
+{"at":"2026-12-29T04:04:26.266867+00:00","begin":"a-4693a96a30a603924e42be5f5c868ca6","pin":"4693a96a30a603924e42be5f5c868ca67638f0d9381f9c9023cf6ad3ca09004d"}
+{"at":"2026-12-29T04:04:49.499715+00:00","end":"a-4693a96a30a603924e42be5f5c868ca6","output":"{\"id\":\"w-62c72ed25124687e88e9ea5e7cf20a8f\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}
+{"at":"2026-12-29T04:04:49.994562+00:00","begin":"a-716994492646d138467715612999de68","pin":"716994492646d138467715612999de68c1d39985f28368446801617a29d99de6"}
+{"at":"2026-12-29T04:05:22.497312+00:00","end":"a-716994492646d138467715612999de68","output":"{\"id\":\"w-dc687b3523a1091acfa834af04e14664\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T04:05:23.059848+00:00","begin":"a-75c684d7533635070c60d6cd56b2f72f","pin":"75c684d7533635070c60d6cd56b2f72fb4e03270057c07dbffa60dc8e02fce81"}
+{"at":"2026-12-29T04:05:44.274298+00:00","end":"a-75c684d7533635070c60d6cd56b2f72f","output":"{\"id\":\"w-018b1ce2ab33ec112e9c79153e2a0292\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"]}"}
+{"at":"2026-12-29T04:05:44.747073+00:00","begin":"a-1f45061fa099f4d550dae757e4076675","pin":"1f45061fa099f4d550dae757e407667573b7d10c1302ade76fce4b1fe7f7a5b7"}
+{"at":"2026-12-29T04:06:17.347172+00:00","end":"a-1f45061fa099f4d550dae757e4076675","output":"{\"id\":\"w-b517ccd05e874e5bcf7cee95f26dc48a\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-264\",\"TP-462\"] }"}
+{"at":"2026-12-29T04:06:17.761559+00:00","begin":"a-9983c14df9f042aa4402cf3cac1ddb83","pin":"9983c14df9f042aa4402cf3cac1ddb83ffe7287a1337542b2c3b4974c1ae5e97"}
+{"at":"2026-12-29T04:06:38.655322+00:00","end":"a-9983c14df9f042aa4402cf3cac1ddb83","output":"{\"id\":\"w-97e8c95e2194dc37ec26c1402c1c6bfc\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T04:06:39.186853+00:00","begin":"a-464920acf5eb2429a3df7e50eba9be37","pin":"464920acf5eb2429a3df7e50eba9be37f02bb2df3cb778665f07157396483ef3"}
+{"at":"2026-12-29T04:07:12.288769+00:00","end":"a-464920acf5eb2429a3df7e50eba9be37","output":"{\"id\":\"w-0de7a901951b118cfb4997c20c14146f\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"w-0de7a901951b118cfb4997c20c14146f\"]}"}
+{"at":"2026-12-29T04:07:12.722208+00:00","begin":"a-eb8e00a0c2fab9cc90d7ca8e6b92e362","pin":"eb8e00a0c2fab9cc90d7ca8e6b92e36217aa7105e5460a096004b7e8a4f6bdfe"}
+{"at":"2026-12-29T04:07:33.345895+00:00","end":"a-eb8e00a0c2fab9cc90d7ca8e6b92e362","output":"{\"id\":\"w-09f9ecb6ef5f840374b72cd8b2f17c40\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"]}"}
+{"at":"2026-12-29T04:07:34.121198+00:00","begin":"a-f05dac85624832222b4d0785af78ff11","pin":"f05dac85624832222b4d0785af78ff1168c9438cbe4abe2acfbb3f146b7cd283"}
+{"at":"2026-12-29T04:07:53.470139+00:00","end":"a-f05dac85624832222b4d0785af78ff11","output":"{\"id\":\"w-d28d1e4a75a5ea0dff8747bcc7066fdc\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T04:07:54.222854+00:00","begin":"a-110224117bb127e80cdf4f833b48e941","pin":"110224117bb127e80cdf4f833b48e9418bc36b773f0d7467a4e324d1d3bcc624"}
+{"at":"2026-12-29T04:08:34.520398+00:00","end":"a-110224117bb127e80cdf4f833b48e941","output":"{\"id\":\"w-e9d7b38be9166acb47edff44188604d3\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"w-e9d7b38be9166acb47edff44188604d3\",\"FY-186\",\"FY-168\"]}"}
+{"at":"2026-12-29T04:08:35.053512+00:00","begin":"a-4441933e944972e6b51420221116a231","pin":"4441933e944972e6b51420221116a2310b927ed02f387e0ccb99677714156f98"}
+{"at":"2026-12-29T04:09:09.137144+00:00","end":"a-4441933e944972e6b51420221116a231","output":"{\"id\":\"w-c89b3543decd3e4fa23562d4aac00ca6\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:09:10.038413+00:00","begin":"a-db45e9e652857e478874db82d204fac7","pin":"db45e9e652857e478874db82d204fac78fcb73360c03542451972576b21a0d7d"}
+{"at":"2026-12-29T04:09:37.268494+00:00","end":"a-db45e9e652857e478874db82d204fac7","output":"{\"id\":\"w-d28d1e4a75a5ea0dff8747bcc7066fdc\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-d28d1e4a75a5ea0dff8747bcc7066fdc\"] }"}
+{"at":"2026-12-29T04:09:37.921350+00:00","begin":"a-34cd9ccd95681160c555d7479f100ae3","pin":"34cd9ccd95681160c555d7479f100ae3ce9c16ebd69570f9c03387864d314777"}
+{"at":"2026-12-29T04:09:58.298851+00:00","end":"a-34cd9ccd95681160c555d7479f100ae3","output":"{\"id\":\"w-dfc368e69cd3803155a8c71438a09d77\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T04:09:58.939925+00:00","begin":"a-92621d7285e4b95dc1e2f797f7fd458e","pin":"92621d7285e4b95dc1e2f797f7fd458eb054365691bd2671a94a6b2d3cd18ac9"}
+{"at":"2026-12-29T04:10:23.142004+00:00","end":"a-92621d7285e4b95dc1e2f797f7fd458e","output":"{\"id\":\"w-d0b4016d6a392b4a1d59453b55fa43fd\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"] }"}
+{"at":"2026-12-29T04:10:23.733610+00:00","begin":"a-0c7b5d24aa2eeee69bf7f7bf52b2a771","pin":"0c7b5d24aa2eeee69bf7f7bf52b2a7716ef22f479d9aecbfbba06f1002167e9a"}
+{"at":"2026-12-29T04:10:56.093674+00:00","end":"a-0c7b5d24aa2eeee69bf7f7bf52b2a771","output":"{\"id\":\"w-c0ffc278ca27f2fec68e56ec4cd77ed4\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\",\"FY-186\"] }"}
+{"at":"2026-12-29T04:10:56.581141+00:00","begin":"a-27ff883bcaec5ea9160a45783ff97498","pin":"27ff883bcaec5ea9160a45783ff9749821e6635f5c23c5c7be6159ceb8fd984c"}
+{"at":"2026-12-29T04:11:30.277917+00:00","end":"a-27ff883bcaec5ea9160a45783ff97498","output":"{\"id\":\"w-bc8613b3242a0b016985f21f4ef8a5bf\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\",\"FY-168\"] }"}
+{"at":"2026-12-29T04:11:30.654890+00:00","begin":"a-0a2fc2e7e0715c7bd5ae6afcf0d38603","pin":"0a2fc2e7e0715c7bd5ae6afcf0d38603918f6330bbb7d83fc3ec1acfec2abfbc"}
+{"at":"2026-12-29T04:11:53.492777+00:00","end":"a-0a2fc2e7e0715c7bd5ae6afcf0d38603","output":"{\"id\":\"w-2df44fd19414e4150550c4132a727449\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:11:54.252557+00:00","begin":"a-2a76816056a2987194d384a050e34ab5","pin":"2a76816056a2987194d384a050e34ab54ae95f070acf285314ff26c3690b23dc"}
+{"at":"2026-12-29T04:12:26.641259+00:00","end":"a-2a76816056a2987194d384a050e34ab5","output":"{\"id\":\"w-9fa20d9d9bc0014048b884b521d3f079\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"w-9fa20d9d9bc0014048b884b521d3f079\"]}"}
+{"at":"2026-12-29T04:12:27.094782+00:00","begin":"a-94ee71eaf0ae9baa0806fc771572ed66","pin":"94ee71eaf0ae9baa0806fc771572ed664cd6dc87300770bfd3716b69c912e7da"}
+{"at":"2026-12-29T04:12:48.949026+00:00","end":"a-94ee71eaf0ae9baa0806fc771572ed66","output":"{\"id\":\"w-09f9ecb6ef5f840374b72cd8b2f17c40\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T04:12:49.316435+00:00","begin":"a-97b49cdb049739d97097ff58b47392fa","pin":"97b49cdb049739d97097ff58b47392fa08140e8c1e8abe9bf9b6ef4fdbaa1bab"}
+{"at":"2026-12-29T04:13:09.660453+00:00","end":"a-97b49cdb049739d97097ff58b47392fa","output":"{\"id\":\"w-0732fc62963b681b4565cd06e8f85e2a\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"]}"}
+{"at":"2026-12-29T04:13:10.366092+00:00","begin":"a-36723f4f4303ed46f3fd9610a23e72b7","pin":"36723f4f4303ed46f3fd9610a23e72b7112c63304ff1077ccb4fa6629fbf3cfb"}
+{"at":"2026-12-29T04:13:31.571389+00:00","end":"a-36723f4f4303ed46f3fd9610a23e72b7","output":"{\"id\":\"w-40af24aeff695b164cbcca84e26b6889\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"]}"}
+{"at":"2026-12-29T04:13:32.189935+00:00","begin":"a-61f6e3d5eea166f3273df3919e7fd831","pin":"61f6e3d5eea166f3273df3919e7fd831ff20ae2bce4f794f2024da74e358dc4a"}
+{"at":"2026-12-29T04:13:52.025109+00:00","end":"a-61f6e3d5eea166f3273df3919e7fd831","output":"{\"id\":\"w-d42216fc5b3a80389cb4e34ec567287c\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"]}"}
+{"at":"2026-12-29T04:13:52.629739+00:00","begin":"a-ae05826b8cc7b34eb7b59c79f2610e64","pin":"ae05826b8cc7b34eb7b59c79f2610e64b115ac12d15f06e9f6a9627195faead4"}
+{"at":"2026-12-29T04:14:21.600630+00:00","end":"a-ae05826b8cc7b34eb7b59c79f2610e64","output":"{\"id\":\"w-f49b7c74913b4b663274e4954e17ef23\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\"] }"}
+{"at":"2026-12-29T04:14:22.121019+00:00","begin":"a-fc0498925128324c00606a8bb4a6e78f","pin":"fc0498925128324c00606a8bb4a6e78fe5b4f87e8081ecc2a51af3d5d8137db1"}
+{"at":"2026-12-29T04:14:54.315555+00:00","end":"a-fc0498925128324c00606a8bb4a6e78f","output":"{\"id\":\"w-9ca8592a78eb9100ff4a278b2372446b\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T04:14:54.818018+00:00","begin":"a-2a5d1fec5f6b40aadabacb39769605a5","pin":"2a5d1fec5f6b40aadabacb39769605a5a493de122935d688368767a41491ae73"}
+{"at":"2026-12-29T04:15:19.124364+00:00","end":"a-2a5d1fec5f6b40aadabacb39769605a5","output":"{\"id\":\"w-6541b0ac547ab23b18e253a018fc27f5\",\"status\":\"answer\",\"value\":\"-3.50\",\"unit\":\"°C\",\"citations\":[\"TP-462\"] }"}
+{"at":"2026-12-29T04:15:19.647039+00:00","begin":"a-e795c4f22c681bb580255a40adb20733","pin":"e795c4f22c681bb580255a40adb20733f660368a5ce3f940457ac7b11f24ba0e"}
+{"at":"2026-12-29T04:15:39.489286+00:00","end":"a-e795c4f22c681bb580255a40adb20733","output":"{\"id\":\"w-a168aff917f7536db02f21997a3ae524\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-395\"] }"}
+{"at":"2026-12-29T04:15:40.030424+00:00","begin":"a-0cbb2c5f75bbd903085a5fe9a4ad8c17","pin":"0cbb2c5f75bbd903085a5fe9a4ad8c174850d3acebe6daaffbdc6f96c48226b1"}
+{"at":"2026-12-29T04:16:12.835487+00:00","end":"a-0cbb2c5f75bbd903085a5fe9a4ad8c17","output":"{\"id\":\"w-9fdae488a66729c0f71f6b12e2c33470\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"w-9fdae488a66729c0f71f6b12e2c33470\"] }"}
+{"at":"2026-12-29T04:16:13.440900+00:00","begin":"a-f61bf55d87a450e2bf503e9c81d581dc","pin":"f61bf55d87a450e2bf503e9c81d581dcc5f203f0d986dd48ee1667608dd2e02d"}
+{"at":"2026-12-29T04:16:37.267683+00:00","end":"a-f61bf55d87a450e2bf503e9c81d581dc","output":"{\"id\":\"w-70bc6700349f8c2490bfee5cda3d4a86\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T04:16:38.107661+00:00","begin":"a-ea6937c9787fa6761fd00ba66ed1dbac","pin":"ea6937c9787fa6761fd00ba66ed1dbacffb309b39f7d299680e3ecd7fc3630d1"}
+{"at":"2026-12-29T04:17:00.134214+00:00","end":"a-ea6937c9787fa6761fd00ba66ed1dbac","output":"{\"id\":\"w-d154f44b547f37d7581fa98df9f89ff8\",\"status\":\"answer\",\"value\":\"12.05\",\"unit\":\"km\",\"citations\":[\"FY-720\"]}"}
+{"at":"2026-12-29T04:17:00.751014+00:00","begin":"a-a38730e7f11330cdc4f2acf0f4286130","pin":"a38730e7f11330cdc4f2acf0f428613025f27359e46fe58874f3ad4f74723192"}
+{"at":"2026-12-29T04:17:23.517813+00:00","end":"a-a38730e7f11330cdc4f2acf0f4286130","output":"{\"id\":\"w-40af24aeff695b164cbcca84e26b6889\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}
+{"at":"2026-12-29T04:17:24.061580+00:00","begin":"a-f31dc9ecabcd64569b41333769012f9e","pin":"f31dc9ecabcd64569b41333769012f9e13803a103510393eb5989a17967678d4"}
+{"at":"2026-12-29T04:17:44.281745+00:00","end":"a-f31dc9ecabcd64569b41333769012f9e","output":"{\"id\":\"w-b2b8c0e77f2e4ea621e803e2dbb862d5\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:17:44.695500+00:00","begin":"a-6bfd49a91db69611dab1242c57614eb2","pin":"6bfd49a91db69611dab1242c57614eb25e01ad984c3d32043ba76e01d6c7609f"}
+{"at":"2026-12-29T04:18:07.053285+00:00","end":"a-6bfd49a91db69611dab1242c57614eb2","output":"{\"id\":\"w-9dfa271b0124ab20182c552c2d61a399\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:18:07.480248+00:00","begin":"a-33debc72dcbb0011b893ca587bc7029f","pin":"33debc72dcbb0011b893ca587bc7029f452cf9aba246b924913b9e812f6c5d9f"}
+{"at":"2026-12-29T04:18:41.126748+00:00","end":"a-33debc72dcbb0011b893ca587bc7029f","output":"{\"id\":\"w-f49b7c74913b4b663274e4954e17ef23\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-168\",\"FY-702\"] }"}
+{"at":"2026-12-29T04:18:41.747964+00:00","begin":"a-11ea6c528803e35efc47a076bf3d225a","pin":"11ea6c528803e35efc47a076bf3d225a117bc4a7c04857c9a4ce21b5793cedda"}
+{"at":"2026-12-29T04:19:01.959304+00:00","end":"a-11ea6c528803e35efc47a076bf3d225a","output":"{\"id\":\"w-70bc6700349f8c2490bfee5cda3d4a86\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"]}"}
+{"at":"2026-12-29T04:19:02.517191+00:00","begin":"a-5af593c5ce9d11e575fc54190192b97a","pin":"5af593c5ce9d11e575fc54190192b97af6019a57361ebae4743eb72b17133035"}
+{"at":"2026-12-29T04:19:23.606020+00:00","end":"a-5af593c5ce9d11e575fc54190192b97a","output":"{\"id\":\"w-d0b4016d6a392b4a1d59453b55fa43fd\",\"status\":\"answer\",\"value\":\"8.20\",\"unit\":\"km\",\"citations\":[\"FY-186\"]}"}
+{"at":"2026-12-29T04:19:24.063176+00:00","begin":"a-80f725aedf989a47c8fdf24f18ec59f6","pin":"80f725aedf989a47c8fdf24f18ec59f65d59dc2040400a8bd2cd4e837e8a573b"}
+{"at":"2026-12-29T04:19:55.915887+00:00","end":"a-80f725aedf989a47c8fdf24f18ec59f6","output":"{\"id\":\"w-7413507259df8a94ad582d42da6cfd46\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"°C\",\"citations\":[\"TP-426\"] }"}
+{"at":"2026-12-29T04:19:56.392485+00:00","begin":"a-0972ab892cc15c0f9758fff7ed397f08","pin":"0972ab892cc15c0f9758fff7ed397f08bcc785dfdb6a7f5036e9ffcde8860859"}
+{"at":"2026-12-29T04:20:28.859521+00:00","end":"a-0972ab892cc15c0f9758fff7ed397f08","output":"{\"id\":\"w-5b113234bf257b93a756117a158afdf6\",\"status\":\"answer\",\"value\":\"0\",\"unit\":\"km\",\"citations\":[\"FY-702\"] }"}
+{"at":"2026-12-29T04:20:29.241984+00:00","begin":"a-c9fdfd50465a9306e7998e8eca917f90","pin":"c9fdfd50465a9306e7998e8eca917f90671b2bc6d298e146f3af536eb7b783fc"}
+{"at":"2026-12-29T04:20:48.975503+00:00","end":"a-c9fdfd50465a9306e7998e8eca917f90","output":"{\"id\":\"w-747bcdae94b7a6449ec5c7821bf9e5e6\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"BX-935\"] }"}
+{"at":"2026-12-29T04:20:49.512991+00:00","begin":"a-5fb68261b6e70e0a655495eee7748964","pin":"5fb68261b6e70e0a655495eee7748964aa649d41b6f2fee74da630cae2c9691f"}
+{"at":"2026-12-29T04:21:24.166736+00:00","end":"a-5fb68261b6e70e0a655495eee7748964","output":"{\"id\":\"w-1afa621a7c46c04a0942de3136f06a96\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"kg\",\"citations\":[\"w-1afa621a7c46c04a0942de3136f06a96\",\"BX-953\"]}"}
+{"at":"2026-12-29T04:21:24.713529+00:00","begin":"a-69ce13621958ae78dd39bf7eb84d5300","pin":"69ce13621958ae78dd39bf7eb84d53005f4a7536cdebc34050db620b10ae18c0"}
+{"at":"2026-12-29T04:21:57.670145+00:00","end":"a-69ce13621958ae78dd39bf7eb84d5300","output":"{\"id\":\"w-2af8f447735cdaf01cd97352ad245274\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"w-2af8f447735cdaf01cd97352ad245274\",\"BX-359\"]}"}
+{"at":"2026-12-29T04:21:58.724651+00:00","begin":"a-218a3f1c204d06003dfec5c1cfb6ccce","pin":"218a3f1c204d06003dfec5c1cfb6ccce5e5b35a79962a5b5aeb434b6fd31f95f"}
+{"at":"2026-12-29T04:22:32.676268+00:00","end":"a-218a3f1c204d06003dfec5c1cfb6ccce","output":"{\"id\":\"w-9f98e030c3015b43d49a19057323e77a\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:22:33.160565+00:00","begin":"a-44e4fcba1e46cde3e61d1a9116c2f92e","pin":"44e4fcba1e46cde3e61d1a9116c2f92e8601f4ae5b6752baeb5550857cbe7047"}
+{"at":"2026-12-29T04:23:07.961373+00:00","end":"a-44e4fcba1e46cde3e61d1a9116c2f92e","output":"{\"id\":\"w-9fdae488a66729c0f71f6b12e2c33470\",\"status\":\"answer\",\"value\":\"90\",\"unit\":\"g\",\"citations\":[\"BX-953\"] }"}
+{"at":"2026-12-29T04:23:08.527995+00:00","begin":"a-aff47d57dda0d8d9368828ffbf4a3420","pin":"aff47d57dda0d8d9368828ffbf4a3420cfe9ba90bb980d0a738cf4e9db34a703"}
+{"at":"2026-12-29T04:23:40.808592+00:00","end":"a-aff47d57dda0d8d9368828ffbf4a3420","output":"{\"id\":\"w-0123f8fdeab90c7f5488977c4dfb1084\",\"status\":\"answer\",\"value\":\"0.09\",\"unit\":\"kg\",\"citations\":[\"BX-359\"] }"}
+{"at":"2026-12-29T04:23:41.219852+00:00","begin":"a-06075819f36e1ce489a9ac3ac24fee1c","pin":"06075819f36e1ce489a9ac3ac24fee1c17cf391cd7a2bbf9121880f7e8aa0adc"}
+{"at":"2026-12-29T04:24:10.129862+00:00","end":"a-06075819f36e1ce489a9ac3ac24fee1c","output":"{\"id\":\"w-1803e8e7a9505290dc8b2d2bc3d1f15f\",\"status\":\"answer\",\"value\":\"3.50\",\"unit\":\"°C\",\"citations\":[\"TP-642\"] }"}

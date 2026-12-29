@@ -13,7 +13,7 @@ from .receipts import MODELS, expect, time_utc
 from .register import lines
 
 HOME = r.HOME / "interrupted"
-COVERAGE_SHA256 = ""
+COVERAGE_SHA256 = "46fb660eb7f8b720ee08e66a274d45a96726b105f280793ce23295de3597bb83"
 
 
 def partial(model, requests, inspection, raw, before, checkpoint):
