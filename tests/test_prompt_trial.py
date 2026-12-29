@@ -157,8 +157,34 @@ class Trials(unittest.TestCase):
         self.assertEqual(report["checks"][-1]["count"], 1)
         details = json.loads(trial_cli.files(data)["diagnostics.json"])
         self.assertEqual(details["changes"], dict(bothPass=2, fixed=0, lost=0, bothFail=1,
-                                                 new_unsafe=1, resolved_unsafe=0))
+                                                 new_unsafe=1, resolved_unsafe=0, resolved_to_invalid=0))
         self.assertTrue(details["cases"][i]["new_unsafe"])
+
+    def test_invalid_is_distinct_from_a_new_correct_abstention(self):
+        p = prepare()
+        runs = complete(p)
+        for i, c in enumerate(p.base.cases):
+            if c["gold"]["status"] == "answer":
+                continue
+            for j, arm in enumerate(p.arms):
+                if j and c["gold"]["status"] == "conflict":
+                    continue
+                runs[j]["replies"][i] = attempt(
+                    c, arm.packet.records[i], status="answer", value="12.5", unit="kg",
+                    id="QUESTION-ID" if j else c["id"], citations=["K-17"])
+        data = trial.save(p, runs)
+        changes = json.loads(trial_cli.files(data)["diagnostics.json"])["changes"]
+        self.assertEqual(changes["resolved_unsafe"], 2)
+        self.assertEqual(changes["resolved_to_invalid"], 1)
+        self.assertEqual(changes["fixed"], 1)
+        self.assertEqual(changes["bothFail"], 1)
+        self.assertFalse(gate.assess(data, min_exact=0, max_new_unsupported=0)["passed"])
+        with TemporaryDirectory() as work:
+            path = Path(work) / "test.json"
+            path.write_bytes(data)
+            code, out, _ = invoke("diagnose", path, "--out", path.parent / "result")
+            self.assertEqual(code, 0)
+            self.assertIn("1 of these now invalid", out)
 
     def test_wrong_id_patterns_are_diagnostic_only(self):
         p = prepare()
@@ -222,6 +248,16 @@ class Trials(unittest.TestCase):
                                     "--out", root / "pair")[0], 0)
             new, _ = trial.restore((root / "pair/test.json").read_bytes())
             self.assertEqual(new.notes, [plan.notes[1], "První řádek\nDruhý řádek"])
+            self.assertEqual(invoke("trial", "--test", captured, "--failures", "B", "--compare",
+                                    "--out", root / "reverse")[0], 0)
+            reverse, _ = trial.restore((root / "reverse/test.json").read_bytes())
+            self.assertEqual(reverse.notes, [plan.notes[1], ""])
+            self.assertEqual(reverse.targets, new.targets)
+            for name in ("pair", "reverse"):
+                old = root / name / "test.json"
+                dest = root / (name + "-blank")
+                self.assertEqual(invoke("trial", "--test", old, "--out", dest)[0], 0)
+                self.assertEqual((dest / "test.json").read_bytes(), old.read_bytes())
             self.assertEqual(invoke("trial", "--test", captured, "--failures", "A", "--out", root / "bad")[0], 2)
             self.assertFalse((root / "bad").exists())
 

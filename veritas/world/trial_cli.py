@@ -26,7 +26,8 @@ def options(sub):
     cmd.add_argument("--a-file", type=Path, help="extra instruction for A, blank by default")
     compare = cmd.add_mutually_exclusive_group()
     compare.add_argument("--b-file", type=Path, help="extra instruction for B instead of the example")
-    compare.add_argument("--compare", action="store_true", help="also try the example on a regression set")
+    compare.add_argument("--compare", action="store_true",
+                         help="compare failures with the example (or the base prompt if already using it)")
     cmd.add_argument("--out", type=Path, required=True, help="new directory")
     cmd = sub.add_parser("diagnose", help="re-score a test and explain its failures", allow_abbrev=False)
     cmd.add_argument("session", type=Path, help="guided test or prompt trial")
@@ -44,6 +45,7 @@ def prepare(args):
         raise ValueError("--compare requires --failures")
     targets = []
     a = note(args.a_file) if args.a_file else ""
+    saved_b = None
     if args.test:
         if args.mode or args.language:
             raise ValueError("the saved test already fixes mode and language")
@@ -62,6 +64,8 @@ def prepare(args):
             targets = plan.targets
             if args.a_file is None:
                 a = plan.notes[0]
+            if len(plan.notes) == 2:
+                saved_b = plan.notes[1]
         else:
             p, mode, _ = guided.restore(data)
             rows, lang = p.rows, p.codes[0]
@@ -70,7 +74,9 @@ def prepare(args):
             raise ValueError("supply a language for a new trial or a saved test for failures")
         lang, mode = args.language, args.mode or "quick"
         rows = parse_csv(read_file(args.table, MAX_CSV).decode() if args.table else SAMPLE)
-    b = note(args.b_file) if args.b_file else REMINDERS[lang]
+    b = saved_b if saved_b is not None else ("" if a == REMINDERS[lang] else REMINDERS[lang])
+    if args.b_file:
+        b = note(args.b_file)
     return trial.design(rows, lang, mode, [a, b], targets)
 
 
@@ -156,13 +162,8 @@ def show(parts):
         c = details["changes"]
         print(f'{c["fixed"]} fixed | {c["lost"]} lost | {c["new_unsafe"]} new unsupported numbers | '
               f'{c["resolved_unsafe"]} no longer counted')
-        if c["resolved_unsafe"]:
-            report = object_from(parts["report.json"].decode(), "report")
-            items = report["runs"][1]["items"]
-            missing = sum(r["resolved_unsafe"] and items[r["id"]]["failure"] is not None
-                          for r in details["cases"])
-            if missing:
-                print(f"{missing} of these now invalid | Safety remains unknown.")
+        if missing := c["resolved_to_invalid"]:
+            print(f"{missing} of these now invalid | Safety remains unknown.")
 
     # Inspect the unmodified text for advice only. The scorer remains authoritative.
     captures = object_from(parts["test.json"].decode(), "test")["runs"]

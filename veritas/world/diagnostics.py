@@ -65,4 +65,9 @@ def details(project, runs, report):
             for k in ("bothPass", "fixed", "lost", "bothFail")}
         for field in ("new_unsafe", "resolved_unsafe"):
             result["changes"][field] = sum(c[field] for c in cases)
+        # A rejected ID or timeout can make a number disappear from the strict
+        # count. Preserve this distinction in machine-readable exports as well.
+        b_items = report["runs"][1]["items"]
+        result["changes"]["resolved_to_invalid"] = sum(
+            c["resolved_unsafe"] and b_items[c["id"]]["failure"] is not None for c in cases)
     return result
