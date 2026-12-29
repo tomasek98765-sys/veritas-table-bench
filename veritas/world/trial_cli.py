@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -151,6 +152,35 @@ def main(args):
         return 2
 
 
+def _advice(details, readers):
+    """Offer observable next steps without printing any captured or user-supplied text."""
+    counts = [Counter() for _ in readers]
+    for row in details["cases"]:
+        for n, side in zip(counts, row["sides"], strict=True):
+            n.update(side["patterns"])
+            if "wrong_id" in side["errors"] and "rowInId" not in side["patterns"]:
+                n["otherId"] += 1
+    hints = (
+        ("rowInId", "Row ID in id", "Copy the question ID shown in the prompt."),
+        ("otherId", "Other ID mismatch", "Copy the visible question ID exactly."),
+        ("questionInCitations", "Question ID in citations", "Cite only row IDs from the table."),
+        ("absentRow", "Unknown row cited", "Check every cited ID against the source."),
+        ("unrelatedRow", "Unrelated row cited", "Match the complete label and the code separately."),
+        ("sameAmount", "Same value and unit on another row", "Verify the selected row even if the number matches."),
+        ("halfConflict", "One side of a conflict cited", "Cite both conflicting rows."),
+        ("unsupported", "Number on a conflict or missing data", "Withhold the value unless both selectors agree."),
+    )
+    shown = False
+    for key, title, action in hints:
+        if not any(n[key] for n in counts):
+            continue
+        if not shown:
+            print("For the next run | Pattern counts may overlap. Original scores are unchanged.")
+            shown = True
+        by_reader = " ".join(f"{letter}={n[key]}" for letter, n in zip(readers, counts, strict=True))
+        print(f"{by_reader} | {title} | {action}")
+
+
 def show(parts):
     from veritas.protocol import object_from
     metrics = object_from(parts["metrics.json"].decode(), "metrics")
@@ -164,6 +194,7 @@ def show(parts):
               f'{c["resolved_unsafe"]} no longer counted')
         if missing := c["resolved_to_invalid"]:
             print(f"{missing} of these now invalid | Safety remains unknown.")
+    _advice(details, [row["reader"] for row in metrics["runs"]])
 
     # Inspect the unmodified text for advice only. The scorer remains authoritative.
     captures = object_from(parts["test.json"].decode(), "test")["runs"]

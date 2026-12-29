@@ -69,6 +69,8 @@ python -BS -m veritas.world diagnose run-ollama/result/test.json --out prepocten
 
 `verify-local` kontroluje původní prázdný test, nastavení, posloupnost pokusů a odpovědí, řetězec otisků a znovu vytvořené výsledky. Příkazu `diagnose` stačí vyplněný test. Výstup obsahuje původní test, soukromou zprávu, počty se jmenovateli, rozbor podle otázek a `SHA256SUMS`. Položka `resolved_to_invalid` je podmnožinou `resolved_unsafe`. Otisky prokazují shodu s důvěryhodnými podklady. Samy nemohou doložit původ odpovědi.
 
+Příkazy `diagnose`, `run-local` a `verify-local` po dokončení vypíšou u rozpoznaných chyb také počty pro jednotlivé varianty a návrh na další pokus. Například `A=1 B=0 | Row ID in id` znamená, že se v jednom výstupu A objevil v poli ID otázky kód řádku. Jedna odpověď může mít několik chyb. Příkazy nevypisují jména, zdrojové řádky ani samotné odpovědi.
+
 ## Přenes vlastní odpovědi
 
 Místo `--demo` lze použít `--table table.csv` pro soubor UTF-8 se záhlavím `id,label,value,unit`. Volba `--mode` přijímá `quick`, `six`, `all`, `stress`, `stress-six` a `stress-all`. Přes `--a-file` a `--b-file` přidej vlastní pokyny v UTF-8. Každý smí mít do 800 tisknutelných znaků včetně zalomení řádků, žádné mezery na okrajích a nejvýše jednu značku `{qid}`. U každé vybrané otázky se musí výsledná zadání lišit.

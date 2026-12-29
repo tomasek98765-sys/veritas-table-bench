@@ -217,6 +217,35 @@ class Trials(unittest.TestCase):
         flags = [c["sides"][0]["patterns"] for c in json.loads(d["diagnostics.json"])["cases"]]
         self.assertIn(["absentRow", "unrelatedRow", "sameAmount"], flags)
         self.assertEqual(flags.count(["halfConflict"]), 4)
+        with redirect_stdout(StringIO()) as out:
+            trial_cli.show(d)
+        self.assertIn("A=1 B=0 | Same value and unit on another row", out.getvalue())
+        self.assertIn("A=4 B=0 | One side of a conflict cited", out.getvalue())
+        self.assertNotIn("K-22", out.getvalue())
+
+    def test_command_line_hints_keep_the_side_and_hide_the_source(self):
+        p = prepare()
+        runs = complete(p, "PRIVATE_READER")
+        first = p.base.cases[0]
+        source_id = p.base.rows[0]["id"]
+        for j, wrong in enumerate((source_id, "PRIVATE_OTHER")):
+            runs[j]["replies"][0] = attempt(first, p.arms[j].packet.records[0], id=wrong,
+                                            citations=[first["id"]])
+        parts = trial_cli.files(trial.save(p, runs))
+        before = dict(parts)
+        with redirect_stdout(StringIO()) as output:
+            trial_cli.show(parts)
+        text = output.getvalue()
+        self.assertIn("A=1 B=0 | Row ID in id", text)
+        self.assertIn("A=0 B=1 | Other ID mismatch", text)
+        self.assertIn("A=1 B=1 | Question ID in citations", text)
+        self.assertEqual(text.count("Pattern counts may overlap"), 1)
+        for private in ("PRIVATE", source_id, first["id"], REMINDERS["cs"]):
+            self.assertNotIn(private, text)
+        self.assertEqual(parts, before)
+        with redirect_stdout(StringIO()) as output:
+            trial_cli.show(trial_cli.files(trial.save(p, complete(p))))
+        self.assertNotIn("For the next run", output.getvalue())
 
     def test_cli_blank_capture_and_retest(self):
         with TemporaryDirectory() as work:

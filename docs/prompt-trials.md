@@ -69,6 +69,8 @@ python -BS -m veritas.world diagnose run-ollama/result/test.json --out rescored
 
 `verify-local` checks the original blank test, manifest, ordered starts and replies, chain of hashes and regenerated result files. `diagnose` needs just a complete test. It emits the original test, a private report, count/denominator pairs, per-question diagnostics and `SHA256SUMS`. The diagnostics field `resolved_to_invalid` is a subset of `resolved_unsafe`. Checksums show consistency with the trusted inputs. They cannot prove who or what produced an answer.
 
+When `diagnose`, `run-local` or `verify-local` finishes, it lists detected patterns by side and suggests what to try next. For example, `A=1 B=0 | Row ID in id` means that one A response put a table row ID in the question ID field. Several patterns can occur in one reply. The terminal summary omits names, table rows and replies.
+
 ## Supply your own responses
 
 Use `--table table.csv` instead of `--demo` for UTF-8 data with the headers `id,label,value,unit`. The choices for `--mode` are `quick`, `six`, `all`, `stress`, `stress-six` and `stress-all`. Add `--a-file` and/or `--b-file` for UTF-8 instructions of up to 800 printable characters including line breaks. Avoid leading or trailing whitespace. Use at most one literal `{qid}`. The two rendered prompts must differ for every selected question.
