@@ -47,7 +47,7 @@ def _stamp():
 
 
 def _write(path, payload):
-    with path.open("xb") as stream:
+    with trial_cli.private_file(path) as stream:
         stream.write(encoded(payload) + b"\n")
         stream.flush()
         os.fsync(stream.fileno())

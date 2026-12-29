@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -23,11 +24,27 @@ class PortableTrials(unittest.TestCase):
         self.work.mkdir()
         (self.work / PROGRAM).write_bytes(program())
 
-    def call(self, *args, status=0):
+    def call(self, *args, status=0, **options):
         proc = subprocess.run([sys.executable, "-IBS", "-X", "utf8", PROGRAM, *map(str, args)],
-                              cwd=self.work, capture_output=True, timeout=60)
+                              cwd=self.work, capture_output=True, timeout=60, **options)
         self.assertEqual(proc.returncode, status, proc.stderr)
         return proc.stdout.decode("utf-8")
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX file modes")
+    def test_owner_only_inputs_journals_and_reports_with_permissive_mask(self):
+        prior = self.work.stat().st_mode
+        self.call("guide", "--demo", "--language", "cs", "--out", "guide", umask=0o022)
+        self.call("trial", "--demo", "--language", "cs", "--out", "trial", umask=0)
+        with mock() as server:
+            self.call("run-local", "trial/test.json", "--engine", "ollama", "--model", "local",
+                      "--port", server.server_port, "--out", "run", umask=0)
+        self.call("diagnose", "run/result/test.json", "--out", "review", umask=0o022)
+        self.assertEqual(self.work.stat().st_mode, prior)
+        for folder in ("guide", "trial", "run", "review"):
+            path = self.work / folder
+            for entry in [path, *path.rglob("*")]:
+                with self.subTest(path=entry.relative_to(self.work)):
+                    self.assertEqual(entry.stat().st_mode & 0o777, 0o700 if entry.is_dir() else 0o600)
 
     def test_enter_recheck_and_repeat_from_fresh_storage(self):
         text = self.call("trial", "--demo", "--language", "cs", "--mode", "stress", "--out", "plan")

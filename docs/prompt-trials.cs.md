@@ -94,4 +94,4 @@ python -BS -m veritas.world gate scored/test.json --min-exact 90 --max-invalid 0
 
 Opakování vyžaduje alespoň jednu chybu u B. Původní pokyn vybrané varianty se stane novým A. Přepínač `--compare` přidá ukázkový doplněk. Pokud ho A už obsahuje, použije pro B zadání bez doplňku. Vlastní alternativu předej přes `--b-file`. [Kontrola pro CI](ci.cs.md) hodnotí poslední variantu a porovnává ji s první. Kód 0 znamená úspěch, 1 nesplněnou podmínku a 2 chybný vstup či výstup. Přidej `--max-unsupported 0`, chceš-li odmítnout i dříve přítomná nepodložená čísla.
 
-Test a záznamy pokusů si nech v soukromí. Sdílený přehled ve výchozím stavu vynechá zdrojová data. Před sdílením zvaž i možnou identifikaci malých skupin. [Ochrana dat (EN)](../SECURITY.md)
+Test a záznamy pokusů si nech v soukromí. Sdílený přehled ve výchozím stavu vynechá zdrojová data. Před sdílením zvaž i možnou identifikaci malých skupin. [Ochrana dat (EN)](../SECURITY.md) Na systémech POSIX mají k souborům testů, běhů a diagnostiky vytvořeným příkazem přístup pouze jejich vlastníci. Zkontroluj sdílení složek v zařízení, včetně stažených souborů z prohlížeče a synchronizovaných složek.

@@ -94,4 +94,4 @@ python -BS -m veritas.world gate scored/test.json --min-exact 90 --max-invalid 0
 
 The retry commands need a failed B question. The selected instruction becomes A in the reduced test. `--compare` adds the example or the original prompt if the example was already selected. Use `--b-file` for your own alternative. The [CI gate](ci.md) checks the final side, compares it with the first and returns 0 for pass, 1 for a missed threshold or 2 for invalid inputs or an output error. Use `--max-unsupported 0` as well to reject existing unsupported numbers.
 
-Keep the test and journal private. Shared reports omit source data by default. Review the report and the risk of identifying small groups before sharing. [Privacy and security](../SECURITY.md)
+Keep the test and journal private. On POSIX systems the command line creates the test, run and diagnosis files with owner-only permissions. Check folder sharing on your device, including browser downloads and synced folders. Shared reports omit source data by default. Review the report and the risk of identifying small groups before sharing. [Privacy and security](../SECURITY.md)

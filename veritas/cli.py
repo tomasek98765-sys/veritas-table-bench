@@ -21,14 +21,14 @@ from .report import breakdown, build_report, summary_table, write_report
 
 
 @contextmanager
-def _new_output(path: Path):
+def _new_output(path: Path, *, private: bool = False):
     # Publish only a complete result. Never append to an old report.
     if path.exists() or path.is_symlink():
         raise ValueError(f"{path} already exists. Choose a new --out directory.")
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=path.parent) as tmp:
         stage = Path(tmp) / "output"
-        stage.mkdir()
+        stage.mkdir(mode=0o700 if private else 0o777)
         yield stage
         stage.rename(path)
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import os
 from pathlib import Path
 import sys
 
@@ -97,13 +98,18 @@ def inventory(parts):
     return "".join(digest(parts[n]) + "  " + n + "\n" for n in sorted(parts)).encode()
 
 
+def private_file(path):
+    """Create new files with owner-only access on POSIX, without changing the process mask."""
+    return open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600))
+
+
 def deliver(path, parts):
-    with _new_output(path) as out:
-        for name, body in parts.items():
+    with _new_output(path, private=True) as out:
+        for name, body in {**parts, "SHA256SUMS": inventory(parts)}.items():
             dest = out / name
-            dest.parent.mkdir(exist_ok=True)
-            dest.write_bytes(body)
-        (out / "SHA256SUMS").write_bytes(inventory(parts))
+            dest.parent.mkdir(mode=0o700, exist_ok=True)
+            with private_file(dest) as stream:
+                stream.write(body)
 
 
 def capture(data, paths):

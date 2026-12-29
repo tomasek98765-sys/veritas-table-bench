@@ -6,8 +6,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from veritas.cli import _new_output
-from veritas.protocol import digest, encoded, read_file
+from veritas.protocol import encoded, read_file
 from . import LANGUAGES, columns, gate, guided, indicators, local_run, trial_cli
 from .catalog import CATALOG, question
 from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
@@ -62,16 +61,7 @@ def _write(path: Path, project, sources) -> None:
     if sources == practice():
         for name in ("id", "both"):
             data[f"practice-{name}.jsonl"] = b"".join(encoded(row) + b"\n" for row in rules(project, name))
-    _deliver(path, data)
-
-
-def _deliver(path: Path, data: dict[str, bytes]):
-    with _new_output(path) as out:
-        (out / "reader").mkdir()
-        for name, body in data.items():
-            (out / name).write_bytes(body)
-        (out / "SHA256SUMS").write_bytes("".join(
-            digest(data[name]) + "  " + name + "\n" for name in sorted(data)).encode())
+    trial_cli.deliver(path, data)
 
 
 def _guide(args, rows):
@@ -94,7 +84,7 @@ def _guide(args, rows):
         _, result = guided.evaluate(private)
         data["report.json"] = encoded(result) + b"\n"
         data["metrics.json"] = encoded(indicators.aggregate(result)) + b"\n"
-    _deliver(args.out, data)
+    trial_cli.deliver(args.out, data)
     print(f"{len(project.cases)} requests | {len(runs)} complete captures | {pin}")
     return 0
 
