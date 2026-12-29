@@ -27,7 +27,7 @@ from .key_sheet import render as render_review
 from .package_release import git, write_zip
 from .world import package as language_kit
 
-NAME = "Veritas-1.5.0-research"
+NAME = "Veritas-1.6.0-research"
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review",
           "overlap", "lab", "returns", "compatibility")
@@ -45,11 +45,13 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 1.5.0   /   Offline collection
+INTRO = """Veritas Table Bench 1.6.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Pro cvičení a vlastní tabulku ve 14 jazycích otevři languages/Veritas-Languages.html.
+V části Test AI zvol Porovnat pokyny A/B nebo otevři záznamy Anchor-72.
+Místní běh přes Ollamu nebo LM Studio popisuje languages/README.cs.md.
 Přes Test AI otevři Relay-48 a porovnej pět modelů na stejných otázkách.
 Zvol „Přehrát chybu AI“ nebo otevři návod v languages/index.cs.html.
 Bez instalace si vyzkoušej tři otázky v explore/FirstSteps.cs.html.
@@ -70,6 +72,8 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 English
 Extract the entire folder and open index.html.
 For practice and custom tables in 14 languages open languages/Veritas-Languages.html.
+In Test AI choose Compare prompts A/B or replay Anchor-72.
+For Ollama or LM Studio, see languages/README.md.
 In Test AI, open Relay-48 to compare five recorded models on identical questions.
 Choose “Replay the AI error” or read the guide in languages/index.html.
 Try three questions without installing anything in explore/FirstSteps.html.
@@ -128,6 +132,10 @@ Rebuild the studies and demos from the original replies
 
 cd developer
 python -BS -m tools.recheck --collection
+
+Anchor-72 · Přepočet bez spuštění modelů / Recheck without running models
+python -BS -m experiments.anchor.verify
+experiments/anchor/RESULTS.cs.md · experiments/anchor/RESULTS.md
 
 Relay-48 · Přepočet bez spuštění modelů / Recheck without running models
 python -BS -m experiments.relay.verify
@@ -337,7 +345,7 @@ def assemble(release, commit, source, tmp):
         if name.startswith("share/") and name != "share/SHA256SUMS"
     })
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 1.5.0 · source {commit}\n"
+        f"Veritas Table Bench 1.6.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

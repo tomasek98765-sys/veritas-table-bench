@@ -63,9 +63,10 @@ class Readmes(unittest.TestCase):
                     conflict = "s01" if code == "cs" else "s15"
                     allowed = {f"{DEMO}{part}#{code}" for part in
                                ("", "?try=1", "?models=1", "?models=1&study=matched", "?guide=1",
-                                "?guide=constrained", "?replay=s09", "?replay=" + conflict)}
+                                "?guide=trial", "?guide=constrained", "?replay=s09", "?replay=" + conflict)}
                     question_lang = "cs" if code == "cs" else "en"
                     allowed.add(f"{DEMO}?guide=relay&set={question_lang}#{code}")
+                    allowed.add(f"{DEMO}?guide=anchor&set={question_lang}#{code}")
                     allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
@@ -148,7 +149,7 @@ class Readmes(unittest.TestCase):
         for code, copy in guided_labels().items():
             visible = DETAILS.sub("", read(GUIDES[code]))
             links = LINK.findall(visible)
-            for preset, key in (("1", "testTitle"), ("constrained", "openPair")):
+            for preset, key in (("1", "testTitle"), ("trial", "trialTitle"), ("constrained", "openPair")):
                 direct = f"{DEMO}?guide={preset}#{code}"
                 self.assertEqual([name for name, url in links if url == direct], [copy[key]], code)
                 self.assertLess(visible.index(direct), visible.index("?try=1#"), code)
@@ -156,6 +157,13 @@ class Readmes(unittest.TestCase):
             relay = f"{DEMO}?guide=relay&set={question_lang}#{code}"
             self.assertEqual([name for name, url in links if url == relay], [copy["relayOpen"]], code)
             evidence = "RESULTS.cs.md" if code == "cs" else "RESULTS.md"
+            anchor = f"{DEMO}?guide=anchor&set={question_lang}#{code}"
+            self.assertEqual([name for name, url in links if url == anchor], [copy["anchorOpen"]], code)
+            self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links
+                              if name == "Anchor-72 · EN/CS"], [ROOT / "experiments/anchor" / evidence])
+            intro = "prompt-trials.cs.md" if code == "cs" else "prompt-trials.md"
+            self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links
+                              if name.startswith(copy["localGuide"])], [ROOT / "docs" / intro])
             reports = [(GUIDES[code].parent / href).resolve() for name, href in links if name == "Relay-48 · EN/CS · Q8_0"]
             self.assertEqual(reports, [ROOT / "experiments" / "relay" / evidence], code)
             self.assertIn("PDF", visible, code)

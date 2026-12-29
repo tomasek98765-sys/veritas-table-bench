@@ -1,5 +1,14 @@
 # Change log
 
+## 1.6.0
+
+- [Compare two instructions](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) for the same model on the same questions. Check gains, losses and newly unsupported numbers, including pairs with two failures. The standard test keeps its original prompts.
+- Inspect ID swaps, equal values cited from the wrong row, incomplete conflicts, Markdown fences and multiline output. Original replies keep their strict scores. If an unsupported number drops out because B is invalid, the report shows this separately.
+- Save failures as a fresh private test with the required comparison cases and stability variants. Previous replies and reader names stay out. Existing guided v1 and v2 tests still open.
+- [Run a local trial](docs/prompt-trials.md) on an installed Ollama or LM Studio model. Pause between calls, preserve first attempts and check a completed journal offline. Only the explicit `run-local` command uses a loopback connection.
+- [Recheck prompt trials in CI](docs/ci.md#anchor-72) using packet fingerprints, JSONL captures and `--max-new-unsupported` alongside invalid-response and regression limits.
+- [Replay Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) or [audit the first replies](experiments/anchor/RESULTS.md). The preregistered study compares two instructions across 360 matched pairs on three new fictional tables in Czech and English. The historical benchmark and its 12 task downloads stay unchanged.
+
 ## 1.5.0
 
 - [Compare up to five readers](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) on byte-identical prompts. Combine completed tests and keep older guided sessions readable.

@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.5.0** · Extract the ZIP and open the file shown below.
+Veritas **1.6.0** · Extract the ZIP and open the file shown below.
 
-- [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [All 12 question sets (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) → **Veritas-Languages.html**
+- [All 12 question sets (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 
@@ -78,6 +78,10 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 **[Test your own AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en)** · Start with three questions for up to five models. Use a fresh chat for every prompt and paste back the first reply unchanged. Select a bar to check the cited rows. Save a report as HTML or PDF.
 
+[Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Did the instruction help?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Anchor-72 · EN/CS](experiments/anchor/RESULTS.md)
+
+Give the same model two versions of each prompt. Inspect the gains, losses and new unsupported numbers. Save failures as a private regression test. [Run locally with Ollama or LM Studio](docs/prompt-trials.md).
+
 [See five models on the same test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.md)
 
 [Explore a recorded comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#en) · [Check one AI reply](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#en) · [Four models on the same questions · Meter-24](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
@@ -105,7 +109,7 @@ From a source checkout, use `python -BS -m tools.lab practice --out runs/trial -
 
 > In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
 
-[CI checks and JUnit](docs/ci.md) · [Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [START.html source](START.html)
+[CI checks and JUnit](docs/ci.md) · [Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [START.html source](START.html)
 
 </details>
 

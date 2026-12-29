@@ -36,10 +36,10 @@ Veritas сверяет ответ ИИ с таблицей. Он проверя�
 <details>
 <summary>Скачать</summary>
 
-Veritas **1.5.0** · Распакуйте ZIP-архив и откройте указанный файл.
+Veritas **1.6.0** · Распакуйте ZIP-архив и откройте указанный файл.
 
-- [Приложение для работы офлайн (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-Languages-1.5.0.zip) → **Veritas-Languages.html**
-- [Все 12 наборов вопросов (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/Veritas-1.5.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Приложение для работы офлайн (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) → **Veritas-Languages.html**
+- [Все 12 наборов вопросов (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 Архив **Source code (zip)** на GitHub содержит исходный код. [Другие файлы и контрольные суммы (EN)](../../docs/downloads.md)
 
@@ -78,6 +78,8 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 **[Проверьте свой ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ru)** · Начните с трёх вопросов для одной или нескольких моделей, максимум пяти. Откройте новый чат для каждого задания и вставьте первый ответ без изменений. Нажмите на полосу диаграммы, чтобы проверить указанные строки. Сохраните отчёт в HTML или PDF.
 
+[Сравнить инструкции A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ru) · [Помогла ли инструкция?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ru) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Запустить локально через Ollama или LM Studio (EN)](../../docs/prompt-trials.md)
+
 [Посмотреть пять моделей в одном тесте](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ru) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [Открыть записанное сравнение](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ru) · [Проверить один ответ ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ru) · [Четыре модели, одни и те же вопросы · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
@@ -105,7 +107,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > В [отдельном тесте Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md) значение для **B06** было верным (**−0,120 м**). Из-за лишней кавычки JSON оказался некорректным, поэтому Veritas остановился до проверки ссылки на строку.
 
-[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/veritas_table_bench-1.5.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.5.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
+[Оценка](../../docs/scoring.md) · [Руководство по Lab](../../docs/lab.md) · [Подключение модели](../../docs/python-reader.md) · [Планирование исследования](../../docs/fresh-study.md) · [Отправка результатов](../../docs/submissions.md) · [Сравнение запусков](../../docs/paired-review.md) · [Пакет wheel для Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [Исходный код START.html](../../START.html)
 
 </details>
 

@@ -1,5 +1,29 @@
 # Development checks
 
+## 1.6.0 · Prompt comparisons and recorded evidence
+
+From a clean source checkout use Python 3.10+ and new output directories. The core and the archived evidence checks require only the standard library. Node enables the cross-engine tests. The browser checks require Playwright and Chromium. Tests of the local clients use isolated loopback fixtures, never a downloaded model. A separate [local walkthrough](docs/prompt-trials.md) requires an installed model.
+
+~~~sh
+python -BS -m experiments.anchor.retrospective
+python -BS -m experiments.anchor.verify --out runs/anchor
+python -BS -m experiments.anchor.tables
+python -BS -m unittest -v experiments.anchor.test_plan experiments.anchor.test_audit experiments.anchor.test_results experiments.anchor.test_ui
+python -BS -m unittest -v tests.test_prompt_trial tests.test_world_trial_browser tests.test_trial_program tests.test_world_local tests.test_anchor_delivery
+python -BS -m tools.world.page
+git diff --exit-code -- Veritas-Languages.html
+python -BS -m tools.world.audit
+python -BS -m tools.check_history ../downloads
+python -B -m tools.world.check_guide
+python -B -m tools.world.check_ui --page Veritas-Languages.html --out runs/language-ui
+python -B -m tools.world.check_ui --hosted --out runs/hosted-ui
+python -B -m tools.ci_suite --workers 2
+~~~
+
+Always check the recorded replies against the [registered Anchor inputs](experiments/anchor/PROTOCOL.md). Keep routing tickets outside the model prompt. Test failures, wrong-ID responses and invalid replacements explicitly. The UI must reproduce each side’s prompt digest and individual verdict, in addition to the counts. Private exports use the original session. A new failure subset contains the selected input rows, instructions and evaluation controls with no previous replies. Keep native collection and first-attempt journals outside the checkout unless they belong to the approved public study.
+
+For the release bundle, follow [the build procedure](CONTRIBUTING.md#build-the-download-locally). Run `python -B -m tools.check_delivery ../Veritas-1.6.0` against the extracted full archive, then recheck its **developer/** copy of the study. Use the clean 0.3.0 binaries and preserve previous releases.
+
 ## 1.5.0 · Five readers, matched stability tests and citation checks
 
 From a clean source checkout use Python 3.10+ and an empty output directory. The standard library covers the workspace. Node enables the cross-engine tests. The last three commands require Playwright and a local sandboxed Chrome or Chromium.
