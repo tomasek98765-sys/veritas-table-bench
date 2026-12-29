@@ -85,9 +85,12 @@ const GuideReport=(()=>{
     if (full&&!view.study)
       section.append(el("p","gr-meta",bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr")));
     if(!summary) section.append(el("h2","",t.details));
-    for (const row of summary?[]:cases) {
+    // Match the guide's public case numbers without reordering the recorded replies.
+    const recorded=view.study||view.relay||view.anchor;
+    const items=summary?[]:recorded?cases.slice().sort(I.bySource):cases;
+    for (const row of items) {
       const {entry:c,index}=row;
-      const name=view.study||view.relay||view.anchor?bdi(row.source,"ltr"):bdi(count(index+1));
+      const name=recorded?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
       group.append(el("h3","",t.question," ",name," · ",bdi(catalog[c.lang].name)," · ",t[c.gold.status]));
       if(view.state.trial?.targets.length) group.append(el("p","gr-meta",row.target?t.targetCases:t.controlCases));

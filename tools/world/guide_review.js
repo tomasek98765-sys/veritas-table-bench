@@ -129,7 +129,7 @@ const GuideReview=(()=>{
         picker.options[i].textContent=(names[k]||t[k])+" · "+count(cases.filter(r=>matches(r,k)).length);
       });
       const shown=cases.filter(r=>matches(r,filter));
-      if (recorded) shown.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);
+      if (recorded) shown.sort(I.bySource);
       visibleId="";
       const chosen=el("span","guide-picked",names[filter]||t[filter]);
       if(model>=0) chosen.append(" · ",bdi(I.letters[model],"ltr"));

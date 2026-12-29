@@ -203,12 +203,16 @@
 .trial-meta,.trial-condition .hash {color:#48636a;font-size:.92em;overflow-wrap:anywhere}
 .gr-page .trial-condition {margin:.8rem 0;break-inside:avoid}
 .gr-page .trial-diff {margin:1rem 0;break-inside:avoid}
-.gr-page .trial-diff h2 {margin-bottom:.4rem}
-.gr-page .trial-deltas {margin-top:.75rem}
+.gr-page .trial-diff>.guide-line {display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:.3rem .8rem;padding-bottom:.5rem;border-bottom:2px solid #163b41}
+.gr-page .trial-diff h2 {margin:0;padding:0;border:0}
+.gr-page .trial-diff>.guide-line>bdi {font-weight:680;letter-spacing:.08em}
+.gr-page .trial-deltas {margin:.75rem 0}
 @media (max-width:740px) { .trial-deltas {grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:410px) { .trial-delta {padding:.72rem .6rem;font-size:.88rem} }
 @media print {
   .gr-page .trial-deltas {grid-template-columns:repeat(4,minmax(0,1fr))}
   .gr-page .trial-delta {border:1px solid #8da49e;font-size:9pt;padding:.55rem}
+  .gr-page .trial-delta small {font-size:8pt}
   .gr-page .trial-delta>strong {font-size:14pt}
 }

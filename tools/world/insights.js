@@ -5,6 +5,7 @@ const GuideInsights=(()=>{
   const metrics=["exact","decisions","grounded","unsafe","citationsOff","rightNumber","formatErrors","invalid"];
   const variants=["originalView","rowOrder","wording","bothChanges"];
   const letters="ABCDE";
+  const bySource=(a,b)=>a.source<b.source?-1:a.source>b.source?1:0;
   const high=k=>["exact","decisions","grounded"].includes(k);
   function flags(row,i) {
     const gold=row.entry.gold, item=row.items[i], p=item.prediction;
@@ -230,6 +231,6 @@ const GuideInsights=(()=>{
     });
     return sheet;
   }
-  return {metrics,letters,variants,flags,measure,chartLine,chart,explorer,stability,advice,
+  return {metrics,letters,variants,flags,bySource,measure,chartLine,chart,explorer,stability,advice,
     byVariant,flip,versions,explain,diagnosis,evidence};
 })();

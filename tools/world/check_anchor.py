@@ -102,6 +102,11 @@ def verify(browser, data: bytes, *, hosted, result):
             require(("<pre" not in html) and ('class="gr-item"' in html) != compact,
                     "no raw replies in the default report")
             require("undefined" not in html and "<script" not in html, "plain report labels")
+            if not compact:
+                with isolated(browser, html.encode(), scripts=False) as report:
+                    codes = report.locator(".gr-item h3 > bdi:first-of-type").all_text_contents()
+                    require(codes == [f"p{i:02}" for i in range(1, 13)], "use the guide's public question order")
+                require(download(tab, "anchor-save") == raw, "report must preserve the collection order")
         tab.select_option("#anchor-model", "E")
         tab.wait_for_selector("#anchor-save")
         require("p07" in tab.inner_text("#guide-detail-question"), "model change keeps the selected question")

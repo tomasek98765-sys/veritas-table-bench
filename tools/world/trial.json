@@ -40,7 +40,7 @@
     "lineBreaks": "Odpověď má více řádků. V příštím testu vyžádej celý JSON na jediném řádku.",
     "schemaHint": "Vyžádat JSON Schema pro všechny odpovědi. Server ho musí podporovat. Stále platí požadavek na jediný řádek.",
     "localVerify": "Ověřit záznamy bez připojení",
-    "invalidAfter": "Z toho neplatné B",
+    "invalidAfter": "Z toho neplatných v B",
     "localCheck": "Ověřit dostupnost modelu bez odeslání zadání",
     "commandCopy": "Kopírovat příkaz"
   },
