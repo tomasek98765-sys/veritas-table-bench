@@ -2,16 +2,20 @@
 from __future__ import annotations
 
 from collections import Counter
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import re
+import shlex
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 from veritas.protocol import digest
-from veritas.world import trial, trial_cli
+from veritas.world import cli, trial, trial_cli
 
 from . import receipts, tables, verify
 from .test_ui import check_browser
@@ -101,6 +105,43 @@ class Results(unittest.TestCase):
             plan, _ = trial.restore(raw)
             self.assertEqual(ci.count("--requests-sha256 " + plan.pin), 2)
             self.assertIn(f"A/ferries/{lang}/blank.json", ci)
+
+    def test_both_documented_ci_examples_match_independent_verdicts(self):
+        base = receipts.HOME.parents[1]
+        with TemporaryDirectory() as work, redirect_stdout(StringIO()):
+            shared = Path(work) / "runs/anchor"
+            verify.export(self.result, shared)
+            for lang, suffix in (("en", ""), ("cs", ".cs")):
+                root = Path(work) / lang
+                section = (base / f"docs/ci{suffix}.md").read_text(encoding="utf-8").split("## Anchor-72\n")[1]
+                block = section.split("~~~sh\n", 1)[1].split("\n~~~", 1)[0].splitlines()
+                self.assertEqual(block[0], "python -BS -m experiments.anchor.verify --out runs/anchor")
+                statuses = []
+                for line in block[1:]:
+                    words = shlex.split(line)
+                    self.assertEqual(words[:4], ["python", "-BS", "-m", "veritas.world"])
+                    args = [str(Path(work) / s) if s.startswith("runs/anchor/") else
+                            str(root / s) if s.startswith("runs/") else s for s in words[4:]]
+                    statuses.append(cli.main(args))
+                rows = [r for r in self.rows if (r["model"], r["table"], r["language"]) == ("A", "ferries", lang)]
+                self.assertEqual(len(rows), 12)
+                expected = dict(exact_percent=sum(r["B"]["exact"] for r in rows),
+                                invalid=sum(bool(r["B"]["failure"]) for r in rows),
+                                new_unsupported=sum(r["new_unsafe"] for r in rows),
+                                regressions=sum(r["transition"] == "lost" for r in rows))
+                failed = {k for k, n in expected.items() if n != (12 if k == "exact_percent" else 0)}
+                self.assertEqual(statuses, [0, int(bool(failed))])
+                policy = root / "runs/ferries-policy"
+                gate = json.loads((policy / "gate.json").read_bytes())
+                self.assertEqual({c["metric"]: c["count"] for c in gate["checks"]}, expected)
+                self.assertEqual(gate["passed"], not failed)
+                changes = json.loads((root / "runs/ferries/diagnostics.json").read_bytes())["changes"]
+                self.assertEqual(changes["new_unsafe"], expected["new_unsupported"])
+                self.assertEqual(gate["changes"], dict(regressions=changes["lost"], improvements=changes["fixed"]))
+                suite = ET.parse(policy / "junit.xml").getroot()
+                self.assertEqual(suite.get("tests"), "4")
+                self.assertEqual(suite.get("failures"), str(len(failed)))
+                self.assertEqual({test.get("name") for test in suite if test.find("failure") is not None}, failed)
 
     def test_every_export_matches_both_raw_files_and_the_unmodified_text(self):
         requests = [json.loads(r) for r in (receipts.register.HOME / "requests.jsonl").read_bytes().splitlines()]

@@ -73,8 +73,22 @@ class Projection(unittest.TestCase):
         docs = Path(__file__).resolve().parents[1] / "docs"
 
         def examples(filename):
+            from experiments.anchor import receipts
+
             document = (docs / filename).read_text(encoding="utf-8")
-            return re.findall(r"~~~(sh|csv|yaml)\n(.*?)\n~~~", document, re.S)
+            blocks = re.findall(r"~~~(sh|csv|yaml)\n(.*?)\n~~~", document, re.S)
+            # Only this replay uses different registered requests in each guide.
+            lang = "cs" if filename == "ci.cs.md" else "en"
+            source = f"runs/anchor/A/ferries/{lang}"
+            pin = receipts.frozen()[0]["ferries", lang].pin
+            self.assertEqual(blocks.pop(2), ("sh", "\n".join((
+                "python -BS -m experiments.anchor.verify --out runs/anchor",
+                f"python -BS -m veritas.world diagnose {source}/blank.json --answers "
+                f"{source}/captures/A.jsonl {source}/captures/B.jsonl --requests-sha256 {pin} --out runs/ferries",
+                f"python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 {pin} "
+                "--max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy",
+            ))))
+            return blocks
 
         blocks = examples("ci.md")
         self.assertEqual(blocks, examples("ci.cs.md"))
