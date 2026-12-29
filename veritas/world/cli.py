@@ -102,7 +102,7 @@ def _guide(args, rows):
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
-        if args.action == "run-local":
+        if args.action in ("run-local", "verify-local"):
             return local_run.main(args)
         if args.action == "gate":
             return gate.main(args)

@@ -11,9 +11,9 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from veritas.protocol import encoded
+from veritas.protocol import digest, encoded
 from veritas.world import guided, trial
-from veritas.world.local import Endpoint, LocalError
+from veritas.world.local import Endpoint, LocalError, SCHEMA_PIN, response_schema
 from tests.test_prompt_trial import invoke, prepare
 
 RAW = '  {"id":"wrong"}\n\n  '
@@ -191,3 +191,122 @@ class TestLocal(unittest.TestCase):
         with patch.object(Endpoint, "_json", return_value=dict(model="local", choices=[
                 dict(message=dict(role="assistant", refusal="policy"))])):
             self.assertEqual(server.call("test")["outcome"], "refusal")
+
+    def test_completed_journal_verifies_without_any_server(self):
+        for engine in ("ollama", "lm-studio"):
+            with mock() as srv:
+                self.assertEqual(invoke(*self.args(srv, engine, engine))[0], 0)
+            out = self.folder / engine
+            pin = digest((out / "result/receipt.json").read_bytes())
+            cmd = ["verify-local", self.source, out]
+            with patch.object(Endpoint, "_json", side_effect=AssertionError("network used during audit")):
+                status, message, err = invoke(*cmd, "--requests-sha256", self.plan.pin, "--receipt-sha256", pin)
+                self.assertEqual(status, 0)
+                self.assertIn(pin, message)
+                self.assertNotIn("PRIVATE", message + err)
+                self.assertEqual(invoke(*cmd, "--receipt-sha256", "9" * 64)[0], 2)
+                self.assertEqual(invoke(*cmd, "--requests-sha256", "9" * 64)[0], 2)
+            for path in (out / "run.json", *sorted((out / "result").iterdir()),
+                         out / "journal/0004.begin.json", out / "journal/0006.end.json"):
+                with self.subTest(file=path.name):
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"PRIVATE_DATA")
+                    status, message, err = invoke(*cmd)
+                    self.assertEqual(status, 2)
+                    self.assertNotIn("PRIVATE", message + err)
+                    path.write_bytes(original)
+            self.assertEqual(invoke(*cmd)[0], 0)
+
+    def test_edited_and_rehashed_report_is_not_the_collected_result(self):
+        with mock() as srv:
+            self.assertEqual(invoke(*self.args(srv))[0], 0)
+        out = self.folder / "run"
+        result = out / "result"
+        raw = (result / "test.json").read_bytes()
+        plan, replies = trial.restore(raw)
+        replies[0]["replies"][0]["output"] = "PRIVATE_SUBSTITUTION"
+        changed = trial.save(plan, replies)
+        (result / "test.json").write_bytes(changed)
+        sums = result / "SHA256SUMS"
+        sums.write_bytes(sums.read_bytes().replace(digest(raw).encode(), digest(changed).encode()))
+        code, stdout, stderr = invoke("verify-local", self.source, out)
+        self.assertEqual(code, 2)
+        self.assertNotIn("PRIVATE", stdout + stderr)
+        self.assertEqual((result / "test.json").read_bytes(), changed)
+
+    def test_single_reader_and_partial_journals(self):
+        self.source.write_bytes(guided.save(self.plan.base, "quick", [dict(name="", replies=[])]))
+        cmd = ["verify-local", self.source, self.folder / "run"]
+        with mock() as srv:
+            args = self.args(srv)
+            self.assertEqual(invoke(*args, "--limit", 1)[0], 0)
+            self.assertEqual(invoke(*cmd)[0], 2)
+            self.assertEqual(len(srv.posts), 1)
+            self.assertEqual(invoke(*args, "--resume")[0], 0)
+        self.assertEqual(invoke(*cmd)[0], 0)
+        (self.folder / "run/journal/0002.end.json").unlink()
+        self.assertEqual(invoke(*cmd)[0], 2)
+
+    def test_explicit_remote_metadata_under_details_or_loaded_instances(self):
+        with patch.object(Endpoint, "_json", side_effect=[
+                dict(data=[{"id": "local"}]),
+                dict(models=[dict(key="local", type="llm", size_bytes=42,
+                                  loaded_instances=[dict(id="local", isRemote=True)])])]):
+            with self.assertRaises(LocalError):
+                Endpoint("lm-studio", "local", 1234).identify()
+        with patch.object(Endpoint, "_json", side_effect=[
+                dict(models=[dict(name="local:latest", digest="c" * 64, details={"isCloud": True})]), {}]):
+            with self.assertRaises(LocalError):
+                Endpoint("ollama", "local", 11434).identify()
+
+    def test_stop_at_portable_file_limit_before_further_calls(self):
+        with mock() as srv, patch("veritas.world.local_run.MAX_OUTPUT", 10):
+            args = self.args(srv)
+            status, _, error = invoke(*args)
+            self.assertEqual(status, 2)
+            self.assertIn("size", error)
+            self.assertEqual(len(srv.posts), 1)
+            self.assertTrue((self.folder / "run/journal/0001.end.json").is_file())
+            self.assertEqual(invoke(*args, "--resume")[0], 2)
+            self.assertEqual(len(srv.posts), 1)
+
+    def test_explicit_json_schema_is_answer_free_and_binds_both_arms(self):
+        for engine in ("ollama", "lm-studio"):
+            with mock() as srv:
+                args = self.args(srv, engine, engine)
+                self.assertEqual(invoke(*args, "--json-schema", "--limit", 1)[0], 0)
+                self.assertEqual(invoke(*args, "--resume")[0], 2)
+                self.assertEqual(len(srv.posts), 1)
+                self.assertEqual(invoke(*args, "--json-schema", "--resume")[0], 0)
+                self.assertEqual(len(srv.posts), 6)
+                for _, req, _ in srv.posts:
+                    if engine == "ollama":
+                        body = req["format"]
+                    else:
+                        fmt = req["response_format"]
+                        self.assertEqual(fmt["type"], "json_schema")
+                        self.assertIs(fmt["json_schema"]["strict"], True)
+                        body = fmt["json_schema"]["schema"]
+                    self.assertEqual(body, response_schema())
+                    self.assertEqual(digest(encoded(body)), SCHEMA_PIN)
+                    self.assertEqual(set(body["required"]), {"id", "status", "value", "unit", "citations"})
+                    self.assertFalse(body["additionalProperties"])
+                    self.assertNotIn("K-17", str(body))
+                    self.assertNotIn("w-", str(body))
+            dest = self.folder / engine
+            self.assertEqual(invoke("verify-local", self.source, dest)[0], 0)
+            meta = json.loads((dest / "run.json").read_bytes())
+            self.assertEqual(meta["settings"]["response_schema_sha256"], SCHEMA_PIN)
+            _, runs = trial.restore((dest / "result/test.json").read_bytes())
+            self.assertTrue(all(x["output"] == RAW for run in runs for x in run["replies"]))
+
+    def test_default_and_rejected_format_modes_never_fall_back_to_a_second_attempt(self):
+        for engine in ("ollama", "lm-studio"):
+            with mock() as srv:
+                srv.fail = True
+                self.assertEqual(invoke(*self.args(srv, engine, engine), "--json-schema")[0], 2)
+                self.assertEqual(len(srv.posts), 1)
+            with mock() as srv:
+                self.assertEqual(invoke(*self.args(srv, engine, engine + "-raw"), "--limit", 1)[0], 0)
+                sent = srv.posts[0][1]
+                self.assertFalse({"format", "response_format"} & set(sent))

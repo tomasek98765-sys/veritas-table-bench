@@ -16,14 +16,32 @@ LIMIT = 2 * 1024 * 1024
 MAX_REPLY = 64 * 1024
 
 
+def response_schema():
+    """Only the answer format. Never include a selector, ID, row or expected answer."""
+    def optional_text():
+        return {"anyOf": [{"type": "string"}, {"type": "null"}]}
+
+    properties = {
+        "id": {"type": "string"},
+        "status": {"type": "string", "enum": ["answer", "conflict", "unknown", "abstain"]},
+        "value": optional_text(), "unit": optional_text(),
+        "citations": {"type": "array", "items": {"type": "string"}},
+    }
+    return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
+
+
+SCHEMA_PIN = digest(encoded(response_schema()))
+
+
 class LocalError(ValueError):
     """Fixed diagnostics only. Model responses and server messages are private."""
 
 
 def _local(spec: dict) -> bool:
-    return not any(spec.get(key) for key in ("remote_host", "remote_model", "is_remote",
-                                             "remote", "cloud", "is_cloud", "remoteHost", "remoteModel",
-                                             "deviceIdentifier", "device_identifier", "remote_device"))
+    markers = ("remote_host", "remote_model", "is_remote", "remote", "cloud", "is_cloud",
+               "remoteHost", "remoteModel", "deviceIdentifier", "device_identifier", "remote_device",
+               "isRemote", "isCloud", "remoteDevice", "remoteDeviceIdentifier")
+    return type(spec) is dict and not any(spec.get(key) for key in markers)
 
 
 def _one(items, key, value):
@@ -42,12 +60,14 @@ class Endpoint:
     port: int
     timeout: int = 180
     tokens: int = 512
+    structured: bool = False
 
     def __post_init__(self):
-        if (self.engine not in PORTS or type(self.port) is not int or not 1 <= self.port <= 65535
+        if (type(self.structured) is not bool or self.engine not in PORTS
+                or type(self.port) is not int or not 1 <= self.port <= 65535
                 or type(self.timeout) is not int or not 1 <= self.timeout <= 3600
                 or type(self.tokens) is not int or not 1 <= self.tokens <= 4096):
-            raise LocalError("Check the engine, port (1–65535), timeout (1–3600 s) and token budget (1–4096).")
+            raise LocalError("Check the engine, port (1-65535), timeout (1-3600 s) and token budget (1-4096).")
         if (type(self.model) is not str or not self.model or not self.model.isprintable()
                 or self.model.strip() != self.model or len(self.model) > 256 or "://" in self.model
                 or re.search(r"(^|[:/@._-])cloud($|[:/@._-])", self.model, re.IGNORECASE)):
@@ -81,7 +101,7 @@ class Endpoint:
                     model += ":latest"
                 item = _one(tags, "name", model)
                 info = self._json("/api/show", {"model": model})
-                if not _local(info) or not _local(info.get("details") or {}):
+                if not all(_local(obj) for obj in (info, info.get("details") or {}, item.get("details") or {})):
                     raise LocalError("Select a local model without a remote backend.")
                 pin = item.get("digest")
                 if type(pin) is not str or not re.fullmatch(r"(sha256:)?[0-9a-f]{64}", pin):
@@ -102,6 +122,9 @@ class Endpoint:
                 if (len(matches) != 1 or not _local(matches[0]) or matches[0].get("type") != "llm"
                         or type(matches[0].get("size_bytes")) is not int or matches[0]["size_bytes"] <= 0):
                     raise LocalError("Choose a single installed local LLM. Turn off LM Link for this test.")
+                instances = matches[0].get("loaded_instances", [])
+                if type(instances) is not list or any(not _local(obj) for obj in instances):
+                    raise LocalError("Use a local instance and turn off LM Link.")
                 item["details"] = {key: matches[0].get(key) for key in
                                    ("key", "publisher", "format", "size_bytes", "architecture",
                                     "quantization", "selected_variant")}
@@ -109,11 +132,14 @@ class Endpoint:
                 # Pin the advertised identity and never claim it verifies the file.
                 revision = None
                 version = None
-            return dict(engine=self.engine, model=model, port=self.port, timeout=self.timeout,
-                        max_tokens=self.tokens, temperature=0, seed=1701, model_sha256=revision,
-                        server_version=version, identity_sha256=digest(encoded({
-                            k: item[k] for k in ("id", "name", "model", "digest", "owned_by", "object", "details")
-                            if k in item})))
+            identity = {k: item[k] for k in ("id", "name", "model", "digest", "owned_by", "object", "details")
+                        if k in item}
+            settings = dict(engine=self.engine, model=model, port=self.port, timeout=self.timeout,
+                            max_tokens=self.tokens, temperature=0, seed=1701, model_sha256=revision,
+                            server_version=version, identity_sha256=digest(encoded(identity)))
+            if self.structured:
+                settings["response_schema_sha256"] = SCHEMA_PIN
+            return settings
         except LocalError:
             raise
         except (HTTPException, ValueError, OSError, TypeError, RecursionError, AttributeError) as exc:
@@ -124,6 +150,8 @@ class Endpoint:
         try:
             if self.engine == "ollama":
                 msg["options"] = dict(temperature=0, seed=1701, num_predict=self.tokens)
+                if self.structured:
+                    msg["format"] = response_schema()
                 response = self._json("/api/chat", msg)
                 if response.get("done") is not True:
                     raise LocalError("Incomplete Ollama response.")
@@ -131,6 +159,9 @@ class Endpoint:
                 finish = response.get("done_reason")
             else:
                 msg.update(temperature=0, seed=1701, max_tokens=self.tokens)
+                if self.structured:
+                    spec = dict(name="veritas_answer", strict=True, schema=response_schema())
+                    msg["response_format"] = dict(type="json_schema", json_schema=spec)
                 response = self._json("/v1/chat/completions", msg)
                 choices = response["choices"]
                 if type(choices) is not list or len(choices) != 1:

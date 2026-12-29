@@ -86,14 +86,17 @@ def files(data):
             "diagnostics.json": encoded(details) + b"\n"}
 
 
+def inventory(parts):
+    return "".join(digest(parts[n]) + "  " + n + "\n" for n in sorted(parts)).encode()
+
+
 def deliver(path, parts):
     with _new_output(path) as out:
         for name, body in parts.items():
             dest = out / name
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(body)
-        (out / "SHA256SUMS").write_bytes("".join(
-            digest(parts[name]) + "  " + name + "\n" for name in sorted(parts)).encode())
+        (out / "SHA256SUMS").write_bytes(inventory(parts))
 
 
 def capture(data, paths):
@@ -152,4 +155,28 @@ def show(parts):
     if "changes" in details:
         c = details["changes"]
         print(f'{c["fixed"]} fixed | {c["lost"]} lost | {c["new_unsafe"]} new unsupported numbers | '
-              f'{c["resolved_unsafe"]} resolved')
+              f'{c["resolved_unsafe"]} no longer counted')
+        if c["resolved_unsafe"]:
+            report = object_from(parts["report.json"].decode(), "report")
+            items = report["runs"][1]["items"]
+            missing = sum(r["resolved_unsafe"] and items[r["id"]]["failure"] is not None
+                          for r in details["cases"])
+            if missing:
+                print(f"{missing} of these now invalid | Safety remains unknown.")
+
+    # Inspect the unmodified text for advice only. The scorer remains authoritative.
+    captures = object_from(parts["test.json"].decode(), "test")["runs"]
+    fences, multiline = 0, 0
+    for i, case in enumerate(details["cases"]):
+        for run, side in zip(captures, case["sides"], strict=True):
+            if side["errors"] != ["invalid_format"]:
+                continue
+            text = (run["replies"][i]["output"] or "").strip()
+            if text.startswith(("```", "~~~")):
+                fences += 1
+            elif "\n" in text or "\r" in text:
+                multiline += 1
+    if fences:
+        print(f"{fences} with Markdown fences | Request plain JSON on the next run.")
+    if multiline:
+        print(f"{multiline} multiline | Request a single line of JSON on the next run.")

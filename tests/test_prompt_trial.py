@@ -224,3 +224,22 @@ class Trials(unittest.TestCase):
             self.assertEqual(new.notes, [plan.notes[1], "První řádek\nDruhý řádek"])
             self.assertEqual(invoke("trial", "--test", captured, "--failures", "A", "--out", root / "bad")[0], 2)
             self.assertFalse((root / "bad").exists())
+
+    def test_format_help_describes_the_original_without_correcting_it(self):
+        p = prepare()
+        runs = complete(p)
+        first = runs[0]["replies"][0]
+        first["output"] = json.dumps(json.loads(first["output"]), indent=2)
+        second = runs[1]["replies"][0]
+        second["output"] = "```json\\n" + second["output"] + "\\n```"
+        data = trial.save(p, runs)
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            source = folder / "test.json"
+            source.write_bytes(data)
+            status, text, _ = invoke("diagnose", source, "--out", folder / "new")
+            self.assertEqual(status, 0)
+            self.assertIn("1 multiline", text)
+            self.assertIn("1 with Markdown fences", text)
+            self.assertEqual((folder / "new/test.json").read_bytes(), data)
+            self.assertEqual(text.count("2/3 exact | 1 invalid"), 2)
