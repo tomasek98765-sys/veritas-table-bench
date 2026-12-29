@@ -46,6 +46,25 @@ const TrialUI=(()=>{
       note?mark(el("p","trial-note",note.replace("{qid}",()=>arm.cases[index].echo||req.id)),code):
         el("p","help",t.originalOnly),disclosure);
   }
+  function command(id,title,text) {
+    const code=el("code","",text), status=el("span","help");
+    code.dir="ltr";
+    status.setAttribute("role","status");
+    const copy=button(t.commandCopy,"trial-command-"+id,async()=>{
+      try { await navigator.clipboard.writeText(text);status.textContent=t.copied; }
+      catch {
+        if(!code.isConnected) return;
+        const range=document.createRange(), selected=window.getSelection();
+        range.selectNodeContents(code);
+        selected.removeAllRanges();
+        selected.addRange(range);
+        status.textContent=t.manual;
+      }
+    },"link","copy");
+    copy.setAttribute("aria-label",t.commandCopy+" · "+title);
+    return el("div","trial-command",el("div","guide-line",el("strong","",title),copy),
+      el("pre","guide-raw",code),status);
+  }
   function local(saveBlank) {
     const box=el("div","stack",el("p","",t.localHelp));
     box.append(button(t.saveTest+" · test.json","trial-local-save",saveBlank,"outline","down"));
@@ -55,17 +74,14 @@ const TrialUI=(()=>{
     const engines=[["ollama","Ollama"],["lm-studio","LM Studio"]];
     let schema=false;
     const render=()=>{
-      const prefix=formats[Number(format.value)][1];
-      const start=prefix+" run-local test.json --engine "+engine.value+" --model MODEL"+
+      // Only fixed templates. Never interpolate a table, model name or instruction into shell text.
+      const prefix=formats[format.selectedIndex][1], server=engines[engine.selectedIndex][0];
+      const start=prefix+" run-local test.json --engine "+server+" --model MODEL"+
         (schema?" --json-schema":"");
-      const list=el("code","",start+" --check-only");
-      const cmd=el("code","", start+" --out run-"+engine.value);
-      const verify=el("code","",prefix+" verify-local test.json run-"+engine.value);
-      list.dir=cmd.dir=verify.dir="ltr";
-      examples.replaceChildren(el("strong","",t.localCheck),el("pre","guide-raw",list),
-        el("strong","",t.beginTest),el("pre","guide-raw",cmd),
-        bdi("run-"+engine.value+"/result/test.json","ltr","hash"),
-        el("strong","",t.localVerify),el("pre","guide-raw",verify));
+      examples.replaceChildren(command("check",t.localCheck,start+" --check-only"),
+        command("run",t.beginTest,start+" --out run-"+server),
+        bdi("run-"+server+"/result/test.json","ltr","hash"),
+        command("verify",t.localVerify,prefix+" verify-local test.json run-"+server));
     };
     const format=select("trial-local-format",formats.map(([name],i)=>[String(i),name]),"0",render);
     const engine=select("trial-local-engine",engines,"ollama",render);

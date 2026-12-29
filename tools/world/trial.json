@@ -41,7 +41,8 @@
     "schemaHint": "Vyžádat JSON Schema pro všechny odpovědi. Server ho musí podporovat. Stále platí požadavek na jediný řádek.",
     "localVerify": "Ověřit záznamy bez připojení",
     "invalidAfter": "Z toho neplatné B",
-    "localCheck": "Ověřit dostupnost modelu bez odeslání zadání"
+    "localCheck": "Ověřit dostupnost modelu bez odeslání zadání",
+    "commandCopy": "Kopírovat příkaz"
   },
   "en": {
     "trialTitle": "Compare prompts A/B",
@@ -85,7 +86,8 @@
     "schemaHint": "Request JSON Schema for all replies. Server support is required. Each reply still has to fit on one line.",
     "localVerify": "Verify the records offline",
     "invalidAfter": "Of these, invalid in B",
-    "localCheck": "Check the model listing without sending prompts"
+    "localCheck": "Check the model listing without sending prompts",
+    "commandCopy": "Copy command"
   },
   "de": {
     "trialTitle": "Anweisungen A/B vergleichen",
@@ -129,7 +131,8 @@
     "schemaHint": "JSON Schema für alle Antworten anfordern. Der Server muss dies unterstützen. Jede Antwort muss weiterhin in eine Zeile passen.",
     "localVerify": "Aufzeichnungen offline prüfen",
     "invalidAfter": "Davon ungültig bei B",
-    "localCheck": "Modellliste prüfen, ohne Aufgaben zu senden"
+    "localCheck": "Modellliste prüfen, ohne Aufgaben zu senden",
+    "commandCopy": "Befehl kopieren"
   },
   "es": {
     "trialTitle": "Comparar instrucciones A/B",
@@ -173,7 +176,8 @@
     "schemaHint": "Solicitar JSON Schema en todas las respuestas. El servidor debe admitirlo. Cada respuesta debe ocupar una sola línea.",
     "localVerify": "Verificar los registros sin conexión",
     "invalidAfter": "De ellos, no válidos en B",
-    "localCheck": "Comprobar la lista de modelos sin enviar preguntas"
+    "localCheck": "Comprobar la lista de modelos sin enviar preguntas",
+    "commandCopy": "Copiar comando"
   },
   "fr": {
     "trialTitle": "Comparer les consignes A/B",
@@ -217,7 +221,8 @@
     "schemaHint": "Demander JSON Schema pour chaque réponse. Le serveur doit le prendre en charge. Chaque réponse doit tenir sur une ligne.",
     "localVerify": "Vérifier les enregistrements hors ligne",
     "invalidAfter": "Dont réponses invalides en B",
-    "localCheck": "Vérifier la liste des modèles sans envoyer les questions"
+    "localCheck": "Vérifier la liste des modèles sans envoyer les questions",
+    "commandCopy": "Copier la commande"
   },
   "pt": {
     "trialTitle": "Comparar instruções A/B",
@@ -261,7 +266,8 @@
     "schemaHint": "Solicitar JSON Schema para todas as respostas. O servidor precisa oferecer suporte. Cada resposta deve ficar em uma única linha.",
     "localVerify": "Verificar os registros offline",
     "invalidAfter": "Destes, inválidos em B",
-    "localCheck": "Consultar a lista de modelos sem enviar perguntas"
+    "localCheck": "Consultar a lista de modelos sem enviar perguntas",
+    "commandCopy": "Copiar comando"
   },
   "ru": {
     "trialTitle": "Сравнить инструкции A/B",
@@ -305,7 +311,8 @@
     "schemaHint": "Запрашивать JSON Schema для всех ответов. Сервер должен поддерживать эту функцию. Каждый ответ должен занимать одну строку.",
     "localVerify": "Проверить записи без подключения",
     "invalidAfter": "Из них с недопустимым ответом B",
-    "localCheck": "Проверить список моделей без отправки заданий"
+    "localCheck": "Проверить список моделей без отправки заданий",
+    "commandCopy": "Скопировать команду"
   },
   "zh": {
     "trialTitle": "比较 A/B 提示词",
@@ -349,7 +356,8 @@
     "schemaHint": "为所有回答请求 JSON Schema。服务器必须支持此功能。每个回答仍须写在一行内。",
     "localVerify": "离线验证记录",
     "invalidAfter": "其中 B 无效",
-    "localCheck": "只检查模型列表，不发送提示词"
+    "localCheck": "只检查模型列表，不发送提示词",
+    "commandCopy": "复制命令"
   },
   "ja": {
     "trialTitle": "指示を A/B 比較",
@@ -393,7 +401,8 @@
     "schemaHint": "すべての回答に JSON Schema を指定します。サーバー側の対応が必要です。各回答は引き続き一行で返す必要があります。",
     "localVerify": "記録をオフラインで検証",
     "invalidAfter": "うち B の回答が無効",
-    "localCheck": "プロンプトを送信せずにモデル一覧を確認"
+    "localCheck": "プロンプトを送信せずにモデル一覧を確認",
+    "commandCopy": "コマンドをコピー"
   },
   "hi": {
     "trialTitle": "निर्देशों की A/B तुलना",
@@ -437,7 +446,8 @@
     "schemaHint": "सभी उत्तरों के लिए JSON Schema माँगें। सर्वर पर इसका समर्थन आवश्यक है। हर उत्तर अब भी एक ही पंक्ति में होना चाहिए।",
     "localVerify": "रिकॉर्ड की ऑफ़लाइन जाँच करें",
     "invalidAfter": "इनमें B के अमान्य उत्तर",
-    "localCheck": "निर्देश भेजे बिना मॉडल सूची जाँचें"
+    "localCheck": "निर्देश भेजे बिना मॉडल सूची जाँचें",
+    "commandCopy": "कमांड कॉपी करें"
   },
   "bn": {
     "trialTitle": "নির্দেশের A/B তুলনা",
@@ -481,7 +491,8 @@
     "schemaHint": "সব উত্তরের জন্য JSON Schema চাইুন। সার্ভারে অবশ্যই এই সুবিধা থাকতে হবে। প্রতিটি উত্তর এক লাইনে হতে হবে।",
     "localVerify": "অফলাইনে রেকর্ড যাচাই করুন",
     "invalidAfter": "এর মধ্যে B-তে অবৈধ উত্তর",
-    "localCheck": "নির্দেশ না পাঠিয়ে মডেলের তালিকা যাচাই করুন"
+    "localCheck": "নির্দেশ না পাঠিয়ে মডেলের তালিকা যাচাই করুন",
+    "commandCopy": "কমান্ড কপি করুন"
   },
   "id": {
     "trialTitle": "Bandingkan instruksi A/B",
@@ -525,7 +536,8 @@
     "schemaHint": "Minta JSON Schema untuk semua jawaban. Server harus mendukungnya. Setiap jawaban tetap harus dalam satu baris.",
     "localVerify": "Verifikasi rekaman secara luring",
     "invalidAfter": "Di antaranya tidak valid di B",
-    "localCheck": "Periksa daftar model tanpa mengirim pertanyaan"
+    "localCheck": "Periksa daftar model tanpa mengirim pertanyaan",
+    "commandCopy": "Salin perintah"
   },
   "ar": {
     "trialTitle": "مقارنة التعليمات A/B",
@@ -569,7 +581,8 @@
     "schemaHint": "اطلب JSON Schema لكل الإجابات. يجب أن يدعمه الخادم. ينبغي أن تظل كل إجابة في سطر واحد.",
     "localVerify": "تحقق من السجلات دون اتصال",
     "invalidAfter": "منها إجابات غير صالحة في B",
-    "localCheck": "تحقق من قائمة النماذج دون إرسال الأسئلة"
+    "localCheck": "تحقق من قائمة النماذج دون إرسال الأسئلة",
+    "commandCopy": "نسخ الأمر"
   },
   "ur": {
     "trialTitle": "ہدایات کا A/B موازنہ",
@@ -613,6 +626,7 @@
     "schemaHint": "تمام جوابات کے لیے JSON Schema مانگیں۔ سرور کو یہ سہولت دینی ہوگی۔ ہر جواب اب بھی ایک سطر میں ہونا چاہیے۔",
     "localVerify": "ریکارڈ کی آف لائن تصدیق کریں",
     "invalidAfter": "ان میں B کے نامعتبر جوابات",
-    "localCheck": "سوالات بھیجے بغیر ماڈل کی فہرست چیک کریں"
+    "localCheck": "سوالات بھیجے بغیر ماڈل کی فہرست چیک کریں",
+    "commandCopy": "کمانڈ کاپی کریں"
   }
 }

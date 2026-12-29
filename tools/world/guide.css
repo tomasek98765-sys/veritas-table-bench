@@ -226,6 +226,9 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .trial-actions .guide-line select {max-width:100%;width:auto}
 .trial-actions .disclosure>div,#trial-local>div,#trial-conditions>div,#guide-ask>.guide-cards {padding:1rem}
 #trial-local .guide-raw {background:white;border:1px solid var(--line);direction:ltr;text-align:start}
+.trial-command .guide-line {row-gap:0;margin-block-end:.35rem}
+.trial-command .link {min-height:44px;padding:.42rem .3rem}
+.trial-command .help:not(:empty) {display:block;margin-block-start:.32rem}
 .trial-diff {padding-bottom:1.2rem;margin-bottom:1rem;border-block-end:1px solid var(--line)}
 .trial-diff>.guide-line>bdi {letter-spacing:.1em;color:var(--soft);font-weight:730}
 .trial-change {text-align:start;display:block;padding:0;border:1px solid transparent;

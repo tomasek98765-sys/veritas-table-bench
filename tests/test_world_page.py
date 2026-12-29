@@ -138,7 +138,7 @@ class WorldPageTests(unittest.TestCase):
         self.assertNotRegex(data, r'href="(?!#)')
         self.assertEqual(set(dom.ids), {"top", *LANGUAGES})
         self.assertEqual(len(dom.details), 1 + 7 * len(LANGUAGES))
-        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 172 + 11))
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 173 + 11))
         for code in LANGUAGES:
             self.assertEqual(data.count(code + " · SHA-256 · "), 1)
 

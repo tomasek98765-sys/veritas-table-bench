@@ -21,6 +21,7 @@ const GuideUI=(()=>{
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",stress:false,names:Array(G.maxReaders).fill(""),
     ab:false,notes:["",null]});
   let setup=blank(), drafts=[];
+  const pendingSetup=()=>!!setup.rows||setup.names.some(Boolean)||!!setup.notes[0]||setup.notes[1]!==null;
   if(direct&&preset==="trial") setup.ab=true;
   const words=()=>RecordingData.labels[S.ui];
 
@@ -74,7 +75,7 @@ const GuideUI=(()=>{
   function openTest() {
     return pick("guide-file",t.openTest,".json,application/json",limits.save,async text=>{
       const parsed=await task(()=>G.restore(text));
-      return confirmReplace(!!state||!!setup.rows,()=>install(parsed));
+      return confirmReplace(!!state||pendingSetup(),()=>install(parsed));
     });
   }
   async function saveTest(filename="Veritas-test.json") {
@@ -273,7 +274,7 @@ const GuideUI=(()=>{
         GuideReview.reset(GuideAnchor.valid(selected,anchor.table)?selected:"");
         paint(id,true);
       };
-      const begin=blank=>confirmReplace(!!setup.rows||setup.names.some(Boolean)||setup.notes.some(Boolean),()=>{
+      const begin=blank=>confirmReplace(!!state||pendingSetup(),()=>{
         archive="";setup.ab=true;
         navigate("guide");install(blank);
       });

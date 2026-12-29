@@ -8,7 +8,7 @@ from veritas.world.engine import SAMPLE, parse_csv
 from veritas.world.reminders import REMINDERS
 
 from .check_analysis import open_panel
-from .check_ui import download, isolated, layout, require, switch, upload
+from .check_ui import LOCAL_CONTROLS, download, isolated, layout, require, switch, upload
 from .guide import labels
 
 NAME = "PRIVATE_READER"
@@ -37,11 +37,20 @@ def controls():
 
 
 def local(tab, p):
+    tab.evaluate(LOCAL_CONTROLS)
+    for j in (0, 1):
+        tab.click(f"#trial-copy-{j}")
+        require(tab.evaluate("probe.text") == p.arms[j].packet.records[0]["prompt"],
+                "copy the selected prompt, without the other instruction")
     open_panel(tab, "trial-local")
     require("Python 3.10+" in tab.inner_text("#trial-local") and
             f"Veritas-{__version__}.zip → languages/" in tab.inner_text("#trial-local-format"),
             "portable app comes from the full download")
     require("python -IBS Veritas-Languages.pyz run-local" in tab.inner_text("#trial-local"), "ZIP command")
+    tab.click("#trial-command-check")
+    require(tab.evaluate("probe.text") ==
+            "python -IBS Veritas-Languages.pyz run-local test.json --engine ollama --model MODEL --check-only",
+            "copy the ZIP check with literal placeholders")
     tab.select_option("#trial-local-engine", "lm-studio")
     tab.select_option("#trial-local-format", "1")
     require("python -m veritas.world run-local test.json --engine lm-studio" in tab.inner_text("#trial-local"),
@@ -55,6 +64,14 @@ def local(tab, p):
     require("--json-schema" in tab.inner_text("#trial-local") and
             "python -m veritas.world verify-local test.json run-lm-studio" in tab.inner_text("#trial-local"),
             "explicit schema and offline verification")
+    for j, action in enumerate(("check", "run", "verify")):
+        tab.click("#trial-command-" + action)
+        require(tab.evaluate("probe.text") == commands[j] and "PRIVATE" not in commands[j],
+                "only the visible command is copied")
+    tab.evaluate("probe.copy=false")
+    tab.click("#trial-command-run")
+    require(tab.evaluate("window.getSelection().toString()") == commands[1], "select a single command manually")
+    require(tab.evaluate("probe.text") == commands[-1], "failed copy does not alter the clipboard")
     layout(tab, "local directions")
     require(download(tab, "trial-local-save") == trial.save(p, p.blank(NAME)), "local inputs")
     tab.fill("#guide-reply-1", RAW)
@@ -200,6 +217,12 @@ def verify(browser, data, *, hosted):
             require(tab.input_value("#trial-note-1") == REMINDERS[code], "localized example " + code)
             layout(tab, "trial " + code)
         switch(tab, "cs")
+        p, runs = controls()
+        tab.fill("#trial-note-0", "Private draft")
+        upload(tab, "guide-file", "replacement.json", trial.save(p, runs))
+        tab.click("#cancel")
+        require(tab.input_value("#trial-note-0") == "Private draft", "cancel import protects draft instructions")
+        tab.fill("#trial-note-0", "")
         tab.fill("#guide-name-0", NAME)
         tab.fill("#trial-note-1", "")
         tab.click("#guide-start")
@@ -207,7 +230,6 @@ def verify(browser, data, *, hosted):
         tab.fill("#trial-note-1", NOTE)
         tab.click("#guide-start")
         tab.wait_for_selector("#trial-copy-1")
-        p, runs = controls()
         local(tab, p)
         raw = comparison(tab, p, runs)
         exports(tab, browser, p)

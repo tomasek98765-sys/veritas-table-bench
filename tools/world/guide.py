@@ -38,7 +38,7 @@ TRIAL = frozenset("""
     halfConflict localGuide localHelp newTrial trialChoice modelsChoice anchorOpen anchorNote originalOnly
     filterIDs fromSet
     anchorAll anchorDesign anchorSlice anchorTry anchorSave ferryRoutes siloStock temperatureProbes unsupportedNote markdownFence lineBreaks
-    schemaHint localCheck localVerify invalidAfter
+    schemaHint localCheck localVerify invalidAfter commandCopy
 """.split())
 SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js", "trial_ui.js",
            "relay_ui.js", "anchor_ui.js", "report_ui.js",
