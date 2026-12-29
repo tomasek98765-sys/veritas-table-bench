@@ -1,0 +1,25 @@
+# Anchor-72 II · A separate sample after an interrupted collection
+
+[Čeština](#česky) · [Plan](plan.json) · [Prompts](requests.jsonl) · [Key](reference.jsonl) · [Operator](bounded.py)
+
+## Why a second series?
+
+The [first registration](https://github.com/tomasek98765-sys/veritas-table-bench/tree/b1204b5b82746eff5db5a57304be45f1506d0344/experiments/anchor) requires a stop on an unresolved attempt. The cloud session ended after the start of request 86 for Qwen3-0.6B. The first 85 recorded replies and the unmatched start stay in that journal. Other configurations can finish their own clean sequences. The incomplete series cannot support its planned full-study conclusion. [The interruption record](before.json) fixes the byte lengths and hashes of the existing prefixes before this new plan. Counts and record integrity were checked without examining response content or scores to select the second sample.
+
+This is a distinct, prospectively registered series with **three new synthetic tables**. We will retain the original records separately, including the unresolved attempt. We will never replace an answer, fill a gap with another model or pool the samples. There will be one second series regardless of the result. If collection is incomplete here too, report coverage and withhold the full-study recommendation.
+
+## Design and collection
+
+1. Keep the [first protocol](../PROTOCOL.md), [two reminders](../notes.json), scoring engine at 1.5.0, runtime, grammar, five Q8_0 models, fixed decoding settings and decision criteria. Use [ferries](ferries.csv), [silos](silos.csv) and [probes](probes.csv). They keep the same challenges with new names, IDs and nonzero readings. Registration checks the row identities against all four development suites, Relay-48 and the first series. IDs, labels, questions by ID and prompt digests must also be disjoint between series. These are related synthetic examples with shared templates. Both the prompts and keys are public.
+2. Build all 36 selectors, once in Czech and once in English. Within each pair, keep the same source, order, question, ID and reference answer. Only B gets the language-specific reminder with the visible ID. It changes both content and length. Sort all 144 requests by SHA-256 of compact UTF-8 JSON `["Anchor-72/order/v2",routing_id]`. Every reader uses this order. Only the exact decoded prompt reaches the model.
+3. Before any new generation, publish this registration on a separate Git revision and verify the plan digest against every issued folder. Preflight every model. Take one response per model in A–E order, then collect each remaining sequence in the same model order. The operator can stop at an explicit request boundary and continue from a complete, verified prefix. Each request opens a fresh CPU context with one user message. The recorded start precedes generation and the end contains the unedited first output. A truncated or invalid answer stays in the denominator. An unmatched start stops that model without retry.
+4. The primary outcome is the change in exact passes from A to B across 360 matched model–language–selector pairs. Report both-pass, both-fail, gained and lost counts, new and resolved numeric answers on conflict or missing data, invalid responses and the [secondary outcomes](../PROTOCOL.md#evaluation). Include changes between two failures. Also show how often a number ceases to count because the second reply is invalid. The sensitivity check includes schema-shaped answers with a wrong question ID. Only the strict score counts toward the primary outcome.
+5. Recommend B as a general default only with more exact passes overall, no model losing net passes, no new unsupported numbers and no increase in invalid responses overall. Keep it optional otherwise. Results are descriptive for these configurations. There is no claim of independence between related observations, statistical significance, a general ranking or an effect of any single phrase.
+
+## Česky
+
+První série skončila pro Qwen3-0.6B po zahájení 86. pokusu. Uchováme 85 odpovědí i záznam o přerušení. Tento pokus se nebude opakovat. U ostatních konfigurací dokončíme pouze řádně zaznamenané posloupnosti. Z první série nevyvodíme závěr za všech pět konfigurací.
+
+Druhou sérii předem zaregistrujeme na třech nových smyšlených tabulkách. Před výběrem dat jsme kontrolovali počty a celistvost záznamů první série bez vyhodnocování odpovědí. Obě série zůstanou oddělené. V každé dvojici bude stejná otázka, tabulka, pořadí, ID i klíč. B přidá původní připomínku pravidel. Všech pět modelů dostane stejných 144 zadání v pořadí určeném před první odpovědí.
+
+Zachováme první odpovědi včetně chyb. Vyhodnotíme stejná kritéria na 360 dvojicích. B doporučíme jako výchozí jedině při zvýšení celkového počtu úspěchů, bez čisté ztráty u kteréhokoli modelu, bez nových nepodložených čísel a bez nárůstu celkového počtu neplatných odpovědí. Pokud by se i tato série přerušila, zveřejníme pokrytí bez úplného závěru. Žádné výsledky z první série nedoplní chybějící údaje v té druhé.

@@ -1,0 +1,36 @@
+{
+  "first_plan_sha256": "03f6a37c9a616b66f00e633f90dbd109c52cf95b9dd84debe148bff6f5af4169",
+  "inspected_utc": "2026-12-29T03:15:11.866640+00:00",
+  "prefixes": {
+    "A": {
+      "bytes": 54213,
+      "complete": 144,
+      "pending": false,
+      "sha256": "75ea694228fa25d937c7f1249cab3537a524134a2c1c6a8bcfd0dc5ead56424c"
+    },
+    "B": {
+      "bytes": 56950,
+      "complete": 144,
+      "pending": false,
+      "sha256": "bb26e9f9dbb862c71a7c927de2b336dbfec8cc7e373667fde3d633d9775caa2f"
+    },
+    "C": {
+      "bytes": 33703,
+      "complete": 85,
+      "pending": true,
+      "sha256": "862f4425a8b72516b32d9cb9ae4a77dc5745d52f0c52ade1bad28f910edcc46f"
+    },
+    "D": {
+      "bytes": 400,
+      "complete": 1,
+      "pending": false,
+      "sha256": "9c8f48be4d76f3b771c22f12b62f8363c4ec58eb95498a0ceac61e252bcdd4e3"
+    },
+    "E": {
+      "bytes": 789,
+      "complete": 1,
+      "pending": false,
+      "sha256": "646ebd91416854e136deec97d18a7f0af2f211927cce242f94f3b3d9479b9d94"
+    }
+  }
+}
