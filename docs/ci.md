@@ -24,12 +24,14 @@ Expect exit **1**, 12 lost passes and 12 unsupported numeric answers. The same 1
 
 ## Anchor-72
 
+Use series II for this example. The [first series](../experiments/anchor/interrupted/README.md) contains an unresolved attempt.
+
 Recheck the [recorded replies](../experiments/anchor/RESULTS.md) without a model. After verifying all attempts, import the 12 English ferry pairs from configuration A (Qwen2.5-0.5B). The folder letter identifies the model. The two capture files identify the original and modified instructions.
 
 ~~~sh
 python -BS -m experiments.anchor.verify --out runs/anchor
-python -BS -m veritas.world diagnose runs/anchor/A/ferries/en/blank.json --answers runs/anchor/A/ferries/en/captures/A.jsonl runs/anchor/A/ferries/en/captures/B.jsonl --requests-sha256 cee55deb11f268312f664f326991471b16dfa5cab2eaf7e36e9978257605e96b --out runs/ferries
-python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 cee55deb11f268312f664f326991471b16dfa5cab2eaf7e36e9978257605e96b --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
+python -BS -m veritas.world diagnose runs/anchor/A/ferries/en/blank.json --answers runs/anchor/A/ferries/en/captures/A.jsonl runs/anchor/A/ferries/en/captures/B.jsonl --requests-sha256 0bc8d39c52b9c504a01cefbf03495b5daa3a647eef6b3703ab654f8cf6f0f1b2 --out runs/ferries
+python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 0bc8d39c52b9c504a01cefbf03495b5daa3a647eef6b3703ab654f8cf6f0f1b2 --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
 ~~~
 
 The final command applies a deliberately strict policy. A transition between two failures can introduce an unsupported number. `--max-new-unsupported 0` catches that change. `--max-invalid 0` also catches replacements that disappear from the count because B is invalid. Keep **diagnostics.json** private and review aggregate outputs before sharing them in CI. [Compare your own prompts and run locally](prompt-trials.md).

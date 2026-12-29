@@ -78,7 +78,7 @@ Veritas は 2 問目の両方の回答を誤りと判定しました。数値は
 
 **[お使いの AI をテストする](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ja)** · 最初は最大五つのモデルに三問ずつ出します。設問ごとに新しいチャットを開き、最初の回答をそのまま貼り付けます。グラフの棒を選んで引用行を確認し、レポートを HTML または PDF で保存できます。
 
-[指示を A/B 比較](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ja) · [指示は役立ちましたか？](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ja) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama または LM Studio でローカル実行 (EN)](../../docs/prompt-trials.md)
+[指示を A/B 比較](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ja) · [指示は役立ちましたか？](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ja) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama または LM Studio でローカル実行 (EN)](../../docs/prompt-trials.md)
 
 [同じテストで五つのモデルを見る](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ja) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

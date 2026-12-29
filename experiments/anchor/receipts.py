@@ -13,24 +13,28 @@ from veritas.protocol import digest, encoded, object_from, read_file
 from veritas.world import trial
 from veritas.world.engine import parse_csv
 from veritas.world.reminders import REMINDERS
-from . import collect, register
+from . import collect, register as first
+from .series2 import register
 
-HOME, LANGS, TABLES = register.HOME, register.LANGS, register.TABLES
+HOME, LANGS, TABLES = first.HOME, first.LANGS, first.TABLES
 MODELS = "ABCDE"
 ARMS = "AB"
-PLAN = "03f6a37c9a616b66f00e633f90dbd109c52cf95b9dd84debe148bff6f5af4169"
-REGISTRATION = "b1204b5b82746eff5db5a57304be45f1506d0344"
-RUN = dict(created_at="2026-12-29T01:50:56Z", head_sha=REGISTRATION,
-           head_branch="studies/anchor-72", id=52428367252)
+FIRST_RUN = dict(created_at="2026-12-29T01:50:56Z", head_sha="b1204b5b82746eff5db5a57304be45f1506d0344",
+                 head_branch="studies/anchor-72", id=52428367252)
+PLAN = "aca30f63319f9bbfcee9e129a2aa113fa0478bfce093798eba38408022096e12"
+REGISTRATION = "dcdedb25310fa093256405a29603477b54181e43"
+RUN = dict(created_at="2026-12-29T03:19:19Z", head_sha=REGISTRATION,
+           head_branch="studies/anchor-72-ii", id=52440004715)
 FILES = ["observed.json", *(f"{k}/{p}" for k in MODELS for p in ("journal.jsonl", "inspection.json"))]
 
 
-def frozen():
+def frozen(*, initial=False):
     """Match both the registered generator and the new trial client, for each arm."""
-    files = register.files()
-    expect(digest(files["plan.json"]) == PLAN, "registration differs")
+    spec, pin = (first, register.INITIAL) if initial else (register, PLAN)
+    files = spec.files()
+    expect(digest(files["plan.json"]) == pin, "registration differs")
     for path, data in files.items():
-        expect(read_file(HOME / path) == data, f"saved {path} differs")
+        expect(read_file(spec.HOME / path) == data, f"saved {path} differs")
     requests, refs = ([json.loads(line) for line in files[key].splitlines()]
                       for key in ("requests.jsonl", "reference.jsonl"))
     routing = {}
@@ -42,7 +46,7 @@ def frozen():
     projects = {}
     used = set()
     for table in TABLES:
-        rows = parse_csv(read_file(HOME / f"{table}.csv").decode("utf-8"))
+        rows = parse_csv(read_file(spec.HOME / f"{table}.csv").decode("utf-8"))
         for code in LANGS:
             p = trial.design(rows, code, "all", ["", REMINDERS[code]])
             projects[table, code] = p
@@ -62,28 +66,30 @@ def frozen():
     return projects, requests, routing
 
 
-def observation(raw: bytes):
+def observation(raw: bytes, *, initial=False):
+    plan, run = (register.INITIAL, FIRST_RUN) if initial else (PLAN, RUN)
     doc = object_from(raw.decode("utf-8"), "observations")
     expect(raw == encoded(doc) + b"\n" and set(doc) == {
         "schema", "github_actions", "plan_sha256", "inspected_file_mtimes_utc", "verified_marker_mtime_utc"
     }, "unexpected observation record")
-    expect(doc["schema"] == "anchor-72-observations-v1" and doc["plan_sha256"] == PLAN and
-           doc["github_actions"] == RUN, "wrong study or Git revision")
+    expect(doc["schema"] == "anchor-72-observations-v1" and doc["plan_sha256"] == plan and
+           doc["github_actions"] == run, "wrong study or Git revision")
     times = doc["inspected_file_mtimes_utc"]
     expect(type(times) is dict and list(times) == list(MODELS), "missing preflight times")
     ready = time_utc(doc["verified_marker_mtime_utc"])
     inspected = [time_utc(t) for t in times.values()]
     expect(inspected == sorted(inspected) and max(inspected) <= ready, "late or unordered preflight")
-    expect(time_utc(RUN["created_at"].replace("Z", "+00:00")) <= ready, "registration follows verification")
+    expect(time_utc(run["created_at"].replace("Z", "+00:00")) <= ready, "registration follows verification")
     return ready
 
 
-def reader(model, requests, inspection, journal):
+def sequence(model, requests, inspection, journal, plan):
+    """Validate a clean prefix. The primary result additionally requires all 144 replies."""
     _, filename, pin = collect.MODELS[model]
-    expected = dict(model=model, file=filename, sha256=pin, plan=PLAN,
+    expected = dict(model=model, file=filename, sha256=pin, plan=plan,
                     runtime=collect.RUNTIME, count=len(requests))
     expect(inspection == collect.line(expected), "mismatched operator receipt")
-    expect(len(requests) == collect.prefix(journal, requests) == collect.N, "incomplete first responses")
+    expect(len(requests) == collect.N and collect.prefix(journal, requests) > 0, "missing first responses")
     records = [object_from(line.decode("utf-8"), "journal") for line in journal.splitlines()]
     result, starts, ends = [], [], []
     for a, b in zip(records[::2], records[1::2], strict=True):
@@ -92,14 +98,24 @@ def reader(model, requests, inspection, journal):
         expect(starts[-1] <= ends[-1] and (len(ends) == 1 or ends[-2] <= starts[-1]),
                "nonmonotonic sequence")
         result.append(b["output"])
-    return result, ((starts[0], ends[0]), (starts[1], ends[-1]))
+    return result, list(zip(starts, ends, strict=True))
 
 
-def archive(root: Path, requests):
+def reader(model, requests, inspection, journal):
+    result, times = sequence(model, requests, inspection, journal, PLAN)
+    expect(len(result) == collect.N, "incomplete first responses")
+    return result, (times[0], (times[1][0], times[-1][1]))
+
+
+def inventory(root: Path):
     inventory = {p.relative_to(root).as_posix() for p in root.rglob("*")}
     expect(inventory == set(FILES) | set(MODELS) and all(not (root / f).is_symlink() for f in inventory),
            "unexpected inventory or link in original evidence")
-    files = {path: read_file(root / path, 512 * 1024) for path in FILES}
+    return {path: read_file(root / path, 512 * 1024) for path in FILES}
+
+
+def archive(root: Path, requests):
+    files = inventory(root)
     when = observation(files["observed.json"])
     responses, intervals = {}, {}
     for k in MODELS:

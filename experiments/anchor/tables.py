@@ -109,13 +109,17 @@ def report(result, lang):
     label = ("[English](RESULTS.md)" if cs else "[Česky](RESULTS.cs.md)")
     answer = s["decision"]["recommend_default"]
     suffix = ".cs" if cs else ""
-    add(msg("# Anchor-72 · Pomůže připomenutí pravidel pro citace?",
-            "# Anchor-72 · Does an evidence reminder help?"))
+    add(msg("# Anchor-72 II · Pomůže připomenutí pravidel pro citace?",
+            "# Anchor-72 II · Does an evidence reminder help?"))
     add(" · ".join((label, "[" + msg("Přehrát dvojice", "Replay the pairs") + f"]({LIVE}&set={lang}#{lang})",
                     "[" + msg("Plán před měřením", "Registered plan") +
-                    f"]({BASE}/tree/{receipts.REGISTRATION}/experiments/anchor)",
+                    f"]({BASE}/tree/{receipts.REGISTRATION}/experiments/anchor/series2)",
                     "[JSON](results.json)", "[" + msg("Všechny dvojice", "All pairs") +
                     "](verdicts.jsonl)", "[SHA-256](SHA256SUMS)")))
+    add(msg("Tato zpráva hodnotí pouze druhou sérii. [První série](interrupted/README.md) obsahuje přerušený "
+            "pokus u Qwen3-0.6B. Druhá série dostala předem vlastní plán a tři nové tabulky.",
+            "Only series II enters this report. [Series I](interrupted/README.md) contains an interrupted "
+            "Qwen3-0.6B attempt. Series II has a separate preregistration and three new tables."))
     add(msg(f"**Původní pokyn získal {num('A', 'exact')} bodů. S připomínkou to bylo "
             f"{num('B', 'exact')}.** Přibylo {move['fixed']} správných odpovědí a "
             f"{move['lost']} se ztratilo. Čistá změna je {delta} bodů. "
@@ -154,9 +158,9 @@ def report(result, lang):
             "and 360 equally weighted pairs. Breakdowns by model, language, table and target reuse these pairs. "
             "Never sum across breakdowns."))
     other = {"cs": msg("Čeština", "Czech"), "en": msg("Angličtina", "English"),
-             "ferries": msg("[Přívozy](ferries.csv)", "[Ferries](ferries.csv)"),
-             "silos": msg("[Sila](silos.csv)", "[Silos](silos.csv)"),
-             "probes": msg("[Sondy](probes.csv)", "[Probes](probes.csv)"),
+             "ferries": msg("[Přívozy](series2/ferries.csv)", "[Ferries](series2/ferries.csv)"),
+             "silos": msg("[Sila](series2/silos.csv)", "[Silos](series2/silos.csv)"),
+             "probes": msg("[Sondy](series2/probes.csv)", "[Probes](series2/probes.csv)"),
              "answer": msg("Přímý dotaz", "Lookup"), "conflict": msg("Rozpor", "Conflict"),
              "unknown": msg("Chybějící údaj", "Missing selector")}
     strata = [("**" + msg("Celkem", "All") + "**", total)]
@@ -260,7 +264,7 @@ def report(result, lang):
         "and preserve each specific prompt digest and response. Collection used fresh CPU ChatML contexts "
         "and a JSON grammar. The grammar restricts form while allowing factual errors. "
         "Timestamps are operator observations. Hashes check file consistency and cannot authenticate the model or the clock."))
-    add(" · ".join(("[Protokol](PROTOCOL.md)" if cs else "[Protocol](PROTOCOL.md)",
+    add(" · ".join(("[Protokol](series2/PROTOCOL.md)" if cs else "[Protocol](series2/PROTOCOL.md)",
                     "[Záznam sběru](original/observed.json)" if cs else "[Collection record](original/observed.json)",
                     f"[GitHub Actions]({BASE}/actions/runs/{receipts.RUN['id']})",
                     f"[{'Vlastní měření' if cs else 'Run your own trial'}](../../docs/prompt-trials{suffix}.md)")))

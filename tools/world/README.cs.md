@@ -19,7 +19,7 @@ Pro každou variantu otevři nový chat a zachovej první odpověď včetně Mar
 
 Vyber variantu a klikni na **Uložit chyby jako nový test**. Soukromý soubor uchová tabulku, pokyn, výběr chybných otázek a související kontroly. Vynechá původní odpovědi, jména modelů a klíč. Otevři ho jako uložený test. Do celku se počítají i kontroly, aby zůstaly pohromadě přímé dotazy se souvisejícími rozpory a při zkoušce odolnosti všechny čtyři varianty. Výběr podle chyb zkresluje odhad celkové úspěšnosti, proto nemá historii skóre.
 
-Pod **Změnil pokyn výsledek?** vyber model, tabulku a jazyk otázek. Otevřeš 12 zaznamenaných dvojic z Anchor-72. Souhrn celé studie zahrnuje 360 dvojic. Volba **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí.
+Pod **Změnil pokyn výsledek?** vyber model, tabulku a jazyk otázek. Otevřeš 12 zaznamenaných dvojic z Anchor-72 II. Souhrn celé studie zahrnuje 360 dvojic. Volba **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí.
 
 ### Volitelný automatický sběr na počítači
 

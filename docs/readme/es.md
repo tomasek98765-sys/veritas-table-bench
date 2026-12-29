@@ -78,7 +78,7 @@ Veritas marcó como incorrectas las dos respuestas a la segunda pregunta. La cif
 
 **[Pon a prueba tu IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#es)** · Empieza con tres preguntas para un máximo de cinco modelos. Abre un chat nuevo por instrucción y pega la primera respuesta sin cambios. Pulsa una barra para revisar las filas citadas. Guarda el informe como HTML o PDF.
 
-[Comparar instrucciones A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#es) · [¿Ayudó la instrucción?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#es) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Ejecutar en local con Ollama o LM Studio (EN)](../../docs/prompt-trials.md)
+[Comparar instrucciones A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#es) · [¿Ayudó la instrucción?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#es) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Ejecutar en local con Ollama o LM Studio (EN)](../../docs/prompt-trials.md)
 
 [Ver cinco modelos en la misma prueba](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#es) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

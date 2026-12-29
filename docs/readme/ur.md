@@ -80,7 +80,7 @@
 
 **[اپنے AI کو آزمائیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ur)** · شروع میں زیادہ سے زیادہ پانچ ماڈلز کو تین سوال دیں۔ ہر ہدایت کے لیے نئی چیٹ کھولیں اور پہلا جواب جوں کا توں پیسٹ کریں۔ چارٹ کی پٹی منتخب کر کے حوالہ دی گئی قطاریں دیکھیں۔ رپورٹ HTML یا PDF میں محفوظ کریں۔
 
-[ہدایات کا A/B موازنہ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ur) · [کیا ہدایت مددگار رہی؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ur) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama یا LM Studio کے ساتھ مقامی طور پر چلائیں (EN)](../../docs/prompt-trials.md)
+[ہدایات کا A/B موازنہ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ur) · [کیا ہدایت مددگار رہی؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ur) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama یا LM Studio کے ساتھ مقامی طور پر چلائیں (EN)](../../docs/prompt-trials.md)
 
 [ایک ہی ٹیسٹ میں پانچ ماڈل دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ur) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

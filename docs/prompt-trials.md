@@ -1,6 +1,6 @@
 # Did a prompt change actually help?
 
-[Česky](prompt-trials.cs.md) · [Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Replay Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Study and limitations](../experiments/anchor/RESULTS.md)
+[Česky](prompt-trials.cs.md) · [Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Replay Anchor-72 II](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Study and limitations](../experiments/anchor/RESULTS.md)
 
 Suppose two gauges show exactly the same pressure. A prompt edit can fix the citation for one gauge, lose a correct answer on the other and leave the total unchanged. Inspect the **same questions** on both sides. A gain in one place cannot cancel a new unsupported number in a safety check.
 
@@ -12,7 +12,7 @@ Suppose two gauges show exactly the same pressure. A prompt edit can fix the cit
 4. Save the private test. Select a gain, a loss or a change in unsupported numbers and inspect the row highlighted for each selector. The chart and filters refer to the current test. A report covers all its questions even with a filter active.
 5. Under **Regression test**, choose the side, then **Save failures as a new test**. Reopen this file to retest the old instruction, or try a different instruction. Test the final choice on fresh questions too.
 
-**No model handy?** Open **Did the instruction help?** under Test AI. Each Anchor-72 selection has 12 pairs for one table, model and question language. The study total covers all 360 pairs. Use **Download recorded replies** to keep a completed test or **Try with your own model** to get the same prompts with no answers. Changing the interface language leaves the measured question language alone.
+**No model handy?** Open **Did the instruction help?** under Test AI. Each Anchor-72 II selection has 12 pairs for one table, model and question language. The study total covers all 360 pairs. Use **Download recorded replies** to keep a completed test or **Try with your own model** to get the same prompts with no answers. Changing the interface language leaves the measured question language alone.
 
 ## Read the evidence
 
@@ -53,7 +53,7 @@ For a preflight, replace `--out run-ollama` or `--out run-lm-studio` with `--che
 - **Ollama** defaults to port 11434. Check `ollama list`. The client records the advertised model manifest digest and server version.
 - **LM Studio** defaults to port 1234. Start its local server and load a local LLM. Use the ID from the local model list. The client needs both `/v1/models` and the native `/api/v1/models` interface. It records an identity digest. The server supplies no verified weight hash here. Record your own file digest and software version separately.
 - A different loopback port is available via `--port`. Remote URLs, proxy discovery, redirects, API keys, model downloads, tools and automatic retries are unsupported. Use a trusted, isolated local setup. Keep authentication on if your service requires it and use file capture below instead.
-- Requests use one user message, temperature 0, seed 1701, a 512-token generation cap and a 180-second socket timeout. Use `--max-tokens` and `--timeout` as needed. Backends may ignore a setting. Ensure the entire prompt fits. Each pair alternates A-first and B-first across questions. This order differs from Anchor-72’s registered order.
+- Requests use one user message, temperature 0, seed 1701, a 512-token generation cap and a 180-second socket timeout. Use `--max-tokens` and `--timeout` as needed. Backends may ignore a setting. Ensure the entire prompt fits. Each pair alternates A-first and B-first across questions. This order differs from Anchor-72 II’s registered order.
 - `--json-schema` optionally requests the five fields on both sides, with no correct ID, value or evidence supplied. It changes generation conditions. Record the choice. Some engines still emit pretty-printed JSON. The strict single-line rule remains in force.
 
 Open **run-ollama/result/test.json** with **Resume or open a test** in the guide. For LM Studio use **run-lm-studio/** throughout. Preserve the original blank test, **run.json**, **journal/** and **result/** together. Keep the printed receipt SHA-256 separately. A completed run can include failures.

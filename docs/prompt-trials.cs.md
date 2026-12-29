@@ -1,6 +1,6 @@
 # Pomohl nový pokyn modelu?
 
-[English](prompt-trials.md) · [Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Přehrát Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Výsledky a omezení](../experiments/anchor/RESULTS.cs.md)
+[English](prompt-trials.md) · [Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Přehrát Anchor-72 II](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Výsledky a omezení](../experiments/anchor/RESULTS.cs.md)
 
 Dvě měřidla ukazují stejný tlak. Po změně zadání model u prvního měřidla opraví citaci a u druhého ji pokazí. Celkové skóre zůstane stejné. Proto je užitečné porovnat **tutéž otázku** s oběma pokyny. Zvlášť zkontroluj každé nově uvedené číslo, pro které chybí podklad.
 
@@ -12,7 +12,7 @@ Dvě měřidla ukazují stejný tlak. Po změně zadání model u prvního měř
 4. Ulož soukromý test. Vyber získaný nebo ztracený bod či změnu u nepodložených čísel a prohlédni si řádky přiřazené podle kódu a podle názvu. Graf a filtr se týkají právě otevřeného testu. Stažený přehled pokrývá celý test i při zapnutém filtru.
 5. V části **Opakovaný test** vyber variantu a klikni na **Uložit chyby jako nový test**. Soubor znovu otevři s původním pokynem nebo vyzkoušej jiný. Konečnou volbu si ověř i na nových otázkách.
 
-**Chceš začít bez modelu?** V části Test AI klikni na **Změnil pokyn výsledek?** Pro každou kombinaci tabulky, modelu a jazyka otázek uvidíš 12 dvojic z Anchor-72. Souhrn celé studie zahrnuje 360 dvojic. Volba **Stáhnout zaznamenané odpovědi** uloží vyplněný test. **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí. Změnou jazyka aplikace se jazyk měřených otázek nezmění.
+**Chceš začít bez modelu?** V části Test AI klikni na **Změnil pokyn výsledek?** Pro každou kombinaci tabulky, modelu a jazyka otázek uvidíš 12 dvojic z Anchor-72 II. Souhrn celé studie zahrnuje 360 dvojic. Volba **Stáhnout zaznamenané odpovědi** uloží vyplněný test. **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí. Změnou jazyka aplikace se jazyk měřených otázek nezmění.
 
 ## Jak číst chyby
 
@@ -53,7 +53,7 @@ Před spuštěním můžeš nahradit `--out run-ollama` či `--out run-lm-studio
 - **Ollama** používá port 11434. Název zjistíš příkazem `ollama list`. Veritas zaznamená ohlášený otisk manifestu modelu a verzi serveru.
 - **LM Studio** používá port 1234. Spusť místní server a načti místní model. Zadej ID z výpisu modelů. Veritas potřebuje rozhraní `/v1/models` a `/api/v1/models`. Zaznamená otisk údajů o modelu. Ověřený otisk vah tu server neposkytuje. Ulož si zvlášť vlastní otisk souboru a verzi programu.
 - Jiný místní port nastav přes `--port`. Veritas nepřijímá vzdálené adresy ani klíče API, nepoužívá proxy, nesleduje přesměrování, nestahuje modely, nespouští nástroje a neopakuje pokusy. Pokud služba vyžaduje ověření uživatele, nech ho zapnuté a použij níže popsaný přenos soubory.
-- Každý pokus posílá jednu uživatelskou zprávu. Požaduje teplotu 0, seed 1701, nejvýše 512 nových tokenů a časový limit síťové operace 180 sekund. Velikost výstupu a čas lze změnit přes `--max-tokens` a `--timeout`. Některé služby mohou nastavení ignorovat. Zkontroluj, že se vejde celé zadání. U po sobě jdoucích otázek se střídá pořadí A/B a B/A. Studie Anchor-72 používá vlastní předem určené pořadí.
+- Každý pokus posílá jednu uživatelskou zprávu. Požaduje teplotu 0, seed 1701, nejvýše 512 nových tokenů a časový limit síťové operace 180 sekund. Velikost výstupu a čas lze změnit přes `--max-tokens` a `--timeout`. Některé služby mohou nastavení ignorovat. Zkontroluj, že se vejde celé zadání. U po sobě jdoucích otázek se střídá pořadí A/B a B/A. Studie Anchor-72 II používá vlastní předem určené pořadí.
 - Přepínač `--json-schema` vyžádá u obou variant strukturu pěti polí bez správného ID, hodnoty a důkazů. Změní podmínky generování. Použití si poznamenej. I pak může server vytvořit víceřádkový JSON. Podmínka jediného řádku stále platí.
 
 V průvodci vyber **Pokračovat v uloženém testu** a otevři **run-ollama/result/test.json**. Pro LM Studio používej složku **run-lm-studio/**. Společně uchovej původní prázdný test, **run.json**, **journal/** a **result/**. Vypsaný otisk SHA-256 potvrzení ulož odděleně. I dokončený běh může obsahovat chyby.

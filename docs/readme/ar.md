@@ -80,7 +80,7 @@
 
 **[اختبر نموذج الذكاء الاصطناعي لديك](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ar)** · ابدأ بثلاثة أسئلة لما يصل إلى خمسة نماذج. افتح محادثة جديدة لكل طلب والصق الإجابة الأولى كما هي. اضغط على أحد أشرطة الرسم للتحقق من الصفوف المذكورة. احفظ التقرير بصيغة HTML أو PDF.
 
-[مقارنة التعليمات A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ar) · [هل أفادت التعليمات؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ar) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [التشغيل محليًا عبر Ollama أو LM Studio (EN)](../../docs/prompt-trials.md)
+[مقارنة التعليمات A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ar) · [هل أفادت التعليمات؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ar) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [التشغيل محليًا عبر Ollama أو LM Studio (EN)](../../docs/prompt-trials.md)
 
 [عرض خمسة نماذج في الاختبار نفسه](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ar) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

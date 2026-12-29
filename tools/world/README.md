@@ -19,7 +19,7 @@ Start each side in a fresh conversation. Keep the unedited first reply, includin
 
 Choose **Save failures as a new test** for one side. The private file retains the table, instruction, target questions and paired controls. It omits past replies, model names and the scoring key. Reopen it like a saved test. The totals include controls to preserve linked lookups and conflicts, and all four variants in a stability test. The filtered set is unsuitable for estimating general performance, so it has no history panel.
 
-Under **Did the instruction help?**, select a model, table and question language to inspect 12 recorded pairs from Anchor-72. Check the 360-pair total separately. **Try with your own model** opens the same inputs with no replies.
+Under **Did the instruction help?**, select a model, table and question language to inspect 12 recorded pairs from Anchor-72 II. Check the 360-pair total separately. **Try with your own model** opens the same inputs with no replies.
 
 ### Optional automatic collection on this computer
 

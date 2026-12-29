@@ -160,7 +160,7 @@ class Readmes(unittest.TestCase):
             anchor = f"{DEMO}?guide=anchor&set={question_lang}#{code}"
             self.assertEqual([name for name, url in links if url == anchor], [copy["anchorOpen"]], code)
             self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links
-                              if name == "Anchor-72 · EN/CS"], [ROOT / "experiments/anchor" / evidence])
+                              if name == "Anchor-72 II · EN/CS"], [ROOT / "experiments/anchor" / evidence])
             intro = "prompt-trials.cs.md" if code == "cs" else "prompt-trials.md"
             self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links
                               if name.startswith(copy["localGuide"])], [ROOT / "docs" / intro])

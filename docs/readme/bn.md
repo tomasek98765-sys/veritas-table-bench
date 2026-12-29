@@ -78,7 +78,7 @@ Veritas দ্বিতীয় প্রশ্নের দুটি উত্
 
 **[নিজের AI পরীক্ষা করুন](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#bn)** · শুরুতে সর্বোচ্চ পাঁচটি মডেলকে তিনটি প্রশ্ন করুন। প্রতিটি নির্দেশের জন্য নতুন চ্যাট খুলুন এবং প্রথম উত্তরটি অপরিবর্তিত অবস্থায় পেস্ট করুন। চার্টের একটি বার বেছে নিয়ে উল্লিখিত সারিগুলো যাচাই করুন। প্রতিবেদনটি HTML বা PDF হিসেবে সংরক্ষণ করুন।
 
-[নির্দেশের A/B তুলনা](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#bn) · [নির্দেশ কাজে লেগেছে কি?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#bn) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama বা LM Studio দিয়ে স্থানীয়ভাবে চালান (EN)](../../docs/prompt-trials.md)
+[নির্দেশের A/B তুলনা](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#bn) · [নির্দেশ কাজে লেগেছে কি?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#bn) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama বা LM Studio দিয়ে স্থানীয়ভাবে চালান (EN)](../../docs/prompt-trials.md)
 
 [একই পরীক্ষায় পাঁচটি মডেল দেখুন](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#bn) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

@@ -56,7 +56,7 @@ const GuideReport=(()=>{
     mark(section,S.ui);
     const title=view.anchor||view.relay||view.study?t.archiveTitle:t.reviewResults;
     const brand=el("header","gr-head",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
-      el("span","",view.anchor?bdi("Anchor-72","ltr"):view.relay?bdi("Relay-48","ltr"):
+      el("span","",view.anchor?bdi("Anchor-72 II","ltr"):view.relay?bdi("Relay-48","ltr"):
         view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
     section.append(brand,el("h1","",title));
     if(view.anchor) section.append(el("p","",t.anchorNote),el("p","",t.anchorDesign),

@@ -65,9 +65,9 @@ def welcome(lang: str) -> bytes:
             "Choose Test AI to compare up to five models. Use a fresh chat for each question and paste back "
             "the first reply. Save the results as HTML or PDF."),
         msg("V části Test AI vyber „Porovnat pokyny A/B“. U stejného modelu změň jen pokyn a zkontroluj zisky i ztráty. "
-            "Kliknutím na „Změnil pokyn výsledek?“ otevřeš skutečné odpovědi z Anchor-72.",
+            "Kliknutím na „Změnil pokyn výsledek?“ otevřeš skutečné odpovědi z Anchor-72 II.",
             "In Test AI, choose “Compare prompts A/B”. Change one instruction for the same model and check gains and losses. "
-            "Choose “Did the instruction help?” to see the original replies in Anchor-72."),
+            "Choose “Did the instruction help?” to see the original replies in Anchor-72 II."),
         msg("V Relay-48 vyber sloupec grafu a ověř citace i po obrácení pořadí řádků.",
             "In Relay-48, choose a bar to check citations after reversing the rows."),
         msg("Zvol „Přehrát chybu AI“. U všech 48 otázek můžeš přepínat mezi uloženými odpověďmi. "

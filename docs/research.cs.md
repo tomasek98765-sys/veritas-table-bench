@@ -2,11 +2,13 @@
 
 [English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md) · [Dvojice Qwen2.5](../experiments/matched/README.cs.md)
 
-## Anchor-72
+## Anchor-72 II
 
 [Přehrát porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Výsledky a kontrola](../experiments/anchor/RESULTS.cs.md) · [Vlastní pokyny A/B](prompt-trials.cs.md)
 
 Porovnej původní pokyn s připomínkou ID a pravidel pro citace. Pět místních modelů odpovídalo na dotazy ke třem novým smyšleným tabulkám v češtině a angličtině. V přehledu odliš 360 dvojic celé studie od 12 dvojic vybraných podle modelu, tabulky a jazyka.
+
+[Přerušená první série](../experiments/anchor/interrupted/README.md) má vlastní záznam. Žádné její odpovědi se do druhé série nezapočítaly.
 
 ## Relay-48
 

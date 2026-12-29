@@ -78,7 +78,7 @@ Veritas отклонил оба ответа на второй вопрос. Ч�
 
 **[Проверьте свой ИИ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#ru)** · Начните с трёх вопросов для одной или нескольких моделей, максимум пяти. Откройте новый чат для каждого задания и вставьте первый ответ без изменений. Нажмите на полосу диаграммы, чтобы проверить указанные строки. Сохраните отчёт в HTML или PDF.
 
-[Сравнить инструкции A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ru) · [Помогла ли инструкция?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ru) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Запустить локально через Ollama или LM Studio (EN)](../../docs/prompt-trials.md)
+[Сравнить инструкции A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ru) · [Помогла ли инструкция?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ru) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Запустить локально через Ollama или LM Studio (EN)](../../docs/prompt-trials.md)
 
 [Посмотреть пять моделей в одном тесте](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ru) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 

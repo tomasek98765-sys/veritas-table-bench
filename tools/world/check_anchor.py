@@ -97,7 +97,7 @@ def verify(browser, data: bytes, *, hosted, result):
         for compact in (True, False):
             tab.set_checked("#guide-summary-only", compact)
             html = download(tab, "guide-report").decode()
-            require("Anchor-72" in html and f"{original}/test.json · SHA-256 · {digest(raw)}" in html,
+            require("Anchor-72 II" in html and f"{original}/test.json · SHA-256 · {digest(raw)}" in html,
                     "identify the exact public packet")
             require(("<pre" not in html) and ('class="gr-item"' in html) != compact,
                     "no raw replies in the default report")

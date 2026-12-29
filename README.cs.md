@@ -78,7 +78,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 **[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Začni třemi otázkami pro jeden až pět modelů. Každé zadání pošli do nového chatu a vlož první odpověď beze změn. V grafu vyber chybu a zkontroluj citované řádky. Přehled si ulož jako HTML nebo PDF.
 
-[Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Změnil pokyn výsledek?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Anchor-72 · EN/CS](experiments/anchor/RESULTS.cs.md)
+[Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Změnil pokyn výsledek?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.cs.md)
 
 Stejnému modelu pošli původní a upravené zadání. Zkontroluj zisky, ztráty i nová nepodložená čísla. Chybné případy si můžeš uložit jako soukromý test. [Místní spuštění v aplikaci Ollama nebo LM Studio](docs/prompt-trials.cs.md).
 

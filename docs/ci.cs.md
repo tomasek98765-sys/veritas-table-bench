@@ -24,12 +24,14 @@ Očekávej kód **1**, dvanáct ztracených správných odpovědí a dvanáct ne
 
 ## Anchor-72
 
+Použij pouze druhou sérii. [Záznam první série](../experiments/anchor/interrupted/README.md) obsahuje přerušený pokus.
+
 Zkontroluj [zveřejněné odpovědi](../experiments/anchor/RESULTS.cs.md) bez modelu. Po ověření všech pokusů načti 12 českých dvojic pro přívozy a konfiguraci A (Qwen2.5-0.5B). Písmeno ve jménu složky označuje model. Písmena v názvech souborů odpovědí označují původní a upravený pokyn.
 
 ~~~sh
 python -BS -m experiments.anchor.verify --out runs/anchor
-python -BS -m veritas.world diagnose runs/anchor/A/ferries/cs/blank.json --answers runs/anchor/A/ferries/cs/captures/A.jsonl runs/anchor/A/ferries/cs/captures/B.jsonl --requests-sha256 c234577e00e119d2810f5d0bbf49809c8ee2335d1cc0ebffc98ccf40672577fb --out runs/ferries
-python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 c234577e00e119d2810f5d0bbf49809c8ee2335d1cc0ebffc98ccf40672577fb --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
+python -BS -m veritas.world diagnose runs/anchor/A/ferries/cs/blank.json --answers runs/anchor/A/ferries/cs/captures/A.jsonl runs/anchor/A/ferries/cs/captures/B.jsonl --requests-sha256 28d0511862ee60782a1c3f0d3e155e95d3304b979df11e5ca49e3c56eeba7ad9 --out runs/ferries
+python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 28d0511862ee60782a1c3f0d3e155e95d3304b979df11e5ca49e3c56eeba7ad9 --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
 ~~~
 
 Poslední příkaz má záměrně přísné podmínky. I změna mezi dvěma neúspěchy může nově uvést nepodložené číslo. `--max-new-unsupported 0` ji odmítne. `--max-invalid 0` hlídá i případ, kdy se číslo přestane počítat kvůli neplatnému výstupu B. Soubor **diagnostics.json** je soukromý. Do sdílených výstupů CI dávej pouze zkontrolované souhrny. [Vlastní porovnání a místní běh](prompt-trials.cs.md).

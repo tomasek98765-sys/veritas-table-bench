@@ -50,7 +50,7 @@ INTRO = """Veritas Table Bench 1.6.0   /   Offline collection
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Pro cvičení a vlastní tabulku ve 14 jazycích otevři languages/Veritas-Languages.html.
-V části Test AI zvol Porovnat pokyny A/B nebo otevři záznamy Anchor-72.
+V části Test AI zvol Porovnat pokyny A/B nebo otevři záznamy Anchor-72 II.
 Místní běh přes Ollamu nebo LM Studio popisuje languages/README.cs.md.
 Přes Test AI otevři Relay-48 a porovnej pět modelů na stejných otázkách.
 Zvol „Přehrát chybu AI“ nebo otevři návod v languages/index.cs.html.
@@ -72,7 +72,7 @@ Příkazy z návodů spouštěj ze složky developer, pokud není uvedeno jinak.
 English
 Extract the entire folder and open index.html.
 For practice and custom tables in 14 languages open languages/Veritas-Languages.html.
-In Test AI choose Compare prompts A/B or replay Anchor-72.
+In Test AI choose Compare prompts A/B or replay Anchor-72 II.
 For Ollama or LM Studio, see languages/README.md.
 In Test AI, open Relay-48 to compare five recorded models on identical questions.
 Choose “Replay the AI error” or read the guide in languages/index.html.
@@ -133,7 +133,7 @@ Rebuild the studies and demos from the original replies
 cd developer
 python -BS -m tools.recheck --collection
 
-Anchor-72 · Přepočet bez spuštění modelů / Recheck without running models
+Anchor-72 II · Přepočet bez spuštění modelů / Recheck without running models
 python -BS -m experiments.anchor.verify
 experiments/anchor/RESULTS.cs.md · experiments/anchor/RESULTS.md
 

@@ -82,12 +82,12 @@ const GuideAnchor=(()=>{
   function show(main,source,linked,change,back,begin) {
     const key=path(source);
     main.append(button(t.back,"guide-return",back,"link","back"),
-      heading(bdi("Anchor-72","ltr"),t.anchorNote),overview(),controls(source,change));
+      heading(bdi("Anchor-72 II","ltr"),t.anchorNote),overview(),controls(source,change));
     function paintStudy(view) {
       GuideReview.screen(main,view);
       const save=button(t.anchorSave,"anchor-save",async()=>{
         const raw=await task(()=>G.save(view.state));
-        download("Anchor-72-"+key.replaceAll("/","-")+".json",raw);
+        download("Anchor-72-II-"+key.replaceAll("/","-")+".json",raw);
       },"outline","down");
       const start=button(t.anchorTry,"anchor-begin",async()=>{
         const blank=await task(()=>T.design(D.rows[source.table],source.code,"all",["",WorldData.reminders[source.code]]));

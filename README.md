@@ -78,7 +78,7 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 **[Test your own AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en)** · Start with three questions for up to five models. Use a fresh chat for every prompt and paste back the first reply unchanged. Select a bar to check the cited rows. Save a report as HTML or PDF.
 
-[Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Did the instruction help?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Anchor-72 · EN/CS](experiments/anchor/RESULTS.md)
+[Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Did the instruction help?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.md)
 
 Give the same model two versions of each prompt. Inspect the gains, losses and new unsupported numbers. Save failures as a private regression test. [Run locally with Ollama or LM Studio](docs/prompt-trials.md).
 

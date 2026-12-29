@@ -14,7 +14,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 WHEEL = "bf2b44ac541497d6f2b6729b528e2450d07acc90ccb57dadb1a84ff35154ded1"
-PLAN = "03f6a37c9a616b66f00e633f90dbd109c52cf95b9dd84debe148bff6f5af4169"
+INITIAL = "03f6a37c9a616b66f00e633f90dbd109c52cf95b9dd84debe148bff6f5af4169"
+PLAN = "aca30f63319f9bbfcee9e129a2aa113fa0478bfce093798eba38408022096e12"
 HOME = Path(__file__).resolve().parent
 
 
@@ -35,16 +36,17 @@ def read(path, pin=None):
     return data
 
 
-def prepare():
+def prepare(initial=False):
     from veritas import __version__
     from veritas.protocol import Requests
     from veritas.world.engine import build, parse_csv
 
     check(__version__ == "1.5.0", "wrong scorer")
-    plan = json.loads(read("plan.json", PLAN))
-    inputs = {k: read(k, v) for k, v in plan["inputs"].items()}
-    prompts = read("requests.jsonl", plan["requests_sha256"])
-    refs = read("reference.jsonl", plan["reference_sha256"])
+    folder = "" if initial else "series2/"
+    plan = json.loads(read(folder + "plan.json", INITIAL if initial else PLAN))
+    inputs = {k: read(k if k == "notes.json" else folder + k, v) for k, v in plan["inputs"].items()}
+    prompts = read(folder + "requests.jsonl", plan["requests_sha256"])
+    refs = read(folder + "reference.jsonl", plan["reference_sha256"])
     pairs = list(zip(prompts.splitlines(), refs.splitlines(), strict=True))
     notes = json.loads(inputs["notes.json"])
     ticket = {}
@@ -74,6 +76,47 @@ def prepare():
                 projects[table, lang, side] = replace(base, packet=Requests.create(moved))
     check(len(used) == 144, "not all registered prompts were reconstructed")
     return projects, ticket
+
+
+def interrupted(projects, ticket):
+    """Compare only observable individual verdicts. There is no score for an absent reply."""
+    from veritas.scoring import _errors
+    from veritas.submission import parse_reply
+
+    summary = json.loads(read("interrupted/coverage.json"))
+    ledger = read("interrupted/attempts.jsonl", summary["attempts_sha256"])
+    saved = [json.loads(v) for v in ledger.splitlines()]
+    check(len(saved) == 720 and summary["paired_analysis"] == "withheld", "wrong coverage")
+    by_slot = {(row["model"], row["attempt"]): row for row in saved}
+    check(len(by_slot) == len(saved), "repeated position")
+    completed = 0
+    for model in "ABCDE":
+        name = f"{model}/journal.jsonl"
+        events = [json.loads(v) for v in read("interrupted/original/" + name,
+                                             summary["originals"][name]).splitlines()]
+        for (table, lang, side), project in projects.items():
+            for c, req in zip(project.cases, project.packet.records, strict=True):
+                n, original, _ = ticket[c["id"], side]
+                row = by_slot[model, n]
+                check((row["id"], row["arm"], row["table"], row["language"], row["routing"]) ==
+                      (c["id"], side, table, lang, original["id"]), "first series alignment")
+                if 2*n > len(events):
+                    state = "unresolved" if 2*n-1 == len(events) else "unstarted"
+                    check(row["grade"] is None and row["state"] == state, "unexpected missing grade")
+                    continue
+                before, after = events[2*n-2:2*n]
+                check(before["begin"] == original["id"] == after["end"] and
+                      before["pin"] == req["prompt_sha256"], "unexpected journal line")
+                reply = dict(id=c["id"], prompt_sha256=req["prompt_sha256"],
+                             outcome="response", output=after["output"])
+                pred, failure = parse_reply(reply)
+                errors = [failure] if failure else _errors(c["gold"], pred)
+                grade = row["grade"]
+                check(row["state"] == "observed" and grade["errors"] == errors and
+                      grade["failure"] == failure and grade["exact"] == (not errors), "first series grade")
+                completed += 1
+    check(completed == summary["coverage"]["completed"] < 720, "first series count")
+    print(f"Veritas 1.5.0 | series I | {completed} individual verdicts matched | incomplete")
 
 
 def replay(projects, ticket):
@@ -110,7 +153,7 @@ def replay(projects, ticket):
                 totals[side] += item["passed"]
     check(len(seen) == 720 and all(summary["total"][k]["exact"] == [n, 360] for k, n in totals.items()),
           "the 1.5 totals differ")
-    print(f"Veritas 1.5.0 | 720 verdicts matched | A {totals['A']}/360 | B {totals['B']}/360")
+    print(f"Veritas 1.5.0 | series II | 720 verdicts matched | A {totals['A']}/360 | B {totals['B']}/360")
 
 
 def main():
@@ -128,9 +171,12 @@ def main():
         path = Path(work) / "original.whl"
         path.write_bytes(data)
         sys.path.insert(0, str(path))
+        initial = prepare(initial=True)
         projects, ticket = prepare()
-        print("Veritas 1.5.0 | 144 registered prompts and reference answers matched")
+        check(not set(ticket) & set(initial[1]), "reused input")
+        print("Veritas 1.5.0 | 144 + 144 disjoint registered prompts and reference answers matched")
         if not args.inputs_only:
+            interrupted(*initial)
             replay(projects, ticket)
 
 

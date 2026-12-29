@@ -41,7 +41,7 @@ class AnchorDelivery(unittest.TestCase):
                                       or p.name == "SHA256SUMS")}
         check_anchor(source)
         self.assertIn("experiments/anchor/PROTOCOL.md", source)
-        self.assertEqual(len([name for name in source if name.endswith("/journal.jsonl")]), 5)
+        self.assertEqual(len([name for name in source if name.endswith("/journal.jsonl")]), 10)
         for path in source:
             with self.subTest(path=path):
                 with self.assertRaisesRegex(ValueError, "Anchor-72"):

@@ -2,11 +2,13 @@
 
 [Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md) · [Paired Qwen2.5 study](../experiments/matched/README.md)
 
-## Anchor-72
+## Anchor-72 II
 
 [Replay the comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Evidence and checks](../experiments/anchor/RESULTS.md) · [Try your own prompts](prompt-trials.md)
 
 Compare the original instruction with a reminder about the question ID and citations. Five local configurations used three new fictional tables in Czech and English. The study covers 360 pairs. A selected model, table and language shows 12 pairs.
+
+The [interrupted first series](../experiments/anchor/interrupted/README.md) has its own record. All replies in the second series were collected separately.
 
 ## Relay-48
 

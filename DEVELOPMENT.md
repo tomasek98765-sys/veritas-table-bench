@@ -6,9 +6,10 @@ From a clean source checkout use Python 3.10+ and new output directories. The co
 
 ~~~sh
 python -BS -m experiments.anchor.retrospective
+python -BS -m experiments.anchor.interrupted
 python -BS -m experiments.anchor.verify --out runs/anchor
 python -BS -m experiments.anchor.tables
-python -BS -m unittest -v experiments.anchor.test_plan experiments.anchor.test_audit experiments.anchor.test_results experiments.anchor.test_ui
+python -BS -m unittest -v experiments.anchor.test_plan experiments.anchor.series2.test_plan experiments.anchor.test_interrupted experiments.anchor.test_audit experiments.anchor.test_results experiments.anchor.test_ui
 python -BS -m unittest -v tests.test_prompt_trial tests.test_world_trial_browser tests.test_trial_program tests.test_world_local tests.test_anchor_delivery
 python -BS -m tools.world.page
 git diff --exit-code -- Veritas-Languages.html
@@ -20,7 +21,7 @@ python -B -m tools.world.check_ui --hosted --out runs/hosted-ui
 python -B -m tools.ci_suite --workers 2
 ~~~
 
-Always check the recorded replies against the [registered Anchor inputs](experiments/anchor/PROTOCOL.md). Keep routing tickets outside the model prompt. Test failures, wrong-ID responses and invalid replacements explicitly. The UI must reproduce each side’s prompt digest and individual verdict, in addition to the counts. Private exports use the original session. A new failure subset contains the selected input rows, instructions and evaluation controls with no previous replies. Keep native collection and first-attempt journals outside the checkout unless they belong to the approved public study.
+Always check the recorded replies against the [second registration](experiments/anchor/series2/PROTOCOL.md) for all 360 matched pairs. Verify the [interrupted first registration](experiments/anchor/PROTOCOL.md) separately, including the unresolved start and all original prefixes. Keep routing tickets outside the model prompt. Test failures, wrong-ID responses and invalid replacements explicitly. The UI must reproduce each side’s prompt digest and individual verdict, in addition to the counts. Private exports use the original session. A new failure subset contains the selected input rows, instructions and evaluation controls with no previous replies. Keep native collection and first-attempt journals outside the checkout unless they belong to the approved public study.
 
 For the release bundle, follow [the build procedure](CONTRIBUTING.md#build-the-download-locally). Run `python -B -m tools.check_delivery ../Veritas-1.6.0` against the extracted full archive, then recheck its **developer/** copy of the study. Use the clean 0.3.0 binaries and preserve previous releases. The builder validates the wheel against the source before giving the ZIP entries a fixed order, timestamp and regular-file mode. With the same tool versions and Git commit, compare the five files from two clean builds under different file creation masks. Keep the actual output directories private.
 

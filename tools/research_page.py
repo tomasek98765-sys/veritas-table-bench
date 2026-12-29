@@ -223,7 +223,7 @@ def render(lang, data, signal, wheel, order, placement, names):
                         "Zvol „Přehrát chybu AI“ a porovnej dvě měřidla s údajem 99,32 kPa. Původní otázky jsou česky a anglicky.")}</p>
     <div class="links quick">
       <a href="languages/Veritas-Languages.html?guide=trial#{lang}">{tr("Compare prompts A/B", "Porovnat pokyny A/B")}</a>
-      <a href="languages/Veritas-Languages.html?guide=anchor&amp;set={lang}#{lang}">{tr("Replay Anchor-72", "Přehrát Anchor-72")}</a>
+      <a href="languages/Veritas-Languages.html?guide=anchor&amp;set={lang}#{lang}">{tr("Replay Anchor-72 II", "Přehrát Anchor-72 II")}</a>
       <a href="languages/index{suffix}">{tr("Language guide", "Průvodce jazyky")}</a>
       <a href="explore/FirstSteps{suffix}">{tr("Three questions in English", "Tři otázky česky")}</a>
       <a href="guides/lab{suffix}">{tr("Compare two systems", "Porovnat dva systémy")} · Python</a>

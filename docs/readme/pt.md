@@ -78,7 +78,7 @@ O Veritas rejeitou as duas respostas à segunda pergunta. O valor correspondia �
 
 **[Teste sua própria IA](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#pt)** · Comece com três perguntas para até cinco modelos. Abra uma nova conversa para cada instrução e cole a primeira resposta sem alterações. Selecione uma barra para conferir as linhas citadas. Salve o relatório em HTML ou PDF.
 
-[Comparar instruções A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#pt) · [A instrução ajudou?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#pt) · [Anchor-72 · EN/CS](../../experiments/anchor/RESULTS.md) · [Executar localmente com Ollama ou LM Studio (EN)](../../docs/prompt-trials.md)
+[Comparar instruções A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#pt) · [A instrução ajudou?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#pt) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Executar localmente com Ollama ou LM Studio (EN)](../../docs/prompt-trials.md)
 
 [Ver cinco modelos no mesmo teste](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#pt) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
