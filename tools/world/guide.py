@@ -66,6 +66,28 @@ def labels() -> dict:
     return entries
 
 
+def replay_script(relay_data: dict, anchor_data: dict) -> str:
+    """Share repeated text across 1,200 recordings without parsing or repairing a reply."""
+    strings = {}
+
+    def compact(block):
+        # A literal split / join also preserves escapes, spacing, empty strings
+        # and unfinished answers. The browser checks the full test digest next.
+        outputs = [[[strings.setdefault(part, len(strings)) for part in raw.split('"')]
+                    for raw in run] for run in block["outputs"]]
+        return dict(block, outputs=outputs)
+
+    first = dict(relay_data, languages={key: compact(v) for key, v in relay_data["languages"].items()})
+    second = dict(anchor_data, sessions={key: compact(v) for key, v in anchor_data["sessions"].items()})
+    return """const [RelayData,AnchorData]=(()=>{
+  const [words,relay,anchor]=""" + script_data([list(strings), first, second]) + """;
+  for(const block of [...Object.values(relay.languages),...Object.values(anchor.sessions)]) {
+    block.outputs=block.outputs.map(run=>run.map(parts=>parts.map(i=>words[i]).join('"')));
+  }
+  return [relay,anchor];
+})();"""
+
+
 def script(ui: dict) -> str:
     words = labels()
     if any(set(words[code]) & set(ui[code]) for code in LANGUAGES):
@@ -75,8 +97,7 @@ def script(ui: dict) -> str:
         raise ValueError("unexpected report stylesheet")
     fingerprint = b64encode(sha256(style.encode()).digest()).decode("ascii")
     return "\n".join(("const GuideWords=" + script_data(words) + ";",
-                      "const RelayData=" + script_data(relay.build()) + ";",
-                      "const AnchorData=" + script_data(anchor.build()) + ";",
+                      replay_script(relay.build(), anchor.build()),
                       "const GuideReportStyle=" + script_data("<style>" + style + "</style>") + ";",
                       "const GuideReportHash=" + script_data(fingerprint) + ";",
                       *(read_file(HERE / name).decode() for name in SOURCES)))
