@@ -104,7 +104,11 @@ def private_file(path):
 
 
 def deliver(path, parts):
-    with _new_output(path, private=True) as out:
+    with _new_output(path) as out:
+        # This fresh stage is still inside a private TemporaryDirectory. Restrict it
+        # before writing content without touching the 0.3.0 operator or existing paths.
+        if os.name == "posix":
+            out.chmod(0o700)
         for name, body in {**parts, "SHA256SUMS": inventory(parts)}.items():
             dest = out / name
             dest.parent.mkdir(mode=0o700, exist_ok=True)
