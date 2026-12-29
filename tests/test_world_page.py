@@ -10,6 +10,7 @@ from veritas.world import LANGUAGES
 from veritas.world.catalog import CATALOG
 from tools.world.page import SUPPORT, interface, page
 from tools.world.portable import HERE, PAGE, ROOT, script_data
+from tools.world.review_fields import check_terms, inventory
 from tools.world.review_page import review
 
 
@@ -138,9 +139,25 @@ class WorldPageTests(unittest.TestCase):
         self.assertNotRegex(data, r'href="(?!#)')
         self.assertEqual(set(dom.ids), {"top", *LANGUAGES})
         self.assertEqual(len(dom.details), 1 + 7 * len(LANGUAGES))
-        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 173 + 11))
+        fields = inventory()
+        exercise = ["text", "structured"] + [
+            f"{k}.{i}" for k in ("question", "alternate", "explain") for i in range(1, 4)]
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 174 + 11))
         for code in LANGUAGES:
             self.assertEqual(data.count(code + " · SHA-256 · "), 1)
+            block = data.split(f'<section id="{code}">', 1)[1].split("</section>", 1)[0]
+            actual = re.findall(r'<div class="entry"><code>([^<]+)</code>', block)
+            expected = [f"{area}.{k}" for area, group in fields[code].items() for k in group]
+            self.assertCountEqual(actual, exercise + expected, code)
+
+    def test_translation_rejects_reversing_the_prompt_comparison(self):
+        for code, fields in inventory().items():
+            labels = fields["guide"]
+            for first, last in (("invalidBefore", "invalidAfter"), ("newUnsafe", "resolvedUnsafe")):
+                with self.subTest(code=code, field=first):
+                    changed = dict(fields, guide={**labels, first: labels[last]})
+                    with self.assertRaisesRegex(ValueError, "wrong comparison side"):
+                        check_terms(code, changed)
 
     def test_assets_and_notices_present(self):
         for name in ("csv", "score", "build"):

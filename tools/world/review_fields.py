@@ -28,6 +28,10 @@ def check_terms(code, groups):
                     or "\ufffd" in value or unicodedata.normalize("NFC", value) != value):
                 raise ValueError(f"{code}: unsafe or unnormalized {name}.{key}")
     help_text = groups["guide"]
+    for field, arm in (("invalidBefore", "A"), ("invalidAfter", "B"),
+                       ("newUnsafe", "B"), ("resolvedUnsafe", "A")):
+        if re.findall(r"\b[AB]\b", help_text[field]) != [arm]:
+            raise ValueError(f"{code}: wrong comparison side in {field}")
     for key in ("trialHint", "trialInvalid", "trialExample"):
         if help_text[key].count("{qid}") != 1:
             raise ValueError(f"{code}: question-ID placeholder changed in {key}")

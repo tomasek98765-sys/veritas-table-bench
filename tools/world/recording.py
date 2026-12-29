@@ -17,7 +17,7 @@ from veritas.protocol import Study, digest, read_file, suites
 from veritas.world import LANGUAGES
 from .board import ARCHIVE, SIZE_ARCHIVE, group
 from .hosted import labels as common_labels
-from .portable import HERE
+from .portable import HERE, script_data
 
 CASES = tuple(f"s{i:02}" for i in range(1, 49))
 TOPICS = ("pressure", "temperature", "level", "illuminance")
@@ -155,3 +155,28 @@ def build() -> dict:
         raise ValueError("ambiguous navigation between public questions")
     # Canonical JSON sorts dictionary keys. Preserve the registered pair and column order separately.
     return dict(cases=cases, models=models, modelOrder=list(models), labels=labels(), commit=ARCHIVE, topics=TOPICS)
+
+
+def script(data: dict) -> str:
+    """Share repeated prompt and reply text across all Signal-48 cases."""
+    # A literal split preserves every byte, including commas in quoted values,
+    # broken JSON and whitespace. Never parse an answer to compress it.
+    parts = {}
+
+    def store(text):
+        return [parts.setdefault(piece, len(parts)) for piece in text.split(",")]
+
+    cases = {}
+    for key, case in data["cases"].items():
+        req = case["request"]
+        replies = {k: dict(v, output=store(v["output"])) for k, v in case["replies"].items()}
+        cases[key] = dict(case, request=dict(req, prompt=store(req["prompt"])), replies=replies)
+    return """const RecordingData=(()=>{
+  const [parts,data]=""" + script_data([list(parts), dict(data, cases=cases)]) + """;
+  const restore=ids=>ids.map(id=>parts[id]).join(",");
+  for(const sample of Object.values(data.cases)) {
+    sample.request.prompt=restore(sample.request.prompt);
+    for(const reply of Object.values(sample.replies)) reply.output=restore(reply.output);
+  }
+  return data;
+})();"""

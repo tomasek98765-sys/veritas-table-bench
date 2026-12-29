@@ -55,6 +55,20 @@ class RecordingTests(unittest.TestCase):
         cls.data = recording.build()
         cls.samples = cls.data["cases"]
 
+    @unittest.skipUnless(NODE, "Node.js is optional")
+    def test_all_prompts_and_replies_survive_browser_storage_without_reformatting(self):
+        for data in (self.data, {"cases": {"s01": {
+                "request": {"prompt": ",,\r\ncomma, č, ,,,</script>\u2028,"},
+                "replies": {"x": {"output": '{"a":"a,b",'}, "y": {"output": ""}}}}}):
+            before = encoded(data)
+            code = recording.script(data)
+            self.assertNotIn("</script", code.lower())
+            self.assertEqual(encoded(data), before)
+            code += "\nprocess.stdout.write(JSON.stringify(RecordingData));"
+            run = subprocess.run([NODE, "-"], input=code.encode(), capture_output=True, check=True, timeout=30)
+            self.assertEqual(encoded(json.loads(run.stdout)), before)
+        self.assertLess(len(recording.script(self.data).encode()), len(script_data(self.data).encode()) - 80_000)
+
     def test_exact_frozen_reader_inputs_no_answer_key(self):
         task = Study.create(suites(str(FROZEN / "suite")))
         task.verify(FROZEN / "Signal-48.zip")

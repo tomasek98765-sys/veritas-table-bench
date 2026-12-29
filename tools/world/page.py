@@ -147,7 +147,7 @@ def page(*, hosted: bool = False) -> bytes:
     js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + script_data(ui) + ";",
                     "const Tutorial=" + script_data(lesson) + ";", read_file(HERE / "locale.js").decode(),
                     read_file(HERE / "single.js").decode(),
-                    "const RecordingData=" + script_data(recording.build()) + ";",
+                    recording.script(recording.build()),
                     read_file(HERE / "recording.js").decode(), guide.script(ui), app, "})();"])
     if "</script" in js.lower() or "</style" in css.lower() or "\r" in css + js:
         raise ValueError("unsafe script or stylesheet")

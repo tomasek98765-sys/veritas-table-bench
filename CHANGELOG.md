@@ -2,12 +2,12 @@
 
 ## 1.6.0
 
-- [Compare two instructions](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) for the same model on the same questions. Check gains, losses and newly unsupported numbers, including pairs with two failures. The standard test keeps its original prompts.
-- Inspect ID swaps, equal values cited from the wrong row, incomplete conflicts, Markdown fences and multiline output. Original replies keep their strict scores. If an unsupported number drops out because B is invalid, the report shows this separately.
+- [Compare two instructions](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) for the same model on the same questions. Check gains, losses and numbers flagged as unsupported on only one side, even when both replies failed. The standard test keeps its original prompts.
+- Inspect ID swaps, equal values cited from the wrong row, incomplete conflicts, Markdown fences and multiline output. Original replies keep their strict scores. The report shows how often an invalid reply on either side affects the count of unsupported numbers.
 - Save failures as a fresh private test with the required comparison cases and stability variants. Previous replies and reader names stay out. Existing guided v1 and v2 tests still open.
 - [Run a local trial](docs/prompt-trials.md) on an installed Ollama or LM Studio model. Pause between calls, preserve first attempts and check a completed journal offline. Only the explicit `run-local` command uses a loopback connection.
 - [Recheck prompt trials in CI](docs/ci.md#anchor-72) using packet fingerprints, JSONL captures and `--max-new-unsupported` alongside invalid-response and regression limits.
-- [Replay Anchor-72 II](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) or [audit the first replies](experiments/anchor/RESULTS.md). The preregistered study compares two instructions across 360 matched pairs on three new fictional tables in Czech and English. The [interrupted first series](experiments/anchor/interrupted/README.md) retains the original incomplete record. Its replies stay separate. The historical benchmark and its 12 task downloads stay unchanged.
+- [Replay Anchor-72 II](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) or [audit the first replies](experiments/anchor/RESULTS.md). The preregistered study compares two instructions across 360 matched pairs on three new fictional tables in Czech and English. The reminder improved exact passes from 14 to 20 but missed two criteria for changing the default. It remains optional. The [interrupted first series](experiments/anchor/interrupted/README.md) retains the original incomplete record. Its replies stay separate. The historical benchmark and its 12 task downloads stay unchanged.
 - Jump from the summary to a regression test with the keyboard. See which side had a timeout, refusal, empty reply, context limit, transport problem or formatting error.
 - Restrict new private CLI test files, local journals and diagnosis reports to the owner on POSIX. Make wheel builds reproducible across file creation masks.
 

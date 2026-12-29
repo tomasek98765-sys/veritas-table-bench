@@ -80,7 +80,7 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 [Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Změnil pokyn výsledek?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.cs.md)
 
-Stejnému modelu pošli původní a upravené zadání. Zkontroluj zisky, ztráty i nová nepodložená čísla. Chybné případy si můžeš uložit jako soukromý test. [Místní spuštění v aplikaci Ollama nebo LM Studio](docs/prompt-trials.cs.md).
+Stejnému modelu pošli původní a upravené zadání. Uvidíš, které odpovědi se zlepšily, které se zhoršily a kdy chybné ID skrylo nepodložené číslo. Chybné případy si můžeš uložit jako soukromý test. [Místní spuštění v aplikaci Ollama nebo LM Studio](docs/prompt-trials.cs.md).
 
 [Prohlédnout pět modelů na stejném testu](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.cs.md)
 

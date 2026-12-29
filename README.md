@@ -80,7 +80,7 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 [Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Did the instruction help?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.md)
 
-Give the same model two versions of each prompt. Inspect the gains, losses and new unsupported numbers. Save failures as a private regression test. [Run locally with Ollama or LM Studio](docs/prompt-trials.md).
+Give the same model two versions of each prompt. Check which replies improved, which got worse and when an invalid ID hid an unsupported number. Save failures as a private regression test. [Run locally with Ollama or LM Studio](docs/prompt-trials.md).
 
 [See five models on the same test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#en) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.md)
 
