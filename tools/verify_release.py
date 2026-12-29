@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 LANGUAGE_PAGE = "Veritas-Languages.html"
@@ -33,6 +33,7 @@ LANGUAGE_DIGESTS = {
     "1.3.0": "301bc76c32e95dbe9f6a87f976946fd13c87d644c3e86fad357a2a638ca512b4",
     "1.4.0": "4ee7fdf382d7ba1f1ee4d76e4f10329b66d9bcae826395e8f63206d2d0b105f8",
     "1.5.0": "1b0708acb28770b7577d87065d99c737b0e1879129da5eaf486b6a9322d7bc78",
+    "1.6.0": "e940b204c07a221685c2bbcd67f1140dc2b200d6db751fdd7834bb1df57bdd70",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -370,10 +371,13 @@ def check_languages(files, source, version):
     expected = {"LICENSE", *(f"veritas/{name}.py" for name in modules.split()),
                 *(f"veritas/world/{name}.py" for name in ("__init__", "__main__", "catalog", "engine", "results", "cli")),
                 *(f"veritas/world/languages/{code}.json" for code in LANGUAGE_CODES)}
-    if version in ("1.4.0", "1.5.0"):
+    if version in ("1.4.0", "1.5.0", "1.6.0"):
         expected.update(f"veritas/world/{name}.py" for name in ("columns", "guided", "gate"))
-    if version == "1.5.0":
+    if version in ("1.5.0", "1.6.0"):
         expected.update(f"veritas/world/{name}.py" for name in ("robust", "indicators"))
+    if version == "1.6.0":
+        expected.update(f"veritas/world/{name}.py" for name in (
+            "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli"))
     program = contents(parts["Veritas-Languages.pyz"], limit=1024 * 1024)
     require(program.pop("__main__.py", None) == b"from veritas.world.cli import main\nraise SystemExit(main())\n"
             and set(program) == expected and all(program[k] == source.get(k) for k in expected),
@@ -412,6 +416,17 @@ def check_relay(source):
     for lang in ("", ".cs"):
         require(results in source.get(f"experiments/relay/RESULTS{lang}.md", b""),
                 "missing Relay-48 report or results digest")
+
+
+def check_anchor(source):
+    """Verify all 1.6 research files with no imports from the downloaded archive."""
+    records = {name: data for name, data in source.items() if name.startswith("experiments/anchor/")}
+    require(sha256(inventory(records)).hexdigest() == "69d58afaeaac94b3b3554d5cf8dc637116b957f64c5cb4e3a1afa857a1ec9d8d",
+            "different Anchor-72 plan, first replies, evaluation code or reports")
+    results = sha256(records["experiments/anchor/results.json"]).hexdigest().encode()
+    for lang in ("", ".cs"):
+        require(results in records.get(f"experiments/anchor/RESULTS{lang}.md", b""),
+                "missing Anchor-72 report or results digest")
 
 
 def collection_source(files, version, wheel):
@@ -456,14 +471,16 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0"):
+    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"):
         check_stable(files, source)
     if version in LANGUAGE_DIGESTS:
         check_languages(files, source, version)
-    if version in ("1.3.0", "1.4.0", "1.5.0"):
+    if version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0"):
         check_replay(source)
-    if version == "1.5.0":
+    if version in ("1.5.0", "1.6.0"):
         check_relay(source)
+    if version == "1.6.0":
+        check_anchor(source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",
