@@ -172,7 +172,7 @@ const TrialUI=(()=>{
           download("Veritas-regression.json",raw);
         },"outline","down");
         body.append(el("div","guide-line",save,sizes),el("p","help",t.retestNote));
-      }
+      } else body.append(el("p","fine",t.targetCases," ",bdi(count(0))));
       if(start) {
         const edit=details("trial-edit",t.newTrial,el("div","stack",
           el("p","help",t.trialIntro),instructions(notes,code,"trial-new"),
@@ -185,7 +185,7 @@ const TrialUI=(()=>{
         body.append(edit);
       }
     }
-    const header=el("div","guide-line",el("h2","",t.retestTitle));
+    const header=el("div","guide-line",tag(el("h2","",t.retestTitle),"trial-actions-title"));
     if(n>1) {
       const choice=select("trial-reader",state.runs.map((r,i)=>[String(i),"ABCDE"[i]+
         (r.name?" · "+r.name:"")]),String(pick),s=>{
@@ -194,10 +194,11 @@ const TrialUI=(()=>{
           refresh();
         });
       choice.setAttribute("aria-label",t.focusModel);
+      choice.setAttribute("aria-describedby","trial-actions-title");
       header.append(choice);
     }
     refresh();
-    return el("section","panel inside stack trial-actions",header,body);
+    return tag(el("section","panel inside stack trial-actions",header,body),"trial-actions");
   }
   return {pair,instructions,copyCard,preview,local,counts,comparison,conditions,actions};
 })();

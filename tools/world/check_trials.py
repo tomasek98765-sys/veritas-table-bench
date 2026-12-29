@@ -99,6 +99,11 @@ def comparison(tab, p, runs):
         tab.click("#guide-next")
     tab.wait_for_selector("#trial-retest")
     layout(tab, "paired results")
+    tab.locator("#guide-to-retest").press("Enter")
+    require(tab.evaluate("document.activeElement.id") == "trial-reader" and
+            tab.input_value("#trial-reader") == "1", "jump to the candidate without triggering a download")
+    tab.keyboard.press("Tab")
+    require(tab.evaluate("document.activeElement.id") == "trial-retest", "download follows reader selection")
     raw = download(tab, "guide-save")
     require(raw == trial.save(p, runs), "strict trial parity")
     require(not tab.locator("#guide-add,#guide-join,img,script[src]").count(), "no mixing or active markup")
@@ -198,6 +203,8 @@ def retest(tab, raw):
         tab.click("#guide-next")
     tab.wait_for_selector("#guide-report")
     require(not tab.locator("#guide-history").count(), "avoid biased history for a failure subset")
+    tab.locator("#guide-to-retest").press("Enter")
+    require(tab.evaluate("document.activeElement.id") == "trial-retest", "jump directly to the single reader")
     tab.select_option("#guide-filter", "targetCases")
     require(tab.locator("#guide-detail-question").is_visible(), "target drilldown")
 
@@ -238,9 +245,34 @@ def masking(browser, data, mobile):
             layout(report, "invalid response transition")
 
 
+def clean_reader(browser, data, mobile):
+    p, runs = controls()
+    for i, case in enumerate(p.base.cases):
+        answer = {k: case["gold"][k] for k in ("status", "value", "unit", "citations")}
+        answer["id"] = case["id"]
+        runs[1]["replies"][i]["output"] = encoded(answer).decode()
+    for both in (False, True):
+        if both:
+            for a, b in zip(runs[0]["replies"], runs[1]["replies"], strict=True):
+                a["output"] = b["output"]
+        with isolated(browser, data, mobile=mobile, shortcut="?guide=trial#en") as tab:
+            tab.wait_for_selector("#trial-note-0")
+            upload(tab, "guide-file", "controls.json", trial.save(p, runs))
+            tab.wait_for_selector("#trial-reader")
+            require(bool(tab.locator("#guide-to-retest").count()) == (not both), "only link to existing failures")
+            if not both:
+                tab.locator("#guide-to-retest").press("Enter")
+                require(tab.input_value("#trial-reader") == "0", "prefer A if B has no failures")
+            tab.select_option("#trial-reader", "1")
+            require(not tab.locator("#trial-retest").count() and
+                    labels()["en"]["targetCases"] + " 0" in tab.inner_text("#trial-actions"),
+                    "explain why the selected arm has no failure file")
+
+
 def verify(browser, data, *, hosted):
     print("Prompt comparison", "hosted" if hosted else "offline", flush=True)
     masking(browser, data, hosted)
+    clean_reader(browser, data, hosted)
     with isolated(browser, data, mobile=hosted, shortcut="?guide=trial#cs") as tab:
         tab.wait_for_selector("#trial-note-0")
         for code in LANGUAGES:

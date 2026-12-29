@@ -230,6 +230,8 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .trial-command .link {min-height:44px;padding:.42rem .3rem}
 .trial-command .help:not(:empty) {display:block;margin-block-start:.32rem}
 .trial-diff {padding-bottom:1.2rem;margin-bottom:1rem;border-block-end:1px solid var(--line)}
+.trial-diff>#guide-to-retest {justify-self:start}
+.trial-actions {scroll-margin-block-start:1rem}
 .trial-diff>.guide-line>bdi {letter-spacing:.1em;color:var(--soft);font-weight:730}
 .trial-change {text-align:start;display:block;padding:0;border:1px solid transparent;
   background:transparent;color:var(--ink);height:100%;min-height:44px}

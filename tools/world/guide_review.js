@@ -220,14 +220,26 @@ const GuideReview=(()=>{
       intro.append(el("div","relay-totals",el("strong","",t.exact),strip));
     }
     const {box,charts,stability,toQuestion,choose}=review(view);
-    const summary=el("section","panel inside guide-summary",charts,group(toQuestion),
+    const shortcuts=group(toQuestion);
+    const summary=el("section","panel inside guide-summary",charts,shortcuts,
       details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
       details("guide-analysis",t.nextSteps,I.advice(view,true)));
     if (stability) summary.append(stability);
-    if(view.state.trial) {
-      summary.prepend(TrialUI.comparison(view,choose));
-      summary.append(details("trial-conditions",t.extraInstruction,TrialUI.conditions(view.state,true)));
+    let jump=null;
+    if(!view.study&&view.result.runs.some(r=>r.summary.passed<r.summary.total)) {
+      jump=button(t.retestTitle,"guide-to-retest",()=>{
+        const target=get("trial-reader")||get("trial-retest");
+        target.focus({preventScroll:true});
+        get("trial-actions").scrollIntoView({block:"start"});
+      },"link","arrow");
+      jump.setAttribute("aria-controls","trial-actions");
     }
+    if(view.state.trial) {
+      const diff=TrialUI.comparison(view,choose);
+      if(jump) diff.append(jump);
+      summary.prepend(diff);
+      summary.append(details("trial-conditions",t.extraInstruction,TrialUI.conditions(view.state,true)));
+    } else if(jump) shortcuts.append(jump);
     if (extra) summary.append(extra);
     const context=view.study?el("p","fine",RecordingData.labels[S.ui][
       view.study==="matched"?"sizeNote":"constrainedNote"]):el("div","hash",
