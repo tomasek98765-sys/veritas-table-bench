@@ -170,7 +170,7 @@ const GuideUI=(()=>{
     const items=el("section","guide-files",group(button(t.saveTest,"guide-save",saveTest,"outline","down"),
       openTest(),button(t.newTest,"guide-new",newTest,"link","redo")),el("p","fine",t.fileNote));
     if((state.runs.length===1||state.trial)&&state.runs.every(r=>!r.replies.length))
-      items.append(TrialUI.local(()=>saveTest("test.json")));
+      items.append(TrialUI.local(state,()=>saveTest("test.json")));
     return items;
   }
   function editor(i) {

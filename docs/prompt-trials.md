@@ -46,6 +46,8 @@ python -BS -m veritas.world run-local plan/test.json --engine ollama --model MOD
 python -BS -m veritas.world run-local plan/test.json --engine lm-studio --model MODEL --out run-lm-studio
 ~~~
 
+Commands copied from the guide include `--requests-sha256`. Keep it in the command. If you have downloaded more than one test, check which file is named **test.json**. A different set of prompts stops the command before it contacts the server.
+
 For a preflight, replace `--out run-ollama` or `--out run-lm-studio` with `--check-only`. The client checks the blank test and local model listing. It prints the request digest and planned call count. It sends no table or question and creates no run. Generation, context fit and schema support remain untested.
 
 - **Ollama** defaults to port 11434. Check `ollama list`. The client records the advertised model manifest digest and server version.

@@ -49,8 +49,8 @@ def local(tab, p):
     require("python -IBS Veritas-Languages.pyz run-local" in tab.inner_text("#trial-local"), "ZIP command")
     tab.click("#trial-command-check")
     require(tab.evaluate("probe.text") ==
-            "python -IBS Veritas-Languages.pyz run-local test.json --engine ollama --model MODEL --check-only",
-            "copy the ZIP check with literal placeholders")
+            "python -IBS Veritas-Languages.pyz run-local test.json --engine ollama --model MODEL "
+            f"--requests-sha256 {p.pin} --check-only", "copy the ZIP check with a local test digest")
     tab.select_option("#trial-local-engine", "lm-studio")
     tab.select_option("#trial-local-format", "1")
     require("python -m veritas.world run-local test.json --engine lm-studio" in tab.inner_text("#trial-local"),
@@ -58,12 +58,20 @@ def local(tab, p):
     require("--json-schema" not in tab.inner_text("#trial-local"), "ordinary model generation by default")
     tab.check("#trial-local-schema")
     commands = tab.locator("#trial-local pre code").all_text_contents()
+    require(all(line.count("--requests-sha256 " + p.pin) == 1 for line in commands),
+            "all local commands bind the current trial, including both prompt digests")
     require(len(commands) == 3 and commands[0].endswith(" --json-schema --check-only") and
             commands[1] == commands[0].removesuffix("--check-only") + "--out run-lm-studio",
             "check metadata without sending the prompt")
     require("--json-schema" in tab.inner_text("#trial-local") and
             "python -m veritas.world verify-local test.json run-lm-studio" in tab.inner_text("#trial-local"),
             "explicit schema and offline verification")
+    for language in ("ar", "cs"):
+        switch(tab, language)
+        open_panel(tab, "trial-local")
+        require(tab.is_checked("#trial-local-schema") and
+                tab.locator("#trial-local pre code").all_text_contents() == commands,
+                "interface redraw keeps server, format, schema and the original question language")
     for j, action in enumerate(("check", "run", "verify")):
         tab.click("#trial-command-" + action)
         require(tab.evaluate("probe.text") == commands[j] and "PRIVATE" not in commands[j],
@@ -145,7 +153,22 @@ def retest(tab, raw):
     b = trial.regressions(raw, 1)
     require(len(b.targets) == 2 and len(b.base.cases) == 3, "a paired control is included")
     require(download(tab, "trial-retest") == trial.save(b, b.blank()), "keep the chosen instruction")
+    open_panel(tab, "trial-edit")
+    tab.fill("#trial-new-1", "PRIVATE_NEXT_INSTRUCTION")
     tab.select_option("#trial-reader", "0")
+    open_panel(tab, "trial-edit")
+    require(tab.input_value("#trial-new-1") == REMINDERS["cs"], "separate drafts by reference reader")
+    tab.select_option("#trial-reader", "1")
+    switch(tab, "en")
+    open_panel(tab, "trial-edit")
+    require(tab.input_value("#trial-new-1") == "PRIVATE_NEXT_INSTRUCTION", "preserve a new instruction")
+    require(download(tab, "trial-retest") == trial.save(b, b.blank()), "no new draft in regression file")
+    require(download(tab, "guide-save") == raw, "no new draft in original file")
+    require("PRIVATE_NEXT_INSTRUCTION" not in tab.url + tab.evaluate("JSON.stringify(localStorage)"),
+            "an unconfirmed edit stays in the active page only")
+    tab.select_option("#trial-reader", "0")
+    switch(tab, "cs")
+    require(tab.input_value("#trial-reader") == "0", "preserve an explicit first reader")
     selected = trial.regressions(raw, 0)
     data = download(tab, "trial-retest")
     require(data == trial.save(selected, selected.blank()) and b"PRIVATE" not in data, "fresh retest")
@@ -158,9 +181,17 @@ def retest(tab, raw):
     tab.wait_for_selector("#trial-copy-1")
     plan, runs = trial.restore(download(tab, "guide-save"))
     require(plan.notes == ["", REMINDERS["cs"]] and runs == plan.blank(NAME), "retry has no replies")
+    open_panel(tab, "trial-local")
+    require(tab.input_value("#trial-local-engine") == "ollama" and
+            not tab.is_checked("#trial-local-schema") and
+            all(plan.pin in s for s in tab.locator("#trial-local code").all_text_contents()),
+            "a new trial starts with independent settings and a new digest")
     upload(tab, "guide-file", "regression.json", data)
     tab.click("#confirm")
     tab.wait_for_selector("#guide-copy")
+    open_panel(tab, "trial-local")
+    require(all(selected.pin in s for s in tab.locator("#trial-local code").all_text_contents()),
+            "the single-side retry digest also binds the failed IDs and all controls")
     for i, r in enumerate(selected.arms[0].packet.records):
         require(tab.input_value("#guide-prompt") == r["prompt"], "retained original request")
         tab.select_option("#guide-outcome-0", "timeout")

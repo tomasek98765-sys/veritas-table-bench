@@ -113,10 +113,22 @@ class TestLocal(unittest.TestCase):
                 self.assertEqual(srv.posts, [])
                 self.assertEqual(list(self.folder.iterdir()), [self.source])
 
+    def test_copied_command_rejects_another_test_before_contacting_the_server(self):
+        test = self.plan
+        different = trial.design(test.base.rows, test.base.codes[0], test.mode, test.notes[::-1])
+        self.source.write_bytes(trial.save(different, different.blank()))
+        for engine in ("ollama", "lm-studio"):
+            with mock() as srv:
+                status, _, error = invoke(*self.args(srv, engine), "--requests-sha256", test.pin)
+                self.assertEqual(status, 2)
+                self.assertIn("request digest differs", error)
+                self.assertEqual((srv.posts, srv.paths), ([], []))
+                self.assertFalse((self.folder / "run").exists())
+
     def test_six_fresh_chats_with_alternating_order_and_exact_bytes(self):
         for engine in ("ollama", "lm-studio"):
             with mock() as srv, patch.dict(os.environ, {"HTTP_PROXY": "http://127.0.0.1:1"}):
-                args = self.args(srv, engine, engine)
+                args = self.args(srv, engine, engine) + ["--requests-sha256", self.plan.pin]
                 self.assertEqual(invoke(*args, "--limit", 3)[0], 0)
                 self.assertEqual(len(srv.posts), 3)
                 self.assertEqual(invoke(*args, "--resume")[0], 0)

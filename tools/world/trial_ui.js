@@ -3,6 +3,13 @@
 const TrialUI=(()=>{
   const pair=state=>state.trial?.arms.length===2;
   const label=i=>"AB"[i]+" · "+t.extraInstruction;
+  // Keep unfinished edits through a redraw. They never enter reports, saved
+  // tests, history or the next session, even on reimport of the same file.
+  const edits=new WeakMap();
+  function temporary(state) {
+    if(!edits.has(state)) edits.set(state,{format:"0",engine:"ollama",schema:false,notes:[]});
+    return edits.get(state);
+  }
   function instructions(notes,code,prefix) {
     const wrap=el("div","trial-edit stack",el("p","help",t.trialHint));
     for(let i=0;i<2;i++) {
@@ -65,31 +72,36 @@ const TrialUI=(()=>{
     return el("div","trial-command",el("div","guide-line",el("strong","",title),copy),
       el("pre","guide-raw",code),status);
   }
-  function local(saveBlank) {
+  function local(state,saveBlank) {
+    const prefs=temporary(state), pin=state.project.settings.requests_sha256;
+    if(typeof pin!=="string"||pin.length!==64||!/^[a-f0-9]+$/.test(pin)) throw new C.Problem("testDamaged");
+    const checkPin=" --requests-sha256 "+pin;
     const box=el("div","stack",el("p","",t.localHelp));
     box.append(button(t.saveTest+" · test.json","trial-local-save",saveBlank,"outline","down"));
     const examples=el("div","stack");
     const formats=[["Veritas-"+WorldData.version+".zip → languages/","python -IBS Veritas-Languages.pyz"],
       ["Wheel · "+WorldData.version,"python -m veritas.world"]];
     const engines=[["ollama","Ollama"],["lm-studio","LM Studio"]];
-    let schema=false;
     const render=()=>{
-      // Only fixed templates. Never interpolate a table, model name or instruction into shell text.
+      // Only fixed templates and a locally rebuilt hex digest. Never put a
+      // table, model name, editable path or instruction into shell text.
       const prefix=formats[format.selectedIndex][1], server=engines[engine.selectedIndex][0];
-      const start=prefix+" run-local test.json --engine "+server+" --model MODEL"+
-        (schema?" --json-schema":"");
+      prefs.format=String(format.selectedIndex);
+      prefs.engine=server;
+      const start=prefix+" run-local test.json --engine "+server+" --model MODEL"+checkPin+
+        (prefs.schema?" --json-schema":"");
       examples.replaceChildren(command("check",t.localCheck,start+" --check-only"),
         command("run",t.beginTest,start+" --out run-"+server),
         bdi("run-"+server+"/result/test.json","ltr","hash"),
-        command("verify",t.localVerify,prefix+" verify-local test.json run-"+server));
+        command("verify",t.localVerify,prefix+" verify-local test.json run-"+server+checkPin));
     };
-    const format=select("trial-local-format",formats.map(([name],i)=>[String(i),name]),"0",render);
-    const engine=select("trial-local-engine",engines,"ollama",render);
+    const format=select("trial-local-format",formats.map(([name],i)=>[String(i),name]),prefs.format,render);
+    const engine=select("trial-local-engine",engines,prefs.engine,render);
     format.setAttribute("aria-label","ZIP / Wheel");
     engine.setAttribute("aria-label","Ollama / LM Studio");
     examples.setAttribute("aria-live","polite");
     render();
-    const toggle=check("trial-local-schema",t.schemaHint,false,value=>{schema=value;render();});
+    const toggle=check("trial-local-schema",t.schemaHint,prefs.schema,value=>{prefs.schema=value;render();});
     format.dir="ltr";
     box.append(bdi("Python 3.10+","ltr","fine"),el("div","trial-settings",engine,format),toggle,examples);
     return details("trial-local",t.localGuide,box);
@@ -144,12 +156,13 @@ const TrialUI=(()=>{
     const n=result.runs.length;
     const failed=result.runs.map((r,i)=>WorldTrial.failures(view,i));
     const first=failed.findIndex(ids=>ids.length);
-    let pick=n===2&&failed[1].length?1:Math.max(0,first);
+    const prefs=temporary(state);
+    let pick=prefs.pick??(n===2&&failed[1].length?1:Math.max(0,first));
     const body=el("div","stack");
     function refresh() {
       const targets=failed[pick], keep=WorldTrial.selected(project,targets);
       const note=state.trial?.notes[pick]||"";
-      const notes=[note,note===WorldData.reminders[code]?"":null];
+      const notes=prefs.notes[pick]??=[note,note===WorldData.reminders[code]?"":null];
       body.replaceChildren();
       if(targets.length) {
         const sizes=el("p","fine",t.targetCases," ",bdi(count(targets.length))," · ",
@@ -175,7 +188,11 @@ const TrialUI=(()=>{
     const header=el("div","guide-line",el("h2","",t.retestTitle));
     if(n>1) {
       const choice=select("trial-reader",state.runs.map((r,i)=>[String(i),"ABCDE"[i]+
-        (r.name?" · "+r.name:"")]),String(pick),s=>{pick=Number(s);refresh();});
+        (r.name?" · "+r.name:"")]),String(pick),s=>{
+          pick=Number(s);
+          prefs.pick=pick;
+          refresh();
+        });
       choice.setAttribute("aria-label",t.focusModel);
       header.append(choice);
     }
