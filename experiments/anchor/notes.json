@@ -1,0 +1,4 @@
+{
+  "cs": "Do pole id zkopíruj přesně „{qid}“. Do citations patří pouze ID z rows. Vyhledej kód a celý název zvlášť. Pokud jeden chybí, vrať unknown. Pokud ukazují na různé řádky, vrať conflict a cituj oba.",
+  "en": "Copy “{qid}” exactly into id. Only IDs from rows belong in citations. Look up the code and the full label separately. If either is missing, return unknown. If they point to different rows, return conflict and cite both."
+}
