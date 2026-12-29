@@ -56,11 +56,14 @@ const TrialUI=(()=>{
     let schema=false;
     const render=()=>{
       const prefix=formats[Number(format.value)][1];
-      const cmd=el("code","", prefix+" run-local test.json --engine "+engine.value+
-        " --model MODEL"+(schema?" --json-schema":"")+" --out run-"+engine.value);
+      const start=prefix+" run-local test.json --engine "+engine.value+" --model MODEL"+
+        (schema?" --json-schema":"");
+      const list=el("code","",start+" --check-only");
+      const cmd=el("code","", start+" --out run-"+engine.value);
       const verify=el("code","",prefix+" verify-local test.json run-"+engine.value);
-      cmd.dir=verify.dir="ltr";
-      examples.replaceChildren(el("pre","guide-raw",cmd),
+      list.dir=cmd.dir=verify.dir="ltr";
+      examples.replaceChildren(el("strong","",t.localCheck),el("pre","guide-raw",list),
+        el("strong","",t.beginTest),el("pre","guide-raw",cmd),
         bdi("run-"+engine.value+"/result/test.json","ltr","hash"),
         el("strong","",t.localVerify),el("pre","guide-raw",verify));
     };

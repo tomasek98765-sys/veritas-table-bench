@@ -48,6 +48,10 @@ def local(tab, p):
             "wheel command")
     require("--json-schema" not in tab.inner_text("#trial-local"), "ordinary model generation by default")
     tab.check("#trial-local-schema")
+    commands = tab.locator("#trial-local pre code").all_text_contents()
+    require(len(commands) == 3 and commands[0].endswith(" --json-schema --check-only") and
+            commands[1] == commands[0].removesuffix("--check-only") + "--out run-lm-studio",
+            "check metadata without sending the prompt")
     require("--json-schema" in tab.inner_text("#trial-local") and
             "python -m veritas.world verify-local test.json run-lm-studio" in tab.inner_text("#trial-local"),
             "explicit schema and offline verification")

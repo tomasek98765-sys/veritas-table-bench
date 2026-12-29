@@ -53,6 +53,7 @@ class Server(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         req = json.loads(body)
         if self.path == "/api/show":
+            srv.metadata.append(req)
             return self.send({"remote_host": "private" if srv.remote else ""})
         srv.posts.append((self.path, req, self.headers.get("Authorization")))
         if srv.fail:
@@ -68,6 +69,7 @@ class Server(BaseHTTPRequestHandler):
 @contextmanager
 def mock():
     with HTTPServer(("127.0.0.1", 0), Server) as srv:
+        srv.metadata = []
         srv.paths, srv.posts, srv.pin, srv.remote, srv.fail = [], [], "c" * 64, False, False
         worker = threading.Thread(target=lambda: srv.serve_forever(poll_interval=0.01), daemon=True)
         worker.start()
@@ -90,6 +92,26 @@ class TestLocal(unittest.TestCase):
     def args(self, srv, engine="ollama", name="run"):
         return ["run-local", self.source, "--engine", engine, "--port", srv.server_port,
                 "--model", "local", "--out", self.folder / name]
+
+    def test_check_only_reads_metadata_and_never_opens_a_generation_or_session(self):
+        for engine in ("ollama", "lm-studio"):
+            with mock() as srv:
+                listing = self.args(srv, engine)[:-2] + ["--check-only", "--json-schema"]
+                for bad in (["--limit", 1], ["--resume"], ["--requests-sha256", "9" * 64]):
+                    self.assertEqual(invoke(*listing, *bad)[0], 2)
+                    self.assertFalse(srv.paths)
+                status, out, err = invoke(*listing, "--requests-sha256", self.plan.pin)
+                self.assertEqual((status, err), (0, ""))
+                for text in (self.plan.pin, "6 planned calls", "No prompts sent", "untested"):
+                    self.assertIn(text, out)
+                self.assertNotIn("PRIVATE_OWNER", out)
+                self.assertEqual(srv.metadata, [{"model": "local:latest"}] if engine == "ollama" else [])
+                self.assertEqual(srv.paths, ["/api/tags", "/api/show", "/api/version"] if engine == "ollama"
+                                 else ["/v1/models", "/api/v1/models"])
+                srv.remote = True
+                self.assertEqual(invoke(*listing)[0], 2)
+                self.assertEqual(srv.posts, [])
+                self.assertEqual(list(self.folder.iterdir()), [self.source])
 
     def test_six_fresh_chats_with_alternating_order_and_exact_bytes(self):
         for engine in ("ollama", "lm-studio"):

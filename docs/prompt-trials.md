@@ -46,6 +46,8 @@ python -BS -m veritas.world run-local plan/test.json --engine ollama --model MOD
 python -BS -m veritas.world run-local plan/test.json --engine lm-studio --model MODEL --out run-lm-studio
 ~~~
 
+For a preflight, replace `--out run-ollama` or `--out run-lm-studio` with `--check-only`. The client checks the blank test and local model listing. It prints the request digest and planned call count. It sends no table or question and creates no run. Generation, context fit and schema support remain untested.
+
 - **Ollama** defaults to port 11434. Check `ollama list`. The client records the advertised model manifest digest and server version.
 - **LM Studio** defaults to port 1234. Start its local server and load a local LLM. Use the ID from the local model list. The client needs both `/v1/models` and the native `/api/v1/models` interface. It records an identity digest. The server supplies no verified weight hash here. Record your own file digest and software version separately.
 - A different loopback port is available via `--port`. Remote URLs, proxy discovery, redirects, API keys, model downloads, tools and automatic retries are unsupported. Use a trusted, isolated local setup. Keep authentication on if your service requires it and use file capture below instead.

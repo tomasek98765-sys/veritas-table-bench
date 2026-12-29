@@ -46,6 +46,8 @@ python -BS -m veritas.world run-local plan/test.json --engine ollama --model MOD
 python -BS -m veritas.world run-local plan/test.json --engine lm-studio --model MODEL --out run-lm-studio
 ~~~
 
+Před spuštěním můžeš nahradit `--out run-ollama` či `--out run-lm-studio` přepínačem `--check-only`. Příkaz ověří prázdný test a údaje o modelu u místní služby. Ukáže otisk zadání i počet plánovaných volání. Neodešle otázky ani tabulku a nezačne sběr. Generování, velikost kontextu a podporu schématu ověříš až při skutečném běhu.
+
 - **Ollama** používá port 11434. Název zjistíš příkazem `ollama list`. Veritas zaznamená ohlášený otisk manifestu modelu a verzi serveru.
 - **LM Studio** používá port 1234. Spusť místní server a načti místní model. Zadej ID z výpisu modelů. Veritas potřebuje rozhraní `/v1/models` a `/api/v1/models`. Zaznamená otisk údajů o modelu. Ověřený otisk vah tu server neposkytuje. Ulož si zvlášť vlastní otisk souboru a verzi programu.
 - Jiný místní port nastav přes `--port`. Veritas nepřijímá vzdálené adresy ani klíče API, nepoužívá proxy, nesleduje přesměrování, nestahuje modely, nespouští nástroje a neopakuje pokusy. Pokud služba vyžaduje ověření uživatele, nech ho zapnuté a použij níže popsaný přenos soubory.

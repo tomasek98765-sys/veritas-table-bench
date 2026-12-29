@@ -34,6 +34,8 @@ python -IBS Veritas-Languages.pyz diagnose ../run/result/test.json --out ../chec
 
 Replace **MODEL** with the installed name. For LM Studio use `--engine lm-studio` and the local model ID. The client needs the native model list in addition to the local chat API. Use `--port` to change the loopback port (11434 or 1234). Only `run-local` connects to a service. The service receives the table. Disable cloud models, forwarding, tools and LM Link. Check the server’s own logging. Veritas cannot guarantee what the server does. It never needs a key and does not download models. Keep any required authentication enabled and use manual capture instead.
 
+Use `--check-only` in place of `--out ../run` to check that the server lists the model and see the planned call count. No prompt is sent. Generation and schema support remain untested.
+
 The runner sends one user message per call. It requests temperature 0, seed 1701 and up to 512 tokens. It alternates A/B then B/A across questions. The optional `--json-schema` requests the five-field shape on every call. Record this choice. Multiline output still fails. Use `--limit 2` to pause and replace that flag with `--resume` to continue with identical settings. Recorded failures stay in the journal. An attempt with a start and no end blocks continuation. Keep that run as incomplete.
 
 Open **../run/result/test.json** in the guide. Keep the original test, the run directory and an independent copy of the receipt SHA-256. With the server off, add `--receipt-sha256 HASH` to `verify-local` to check all files against your trusted record. The LM Studio identity is based on advertised metadata. File checks alone cannot prove model identity.

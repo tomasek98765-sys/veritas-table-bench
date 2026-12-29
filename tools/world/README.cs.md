@@ -34,6 +34,8 @@ python -IBS Veritas-Languages.pyz diagnose ../run/result/test.json --out ../chec
 
 Nahraď **MODEL** názvem nainstalovaného modelu. Pro LM Studio zvol `--engine lm-studio` a místní ID modelu. Kromě rozhraní chatu musí být dostupný i vlastní výpis modelů LM Studia. Místní port 11434 nebo 1234 změníš přes `--port`. Pouze příkaz `run-local` se spojí se službou a předá jí tabulku. Vypni cloudové modely, přeposílání, nástroje a LM Link. Prověř ukládání záznamů serverem. Veritas nemůže zaručit chování serveru. Nepotřebuje klíč a nestahuje modely. Pokud služba vyžaduje ověření uživatele, nech ho zapnuté a použij ruční sběr.
 
+Nejdřív lze použít `--check-only` místo `--out ../run`. Příkaz ověří, že místní server model uvádí, a vypíše počet plánovaných volání. Zadání neodešle. Schopnost odpovědět ani podporu schématu tím neověříš.
+
 Při každém volání se odešle jedna uživatelská zpráva. Program požaduje teplotu 0, seed 1701 a nejvýše 512 tokenů. Pořadí otázek střídá A/B a B/A. Volitelný přepínač `--json-schema` vyžádá strukturu pěti polí při každém volání. Poznamenej si jeho použití. Víceřádkový výstup stále neprojde. Pro přestávku použij `--limit 2` a pro pokračování ho nahraď `--resume` při stejném nastavení. Zaznamenané chyby zůstanou v protokolu. Pokud pokus začal, ale nemá uložený konec, pokračování se zastaví. Takový běh uchovej jako neúplný.
 
 V průvodci otevři **../run/result/test.json**. Ulož původní test, celou složku běhu a odděleně otisk SHA-256 potvrzení. I po vypnutí serveru přidej k `verify-local` volbu `--receipt-sha256 OTISK` a prověř soubory proti důvěryhodnému záznamu. LM Studio poskytuje údaje o modelu. Samotná kontrola souborů nemůže doložit původ odpovědí.

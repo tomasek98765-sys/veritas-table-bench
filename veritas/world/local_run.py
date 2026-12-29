@@ -30,7 +30,10 @@ def options(sub):
     cmd.add_argument("--json-schema", action="store_true", help="request the five-field JSON shape on every call")
     cmd.add_argument("--limit", type=int, help="stop cleanly after this many additional calls")
     cmd.add_argument("--resume", action="store_true", help="only continue an intact journal with the same settings")
-    cmd.add_argument("--out", type=Path, required=True, help="private run directory")
+    target = cmd.add_mutually_exclusive_group(required=True)
+    target.add_argument("--out", type=Path, help="new private run directory, or the original with --resume")
+    target.add_argument("--check-only", action="store_true",
+                        help="check the test and advertised model, without sending prompts or creating files")
     cmd = sub.add_parser("verify-local", help="audit a finished local journal and reproduce all scores offline",
                          allow_abbrev=False)
     cmd.add_argument("session", type=Path, help="original blank test.json")
@@ -206,12 +209,22 @@ def run(args):
     input_data, arms, pin, runs, snapshot = _blank(args)
     if args.limit is not None and args.limit < 1:
         raise LocalError("Choose a positive limit.")
+    endpoint = Endpoint(args.engine, args.model, PORTS[args.engine] if args.port is None else args.port,
+                        args.timeout, args.max_tokens, args.json_schema)
+    if args.check_only:
+        if args.limit is not None or args.resume:
+            raise LocalError("Use --limit and --resume only with --out.")
+        settings = endpoint.identify()
+        print(f"{endpoint.engine} on 127.0.0.1:{endpoint.port} | advertised identity SHA-256 "
+              f"{settings['identity_sha256']}")
+        print(f"{len(arms[0].cases)} questions x {len(arms)} | {sum(len(a.cases) for a in arms)} planned calls")
+        print(f"Requests SHA-256 {pin}")
+        print("Metadata only. No prompts sent. Generation, context fit and schema support remain untested.")
+        return 0
     out = args.out
     logs, result, header = out / "journal", out / "result", out / "run.json"
     if is_link(out) or is_link(result) or result.exists() or out.exists() != args.resume:
         raise LocalError("Choose a new directory or resume an incomplete run.")
-    endpoint = Endpoint(args.engine, args.model, PORTS[args.engine] if args.port is None else args.port,
-                        args.timeout, args.max_tokens, args.json_schema)
     settings = endpoint.identify()
     tasks = list(_order(arms))
     manifest = _manifest(input_data, arms, pin, runs, settings)

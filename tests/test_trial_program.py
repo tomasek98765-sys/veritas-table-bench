@@ -64,6 +64,10 @@ class PortableTrials(unittest.TestCase):
             with mock() as server:
                 command = ["run-local", test, "--engine", engine, "--model", "local", "--port",
                            server.server_port, "--json-schema", "--out", engine]
+                self.assertIn("6 planned calls", self.call(*command[:-2], "--check-only"))
+                self.assertEqual(server.posts, [])
+                self.assertFalse((self.work / engine).exists())
+                self.call(*command, "--check-only", status=2)
                 self.call(*command, "--limit", 1)
                 self.assertEqual(len(server.posts), 1)
                 self.call(*command, "--resume")

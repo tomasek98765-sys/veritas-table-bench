@@ -40,7 +40,8 @@
     "lineBreaks": "Odpověď má více řádků. V příštím testu vyžádej celý JSON na jediném řádku.",
     "schemaHint": "Vyžádat JSON Schema pro všechny odpovědi. Server ho musí podporovat. Stále platí požadavek na jediný řádek.",
     "localVerify": "Ověřit záznamy bez připojení",
-    "invalidAfter": "Z toho neplatné B"
+    "invalidAfter": "Z toho neplatné B",
+    "localCheck": "Ověřit dostupnost modelu bez odeslání zadání"
   },
   "en": {
     "trialTitle": "Compare prompts A/B",
@@ -83,7 +84,8 @@
     "lineBreaks": "The reply spans multiple lines. Ask for one line of JSON on the next run.",
     "schemaHint": "Request JSON Schema for all replies. Server support is required. Each reply still has to fit on one line.",
     "localVerify": "Verify the records offline",
-    "invalidAfter": "Of these, invalid in B"
+    "invalidAfter": "Of these, invalid in B",
+    "localCheck": "Check the model listing without sending prompts"
   },
   "de": {
     "trialTitle": "Anweisungen A/B vergleichen",
@@ -126,7 +128,8 @@
     "lineBreaks": "Die Antwort ist mehrzeilig. Bitte beim nächsten Test um JSON in einer einzigen Zeile.",
     "schemaHint": "JSON Schema für alle Antworten anfordern. Der Server muss dies unterstützen. Jede Antwort muss weiterhin in eine Zeile passen.",
     "localVerify": "Aufzeichnungen offline prüfen",
-    "invalidAfter": "Davon ungültig bei B"
+    "invalidAfter": "Davon ungültig bei B",
+    "localCheck": "Modellliste prüfen, ohne Aufgaben zu senden"
   },
   "es": {
     "trialTitle": "Comparar instrucciones A/B",
@@ -169,7 +172,8 @@
     "lineBreaks": "La respuesta ocupa varias líneas. En la próxima prueba pide el JSON en una sola línea.",
     "schemaHint": "Solicitar JSON Schema en todas las respuestas. El servidor debe admitirlo. Cada respuesta debe ocupar una sola línea.",
     "localVerify": "Verificar los registros sin conexión",
-    "invalidAfter": "De ellos, no válidos en B"
+    "invalidAfter": "De ellos, no válidos en B",
+    "localCheck": "Comprobar la lista de modelos sin enviar preguntas"
   },
   "fr": {
     "trialTitle": "Comparer les consignes A/B",
@@ -212,7 +216,8 @@
     "lineBreaks": "La réponse occupe plusieurs lignes. Demandez le JSON sur une seule ligne au prochain essai.",
     "schemaHint": "Demander JSON Schema pour chaque réponse. Le serveur doit le prendre en charge. Chaque réponse doit tenir sur une ligne.",
     "localVerify": "Vérifier les enregistrements hors ligne",
-    "invalidAfter": "Dont réponses invalides en B"
+    "invalidAfter": "Dont réponses invalides en B",
+    "localCheck": "Vérifier la liste des modèles sans envoyer les questions"
   },
   "pt": {
     "trialTitle": "Comparar instruções A/B",
@@ -255,7 +260,8 @@
     "lineBreaks": "A resposta ocupa várias linhas. No próximo teste, peça o JSON em uma única linha.",
     "schemaHint": "Solicitar JSON Schema para todas as respostas. O servidor precisa oferecer suporte. Cada resposta deve ficar em uma única linha.",
     "localVerify": "Verificar os registros offline",
-    "invalidAfter": "Destes, inválidos em B"
+    "invalidAfter": "Destes, inválidos em B",
+    "localCheck": "Consultar a lista de modelos sem enviar perguntas"
   },
   "ru": {
     "trialTitle": "Сравнить инструкции A/B",
@@ -298,7 +304,8 @@
     "lineBreaks": "Ответ занимает несколько строк. В следующем тесте попросите JSON в одну строку.",
     "schemaHint": "Запрашивать JSON Schema для всех ответов. Сервер должен поддерживать эту функцию. Каждый ответ должен занимать одну строку.",
     "localVerify": "Проверить записи без подключения",
-    "invalidAfter": "Из них с недопустимым ответом B"
+    "invalidAfter": "Из них с недопустимым ответом B",
+    "localCheck": "Проверить список моделей без отправки заданий"
   },
   "zh": {
     "trialTitle": "比较 A/B 提示词",
@@ -341,7 +348,8 @@
     "lineBreaks": "回答跨越多行。下次测试请要求在一行内输出完整的 JSON。",
     "schemaHint": "为所有回答请求 JSON Schema。服务器必须支持此功能。每个回答仍须写在一行内。",
     "localVerify": "离线验证记录",
-    "invalidAfter": "其中 B 无效"
+    "invalidAfter": "其中 B 无效",
+    "localCheck": "只检查模型列表，不发送提示词"
   },
   "ja": {
     "trialTitle": "指示を A/B 比較",
@@ -384,7 +392,8 @@
     "lineBreaks": "回答が複数行にわたっています。次回は JSON 全体を一行で返すよう指示してください。",
     "schemaHint": "すべての回答に JSON Schema を指定します。サーバー側の対応が必要です。各回答は引き続き一行で返す必要があります。",
     "localVerify": "記録をオフラインで検証",
-    "invalidAfter": "うち B の回答が無効"
+    "invalidAfter": "うち B の回答が無効",
+    "localCheck": "プロンプトを送信せずにモデル一覧を確認"
   },
   "hi": {
     "trialTitle": "निर्देशों की A/B तुलना",
@@ -427,7 +436,8 @@
     "lineBreaks": "उत्तर कई पंक्तियों में है। अगली बार पूरा JSON एक ही पंक्ति में माँगें।",
     "schemaHint": "सभी उत्तरों के लिए JSON Schema माँगें। सर्वर पर इसका समर्थन आवश्यक है। हर उत्तर अब भी एक ही पंक्ति में होना चाहिए।",
     "localVerify": "रिकॉर्ड की ऑफ़लाइन जाँच करें",
-    "invalidAfter": "इनमें B के अमान्य उत्तर"
+    "invalidAfter": "इनमें B के अमान्य उत्तर",
+    "localCheck": "निर्देश भेजे बिना मॉडल सूची जाँचें"
   },
   "bn": {
     "trialTitle": "নির্দেশের A/B তুলনা",
@@ -470,7 +480,8 @@
     "lineBreaks": "উত্তর একাধিক লাইনে আছে। পরের বার সম্পূর্ণ JSON এক লাইনে চাইুন।",
     "schemaHint": "সব উত্তরের জন্য JSON Schema চাইুন। সার্ভারে অবশ্যই এই সুবিধা থাকতে হবে। প্রতিটি উত্তর এক লাইনে হতে হবে।",
     "localVerify": "অফলাইনে রেকর্ড যাচাই করুন",
-    "invalidAfter": "এর মধ্যে B-তে অবৈধ উত্তর"
+    "invalidAfter": "এর মধ্যে B-তে অবৈধ উত্তর",
+    "localCheck": "নির্দেশ না পাঠিয়ে মডেলের তালিকা যাচাই করুন"
   },
   "id": {
     "trialTitle": "Bandingkan instruksi A/B",
@@ -513,7 +524,8 @@
     "lineBreaks": "Jawaban terdiri dari beberapa baris. Pada pengujian berikutnya, minta JSON dalam satu baris.",
     "schemaHint": "Minta JSON Schema untuk semua jawaban. Server harus mendukungnya. Setiap jawaban tetap harus dalam satu baris.",
     "localVerify": "Verifikasi rekaman secara luring",
-    "invalidAfter": "Di antaranya tidak valid di B"
+    "invalidAfter": "Di antaranya tidak valid di B",
+    "localCheck": "Periksa daftar model tanpa mengirim pertanyaan"
   },
   "ar": {
     "trialTitle": "مقارنة التعليمات A/B",
@@ -556,7 +568,8 @@
     "lineBreaks": "الإجابة تمتد على عدة أسطر. اطلب JSON كاملا في سطر واحد في الاختبار التالي.",
     "schemaHint": "اطلب JSON Schema لكل الإجابات. يجب أن يدعمه الخادم. ينبغي أن تظل كل إجابة في سطر واحد.",
     "localVerify": "تحقق من السجلات دون اتصال",
-    "invalidAfter": "منها إجابات غير صالحة في B"
+    "invalidAfter": "منها إجابات غير صالحة في B",
+    "localCheck": "تحقق من قائمة النماذج دون إرسال الأسئلة"
   },
   "ur": {
     "trialTitle": "ہدایات کا A/B موازنہ",
@@ -599,6 +612,7 @@
     "lineBreaks": "جواب کئی سطروں پر ہے۔ اگلی بار پورا JSON ایک ہی سطر میں مانگیں۔",
     "schemaHint": "تمام جوابات کے لیے JSON Schema مانگیں۔ سرور کو یہ سہولت دینی ہوگی۔ ہر جواب اب بھی ایک سطر میں ہونا چاہیے۔",
     "localVerify": "ریکارڈ کی آف لائن تصدیق کریں",
-    "invalidAfter": "ان میں B کے نامعتبر جوابات"
+    "invalidAfter": "ان میں B کے نامعتبر جوابات",
+    "localCheck": "سوالات بھیجے بغیر ماڈل کی فہرست چیک کریں"
   }
 }
