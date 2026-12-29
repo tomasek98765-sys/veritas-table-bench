@@ -8,6 +8,7 @@ from veritas.world.reminders import REMINDERS
 
 from .check_analysis import open_panel
 from .check_ui import download, isolated, layout, require, switch, upload
+from .guide import labels
 
 NAME = "PRIVATE_READER"
 NOTE = "PRIVATE_NOTE {qid}\n</textarea><img src=x onerror=alert(1)>"
@@ -41,6 +42,11 @@ def local(tab, p):
     tab.select_option("#trial-local-format", "1")
     require("python -m veritas.world run-local test.json --engine lm-studio" in tab.inner_text("#trial-local"),
             "wheel command")
+    require("--json-schema" not in tab.inner_text("#trial-local"), "ordinary model generation by default")
+    tab.check("#trial-local-schema")
+    require("--json-schema" in tab.inner_text("#trial-local") and
+            "python -m veritas.world verify-local test.json run-lm-studio" in tab.inner_text("#trial-local"),
+            "explicit schema and offline verification")
     layout(tab, "local directions")
     require(download(tab, "trial-local-save") == trial.save(p, p.blank(NAME)), "local inputs")
     tab.fill("#guide-reply-1", RAW)
@@ -140,8 +146,45 @@ def retest(tab, raw):
     require(tab.locator("#guide-detail-question").is_visible(), "target drilldown")
 
 
+def masking(browser, data, mobile):
+    p, runs = controls()
+    for i, c in enumerate(p.base.cases):
+        a, b = [r["replies"][i] for r in runs]
+        if c["gold"]["status"] == "answer":
+            a["output"] = "~~~json\n{}\n~~~"
+            b["output"] = "{\n  \"id\": \"x\"\n}"
+        else:
+            a["output"] = b["output"]
+            if c["gold"]["status"] == "conflict":
+                b.update(outcome="timeout", output=None)
+            else:
+                b["output"] = encoded(dict(id="QUESTION-ID", status="answer", value="1",
+                                           unit="kg", citations=["K-22"])).decode()
+    raw = trial.save(p, runs)
+    with isolated(browser, data, mobile=mobile, shortcut="?guide=trial#cs") as tab:
+        tab.wait_for_selector("#trial-note-0")
+        upload(tab, "guide-file", "local-test.json", raw)
+        tab.wait_for_selector("#trial-resolvedUnsafe")
+        warning = "#trial-resolvedUnsafe.trial-incomplete small, #trial-resolvedUnsafe .trial-incomplete small"
+        w = labels()["cs"]
+        require(tab.locator(warning).inner_text() == w["invalidAfter"] + " 2", "lost safety evidence")
+        require(tab.locator("#trial-rightOnly strong").inner_text() == "0", "no false improvement")
+        tab.select_option("#guide-filter", "allResults")
+        index = next(i for i, c in enumerate(p.base.cases) if c["gold"]["status"] == "answer")
+        require(index == 0, "practice question first")
+        require(tab.locator(".trial-format").all_inner_texts() == [w["markdownFence"], w["lineBreaks"]],
+                "two distinct formatting hints")
+        require(download(tab, "guide-save") == raw, "format suggestions preserve the original outputs")
+        doc = download(tab, "guide-report")
+        with isolated(browser, doc, mobile=mobile, scripts=False) as report:
+            require(report.locator(".trial-incomplete small").inner_text() == w["invalidAfter"] + " 2",
+                    "safety evidence in static report")
+            layout(report, "invalid response transition")
+
+
 def verify(browser, data, *, hosted):
     print("Prompt comparison", "hosted" if hosted else "offline", flush=True)
+    masking(browser, data, hosted)
     with isolated(browser, data, mobile=hosted, shortcut="?guide=trial#cs") as tab:
         tab.wait_for_selector("#trial-note-0")
         for code in LANGUAGES:

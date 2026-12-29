@@ -34,10 +34,12 @@ def check_terms(code, groups):
     if "800" not in help_text["trialInvalid"] or "Ollama" not in help_text["localGuide"] or (
             "LM Studio" not in help_text["localGuide"] or "result/test.json" not in help_text["localHelp"]):
         raise ValueError(f"{code}: missing trial limits or local runner terms")
-    for field, term in (("userTable", "CSV"), ("report", "HTML"), ("printReport", "PDF")):
+    for field, term in (("userTable", "CSV"), ("report", "HTML"),
+                        ("schemaHint", "JSON Schema"), ("markdownFence", "Markdown"), ("lineBreaks", "JSON"), ("printReport", "PDF")):
         if term not in help_text[field]:
             raise ValueError(f"{code}: missing technical term in {field}")
-    for field, expected in (("shortSet", [3]), ("mediumSet", [6]), ("mapError", [3, 128]),
+    for field, expected in (("anchorAll", [360]), ("anchorSlice", [12]),
+                            ("shortSet", [3]), ("mediumSet", [6]), ("mapError", [3, 128]),
                             ("nameError", [60]), ("archiveNote", [48])):
         if _numbers(help_text[field]) != expected:
             raise ValueError(f"{code}: changed guided-test count in {field}")

@@ -8,7 +8,7 @@ from veritas.data import parse_jsonl
 from veritas.protocol import read_file
 from veritas.world import LANGUAGES
 from .portable import HERE, script_data
-from . import relay
+from . import anchor, relay
 
 FIELDS = frozenset("""
     guide testTitle testLead oneAI twoAI shortSet mediumSet allSet readerName beginTest newTest
@@ -37,9 +37,11 @@ TRIAL = frozenset("""
     saveFailures retestTitle retestNote targetCases controlCases rowInId questionInCitations sameAmount
     halfConflict localGuide localHelp newTrial trialChoice modelsChoice anchorOpen anchorNote originalOnly
     filterIDs fromSet
+    anchorAll anchorDesign anchorSlice anchorTry anchorSave ferryRoutes siloStock temperatureProbes unsupportedNote markdownFence lineBreaks
+    schemaHint localVerify invalidAfter
 """.split())
 SOURCES = ("map_ui.js", "archive_pair.js", "insights.js", "history_store.js", "history.js", "trial_ui.js",
-           "relay_ui.js", "report_ui.js",
+           "relay_ui.js", "anchor_ui.js", "report_ui.js",
            "guide_review.js", "guide_ui.js")
 
 
@@ -74,6 +76,7 @@ def script(ui: dict) -> str:
     fingerprint = b64encode(sha256(style.encode()).digest()).decode("ascii")
     return "\n".join(("const GuideWords=" + script_data(words) + ";",
                       "const RelayData=" + script_data(relay.build()) + ";",
+                      "const AnchorData=" + script_data(anchor.build()) + ";",
                       "const GuideReportStyle=" + script_data("<style>" + style + "</style>") + ";",
                       "const GuideReportHash=" + script_data(fingerprint) + ";",
                       *(read_file(HERE / name).decode() for name in SOURCES)))

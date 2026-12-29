@@ -160,7 +160,7 @@ const GuideInsights=(()=>{
       keys.append(el("span","",key," ",bdi(value?.id??"—")));
     return el("div","gr-why",el("strong","",t.why),note,keys);
   }
-  function diagnosis(row,i,rows) {
+  function diagnosis(row,i,rows,reply) {
     const item=row.items[i], p=item.prediction;
     const {gold,echo,id}=row.entry, expected=gold.citations;
     const box=el("div","gr-diagnosis");
@@ -170,7 +170,12 @@ const GuideInsights=(()=>{
     if(item.failure) {
       if(item.failure==="wrong_id") box.append(el("p","",patterns.includes("rowInId")?"":t.echoError+" ",
         t.expected," ",bdi(echo||id,"ltr")));
-      else box.append(el("p","",item.failure==="invalid_format"?t.formatHelp:t.unavailable));
+      else if(item.failure==="invalid_format") {
+        const raw=(reply?.output||"").trim();
+        const tip=raw.startsWith("```")||raw.startsWith("~~~")?t.markdownFence:
+          /[\r\n]/.test(raw)?t.lineBreaks:t.formatHelp;
+        box.append(el("p","trial-format",tip));
+      } else box.append(el("p","",t.unavailable));
     } else if(!item.passed&&p) {
       const f=flags(row,i);
       if(f.unsafe) box.append(el("strong","",t.unsafe),el("p","",t.adviseRisk));

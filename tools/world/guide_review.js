@@ -7,7 +7,7 @@ const GuideReview=(()=>{
   }
   function exportPanel(view) {
     // Opt in per render. Switching tests, languages or reports restores the privacy default.
-    const compact=view.study||view.relay?t.reportNote:t.shareSafe;
+    const compact=view.study||view.relay||view.anchor?t.reportNote:t.shareSafe;
     const note=tag(el("p","help",compact),"guide-share-note");
     note.setAttribute("role","status");
     const option=check("guide-full",t.privateReport,false,yes=>{
@@ -40,7 +40,7 @@ const GuideReview=(()=>{
     const block=el("section","stack guide-side "+(item.passed?"positive":"negative"),
       el("h3","",name),el("strong","guide-verdict",icon(item.passed?"check":"cross"),GuideReport.status(item)));
     if (item.prediction) block.append(answer(item.prediction));
-    block.append(I.diagnosis(row,i,rows),details("guide-raw-"+i,label,raw));
+    block.append(I.diagnosis(row,i,rows,original),details("guide-raw-"+i,label,raw));
     if (view.study) block.append(button(RecordingData.labels[S.ui].replay,"guide-replay-"+i,
       ()=>SignalReplay.open(row.source,view.keys[i]),"link","arrow"));
     return block;
@@ -52,7 +52,7 @@ const GuideReview=(()=>{
   }
   function review(view) {
     const {runs,cases}=view.result;
-    const recorded=!!(view.study||view.relay);
+    const recorded=!!(view.study||view.relay||view.anchor);
     const box=el("section","panel inside stack guide-drill");
     const back=button(t.explore,"guide-to-metrics",()=>{
       get("guide-metric").focus({preventScroll:true});
@@ -65,6 +65,7 @@ const GuideReview=(()=>{
     // use the same eligible questions, or the same matched pairs for flips.
     const base=I.measure(view,0);
     function denominator(key) {
+      if(key==="newUnsafe"||key==="resolvedUnsafe") return base.unsafe[1];
       if(key==="order"||key==="wording") return runs[0].stability[key].total;
       return I.metrics.includes(key)?base[key][1]:cases.length;
     }
@@ -232,7 +233,8 @@ const GuideReview=(()=>{
       view.study==="matched"?"sizeNote":"constrainedNote"]):el("div","hash",
       bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr"));
     summary.append(context);
-    main.append(intro,summary,exportPanel(view),box);
+    if(!view.anchor) main.append(intro);
+    main.append(summary,exportPanel(view),box);
     if(view.relay) main.append(TrialUI.actions(view,null));
   }
   return {screen,reset,focusQuestion,selected:()=>visibleId};

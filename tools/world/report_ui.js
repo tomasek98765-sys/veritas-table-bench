@@ -4,7 +4,7 @@ const GuideReport=(()=>{
   const I=GuideInsights;
   function labels(view,i,full) {
     const label=bdi(I.letters[i],"ltr","gr-letter");
-    const name=full||view.study||view.relay?view.state.runs[i].name:"";
+    const name=full||view.study||view.relay||view.anchor?view.state.runs[i].name:"";
     return el("span","gr-name",label,name?bdi(name):"");
   }
   function metrics(view,i) {
@@ -54,11 +54,14 @@ const GuideReport=(()=>{
     const {runs,cases}=view.result;
     const section=el("article","gr-page "+(full?"gr-private":"gr-public"));
     mark(section,S.ui);
-    const title=view.relay||view.study?t.archiveTitle:t.reviewResults;
+    const title=view.anchor||view.relay||view.study?t.archiveTitle:t.reviewResults;
     const brand=el("header","gr-head",bdi("Veritas Table Bench · "+WorldData.version,"ltr"),
-      el("span","",view.relay?bdi("Relay-48","ltr"):view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
+      el("span","",view.anchor?bdi("Anchor-72","ltr"):view.relay?bdi("Relay-48","ltr"):
+        view.study?bdi("Signal-48","ltr"):full?t.privateOnly:t.guide));
     section.append(brand,el("h1","",title));
-    if (view.relay) section.append(el("p","",t.relayNote));
+    if(view.anchor) section.append(el("p","",t.anchorNote),el("p","",t.anchorDesign),
+      el("strong","",t.anchorSlice," · ",bdi(view.anchor.table+".csv","ltr")));
+    else if (view.relay) section.append(el("p","",t.relayNote));
     else if (view.study) {
       section.append(el("p","",t.archiveNote),el("p","",RecordingData.labels[S.ui][
         view.study==="matched"?"sizeNote":"constrainedNote"]));
@@ -84,7 +87,7 @@ const GuideReport=(()=>{
     if(!summary) section.append(el("h2","",t.details));
     for (const row of summary?[]:cases) {
       const {entry:c,index}=row;
-      const name=view.study||view.relay?bdi(row.source,"ltr"):bdi(count(index+1));
+      const name=view.study||view.relay||view.anchor?bdi(row.source,"ltr"):bdi(count(index+1));
       const group=el("section","gr-item");
       group.append(el("h3","",t.question," ",name," · ",bdi(catalog[c.lang].name)," · ",t[c.gold.status]));
       if(view.state.trial?.targets.length) group.append(el("p","gr-meta",row.target?t.targetCases:t.controlCases));
@@ -102,8 +105,8 @@ const GuideReport=(()=>{
           full?labels(view,i,true):bdi(I.letters[i],"ltr","gr-letter"),el("strong","",status(item)));
         if (full) {
           if (item.prediction) card.append(answer(item.prediction));
-          card.append(I.diagnosis(row,i,rows));
           const reply=view.state.runs[i].replies[index];
+          card.append(I.diagnosis(row,i,rows,reply));
           const text=el("pre","",reply.output===null?t[reply.outcome]:reply.output);
           text.dir="auto";
           card.append(el("p","",RecordingData.labels[S.ui].original),text);
@@ -117,7 +120,9 @@ const GuideReport=(()=>{
       " · ",t.questionCount," ",bdi(count(cases.length)));
     // A public replay can be matched against the independently exported session.
     // Keep private tests free of any such identifier in both redacted formats.
-    if(view.relay) {
+    if(view.anchor) {
+      footer.append(el("div","gr-pin",bdi(view.anchor.path+"/test.json · SHA-256 · "+view.anchor.pin,"ltr")));
+    } else if(view.relay) {
       const file="Relay-48-"+view.relay+".json";
       const pin=RelayData.languages[view.relay].tests;
       footer.append(el("div","gr-pin",bdi(file+" · SHA-256 · "+pin,"ltr")));

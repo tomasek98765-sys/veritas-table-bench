@@ -4,16 +4,18 @@ const GuideUI=(()=>{
   const G=WorldGuided;
   const initialParams=new URLSearchParams(location.search);
   const preset=initialParams.get("guide");
-  const direct=["1","matched","constrained","relay","trial"].includes(preset)&&!SignalReplay.active()&&
+  const direct=["1","matched","constrained","relay","trial","anchor"].includes(preset)&&!SignalReplay.active()&&
     initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
   let archive=direct&&!["1","trial"].includes(preset)?preset:"";
   const official=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(RecordingData.cases,id);
   const target=initialParams.get("case");
-  let linked=archive==="relay"&&GuideRelay.valid(target);
+  const anchor=GuideAnchor.read(initialParams);
+  let linked=archive==="relay"&&GuideRelay.valid(target)||archive==="anchor"&&GuideAnchor.valid(target,anchor.table);
   let relayLang=initialParams.get("set");
   if (relayLang!=="cs"&&relayLang!=="en") relayLang="";
   const relayCode=()=>relayLang||(S.ui==="cs"?"cs":"en");
-  if (archive==="relay") GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
+  if (archive==="anchor") GuideReview.reset(linked?target:"");
+  else if (archive==="relay") GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
   else if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
   const blank=()=>({rows:null,count:1,language:"",mode:"quick",stress:false,names:Array(G.maxReaders).fill(""),
@@ -29,8 +31,11 @@ const GuideUI=(()=>{
       url.searchParams.delete("guide");
       url.searchParams.delete("case");
       url.searchParams.delete("set");
+      url.searchParams.delete("table");
+      url.searchParams.delete("reader");
       if (tab==="guide") url.searchParams.set("guide",archive||(!state&&setup.ab?"trial":"1"));
-      if (archive==="relay") {
+      if (archive==="anchor") GuideAnchor.write(url.searchParams,anchor,caseId);
+      else if (archive==="relay") {
         url.searchParams.set("set",relayCode());
         if (GuideRelay.valid(caseId)) url.searchParams.set("case",caseId);
       } else if (archive&&official(caseId)) url.searchParams.set("case",caseId);
@@ -40,7 +45,10 @@ const GuideUI=(()=>{
   function showArchive(key) {
     const target=archive&&key?GuideReview.selected():"";
     archive=key;
-    if(key==="relay") {
+    if(key==="anchor") {
+      anchor.code=anchor.code||(S.ui==="cs"?"cs":"en");
+      GuideReview.reset();
+    } else if(key==="relay") {
       relayLang=relayCode();
       GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
     } else GuideReview.reset(key?target||"s09":"");
@@ -151,9 +159,11 @@ const GuideUI=(()=>{
       el("strong","",t.openPair)),"guide-pair",()=>showArchive("constrained"),"guide-archive","arrow");
     const relay=button(el("span","guide-archive-text",bdi("Relay-48","ltr"),
       el("strong","",t.relayOpen)),"guide-relay",()=>showArchive("relay"),"guide-archive guide-relay","arrow");
+    const example=button(el("span","guide-archive-text",bdi("Anchor-72","ltr"),
+      el("strong","",t.anchorOpen)),"guide-anchor",()=>showArchive("anchor"),"guide-archive guide-anchor","arrow");
     const intro=heading(setup.ab?t.trialTitle:t.testTitle,setup.ab?t.trialIntro:t.testLead);
     main.append(intro,el("div","guide-layout",el("div","stack",form,openTest(),GuideHistory.panel()),
-      el("div","stack",data,relay,recorded)));
+      el("div","stack",data,example,relay,recorded)));
   }
   function controls() {
     const items=el("section","guide-files",group(button(t.saveTest,"guide-save",saveTest,"outline","down"),
@@ -255,7 +265,21 @@ const GuideUI=(()=>{
   }
   function screen(main) {
     main.classList.add("guide-main");
-    if (archive==="relay") {
+    if (archive==="anchor") {
+      anchor.code=anchor.code||(S.ui==="cs"?"cs":"en");
+      const change=(key,value,id)=>{
+        const selected=GuideReview.selected();
+        anchor[key]=value;
+        GuideReview.reset(GuideAnchor.valid(selected,anchor.table)?selected:"");
+        paint(id,true);
+      };
+      const begin=blank=>confirmReplace(!!setup.rows||setup.names.some(Boolean)||setup.notes.some(Boolean),()=>{
+        archive="";setup.ab=true;
+        navigate("guide");install(blank);
+      });
+      GuideAnchor.show(main,{...anchor},linked,change,()=>showArchive(""),begin);
+      linked=false;
+    } else if (archive==="relay") {
       relayLang=relayCode();
       const change=select("guide-relay-language",langOptions(["cs","en"]),relayLang,value=>{
         relayLang=value;showArchive("relay");

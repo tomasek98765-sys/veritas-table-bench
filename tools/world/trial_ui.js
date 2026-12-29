@@ -52,13 +52,16 @@ const TrialUI=(()=>{
     const examples=el("div","stack");
     const formats=[["ZIP","python -IBS Veritas-Languages.pyz"],["Wheel","python -m veritas.world"]];
     const engines=[["ollama","Ollama"],["lm-studio","LM Studio"]];
+    let schema=false;
     const render=()=>{
       const prefix=formats[Number(format.value)][1];
       const cmd=el("code","", prefix+" run-local test.json --engine "+engine.value+
-        " --model MODEL --out run-"+engine.value);
-      cmd.dir="ltr";
+        " --model MODEL"+(schema?" --json-schema":"")+" --out run-"+engine.value);
+      const verify=el("code","",prefix+" verify-local test.json run-"+engine.value);
+      cmd.dir=verify.dir="ltr";
       examples.replaceChildren(el("pre","guide-raw",cmd),
-        bdi("run-"+engine.value+"/result/test.json","ltr","hash"));
+        bdi("run-"+engine.value+"/result/test.json","ltr","hash"),
+        el("strong","",t.localVerify),el("pre","guide-raw",verify));
     };
     const format=select("trial-local-format",formats.map(([name],i)=>[String(i),name]),"0",render);
     const engine=select("trial-local-engine",engines,"ollama",render);
@@ -66,7 +69,8 @@ const TrialUI=(()=>{
     engine.setAttribute("aria-label","Ollama / LM Studio");
     examples.setAttribute("aria-live","polite");
     render();
-    box.append(el("div","trial-settings",engine,format),examples);
+    const toggle=check("trial-local-schema",t.schemaHint,false,value=>{schema=value;render();});
+    box.append(el("div","trial-settings",engine,format),toggle,examples);
     return details("trial-local",t.localGuide,box);
   }
   function counts(state) {
@@ -87,13 +91,20 @@ const TrialUI=(()=>{
       ["resolvedUnsafe",t.resolvedUnsafe,result.cases.filter(row=>row.resolvedUnsafe).length]
     ]) {
       const tile=el("span","trial-delta",el("strong","",count(n)),el("span","",title));
+      if(key==="resolvedUnsafe") {
+        const missing=result.cases.filter(row=>row.resolvedUnsafe&&row.items[1].failure).length;
+        if(missing) {
+          tile.classList.add("trial-incomplete");
+          tile.append(el("small","",t.invalidAfter," ",bdi(count(missing))));
+        }
+      }
       if(choose) {
         const b=button(tile,"trial-"+key,()=>choose(key,-1),"trial-change");
         b.disabled=!n;
         grid.append(b);
       } else grid.append(tile);
     }
-    section.append(el("div","guide-line",el("h2","",t.trialTitle),bdi("A → B","ltr")),grid);
+    section.append(el("div","guide-line",el("h2","",t.trialTitle),bdi("A → B","ltr")),grid,el("p","fine",t.unsupportedNote));
     return section;
   }
   function conditions(state,showPin) {

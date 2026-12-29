@@ -56,16 +56,20 @@ def welcome(lang: str) -> bytes:
     label = msg("Offline nástroj", "Offline workspace")
     title = msg("Jedna tabulka ve 14 jazycích", "One table in 14 languages")
     intro = msg("Najdi správnou hodnotu, poznej rozpor a dolož odpověď přesným řádkem. "
-                "Stačí prohlížeč. Všechna data zůstávají na zařízení.",
+                "Prohlížeč zpracuje tabulku místně. Před odesláním zadání vybranému modelu zkontroluj jeho obsah.",
                 "Find the right value, spot conflicts and cite the exact supporting row. "
-                "Just use a browser. All data stay on your device.")
+                "Your browser processes the table locally. Check what is in a prompt before sharing it with a model.")
     tips = [
         msg("V části Test AI vyber jeden až pět modelů. Pro každou otázku otevři nový chat a zkopíruj zpět "
             "první odpověď. Výsledky si můžeš uložit jako HTML nebo PDF.",
             "Choose Test AI to compare up to five models. Use a fresh chat for each question and paste back "
             "the first reply. Save the results as HTML or PDF."),
-        msg("V části Test AI otevři Relay-48. Vyber sloupec grafu a ověř citace i po obrácení pořadí řádků.",
-            "Open Relay-48 under Test AI. Choose a bar to check citations after reversing the rows."),
+        msg("V části Test AI vyber „Porovnat pokyny A/B“. U stejného modelu změň jen pokyn a zkontroluj zisky i ztráty. "
+            "Kliknutím na „Změnil pokyn výsledek?“ otevřeš skutečné odpovědi z Anchor-72.",
+            "In Test AI, choose “Compare prompts A/B”. Change one instruction for the same model and check gains and losses. "
+            "Choose “Did the instruction help?” to see the original replies in Anchor-72."),
+        msg("V Relay-48 vyber sloupec grafu a ověř citace i po obrácení pořadí řádků.",
+            "In Relay-48, choose a bar to check citations after reversing the rows."),
         msg("Zvol „Přehrát chybu AI“. U všech 48 otázek můžeš přepínat mezi uloženými odpověďmi. "
             "V otázce s01 porovnej řádek podle kódu s řádkem podle názvu.",
             "Choose “Replay the AI error” to explore first replies to all 48 questions. "

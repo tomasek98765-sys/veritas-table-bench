@@ -195,6 +195,9 @@
 .trial-deltas>.trial-delta:is(:first-child,:last-child) {color:#075440;background:#e1f4ec}
 .trial-deltas>:is(:nth-child(2),:nth-child(3)) .trial-delta,
 .trial-deltas>.trial-delta:is(:nth-child(2),:nth-child(3)) {color:#762d12;background:#fff1e7}
+.trial-deltas>button .trial-delta.trial-incomplete,.trial-deltas>.trial-delta.trial-incomplete:last-child {
+  color:#564314;background:#fff3d4}
+.trial-delta small {font-size:.87rem;font-weight:560}
 .trial-deltas>button:disabled .trial-delta {background:#f1f5f4;color:#48636a}
 .trial-note {white-space:pre-wrap;overflow-wrap:anywhere}
 .trial-meta,.trial-condition .hash {color:#48636a;font-size:.92em;overflow-wrap:anywhere}

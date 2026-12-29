@@ -235,6 +235,23 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .trial-change>span {display:block;height:100%}
 .trial-change:not(:disabled) .trial-delta>span {text-decoration:underline;text-underline-offset:.2em}
 .trial-pattern {font-weight:660}
+.guide-anchor,.guide-anchor:hover {background:#214479}
+.guide-anchor .guide-archive-text bdi {color:#cedffb}
+.anchor-overview {border-block-start:5px solid #214479}
+.anchor-overview .gr-pairs {margin:0}
+.anchor-overview .gr-pairs div:nth-child(2),.anchor-overview .gr-pairs div:nth-child(3) {background:#fff3ec}
+.anchor-overview .stack,.anchor-fields .field {gap:.56rem}
+.anchor-split,.anchor-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
+  gap:1.15rem;align-items:start}
+.anchor-exact .gr-chart-row {padding:0;grid-template-columns:1.75rem minmax(0,1fr) max-content;gap:.65rem}
+.anchor-exact .gr-track {grid-row:auto;grid-column:auto}
+@media (max-width:23rem) {
+  .anchor-exact .gr-chart-row {grid-template-columns:1.75rem minmax(0,1fr)}
+  .anchor-exact .gr-track {grid-row:2;grid-column:1/-1}
+}
+.anchor-fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:end}
+.anchor-choices {background:#f9fbfd;border-color:#c5d4e5}
+.anchor-choices .field select {max-width:100%;width:100%}
 @media (max-width:570px) {
   .trial-edit {padding-inline-start:.55rem}
   .trial-actions .guide-line {align-items:stretch}

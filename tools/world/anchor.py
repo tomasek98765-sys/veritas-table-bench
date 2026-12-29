@@ -1,0 +1,48 @@
+"""Bundle the 30 read-only trials only after checking the complete study."""
+from __future__ import annotations
+
+from veritas.protocol import digest, encoded
+from veritas.world import diagnostics, indicators, trial
+
+ROUTES = {"A": "qwen25-05", "B": "qwen25-15", "C": "qwen3-06", "D": "qwen3-17", "E": "smollm2-360"}
+TABLES = ("ferries", "silos", "probes")
+
+
+def pack(result):
+    s = result["summary"]
+    rows, records = {}, {}
+    slots = {f"{k}/{table}/{code}" for table in TABLES for code in ("cs", "en") for k in ROUTES}
+    if set(result["sessions"]) != slots or set(s["readers"]) != set(ROUTES):
+        raise ValueError("all combinations of model, table and language are required")
+    total = dict(A=0, B=0, fixed=0, lost=0, new_unsafe=0, resolved_unsafe=0, resolved_to_invalid=0)
+    for path, data in result["sessions"].items():
+        model, table, code = path.split("/")
+        plan, runs = trial.restore(data)
+        if (len(runs) != 2 or len(plan.base.cases) != 12 or plan.mode != "all" or plan.targets
+                or plan.base.codes[0] != code or plan.notes[0] or runs[0]["name"] != s["readers"][model]
+                or rows.setdefault(table, plan.base.rows) != plan.base.rows or digest(data) != s["sessions"][path]):
+            raise ValueError("unmatched study packet")
+        outputs = [[r["output"] for r in run["replies"]] for run in runs]
+        if not all(type(v) is str for items in outputs for v in items):
+            raise ValueError("unrecorded attempt")
+        _, report = trial.evaluate(data)
+        figures = indicators.aggregate(report)["runs"]
+        details = diagnostics.details(plan.base, runs, report)
+        # Bind the displayed question-level labels as well as chart-level totals.
+        proof = dict(figures=figures, cases=details["cases"])
+        records[path] = dict(tests=digest(data), outputs=outputs, proof=digest(encoded(proof)))
+        for k in total:
+            if k in ("A", "B"):
+                total[k] += figures["AB".index(k)]["scores"]["exact"][0]
+            else:
+                total[k] += details["changes"][k]
+    all_pairs = s["total"]
+    if (all_pairs["pairs"] != 360 or any(total[k] != all_pairs["changes"][k] for k in total if k not in ("A", "B"))
+            or any([total[k], 360] != all_pairs[k]["exact"] for k in ("A", "B"))):
+        raise ValueError("published and displayed results disagree")
+    return dict(rows=rows, sessions=records, readers=s["readers"], routes=ROUTES, total=total)
+
+
+def build():
+    from experiments.anchor.verify import checked
+    return pack(checked())
