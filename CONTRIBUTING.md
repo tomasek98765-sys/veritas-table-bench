@@ -13,6 +13,12 @@ For [Relay-48](experiments/relay/RESULTS.md), open a case in the public demo and
 
 For a problem with your own table, reproduce it with fictional rows before sharing. Saved tests can include prompts and replies. History exports include timestamps, series labels and request fingerprints. Keep those files private.
 
+## Report a prompt comparison
+
+Open [Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) and select the model, table, question language and case. Copy its public URL. Specify which instruction and field you dispute. A row ID in the question field and the right number with a wrong citation are distinct failures. Include the relevant input row and the expected interpretation.
+
+For an independent [prompt trial](docs/prompt-trials.md), document the exact model and runtime, any format constraint, both instructions, the two packet digests, the combined trial digest, counts for every outcome and any interruptions. Separate a replication from a selected subset of past failures. Never submit private journals, credentials or sensitive rows. A local receipt verifies file consistency and cannot attest to model identity.
+
 ## Review a translation
 
 Choose a language at the top of the [README](README.md) or open [Veritas-Languages.html](Veritas-Languages.html) locally. The full ZIP includes **languages/REVIEW.html** with side-by-side examples. Try the three questions first. Check that the ID, name, unit, missing field and contradiction mean the same thing in the two languages. Pay special attention to Arabic and Urdu numbers, commands and table direction.

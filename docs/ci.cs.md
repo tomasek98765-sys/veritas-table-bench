@@ -2,7 +2,7 @@
 
 [English](ci.md) · [Průvodce v prohlížeči](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs) · [Hodnocení (EN)](scoring.md)
 
-Použij Python 3.10 nebo novější v kořenovém adresáři zdrojových souborů Veritas 1.5. Stačí standardní knihovna a nové výstupní složky. Po instalaci balíčku můžeš místo `python -BS -m veritas.world` psát `veritas-languages`. Příkaz žádné AI nevolá.
+Použij Python 3.10 nebo novější v kořenovém adresáři zdrojových souborů Veritas 1.6. Stačí standardní knihovna a nové výstupní složky. Po instalaci balíčku můžeš místo `python -BS -m veritas.world` psát `veritas-languages`. Příkaz žádné AI nevolá.
 
 ## Vyzkoušej úspěch i chybu
 
@@ -21,6 +21,18 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 ~~~
 
 Očekávej kód **1**, dvanáct ztracených správných odpovědí a dvanáct nepodložených čísel. Obě chyby nastaly na stejných dvanácti otázkách. V **runs/rejected/junit.xml** selžou tři ze čtyř kontrol. Chybný formát sledujeme samostatně a body za něj nedáváme.
+
+## Anchor-72
+
+Zkontroluj [zveřejněné odpovědi](../experiments/anchor/RESULTS.cs.md) bez modelu. Po ověření všech pokusů načti 12 českých dvojic pro přívozy a konfiguraci A (Qwen2.5-0.5B). Písmeno ve jménu složky označuje model. Písmena v názvech souborů odpovědí označují původní a upravený pokyn.
+
+~~~sh
+python -BS -m experiments.anchor.verify --out runs/anchor
+python -BS -m veritas.world diagnose runs/anchor/A/ferries/cs/blank.json --answers runs/anchor/A/ferries/cs/captures/A.jsonl runs/anchor/A/ferries/cs/captures/B.jsonl --requests-sha256 c234577e00e119d2810f5d0bbf49809c8ee2335d1cc0ebffc98ccf40672577fb --out runs/ferries
+python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 c234577e00e119d2810f5d0bbf49809c8ee2335d1cc0ebffc98ccf40672577fb --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
+~~~
+
+Poslední příkaz má záměrně přísné podmínky. I změna mezi dvěma neúspěchy může nově uvést nepodložené číslo. `--max-new-unsupported 0` ji odmítne. `--max-invalid 0` hlídá i případ, kdy se číslo přestane počítat kvůli neplatnému výstupu B. Soubor **diagnostics.json** je soukromý. Do sdílených výstupů CI dávej pouze zkontrolované souhrny. [Vlastní porovnání a místní běh](prompt-trials.cs.md).
 
 ## Relay-48
 

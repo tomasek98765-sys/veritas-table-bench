@@ -2,7 +2,7 @@
 
 [Česky](ci.cs.md) · [Guided browser test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) · [Scoring](scoring.md)
 
-Use Python 3.10+ in a Veritas 1.5 source checkout. These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
+Use Python 3.10+ in a Veritas 1.6 source checkout. These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
 
 ## See both outcomes locally
 
@@ -21,6 +21,18 @@ python -BS -m veritas.world gate runs/packet/workspace.json --answers runs/contr
 ~~~
 
 Expect exit **1**, 12 lost passes and 12 unsupported numeric answers. The same 12 questions account for both counts. In **runs/rejected/junit.xml**, three of four checks fail. A raw format error is a separate failure and earns no credit.
+
+## Anchor-72
+
+Recheck the [recorded replies](../experiments/anchor/RESULTS.md) without a model. After verifying all attempts, import the 12 English ferry pairs from configuration A (Qwen2.5-0.5B). The folder letter identifies the model. The two capture files identify the original and modified instructions.
+
+~~~sh
+python -BS -m experiments.anchor.verify --out runs/anchor
+python -BS -m veritas.world diagnose runs/anchor/A/ferries/en/blank.json --answers runs/anchor/A/ferries/en/captures/A.jsonl runs/anchor/A/ferries/en/captures/B.jsonl --requests-sha256 cee55deb11f268312f664f326991471b16dfa5cab2eaf7e36e9978257605e96b --out runs/ferries
+python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 cee55deb11f268312f664f326991471b16dfa5cab2eaf7e36e9978257605e96b --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
+~~~
+
+The final command applies a deliberately strict policy. A transition between two failures can introduce an unsupported number. `--max-new-unsupported 0` catches that change. `--max-invalid 0` also catches replacements that disappear from the count because B is invalid. Keep **diagnostics.json** private and review aggregate outputs before sharing them in CI. [Compare your own prompts and run locally](prompt-trials.md).
 
 ## Relay-48
 

@@ -1,6 +1,6 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.5.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
+Veritas 1.6.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
 ## Compare up to five models
 
@@ -10,6 +10,42 @@ Veritas 1.5.0 lets you practice, build questions from a CSV and check answers in
 4. Choose **Explore results** and select a bar. Check the expected answer and the cited rows for that model. A tick marks required evidence. Letters A through E show which models cited a row. A cross (×) marks a row that cannot justify that model’s answer. When the ID and name point to different rows, report a conflict and cite both. A highlighted extra row cannot support the answer, even when the value and unit match. The full prompt and original response are available under each question.
 5. You can add another model or combine completed tests, up to five in total. Changed prompt bytes, including a different table, wording, row order or language, block a merge. Use **All metrics** for counts across the full test.
 6. **Download HTML report** covers the whole test even with a filter active. It omits your table, model names, question text and replies by default. Languages, verdicts and error types remain visible. Select **Summary only** to keep the charts, counts, method and recommendations and drop individual questions. This turns private details off for both HTML and printing. Review the report before sharing. Enable **Include private details** to keep names, rows and first replies. **Print or save PDF** uses the print dialog. Preserve the separate test JSON if you need to recheck scores.
+
+### Compare prompts A/B
+
+In **Test AI** choose **Compare prompts A/B**. Use one model with fixed settings. Leave A empty for the original prompt, then edit B. The optional marker `{qid}` copies the visible question ID. Each extra instruction allows 800 printable characters including line breaks. Avoid spaces at the edges. Check the two previews. Each pair uses the same question, table, order and scoring key.
+
+Start each side in a fresh conversation. Keep the unedited first reply, including a Markdown fence or extra lines. The scorer expects a single JSON line. Select gains, losses and newly unsupported numbers. A number can disappear from the count when B becomes invalid. Check these transitions even if neither side passed. Hints about question and row IDs only describe visible text. They never repair an answer.
+
+Choose **Save failures as a new test** for one side. The private file retains the table, instruction, target questions and paired controls. It omits past replies, model names and the scoring key. Reopen it like a saved test. The totals include controls to preserve linked lookups and conflicts, and all four variants in a stability test. The filtered set is unsuitable for estimating general performance, so it has no history panel.
+
+Under **Did the instruction help?**, select a model, table and question language to inspect 12 recorded pairs from Anchor-72. Check the 360-pair total separately. **Try with your own model** opens the same inputs with no replies.
+
+### Optional automatic collection on this computer
+
+Use Python 3.10+ and a trusted installed model. Open **Run locally with Ollama or LM Studio** before filling in any reply and save **test.json**. Alternatively issue a new blank test from the extracted language folder. Use a new folder for each output.
+
+~~~sh
+python -IBS Veritas-Languages.pyz trial --demo --language en --out ../plan
+python -IBS Veritas-Languages.pyz run-local ../plan/test.json --engine ollama --model MODEL --out ../run
+python -IBS Veritas-Languages.pyz verify-local ../plan/test.json ../run
+python -IBS Veritas-Languages.pyz diagnose ../run/result/test.json --out ../checked
+~~~
+
+Replace **MODEL** with the installed name. For LM Studio use `--engine lm-studio` and the local model ID. The client needs the native model list in addition to the local chat API. Use `--port` to change the loopback port (11434 or 1234). Only `run-local` connects to a service. The service receives the table. Disable cloud models, forwarding, tools and LM Link. Check the server’s own logging. Veritas cannot guarantee what the server does. It never needs a key and does not download models. Keep any required authentication enabled and use manual capture instead.
+
+The runner sends one user message per call. It requests temperature 0, seed 1701 and up to 512 tokens. It alternates A/B then B/A across questions. The optional `--json-schema` requests the five-field shape on every call. Record this choice. Multiline output still fails. Use `--limit 2` to pause and replace that flag with `--resume` to continue with identical settings. Recorded failures stay in the journal. An attempt with a start and no end blocks continuation. Keep that run as incomplete.
+
+Open **../run/result/test.json** in the guide. Keep the original test, the run directory and an independent copy of the receipt SHA-256. With the server off, add `--receipt-sha256 HASH` to `verify-local` to check all files against your trusted record. The LM Studio identity is based on advertised metadata. File checks alone cannot prove model identity.
+
+To use another reader, send it only the decoded `prompt` from each line of **../plan/reader/A.jsonl** and **B.jsonl**. For each side, keep an ordered JSONL capture with the matching outer `id` and `prompt_sha256`, `outcome` set to `response`, and the original text as the string `output`. Missing replies use `timeout`, `refusal`, `context_limit` or `transport_error` with `null` output.
+
+~~~sh
+python -IBS Veritas-Languages.pyz diagnose ../plan/test.json --answers A.jsonl B.jsonl --out ../scores
+python -IBS Veritas-Languages.pyz trial --test ../scores/test.json --failures B --out ../retry
+~~~
+
+Use the second command if B failed any question. Add `--compare` for a new comparison of the selected instruction and the example, or use `--b-file` for your own alternative. The comparison digest covers both sets of requests and the target selection. In the gate, `--max-new-unsupported 0` rejects any newly introduced unsupported number.
 
 ### Test stability
 

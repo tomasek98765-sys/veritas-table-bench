@@ -50,7 +50,8 @@ const TrialUI=(()=>{
     const box=el("div","stack",el("p","",t.localHelp));
     box.append(button(t.saveTest+" · test.json","trial-local-save",saveBlank,"outline","down"));
     const examples=el("div","stack");
-    const formats=[["ZIP","python -IBS Veritas-Languages.pyz"],["Wheel","python -m veritas.world"]];
+    const formats=[["Veritas-"+WorldData.version+".zip → languages/","python -IBS Veritas-Languages.pyz"],
+      ["Wheel · "+WorldData.version,"python -m veritas.world"]];
     const engines=[["ollama","Ollama"],["lm-studio","LM Studio"]];
     let schema=false;
     const render=()=>{
@@ -70,7 +71,8 @@ const TrialUI=(()=>{
     examples.setAttribute("aria-live","polite");
     render();
     const toggle=check("trial-local-schema",t.schemaHint,false,value=>{schema=value;render();});
-    box.append(el("div","trial-settings",engine,format),toggle,examples);
+    format.dir="ltr";
+    box.append(bdi("Python 3.10+","ltr","fine"),el("div","trial-settings",engine,format),toggle,examples);
     return details("trial-local",t.localGuide,box);
   }
   function counts(state) {

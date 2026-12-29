@@ -1,6 +1,6 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.5.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.6.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
 ## Porovnej až pět modelů
 
@@ -10,6 +10,42 @@ Ve Veritasu 1.5.0 si můžeš procvičit citování řádků, vytvořit otázky 
 4. V části **Prozkoumat výsledky** vyber ukazatel a klikni na sloupec grafu. Zobrazí se příslušné otázky a citace zvoleného modelu. Fajfka označuje požadovaný řádek. Písmena A až E ukazují, kdo který řádek citoval. Křížek (×) vedle písmene označuje řádek, který nepodporuje odpověď daného modelu. Jestliže kód a název ukazují na dva různé řádky, správná odpověď uvede rozpor a cituje oba. Nadbytečný řádek nedokládá odpověď, i když se číslo a jednotka shodují. U každé otázky lze rozbalit původní odpovědi i přesné zadání.
 5. Přidej další model nebo spoj dokončené testy. Dohromady můžeš porovnat až pět modelů. Změna obsahu, pořadí řádků, znění otázky nebo jazyka zabrání spojení. Souhrn celého testu najdeš pod **Všechny ukazatele**.
 6. **Stáhnout přehled v HTML** uloží výsledky celého testu i při zapnutém filtru. Ve výchozím nastavení vynechá tvoji tabulku, názvy modelů, text otázek a původní odpovědi. V přehledu zůstanou jazyky, hodnocení a typy chyb. Volba **Pouze souhrn** zachová grafy, počty, metodiku a doporučení. Vynechá jednotlivé otázky a vypne soukromé údaje v HTML i při tisku. Před sdílením přehled zkontroluj. Volba **Zahrnout soukromé údaje** přidá jména, řádky i první odpovědi. **Vytisknout nebo uložit jako PDF** otevře tiskový dialog. K přepočtu si ponech samostatný soubor testu JSON.
+
+### Porovnej pokyny A/B
+
+V části **Test AI** zvol **Porovnat pokyny A/B**. Zachovej stejný model a nastavení. Prázdné A ponechá původní zadání, B si uprav. Značka `{qid}` zkopíruje viditelné ID otázky. Každý pokyn smí mít do 800 tisknutelných znaků včetně zalomení řádků. Vynech mezery na okrajích. Prohlédni si oba náhledy. Otázka, tabulka, pořadí i klíč jsou v každé dvojici stejné.
+
+Pro každou variantu otevři nový chat a zachovej první odpověď včetně Markdownu či řádků navíc. Hodnocení vyžaduje jediný řádek JSON. Projdi získané a ztracené body i nová nepodložená čísla. Číslo může ze statistiky zmizet, když je B neplatné. Zkontroluj i dvojice, kde selhaly obě varianty. Upozornění na záměnu ID popisují viditelný text. Žádnou odpověď neopravují.
+
+Vyber variantu a klikni na **Uložit chyby jako nový test**. Soukromý soubor uchová tabulku, pokyn, výběr chybných otázek a související kontroly. Vynechá původní odpovědi, jména modelů a klíč. Otevři ho jako uložený test. Do celku se počítají i kontroly, aby zůstaly pohromadě přímé dotazy se souvisejícími rozpory a při zkoušce odolnosti všechny čtyři varianty. Výběr podle chyb zkresluje odhad celkové úspěšnosti, proto nemá historii skóre.
+
+Pod **Změnil pokyn výsledek?** vyber model, tabulku a jazyk otázek. Otevřeš 12 zaznamenaných dvojic z Anchor-72. Souhrn celé studie zahrnuje 360 dvojic. Volba **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí.
+
+### Volitelný automatický sběr na počítači
+
+Použij Python 3.10 nebo novější a důvěryhodný místní model. Před vyplněním první odpovědi otevři **Místní spuštění v aplikaci Ollama nebo LM Studio** a ulož **test.json**. Nový prázdný test můžeš vytvořit i příkazem v rozbalené jazykové složce. Pro každý výstup použij novou složku.
+
+~~~sh
+python -IBS Veritas-Languages.pyz trial --demo --language cs --out ../plan
+python -IBS Veritas-Languages.pyz run-local ../plan/test.json --engine ollama --model MODEL --out ../run
+python -IBS Veritas-Languages.pyz verify-local ../plan/test.json ../run
+python -IBS Veritas-Languages.pyz diagnose ../run/result/test.json --out ../checked
+~~~
+
+Nahraď **MODEL** názvem nainstalovaného modelu. Pro LM Studio zvol `--engine lm-studio` a místní ID modelu. Kromě rozhraní chatu musí být dostupný i vlastní výpis modelů LM Studia. Místní port 11434 nebo 1234 změníš přes `--port`. Pouze příkaz `run-local` se spojí se službou a předá jí tabulku. Vypni cloudové modely, přeposílání, nástroje a LM Link. Prověř ukládání záznamů serverem. Veritas nemůže zaručit chování serveru. Nepotřebuje klíč a nestahuje modely. Pokud služba vyžaduje ověření uživatele, nech ho zapnuté a použij ruční sběr.
+
+Při každém volání se odešle jedna uživatelská zpráva. Program požaduje teplotu 0, seed 1701 a nejvýše 512 tokenů. Pořadí otázek střídá A/B a B/A. Volitelný přepínač `--json-schema` vyžádá strukturu pěti polí při každém volání. Poznamenej si jeho použití. Víceřádkový výstup stále neprojde. Pro přestávku použij `--limit 2` a pro pokračování ho nahraď `--resume` při stejném nastavení. Zaznamenané chyby zůstanou v protokolu. Pokud pokus začal, ale nemá uložený konec, pokračování se zastaví. Takový běh uchovej jako neúplný.
+
+V průvodci otevři **../run/result/test.json**. Ulož původní test, celou složku běhu a odděleně otisk SHA-256 potvrzení. I po vypnutí serveru přidej k `verify-local` volbu `--receipt-sha256 OTISK` a prověř soubory proti důvěryhodnému záznamu. LM Studio poskytuje údaje o modelu. Samotná kontrola souborů nemůže doložit původ odpovědí.
+
+Jinému modelu předávej pouze dekódovaný `prompt` z každého řádku souborů **../plan/reader/A.jsonl** a **B.jsonl**. Pro každou variantu uchovej v původním pořadí soubor JSONL s vnějším `id` a `prompt_sha256` z daného zadání, položkou `outcome` nastavenou na `response` a původním textem jako řetězcem v `output`. Pro chybějící odpověď zvol `timeout`, `refusal`, `context_limit` nebo `transport_error` a výstup `null`.
+
+~~~sh
+python -IBS Veritas-Languages.pyz diagnose ../plan/test.json --answers A.jsonl B.jsonl --out ../scores
+python -IBS Veritas-Languages.pyz trial --test ../scores/test.json --failures B --out ../retry
+~~~
+
+Druhý příkaz použij, když B u některé otázky selhalo. S `--compare` porovnáš vybraný pokyn s ukázkovým příkladem. Přes `--b-file` zadáš vlastní alternativu. Otisk srovnání zahrnuje obě sady zadání a výběr cílových otázek. Při automatické kontrole `--max-new-unsupported 0` odmítne každé nové nepodložené číslo.
 
 ### Otestuj odolnost
 

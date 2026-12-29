@@ -14,7 +14,7 @@ Remove credentials, personal details and private paths.
 
 - Use **--summary-only** to avoid writing source text, original identifiers and answers into reports. Check the counts before sharing, especially for small groups. Optional JUnit files still show the sequence of test outcomes. Validation errors can include input paths or excerpts.
 
-- HTML reports contain executable JavaScript and embed source rows, questions,
+- Dashboard HTML reports contain executable JavaScript and embed source rows, questions,
   reference answers and predictions. Filters only change what is visible.
   Share reports only with people allowed to see the entire dataset.
 - A text export omits the answer key but still includes source documents.
@@ -27,3 +27,11 @@ Remove credentials, personal details and private paths.
   in a separate directory. Inspect the full diff and permissions before accepting
   a change. A passing review checks file integrity and grading. People still
   need to verify publication rights and check raw replies for private material.
+
+## Prompt trials and local models
+
+The [guided test](docs/prompt-trials.md) runs in the browser. A copied prompt includes the selected rows. A test file can contain the table, instructions, names and unedited model output. A failure subset preserves the table and instruction. History contains labels, request fingerprints, dates and aggregates. The guided HTML report is script-free. Its default omits private inputs, but individual outcomes remain visible unless you select **Summary only**. Review all exports before sharing.
+
+Only the explicit `veritas-languages run-local` command connects to the selected local service. It sends HTTP to `127.0.0.1` on the chosen port. Verify who controls this listener and how it stores prompts. Disable cloud routing, remote models, LM Link, plugins and tools. Keep existing access controls in place. If the service requires credentials, use file capture. The client does not accept keys, proxy settings or remote URLs and cannot prevent a trusted local server from forwarding data itself.
+
+Keep the run folder private. It contains original attempts, the model identifier, settings and timestamps. Save the receipt digest separately. A trusted hash can reveal later changes. It cannot certify model authorship. Never retry a pending first attempt as if it were the original. Preserve an interrupted journal for inspection.
