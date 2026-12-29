@@ -59,6 +59,8 @@ const GuideAnchor=(()=>{
       const n=el("dd","",count(D.total[k]));
       n.id="anchor-total-"+k;
       const label=el("dt","",title);
+      if(k==="new_unsafe"&&D.total.new_from_invalid)
+        label.append(el("div","",t.invalidBefore," ",bdi(count(D.total.new_from_invalid))));
       if(k==="resolved_unsafe"&&D.total.resolved_to_invalid)
         label.append(el("div","",t.invalidAfter," ",bdi(count(D.total.resolved_to_invalid))));
       outcomes.append(el("div","",label,n));

@@ -2,7 +2,8 @@
 (async()=>{
   const assert = require("node:assert/strict");
   let attempts=0, accepted=0;
-  const identities=new Set(), totals={A:0,B:0,fixed:0,lost:0,new_unsafe:0,resolved_unsafe:0,resolved_to_invalid:0};
+  const identities=new Set(), totals={A:0,B:0,fixed:0,lost:0,new_unsafe:0,new_from_invalid:0,
+    resolved_unsafe:0,resolved_to_invalid:0};
   for(const name of Object.keys(AnchorData.sessions)) {
     const [model,table,code]=name.split("/");
     const group={model,table,code};
@@ -26,6 +27,7 @@
       totals.fixed+=Number(!a.passed&&b.passed);
       totals.lost+=Number(a.passed&&!b.passed);
       totals.new_unsafe+=Number(row.newUnsafe);
+      totals.new_from_invalid+=Number(row.newUnsafe&&!!a.failure);
       totals.resolved_unsafe+=Number(row.resolvedUnsafe);
       totals.resolved_to_invalid+=Number(row.resolvedUnsafe&&!!b.failure);
     }

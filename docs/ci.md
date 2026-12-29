@@ -34,7 +34,9 @@ python -BS -m veritas.world diagnose runs/anchor/A/ferries/en/blank.json --answe
 python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 0bc8d39c52b9c504a01cefbf03495b5daa3a647eef6b3703ab654f8cf6f0f1b2 --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
 ~~~
 
-The final command applies a deliberately strict policy. A transition between two failures can introduce an unsupported number. `--max-new-unsupported 0` catches that change. `--max-invalid 0` also catches replacements that disappear from the count because B is invalid. Keep **diagnostics.json** private and review aggregate outputs before sharing them in CI. [Compare your own prompts and run locally](prompt-trials.md).
+**Expected exit code 1.** B passes 0/12. Eleven replies are invalid. In [f08](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&table=ferries&reader=qwen25-05&set=en&case=f08#en), both replies say `0 km` with no citation. Only B has the correct question ID, so only B adds to the strict count of unsupported numbers. Both replies fail.
+
+The final command applies a deliberately strict policy. `--max-new-unsupported 0` catches that change. `--max-invalid 0` also catches replacements that disappear from the count because B is invalid. Keep **diagnostics.json** private and review aggregate outputs before sharing them in CI. [Compare your own prompts and run locally](prompt-trials.md).
 
 ## Relay-48
 

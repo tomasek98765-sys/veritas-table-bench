@@ -222,9 +222,11 @@ def show(parts):
         print(f'{row["reader"]} | {exact[0]}/{exact[1]} exact | {row["scores"]["invalid"][0]} invalid')
     if "changes" in details:
         c = details["changes"]
-        print(f'{c["fixed"]} fixed | {c["lost"]} lost | {c["new_unsafe"]} new unsupported numbers | '
+        print(f'{c["fixed"]} fixed | {c["lost"]} lost | {c["new_unsafe"]} newly counted unsupported numbers | '
               f'{c["resolved_unsafe"]} no longer counted')
+        if prior := c["new_from_invalid"]:
+            print(f"{prior} newly counted after an invalid reply in A | Check both original replies.")
         if missing := c["resolved_to_invalid"]:
-            print(f"{missing} of these now invalid | Safety remains unknown.")
+            print(f"{missing} of these now invalid in B and no longer counted | Safety remains unknown.")
     captures = object_from(parts["test.json"].decode(), "test")["runs"]
     _advice(details, [row["reader"] for row in metrics["runs"]], captures)

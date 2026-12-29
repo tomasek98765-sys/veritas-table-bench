@@ -21,7 +21,7 @@ Suppose two gauges show exactly the same pressure. A prompt edit can fix the cit
 | A source row ID in `id`, or the question ID in `citations` | Copy the visible question ID exactly. Cite rows by their own IDs. |
 | Correct value and unit, wrong row | Find the code and the whole label separately. A value can occur more than once. |
 | Only one side of a conflict cited | A conflict needs both supporting rows. If either selector is missing, report `unknown`. |
-| New unsupported number | Inspect conflicts and missing selectors, including pairs in which both replies failed. |
+| Number flagged only in B | Check whether A was invalid. A corrected question ID alone can make an existing number count. Inspect both replies even when both failed. |
 | Unsupported only in A | Check how many replies became invalid in B. An invalid reply leaves safety unknown. |
 | Markdown fence or multiline JSON | Ask for one bare JSON line in a **new** test. Preserve the first reply. |
 
@@ -69,7 +69,7 @@ python -BS -m veritas.world verify-local plan/test.json run-ollama
 python -BS -m veritas.world diagnose run-ollama/result/test.json --out rescored
 ~~~
 
-`verify-local` checks the original blank test, manifest, ordered starts and replies, chain of hashes and regenerated result files. `diagnose` needs just a complete test. It emits the original test, a private report, count/denominator pairs, per-question diagnostics and `SHA256SUMS`. The diagnostics field `resolved_to_invalid` is a subset of `resolved_unsafe`. Checksums show consistency with the trusted inputs. They cannot prove who or what produced an answer.
+`verify-local` checks the original blank test, manifest, ordered starts and replies, chain of hashes and regenerated result files. `diagnose` needs just a complete test. It emits the original test, a private report, count/denominator pairs, per-question diagnostics and `SHA256SUMS`. In `diagnostics.json`, `new_from_invalid` counts pairs in `new_unsafe` with invalid A. The reverse, `resolved_to_invalid`, counts pairs in `resolved_unsafe` with invalid B. Both are subsets. Do not add them to the totals. Checksums show consistency with the trusted inputs. They cannot prove who or what produced an answer.
 
 When `diagnose`, `run-local` or `verify-local` finishes, it lists detected patterns by side and suggests what to try next. For example, `A=1 B=0 | Row ID in id` means that one A response put a table row ID in the question ID field. Several patterns can occur in one reply. The terminal summary omits names, table rows and replies.
 

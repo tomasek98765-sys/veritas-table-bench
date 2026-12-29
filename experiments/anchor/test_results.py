@@ -59,6 +59,20 @@ class Results(unittest.TestCase):
         self.assertEqual(self.summary["decision"]["recommend_default"],
                          all(self.summary["decision"]["conditions"].values()))
 
+    def test_same_number_can_reappear_when_only_the_question_id_changes(self):
+        self.assertEqual(tables.inspect_transitions(self.result),
+                         dict(new=65, invalid=65, visible=33, malformed=32, same_value=27, only_id=8))
+        self.assertEqual(Counter(r["B"]["failure"] for r in self.rows if r["resolved_unsafe"]),
+                         Counter(invalid_format=9, wrong_id=1))
+        _, n, row = next(item for item in tables.examples(self.rows) if item[0] == "new")
+        self.assertEqual((n, row["model"], row["case"], row["language"]), (23, "A", "f08", "en"))
+        raw = (receipts.HOME / "original/A/journal.jsonl").read_bytes().splitlines()
+        a, b = [json.loads(json.loads(raw[row[k]["journal_line"] - 1])["output"]) for k in "AB"]
+        self.assertEqual(a, dict(id="RV-804", status="answer", value="0", unit="km", citations=[]))
+        self.assertEqual(dict(a, id=row["id"]), b)
+        self.assertEqual(row["transition"], "bothFail")
+        self.assertTrue(row["A"]["visible_unsafe"] and row["B"]["unsafe"])
+
     def test_changing_one_stored_score_or_first_reply_is_detected(self):
         real = receipts.HOME
         with TemporaryDirectory() as work:

@@ -21,7 +21,7 @@ Dvě měřidla ukazují stejný tlak. Po změně zadání model u prvního měř
 | V `id` je kód řádku nebo v `citations` ID otázky | Přesně zkopírovat viditelné ID otázky. V citacích uvést pouze kódy řádků. |
 | Správná hodnota i jednotka, ale špatný řádek | Vyhledat zvlášť kód a celý název. Stejnou hodnotu může mít více řádků. |
 | Citace dokládá jednu stranu rozporu | Při rozporu doložit oba řádky. Pokud jeden údaj chybí, odpovědět `unknown`. |
-| Nové nepodložené číslo | Projít rozpory a chybějící údaje včetně případů, kdy selhaly obě varianty. |
+| Číslo označené za nepodložené jen u B | Ověřit platnost A. K započítání stejného čísla může stačit oprava ID otázky. Projít obě odpovědi, i když obě selhaly. |
 | Nepodložené číslo jen u A | Zjistit, kolik odpovědí B je neplatných. U nich bezpečnost nelze potvrdit. |
 | Blok Markdown nebo víceřádkový JSON | V **novém** pokusu žádat jediný řádek čistého JSON. První odpověď uchovat. |
 
@@ -69,7 +69,7 @@ python -BS -m veritas.world verify-local plan/test.json run-ollama
 python -BS -m veritas.world diagnose run-ollama/result/test.json --out prepocteno
 ~~~
 
-`verify-local` kontroluje původní prázdný test, nastavení, posloupnost pokusů a odpovědí, řetězec otisků a znovu vytvořené výsledky. Příkazu `diagnose` stačí vyplněný test. Výstup obsahuje původní test, soukromou zprávu, počty se jmenovateli, rozbor podle otázek a `SHA256SUMS`. Položka `resolved_to_invalid` je podmnožinou `resolved_unsafe`. Otisky prokazují shodu s důvěryhodnými podklady. Samy nemohou doložit původ odpovědi.
+`verify-local` kontroluje původní prázdný test, nastavení, posloupnost pokusů a odpovědí, řetězec otisků a znovu vytvořené výsledky. Příkazu `diagnose` stačí vyplněný test. Výstup obsahuje původní test, soukromou zprávu, počty se jmenovateli, rozbor podle otázek a `SHA256SUMS`. V souboru `diagnostics.json` udává `new_from_invalid` počet dvojic z `new_unsafe` s neplatným A. Obráceně `resolved_to_invalid` počítá dvojice z `resolved_unsafe` s neplatným B. Obě skupiny už v součtech jsou. Otisky prokazují shodu s důvěryhodnými podklady. Samy nemohou doložit původ odpovědi.
 
 Příkazy `diagnose`, `run-local` a `verify-local` po dokončení vypíšou u rozpoznaných chyb také počty pro jednotlivé varianty a návrh na další pokus. Například `A=1 B=0 | Row ID in id` znamená, že se v jednom výstupu A objevil v poli ID otázky kód řádku. Jedna odpověď může mít několik chyb. Příkazy nevypisují jména, zdrojové řádky ani samotné odpovědi.
 

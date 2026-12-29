@@ -8,6 +8,7 @@ from experiments.anchor.analysis import aliases
 from veritas.protocol import digest
 from veritas.world import LANGUAGES, trial
 from .anchor import ROUTES, TABLES
+from .guide import labels
 from .check_ui import download, isolated, require, layout, switch
 
 
@@ -86,6 +87,10 @@ def verify(browser, data: bytes, *, hosted, result):
         require(download(tab, "anchor-save") == raw, "linked model")
         for key in ("fixed", "lost", "new_unsafe", "resolved_unsafe"):
             require(tab.inner_text("#anchor-total-" + key) == str(total["changes"][key]), "all pairs " + key)
+        prior = sum(r["new_unsafe"] and bool(r["A"]["failure"]) for r in result["verdicts"])
+        if prior:
+            warning = tab.locator(".anchor-overview dt:has(+ #anchor-total-new_unsafe) div")
+            require(warning.inner_text() == f'{labels()["cs"]["invalidBefore"]} {prior}', "invalid A in study")
         numbers = tab.locator(".anchor-exact .stat").all_inner_texts()
         require(numbers == [f'{total[k]["exact"][0]} / 360' for k in "AB"], "study-wide matched counts")
         for code in (LANGUAGES if not hosted else ("de", "ar", "ja")):

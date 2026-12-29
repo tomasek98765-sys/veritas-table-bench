@@ -157,8 +157,34 @@ class Trials(unittest.TestCase):
         self.assertEqual(report["checks"][-1]["count"], 1)
         details = json.loads(trial_cli.files(data)["diagnostics.json"])
         self.assertEqual(details["changes"], dict(bothPass=2, fixed=0, lost=0, bothFail=1,
-                                                 new_unsafe=1, resolved_unsafe=0, resolved_to_invalid=0))
+                                                 new_unsafe=1, new_from_invalid=1,
+                                                 resolved_unsafe=0, resolved_to_invalid=0))
         self.assertTrue(details["cases"][i]["new_unsafe"])
+
+    def test_correcting_an_id_alone_can_unmask_an_unsupported_number(self):
+        p = prepare()
+        runs = complete(p)
+        for i, c in enumerate(p.base.cases):
+            if c["gold"]["status"] == "answer":
+                continue
+            for j, arm in enumerate(p.arms):
+                if not j and c["gold"]["status"] == "unknown":
+                    continue
+                runs[j]["replies"][i] = attempt(
+                    c, arm.packet.records[i], status="answer", value="0", unit="kg",
+                    id=c["id"] if j else "K-17", citations=[])
+        data = trial.save(p, runs)
+        files = trial_cli.files(data)
+        changes = json.loads(files["diagnostics.json"])["changes"]
+        self.assertEqual(changes["new_unsafe"], 2)
+        self.assertEqual(changes["new_from_invalid"], 1)
+        self.assertEqual(changes["lost"], 1)
+        self.assertEqual(changes["bothFail"], 1)
+        self.assertEqual(files["test.json"], data)
+        self.assertFalse(gate.assess(data, min_exact=0, max_new_unsupported=1)["passed"])
+        with redirect_stdout(StringIO()) as out:
+            trial_cli.show(files)
+        self.assertIn("1 newly counted after an invalid reply in A", out.getvalue())
 
     def test_invalid_is_distinct_from_a_new_correct_abstention(self):
         p = prepare()

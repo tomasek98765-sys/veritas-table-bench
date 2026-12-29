@@ -124,11 +124,12 @@ const TrialUI=(()=>{
       ["resolvedUnsafe",t.resolvedUnsafe,result.cases.filter(row=>row.resolvedUnsafe).length]
     ]) {
       const tile=el("span","trial-delta",el("strong","",count(n)),el("span","",title));
-      if(key==="resolvedUnsafe") {
-        const missing=result.cases.filter(row=>row.resolvedUnsafe&&row.items[1].failure).length;
+      if(key==="newUnsafe"||key==="resolvedUnsafe") {
+        const prior=key==="newUnsafe";
+        const missing=result.cases.filter(row=>row[key]&&row.items[prior?0:1].failure).length;
         if(missing) {
           tile.classList.add("trial-incomplete");
-          tile.append(el("small","",t.invalidAfter," ",bdi(count(missing))));
+          tile.append(el("small","",prior?t.invalidBefore:t.invalidAfter," ",bdi(count(missing))));
         }
       }
       if(choose) {

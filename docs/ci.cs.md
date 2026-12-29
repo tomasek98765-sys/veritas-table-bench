@@ -34,7 +34,9 @@ python -BS -m veritas.world diagnose runs/anchor/A/ferries/cs/blank.json --answe
 python -BS -m veritas.world gate runs/ferries/test.json --requests-sha256 28d0511862ee60782a1c3f0d3e155e95d3304b979df11e5ca49e3c56eeba7ad9 --max-regressions 0 --max-new-unsupported 0 --max-invalid 0 --out runs/ferries-policy
 ~~~
 
-Poslední příkaz má záměrně přísné podmínky. I změna mezi dvěma neúspěchy může nově uvést nepodložené číslo. `--max-new-unsupported 0` ji odmítne. `--max-invalid 0` hlídá i případ, kdy se číslo přestane počítat kvůli neplatnému výstupu B. Soubor **diagnostics.json** je soukromý. Do sdílených výstupů CI dávej pouze zkontrolované souhrny. [Vlastní porovnání a místní běh](prompt-trials.cs.md).
+**Očekávaný návratový kód je 1.** Varianta B uspěla v 0/12 případech. Jedenáct odpovědí bylo neplatných. V české sadě se počet nepodložených čísel nezměnil. V [anglickém případu f08](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&table=ferries&reader=qwen25-05&set=en&case=f08#cs) obě odpovědi uvádějí `0 km` bez citace. Platné ID otázky má pouze B, proto se číslo započítá jen tam. Obě odpovědi selhaly.
+
+Poslední příkaz má záměrně přísné podmínky. I změna mezi dvěma neúspěchy tedy může ovlivnit počet nepodložených čísel. `--max-new-unsupported 0` takový nárůst odmítne. `--max-invalid 0` hlídá i případ, kdy se číslo přestane počítat kvůli neplatnému výstupu B. Soubor **diagnostics.json** je soukromý. Do sdílených výstupů CI dávej pouze zkontrolované souhrny. [Vlastní porovnání a místní běh](prompt-trials.cs.md).
 
 ## Relay-48
 

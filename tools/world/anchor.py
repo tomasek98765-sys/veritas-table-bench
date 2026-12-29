@@ -14,7 +14,8 @@ def pack(result):
     slots = {f"{k}/{table}/{code}" for table in TABLES for code in ("cs", "en") for k in ROUTES}
     if set(result["sessions"]) != slots or set(s["readers"]) != set(ROUTES):
         raise ValueError("all combinations of model, table and language are required")
-    total = dict(A=0, B=0, fixed=0, lost=0, new_unsafe=0, resolved_unsafe=0, resolved_to_invalid=0)
+    total = dict(A=0, B=0, fixed=0, lost=0, new_unsafe=0, new_from_invalid=0,
+                 resolved_unsafe=0, resolved_to_invalid=0)
     for path, data in result["sessions"].items():
         model, table, code = path.split("/")
         plan, runs = trial.restore(data)
@@ -37,7 +38,10 @@ def pack(result):
             else:
                 total[k] += details["changes"][k]
     all_pairs = s["total"]
-    if (all_pairs["pairs"] != 360 or any(total[k] != all_pairs["changes"][k] for k in total if k not in ("A", "B"))
+    expected = dict(all_pairs["changes"])
+    expected["new_from_invalid"] = sum(r["new_unsafe"] and r["A"]["failure"] is not None
+                                       for r in result["verdicts"])
+    if (all_pairs["pairs"] != 360 or any(total[k] != expected[k] for k in total if k not in ("A", "B"))
             or any([total[k], 360] != all_pairs[k]["exact"] for k in ("A", "B"))):
         raise ValueError("published and displayed results disagree")
     return dict(rows=rows, sessions=records, readers=s["readers"], routes=ROUTES, total=total)

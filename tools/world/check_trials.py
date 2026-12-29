@@ -114,6 +114,8 @@ def comparison(tab, p, runs):
             button.click()
             require(tab.input_value("#guide-filter") == key, "transition drilldown " + key)
             require(tab.locator("#guide-focus").is_disabled(), "paired count for both arms")
+    require(tab.locator("#trial-newUnsafe .trial-incomplete small").inner_text() ==
+            labels()["cs"]["invalidBefore"] + " 1", "one newly counted number follows a rejected reply")
     tab.select_option("#guide-filter", "filterIDs")
     require(tab.locator(".trial-pattern").count() == 2, "ID swap hints")
     open_panel(tab, "guide-ask")
@@ -143,6 +145,8 @@ def exports(tab, browser, p):
             layout(report, "private trial report")
             require(report.locator("article .gr-item").count() == (0 if aggregate else 3), "aggregate export")
             require(report.locator(".trial-delta").count() == 4, "paired report")
+            require(report.locator(".trial-incomplete small").inner_text() == labels()["cs"]["invalidBefore"] + " 1",
+                    "display rejected A replies in all report modes")
             require("undefined" not in report.inner_text("body"), "all report text")
     open_panel(tab, "guide-history")
     for j in (0, 1):

@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 
 from tools.world.anchor import ROUTES
-from veritas.protocol import digest
+from veritas.protocol import digest, object_from
 from veritas.world import trial
 
 from . import receipts, verify
@@ -54,12 +54,31 @@ def examples(verdicts):
             yield name, number, row
 
 
+def inspect_transitions(result):
+    """Descriptive check only. Never repair an ID or try to parse a rejected format."""
+    new = [r for r in result["verdicts"] if r["new_unsafe"]]
+    invalid = [r for r in new if r["A"]["failure"]]
+    visible = [r for r in invalid if r["A"]["visible_unsafe"]]
+    same_value = only_id = 0
+    for r in visible:
+        receipts.expect(r["A"]["failure"] == "wrong_id", "unexpected visible reply")
+        key = f'{r["model"]}/{r["table"]}/{r["language"]}'
+        packet = object_from(result["sessions"][key].decode(), "trial")
+        a, b = [object_from(item["output"], "reply") for run in packet["runs"]
+                for item in run["replies"] if item["id"] == r["id"]]
+        same_value += (a["value"], a["unit"]) == (b["value"], b["unit"])
+        only_id += dict(a, id=b["id"]) == b
+    return dict(new=len(new), invalid=len(invalid), visible=len(visible),
+                malformed=sum(not r["A"]["schema"] for r in invalid),
+                same_value=same_value, only_id=only_id)
+
+
 def links(result, lang):
     cs = lang == "cs"
-    names = (dict(gain="Nový bod", loss="Ztracený bod", new="Nové nepodložené číslo",
+    names = (dict(gain="Nový bod", loss="Ztracený bod", new="Číslo započtené jen u B",
                   masked="Po čísle neplatná odpověď", evidence="Správné číslo, chybná citace",
                   swap="Kód řádku v poli id") if cs else
-             dict(gain="Gained pass", loss="Lost pass", new="New unsupported number",
+             dict(gain="Gained pass", loss="Lost pass", new="Number counted only in B",
                   masked="Number followed by invalid reply", evidence="Right number, wrong evidence",
                   swap="Row ID in the id field"))
     scores = (dict(ok="správně", invalid="neplatná", risk="nepodložené číslo", cite="chyba citace",
@@ -121,13 +140,14 @@ def report(result, lang):
             "Only series II enters this report. [Series I](interrupted/README.md) contains an interrupted "
             "Qwen3-0.6B attempt. Series II has a separate preregistration and three new tables."))
     add(msg(f"**Původní pokyn získal {num('A', 'exact')} bodů. S připomínkou to bylo "
-            f"{num('B', 'exact')}.** Přibylo {move['fixed']} správných odpovědí a "
-            f"{move['lost']} se ztratilo. Čistá změna je {delta} bodů. "
-            f"Nová nepodložená čísla se objevila v {move['new_unsafe']} z 240 dvojic s rozporem nebo chybějícím údajem.",
+            f"{num('B', 'exact')}.** V {move['fixed']} dvojicích uspěla jen varianta B, "
+            f"ve {move['lost']} jen A. Čistá změna je {delta} bodů. "
+            f"U rozporů a chybějících údajů jsme započítali {num('A', 'unsafe')} nepodložených čísel u A "
+            f"a {num('B', 'unsafe')} u B. Rozdíl ovlivňuje i to, zda měly odpovědi platné ID a formát.",
             f"**The original prompt passed {num('A', 'exact')}. With the reminder it passed "
             f"{num('B', 'exact')}.** We counted {move['fixed']} gains and {move['lost']} losses, "
-            f"a net change of {delta} passes. New unsupported numbers appeared in {move['new_unsafe']} "
-            "of 240 pairs involving a conflict or missing information."))
+            f"a net change of {delta} passes. On conflicts and missing data, the count of unsupported numbers "
+            f"was {num('A', 'unsafe')} for A and {num('B', 'unsafe')} for B. This count also depends on valid IDs and formatting."))
     add(msg("**Rozhodnutí podle plánu.** ", "**Decision under the registered rule.** ") + (
         msg("Doplněk splnil všechna čtyři kritéria v tomto testu. Před nasazením výsledek ověř na nových tabulkách.",
             "The reminder met all four criteria here. Recheck it on fresh tables before adoption.") if answer else
@@ -200,8 +220,21 @@ def report(result, lang):
                    c["resolved_to_invalid"], *(fraction(b[k]["invalid"]) for k in ARMS)]
 
     add(table([msg("Výběr", "Selection"), msg("Čísla A", "Numbers A"), msg("Čísla B", "Numbers B"),
-               msg("Nová v B", "New in B"), msg("Jen A", "Only A"), msg("Z toho neplatné B", "Of these, invalid B"),
+               msg("Jen B", "Only B"), msg("Jen A", "Only A"), msg("Z toho neplatné B", "Of these, invalid B"),
                msg("Neplatné A", "Invalid A"), msg("Neplatné B", "Invalid B")], risks()))
+    x = inspect_transitions(result)
+    if x["new"]:
+        add(msg(
+            f"**Doplňkový rozbor po měření.** Ze sloupce „Jen B“ mělo {x['invalid']} z {x['new']} dvojic "
+            f"neplatnou odpověď A. V {x['visible']} případech už A uváděla číslo pod chybným ID. "
+            f"U {x['same_value']} z nich zůstaly hodnota a jednotka stejné, u {x['only_id']} se změnilo pouze ID otázky. "
+            f"Dalších {x['malformed']} odpovědí A nesplnilo požadovaný formát. Jejich obsah jsme nedoplňovali. "
+            "Samotný nárůst proto neříká, kolikrát model začal uvádět nové číslo.",
+            f"**Post hoc check.** In the “Only B” column, {x['invalid']} of {x['new']} pairs had an invalid reply in A. "
+            f"In {x['visible']} of these, A already contained a number under the wrong question ID. "
+            f"The value and unit stayed identical in {x['same_value']} of those pairs. Only the question ID changed in "
+            f"{x['only_id']}. Another {x['malformed']} replies in A failed format validation. We left them uninterpreted. "
+            "A rising count alone cannot show how often a model began giving a new number."))
     labels = [
         ("invalid", "Neplatné odpovědi", "Invalid replies"),
         ("wrong_id", "Z toho nesprávné ID otázky, podíl ze všech odpovědí", "Wrong question ID out of all attempts"),
