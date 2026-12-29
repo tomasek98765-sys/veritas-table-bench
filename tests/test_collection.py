@@ -89,3 +89,20 @@ class CollectionTests(unittest.TestCase):
             links.Navigation(b'<p id="main">A</p><p id="main">B</p>')
         with self.assertRaisesRegex(ValueError, "resource"):
             links.Navigation(b'<img src="remote">')
+
+        app = "languages/Veritas-Languages.html"
+        pages[app] = b'<div id="en"></div><div id="cs"></div>'
+        for suffix, valid in (("trial#en", True), ("anchor&amp;set=en#en", True), ("trial#cs", False),
+                              ("anchor&amp;set=cs#en", False), ("anchor&amp;set=en&amp;name=x#en", False),
+                              ("trial&amp;table=x#en", False), ("../other#en", False)):
+            link = f'<a href="{app}?guide={suffix}">Open</a>'.encode()
+            candidate = {**pages, "index.html": pages["index.html"] + link}
+            with self.subTest(href=link):
+                if valid:
+                    self.assertEqual(links.check(candidate, extra_pages=(app,)), (11, 2, 2, 1))
+                else:
+                    with self.assertRaisesRegex(ValueError, "unexpected guide link"):
+                        links.check(candidate, extra_pages=(app,))
+        with self.assertRaisesRegex(ValueError, "unexpected guide link"):
+            links.check({**pages, "explore/test.html": f'<a href="../{app}?guide=trial#en">x</a>'.encode()},
+                        extra_pages=(app,))

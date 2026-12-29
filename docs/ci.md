@@ -105,11 +105,12 @@ This example assumes a Linux runner with Python, the trusted Veritas checkout, a
 | Exact | Default 100%. Compares integers before rounding |
 | Invalid | Default zero. Invalid output, missing responses and reader failures remain in the denominator |
 | Unsupported | Optional count of numeric answers to conflicts and unknowns |
+| Newly unsupported | `--max-new-unsupported` counts cases where the last reader gives a valid number for a conflict or missing selector and A did not. This includes pairs where both replies fail |
 | Citation errors | Optional count of valid replies with missing or misused evidence |
 | Right value, wrong evidence | Optional count of exact values and units with a missing or incorrect citation |
 | Stability | Optional maximum number of pass changes on each axis. Requires the four-variant design |
 | Regressions | Optional count of A’s exact passes lost by the last reader. Requires at least two readers |
-| Requests | Optional digest of the complete requests file. Required in the example. Practice workspaces with built-in rules cannot satisfy this option |
+| Requests | Use the complete request file digest for a standard test. For a prompt trial, use the combined digest of the ordered prompt sets and retest targets. Built-in practice rules cannot satisfy this option |
 
 Exit **0** means all thresholds passed. Exit **1** means at least one threshold failed. Both emit aggregate JSON and, with **--out**, write **gate.json** and **junit.xml**. Exit **2** signals bad input, mismatched requests, unusable limits or a file error. An existing output folder is never overwritten.
 

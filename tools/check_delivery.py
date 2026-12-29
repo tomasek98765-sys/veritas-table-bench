@@ -1,4 +1,4 @@
-"""Exercise the trusted 1.0 entry pages, CSV builder and save/restore path with offline Chromium.
+"""Exercise the trusted entry pages, prompt trials, CSV builder and save/restore path with offline Chromium.
 
 Serve only trusted in-memory fixtures through Playwright's request interception.
 The synthetic HTTPS origin supplies Web Crypto. No server, site or network is used.
@@ -20,6 +20,7 @@ from . import lab_project
 
 ORIGIN = "https://veritas.invalid/"
 WIDTHS = (320, 375, 640, 768, 1024, 1280)
+LANGUAGE_APP = "languages/Veritas-Languages.html"
 
 
 def _fits(page, label):
@@ -125,6 +126,25 @@ def _roundtrip(ctx, errors, start, lang):
     return saved["suite_sha256"]
 
 
+def _prompt_links(ctx, errors, start, lang):
+    for query, control in (("guide=trial", "#trial-note-1"), (f"guide=anchor&set={lang}", "#anchor-save")):
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(type(e).__name__))
+        page.on("console", lambda m: errors.append("console error") if m.type == "error" else None)
+        page.goto(ORIGIN + start)
+        require(f"Veritas {__version__}" in page.locator(".hero .kicker").text_content(),
+                "wrong version on the download landing page")
+        page.locator(f'a[href="{LANGUAGE_APP}?{query}#{lang}"]').press("Enter")
+        page.locator(control).wait_for(state="visible")
+        require(page.locator("html").get_attribute("lang") == lang, "wrong application language")
+        if query == "guide=trial":
+            require("{qid}" in page.input_value(control), "missing trial example")
+        else:
+            require(page.input_value("#anchor-code") == lang, "wrong recorded question language")
+        _fits(page, query)
+        page.close()
+
+
 def check(folder):
     """Use only the extracted release built from the current checkout."""
     from playwright.sync_api import sync_playwright
@@ -132,6 +152,11 @@ def check(folder):
     files = {ORIGIN + n: (folder / n).read_bytes() for n in ("index.html", "index.cs.html", "explore/START.html")}
     require(files[ORIGIN + "explore/START.html"] == (Path(__file__).resolve().parents[1] / "START.html").read_bytes(),
             "use the matching trusted dashboard")
+    app = (folder / LANGUAGE_APP).read_bytes()
+    require(app == (Path(__file__).resolve().parents[1] / "Veritas-Languages.html").read_bytes(),
+            "use the matching trusted language workspace")
+    for query in ("guide=trial", "guide=anchor&set=cs", "guide=anchor&set=en"):
+        files[ORIGIN + LANGUAGE_APP + "?" + query] = app
     errors, requests, checks = [], [], []
 
     def fixture(route):
@@ -152,11 +177,13 @@ def check(folder):
                 ctx.set_default_timeout(6000)
                 ctx.route("**/*", fixture)
                 checks.append(_roundtrip(ctx, errors, start, lang))
+                _prompt_links(ctx, errors, start, lang)
                 ctx.close()
         finally:
             browser.close()
-    require(len(requests) == 8 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
-    print("Both menu languages and six widths passed. Offline CSV, export, fresh import and rescore match Python.")
+    require(len(requests) == 16 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
+    print("Both menu languages and six widths passed, including prompt trials and Anchor-72.")
+    print("Offline CSV, export, fresh import and rescore match Python.")
     print("Suite SHA-256", checks[0])
 
 

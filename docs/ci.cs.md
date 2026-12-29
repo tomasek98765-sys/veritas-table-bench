@@ -105,11 +105,12 @@ Ukázka pro Linux předpokládá Python, ověřený zdrojový kód, soukromý pr
 | Přesnost | Výchozí hranice je 100 %. Porovnávají se celá čísla před zaokrouhlením |
 | Neplatné odpovědi | Výchozí maximum je nula. Neplatné odpovědi, výpadky i chybějící odpovědi zůstanou v celkovém počtu |
 | Nepodložená čísla | Volitelný limit počtu číselných odpovědí při rozporu nebo chybějících údajích |
+| Nová nepodložená čísla | `--max-new-unsupported` omezuje počet případů, kdy poslední sada nově uvádí platnou číselnou odpověď při rozporu nebo chybějících údajích. Porovnává se s A, i když obě odpovědi selhaly |
 | Chyby citací | Volitelný limit počtu platných odpovědí s chybějícími či chybně použitými řádky |
 | Správná hodnota, chybná citace | Volitelný limit počtu správných hodnot a jednotek s chybným či chybějícím zdrojem |
 | Odolnost | Volitelný limit změn správnosti pro každý druh změny. Vyžaduje test se čtyřmi variantami |
 | Zhoršení | Volitelný limit počtu správných odpovědí A, které poslední sada ztratí. Vyžaduje nejméně dvě sady |
-| Otisk | Volitelný otisk celého souboru zadání. V ukázce je povinný. Projekt s vestavěnými cvičnými pravidly tento požadavek nesplní |
+| Otisk | U běžného testu použij otisk celého souboru zadání. U porovnání pokynů použij společný otisk zadání v pořadí A/B a cílových otázek. Projekt s vestavěnými cvičnými pravidly tento požadavek nesplní |
 
 Kód **0** znamená splnění všech podmínek. Kód **1** znamená nejméně jednu nesplněnou podmínku. V obou případech vznikne souhrnný JSON a při zadání **--out** také soubory **gate.json** a **junit.xml**. Kód **2** znamená chybný vstup, jiná zadání, nepoužitelné podmínky nebo chybu souboru. Existující složku příkaz nepřepíše.
 

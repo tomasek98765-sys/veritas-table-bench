@@ -297,6 +297,8 @@ def navigation(files):
         accessible = {link for link, _ in page.links}
         for path in (f"explore/START.html#csv-{lang}", f"explore/START.html#saved-{lang}",
                      f"languages/index{suffix}.html", "languages/Veritas-Languages.html",
+                     f"languages/Veritas-Languages.html?guide=trial#{lang}",
+                     f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}",
                      *(f"languages/Veritas-Languages.html#{c}" for c in language_kit.CATALOG),
                      f"explore/FirstSteps{suffix}.html", f"guides/returns{suffix}.html",
                      f"guides/compatibility{suffix}.html", "share/Veritas-Return.pyz",

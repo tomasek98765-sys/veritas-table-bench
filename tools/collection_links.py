@@ -67,8 +67,15 @@ def check(files, *, more_guides=(), extra_pages=(), citations=None):
                 continue
             dest = urlsplit(href)
             path = unquote(dest.path)
-            require(not (dest.scheme or dest.netloc or dest.query or path.startswith("/") or "\\" in path),
+            require(not (dest.scheme or dest.netloc or path.startswith("/") or "\\" in path),
                     f"non-local link in {name}")
+            if dest.query:
+                # Only the two public guide shortcuts on the matching language's home page.
+                lang = {"index.html": "en", "index.cs.html": "cs"}.get(name)
+                require(lang and download is None and href in (
+                    f"languages/Veritas-Languages.html?guide=trial#{lang}",
+                    f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}"),
+                    f"unexpected guide link in {name}")
             target = normpath(join(dirname(name), path)) if path else name
             require(target in files and not target.startswith("../"), f"missing link from {name} to {target}")
             local += 1
