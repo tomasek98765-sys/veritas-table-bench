@@ -22,7 +22,7 @@ python -B -m tools.ci_suite --workers 2
 
 Always check the recorded replies against the [registered Anchor inputs](experiments/anchor/PROTOCOL.md). Keep routing tickets outside the model prompt. Test failures, wrong-ID responses and invalid replacements explicitly. The UI must reproduce each side’s prompt digest and individual verdict, in addition to the counts. Private exports use the original session. A new failure subset contains the selected input rows, instructions and evaluation controls with no previous replies. Keep native collection and first-attempt journals outside the checkout unless they belong to the approved public study.
 
-For the release bundle, follow [the build procedure](CONTRIBUTING.md#build-the-download-locally). Run `python -B -m tools.check_delivery ../Veritas-1.6.0` against the extracted full archive, then recheck its **developer/** copy of the study. Use the clean 0.3.0 binaries and preserve previous releases.
+For the release bundle, follow [the build procedure](CONTRIBUTING.md#build-the-download-locally). Run `python -B -m tools.check_delivery ../Veritas-1.6.0` against the extracted full archive, then recheck its **developer/** copy of the study. Use the clean 0.3.0 binaries and preserve previous releases. The builder validates the wheel against the source before giving the ZIP entries a fixed order, timestamp and regular-file mode. With the same tool versions and Git commit, compare the five files from two clean builds under different file creation masks. Keep the actual output directories private.
 
 ## 1.5.0 · Five readers, matched stability tests and citation checks
 

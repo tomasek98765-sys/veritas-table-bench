@@ -22,14 +22,32 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def write_zip(path, files):
-    """Use stable paths, order, attributes and dates, independent of checkout time."""
+def _write_entries(path, entries):
+    """Set metadata in the archive only. Keep the caller's file creation policy."""
     with ZipFile(path, "x") as archive:
-        for name, content in sorted(files.items()):
-            item = ZipInfo(f"{path.stem}/{name}")
+        for name, content in entries:
+            item = ZipInfo(name)
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             archive.writestr(item, content, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
+def write_zip(path, files):
+    """Use stable paths, order, attributes and dates, independent of checkout time."""
+    _write_entries(path, ((f"{path.stem}/{name}", files[name]) for name in sorted(files)))
+
+
+def write_wheel(path, payload, source):
+    """Normalize our pure Python wheel while keeping every byte covered by RECORD."""
+    from .verify_release import check_wheel, contents
+
+    check_wheel(payload, __version__, source)
+    files = contents(payload)
+    # Keep package files first, followed by dist-info, with RECORD last.
+    order = sorted(files, key=lambda n: (not n.startswith("veritas/"), n.endswith("/RECORD"), n))
+    _write_entries(path, ((name, files[name]) for name in order))
+    if contents(path.read_bytes()) != files:
+        raise ValueError("wheel contents changed while normalizing ZIP metadata")
 
 
 def reader_download(packet, path, count):
@@ -114,11 +132,14 @@ def build(target):
         files["BUILD.txt"] = f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode()
         write_zip(out / f"Veritas-{__version__}.zip", files)
         (out / f"Veritas-{__version__}.html").write_bytes(files["Veritas.html"])
+        wheels = Path(tmp) / "wheels"
+        wheels.mkdir()
         run("-m", "pip", "wheel", "--no-deps", "--no-index", "--no-build-isolation",
-            "--wheel-dir", out, archive)
+            "--wheel-dir", wheels, archive)
         wheel = out / f"veritas_table_bench-{__version__}-py3-none-any.whl"
-        if not wheel.is_file():
+        if {p.name for p in wheels.iterdir()} != {wheel.name} or not (wheels / wheel.name).is_file():
             raise ValueError("wheel name does not match the version being packaged")
+        write_wheel(wheel, (wheels / wheel.name).read_bytes(), files)
         checksums = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
                             for p in sorted(out.iterdir()))
         (out / "SHA256SUMS").write_text(checksums, encoding="ascii", newline="\n")

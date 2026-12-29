@@ -8,9 +8,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 from tools import verify_release as checker
+from tools.package_release import write_wheel
 from veritas import __version__
 from veritas.protocol import TASK
 
@@ -55,6 +56,39 @@ class DownloadVerification(unittest.TestCase):
         manifest = {"count": 1, "protocol": "veritas-single-turn-v1", "requests_sha256": self.digest}
         self.data = {"packet.json": json.dumps(manifest, separators=(",", ":")).encode() + b"\n",
                      "requests.jsonl": self.body, "TASK.txt": TASK.encode()}
+
+    def test_release_wheel_is_independent_of_build_umask_and_file_order(self):
+        source = {"veritas/__init__.py": self.code}
+        original = checker.contents(wheel(self.version, self.code))
+        outputs = []
+        for mode, names in [(0o600, sorted(original)), (0o644, sorted(original, reverse=True))]:
+            stream = BytesIO()
+            with ZipFile(stream, "w") as archive_file:
+                for name in names:
+                    item = ZipInfo(name, (2026, 1, 1, 12, 0, mode % 8))
+                    item.create_system = 3
+                    item.external_attr = (0o100000 | mode) << 16
+                    archive_file.writestr(item, original[name])
+            path = self.folder / f"{mode}.whl"
+            write_wheel(path, stream.getvalue(), source)
+            outputs.append(path.read_bytes())
+            self.assertEqual(checker.contents(outputs[-1]), original)
+            with ZipFile(path) as stable:
+                self.assertIsNone(stable.testzip())
+                self.assertEqual(stable.namelist()[0], "veritas/__init__.py")
+                self.assertTrue(stable.namelist()[-1].endswith(".dist-info/RECORD"))
+                self.assertEqual({i.external_attr >> 16 for i in stable.infolist()}, {0o100644})
+            with self.assertRaises(FileExistsError):
+                write_wheel(path, outputs[-1], source)
+        self.assertEqual(outputs[0], outputs[1])
+
+    def test_unverified_wheel_never_becomes_a_release_file(self):
+        source = {"veritas/__init__.py": self.code}
+        dest = self.folder / "result.whl"
+        for payload in (wheel(self.version, self.code, valid=False), wheel(self.version, self.code + b"# edit")):
+            with self.assertRaises(ValueError):
+                write_wheel(dest, payload, source)
+            self.assertFalse(dest.exists())
 
     @staticmethod
     def welcome():
