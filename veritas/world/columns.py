@@ -6,7 +6,8 @@ import re
 from unicodedata import normalize
 
 from veritas.data import key
-from .engine import MAX_CSV, MAX_ROWS, checked_rows, CONVERT
+from veritas.protocol import read_file
+from .engine import MAX_CSV, MAX_ROWS, SAMPLE, checked_rows, CONVERT, parse_csv
 
 SEPARATORS = {"comma": ",", "semicolon": ";", "tab": "\t"}
 
@@ -36,7 +37,7 @@ def _parse(lines: list[str], delim: str) -> tuple[list[str], list[list[str]]]:
 
 def columns(text: str, separator: str = "auto") -> tuple[list[str], list[list[str]]]:
     if len(text.encode()) > MAX_CSV:
-        raise ValueError("CSV exceeds 65536 bytes")
+        raise ValueError(f"CSV exceeds {MAX_CSV} bytes")
     lines = re.split(r"\r\n?|\n", text.removeprefix("\ufeff"), maxsplit=MAX_ROWS + 2)
     if lines[-1] == "":
         lines.pop()
@@ -58,15 +59,24 @@ def columns(text: str, separator: str = "auto") -> tuple[list[str], list[list[st
 
 
 def mapped(text: str, fields: list[str], *, separator: str = "auto",
-           fixed_unit: str | None = None, comma: bool = False) -> list[dict]:
+           fixed_unit: str | None = None, comma: bool = False, qualifier: str | None = None) -> list[dict]:
+    """Include a disambiguator only on explicit selection. Never infer one from a private column."""
     header, records = columns(text, separator)
     if (len(fields) != (4 if fixed_unit is None else 3) or len(set(fields)) != len(fields)
             or any(name not in header for name in fields)):
         raise ValueError("select distinct ID, label and value columns plus a unit column or fixed unit")
     indexes = [header.index(name) for name in fields]
+    if qualifier is not None and (qualifier not in header or qualifier in fields):
+        raise ValueError("choose a separate column to qualify labels")
+    extra = None if qualifier is None else header.index(qualifier)
     rows = []
     for i, record in enumerate(records, 2):
         code, name, raw = (record[k] for k in indexes[:3])
+        if extra is not None:
+            detail = record[extra]
+            if not all(x and x.isprintable() and x.strip() == x for x in (name, detail)):
+                raise ValueError(f"row {i}: check the label and qualifier")
+            name = f"{name} ({detail})"
         value = raw.translate(CONVERT)
         if comma:
             if "." in value:
@@ -75,3 +85,28 @@ def mapped(text: str, fields: list[str], *, separator: str = "auto",
         unit = fixed_unit if fixed_unit is not None else record[indexes[3]]
         rows.append(dict(id=code, label=name, value=value, unit=unit))
     return checked_rows(rows)
+
+
+def options(cmd):
+    cmd.add_argument("--decimal-comma", action="store_true", help="fractions use a comma")
+    cmd.add_argument("--columns", nargs="+", metavar="NAME",
+                     help="select ID, label, value, unit headers in order, or three with --fixed-unit")
+    cmd.add_argument("--fixed-unit", help="shared unit for a three-column mapping")
+    cmd.add_argument("--qualifier", metavar="NAME", help="append a selected field to every label, e.g. city (state)")
+    cmd.add_argument("--separator", choices=("auto", *SEPARATORS), default="auto")
+
+
+def selected(args):
+    """Use one CLI projection for table workspaces, guided tests and A/B comparisons."""
+    mapped_only = args.fixed_unit is not None or args.qualifier is not None or args.separator != "auto"
+    if not args.table:
+        if mapped_only or args.columns or args.decimal_comma:
+            raise ValueError("use CSV options with --table")
+        return parse_csv(SAMPLE)
+    text = read_file(args.table, MAX_CSV).decode()
+    if args.columns:
+        return mapped(text, args.columns, separator=args.separator, fixed_unit=args.fixed_unit,
+                      comma=args.decimal_comma, qualifier=args.qualifier)
+    if mapped_only:
+        raise ValueError("choose --columns to use a qualifier, fixed unit or separator")
+    return parse_csv(text, comma=args.decimal_comma)

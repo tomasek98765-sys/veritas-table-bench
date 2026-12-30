@@ -36,6 +36,9 @@ def expand(base: Project) -> Project:
     code, = base.codes
     intro = instructions(code, "text")
     cases, requests = [], []
+    size = 0
+    if len(encoded(base.rows)) * len(base.cases) * 4 > MAX_PACKET:
+        raise ValueError("stability test exceeds 32 MiB, use fewer cases or rows")
     echoes = set()
     for c in base.cases:
         echo = "r-" + c["id"][2:12]
@@ -54,15 +57,15 @@ def expand(base: Project) -> Project:
             checksum = digest(prompt.encode())
             ticket = "v-" + checksum[:32]
             requests.append(dict(id=ticket, prompt_sha256=checksum, prompt=prompt))
+            size += len(encoded(requests[-1])) + 1
+            if size > MAX_PACKET:
+                raise ValueError("stability test exceeds 32 MiB, use fewer cases or rows")
             suffix = f"/{variant}"
             pair = c["gold"]["pair"]
             gold = dict(c["gold"], id=ticket, pair=pair + suffix if pair else None)
             cases.append(dict(c, question=text, id=ticket, gold=gold, echo=echo, selector=c["group"],
                               variant=variant, group=c["group"] + suffix))
-    result = replace(base, cases=sorted(cases, key=lambda item: item["id"]), packet=Requests.create(requests))
-    if len(result.requests()) > MAX_PACKET:
-        raise ValueError("stability packet too large")
-    return result
+    return replace(base, cases=sorted(cases, key=lambda item: item["id"]), packet=Requests.create(requests))
 
 
 def summarize(cases: list[dict], items: dict) -> dict:

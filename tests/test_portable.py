@@ -23,13 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PortableTests(unittest.TestCase):
+    archive_only = False
+
     @classmethod
     def setUpClass(cls):
         tmp = TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.root = Path(tmp.name)
         cls.package = cls.root / "portable"
-        portable.build(cls.package, include_files=True)
+        portable.build(cls.package, include_files=True, archive_only=cls.archive_only)
         cls.html = (cls.package / "Veritas.html").read_text(encoding="utf-8")
         cls.parsed = Scripts(cls.html)
 

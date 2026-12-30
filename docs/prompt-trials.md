@@ -4,6 +4,8 @@
 
 Suppose two gauges show exactly the same pressure. A prompt edit can fix the citation for one gauge, lose a correct answer on the other and leave the total unchanged. Inspect the **same questions** on both sides. A gain in one place cannot cancel a new unsupported number in a safety check.
 
+**1.7 preview** · [Compare saved trials across readers, tables and languages](review.md). Follow a wrong-ID answer through both instructions and see how a gain can conceal a loss in one language.
+
 ## Try it in a browser
 
 1. Open **Test AI → Compare prompts A/B** in [the demo](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) or in **Veritas-Languages.html** from the [small ZIP](downloads.md). Start with three practice questions. You can also choose columns from your own table.

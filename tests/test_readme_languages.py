@@ -15,7 +15,7 @@ from tools.world.hosted import labels
 from tools.world.recording import labels as replay_labels
 from tools.world.page import interface, page
 from tools.world.replay import CAPTIONS, OUT, alternative, files
-from veritas import __version__
+from tests.test_downloads import PUBLISHED
 from veritas.protocol import encoded
 from veritas.world.catalog import CATALOG
 from veritas.world.engine import SAMPLE, build, parse_csv
@@ -28,7 +28,7 @@ LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", re.S)
 REPO = "tomasek98765-sys/veritas-table-bench"
 DEMO = "https://tomasek98765-sys.github.io/veritas-table-bench/"
-RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{__version__}/"
+RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{PUBLISHED}/"
 
 
 def read(path):
@@ -266,14 +266,14 @@ class Readmes(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)<(?:script|iframe)|javascript:|\ufffd")
             self.assertNotIn("](@", text)
             links = {href for name, href in LINK.findall(text) if href.startswith(RAW)}
-            app = f"Veritas-Languages-{__version__}.zip"
+            app = f"Veritas-Languages-{PUBLISHED}.zip"
             self.assertEqual(links, {RAW + name for name in (
-                app, f"Veritas-{__version__}.zip",
-                f"veritas_table_bench-{__version__}-py3-none-any.whl", "SHA256SUMS")}, code)
+                app, f"Veritas-{PUBLISHED}.zip",
+                f"veritas_table_bench-{PUBLISHED}-py3-none-any.whl", "SHA256SUMS")}, code)
             downloads = section(text, RAW + app)
             python = section(text, "tools.recheck")
             self.assertEqual([url for _, url in LINK.findall(downloads) if url.startswith(RAW)],
-                             [RAW + app, RAW + f"Veritas-{__version__}.zip"], code)
+                             [RAW + app, RAW + f"Veritas-{PUBLISHED}.zip"], code)
             # Only two direct ZIPs and the detailed guide. The .html names are
             # local launch instructions, never links to GitHub's source viewer.
             self.assertEqual(len(LINK.findall(downloads)), 3, code)
@@ -283,7 +283,7 @@ class Readmes(unittest.TestCase):
             self.assertEqual(len(launch), 2, code)
             self.assertIn(RAW + app, launch[0], code)
             self.assertIn("**Veritas-Languages.html**", launch[0], code)
-            self.assertIn(RAW + f"Veritas-{__version__}.zip", launch[1], code)
+            self.assertIn(RAW + f"Veritas-{PUBLISHED}.zip", launch[1], code)
             for entry in ("**index.html**", "**index.cs.html**"):
                 self.assertIn(entry, launch[1], code)
             self.assertEqual(text.count(RAW), 4, code)

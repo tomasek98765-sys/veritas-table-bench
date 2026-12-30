@@ -6,9 +6,10 @@ import re
 from veritas.data import parse_jsonl
 from veritas.protocol import read_file
 from veritas.world import LANGUAGES
+from veritas.world.catalog import instructions
 from veritas.world.engine import build
 from .board import studies
-from .portable import HERE, script_data
+from .portable import HERE, label_script, script_data
 
 FIELDS = set("""
     open title lead prompt paste scope format wrongRow bug public card png sendCard hint single close
@@ -63,10 +64,31 @@ def compile_app(app: str, lesson: dict, *, hosted: bool) -> str:
         app = app.replace("/*@" + name + "*/", value if hosted else "")
     if not hosted:
         return app
-    data = {"labels": labels(), "cases": single_cases(lesson), "studies": studies(),
+    # The replay already contains shared copy. The same instruction catalog
+    # supplies both the downloadable workspace and the hosted prompt example.
+    from .recording import REUSE
+    unique = {code: {k: v for k, v in row.items() if k not in REUSE} for code, row in labels().items()}
+    cases = single_cases(lesson)
+    for code, case in cases.items():
+        request = case["request"]
+        prefix = instructions(code, "text") + "\n"
+        if not request["prompt"].startswith(prefix):
+            raise ValueError("unexpected question instructions")
+        request["prompt"] = request["prompt"][len(prefix):]
+    data = {"cases": cases, "studies": studies(),
             "home": "https://tomasek98765-sys.github.io/veritas-table-bench/",
             "repo": "https://github.com/tomasek98765-sys/veritas-table-bench"}
-    return "\n".join(("const WebData=" + script_data(data) + ";",
+    web = """const WebData=(()=>{
+  const data=""" + script_data(data) + """;
+  data.labels=""" + label_script(unique) + """;
+  for(const [code,row] of Object.entries(data.labels)) {
+    for(const k of """ + script_data(REUSE) + """) row[k]=RecordingData.labels[code][k];
+    const request=data.cases[code].request;
+    request.prompt=WorldCore.instructions(code,"text")+"\\n"+request.prompt;
+  }
+  return data;
+})();"""
+    return "\n".join((web,
                       read_file(HERE / "card.js").decode(),
                       read_file(HERE / "board.js").decode(),
                       read_file(HERE / "hosted.js").decode(), app))

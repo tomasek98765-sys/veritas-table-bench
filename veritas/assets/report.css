@@ -325,6 +325,13 @@ dialog p{margin-top:13px}
   .measure small{display:block;font-size:12px;color:var(--muted);font-weight:400}
   .intro{margin:21px 0 12px}
 }
+.head{flex-wrap:wrap}
+@media(max-width:700px){
+  .head{padding-block:6px;gap:6px}
+  .brand em{display:block;font-size:13px;letter-spacing:0;line-height:1.15}
+  #toolbar{gap:6px}
+  .head .icon{padding-inline:7px}
+}
 @media(max-width:540px){
   .wrap{width:calc(100% - 24px)}
   .head{min-height:57px}

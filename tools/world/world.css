@@ -100,6 +100,15 @@ h3 {font-size:1.12rem}
 .source {border-block-start:5px solid var(--ink);overflow:hidden}
 .tableWrap {overflow:auto;max-block-size:32rem}
 .tableWrap:focus-visible {outline-offset:-3px}
+.row-search {display:grid;grid-template-columns:1fr auto;align-items:end;gap:.45rem .7rem;
+  padding:.65rem .85rem;background:var(--tint);font-size:.87rem;font-weight:600}
+.row-search .check {grid-column:1/-1}
+.row-search .guide-text {font:inherit;font-weight:400;font-size:1rem;margin-top:.25rem}
+.row-search .pill {align-self:end;margin-bottom:.3rem}
+.searchable thead th {position:sticky;inset-block-start:0;background:var(--paper);z-index:1;
+  box-shadow:inset 0 -1px var(--edge)}
+@media(max-width:34rem){.row-search {grid-template-columns:1fr}.row-search .pill {justify-self:start}}
+@media print {.row-search {display:none}.searchable thead th {position:static}}
 .source .id {white-space:nowrap}
 .cit,.token,.feedback bdi,.paper bdi {display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 .reply .cit,.questionText .token {vertical-align:baseline}

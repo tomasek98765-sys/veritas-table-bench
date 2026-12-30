@@ -27,10 +27,10 @@ from .key_sheet import render as render_review
 from .package_release import git, write_zip
 from .world import package as language_kit
 
-NAME = "Veritas-1.6.0-research"
+NAME = "Veritas-1.7.0rc1-research"
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review",
-          "overlap", "lab", "returns", "compatibility")
+          "overlap", "lab", "returns", "compatibility", "review")
 ORIGINALS = ("https://developers.openai.com/api/docs/guides/batch",
              "https://developers.openai.com/api/docs/guides/text",
              "https://developers.openai.com/api/reference/resources/responses/methods/retrieve")
@@ -45,12 +45,13 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 1.6.0   /   Offline collection
+INTRO = """Veritas Table Bench 1.7.0rc1   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
 Pro cvičení a vlastní tabulku ve 14 jazycích otevři languages/Veritas-Languages.html.
 V části Test AI zvol Porovnat pokyny A/B nebo otevři záznamy Anchor-72 II.
+Rozbal Výsledky podle skupiny. Postup je v guides/review.cs.html.
 Místní běh přes Ollamu nebo LM Studio popisuje languages/README.cs.md.
 Přes Test AI otevři Relay-48 a porovnej pět modelů na stejných otázkách.
 Zvol „Přehrát chybu AI“ nebo otevři návod v languages/index.cs.html.
@@ -73,6 +74,7 @@ English
 Extract the entire folder and open index.html.
 For practice and custom tables in 14 languages open languages/Veritas-Languages.html.
 In Test AI choose Compare prompts A/B or replay Anchor-72 II.
+Expand Results by group. See guides/review.html for the full walkthrough.
 For Ollama or LM Studio, see languages/README.md.
 In Test AI, open Relay-48 to compare five recorded models on identical questions.
 Choose “Replay the AI error” or read the guide in languages/index.html.
@@ -146,6 +148,16 @@ experiments/relay/RESULTS.cs.md · experiments/relay/RESULTS.md
 def guide_links():
     links = {name: name for name in ORIGINALS}
     links["../examples/value-exercise.csv"] = "../developer/examples/value-exercise.csv"
+    links["../examples/review/places.csv"] = "../developer/examples/review/places.csv"
+    for fragment in ("", "#česky"):
+        links["../experiments/places/PROTOCOL.md" + fragment] = "../developer/experiments/places/PROTOCOL.md"
+    for lang, suffix in LANGUAGES:
+        case = collection_links.REVIEW_EXAMPLE + lang
+        links["https://tomasek98765-sys.github.io/veritas-table-bench/" + case] = (
+            "../languages/Veritas-Languages.html" + case)
+        for topic in ("prompt-trials", "ci"):
+            links[f"{topic}{suffix}.md"] = f"../developer/docs/{topic}{suffix}.md"
+        links[f"../experiments/anchor/RESULTS{suffix}.md"] = f"../developer/experiments/anchor/RESULTS{suffix}.md"
     links["../examples/study/system.template.json"] = "../developer/examples/study/system.template.json"
     for topic in ("#check-the-cited-rows", "#recompute-a-contribution"):
         links["submissions.md" + topic] = "../developer/docs/submissions.md"
@@ -301,7 +313,7 @@ def navigation(files):
                      f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}",
                      *(f"languages/Veritas-Languages.html#{c}" for c in language_kit.CATALOG),
                      f"explore/FirstSteps{suffix}.html", f"guides/returns{suffix}.html",
-                     f"guides/compatibility{suffix}.html", "share/Veritas-Return.pyz",
+                     f"guides/compatibility{suffix}.html", f"guides/review{suffix}.html", "share/Veritas-Return.pyz",
                      f"explore/Districts-576{suffix}.html", f"explore/Signal-48{suffix}.html",
                      f"explore/Agreement{suffix}.html", f"guides/agreement{suffix}.html", f"guides/omission{suffix}.html",
                      f"explore/Filters{suffix}.html", f"guides/filters{suffix}.html", TASK_ROOT + MUNICIPALITIES,
@@ -322,7 +334,7 @@ def navigation(files):
              "languages/index.html", "languages/index.cs.html",
              "languages/REVIEW.html", "languages/Veritas-Languages.html")
     checked = collection_links.check(files, more_guides=GUIDES, extra_pages=extra, citations=references)
-    require(checked[0] == 78 and checked[3] == 11, "missing pages or embedded task ZIPs")
+    require(checked[0] == 80 and checked[3] == 11, "missing pages or embedded task ZIPs")
     return checked
 
 
@@ -347,7 +359,7 @@ def assemble(release, commit, source, tmp):
         if name.startswith("share/") and name != "share/SHA256SUMS"
     })
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 1.6.0 · source {commit}\n"
+        f"Veritas Table Bench 1.7.0rc1 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

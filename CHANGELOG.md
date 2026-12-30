@@ -1,5 +1,14 @@
 # Change log
 
+## 1.7.0rc1 · Unreleased preview
+
+- Compare task accuracy, invalid attempts and unsupported numbers across readers. A number under a wrong question ID remains a failure and can now be inspected separately.
+- Review matched A/B tests by language, table, reader and task. Check losses, gains after invalid replies, sensitivity to removing one table or control block, and consistency across repeated views. The recommendation is descriptive.
+- Import up to 200 rows and optionally distinguish repeated names with a second column. Search local rows and filter the evidence without changing an issued test.
+- Save aggregate HTML or JSON from the browser. The offline `review` command also writes English and Czech reports. Optional CI checks cover distinct questions and visible unsupported numbers.
+- Prepare [Places-72](experiments/places/PROTOCOL.md) with public US Census Bureau estimates and a separate key. The design has no measured results. Earlier studies retain their original responses.
+- Keep existing downloads at 1.6.0 during preparation. The `--archive-only` development mode lists model-dependent checks left for the full run.
+
 ## 1.6.0
 
 - [Compare two instructions](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) for the same model on the same questions. Check gains, losses and numbers flagged as unsupported on only one side, even when both replies failed. The standard test keeps its original prompts.

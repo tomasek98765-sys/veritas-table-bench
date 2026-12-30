@@ -1,6 +1,6 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.6.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
+Veritas 1.7.0rc1 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
 ## Compare up to five models
 
@@ -20,6 +20,21 @@ Start each side in a fresh conversation. Keep the unedited first reply, includin
 Choose **Save failures as a new test** for one side. The private file retains the table, instruction, target questions and paired controls. It omits past replies, model names and the scoring key. Reopen it like a saved test. The totals include controls to preserve linked lookups and conflicts, and all four variants in a stability test. The filtered set is unsuitable for estimating general performance, so it has no history panel.
 
 Under **Did the instruction help?**, select a model, table and question language to inspect 12 recorded pairs from Anchor-72 II. Check the 360-pair total separately. **Try with your own model** opens the same inputs with no replies.
+
+### Check what changed
+
+Open the recorded **Anchor-72 II** comparison and expand **Results by group**. The second instruction adds six correct replies overall. It gains eight in Czech and loses two in English. See which tasks improved, how often a number lacked evidence and whether an invalid reply hid the same number. Only the original strict score determines a pass. Review wrong question IDs without changing the saved answer.
+
+Choose **Compare several A/B tests** for your own completed trials. Use the same private reader name for each configuration across languages and tables. Select one file for every combination at once. Keep the table rows in the same order, use disjoint tables and repeat the same A/B change. Check the list against your plan. Omitting every file for one reader cannot be detected from the other files. The app numbers readers and tables in order of first appearance. The exported summary omits names, prompts and replies. Check even counts before sharing.
+
+You can also compare one completed test or several matched trials from this folder. Use a new output directory for each command.
+
+~~~sh
+python -IBS Veritas-Languages.pyz review Veritas-test.json --out ../one-review
+python -IBS Veritas-Languages.pyz review ferries-en.json ferries-cs.json --out ../both-reviews
+~~~
+
+Open **review.md** for the explanation or **review.json** for the aggregate counts. Fewer than 20 distinct questions trigger a small-sample warning. Translations and changes in row order repeat the same question. The range after omitting a table or linked questions indicates how much the result depends on them. A recommendation to confirm a gain still calls for an independent test.
 
 ### Optional automatic collection on this computer
 
@@ -73,7 +88,9 @@ Choose **Explore a recorded comparison** to inspect two original first replies s
 
 ### Choose columns without editing the original
 
-Choose **Use my own CSV** or **Choose columns** in Table. Pick the ID, label, value and unit by their printed header names. You can also set one fixed unit. Use 3–128 distinct columns and 2–40 data rows, one line per record. If the separator is ambiguous, select comma, semicolon or tab. Enable decimal commas when needed. Preview the selected cells and check leading zeros. Unselected columns stay out of requests, saved tests and exports. The table limits below apply to the selected fields. The 64 KiB limit applies to the whole input.
+Choose **Use my own CSV** or **Choose columns** in Table. Pick the ID, label, value and unit by their printed header names. You can also set one fixed unit. Use 3–128 distinct columns and 2–200 data rows, one line per record. If the separator is ambiguous, select comma, semicolon or tab. Enable decimal commas when needed. Preview the selected cells and check leading zeros. Unselected columns stay out of requests, saved tests and exports. The table limits below apply to the selected fields. The 256 KiB limit applies to the whole input.
+
+When labels repeat, choose an extra column such as the state. It becomes part of the visible label. On the command line, use `--columns code place count unit --qualifier state` for a CSV with those headers. Confirm that labels are unique and safe to share. For a long table, search by row ID or label and use the evidence controls to focus on required or cited rows.
 
 ### A local pass or fail check
 
@@ -84,6 +101,8 @@ python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-in
 ~~~
 
 With two or more readers add `--max-regressions 0` to reject any lost pass. The last reader is the candidate. A single reader is A. Default thresholds are 100% exact and zero invalid replies. The exit code is 0 for pass, 1 for a missed threshold and 2 for an input or output error. Both 0 and 1 produce aggregate **gate.json** and **junit.xml** in the requested new folder. To bind a recorded test to a trusted request set, also pass `--requests-sha256` with its independent digest. A checksum alone cannot verify the model identity.
+
+To count distinct questions only once across repeated views, set `--min-selectors`. Use `--max-visible-unsupported` to include unsupported numbers in otherwise valid replies with a wrong question ID. For comparisons, `--max-new-visible-unsupported` caps newly visible cases. These optional limits never rescue an invalid reply.
 
 ### Prepare a stability test from Python
 
@@ -159,9 +178,9 @@ python -IBS Veritas-Languages.pyz verify ../scored/workspace.json --requests ../
 
 ### Table contract
 
-For direct import without column selection, use UTF-8, an exact `id,label,value,unit` header and 2–40 data rows. A semicolon or tab can replace the commas in the header and all rows. Use one physical line per row. Decimal commas require `--decimal-comma`. Avoid thousands separators, scientific notation, padding, empty cells, hidden controls and quotation marks in IDs or labels. Case-sensitive IDs cannot contain spaces. Labels must remain unambiguous after folding case and repeated spaces. Canonically equivalent duplicate IDs or labels are rejected.
+For direct import without column selection, use UTF-8, an exact `id,label,value,unit` header and 2–200 data rows. A semicolon or tab can replace the commas in the header and all rows. Use one physical line per row. Decimal commas require `--decimal-comma`. Avoid thousands separators, scientific notation, padding, empty cells, hidden controls and quotation marks in IDs or labels. Case-sensitive IDs cannot contain spaces. Labels must remain unambiguous after folding case and repeated spaces. Canonically equivalent duplicate IDs or labels are rejected.
 
-The import normalizes Arabic-Indic, Eastern Arabic-Indic, Devanagari, Bengali and fullwidth digits in the value column. It also recognizes the minus sign, fullwidth minus and full stop, and the Arabic decimal separator. Numeric strings retain their precision. ID and label matching uses the original data. Use up to 64 characters per ID and 160 per other cell. CSV, normalized JSON table and request file limits are 64 KiB, 12,000 bytes and 32 MiB respectively. Keep the same Unicode version when working with newly assigned code points.
+The import normalizes Arabic-Indic, Eastern Arabic-Indic, Devanagari, Bengali and fullwidth digits in the value column. It also recognizes the minus sign, fullwidth minus and full stop, and the Arabic decimal separator. Numeric strings retain their precision. ID and label matching uses the original data. Use up to 64 characters per ID and 160 per other cell. CSV, normalized JSON table and request file limits are 256 KiB, 32 KiB and 32 MiB respectively. Keep the same Unicode version when working with newly assigned code points.
 
 ### File contract
 

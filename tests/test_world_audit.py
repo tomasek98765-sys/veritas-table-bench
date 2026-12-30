@@ -32,6 +32,8 @@ class InternationalCoverage(unittest.TestCase):
     def test_factual_anchors_reject_plausible_but_incorrect_translation_changes(self):
         original = inventory()["cs"]
         for key, field, before, replacement in (
+            ("guide", "reviewCandidate", "B", "A"), ("guide", "wasHidden", "A", "B"),
+            ("guide", "wilsonNote", "95", "99"), ("guide", "smallWarning", "5", "4"),
             ("guide", "archiveNote", "48", "84"), ("guide", "report", "HTML", "TXT"),
             ("guide", "mapError", "128", "256"), ("guide", "shortSet", "3", "7"),
             ("replay", "pairs", "48", "84"), ("replay", "chooseCase", "48", "28"),
@@ -52,7 +54,7 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual(manifest["sample"]["pairs"], 91)
         self.assertEqual(manifest["distinct_requests"], 4704)
         self.assertEqual(manifest["question_instruction_track_combinations"], 392)
-        self.assertEqual(set(manifest["guide_labels"].values()), {174})
+        self.assertEqual(set(manifest["guide_labels"].values()), {216})
         self.assertEqual(set(manifest["replay_labels"].values()), {51})
         self.assertEqual(set(manifest["web_labels"].values()), {43})
         self.assertEqual(set(manifest["interface_labels"].values()), {130})
@@ -74,7 +76,7 @@ class InternationalCoverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reader projection"):
             verify(replace(project, packet=Requests.create(records)))
 
-    def test_full_size_and_mixed_scripts(self):
+    def test_legacy_size_and_mixed_scripts(self):
         rows = [dict(id="B-" + str(i), label=f"نخلة 桜 बर्च Birke {i}", value=str(i) + ".00", unit="kg")
                 for i in range(40)]
         p = build(rows, track="structured")
@@ -84,8 +86,9 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual([r["summary"]["passed"] for r in controls], [840, 1680])
         self.assertTrue(all(v["total"] == 120 for v in controls[1]["pairs"]))
         self.assertGreater(len(encoded(rows)), 2000)
-        with self.assertRaises(ValueError):
-            build(rows + [dict(id="B-41", label="K", value="10", unit="kg")])
+        larger = build(rows + [dict(id="B-41", label="K", value="10", unit="kg")], ["cs"])
+        self.assertEqual(len(larger.cases), 123)
+        verify(larger)
 
 
 if __name__ == "__main__":

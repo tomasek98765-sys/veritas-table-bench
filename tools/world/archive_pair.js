@@ -8,7 +8,8 @@ function archivedPair(study) {
   if (!["matched","constrained"].includes(study)||keys.length!==2||items.length!==48)
     throw new WorldCore.Problem("generic");
   const project={settings:{languages:["cs","en"]},requests:items.map(c=>c.request),
-    cases:items.map(c=>({...c.item,group:[c.topic,c.style,c.item.gold.status].join("/")}))};
+    cases:items.map(c=>({...c.item,selector:WorldCore.canonical([c.topic,c.item.query]),
+      group:[c.topic,c.style,c.item.gold.status].join("/")}))};
   const runs=keys.map(key=>({name:models[key].name,replies:items.map(c=>({
     id:c.request.id,prompt_sha256:c.request.prompt_sha256,outcome:"response",output:c.replies[key].output
   }))}));

@@ -11,6 +11,8 @@ from veritas.study_metrics import score
 
 
 class LearnedReaderTests(unittest.TestCase):
+    needs_inference = True
+
     @classmethod
     def setUpClass(cls):
         cls.study = Study.create(suites("all"))

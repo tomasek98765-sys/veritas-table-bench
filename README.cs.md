@@ -76,6 +76,8 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 ## Jak otestovat vlastní AI
 
+> V soukromé verzi **1.7.0rc1** najdeš [rozbor dokončených testů](docs/review.cs.md) a [plán nové studie](experiments/places/PROTOCOL.md#česky). Veřejně je pořád ke stažení 1.6.0. Pro novou studii zatím nemáme odpovědi modelů.
+
 **[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Začni třemi otázkami pro jeden až pět modelů. Každé zadání pošli do nového chatu a vlož první odpověď beze změn. V grafu vyber chybu a zkontroluj citované řádky. Přehled si ulož jako HTML nebo PDF.
 
 [Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Změnil pokyn výsledek?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.cs.md)

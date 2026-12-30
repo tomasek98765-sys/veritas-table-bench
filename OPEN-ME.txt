@@ -1,7 +1,7 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.6.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.7.0rc1    /    Source checkout    /    Zdrojové soubory
 
 14 languages  →  Veritas-Languages.html
 English · Čeština · Deutsch · Español · Français · Português · Русский

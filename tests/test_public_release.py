@@ -9,7 +9,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
-from tools import engine_030, package_operator, public_release, verify_release
+from tools import collection, engine_030, package_operator, public_release, verify_release
 from veritas import STUDY_VERSION, __version__
 from veritas.archive import REPORT_VERSIONS
 from veritas.junit import write_junit
@@ -41,17 +41,26 @@ class ReleaseBoundary(unittest.TestCase):
                     self.assertNotIn(b"\r", raw)
                     self.assertEqual(len(ET.fromstring(raw).findall(".//failure")), 1)
 
+    def test_stable_boundary_covers_the_exact_multilingual_program_and_examples(self):
+        from tools.world.portable import program
+        with ZipFile(BytesIO(program())) as executable:
+            expected = {p for p in executable.namelist() if p.startswith("veritas/world/")}
+        self.assertEqual(expected, {p for p in collection.ADDITIONS if p.startswith("veritas/world/")})
+        self.assertEqual({p for p in collection.ADDITIONS if p.startswith("examples/")},
+                         {"examples/value-exercise.csv", "examples/review/places.csv"})
+        self.assertTrue(all((ROOT / path).is_file() for path in collection.ADDITIONS))
+
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "1.6.0")
+        self.assertEqual(__version__, "1.7.0rc1")
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
-        self.assertEqual(REPORT_VERSIONS[-14:], (
+        self.assertEqual(REPORT_VERSIONS[-15:], (
             STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0",
-            "1.3.0", "1.4.0", "1.5.0", __version__))
-        self.assertEqual(public_release.BASE, "Veritas-1.6.0")
-        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.6.0-py3-none-any.whl")
+            "1.3.0", "1.4.0", "1.5.0", "1.6.0", __version__))
+        self.assertEqual(public_release.BASE, "Veritas-1.7.0rc1")
+        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.7.0rc1-py3-none-any.whl")
 
-    def test_csv_and_restore_anchors_are_the_only_changes_to_the_pinned_assets(self):
+    def test_entry_points_and_layout_are_the_only_changes_to_the_pinned_assets(self):
         for path, (addition, expected) in engine_030.START_LINKS.items():
             raw = (ROOT / path).read_bytes()
             with self.subTest(path=path):

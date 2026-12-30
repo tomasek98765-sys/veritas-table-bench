@@ -11,6 +11,7 @@ from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 from tests.test_dashboard import Scripts
+from tools.ci_suite import needs_inference
 from tools import reproduce_study
 from tools.reproduce_study import ARCHIVE, reproduce
 from tools.study_figures import figure
@@ -23,14 +24,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class StudyRecordTests(unittest.TestCase):
+    archive_only = False
+
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.work = Path(tmp.name)
         cls.output = cls.work / "recreated"
-        cls.results = reproduce(cls.output, rerun=True)
+        cls.results = reproduce(cls.output, rerun=not cls.archive_only)
 
+    @needs_inference
     def test_new_processes_reproduce_the_unedited_raw_results(self):
         self.assertEqual((self.output / "SUMMARY.md").read_bytes(), (ARCHIVE / "SUMMARY.md").read_bytes())
         receipt = json.loads((self.output / "exposure.json").read_bytes())

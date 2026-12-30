@@ -15,6 +15,11 @@ The demo opens GitHub links in a new tab. For bug reports the form starts with t
 - GitHub Pages **index.html** — `ee6aad36d4825622bee298e35c4c4e0359419d2fbd04d22f224b73ef0168cb0e`
 - Offline **Veritas-Languages.html** from the 1.6.0 ZIP — `add37108bc7f70f0afb0b75dee8c1f6bf59480abfa744358d4ef3c8ba8eb391e`
 
+**Private 1.7.0rc1 preview.** The following hashes describe local builds only. The public downloads and Pages demo above remain at 1.6.0.
+
+- Local offline HTML — `e008ef4aa775fa4d9cf2d6f92f750c98aae1a6b24dfa12d6178635492ad5746e`
+- Local demo build — `b7eead7bcd66b867a6cc45676177452d5588b41752ecde40b91aa69900a22fee`
+
 For all twelve tasks, the interactive examples and the audit tools, [download Veritas-1.6.0.zip](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip), extract the whole folder and open **index.html**. The [single HTML dashboard](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.html) includes the five original task packets. The [versioned directory](https://github.com/tomasek98765-sys/veritas-table-bench/tree/downloads/v1.6.0) contains all four files and the checksum list.
 
 Keep the [1.6.0 checksums](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) with your download. For the [original study release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0), **Veritas-0.3.0.zip** has SHA-256 `93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a`.
@@ -71,6 +76,11 @@ Odkazy na GitHub se v demu otevírají v nové kartě. Hlášení chyby předvyp
 
 - GitHub Pages **index.html** — `ee6aad36d4825622bee298e35c4c4e0359419d2fbd04d22f224b73ef0168cb0e`
 - Offline **Veritas-Languages.html** ze ZIPu verze 1.6.0 — `add37108bc7f70f0afb0b75dee8c1f6bf59480abfa744358d4ef3c8ba8eb391e`
+
+**Soukromá ukázka 1.7.0rc1.** Následující otisky patří pouze k místním souborům. Veřejné soubory a živé demo výše zůstávají ve verzi 1.6.0.
+
+- Místní offline HTML — `e008ef4aa775fa4d9cf2d6f92f750c98aae1a6b24dfa12d6178635492ad5746e`
+- Místní sestavení dema — `b7eead7bcd66b867a6cc45676177452d5588b41752ecde40b91aa69900a22fee`
 
 Po kontrole celého ZIPu [ověř čistou kopii](compatibility.cs.md) příkazem `python -IBS verify.py --strict --json` z rozbalené složky. Otisk souboru **SHA256SUMS** uvnitř ZIPu se liší od otisku vnějšího seznamu čtyř souborů ke stažení.
 

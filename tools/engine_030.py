@@ -1,6 +1,6 @@
 """Verify the frozen 0.3.0 study implementation independently of the toolkit version.
 
-The reviewed changes cover version labels, dashboard entry links, report
+The reviewed changes cover version labels, dashboard layout and entry links, report
 compatibility and platform-independent JUnit serialization. Restore the original sources for
 comparison and for packaging the frozen reader.
 """
@@ -22,9 +22,18 @@ XML_OUTPUTS = {
     "veritas/junit.py": (b"path", "f3d51b7ff7445ad532953c338a658845b50222dd64665c9e7197393825ffd42b"),
     "veritas/study_checks.py": (b'out / "junit.xml"', "e57dbaf209e49f4b9506770ae6b394bc8c6dcb2f33e97ff1758c4491da59823c"),
 }
-# These presentation changes open empty dialogs only. The original assets still
-# have to match both these pins and the frozen distribution byte for byte.
+# These presentation changes open empty dialogs and wrap the dashboard header.
+# Once removed, every asset must still match the pins and the frozen distribution.
 START_LINKS = {
+    "veritas/assets/report.css": (b""".head{flex-wrap:wrap}
+@media(max-width:700px){
+  .head{padding-block:6px;gap:6px}
+  .brand em{display:block;font-size:13px;letter-spacing:0;line-height:1.15}
+  #toolbar{gap:6px}
+  .head .icon{padding-inline:7px}
+}
+""",
+        "1764c5ff3fe7e8e3435c9154f59921211154cd545d2d34ad0f2a0fc93d01c984"),
     "veritas/assets/files.js": (b'''
 // Offline start links open a blank dialog once. A fragment can never supply data or a path.
 if (typeof location !== "undefined") {
@@ -49,14 +58,14 @@ STUDY_VERSION = "0.3.0"
 
 
 def original(path: str, data: bytes) -> bytes:
-    if (__version__, STUDY_VERSION) != ("1.6.0", "0.3.0"):
+    if (__version__, STUDY_VERSION) != ("1.7.0rc1", "0.3.0"):
         raise ValueError("review the study engine before changing release versions")
     if path == "veritas/__init__.py":
         if not data.endswith(VERSION_SPLIT):
             raise ValueError("unexpected study version declaration")
-        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "1.6.0"', b'__version__ = "0.3.0"')
+        data = data.removesuffix(VERSION_SPLIT).replace(b'__version__ = "1.7.0rc1"', b'__version__ = "0.3.0"')
     elif path == "veritas/archive.py":
-        expected = b'    "0.3.0",\n    "0.4.0",\n    "0.5.0",\n    "0.6.0",\n    "0.7.0",\n    "0.8.0",\n    "0.9.0",\n    "1.0.0",\n    "1.1.0",\n    "1.2.0",\n    "1.3.0",\n    "1.4.0",\n    "1.5.0",\n    __version__,'
+        expected = b'    "0.3.0",\n    "0.4.0",\n    "0.5.0",\n    "0.6.0",\n    "0.7.0",\n    "0.8.0",\n    "0.9.0",\n    "1.0.0",\n    "1.1.0",\n    "1.2.0",\n    "1.3.0",\n    "1.4.0",\n    "1.5.0",\n    "1.6.0",\n    __version__,'
         if data.count(expected) != 1:
             raise ValueError("expected support for the previous report version")
         data = data.replace(expected, b"    __version__,")

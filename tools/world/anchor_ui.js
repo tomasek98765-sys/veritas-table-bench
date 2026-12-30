@@ -65,7 +65,8 @@ const GuideAnchor=(()=>{
         label.append(el("div","",t.invalidAfter," ",bdi(count(D.total.resolved_to_invalid))));
       outcomes.append(el("div","",label,n));
     }
-    all.append(el("div","anchor-split",text,exact),outcomes);
+    all.append(el("div","anchor-split",text,exact),outcomes,
+      DecisionUI.archive(D.comparison,models.map(k=>D.readers[k]),names.map(k=>t[k])));
     return all;
   }
   function controls(source,change) {

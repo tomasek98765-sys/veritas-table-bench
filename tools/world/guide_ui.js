@@ -163,7 +163,7 @@ const GuideUI=(()=>{
     const example=button(el("span","guide-archive-text",bdi("Anchor-72 II","ltr"),
       el("strong","",t.anchorOpen)),"guide-anchor",()=>showArchive("anchor"),"guide-archive guide-anchor","arrow");
     const intro=heading(setup.ab?t.trialTitle:t.testTitle,setup.ab?t.trialIntro:t.testLead);
-    main.append(intro,el("div","guide-layout",el("div","stack",form,openTest(),GuideHistory.panel()),
+    main.append(intro,el("div","guide-layout",el("div","stack",form,openTest(),DecisionUI.gridPicker(),GuideHistory.panel()),
       el("div","stack",data,example,relay,recorded)));
   }
   function controls() {

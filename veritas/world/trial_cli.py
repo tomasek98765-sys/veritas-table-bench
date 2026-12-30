@@ -10,8 +10,8 @@ import sys
 from veritas.cli import _new_output
 from veritas.data import parse_jsonl
 from veritas.protocol import digest, encoded, read_file
-from . import LANGUAGES, diagnostics, guided, indicators, trial
-from .engine import MAX_CSV, MAX_OUTPUT, MAX_SAVE, SAMPLE, parse_csv
+from . import LANGUAGES, columns, diagnostics, guided, indicators, trial
+from .engine import MAX_OUTPUT, MAX_SAVE
 from .reminders import REMINDERS
 
 
@@ -22,9 +22,11 @@ def options(sub):
     inputs.add_argument("--table", type=Path, help="UTF-8 CSV with id,label,value,unit")
     inputs.add_argument("--demo", action="store_true", help="use the practice table")
     inputs.add_argument("--test", type=Path, help="guided test or trial, reuse its source and selection")
+    columns.options(cmd)
     cmd.add_argument("--language", choices=LANGUAGES, help="question language for a new table")
     cmd.add_argument("--mode", choices=guided.ALL_MODES, help="set size for a new table (default quick)")
     cmd.add_argument("--failures", choices=tuple("ABCDE"), help="retest failures with their paired controls")
+    cmd.add_argument("--reader", default="", help="private reader label for a later multi-file review")
     cmd.add_argument("--a-file", type=Path, help="extra instruction for A, blank by default")
     compare = cmd.add_mutually_exclusive_group()
     compare.add_argument("--b-file", type=Path, help="extra instruction for B instead of the example")
@@ -49,6 +51,9 @@ def prepare(args):
     a = note(args.a_file) if args.a_file else ""
     saved_b = None
     if args.test:
+        if (args.columns or args.qualifier is not None or args.decimal_comma
+                or args.fixed_unit is not None or args.separator != "auto"):
+            raise ValueError("a saved test fixes the input columns")
         if args.mode or args.language:
             raise ValueError("the saved test already fixes mode and language")
         data = read_file(args.test, MAX_SAVE)
@@ -75,7 +80,7 @@ def prepare(args):
         if args.failures or args.compare or not args.language:
             raise ValueError("supply a language for a new trial or a saved test for failures")
         lang, mode = args.language, args.mode or "quick"
-        rows = parse_csv(read_file(args.table, MAX_CSV).decode() if args.table else SAMPLE)
+        rows = columns.selected(args)
     b = saved_b if saved_b is not None else ("" if a == REMINDERS[lang] else REMINDERS[lang])
     if args.b_file:
         b = note(args.b_file)
@@ -131,7 +136,7 @@ def main(args):
     try:
         if args.action == "trial":
             plan = prepare(args)
-            data = trial.save(plan, plan.blank())
+            data = trial.save(plan, plan.blank(args.reader))
             parts = {"test.json": data}
             for label, arm in zip("AB", plan.arms):
                 parts[f"reader/{label}.jsonl"] = arm.requests()

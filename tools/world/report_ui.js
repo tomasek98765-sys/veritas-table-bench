@@ -79,11 +79,21 @@ const GuideReport=(()=>{
     const charts=el("div","gr-charts");
     for(const key of ["exact","unsafe","rightNumber","invalid"])
       charts.append(el("section","gr-mini",el("h3","",t[key]),I.chart(view,key,full)));
-    section.append(charts,breakdown(view,full));
+    section.append(charts,breakdown(view,full),DecisionUI.card(view));
     if (runs[0].stability) section.append(I.stability(view,full));
     section.append(I.advice(view,full));
     if (full&&!view.study)
       section.append(el("p","gr-meta",bdi("SHA-256 · "+view.state.project.settings.requests_sha256,"ltr")));
+    // For long tables keep the source once. Each case still exposes both
+    // selector lookups and every raw citation in the private report.
+    const source=view.state.project.settings.rows;
+    const shared=full&&source?.length>12&&!view.study;
+    if(shared) {
+      const sheet=table(source,[],false,"print");
+      sheet.querySelector("caption").textContent=t.fullTable;
+      sheet.id="report-source";
+      section.append(sheet);
+    }
     if(!summary) section.append(el("h2","",t.details));
     // Match the guide's public case numbers without reordering the recorded replies.
     const recorded=view.study||view.relay||view.anchor;
@@ -98,7 +108,14 @@ const GuideReport=(()=>{
       const rows=row.rows||view.state.project.settings.rows;
       if (full) {
         group.append(mark(el("p","gr-question",c.question),c.lang));
-        group.append(I.explain(row,rows),I.evidence(row,rows));
+        group.append(I.explain(row,rows));
+        if(shared) {
+          const cited=new Set(row.items.flatMap(item=>item.prediction?.citations||[]));
+          const query=c.query;
+          const relevant=rows.filter(r=>r.id===query.id||VeritasCSV.key(r.label)===VeritasCSV.key(query.label)
+            ||c.gold.citations.includes(r.id)||cited.has(r.id));
+          if(relevant.length&&relevant.length<=12) group.append(I.evidence(row,relevant));
+        } else group.append(I.evidence(row,rows));
         group.append(el("div","gr-expected",el("strong","",t.expected),answer(c.gold)));
       }
       const pair=el("div","gr-outcomes");
@@ -134,6 +151,10 @@ const GuideReport=(()=>{
     return section;
   }
   function save(view,full,summary=false) {
+    saveArticle(build(view,full,summary),
+      summary?"Veritas-summary.html":full?"Veritas-private-report.html":"Veritas-report.html");
+  }
+  function saveArticle(article,filename) {
     const doc=document.implementation.createHTMLDocument("Veritas · "+t.reviewResults);
     mark(doc.documentElement,S.ui);
     const meta=el("meta");meta.setAttribute("charset","utf-8");
@@ -142,11 +163,11 @@ const GuideReport=(()=>{
     const viewport=el("meta");
     viewport.name="viewport";viewport.content="width=device-width, initial-scale=1";
     doc.head.prepend(meta,policy,viewport);
-    doc.body.append(build(view,full,summary));
+    doc.body.append(article);
     // A detached document still inherits this page's CSP. Insert only the pinned,
     // build-time CSS after serialization. All user data remain escaped DOM text.
     const html=doc.documentElement.outerHTML.replace("</head>",()=>GuideReportStyle+"</head>");
-    download(summary?"Veritas-summary.html":full?"Veritas-private-report.html":"Veritas-report.html",
+    download(filename,
       "<!doctype html>\n"+html+"\n","text/html");
   }
   function print(view,full,summary=false) {
@@ -155,5 +176,5 @@ const GuideReport=(()=>{
     app.hidden=true;
     try { window.print(); } finally { app.hidden=false;sheet.remove(); }
   }
-  return {labels,metrics,breakdown,status,build,save,print};
+  return {labels,metrics,breakdown,status,build,save,saveArticle,print};
 })();

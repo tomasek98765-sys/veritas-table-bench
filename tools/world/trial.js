@@ -19,12 +19,22 @@ const WorldTrial=(()=>{
   async function arm(base,cases,note) {
     const ids=new Set(cases.map(c=>c.id));
     const source=base.requests.filter(r=>ids.has(r.id));
-    const requests=note?await Promise.all(source.map(async(r,i)=>{
+    const requests=note?[]:source;
+    const edit=async(r,i)=>{
       const extra=note.replace("{qid}",()=>cases[i].echo||r.id);
       const start=r.prompt.lastIndexOf("\n",r.prompt.length-2)+1;
       const prompt=r.prompt.slice(0,start)+extra+"\n"+r.prompt.slice(start);
       return {id:r.id,prompt,prompt_sha256:await C.sha(prompt)};
-    })):source;
+    };
+    if(note) {
+      let size=0;
+      for(let offset=0;offset<source.length;offset+=32) {
+        const batch=await Promise.all(source.slice(offset,offset+32).map((r,i)=>edit(r,i+offset)));
+        for(const row of batch) size+=C.bytes(C.canonical(row))+1;
+        if(size>WorldData.limits.packet) throw C.Problem.size(WorldData.limits.packet);
+        requests.push(...batch);
+      }
+    }
     const packet=C.jsonl(requests);
     if(C.bytes(packet)>WorldData.limits.packet) throw C.Problem.size(WorldData.limits.packet);
     return {cases,requests,settings:{...base.settings,requests_sha256:await C.sha(packet)}};

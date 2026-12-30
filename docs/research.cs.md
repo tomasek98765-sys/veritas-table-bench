@@ -2,6 +2,8 @@
 
 [English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md) · [Dvojice Qwen2.5](../experiments/matched/README.cs.md)
 
+**Máš zkušební verzi 1.7.0rc1?** Stejné uložené odpovědi porovnáš v [místním přehledu podle skupin](review.cs.md). Odkaz ke stažení a název instalačního souboru níže patří veřejné verzi 1.6.0.
+
 ## Anchor-72 II
 
 [Přehrát porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Výsledky a kontrola](../experiments/anchor/RESULTS.cs.md) · [Vlastní pokyny A/B](prompt-trials.cs.md)
@@ -86,7 +88,7 @@ Zvlášť lze příkazem `python -BS -m experiments.size_pair.verify` ověřit [
 
 ## Jak sestavit balíček ze zdrojů
 
-Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Aplikace i panel jsou ve verzi 1.6.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
+Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Tato kopie zdrojového kódu sestavuje aplikaci i panel ve verzi 1.7.0rc1. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

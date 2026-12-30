@@ -54,13 +54,20 @@ const WorldColumns=(()=>{
     return matches[0];
   }
 
-  function mapped(source,fields,fixedUnit=null,comma=false) {
+  function mapped(source,fields,fixedUnit=null,comma=false,qualifier=null) {
     const {header,values}=source;
     if (fields.length!==(fixedUnit===null?4:3)||new Set(fields).size!==fields.length||
         fields.some(k=>!header.includes(k))) throw new C.Problem("mapSelect");
     const [a,b,c,d]=fields.map(k=>header.indexOf(k));
+    if(qualifier!==null&&(!header.includes(qualifier)||fields.includes(qualifier)))
+      throw new C.Problem("mapSelect");
+    const extra=header.indexOf(qualifier);
     // No original header or unrelated field crosses this boundary.
-    const rows=values.map(v=>({id:v[a],label:v[b],value:v[c],unit:fixedUnit===null?v[d]:fixedUnit}));
+    const rows=values.map((v,i)=>{
+      if(extra>=0&&![v[b],v[extra]].every(VeritasScore.printable)) throw new C.Problem("field",i+2);
+      const label=extra<0?v[b]:v[b]+" ("+v[extra]+")";
+      return {id:v[a],label,value:v[c],unit:fixedUnit===null?v[d]:fixedUnit};
+    });
     return C.csv(C.standard(rows),comma);
   }
   return Object.freeze({columns,mapped});

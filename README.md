@@ -76,6 +76,8 @@ Veritas flagged both replies to the second question. The number matched the cite
 
 ## Test your own AI
 
+> The private **1.7.0rc1** checkout includes a [results review](docs/review.md) for completed tests and a [new study design](experiments/places/PROTOCOL.md). Public downloads still provide 1.6.0. The new study has no model results.
+
 **[Test your own AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en)** · Start with three questions for up to five models. Use a fresh chat for every prompt and paste back the first reply unchanged. Select a bar to check the cited rows. Save a report as HTML or PDF.
 
 [Compare prompts A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#en) · [Did the instruction help?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.md)

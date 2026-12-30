@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from tools.ci_suite import needs_inference
 from tools import audit_tables, registered_tables, reproduce_tables, review_run, table_trial
 from veritas import study_plan
 from veritas.protocol import digest
@@ -14,12 +15,14 @@ from veritas.submission import Submission
 
 
 class RegisteredTableTests(unittest.TestCase):
+    archive_only = False
+
     @classmethod
     def setUpClass(cls):
         temp = TemporaryDirectory()
         cls.addClassCleanup(temp.cleanup)
         cls.root = Path(temp.name)
-        cls.result = reproduce_tables.reproduce(cls.root / "replay", rerun=True)
+        cls.result = reproduce_tables.reproduce(cls.root / "replay", rerun=not cls.archive_only)
         cls.source = cls.root / "replay" / "rerun"
         cls.study, _ = registered_tables.prepare(cls.root / "trusted")
 
@@ -29,6 +32,7 @@ class RegisteredTableTests(unittest.TestCase):
         self.work = Path(tmp.name)
         self.out = self.work / "review"
 
+    @needs_inference
     def test_public_example_plan_reproduces_every_verdict_in_declared_order(self):
         study, groups = table_trial.load(self.root / "replay" / "draw")
         names = ("bayes", "tree")
@@ -70,6 +74,7 @@ class RegisteredTableTests(unittest.TestCase):
                     example = next(e["source"] for e in data["examples"] if e["event"] == "first_unsupported")
                     self.assertIn(example["question"], text)
 
+    @needs_inference
     def test_compare_originals_and_public_replications(self):
         scores = [(r["counts"]["all_six"], r["counts"]["passed"], r["counts"]["unsupported"])
                   for r in self.result["runs"]]
@@ -93,6 +98,7 @@ class RegisteredTableTests(unittest.TestCase):
         with (registered_tables.ARCHIVE / "CASES.sha256").open() as source:
             self.assertEqual(digest((folder / "cases.jsonl").read_bytes()), source.read().split()[0])
 
+    @needs_inference
     def test_data_only_review_recomputes_each_group_and_matches_original_bytes(self):
         with patch("subprocess.run", side_effect=AssertionError("never execute a contribution")), \
                 patch.object(registered_tables, "ARCHIVE", self.root / "replay" / "draw"):
@@ -114,6 +120,7 @@ class RegisteredTableTests(unittest.TestCase):
             review_run.review("tables-576", registered_tables.ARCHIVE.parent / "depots/tree", self.out)
         self.assertFalse(self.out.exists())
 
+    @needs_inference
     def test_refuse_altered_task_and_opaque_output_without_publishing(self):
         with patch.object(registered_tables, "INDEX", "0"*64), self.assertRaisesRegex(ValueError, "groups"):
             review_run.review("tables-576", self.source / "bayes", self.out)
@@ -136,6 +143,7 @@ class RegisteredTableTests(unittest.TestCase):
         self.assertEqual(unsafe["reply"]["citations"], ["MV39-116"])
         self.assertEqual((unsafe["reply"]["value"], unsafe["reply"]["unit"]), ("60.41", "m³"))
 
+    @needs_inference
     def test_review_counts_invalid_reply_while_preserving_the_full_denominator(self):
         run = deepcopy(Submission.load(self.study.packet, self.source / "tree"))
         plain = next(g for g in self.result["groups"] if g["template"] == "plain")

@@ -17,7 +17,7 @@ from veritas.protocol import Study, digest, read_file, suites
 from veritas.world import LANGUAGES
 from .board import ARCHIVE, SIZE_ARCHIVE, group
 from .hosted import labels as common_labels
-from .portable import HERE, script_data
+from .portable import HERE, label_script, script_data
 
 CASES = tuple(f"s{i:02}" for i in range(1, 49))
 TOPICS = ("pressure", "temperature", "level", "illuminance")
@@ -171,8 +171,11 @@ def script(data: dict) -> str:
         req = case["request"]
         replies = {k: dict(v, output=store(v["output"])) for k, v in case["replies"].items()}
         cases[key] = dict(case, request=dict(req, prompt=store(req["prompt"])), replies=replies)
+    block = dict(data, cases=cases)
+    labels = "data.labels=" + label_script(block.pop("labels")) + ";" if "labels" in block else ""
     return """const RecordingData=(()=>{
-  const [parts,data]=""" + script_data([list(parts), dict(data, cases=cases)]) + """;
+  const [parts,data]=""" + script_data([list(parts), block]) + """;
+  """ + labels + """
   const restore=ids=>ids.map(id=>parts[id]).join(",");
   for(const sample of Object.values(data.cases)) {
     sample.request.prompt=restore(sample.request.prompt);

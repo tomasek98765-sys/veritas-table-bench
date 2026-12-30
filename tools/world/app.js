@@ -169,6 +169,7 @@ function notice(focus=false) {
   if (code==="size"&&Number.isSafeInteger(limit)&&limit>0) {
     const [unit,scale]=limit%1048576===0?["MiB",1048576]:limit%1024===0?["KiB",1024]:["B",1];
     n.append(" ",bdi("≤ "+count(limit/scale)+" "+unit,"ltr"));
+    if(limit===limits.packet) n.append(" ",t.packetHelp);
   }
   if (focus) n.focus();
 }
@@ -245,7 +246,37 @@ function heading(title,lead) {
   if (lead) content.append(el("p","lead",isolate(lead)));
   return content;
 }
-function table(rows,selected=[],sample=false) {
+function rowSearch(wrap,body,rows,evidence) {
+  const box=el("div","row-search"), input=el("input","guide-text");
+  input.type="search";input.autocomplete="off";input.dir="auto";
+  const label=el("label","",el("span","",t.findRows),input),status=el("span","pill");
+  status.setAttribute("role","status");
+  const fold=s=>VeritasCSV.key(s).normalize("NFC");
+  const index=rows.map(r=>Object.values(r).map(fold));
+  const only=el("input");only.type="checkbox";
+  function update() {
+    const needle=fold(input.value.trim());
+    let shown=0;
+    for(let i=0;i<rows.length;i++) {
+      const row=body.children[i];
+      row.hidden=!(index[i].some(s=>s.includes(needle))&&
+        (!only.checked||row.matches(".gr-needed,.gr-stray")));
+      if(!row.hidden) shown++;
+    }
+    status.replaceChildren(stat(shown,rows.length));
+    wrap.scrollTop=0;
+  }
+  input.addEventListener("input",update);
+  box.append(label,status);
+  if(evidence) {
+    only.addEventListener("change",update);
+    box.append(el("label","check",only,el("span","",t.evidenceOnly)));
+  }
+  wrap.prepend(box);
+  wrap.classList.add("searchable");
+  update();
+}
+function table(rows,selected=[],sample=false,mode="view") {
   const cap=el("caption","",icon("table"),sample?t.table:t.build);
   const thead=el("thead","",el("tr"));
   for (const name of ["ID",t.label,t.value,t.unit]) {
@@ -266,6 +297,7 @@ function table(rows,selected=[],sample=false) {
   wrap.tabIndex=0;
   wrap.setAttribute("role","region");
   wrap.setAttribute("aria-label",sample?t.table:t.build);
+  if(rows.length>12&&mode!=="print") rowSearch(wrap,body,rows,mode==="evidence");
   return wrap;
 }
 function answer(reply,localized=false) {

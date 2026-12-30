@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from veritas.protocol import digest, encoded
-from veritas.world import diagnostics, indicators, trial
+from veritas.world import diagnostics, indicators, review, trial
 
 ROUTES = {"A": "qwen25-05", "B": "qwen25-15", "C": "qwen3-06", "D": "qwen3-17", "E": "smollm2-360"}
 TABLES = ("ferries", "silos", "probes")
@@ -44,7 +44,15 @@ def pack(result):
     if (all_pairs["pairs"] != 360 or any(total[k] != expected[k] for k in total if k not in ("A", "B"))
             or any([total[k], 360] != all_pairs[k]["exact"] for k in ("A", "B"))):
         raise ValueError("published and displayed results disagree")
-    return dict(rows=rows, sessions=records, readers=s["readers"], routes=ROUTES, total=total)
+    # Rebuild from the checked 1.6 captures in route order so R1 and T1
+    # refer to the displayed first reader and table. Preserve the old proof.
+    summary = review.compare(result["sessions"][f"{k}/{table}/{code}"]
+                             for k in ROUTES for table in TABLES for code in ("cs", "en"))
+    pair = summary["comparison"]
+    if ([pair["total"][k.lower()] for k in "AB"] != [total[k] for k in "AB"]
+            or pair["flags"]["new_unsupported"] != total["new_unsafe"] or pair["selectors"] != 36):
+        raise ValueError("review and archive disagree")
+    return dict(rows=rows, sessions=records, readers=s["readers"], routes=ROUTES, total=total, comparison=pair)
 
 
 def build():

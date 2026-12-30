@@ -27,8 +27,13 @@ def check_terms(code, groups):
             if (not value or value != value.strip() or not value.isprintable()
                     or "\ufffd" in value or unicodedata.normalize("NFC", value) != value):
                 raise ValueError(f"{code}: unsafe or unnormalized {name}.{key}")
+    for field in ("csvHelp", "rowCount"):
+        if 200 not in _numbers(ui[field]):
+            raise ValueError(f"{code}: row bound differs in {field}")
     help_text = groups["guide"]
     for field, arm in (("invalidBefore", "A"), ("invalidAfter", "B"),
+                       ("reviewRepeat", "A"), ("reviewCandidate", "B"), ("wasHidden", "A"),
+                       ("residualWarning", "B"), ("riskWarning", "B"),
                        ("newUnsafe", "B"), ("resolvedUnsafe", "A")):
         if re.findall(r"\b[AB]\b", help_text[field]) != [arm]:
             raise ValueError(f"{code}: wrong comparison side in {field}")
@@ -43,6 +48,7 @@ def check_terms(code, groups):
         if term not in help_text[field]:
             raise ValueError(f"{code}: missing technical term in {field}")
     for field, expected in (("anchorAll", [360]), ("anchorSlice", [12]),
+                            ("smallWarning", [5]), ("wilsonNote", [95]),
                             ("shortSet", [3]), ("mediumSet", [6]), ("mapError", [3, 128]),
                             ("nameError", [60]), ("archiveNote", [48])):
         if _numbers(help_text[field]) != expected:

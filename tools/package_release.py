@@ -85,7 +85,7 @@ def check_source_archive(path: Path, snapshot: dict[str, bytes]) -> int:
     return len(expected)
 
 
-def build(target):
+def build(target, *, archive_only=False):
     if git("status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("commit or set aside local changes first")
     commit = git("rev-parse", "HEAD").decode().strip()
@@ -122,7 +122,8 @@ def build(target):
         if files[PAGE] != page():
             raise ValueError("run python -BS -m tools.world.page before packaging")
         write_zip(out / f"Veritas-Languages-{__version__}.zip", {PAGE: files[PAGE]})
-        run("-BS", "-m", "tools.portable", "--include-files", "--out", portable)
+        mode = ["--archive-only"] if archive_only else []
+        run("-BS", "-m", "tools.portable", "--include-files", "--out", portable, *mode)
         for name in ("index.html", "Veritas.html", "CS-EN.html", "STUDY.html", "TABLES.html", "TERRITORIES.html",
                      "reader-tasks/Public-500.zip", "reader-tasks/Depots-864.zip", "reader-tasks/Wordings-5184.zip",
                      "reader-tasks/Tables-576.zip", "reader-tasks/Territories-80.zip"):

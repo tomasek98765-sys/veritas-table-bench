@@ -2,6 +2,8 @@
 
 [Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md) · [Paired Qwen2.5 study](../experiments/matched/README.md)
 
+**Working with the 1.7.0rc1 preview?** Use the [offline group review](review.md) to compare the same archived replies. The download and wheel below refer to the public 1.6.0 package.
+
 ## Anchor-72 II
 
 [Replay the comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) · [Evidence and checks](../experiments/anchor/RESULTS.md) · [Try your own prompts](prompt-trials.md)
@@ -86,7 +88,7 @@ The [retrospective citation check](criteria.md) is a separate audit. Rebuild it 
 
 ## Build from source
 
-In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. The package and dashboard are at 1.6.0. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
+In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. This source checkout builds the 1.7.0rc1 package and dashboard. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

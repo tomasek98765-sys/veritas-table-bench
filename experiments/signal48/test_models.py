@@ -20,6 +20,8 @@ FOLDER = Path(__file__).parent / "weights"
 
 @unittest.skipUnless(HAS_NUMPY, "NumPy is optional for stored-response checks")
 class Models(unittest.TestCase):
+    needs_inference = True
+
     @classmethod
     def setUpClass(cls):
         cls.pairs = train.examples()

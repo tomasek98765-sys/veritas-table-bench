@@ -2,7 +2,7 @@
 
 [Česky](ci.cs.md) · [Guided browser test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#en) · [Scoring](scoring.md)
 
-Use Python 3.10+ in a Veritas 1.6 source checkout. These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
+Use Python 3.10+ in a Veritas source checkout (1.6 or later). These examples use the standard library and fresh output folders. For the installed wheel replace `python -BS -m veritas.world` with `veritas-languages`. The gate never calls a model.
 
 ## See both outcomes locally
 
@@ -75,6 +75,10 @@ python -BS -m veritas.world gate Veritas-test.json --min-exact 90 --max-invalid 
 ~~~
 
 For two to five readers add `--max-regressions 0` to forbid losing a single exact pass. The population is every question in the test. On three questions, even two passes fall short of 67%.
+
+## Optional review checks in the 1.7 preview
+
+With a completed test, add `--min-selectors 20` to require at least 20 distinct questions. Repeated presentations and languages count once. `--max-visible-unsupported 0` also checks numbers in otherwise valid responses with wrong IDs on missing or conflicting data. `--max-new-visible-unsupported 0` compares the first and last reader for those visible numbers and requires both readers. Keep the existing strict checks alongside them. A malformed response can conceal a risk. [Read the paired review](review.md) first.
 
 ## Prepare a stability test from Python
 

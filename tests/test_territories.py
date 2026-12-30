@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from tests.test_study_review import data
+from tools.ci_suite import needs_inference
 from tools import audit_territories as audit
 from tools import reproduce_territories as replay
 from tools import review_run, territories, territory_metrics, verify_release
@@ -52,6 +53,7 @@ class TerritoryPilotTests(unittest.TestCase):
         self.assertEqual(json.loads((self.out / "study.json").read_bytes())["original_plan_sha256"], replay.PLAN)
         self.assertFalse((self.out / "rerun").exists())
 
+    @needs_inference
     def test_optional_replication_matches_every_reply(self):
         out = self.root / "fresh"
         self.assertEqual(replay.reproduce(out, rerun=True), self.details)

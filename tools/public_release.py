@@ -56,13 +56,16 @@ def integrate(files, core: Path, commit: str):
     files["SHA256SUMS"] = collection.manifest({k: v for k, v in files.items() if k != "SHA256SUMS"})
 
 
-def build(baseline: Path, out: Path) -> str:
+def build(baseline: Path, out: Path, *, archive_only: bool = False) -> str:
     """Stage atomically. Never overwrite an earlier release or include local work files."""
     commit, source = collection.source_snapshot()
     with TemporaryDirectory() as work, _new_output(out.resolve()) as stage:
         tmp = Path(work)
         core = tmp / "core"
-        require(package_release.build(core) == commit, "checkout changed during package build")
+        if archive_only:
+            print("Local preview using archived responses. Fresh classifier checks are deferred.")
+        require(package_release.build(core, archive_only=archive_only) == commit,
+                "checkout changed during package build")
         files = research.assemble(baseline.resolve(), commit, source, tmp)
         integrate(files, core, commit)
         checked = research.navigation(files)
@@ -88,9 +91,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True, help="directory with the original 0.3.0 ZIP and wheel")
     parser.add_argument("--out", type=Path, required=True, help="new directory for four downloads and SHA256SUMS")
+    parser.add_argument("--archive-only", action="store_true",
+                        help="local preview using recorded replies, defer classifier replication")
     args = parser.parse_args()
     try:
-        build(args.baseline, args.out)
+        build(args.baseline, args.out, archive_only=args.archive_only)
     except (OSError, ValueError, BadZipFile, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 

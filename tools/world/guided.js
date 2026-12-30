@@ -10,19 +10,7 @@ const WorldGuided=(()=>{
     if (!modes.includes(mode)||!WorldData.codes.includes(language)) bad();
     if(WorldRobust.modes.includes(mode))
       return WorldRobust.expand(await select(rows,language,mode==="stress"?"quick":mode.slice(7)));
-    const p=await C.build(rows,[language]);
-    if (mode==="all") return p;
-    const n=mode==="quick"?1:2;
-    const ordered=[...p.cases].sort((a,b)=>a.group<b.group?-1:a.group>b.group?1:0);
-    const choose=status=>ordered.filter(c=>c.gold.status===status).slice(0,n);
-    const pairs=new Set(choose("answer").map(c=>c.gold.pair));
-    const missing=new Set(choose("unknown").map(c=>c.id));
-    const cases=p.cases.filter(c=>pairs.has(c.gold.pair)||missing.has(c.id));
-    const keep=new Set(cases.map(c=>c.id));
-    if (keep.size!==3*n) bad();
-    const requests=p.requests.filter(r=>keep.has(r.id));
-    const settings={...p.settings,requests_sha256:await C.sha(C.jsonl(requests))};
-    return {settings,cases,requests};
+    return C.build(rows,[language],"match","text",{quick:1,six:2,all:null}[mode]);
   }
 
   function source(project,run,complete=false) {

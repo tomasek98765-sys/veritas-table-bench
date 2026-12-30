@@ -56,7 +56,8 @@ const WorldCore = (() => {
       if (!/^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(r.value))
         throw new Problem("decimal",i+2);
       const id=r.id.normalize("NFC"), name=VeritasCSV.key(r.label).normalize("NFC");
-      if (ids.has(id)||names.has(name)) throw new Problem("duplicateRow",i+2);
+      if (ids.has(id)) throw new Problem("duplicateRow",i+2);
+      if (names.has(name)) throw new Problem("repeatedLabel",i+2);
       ids.add(id);
       names.add(name);
       return {id:r.id,label:r.label,value:r.value,unit:r.unit};
@@ -85,18 +86,31 @@ const WorldCore = (() => {
     });
     return checkedRows(converted);
   }
-  async function build(input,selected=codes,prompts="match",track="text") {
+  // Keep the entire source visible, but materialize only the selected questions.
+  async function selectCases(cases,samplePairs) {
+    const all=[];
+    for(let i=0;i<cases.length;i+=48) all.push(...await Promise.all(
+      cases.slice(i,i+48).map(async item=>({...item,group:await sha(canonical([item.doc,item.query]))}))));
+    if(samplePairs===null) return all;
+    if(![1,2].includes(samplePairs)) throw new Problem("selection");
+    const ordered=[...all].sort((a,b)=>a.group<b.group?-1:a.group>b.group?1:0);
+    const choose=status=>ordered.filter(c=>c.gold.status===status).slice(0,samplePairs);
+    const pairs=new Set(choose("answer").map(c=>c.gold.pair));
+    const missing=new Set(choose("unknown").map(c=>c.group));
+    return all.filter(c=>pairs.has(c.gold.pair)||missing.has(c.group));
+  }
+  async function build(input,selected=codes,prompts="match",track="text",samplePairs=null) {
     const rows=checkedRows(input);
     if (!Array.isArray(selected)||!selected.length||selected.length!==new Set(selected).size||
         !selected.every(c=>codes.includes(c))||!["match",...codes].includes(prompts)||
         !["text","structured"].includes(track)) throw new Problem("selection");
     const languages=codes.filter(c=>selected.includes(c));
     const base=await WorldBuild.build([rows],"paired","structured",WorldData.version);
-    const pairs=base.report.cases.filter(c=>c.lang==="en");
+    const pairs=await selectCases(base.report.cases.filter(c=>c.lang==="en"),samplePairs);
+    if(bytes(canonical(rows))*pairs.length*languages.length>limits.packet) throw Problem.size(limits.packet);
     const pending=[], unique=new Set();
     for (const item of pairs) {
-      const {doc,query}=item;
-      const group=await sha(canonical([doc,query]));
+      const {doc,query,group}=item;
       for (const lang of languages) {
         const text=question(lang,query), uniqueKey=lang+"\n"+text;
         if (unique.has(uniqueKey)) throw new Problem("selector");
@@ -115,13 +129,18 @@ const WorldCore = (() => {
       }
     }
     const all=[];
-    for (let i=0;i<pending.length;i+=48)
-      all.push(...await Promise.all(pending.slice(i,i+48).map(f=>f())));
+    let size=0;
+    for (let i=0;i<pending.length;i+=48) {
+      const batch=await Promise.all(pending.slice(i,i+48).map(f=>f()));
+      for (const {request} of batch) size+=bytes(canonical(request))+1;
+      if(size>limits.packet) throw Problem.size(limits.packet);
+      all.push(...batch);
+    }
     all.sort((a,b)=>a.entry.id<b.entry.id?-1:a.entry.id>b.entry.id?1:0);
     const cases=all.map(v=>v.entry), requests=all.map(v=>v.request);
     if (new Set(cases.map(c=>c.id)).size!==cases.length ||
-        new Set(cases.map(c=>c.group)).size!==3*rows.length ||
-        cases.length!==3*rows.length*languages.length) throw new Problem("selector");
+        new Set(cases.map(c=>c.group)).size!==3*(samplePairs??rows.length) ||
+        cases.length!==3*(samplePairs??rows.length)*languages.length) throw new Problem("selector");
     const packet=jsonl(requests);
     if (bytes(packet)>limits.packet) throw Problem.size(limits.packet);
     const settings={protocol,rows,languages,prompts,track,requests_sha256:await sha(packet)};

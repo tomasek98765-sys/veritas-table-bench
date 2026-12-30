@@ -7,11 +7,13 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 # Approximate seconds from a complete Linux run on the 1.4 registration commit.
 # Keep whole modules together so module and class fixtures run exactly once.
@@ -61,15 +63,45 @@ def identity(batches):
     return sha256(json.dumps(ids, separators=(",", ":")).encode()).hexdigest()
 
 
-def run_worker(n, workers, fingerprint):
+def needs_inference(case):
+    """Mark a test method or class requiring fresh model runs or trained-model fixtures."""
+    case.needs_inference = True
+    return case
+
+
+def selection(tests, archive_only):
+    selected, deferred = [], []
+    for case in tests:
+        method = getattr(case, case._testMethodName)
+        dependent = getattr(type(case), "needs_inference", False) or getattr(method, "needs_inference", False)
+        (deferred if archive_only and dependent else selected).append(case)
+    return selected, deferred
+
+
+def run_tests(selected, archive_only):
+    with ExitStack() as stack:
+        if archive_only:
+            for cls in {type(t) for t in selected if hasattr(type(t), "archive_only")}:
+                stack.enter_context(patch.object(cls, "archive_only", True))
+            # Catch any regression which tries to enter the legacy classifier path.
+            for target in ("tools.study_run.run", "tools.learned_reader.predict"):
+                stack.enter_context(patch(target, side_effect=AssertionError("unexpected inference")))
+        return unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(selected))
+
+
+def run_worker(n, workers, fingerprint, archive_only=False):
     args = [sys.executable, "-B", "-m", "tools.ci_suite", "--workers", str(workers),
             "--worker", str(n), "--expect", fingerprint]
+    if archive_only:
+        args.append("--archive-only")
     return subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
 
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    cli.add_argument("--archive-only", action="store_true",
+                     help="local preview checks with recorded replies, list deferred model tests")
     cli.add_argument("--worker", type=int, help=argparse.SUPPRESS)
     cli.add_argument("--expect", help=argparse.SUPPRESS)
     args = cli.parse_args(argv)
@@ -78,29 +110,35 @@ def main(argv=None):
     if loader.errors:
         print("\n".join(loader.errors), file=sys.stderr)
         return 1
+    tests, deferred = selection(tests, args.archive_only)
     groups = split(tests, args.workers)
     key = identity(groups)
     if args.worker is not None:
         if not 0 <= args.worker < len(groups) or args.expect != key:
             cli.error("test discovery changed between processes")
         selected = groups[args.worker]
-        result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(selected))
+        result = run_tests(selected, args.archive_only)
         if result.testsRun != len(selected):
             print(f"Expected {len(selected)} tests but ran {result.testsRun}", file=sys.stderr)
             return 1
         return int(not result.wasSuccessful())
 
+    if args.archive_only:
+        print(f"Archive-only preview. Deferred {len(deferred)} model-dependent tests.")
+        for case in deferred:
+            print("Deferred", case.id())
     print(f"Discovered {len(tests)} tests in {len(groups)} groups. Assignment SHA-256 {key}", flush=True)
     failed = False
     with ThreadPoolExecutor(max_workers=len(groups)) as pool:
-        running = [pool.submit(run_worker, n, args.workers, key) for n in range(len(groups))]
+        running = [pool.submit(run_worker, n, args.workers, key, args.archive_only) for n in range(len(groups))]
         for n, job in enumerate(running):
             child = job.result()
             print(f"Group {n+1}/{len(groups)} · {len(groups[n])} tests", flush=True)
             print(child.stdout.decode("utf-8", errors="replace"), end="", flush=True)
             failed |= child.returncode != 0
     if not failed:
-        print(f"All groups passed. Ran {len(tests)} tests including skips.")
+        scope = "Archive-only groups" if args.archive_only else "All groups"
+        print(f"{scope} passed. Ran {len(tests)} tests including skips.")
     return int(failed)
 
 

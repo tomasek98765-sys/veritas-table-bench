@@ -68,6 +68,7 @@ class Research(unittest.TestCase):
                 self.assertIn(f"explore/START.html#{action}-{lang}", links)
                 self.assertIn(f"{action}-{lang}", starter.ids)
             self.assertIn(f"guides/compatibility{suffix}.html", links)
+            self.assertIn(f"guides/review{suffix}.html", links)
             self.assertIn("share/Veritas-Return.pyz", links)
             self.assertIn("overlap/Veritas-Overlap.pyz", links)
             self.assertIn("overlap/comparisons.tsv", links)
@@ -174,6 +175,10 @@ class Research(unittest.TestCase):
                 self.assertEqual(nav.scripts, 0)
                 url = {a for a, _ in nav.links if a.startswith("https:")}
                 self.assertEqual(url, set(research.ORIGINALS) if name == "batch-responses" else set())
+                if name == "review":
+                    self.assertIn(("../languages/Veritas-Languages.html" + collection_links.REVIEW_EXAMPLE + lang,
+                                   None), nav.links)
+                    self.assertIn(("../developer/examples/review/places.csv", None), nav.links)
                 original = re.findall(r"~~~(?:sh|csv)\n(.+?)\n~~~", data.decode(), re.S)
                 shown = [unescape(s) for s in re.findall(r"<pre><code>(.+?)</code></pre>", html.decode(), re.S)]
                 self.assertEqual(original, shown)

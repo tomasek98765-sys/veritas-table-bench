@@ -15,7 +15,7 @@ from veritas.world import LANGUAGES
 from veritas.data import parse_jsonl
 from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
-from .portable import HERE, PAGE, ROOT, core, script_data
+from .portable import HERE, PAGE, ROOT, core, label_script, script_data
 from .hosted import compile_app
 from . import guide, recording
 
@@ -144,7 +144,7 @@ def page(*, hosted: bool = False) -> bytes:
         css += read_file(HERE / "hosted.css").decode()
     css += read_file(HERE / "report.css").decode()
     css += read_file(HERE / "guide.css").decode()
-    js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + script_data(ui) + ";",
+    js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + label_script(ui) + ";",
                     "const Tutorial=" + script_data(lesson) + ";", read_file(HERE / "locale.js").decode(),
                     read_file(HERE / "single.js").decode(),
                     recording.script(recording.build()),

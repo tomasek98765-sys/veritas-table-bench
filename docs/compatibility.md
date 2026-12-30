@@ -2,6 +2,8 @@
 
 [Česky](compatibility.cs.md) · [Run a comparison](lab.md) · [Verify returns](returns.md)
 
+The file links describe stable 1.6.0. The private 1.7.0rc1 build adds [aggregate review](review.md) and support for up to 200 rows. Files larger than the old limits need the newer application.
+
 ## Choose a file
 
 | What you want to do | Start here | Requirements |
@@ -52,16 +54,16 @@ To regenerate the separate four-row exercise, use `python -BS -m experiments.val
 - Prompt trials and failure subsets require 1.6 and use `veritas-prompt-trial-v1`. Save the original file and the combined trial digest. Keep the blank test and run directory together for `verify-local`. See **languages/README.md** for instructions.
 - Back up original inputs, first replies, plans, assignment digests and result digests. Keep versions in separate folders. Finish an in-progress collection with the runtime used to start it.
 - Dashboard JSON and the registered study format serve different purposes. A dashboard uses the distribution version. The registered study engine remains **0.3.0**. Changing its scoring rules would require a separate evaluation.
-- The dashboard accepts supported report versions from 0.2.0 through 1.6.0, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
+- The dashboard accepts supported report versions from 0.2.0 through 1.7.0rc1, including the listed 0.3.0 development and release candidates. Use **Verify and open** or `python -m veritas restore saved.json --out runs/restored` in the source checkout. Preserve the matching original suite for authored cases and PDF data. Use `--suite` for that directory and the original source format. Scores are recalculated from predictions. Unrecognized versions or mismatched questions require the original environment.
 - Verify a completed 0.9.0 Lab comparison with the saved project and result digests. Leave out `--return-sha256` on earlier records. For new planned runs, [record both operators’ digests](returns.md) before transfer.
 - To extend the project with another language, preserve the original prompts and paired IDs. Create a separate task, review each translation independently, check overlap and record the language conditions before measuring. Do not mix the resulting counts with CS/EN pairs.
 
 ## Test historical downloads
 
-From **developer/** or a trusted source checkout, point the commands below to a local copy of the **downloads** branch. The first command needs just **v1.5.0/** and its five files. The second checks every stable download from **v0.3.0/** through **v1.5.0/**. No files are fetched or executed from those folders.
+From **developer/** or a trusted source checkout, point the commands below to a local copy of the **downloads** branch. The first command needs just **v1.6.0/** and its five files. The second checks every stable download from **v0.3.0/** through **v1.6.0/**. No files are fetched or executed from those folders.
 
 ~~~sh
-python -BS -m tools.check_history ../downloads --version 1.5.0
+python -BS -m tools.check_history ../downloads --version 1.6.0
 python -BS -m tools.check_history ../downloads
 ~~~
 

@@ -11,7 +11,7 @@ const GuideReview=(()=>{
     const note=tag(el("p","help",compact),"guide-share-note");
     note.setAttribute("role","status");
     const option=check("guide-full",t.privateReport,false,yes=>{
-      note.textContent=yes?t.shareWarning+" "+t.privateNote:compact;
+      note.textContent=yes?t.shareWarning:compact;
       note.classList.toggle("guide-sensitive",yes);
     });
     const field=option.querySelector("input");
@@ -67,27 +67,31 @@ const GuideReview=(()=>{
     function denominator(key) {
       if(key==="newUnsafe"||key==="resolvedUnsafe") return base.unsafe[1];
       if(key==="order"||key==="wording") return runs[0].stability[key].total;
-      return I.metrics.includes(key)?base[key][1]:cases.length;
+      return I.metrics.includes(key)?base[key][1]:DecisionUI.denominator(key,cases);
     }
     const keys=["allResults","failed","invalid","bad_citations","unsafe","rightNumber","formatErrors",
       "exact","grounded","decisions"];
+    keys.push(...DecisionUI.filters);
     if(!view.study) keys.push("filterIDs");
     if(view.state.trial?.targets.length) keys.push("targetCases","controlCases");
-    if(TrialUI.pair(view.state)) keys.push("newUnsafe","resolvedUnsafe","bothPass","bothFail");
+    if(TrialUI.pair(view.state)) keys.push("newUnsafe","resolvedUnsafe","bothPass","bothFail",...DecisionUI.changes);
     if(groups.size) keys.push("order","wording");
     if (runs.length===2) keys.push("showDifferences","leftOnly","rightOnly","differentOnly");
     if (runs.length>2) keys.push("allPass","mixedPass","allFail","differentOnly");
     const names={leftOnly:t.correctA,rightOnly:t.correctB,bad_citations:t.citationsOff,
       order:t.passFlips+" · "+t.rowOrder,wording:t.passFlips+" · "+t.wording};
+    for(const k of DecisionUI.types) names[k]=t.failed+" · "+t[k];
     if(TrialUI.pair(view.state)) Object.assign(names,{leftOnly:t.losses,rightOnly:t.gains});
     function matches(row,key) {
       if(key==="newUnsafe"||key==="resolvedUnsafe") return row[key];
       if(key==="targetCases"||key==="controlCases") return row.target===(key==="targetCases");
+      if(DecisionUI.changes.includes(key)) return DecisionUI.matches(view,row,key,0);
       if(key==="differentOnly") return row.different;
       if(key==="showDifferences") return ["leftOnly","rightOnly"].includes(row.group);
       if(key==="allResults"||key===row.group) return true;
       return row.items.some((_,i)=>{
         if(model>=0&&model!==i) return false;
+        if(DecisionUI.filters.includes(key)) return DecisionUI.matches(view,row,key,i);
         if(key==="filterIDs") return row.patterns[i].some(k=>k==="rowInId"||k==="questionInCitations");
         if(key==="order"||key==="wording") return I.flip(row,groups,key,i);
         return I.flags(row,i)[key==="bad_citations"?"citationsOff":key];
@@ -120,7 +124,7 @@ const GuideReview=(()=>{
     controls.append(counter);
     function draw() {
       const global=["showDifferences","leftOnly","rightOnly","allPass","mixedPass","allFail","differentOnly","allResults",
-        "targetCases","controlCases","newUnsafe","resolvedUnsafe","bothPass","bothFail"];
+        "targetCases","controlCases","newUnsafe","resolvedUnsafe","bothPass","bothFail",...DecisionUI.changes];
       if(global.includes(filter)) model=-1;
       readers.value=String(model);
       readers.disabled=global.includes(filter);
@@ -224,6 +228,9 @@ const GuideReview=(()=>{
     const summary=el("section","panel inside guide-summary",charts,shortcuts,
       details("guide-all-metrics",t.summaryTable,GuideReport.breakdown(view,true)),
       details("guide-analysis",t.nextSteps,I.advice(view,true)));
+    const detailsByTask=DecisionUI.card(view,choose);
+    if(TrialUI.pair(view.state)) summary.prepend(detailsByTask);
+    else shortcuts.after(detailsByTask);
     if (stability) summary.append(stability);
     let jump=null;
     if(!view.study&&view.result.runs.some(r=>r.summary.passed<r.summary.total)) {

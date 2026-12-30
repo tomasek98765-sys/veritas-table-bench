@@ -14,9 +14,9 @@ from veritas.protocol import Requests, digest, encoded
 from . import LANGUAGES, PROTOCOL
 from .catalog import instructions, question
 
-MAX_CSV = 65536
-MAX_ROWS = 40
-MAX_TABLE = 12000
+MAX_CSV = 256 * 1024
+MAX_ROWS = 200
+MAX_TABLE = 32 * 1024
 MAX_OUTPUT = 2 * 1024 * 1024
 MAX_SAVE = 12 * 1024 * 1024
 MAX_PACKET = 32 * 1024 * 1024
@@ -52,14 +52,14 @@ def checked_rows(rows: list[dict]) -> list[dict]:
         labels.add(label)
         ids.add(code)
     if len(encoded(result)) > MAX_TABLE:
-        raise ValueError("table exceeds the 12000 byte JSON limit")
+        raise ValueError(f"table exceeds the {MAX_TABLE} byte JSON limit")
     return result
 
 
 def parse_csv(text: str, *, comma: bool = False) -> list[dict]:
     """Accept an exact four-column header so an extra column can never leak into a prompt."""
     if len(text.encode()) > MAX_CSV:
-        raise ValueError("CSV exceeds 65536 bytes")
+        raise ValueError(f"CSV exceeds {MAX_CSV} bytes")
     text = text.removeprefix("\ufeff")
     first = re.split("[\r\n]", text, maxsplit=1)[0]
     delim = next((d for d in (",", ";", "\t") if first == d.join(FIELDS)), None)
@@ -131,21 +131,35 @@ def _request(rows: list[dict], public: dict, intro: str, track: str) -> dict:
     return dict(id=uid, prompt_sha256=digest(prompt.encode()), prompt=prompt)
 
 
+def _selection(suite, pairs):
+    """Choose whole pairs before expanding the table into each prompt."""
+    items = [(q, ref, digest(encoded([q["doc"], q["query"]])))
+             for q, ref in zip(suite.questions, suite.gold, strict=True) if q["lang"] == "en"]
+    if pairs is None:
+        return items
+    if type(pairs) is not int or pairs not in (1, 2):
+        raise ValueError("choose a quick or six-question sample")
+    ordered = sorted(items, key=lambda x: x[2])
+    matched = set([ref["pair"] for _, ref, _ in ordered if ref["status"] == "answer"][:pairs])
+    missing = set([group for _, ref, group in ordered if ref["status"] == "unknown"][:pairs])
+    return [x for x in items if x[1]["pair"] in matched or x[2] in missing]
+
+
 def build(rows: list[dict], codes: list[str] | tuple[str, ...] = LANGUAGES, *,
-          prompts: str = "match", track: str = "text") -> Project:
+          prompts: str = "match", track: str = "text", sample_pairs: int | None = None) -> Project:
     """One exact cross-language group per selector. Keep answer/conflict pairs separate."""
     rows = checked_rows(rows)
     codes = languages(codes)
     if prompts not in ("match", *LANGUAGES) or track not in ("text", "structured"):
         raise ValueError("invalid instruction language or track")
     original = generated_suite(Path("."), {"custom": rows}, "paired")
-    cases, requests = [], []
+    selected = _selection(original, sample_pairs)
+    if len(encoded(rows)) * len(selected) * len(codes) > MAX_PACKET:
+        raise ValueError("requests exceed 32 MiB, choose fewer languages or rows")
+    cases, requests, size = [], [], 0
     seen = set()
-    for q, key_row in zip(original.questions, original.gold, strict=True):
-        if q["lang"] != "en":
-            continue
+    for q, key_row, group in selected:
         query = q["query"]
-        group = digest(encoded([q["doc"], query]))
         for code in codes:
             text = question(code, query)
             if (code, text) in seen:
@@ -156,6 +170,9 @@ def build(rows: list[dict], codes: list[str] | tuple[str, ...] = LANGUAGES, *,
                 public["query"] = query
             guide = code if prompts == "match" else prompts
             request = _request(rows, public, instructions(guide, track), track)
+            size += len(encoded(request)) + 1
+            if size > MAX_PACKET:
+                raise ValueError("requests exceed 32 MiB, choose fewer languages or rows")
             uid = request["id"]
             pair = key_row["pair"]
             gold = dict(key_row, id=uid, pair=(code + "-" + pair.split("-", 1)[1] if pair else None))
@@ -163,8 +180,7 @@ def build(rows: list[dict], codes: list[str] | tuple[str, ...] = LANGUAGES, *,
             requests.append(request)
     cases.sort(key=lambda c: c["id"])
     packet = Requests.create(requests)
-    if len({c["group"] for c in cases}) != 3 * len(rows) or len(cases) != 3 * len(rows) * len(codes):
+    count = 3 * (sample_pairs or len(rows))
+    if len({c["group"] for c in cases}) != count or len(cases) != count * len(codes):
         raise ValueError("incomplete language alignment")
-    if sum(len(encoded(row)) + 1 for row in packet.records) > MAX_PACKET:
-        raise ValueError("too many requests for one packet")
     return Project(rows, codes, prompts, track, cases, packet)

@@ -7,6 +7,8 @@ const WorldRobust=(()=>{
   const fail=()=>{throw new C.Problem("testDamaged");};
   async function expand(base) {
     const {languages,rows}=base.settings, code=languages[0];
+    if(C.bytes(C.canonical(rows))*base.cases.length*4>WorldData.limits.packet)
+      throw C.Problem.size(WorldData.limits.packet);
     const intro=C.instructions(code,"text"), seen=new Set(), work=[];
     for (const c of base.cases) {
       const echo="r-"+c.id.slice(2,12);
@@ -27,7 +29,13 @@ const WorldRobust=(()=>{
       });
     }
     const all=[];
-    for(let i=0;i<work.length;i+=40) all.push(...await Promise.all(work.slice(i,i+40).map(fn=>fn())));
+    let size=0;
+    for(let i=0;i<work.length;i+=40) {
+      const batch=await Promise.all(work.slice(i,i+40).map(fn=>fn()));
+      for(const {request} of batch) size+=C.bytes(C.canonical(request))+1;
+      if(size>WorldData.limits.packet) throw C.Problem.size(WorldData.limits.packet);
+      all.push(...batch);
+    }
     all.sort((a,b)=>a.entry.id<b.entry.id?-1:1);
     const cases=all.map(v=>v.entry), requests=all.map(v=>v.request);
     if(new Set(cases.map(c=>c.id)).size!==cases.length) fail();

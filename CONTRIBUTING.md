@@ -19,6 +19,8 @@ Open [Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=a
 
 For an independent [prompt trial](docs/prompt-trials.md), document the exact model and runtime, any format constraint, both instructions, the two packet digests, the combined trial digest, counts for every outcome and any interruptions. Separate a replication from a selected subset of past failures. Never submit private journals, credentials or sensitive rows. A local receipt verifies file consistency and cannot attest to model identity.
 
+For a local check of the results, use the [group review](docs/review.md) or [český návod](docs/review.cs.md). Report how many distinct questions and tables you used, any conflicting changes by subgroup and any failed attempts. Keep private test files on your computer. Even an aggregate report can reveal sensitive counts.
+
 ## Review a translation
 
 Choose a language at the top of the [README](README.md) or open [Veritas-Languages.html](Veritas-Languages.html) locally. The full ZIP includes **languages/REVIEW.html** with side-by-side examples. Try the three questions first. Check that the ID, name, unit, missing field and contradiction mean the same thing in the two languages. Pay special attention to Arabic and Urdu numbers, commands and table direction.
@@ -117,6 +119,8 @@ For reader and batch changes, try **python -m tools.recovery_demo --out runs/rec
 For bilingual diagnostics, run **python -m tools.language_demo --both --out runs/pairs** and **node tests/dashboard.cjs --stdin < runs/pairs/CS-EN.html**. Both exercises use the same 30 matched queries. The second moves one disagreement between questions without changing total accuracy. See [the expected results](docs/usage.md#compare-czech-and-english-responses).
 
 For an optional layout and download test, install Playwright in a separate development environment with its Chromium browser. Run **python -m tools.browser_check** or supply **--chromium /path/to/chromium**. Add **--screenshots runs/screens** to capture the two example pages at desktop and mobile widths. Only run the tool on trusted code. The browser uses a fresh offline context.
+
+For a preview without running any models, use `python -B -m tools.ci_suite --workers 2 --archive-only`. This prints the deferred tests. Pass `--archive-only` to the local builder below for the same scope. The complete checks remain the default.
 
 ## Build the download locally
 

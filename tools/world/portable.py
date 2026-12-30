@@ -21,7 +21,7 @@ MODULES = ("__init__", "data", "scoring", "batches", "ingest", "datasets", "base
            "prompts", "packets", "protocol", "study_files", "submission", "report", "cli",
            "territories", "languages")
 WORLD = ("__init__", "__main__", "catalog", "engine", "results", "columns", "guided", "robust", "indicators",
-         "gate", "cli", "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli")
+         "gate", "cli", "decision", "review", "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli")
 
 
 def program() -> bytes:
@@ -45,6 +45,21 @@ def data() -> dict:
 def script_data(value) -> str:
     return (encoded(value).decode().replace("<", "\\u003c").replace(">", "\\u003e")
             .replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+def label_script(catalog: dict) -> str:
+    """Store the common keys once, keeping the visible translations verbatim and searchable."""
+    keys = sorted(catalog["en"])
+    if (set(catalog) != set(LANGUAGES) or any(set(row) != set(keys) for row in catalog.values())
+            or not all(type(v) is str for row in catalog.values() for v in row.values())):
+        raise ValueError("inconsistent translation catalog")
+    values = {code: [row[k] for k in keys] for code, row in catalog.items()}
+    return """(()=>{
+  const [keys,labels]=""" + script_data([keys, values]) + """;
+  for(const [code,row] of Object.entries(labels))
+    labels[code]=Object.fromEntries(keys.map((k,i)=>[k,row[i]]));
+  return labels;
+})()"""
 
 
 def checksums() -> str:
@@ -97,5 +112,5 @@ def core() -> str:
                    + "\nreturn VeritasBuild;\n})(WorldIntegrity);")
     sources.append("const WorldData=" + script_data(data()) + ";\n")
     sources.extend(read_file(HERE / name).decode() for name in (
-        "core.js", "columns.js", "robust.js", "trial.js", "guided.js"))
+        "core.js", "columns.js", "robust.js", "trial.js", "guided.js", "decision.js"))
     return "\n".join(sources)

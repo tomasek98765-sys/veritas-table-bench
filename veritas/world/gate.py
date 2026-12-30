@@ -8,8 +8,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 from veritas.cli import _new_output
+from veritas.data import parse_jsonl
 from veritas.protocol import encoded, object_from, read_file
-from . import guided, indicators, results, trial
+from . import decision, guided, indicators, results, trial
 from .engine import MAX_OUTPUT, MAX_SAVE
 
 
@@ -38,6 +39,12 @@ def options(sub) -> None:
     gate.add_argument("--max-unsupported", type=_count, help="maximum numeric answers on conflict or unknown")
     gate.add_argument("--max-new-unsupported", type=_count,
                       help="maximum newly unsupported numbers, including changes between two failures")
+    gate.add_argument("--max-visible-unsupported", type=_count,
+                      help="also count otherwise valid unsupported numbers with a wrong reply ID")
+    gate.add_argument("--max-new-visible-unsupported", type=_count,
+                      help="maximum visible unsupported numbers absent from the first reader")
+    gate.add_argument("--min-selectors", type=_count,
+                      help="minimum distinct questions, collapsing translations and repeated views")
     gate.add_argument("--max-regressions", type=_count, help="maximum passes lost from the first to the last reader")
     gate.add_argument("--max-citation-errors", type=_count, help="maximum replies with missing or bad evidence")
     gate.add_argument("--max-wrong-evidence", type=_count, help="maximum right values and units with wrong citations")
@@ -68,19 +75,44 @@ def recheck(data: bytes, external: list[str] | None = None) -> tuple[str, dict]:
     return kind, results.report(project, sources)
 
 
+def _visible(data, kind, report, external):
+    """Use only previously validated captures. Match the routing ID, never the ID in the reply."""
+    obj = object_from(data.decode(), "session")
+    cases = report["cases"]
+    visible = []
+    for i, run in enumerate(report["runs"]):
+        if kind in ("trial", "guided"):
+            replies = obj["runs"][i]["replies"]
+        elif run["kind"] == "raw":
+            text = external[i] if external else obj["sources"][i]["answers"]
+            lines = re.split(r"\r\n?|\n", text.removeprefix("\ufeff"), maxsplit=len(cases) + 1)
+            by_id = {r["id"]: r for r in parse_jsonl(lines[:len(cases)], "answers")}
+            replies = [by_id[c["id"]] for c in cases]
+        else:
+            # Validated predictions and deterministic controls have no raw reply or wrong-ID failure.
+            replies = [{}] * len(cases)
+        visible.append({c["id"] for c, reply in zip(cases, replies, strict=True)
+                        if decision.observe(c, run["items"][c["id"]], reply).visible})
+    return visible
+
+
 def assess(data: bytes, *, external: list[str] | None = None, expected: str | None = None,
            min_exact: int = 100, max_invalid: int = 0, max_unsupported: int | None = None,
            max_regressions: int | None = None, max_order_flips: int | None = None,
            max_wording_flips: int | None = None, max_citation_errors: int | None = None,
-           max_wrong_evidence: int | None = None, max_new_unsupported: int | None = None) -> dict:
+           max_wrong_evidence: int | None = None, max_new_unsupported: int | None = None,
+           max_visible_unsupported: int | None = None, max_new_visible_unsupported: int | None = None,
+           min_selectors: int | None = None) -> dict:
     kind, report = recheck(data, external)
     packet = report["project"]["requests_sha256"]
     if expected is not None and (kind == "practice" or packet != expected):
         raise ValueError("expected recorded answers for the pinned requests")
     runs = report["runs"]
     limits = (max_unsupported, max_regressions, max_order_flips, max_wording_flips,
-              max_citation_errors, max_wrong_evidence, max_new_unsupported)
-    if ((len(runs) < 2 and (max_regressions is not None or max_new_unsupported is not None))
+              max_citation_errors, max_wrong_evidence, max_new_unsupported, max_visible_unsupported,
+              max_new_visible_unsupported, min_selectors)
+    paired = (max_regressions, max_new_unsupported, max_new_visible_unsupported)
+    if ((len(runs) < 2 and any(v is not None for v in paired))
             or type(min_exact) is not int or not 0 <= min_exact <= 100
             or type(max_invalid) is not int or max_invalid < 0
             or any(v is not None and (type(v) is not int or v < 0) for v in limits)):
@@ -94,6 +126,17 @@ def assess(data: bytes, *, external: list[str] | None = None, expected: str | No
         dict(metric="invalid", count=candidate["invalid"], maximum=max_invalid,
              ok=candidate["invalid"] <= max_invalid),
     ]
+    if min_selectors is not None:
+        n = len({c.get("selector", c["group"]) for c in report["cases"]})
+        checks.append(dict(metric="selectors", count=n, minimum=min_selectors, ok=n >= min_selectors))
+    if max_visible_unsupported is not None or max_new_visible_unsupported is not None:
+        visible = _visible(data, kind, report, external)
+        for key, limit, n in (
+            ("visible_unsupported", max_visible_unsupported, len(visible[-1])),
+            ("new_visible_unsupported", max_new_visible_unsupported, len(visible[-1] - visible[0])),
+        ):
+            if limit is not None:
+                checks.append(dict(metric=key, count=n, maximum=limit, ok=n <= limit))
     if max_unsupported is not None:
         n = candidate["unsafe_answers"]
         checks.append(dict(metric="unsupported", count=n, maximum=max_unsupported, ok=n <= max_unsupported))
@@ -143,6 +186,7 @@ def junit(result: dict) -> bytes:
         node = ET.SubElement(root, "testcase", classname="veritas.gate", name=check["metric"])
         if not check["ok"]:
             message = (f'{check["count"]}/{check["total"]} below {check["minimum"]}%'
+                       if "total" in check else f'{check["count"]} below {check["minimum"]}'
                        if "minimum" in check else f'{check["count"]} exceeds {check["maximum"]}')
             ET.SubElement(node, "failure", message=message, type="threshold")
     return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
@@ -158,7 +202,9 @@ def main(args) -> int:
         result = assess(read_file(args.session, MAX_SAVE), external=extra, expected=args.requests_sha256,
                         min_exact=args.min_exact, max_invalid=args.max_invalid,
                         max_unsupported=args.max_unsupported, max_regressions=args.max_regressions,
-                        max_new_unsupported=args.max_new_unsupported,
+                        max_new_unsupported=args.max_new_unsupported, min_selectors=args.min_selectors,
+                        max_visible_unsupported=args.max_visible_unsupported,
+                        max_new_visible_unsupported=args.max_new_visible_unsupported,
                         max_order_flips=args.max_order_flips, max_wording_flips=args.max_wording_flips,
                         max_citation_errors=args.max_citation_errors, max_wrong_evidence=args.max_wrong_evidence)
         if args.out:

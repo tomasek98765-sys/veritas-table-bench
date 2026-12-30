@@ -91,6 +91,19 @@ class CollectionTests(unittest.TestCase):
             links.Navigation(b'<img src="remote">')
 
         app = "languages/Veritas-Languages.html"
+        for lang, suffix in (("en", ""), ("cs", ".cs")):
+            guide = "guides/review" + suffix + ".html"
+            case = "../" + app + links.REVIEW_EXAMPLE + lang
+            for dest in (case, case.replace("f08", "f09"), case.replace("set=en", "set=cs"),
+                         case.replace("case=", "extra=test&case="), case + "x"):
+                link = f'<a href="{dest.replace("&", "&amp;")}">Example</a>'.encode()
+                candidate = {**pages, app: f'<div id="{lang}"></div>'.encode(), guide: link}
+                with self.subTest(path=guide, href=dest):
+                    if dest == case:
+                        self.assertEqual(links.check(candidate, extra_pages=(app, guide)), (12, 2, 2, 1))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "unexpected guide link"):
+                            links.check(candidate, extra_pages=(app, guide))
         pages[app] = b'<div id="en"></div><div id="cs"></div>'
         for suffix, valid in (("trial#en", True), ("anchor&amp;set=en#en", True), ("trial#cs", False),
                               ("anchor&amp;set=cs#en", False), ("anchor&amp;set=en&amp;name=x#en", False),

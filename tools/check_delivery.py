@@ -17,9 +17,10 @@ from veritas import __version__
 from veritas.archive import restore
 from .audit_citations import require
 from . import lab_project
+from .collection_links import REVIEW_EXAMPLE
 
 ORIGIN = "https://veritas.invalid/"
-WIDTHS = (320, 375, 640, 768, 1024, 1280)
+WIDTHS = (320, 375, 540, 541, 560, 640, 700, 701, 768, 1024, 1280)
 LANGUAGE_APP = "languages/Veritas-Languages.html"
 
 
@@ -145,6 +146,30 @@ def _prompt_links(ctx, errors, start, lang):
         page.close()
 
 
+def _review_link(ctx, errors, start, lang):
+    """The offline walkthrough should reach the precise recorded failure, even in Czech."""
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(type(e).__name__))
+    page.on("console", lambda m: errors.append("console error") if m.type == "error" else None)
+    page.goto(ORIGIN + start)
+    suffix = ".cs.html" if lang == "cs" else ".html"
+    page.locator(f'a[href="guides/review{suffix}"]').press("Enter")
+    page.locator("article h1").wait_for(state="visible")
+    require(page.locator("html").get_attribute("lang") == lang, "wrong review language")
+    require(page.locator("article pre code").count() == 3, "missing offline review commands")
+    _fits(page, "offline review")
+    page.locator(f'a[href="../{LANGUAGE_APP}{REVIEW_EXAMPLE}{lang}"]').press("Enter")
+    page.locator("#anchor-save").wait_for(state="visible")
+    require(page.locator("html").get_attribute("lang") == lang and page.input_value("#anchor-code") == "en",
+            "the English example must keep the user's interface language")
+    answers = [json.loads(raw) for raw in page.locator(".guide-side pre").all_text_contents()]
+    require(len(answers) == 2 and [a["id"] for a in answers] == ["RV-804", "w-c42266d5bc93056b9ed262e7899fc977"]
+            and all(a["value"] == "0" and a["unit"] == "km" and not a["citations"] for a in answers)
+            and not page.locator(".guide-side.positive").count(), "different f08 replies or verdicts")
+    _fits(page, "recorded failure f08")
+    page.close()
+
+
 def check(folder):
     """Use only the extracted release built from the current checkout."""
     from playwright.sync_api import sync_playwright
@@ -152,11 +177,14 @@ def check(folder):
     files = {ORIGIN + n: (folder / n).read_bytes() for n in ("index.html", "index.cs.html", "explore/START.html")}
     require(files[ORIGIN + "explore/START.html"] == (Path(__file__).resolve().parents[1] / "START.html").read_bytes(),
             "use the matching trusted dashboard")
+    for name in ("guides/review.html", "guides/review.cs.html"):
+        files[ORIGIN + name] = (folder / name).read_bytes()
     app = (folder / LANGUAGE_APP).read_bytes()
     require(app == (Path(__file__).resolve().parents[1] / "Veritas-Languages.html").read_bytes(),
             "use the matching trusted language workspace")
     for query in ("guide=trial", "guide=anchor&set=cs", "guide=anchor&set=en"):
         files[ORIGIN + LANGUAGE_APP + "?" + query] = app
+    files[ORIGIN + LANGUAGE_APP + REVIEW_EXAMPLE.removesuffix("#")] = app
     errors, requests, checks = [], [], []
 
     def fixture(route):
@@ -178,11 +206,12 @@ def check(folder):
                 ctx.route("**/*", fixture)
                 checks.append(_roundtrip(ctx, errors, start, lang))
                 _prompt_links(ctx, errors, start, lang)
+                _review_link(ctx, errors, start, lang)
                 ctx.close()
         finally:
             browser.close()
-    require(len(requests) == 16 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
-    print("Both menu languages and six widths passed, including prompt trials and Anchor-72.")
+    require(len(requests) == 22 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
+    print(f"Both menu languages and {len(WIDTHS)} widths passed, including prompt trials, the group review and Anchor-72 case f08.")
     print("Offline CSV, export, fresh import and rescore match Python.")
     print("Suite SHA-256", checks[0])
 

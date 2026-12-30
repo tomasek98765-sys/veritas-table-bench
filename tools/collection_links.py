@@ -9,6 +9,9 @@ from .audit_citations import require
 from .collection_guides import GUIDES
 
 
+REVIEW_EXAMPLE = "?guide=anchor&table=ferries&reader=qwen25-05&set=en&case=f08#"
+
+
 class Navigation(HTMLParser):
     def __init__(self, html: bytes):
         super().__init__()
@@ -70,12 +73,14 @@ def check(files, *, more_guides=(), extra_pages=(), citations=None):
             require(not (dest.scheme or dest.netloc or path.startswith("/") or "\\" in path),
                     f"non-local link in {name}")
             if dest.query:
-                # Only the two public guide shortcuts on the matching language's home page.
-                lang = {"index.html": "en", "index.cs.html": "cs"}.get(name)
-                require(lang and download is None and href in (
-                    f"languages/Veritas-Languages.html?guide=trial#{lang}",
-                    f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}"),
-                    f"unexpected guide link in {name}")
+                # Exact shortcuts only. A case in the review guide always uses the English question.
+                home = {"index.html": "en", "index.cs.html": "cs"}.get(name)
+                guide = {"guides/review.html": "en", "guides/review.cs.html": "cs"}.get(name)
+                allowed = {f"languages/Veritas-Languages.html?guide=trial#{home}",
+                           f"languages/Veritas-Languages.html?guide=anchor&set={home}#{home}"} if home else set()
+                if guide:
+                    allowed.add("../languages/Veritas-Languages.html" + REVIEW_EXAMPLE + guide)
+                require(download is None and href in allowed, f"unexpected guide link in {name}")
             target = normpath(join(dirname(name), path)) if path else name
             require(target in files and not target.startswith("../"), f"missing link from {name} to {target}")
             local += 1

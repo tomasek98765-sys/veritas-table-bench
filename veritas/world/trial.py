@@ -50,16 +50,16 @@ def _narrow(base, targets):
 def _arm(base, note):
     if not note:
         return base
-    requests = []
+    requests, size = [], 0
     for c, row in zip(base.cases, base.packet.records, strict=True):
         intro, body = row["prompt"].removesuffix("\n").rsplit("\n", 1)
         extra = note.replace("{qid}", c.get("echo", c["id"]))
         prompt = intro + "\n" + extra + "\n" + body + "\n"
         requests.append(dict(id=row["id"], prompt=prompt, prompt_sha256=digest(prompt.encode())))
-    out = replace(base, packet=Requests.create(requests))
-    if len(out.requests()) > MAX_PACKET:
-        raise ValueError("prompt packet exceeds 32 MiB")
-    return out
+        size += len(encoded(requests[-1])) + 1
+        if size > MAX_PACKET:
+            raise ValueError("prompt packet exceeds 32 MiB, use fewer cases or rows")
+    return replace(base, packet=Requests.create(requests))
 
 
 @dataclass(frozen=True)

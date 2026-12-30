@@ -1,8 +1,6 @@
 """Rebuild individual pasted answers without trusting a saved score or answer key."""
 from __future__ import annotations
 
-from dataclasses import replace
-
 from veritas.protocol import Requests, digest, encoded, object_from
 from veritas.submission import validate_responses
 from .engine import MAX_OUTPUT, MAX_SAVE, Project, build
@@ -23,20 +21,7 @@ def select(rows: list[dict], language: str, mode: str) -> Project:
     if mode in robust.MODES:
         base_mode = "quick" if mode == "stress" else mode.removeprefix("stress-")
         return robust.expand(select(rows, language, base_mode))
-    project = build(rows, [language])
-    if mode == "all":
-        return project
-    n = 1 if mode == "quick" else 2
-    # Group hashes bind the selectors independently of question language.
-    ordered = sorted(project.cases, key=lambda c: c["group"])
-    pairs = [c["gold"]["pair"] for c in ordered if c["gold"]["status"] == "answer"][:n]
-    missing = [c["id"] for c in ordered if c["gold"]["status"] == "unknown"][:n]
-    cases = [c for c in project.cases if c["gold"]["pair"] in pairs or c["id"] in missing]
-    keep = {c["id"] for c in cases}
-    if len(keep) != 3 * n:
-        raise ValueError("incomplete test selection")
-    records = [r for r in project.packet.records if r["id"] in keep]
-    return replace(project, cases=cases, packet=Requests.create(records))
+    return build(rows, [language], sample_pairs={"quick": 1, "six": 2, "all": None}[mode])
 
 
 def _source(project: Project, run: dict, *, complete: bool) -> dict:

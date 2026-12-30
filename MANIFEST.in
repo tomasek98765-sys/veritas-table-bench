@@ -45,3 +45,4 @@ recursive-include experiments/matched *.py *.md *.json *.jsonl
 recursive-include experiments/twins *.py *.md *.json *.jsonl *.csv
 recursive-include experiments/relay *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS
 recursive-include experiments/anchor *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS
+recursive-include experiments/places *.py *.md *.json *.jsonl *.csv

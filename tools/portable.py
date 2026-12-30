@@ -25,12 +25,13 @@ from .welcome import render as welcome_page
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(folder: Path, *, include_files: bool = False) -> None:
+def build(folder: Path, *, include_files: bool = False, archive_only: bool = False) -> None:
     """Keep each experiment's runs, references and denominators independent."""
     with _new_output(folder) as output, TemporaryDirectory() as temporary:
         work = Path(temporary)
         study, languages, public = work / "study", work / "languages", work / "public"
-        reproduce(study, rerun=True)
+        replicate = include_files and not archive_only
+        reproduce(study, rerun=not archive_only)
         showcase(languages)
         public.mkdir()
         Study.create(suites("all")).packet.write(public)
@@ -38,11 +39,11 @@ def build(folder: Path, *, include_files: bool = False) -> None:
         tasks = work / "reader-tasks"
         tasks.mkdir()
         wordings = work / "wordings"
-        follow_up = reproduce_wording(wordings, primary=study, rerun=include_files)
+        follow_up = reproduce_wording(wordings, primary=study, rerun=replicate)
         tables = work / "tables"
-        reproduce_tables(tables, rerun=include_files)
+        reproduce_tables(tables, rerun=replicate)
         territories = work / "territories"
-        reproduce_territories(territories, rerun=include_files)
+        reproduce_territories(territories, rerun=replicate)
         pilot = territories / "draw/Territories-80.zip"
         materials = Materials(
             depots=reader_download(study / "draw/packet", tasks / "Depots-864.zip", 864),
@@ -74,9 +75,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="new folder for Veritas.html")
     parser.add_argument("--include-files", action="store_true", help="add index.html, reports and separate task ZIPs")
+    parser.add_argument("--archive-only", action="store_true", help="recheck archived replies without inference")
     args = parser.parse_args()
     try:
-        build(args.out, include_files=args.include_files)
+        build(args.out, include_files=args.include_files, archive_only=args.archive_only)
     except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(args.out / "Veritas.html")

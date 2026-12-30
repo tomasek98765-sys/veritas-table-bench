@@ -48,20 +48,21 @@ Samostatné cvičení se čtyřmi řádky přepočítáš příkazem `python -BS
 
 ## Zachovej starší práci
 
+- Soukromá ukázka 1.7.0rc1 doplňuje [souhrnný rozbor](review.cs.md) a podporu až 200 řádků. Pro soubory nad původní limity použij novější aplikaci. Názvy stažitelných souborů výše odpovídají stabilní 1.6.0.
 - Veritas 1.6 načte uložené testy AI z verzí 1.4 a 1.5. Běžné testy pro jeden či dva modely dál ukládá ve formátu v1. Větší porovnání a testy odolnosti používají v2. Samostatná vícejazyčná plocha nadále přijímá dva soubory odpovědí.
 - Porovnání pokynů a výběr dřívějších chyb vyžadují verzi 1.6 a formát `veritas-prompt-trial-v1`. Ulož původní soubor i otisk celého porovnání. Pro `verify-local` uchovej také prázdný test a celou složku běhu. Podrobný postup je v **languages/README.cs.md**.
 - Zálohuj původní vstupy, první odpovědi, plány, otisky zadání a výsledků. Každou verzi ulož do jiné složky. Rozpracovaný sběr dokonči s nástroji, se kterými začal.
 - Interaktivní přehled v JSON a registrovaná studie mají odlišný účel. Přehled přebírá číslo vydání. Registrované studie stále používají jádro **0.3.0**. Změna pravidel hodnocení by vyžadovala samostatné měření.
-- Přehled přijímá podporované verze od 0.2.0 do 1.6.0 včetně uvedených vývojových verzí a kandidátů řady 0.3.0. Použij **Ověřit a otevřít** nebo `python -m veritas restore saved.json --out runs/restored` ve zdrojové složce. Pro ručně sestavené otázky a data z PDF uchovej odpovídající původní sadu. Zadej ji pomocí `--suite` a uveď původní formát zdroje. Skóre se přepočítá z odpovědí. Při neznámé verzi nebo neshodě otázek použij původní prostředí.
+- Přehled přijímá podporované verze od 0.2.0 do 1.7.0rc1 včetně uvedených vývojových verzí a kandidátů řady 0.3.0. Použij **Ověřit a otevřít** nebo `python -m veritas restore saved.json --out runs/restored` ve zdrojové složce. Pro ručně sestavené otázky a data z PDF uchovej odpovídající původní sadu. Zadej ji pomocí `--suite` a uveď původní formát zdroje. Skóre se přepočítá z odpovědí. Při neznámé verzi nebo neshodě otázek použij původní prostředí.
 - Dokončené porovnání z Lab 0.9.0 ověř s uloženými otisky projektu a výsledku. U starších záznamů vynech `--return-sha256`. U nových plánovaných běhů [zaznamenej oba otisky](returns.cs.md) před odevzdáním.
 - Při doplnění dalšího jazyka zachovej původní zadání a identifikátory dvojic. Připrav samostatnou sadu, nezávisle ověř každý překlad, zkontroluj překryv a předem popiš jazykové podmínky. Nové výsledky počítej odděleně od dvojic CS/EN.
 
 ## Ověř dřívější balíčky
 
-Ve složce **developer/** nebo v důvěryhodné zdrojové kopii nastav cestu k místní kopii větve **downloads**. První příkaz potřebuje jen **v1.5.0/** a jejích pět souborů. Druhý prověří všechna stabilní vydání od **v0.3.0/** do **v1.5.0/**. Kontrola nestahuje data ani nespouští kód ze zkoumaných složek.
+Ve složce **developer/** nebo v důvěryhodné zdrojové kopii nastav cestu k místní kopii větve **downloads**. První příkaz potřebuje jen **v1.6.0/** a jejích pět souborů. Druhý prověří všechna stabilní vydání od **v0.3.0/** do **v1.6.0/**. Kontrola nestahuje data ani nespouští kód ze zkoumaných složek.
 
 ~~~sh
-python -BS -m tools.check_history ../downloads --version 1.5.0
+python -BS -m tools.check_history ../downloads --version 1.6.0
 python -BS -m tools.check_history ../downloads
 ~~~
 

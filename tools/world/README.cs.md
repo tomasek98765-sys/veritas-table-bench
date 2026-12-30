@@ -1,6 +1,6 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.6.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.7.0rc1 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
 ## Porovnej až pět modelů
 
@@ -20,6 +20,21 @@ Pro každou variantu otevři nový chat a zachovej první odpověď včetně Mar
 Vyber variantu a klikni na **Uložit chyby jako nový test**. Soukromý soubor uchová tabulku, pokyn, výběr chybných otázek a související kontroly. Vynechá původní odpovědi, jména modelů a klíč. Otevři ho jako uložený test. Do celku se počítají i kontroly, aby zůstaly pohromadě přímé dotazy se souvisejícími rozpory a při zkoušce odolnosti všechny čtyři varianty. Výběr podle chyb zkresluje odhad celkové úspěšnosti, proto nemá historii skóre.
 
 Pod **Změnil pokyn výsledek?** vyber model, tabulku a jazyk otázek. Otevřeš 12 zaznamenaných dvojic z Anchor-72 II. Souhrn celé studie zahrnuje 360 dvojic. Volba **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí.
+
+### Zkontroluj, co se změnilo
+
+V uloženém porovnání **Anchor-72 II** rozbal **Výsledky podle skupiny**. Druhý pokyn přidal celkem šest správných odpovědí. V češtině osm získal, v angličtině dvě ztratil. Podívej se, které úlohy se zlepšily, kolika číslům chyběl doklad a zda se stejné číslo neskrývalo v neplatné odpovědi. O úspěchu rozhoduje původní přísné hodnocení. Chybná ID si můžeš prohlédnout, uložené odpovědi se nezmění.
+
+Pro vlastní dokončené testy zvol **Porovnat více testů A/B**. Každé konfiguraci přiřaď stejné soukromé jméno čtenáře napříč jazyky i tabulkami. Najednou vyber po jednom souboru pro každou kombinaci. Zachovej pořadí řádků, použij tabulky bez společných řádků a vždy stejnou změnu pokynu. Seznam zkontroluj proti plánu. Když například vynecháš všechny soubory jednoho čtenáře, z ostatních jeho nepřítomnost nepoznáš. Čtenáři i tabulky dostávají pořadová čísla podle prvního výskytu. Souhrn neobsahuje jejich jména, zadání ani odpovědi. Před sdílením zkontroluj i samotné počty.
+
+Přímo z této složky můžeš porovnat jeden dokončený test nebo několik odpovídajících testů A/B. Každý příkaz potřebuje novou výstupní složku.
+
+~~~sh
+python -IBS Veritas-Languages.pyz review Veritas-test.json --out ../jeden-test
+python -IBS Veritas-Languages.pyz review privozy-en.json privozy-cs.json --out ../oba-testy
+~~~
+
+Vysvětlení najdeš v **review.cs.md**, počty v **review.json**. U méně než 20 různých otázek uvidíš upozornění na malý vzorek. Překlady a změny pořadí řádků opakují stejnou otázku. Rozpětí při vynechání tabulky nebo souvisejících otázek ukazuje, nakolik na nich výsledek závisí. I příznivé doporučení vyžaduje nezávislé ověření.
 
 ### Volitelný automatický sběr na počítači
 
@@ -73,7 +88,9 @@ Přes **Prohlédnout zaznamenané porovnání** otevřeš u každé ze 48 otáze
 
 ### Jak vybrat sloupce bez úprav původního souboru
 
-Zvol **Použít vlastní CSV** nebo **Vybrat sloupce** na kartě Tabulka. Podle názvů v záhlaví vyber ID, název, hodnotu a jednotku. Jednotku můžeš zadat také jako společnou pro všechny řádky. Soubor může mít 3 až 128 různě pojmenovaných sloupců a 2 až 40 datových řádků. Použij jeden řádek na záznam. Pokud je formát nejednoznačný, vyber čárku, středník nebo tabulátor. Podle potřeby zapni desetinnou čárku. V náhledu ověř zejména úvodní nuly v ID. Nevybrané sloupce se do zadání, uloženého testu ani přehledu nedostanou. Níže uvedená pravidla platí pro vybrané údaje. Limit 64 KiB platí pro celý vstup.
+Zvol **Použít vlastní CSV** nebo **Vybrat sloupce** na kartě Tabulka. Podle názvů v záhlaví vyber ID, název, hodnotu a jednotku. Jednotku můžeš zadat také jako společnou pro všechny řádky. Soubor může mít 3 až 128 různě pojmenovaných sloupců a 2 až 200 datových řádků. Použij jeden řádek na záznam. Pokud je formát nejednoznačný, vyber čárku, středník nebo tabulátor. Podle potřeby zapni desetinnou čárku. V náhledu ověř zejména úvodní nuly v ID. Nevybrané sloupce se do zadání, uloženého testu ani přehledu nedostanou. Níže uvedená pravidla platí pro vybrané údaje. Limit 256 KiB platí pro celý vstup.
+
+Pokud se názvy opakují, vyber ještě sloupec pro rozlišení, třeba stát. Stane se součástí viditelného názvu. Na příkazové řádce pro CSV s příslušnými hlavičkami použij `--columns code place count unit --qualifier state`. Ověř jedinečnost názvů i to, že je můžeš sdílet. V dlouhé tabulce hledej podle ID či názvu a pomocí filtrů si zobraz potřebné nebo citované řádky.
 
 ### Automatická kontrola výsledků
 
@@ -84,6 +101,8 @@ python -IBS Veritas-Languages.pyz gate Veritas-test.json --min-exact 90 --max-in
 ~~~
 
 U dvou a více modelů přidej `--max-regressions 0`, pokud nesmí poslední model ztratit žádnou správně zodpovězenou otázku. Kontroluje se poslední sada, tedy B u dvojice a A u samostatného testu. Výchozí hranice jsou 100 % přesných odpovědí a žádná neplatná odpověď. Návratový kód 0 znamená úspěch, 1 nesplněnou hranici a 2 chybu vstupu nebo výstupu. Při 0 a 1 vzniknou v určené nové složce souhrny **gate.json** a **junit.xml**. Volba `--requests-sha256` s nezávisle ověřeným otiskem zkontroluje shodu zadání. Samotný otisk neprokazuje, kdo odpovědi vytvořil.
+
+Minimální počet různých otázek napříč opakováními určíš pomocí `--min-selectors`. Volba `--max-visible-unsupported` zahrne i nepodložená čísla v jinak platných odpovědích s chybným ID otázky. Při porovnání omezíš nově viditelné případy pomocí `--max-new-visible-unsupported`. Neplatná odpověď zůstane neplatná.
 
 ### Připrav test odolnosti v Pythonu
 
@@ -169,7 +188,7 @@ K-45,Lípa,23.0,kg
 - Oddělovačem může být čárka, středník nebo tabulátor. Desetinnou čárku zapni výslovně. Pro `12,5` je nejsnazší použít středník mezi sloupci. Mezery na krajích, oddělovače tisíců ani exponenciální zápis nejsou povoleny.
 - Program převede číslice v hodnotách na 0–9. Rozumí i arabským, perským, dévanágarským, bengálským a plnošířkovým číslicím, znaménku − a arabskému desetinnému oddělovači ٫. Desetinná čísla porovnává přesně bez zaokrouhlení. Čísla ve cvičení se zobrazí podle jazyka obrazovky. Názvy, jednotky a ID se nepřekládají.
 - ID jsou jedinečná, rozlišují velikost písmen a neobsahují mezery. Názvy musí zůstat jedinečné po sjednocení velikosti písmen a nadbytečných mezer. Vynech neviditelné znaky, uvozovky v ID a názvech i kanonicky rovnocenné duplicity.
-- Limit je 2 až 40 řádků, 64 znaků v ID a 160 v ostatních polích. Vstup má nejvýš 64 KiB, očištěná tabulka nejvýš 12 000 bajtů ve formátu JSON. Toto omezení drží velikost samostatných zadání v rozumných mezích. Jeden soubor odpovědí má nejvýš 2 MiB.
+- Limit je 2 až 200 řádků, 64 znaků v ID a 160 v ostatních polích. Vstup má nejvýš 256 KiB, očištěná tabulka nejvýš 32 KiB ve formátu JSON. Toto omezení drží velikost samostatných zadání v rozumných mezích. Balíček zadání má nejvýš 32 MiB a jeden soubor odpovědí nejvýš 2 MiB.
 - Na každý řádek připadají tři úlohy v každém vybraném jazyce. Při shodě ID a názvu je nutná hodnota, jednotka a citace správného řádku. Při rozporu cituj oba řádky. Pokud některý údaj chybí, neuváděj hodnotu ani citace.
 
 ## Co znamenají výsledky

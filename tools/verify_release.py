@@ -22,7 +22,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 LANGUAGE_PAGE = "Veritas-Languages.html"
@@ -34,6 +34,7 @@ LANGUAGE_DIGESTS = {
     "1.4.0": "4ee7fdf382d7ba1f1ee4d76e4f10329b66d9bcae826395e8f63206d2d0b105f8",
     "1.5.0": "1b0708acb28770b7577d87065d99c737b0e1879129da5eaf486b6a9322d7bc78",
     "1.6.0": "add37108bc7f70f0afb0b75dee8c1f6bf59480abfa744358d4ef3c8ba8eb391e",
+    "1.7.0rc1": "e008ef4aa775fa4d9cf2d6f92f750c98aae1a6b24dfa12d6178635492ad5746e",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
 TASK_SHA256 = "08832313221f49e944129c981aadc9008a1dd7c792def6c1614e9ec76f0d9afe"
@@ -371,13 +372,15 @@ def check_languages(files, source, version):
     expected = {"LICENSE", *(f"veritas/{name}.py" for name in modules.split()),
                 *(f"veritas/world/{name}.py" for name in ("__init__", "__main__", "catalog", "engine", "results", "cli")),
                 *(f"veritas/world/languages/{code}.json" for code in LANGUAGE_CODES)}
-    if version in ("1.4.0", "1.5.0", "1.6.0"):
+    if version in ("1.4.0", "1.5.0", "1.6.0", "1.7.0rc1"):
         expected.update(f"veritas/world/{name}.py" for name in ("columns", "guided", "gate"))
-    if version in ("1.5.0", "1.6.0"):
+    if version in ("1.5.0", "1.6.0", "1.7.0rc1"):
         expected.update(f"veritas/world/{name}.py" for name in ("robust", "indicators"))
-    if version == "1.6.0":
+    if version in ("1.6.0", "1.7.0rc1"):
         expected.update(f"veritas/world/{name}.py" for name in (
             "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli"))
+    if version == "1.7.0rc1":
+        expected.update(f"veritas/world/{name}.py" for name in ("decision", "review"))
     program = contents(parts["Veritas-Languages.pyz"], limit=1024 * 1024)
     require(program.pop("__main__.py", None) == b"from veritas.world.cli import main\nraise SystemExit(main())\n"
             and set(program) == expected and all(program[k] == source.get(k) for k in expected),
@@ -429,6 +432,16 @@ def check_anchor(source):
                 "missing Anchor-72 report or results digest")
 
 
+def check_places(source):
+    """This private build contains the prospective protocol only. No scored replies are expected."""
+    require(sha256(source.get("examples/review/places.csv", b"")).hexdigest()
+            == "5a198073e69a69c4f69f0f1503dec65ff68e99c9714169c3e8d8898629589fd6",
+            "different Places-72 walkthrough CSV")
+    records = {name: data for name, data in source.items() if name.startswith("experiments/places/")}
+    require(sha256(inventory(records)).hexdigest() == "825095474ed07cf3161d07e7c4358efee1cd6c7f4f1839a16abef5bd9ee92ac0",
+            "different Places-72 design, evaluator or unexpected responses")
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -471,16 +484,25 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"):
+    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1"):
         check_stable(files, source)
     if version in LANGUAGE_DIGESTS:
         check_languages(files, source, version)
-    if version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0"):
+    if version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1"):
         check_replay(source)
-    if version in ("1.5.0", "1.6.0"):
+    if version in ("1.5.0", "1.6.0", "1.7.0rc1"):
         check_relay(source)
-    if version == "1.6.0":
+    if version in ("1.6.0", "1.7.0rc1"):
         check_anchor(source)
+    if version == "1.7.0rc1":
+        check_places(source)
+        for lang, suffix in (("en", ""), ("cs", ".cs")):
+            path = f"guides/review{suffix}.html"
+            case = f"guide=anchor&amp;table=ferries&amp;reader=qwen25-05&amp;set=en&amp;case=f08#{lang}"
+            page = files.get(path, b"")
+            require(f'href="{path}"'.encode() in files.get(f"index{suffix}.html", b"")
+                    and case.encode() in page and b"veritas.world review" in page
+                    and b"examples/review/places.csv" in page, "incomplete offline review guide")
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

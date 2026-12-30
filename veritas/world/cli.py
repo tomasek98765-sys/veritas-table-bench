@@ -7,9 +7,9 @@ from pathlib import Path
 import sys
 
 from veritas.protocol import encoded, read_file
-from . import LANGUAGES, columns, gate, guided, indicators, local_run, trial_cli
+from . import LANGUAGES, columns, gate, guided, indicators, local_run, review, trial_cli
 from .catalog import CATALOG, question
-from .engine import MAX_CSV, MAX_OUTPUT, MAX_PACKET, MAX_SAVE, SAMPLE, build, parse_csv
+from .engine import MAX_OUTPUT, MAX_PACKET, MAX_SAVE, build
 from .results import practice, report, restore, rules, save
 
 
@@ -19,6 +19,7 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("languages", help="list available question and prompt languages")
     gate.options(sub)
     trial_cli.options(sub)
+    review.options(sub)
     local_run.options(sub)
     for action, help_text in (("build", "create key-free requests and a separate private workspace"),
                               ("practice", "compare deterministic rules on the sample or your own CSV"),
@@ -27,11 +28,7 @@ def parser() -> argparse.ArgumentParser:
         inputs = cmd.add_mutually_exclusive_group(required=action != "practice")
         inputs.add_argument("--table", type=Path, help="UTF-8 CSV with id,label,value,unit")
         inputs.add_argument("--demo", action="store_true", help="use the sample exercise table")
-        cmd.add_argument("--decimal-comma", action="store_true", help="fractions use a comma")
-        cmd.add_argument("--columns", nargs="+", metavar="NAME",
-                         help="select ID, label, value, unit headers in order, or three with --fixed-unit")
-        cmd.add_argument("--fixed-unit", help="shared unit for a three-column mapping")
-        cmd.add_argument("--separator", choices=("auto", *columns.SEPARATORS), default="auto")
+        columns.options(cmd)
         if action == "guide":
             cmd.add_argument("--language", choices=LANGUAGES, required=True)
             cmd.add_argument("--mode", choices=guided.ALL_MODES, default="quick")
@@ -94,6 +91,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.action in ("run-local", "verify-local"):
             return local_run.main(args)
+        if args.action == "review":
+            return review.main(args)
         if args.action == "gate":
             return gate.main(args)
         if args.action in ("trial", "diagnose"):
@@ -107,18 +106,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{code}\t{lang['name']}\t{lang['dir']}\t{sample}")
             return 0
         if args.action in ("build", "practice", "guide"):
-            if not args.table and args.decimal_comma:
-                raise ValueError("use --decimal-comma with your own CSV only")
-            text = read_file(args.table, MAX_CSV).decode() if args.table else SAMPLE
-            if args.columns:
-                if not args.table:
-                    raise ValueError("use --columns with --table")
-                rows = columns.mapped(text, args.columns, separator=args.separator,
-                                      fixed_unit=args.fixed_unit, comma=args.decimal_comma)
-            else:
-                if args.fixed_unit is not None or args.separator != "auto":
-                    raise ValueError("choose --columns to use a fixed unit or separator")
-                rows = parse_csv(text, comma=args.decimal_comma)
+            rows = columns.selected(args)
             if args.action == "guide":
                 return _guide(args, rows)
             codes = LANGUAGES if args.languages == "all" else args.languages.split(",")

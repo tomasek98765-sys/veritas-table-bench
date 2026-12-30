@@ -68,6 +68,8 @@ def welcome(lang: str) -> bytes:
             "Kliknutím na „Změnil pokyn výsledek?“ otevřeš skutečné odpovědi z Anchor-72 II.",
             "In Test AI, choose “Compare prompts A/B”. Change one instruction for the same model and check gains and losses. "
             "Choose “Did the instruction help?” to see the original replies in Anchor-72 II."),
+        msg("V Anchor-72 II rozbal Výsledky podle skupiny. Pro vlastní záznamy zvol Porovnat více testů A/B.",
+            "Expand Results by group in Anchor-72 II. Choose Compare several A/B tests for your own trials."),
         msg("V Relay-48 vyber sloupec grafu a ověř citace i po obrácení pořadí řádků.",
             "In Relay-48, choose a bar to check citations after reversing the rows."),
         msg("Zvol „Přehrát chybu AI“. U všech 48 otázek můžeš přepínat mezi uloženými odpověďmi. "

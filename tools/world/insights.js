@@ -169,6 +169,8 @@ const GuideInsights=(()=>{
     for(const key of ["rowInId","questionInCitations","sameAmount","halfConflict"])
       if(patterns.includes(key)) box.append(el("p","trial-pattern",t[key]));
     if(item.failure) {
+      if(item.failure==="wrong_id"&&reply&&WorldDecision.observe(row.entry,item,reply).visible)
+        box.append(el("p","trial-pattern",t.hiddenRisk+" · "+t.hiddenNote));
       if(item.failure==="wrong_id") box.append(el("p","",patterns.includes("rowInId")?"":t.echoError+" ",
         t.expected," ",bdi(echo||id,"ltr")));
       else if(item.failure==="invalid_format") {
@@ -191,7 +193,7 @@ const GuideInsights=(()=>{
     return box;
   }
   function evidence(row,rows) {
-    const sheet=table(rows);
+    const sheet=table(rows,[],false,"evidence");
     sheet.classList.add("gr-evidence");
     sheet.querySelector("caption").replaceChildren(t.evidence);
     sheet.setAttribute("aria-label",t.evidence);

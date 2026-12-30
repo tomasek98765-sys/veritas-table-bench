@@ -18,6 +18,7 @@ const MapUI=(()=>{
       return source.header.find(h=>labels.some(v=>h.toLowerCase()===v.toLowerCase()))||"";
     });
     d.constant=source.header.length===3;
+    d.qualifier="";
     d.preview=null;
   }
   function close() { draft=null; }
@@ -43,6 +44,17 @@ const MapUI=(()=>{
     const mapping=el("div","stack map-slots");
     const entry=el("section","panel inside stack",group(labelFor(t.tableInput,input.id),upload),input,
       el("div","field",labelFor(t.separator,separator.id),separator),group(choose));
+    if(!d.text) {
+      // Only this built-in example selects a qualifier automatically.
+      const example=button(t.example+" · "+t.qualifier,"map-example",()=>{
+        if(d.text) return;
+        d.text="id,label,region,value,unit\n01,Delta,R1,25,kg\n02,Delta,R2,25,kg\n03,Sigma,R1,37,kg\n04,Sigma,R2,48,kg\n";
+        d.separator="auto";d.comma=false;
+        detect();d.qualifier="region";paint("map-qualifier");
+      },"link","table");
+      input.addEventListener("input",()=>{example.hidden=!!d.text;});
+      entry.append(example);
+    }
     if (d.source) {
       const fields=el("div","guide-grid");
       const labels=["ID",t.label,t.value,t.unit];
@@ -63,13 +75,20 @@ const MapUI=(()=>{
       const constant=check("map-constant",t.constantUnit,d.constant,yes=>{
         d.constant=yes;invalidate();paint("map-constant",true);
       });
+      const detail=select("map-qualifier",[["",t.noQualifier],...options.slice(1)],d.qualifier,
+        value=>{d.qualifier=value;invalidate();});
+      detail.dir="auto";
+      detail.setAttribute("aria-describedby","map-qualifier-note");
+      const qualifier=el("div","field",labelFor(t.qualifier,detail.id),detail,
+        tag(el("p","help",t.qualifierNote),"map-qualifier-note"));
       const comma=check("map-comma",t.comma,d.comma,yes=>{d.comma=yes;invalidate();});
       const preview=button(t.mapPreview,"map-preview",()=>{
         invalidate();
-        d.preview=WorldColumns.mapped(d.source,d.fields.slice(0,d.constant?3:4),d.constant?d.unit:null,d.comma);
+        d.preview=WorldColumns.mapped(d.source,d.fields.slice(0,d.constant?3:4),d.constant?d.unit:null,d.comma,
+          d.qualifier||null);
         paint("map-ready");
       },"solid","arrow");
-      mapping.append(el("section","panel inside stack",fields,constant,comma,group(preview)));
+      mapping.append(el("section","panel inside stack",fields,constant,qualifier,comma,group(preview)));
     }
     if (d.preview) {
       const h=tag(el("h2","",t.ready),"map-ready");
