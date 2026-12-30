@@ -76,7 +76,8 @@ def check(files, *, more_guides=(), extra_pages=(), citations=None):
                 # Exact shortcuts only. A case in the review guide always uses the English question.
                 home = {"index.html": "en", "index.cs.html": "cs"}.get(name)
                 guide = {"guides/review.html": "en", "guides/review.cs.html": "cs"}.get(name)
-                allowed = {f"languages/Veritas-Languages.html?guide=trial#{home}",
+                allowed = {f"languages/Veritas-Languages.html?evidence=p01#{home}",
+                           f"languages/Veritas-Languages.html?guide=trial#{home}",
                            f"languages/Veritas-Languages.html?guide=anchor&set={home}#{home}",
                            f"languages/Veritas-Languages.html?guide=places&set={home}#{home}"} if home else set()
                 if guide:

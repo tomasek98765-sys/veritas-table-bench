@@ -17,7 +17,7 @@ from veritas.world.catalog import CATALOG, question
 from veritas.world.engine import SAMPLE, build, parse_csv
 from .portable import HERE, PAGE, ROOT, core, label_script, script_data
 from .hosted import compile_app
-from . import guide, recording
+from . import evidence, guide, recording
 
 GROUPS = {"nav": 9, "lesson": 22, "setup": 22, "request": 22,
           "analysis": 22, "diagnostics": 15, "errors": 18}
@@ -132,7 +132,7 @@ def _policy(kind: str, body: str) -> str:
     return f"{kind}-src 'sha256-{key}'"
 
 
-def page(*, hosted: bool = False) -> bytes:
+def page(*, hosted: bool = False, evidence_preview: bool = False) -> bytes:
     ui, lesson = interface(), tutorial()
     order = ("en", *(v for v in LANGUAGES if v != "en"))
     static = "\n".join(_static(c, ui[c], lesson, hosted=hosted) for c in order)
@@ -144,11 +144,13 @@ def page(*, hosted: bool = False) -> bytes:
         css += read_file(HERE / "hosted.css").decode()
     css += read_file(HERE / "report.css").decode()
     css += read_file(HERE / "guide.css").decode()
+    css += read_file(HERE / "evidence.css").decode()
     js = '\n'.join(['"use strict";', "(()=>{", core(), "const UI=" + label_script(ui) + ";",
                     "const Tutorial=" + script_data(lesson) + ";", read_file(HERE / "locale.js").decode(),
                     read_file(HERE / "single.js").decode(),
                     recording.script(recording.build()),
-                    read_file(HERE / "recording.js").decode(), guide.script(ui), app, "})();"])
+                    read_file(HERE / "recording.js").decode(), guide.script(ui),
+                    evidence.script(direct=evidence_preview), app, "})();"])
     if "</script" in js.lower() or "</style" in css.lower() or "\r" in css + js:
         raise ValueError("unsafe script or stylesheet")
     policy = "; ".join(("default-src 'none'", "base-uri 'none'", "form-action 'none'",

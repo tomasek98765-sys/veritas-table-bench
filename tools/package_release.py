@@ -110,6 +110,8 @@ def build(target, *, archive_only=False):
         checked = check_source_archive(archive, files)
         print(f"Verified {checked} files in the Python source distribution.")
         replay, portable = Path(tmp) / "replay", Path(tmp) / "portable"
+        run("-BS", "-m", "tools.evidence_audit")
+        run("-BS", "-m", "experiments.edits.prefix")
         run("-IBS", "tools/audit_study.py")
         run("-IBS", "tools/audit_tables.py")
         run("-IBS", "tools/audit_territories.py")

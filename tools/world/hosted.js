@@ -206,7 +206,7 @@ const WebDemo=(()=>{
         begin("models");
       },"link","table"));
       main.append(feedback(sample,key));
-    } else if (S.tab==="practice"&&!active) offer(main);
+    } else if (S.tab==="practice"&&!active&&!EvidenceLab.active()) offer(main);
     footer.prepend(issue());
   }
 

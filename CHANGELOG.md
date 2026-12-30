@@ -1,5 +1,12 @@
 # Change log
 
+## 1.8.0
+
+- Verify an answer against any complete, admissible group of rows. Distinguish sufficient support, exact citations and evidence for the specific answer. Existing study scores, reader assignments and published task packets retain their original semantics.
+- Try [22 exercises](docs/evidence.md) in English or [Czech](docs/evidence.cs.md). The offline app checks price restrictions, equivalent snapshots, counts, maxima, cross-table joins, routes and counterexamples. Prepare and score your own structured inputs with `veritas-evidence`.
+- Inspect [post-hoc age edits](experiments/edits/README.md) for two small neural readers. Input edits and forced citation tokens have separate records. Both are excluded from the original scores.
+- Require the independent evidence checks to pass during packaging. [Try the price example](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p01#en) · [Česká ukázka](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p01#cs)
+
 ## 1.7.0
 
 - Compare task accuracy, invalid attempts and unsupported numbers across readers. A number under a wrong question ID remains a failure and can now be inspected separately.

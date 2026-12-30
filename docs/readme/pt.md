@@ -36,10 +36,10 @@ Em um [teste em lote com respostas registradas](../../docs/results.md#design-and
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.7.0** · Descompacte o ZIP e abra o arquivo indicado.
+Veritas **1.8.0** · Descompacte o ZIP e abra o arquivo indicado.
 
-- [Aplicativo offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) → **Veritas-Languages.html**
-- [Os 12 conjuntos de perguntas (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Aplicativo offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-Languages-1.8.0.zip) → **Veritas-Languages.html**
+- [Os 12 conjuntos de perguntas (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-1.8.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 O GitHub disponibiliza os arquivos de código-fonte em **Source code (zip)**. [Outros arquivos e somas de verificação (EN)](../../docs/downloads.md)
 
@@ -109,7 +109,7 @@ Se você estiver usando o código-fonte, execute `python -BS -m tools.lab practi
 
 > Em um [teste separado do Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), o valor de **B06** estava correto (**−0,120 m**). Uma aspa a mais invalidou o JSON e o Veritas parou antes de avaliar a citação.
 
-[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
+[Pontuação](../../docs/scoring.md) · [Guia do Lab](../../docs/lab.md) · [Conectar um modelo](../../docs/python-reader.md) · [Planejar um estudo](../../docs/fresh-study.md) · [Enviar resultados](../../docs/submissions.md) · [Comparar execuções](../../docs/paired-review.md) · [Pacote wheel para Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/veritas_table_bench-1.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/SHA256SUMS) · [Código-fonte de START.html](../../START.html)
 
 </details>
 

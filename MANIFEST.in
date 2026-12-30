@@ -41,6 +41,7 @@ include experiments/districts/*.css experiments/districts/*.html experiments/dis
 recursive-include experiments/districts/frozen *.json *.jsonl *.md *.csv *.zip CREDIT.txt
 recursive-include experiments/districts/original *.json *.jsonl
 recursive-include experiments/districts/results *.json *.jsonl *.md
+recursive-include experiments/edits *.py *.md *.json *.jsonl
 recursive-include experiments/matched *.py *.md *.json *.jsonl
 recursive-include experiments/twins *.py *.md *.json *.jsonl *.csv
 recursive-include experiments/relay *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS

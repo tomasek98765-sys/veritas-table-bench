@@ -4,7 +4,7 @@ const {codes,catalog,limits}=WorldData;
 const app=document.getElementById("app");
 const root=document.documentElement;
 const S={
-  ui:WorldLocale.initial(window), tab:GuideUI.initial(), lesson:0, picks:[],
+  ui:EvidencePreview && !window.location.hash ? "cs" : WorldLocale.initial(window), tab:GuideUI.initial(), lesson:0, picks:[],
   draft:{table:C.sample,comma:false,languages:[...codes],prompts:"match",track:"text"},
   project:null, sources:[], result:null, editors:["",""], run:0, left:null, right:null,
   offset:0, prompt:0, previewLang:null, filter:"allResults", warnings:null, busy:false, dirty:false, draftDirty:false
@@ -210,6 +210,7 @@ function confirmReplace(needed,action) {
 function go(tab) {
   MapUI.close();
   SignalReplay.leave();
+  EvidenceLab.leave();
   /*@navigate*/if (tab==="results"&&!S.project) return demo();
   GuideUI.navigate(tab);
   S.tab=tab;
@@ -234,10 +235,10 @@ function header() {
   ["practice","guide","build","results"].forEach((key,i)=>{
     const control=button(t[key],"tab-"+key,()=>go(key),"tab");
     control.prepend(el("b","",count(i+1)));
-    if (!SignalReplay.active()&&S.tab===key/*@current*/) control.setAttribute("aria-current","page");
+    if (!SignalReplay.active()&&!EvidenceLab.active()&&S.tab===key/*@current*/) control.setAttribute("aria-current","page");
     nav.append(control);
   });
-  return el("header","mast",skip,band,nav);
+  return el("header",EvidenceLab.active()?"mast ev-mast":"mast",skip,band,nav);
 }
 function heading(title,lead) {
   const h=tag(el("h1","",title),"heading");
@@ -375,6 +376,7 @@ function practice(main) {
   const link=button(t.start,"toBuild",()=>go("build"),"link","arrow");
   const guided=button(t.testTitle,"guide-open",()=>go("guide"),"solid","arrow");
   main.append(intro,el("div","columns practice",el("div","stack",source,group(guided,link)),quiz));
+  main.append(EvidenceLab.invite());
   if (S.picks.length) main.append(SignalReplay.invite());
 }
 
@@ -722,6 +724,7 @@ function paint(focus="",keep=false) {
   main.append(error);
   if (MapUI.active()) MapUI.screen(main);
   else if (SignalReplay.active()) SignalReplay.screen(main);
+  else if (EvidenceLab.active()) EvidenceLab.screen(main);
   else /*@screen*/if (S.tab==="practice") practice(main);
   else if (S.tab==="guide") GuideUI.screen(main);
   else if (S.tab==="build") buildPanel(main);
@@ -729,6 +732,7 @@ function paint(focus="",keep=false) {
   const footer=el("footer","wrap",el("span","version",icon("lock"),bdi("Veritas "+WorldData.version,"ltr")),
                   el("span","",t.note));
   /*@extras*/app.replaceChildren(header(),main,footer);
+  if (EvidenceLab.active()) EvidenceLab.refresh();
   for (const id of opened) if (get(id)) get(id).open=true;
   if (S.tab==="results"&&get("import")&&!S.result.runs.length) get("import").open=true;
   notice();

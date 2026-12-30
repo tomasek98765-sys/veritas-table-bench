@@ -1,5 +1,20 @@
 # Development checks
 
+## 1.8.0 · Alternative evidence
+
+See the [contract](docs/evidence.md), [Czech guide](docs/evidence.cs.md) and [post-hoc follow-up](experiments/edits/README.md). The browser uses references derived from the exact same 22 structured questions as the Python command. The independent manual oracle lives in `tools/evidence_audit.py`. Do not generate the oracle from the scorer. For each new condition, add both a valid alternative and a near miss.
+
+~~~sh
+python -BS -m tools.evidence_audit
+python -BS -m unittest -v tests.test_evidence_rules tests.test_evidence_cli tests.test_district_edits tests.test_evidence_browser
+python -BS -m experiments.edits.prefix
+python -BS -m tools.world.page
+python -B -m tools.world.check_evidence --out runs/evidence-ui
+python -B -m tools.ci_suite --workers 3
+~~~
+
+Node.js runs the JavaScript parity checks. Playwright and a local, sandboxed Chromium run the last browser check offline. To repeat the optional model checks see the instructions in the follow-up. The complete package build checks both the hand-written fixture and the separate edited-table archive before creating downloads.
+
 ## 1.7.0 · Group review and Places-72
 
 Start with the [recorded review](docs/review.md) or [český návod](docs/review.cs.md). The same archived first replies drive the totals in the CLI and the browser. For [Places-72](experiments/places/README.md), `verify` checks the original public design. `replay` validates all first replies, reconstructs the 18 browser tests and compares the resulting totals with the published evidence. Both paths are offline. Run these checks in a clean checkout with Python 3.10+ and use fresh output directories.

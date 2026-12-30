@@ -1081,6 +1081,8 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     replay_edges(browser, data, hosted=hosted)
     check_reply_limits(browser, data, hosted=hosted)
     proof = explore(browser, data, out, hosted=hosted)
+    from .check_evidence import check as check_evidence
+    evidence = check_evidence(browser, data)
     if hosted:
         with isolated(browser, data) as tab:
             check_support(tab)
@@ -1104,7 +1106,7 @@ def check(browser, data: bytes, out: Path, *, hosted=False):
     print("browser preferences", flush=True)
     selected = preferences(browser, data)
     return dict(html_sha256=digest(data), browser=browser.version, languages=list(LANGUAGES),
-                preferences=selected, recording=proof,
+                preferences=selected, recording=proof, evidence=evidence,
                 layouts=["1320x880", "320x760 touch simulation"], roundtrip=results,
                 external_network_requests=0, scripts_disabled=True, single_reply_bytes=MAX_OUTPUT)
 

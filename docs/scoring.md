@@ -2,6 +2,8 @@
 
 A case passes when the response gives the required decision and evidence. Consider a question whose ID selects row A12 while its label selects B07. A response of `conflict` citing just A12 detects the problem and misses one citation. An `answer` citing A12 also makes an unsupported claim, even when the quoted value appears on that row. The same row can support a different question whose ID and label both select A12.
 
+This page describes the classic paired benchmark. For equivalent source rows, counts, maxima and two-table joins, use the separate [complete evidence checks](evidence.md). Never construct a fake conflict to enable a second valid answer.
+
 ## Prediction format
 
 Supply a UTF-8 JSON Lines file with one object per question. Use exactly five fields. For example, these records cover two cases from the bundled suite.

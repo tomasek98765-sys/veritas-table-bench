@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 <details>
 <summary>Downloads</summary>
 
-Veritas **1.7.0** · Extract the ZIP and open the file shown below.
+Public version **1.8.0** · Extract the ZIP and open the file shown below.
 
-- [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) → **Veritas-Languages.html**
-- [All 12 question sets (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Offline app (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-Languages-1.8.0.zip) → **Veritas-Languages.html**
+- [All 12 question sets (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-1.8.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub’s **Source code (zip)** contains the source files. [Other files and checksums](docs/downloads.md)
 
@@ -60,6 +60,8 @@ On 1 January 2024, the average age was **43.2 years** in both **Sokolov** and **
 | Sokolov, ignore Cheb | **Cheb** · `CZ0411` | [Window](experiments/districts/original/window/responses.jsonl#L478) · [GRU](experiments/districts/original/gru/responses.jsonl#L478) |
 
 Veritas flagged both replies to the second question. The number matched the cited row, but the question had explicitly excluded that district.
+
+[Try a question with two valid sources](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p01#en). Exclude one of them and check the same answer again. The [guide](docs/evidence.md) explains the rules and links to the district experiment.
 
 <details>
 <summary>See the original question and both rows</summary>
@@ -113,7 +115,7 @@ From a source checkout, use `python -BS -m tools.lab practice --out runs/trial -
 
 > In a [separate test of Qwen3-1.7B](experiments/gguf/corrections.md), the value for **B06** was correct (**−0.120 m**). A stray quote made the JSON invalid, so Veritas stopped before checking the citation.
 
-[CI checks and JUnit](docs/ci.md) · [Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [START.html source](START.html)
+[CI checks and JUnit](docs/ci.md) · [Scoring](docs/scoring.md) · [Lab guide](docs/lab.md) · [Connect a model](docs/python-reader.md) · [Plan a new study](docs/fresh-study.md) · [Submit results](docs/submissions.md) · [Compare runs](docs/paired-review.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/veritas_table_bench-1.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/SHA256SUMS) · [START.html source](START.html)
 
 </details>
 

@@ -51,14 +51,14 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertTrue(all((ROOT / path).is_file() for path in collection.ADDITIONS))
 
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "1.7.0")
+        self.assertEqual(__version__, "1.8.0")
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
-        self.assertEqual(REPORT_VERSIONS[-15:], (
+        self.assertEqual(REPORT_VERSIONS[-16:], (
             STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0",
-            "1.3.0", "1.4.0", "1.5.0", "1.6.0", __version__))
-        self.assertEqual(public_release.BASE, "Veritas-1.7.0")
-        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.7.0-py3-none-any.whl")
+            "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", __version__))
+        self.assertEqual(public_release.BASE, "Veritas-1.8.0")
+        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.8.0-py3-none-any.whl")
 
     def test_entry_points_and_layout_are_the_only_changes_to_the_pinned_assets(self):
         for path, (addition, expected) in engine_030.START_LINKS.items():
@@ -133,14 +133,16 @@ class ReleaseBoundary(unittest.TestCase):
             self.assertIn("CC BY 4.0", (ROOT / path).read_text(encoding="utf-8"))
 
     def test_guide_distinguishes_the_complete_zip_from_automatic_source_downloads(self):
+        from tests.test_downloads import PUBLISHED
+
         detailed = (ROOT / "docs/downloads.md").read_text(encoding="utf-8")
         for section in detailed.split("## Jak ověřit stažený soubor"):
-            self.assertIn("**Veritas-1.7.0.zip**", section)
+            self.assertIn(f"**Veritas-{PUBLISHED}.zip**", section)
             self.assertIn("**Source code (zip)**", section)
             self.assertIn("/releases/tag/v0.3.0", section)
         for name in ("README.md", "README.cs.md"):
             raw = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn("/downloads/v1.7.0/Veritas-1.7.0.zip)", raw)
+            self.assertIn(f"/downloads/v{PUBLISHED}/Veritas-{PUBLISHED}.zip)", raw)
             self.assertIn("**index.cs.html**", raw)
             self.assertIn("**Source code (zip)**", raw)
             self.assertIn("](docs/downloads.md", raw)

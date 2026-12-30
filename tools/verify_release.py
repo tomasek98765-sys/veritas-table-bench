@@ -14,6 +14,12 @@ import re
 import zlib
 from zipfile import BadZipFile, ZipFile
 
+EDIT_PINS = {
+    "cases.jsonl": "3499dc2acbf9e602617dc66f0cce9d32cbbb2aad1a494770dded1c544b46c6a0",
+    "summary.json": "f6f08631860a74e9174f233d07955cbe95482252c03bc0b8ccc90fdf98cf56e7",
+    "probes.jsonl": "cb9fe801c72f4b0925524134d5397a0313ca25e259b05938cff00faca84e9782",
+    "prefix.jsonl": "ae8056fd44921af79f2521d64497d942a455542810a8230af5a3f29538d87f20",
+}
 PACKETS = {
     "Public-500": "ded007fe5c9e39127c08908213d554937d39b9f20ac76ef34fb0c80a20d477f5",
     "Depots-864": "4173ad666c897fcf476b72aa3f373b28700177af64be88715257213cb5042586",
@@ -22,7 +28,7 @@ PACKETS = {
     "Territories-80": "025cb59dfc76f0caae141b4012ec802f8e56e170ff2f631e96e3293546abfdc4",
 }
 PILOT_TASK = "377b19864e581dd15c494f8391bc9e943f0109bd33da303c8e3ae1cfa60415ef"
-COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0")
+COLLECTIONS = ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0")
 VERSION = r"\d+\.\d+\.\d+(?:\.dev\d+|rc\d+)?"
 MAX_BYTES = 64 * 1024 * 1024
 LANGUAGE_PAGE = "Veritas-Languages.html"
@@ -35,6 +41,7 @@ LANGUAGE_DIGESTS = {
     "1.5.0": "1b0708acb28770b7577d87065d99c737b0e1879129da5eaf486b6a9322d7bc78",
     "1.6.0": "add37108bc7f70f0afb0b75dee8c1f6bf59480abfa744358d4ef3c8ba8eb391e",
     "1.7.0": "a92588152417c5f07719c22984b03a90a968461671baf055ad92bb9ea9e38dd7",
+    "1.8.0": "19ff56984a78479278a2c19e1c4cd9911549419a452107dd5abc82a8de3e2df9",
     "1.7.0rc1": "e008ef4aa775fa4d9cf2d6f92f750c98aae1a6b24dfa12d6178635492ad5746e",
 }
 LANGUAGE_CODES = "cs de en es fr pt ru zh ja hi bn id ar ur".split()
@@ -373,14 +380,14 @@ def check_languages(files, source, version):
     expected = {"LICENSE", *(f"veritas/{name}.py" for name in modules.split()),
                 *(f"veritas/world/{name}.py" for name in ("__init__", "__main__", "catalog", "engine", "results", "cli")),
                 *(f"veritas/world/languages/{code}.json" for code in LANGUAGE_CODES)}
-    if version in ("1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         expected.update(f"veritas/world/{name}.py" for name in ("columns", "guided", "gate"))
-    if version in ("1.5.0", "1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         expected.update(f"veritas/world/{name}.py" for name in ("robust", "indicators"))
-    if version in ("1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         expected.update(f"veritas/world/{name}.py" for name in (
             "diagnostics", "local", "local_run", "reminders", "trial", "trial_cli"))
-    if version in ("1.7.0rc1", "1.7.0"):
+    if version in ("1.7.0rc1", "1.7.0", "1.8.0"):
         expected.update(f"veritas/world/{name}.py" for name in ("decision", "review"))
     program = contents(parts["Veritas-Languages.pyz"], limit=1024 * 1024)
     require(program.pop("__main__.py", None) == b"from veritas.world.cli import main\nraise SystemExit(main())\n"
@@ -457,6 +464,19 @@ def check_places(source, *, design_only=False):
                 "missing Places-72 report or results digest")
 
 
+def check_evidence(files, source):
+    """The preview is separate from the classic dashboard and its historical grades."""
+    for lang, suffix in (("en", ""), ("cs", ".cs")):
+        href = f'href="languages/{LANGUAGE_PAGE}?evidence=p01#{lang}"'.encode()
+        require(href in files.get("index" + suffix + ".html", b""), "missing evidence entry point")
+        require(b"veritas.evidence" in source.get(f"docs/evidence{suffix}.md", b""), "missing evidence guide")
+    for item in ("evidence", "evidence_rules", "evidence_examples"):
+        require(source.get("veritas/" + item + ".py"), "missing evidence module " + item)
+    for name, pin in EDIT_PINS.items():
+        require(sha256(source.get("experiments/edits/results/" + name, b"")).hexdigest() == pin,
+                "changed post-hoc district record " + name)
+
+
 def collection_source(files, version, wheel):
     """Verify the versioned collection, then expose its classic pages to the original checks."""
     require(version in COLLECTIONS, "unsupported collection version")
@@ -499,20 +519,20 @@ def collection_source(files, version, wheel):
         check_overlap(files, source)
     if version not in ("0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0"):
         check_lab(files, source)
-    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         check_stable(files, source)
     if version in LANGUAGE_DIGESTS:
         check_languages(files, source, version)
-    if version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         check_replay(source)
-    if version in ("1.5.0", "1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.5.0", "1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         check_relay(source)
-    if version in ("1.6.0", "1.7.0rc1", "1.7.0"):
+    if version in ("1.6.0", "1.7.0rc1", "1.7.0", "1.8.0"):
         check_anchor(source)
-    if version in ("1.7.0rc1", "1.7.0"):
+    if version in ("1.7.0rc1", "1.7.0", "1.8.0"):
         check_places(source, design_only=version == "1.7.0rc1")
         for lang, suffix in (("en", ""), ("cs", ".cs")):
-            if version == "1.7.0":
+            if version in ("1.7.0", "1.8.0"):
                 href = f'href="languages/{LANGUAGE_PAGE}?guide=places&amp;set={lang}#{lang}"'.encode()
                 require(href in files.get(f"index{suffix}.html", b""), "missing Places-72 entry point")
             path = f"guides/review{suffix}.html"
@@ -521,6 +541,8 @@ def collection_source(files, version, wheel):
             require(f'href="{path}"'.encode() in files.get(f"index{suffix}.html", b"")
                     and case.encode() in page and b"veritas.world review" in page
                     and b"examples/review/places.csv" in page, "incomplete offline review guide")
+    if version == "1.8.0":
+        check_evidence(files, source)
     check_wheel(packaged, version, source)
     source["BUILD.txt"] = files.get("BUILD.txt", b"")
     for name in ("index.html", "Veritas.html", "START.html", "STUDY.html", "CS-EN.html",

@@ -69,6 +69,7 @@ class Readmes(unittest.TestCase):
                     allowed.add(f"{DEMO}?guide=anchor&set={question_lang}#{code}")
                     allowed.add(f"{DEMO}?guide=places&set={question_lang}#{code}")
                     if code in ("cs", "en"):
+                        allowed.add(f"{DEMO}?evidence=p01#{code}")
                         allowed.add(f"{DEMO}?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#{code}")
                     allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
@@ -126,6 +127,14 @@ class Readmes(unittest.TestCase):
             intro = text.split("A12 Plus", 1)[0].split("<details>", 1)[0]
             self.assertIn(f"]({expected})", intro, code)
             self.assertIn("১৪" if code == "bn" else "14", intro, code)
+
+    def test_alternative_sources_open_the_price_example_in_both_question_languages(self):
+        for code, filename in (("en", "evidence.md"), ("cs", "evidence.cs.md")):
+            guide = DETAILS.sub("", read(GUIDES[code]))
+            self.assertIn(f"](docs/{filename})", guide)
+            for text in (guide, read(ROOT / "docs" / filename)):
+                links = [u for _, u in LINK.findall(text) if "?evidence=" in u]
+                self.assertEqual(links, [f"{DEMO}?evidence=p01#{code}"], code)
 
     def test_download_guide_distinguishes_the_online_and_offline_builds(self):
         downloads = read(ROOT / "docs/downloads.md")
