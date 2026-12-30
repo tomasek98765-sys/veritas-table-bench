@@ -83,15 +83,24 @@ class ReviewGuideTests(unittest.TestCase):
             self.assertEqual(engine.standard(plan.base.rows),
                              (ROOT / "experiments/places/aurora.csv").read_text(encoding="utf-8"))
 
-    def test_preview_inventory_rejects_unplanned_responses_or_changed_design(self):
+    def test_pinned_design_and_all_evidence_files_are_checked_without_running_them(self):
         records = {p.relative_to(ROOT).as_posix(): p.read_bytes()
-                   for p in (ROOT / "experiments/places").iterdir()
-                   if p.suffix in {".json", ".jsonl", ".csv", ".md", ".py"}}
+                   for p in (ROOT / "experiments/places").rglob("*")
+                   if p.suffix in {".json", ".jsonl", ".csv", ".md", ".py", ".cjs"} or p.name == "SHA256SUMS"}
         example = "examples/review/places.csv"
         records[example] = (ROOT / example).read_bytes()
         check_places(records)
         with self.assertRaisesRegex(ValueError, "walkthrough CSV"):
             check_places({**records, example: b"another table"})
-        for name in ("extra.jsonl", "requests.jsonl", "plan.json", "analysis.py"):
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Places-72"):
-                check_places({**records, "experiments/places/" + name: b"altered"})
+        self.assertEqual(len([n for n in records if n.endswith("/journal.jsonl")]), 3)
+        for name in records.keys() - {example}:
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, "Places-72"):
+                    check_places({k: v for k, v in records.items() if k != name})
+                with self.assertRaisesRegex(ValueError, "Places-72"):
+                    check_places({**records, name: records[name] + b" "})
+        for extra in ("more.jsonl", "original/L/retry.jsonl"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "Places-72"):
+                check_places({**records, "experiments/places/" + extra: b"altered"})
+        with self.assertRaisesRegex(ValueError, "preview"):
+            check_places(records, design_only=True)

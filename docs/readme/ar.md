@@ -38,10 +38,10 @@
 <details>
 <summary>التنزيلات</summary>
 
-الإصدار **1.6.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
+الإصدار **1.7.0** من Veritas · فكّ ضغط ملف ZIP ثم افتح الملف المحدد أدناه.
 
-- [التطبيق دون اتصال (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) ← **Veritas-Languages.html**
-- [مجموعات الأسئلة الـ 12 (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
+- [التطبيق دون اتصال (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) ← **Veritas-Languages.html**
+- [مجموعات الأسئلة الـ 12 (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
 يوفّر GitHub ملفات الشيفرة المصدرية تحت اسم **Source code (zip)**. [ملفات أخرى وقيم التحقق (بالإنجليزية)](../../docs/downloads.md)
 
@@ -82,6 +82,8 @@
 
 [مقارنة التعليمات A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ar) · [هل أفادت التعليمات؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ar) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [التشغيل محليًا عبر Ollama أو LM Studio (EN)](../../docs/prompt-trials.md)
 
+[العدد واحد والأماكن مختلفة](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&set=en#ar) · [Places-72 · EN/CS](../../experiments/places/RESULTS.md)
+
 [عرض خمسة نماذج في الاختبار نفسه](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ar) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [استعراض مقارنة مسجلة](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ar) · [تحقق من إجابة واحدة للذكاء الاصطناعي](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ar) · [أربعة نماذج تجيب عن الأسئلة نفسها · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
@@ -113,7 +115,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > في [اختبار منفصل لنموذج Qwen3-1.7B (بالإنجليزية)](../../experiments/gguf/corrections.md) كانت قيمة **B06** صحيحة (<span dir="ltr">**−0.120 m**</span>). أفسدت علامة اقتباس زائدة صيغة JSON، فتوقف Veritas قبل تقييم الاستشهاد.
 
-[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
+[معايير التقييم](../../docs/scoring.md) · [دليل Lab](../../docs/lab.md) · [ربط نموذج](../../docs/python-reader.md) · [التخطيط لدراسة](../../docs/fresh-study.md) · [تقديم النتائج](../../docs/submissions.md) · [مقارنة التجارب](../../docs/paired-review.md) · [حزمة wheel للغة Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [الشيفرة المصدرية لملف START.html](../../START.html)
 
 </details>
 

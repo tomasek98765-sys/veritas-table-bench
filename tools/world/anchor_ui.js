@@ -1,13 +1,15 @@
 "use strict";
 // Rebuild the public test and every per-question verdict locally. Only known
 // public selectors enter links. A new private trial is always created blank.
-const GuideAnchor=(()=>{
-  const D=AnchorData,C=WorldCore,G=WorldGuided,T=WorldTrial;
-  const models=Object.keys(D.routes),tables=["ferries","silos","probes"];
-  const names=["ferryRoutes","siloStock","temperatureProbes"];
+function recordedTrials(D,kind,title,tableLabels) {
+  const C=WorldCore,G=WorldGuided,T=WorldTrial;
+  const {order:models,tables}=D;
+  const pairCount=D.comparison.total.n;
+  if(models.length*tables.length*2*12!==pairCount) throw new C.Problem("generic");
   const cache=new Map();
   const fail=()=>{throw new C.Problem("generic");};
-  const valid=(id,table)=>typeof id==="string"&&/^[fsp](?:0[1-9]|1[0-2])$/.test(id)&&id[0]===table[0];
+  const valid=(id,table)=>tables.includes(table)&&typeof id==="string"&&
+    /^[a-z](?:0[1-9]|1[0-2])$/.test(id)&&id[0]===table[0];
   const path=({model,table,code})=>[model,table,code].join("/");
   function read(params) {
     const table=params.get("table"), lang=params.get("set");
@@ -39,7 +41,7 @@ const GuideAnchor=(()=>{
       });
     });
     if(await C.sha(await G.save(state))!==part.tests) fail();
-    const result=G.evaluate(state),view={state,result,anchor:{...source,path:name,pin:part.tests}};
+    const result=G.evaluate(state),view={state,result,anchor:{...source,kind,title,path:name,pin:part.tests}};
     const figures=result.runs.map((r,i)=>({reader:"AB"[i],scores:GuideInsights.measure(view,i)}));
     const proof={figures,cases:result.cases.map(describe)};
     if(await C.sha(C.canonical(proof))!==part.proof) fail();
@@ -50,9 +52,9 @@ const GuideAnchor=(()=>{
   }
   function overview() {
     const all=el("section","panel inside stack anchor-overview");
-    const text=el("div","stack",el("h2","",t.anchorAll),el("p","help",t.anchorDesign));
+    const text=el("div","stack",el("h2","",t[kind+"All"]),el("p","help",t[kind+"Design"]));
     const exact=el("div","stack anchor-exact",el("strong","",t.exact));
-    for(const k of "AB") exact.append(GuideInsights.chartLine(bdi(k,"ltr","gr-letter"),"exact",[D.total[k],360]));
+    for(const k of "AB") exact.append(GuideInsights.chartLine(bdi(k,"ltr","gr-letter"),"exact",[D.total[k],pairCount]));
     const outcomes=el("dl","gr-pairs");
     for(const [k,title] of [["fixed",t.gains],["lost",t.losses],["new_unsafe",t.newUnsafe],
                             ["resolved_unsafe",t.resolvedUnsafe]]) {
@@ -66,14 +68,14 @@ const GuideAnchor=(()=>{
       outcomes.append(el("div","",label,n));
     }
     all.append(el("div","anchor-split",text,exact),outcomes,
-      DecisionUI.archive(D.comparison,models.map(k=>D.readers[k]),names.map(k=>t[k])));
+      DecisionUI.archive(D.comparison,models.map(k=>D.readers[k]),tableLabels()));
     return all;
   }
   function controls(source,change) {
     const fields=el("div","anchor-fields");
     for(const [key,title,values] of [
       ["model",t.focusModel,models.map(k=>[k,D.readers[k]])],
-      ["table",t.fromSet,tables.map((k,i)=>[k,t[names[i]]])],
+      ["table",t.fromSet,tables.map((k,i)=>[k,tableLabels()[i]])],
       ["code",t.questionLocale,langOptions(["cs","en"])]
     ]) {
       const id="anchor-"+key;
@@ -82,21 +84,27 @@ const GuideAnchor=(()=>{
     }
     return el("section","panel inside stack anchor-choices",el("h2","",t.anchorSlice),fields);
   }
-  function show(main,source,linked,change,back,begin) {
+  function show(main,source,linked,change,back,begin,focus) {
     const key=path(source);
     main.append(button(t.back,"guide-return",back,"link","back"),
-      heading(bdi("Anchor-72 II","ltr"),t.anchorNote),overview(),controls(source,change));
+      heading(bdi(title,"ltr"),t[kind+"Note"]),overview(),controls(source,change));
     function paintStudy(view) {
       GuideReview.screen(main,view);
       const save=button(t.anchorSave,"anchor-save",async()=>{
         const raw=await task(()=>G.save(view.state));
-        download("Anchor-72-II-"+key.replaceAll("/","-")+".json",raw);
+        download(title.replaceAll(" ","-")+"-"+key.replaceAll("/","-")+".json",raw);
       },"outline","down");
       const start=button(t.anchorTry,"anchor-begin",async()=>{
         const blank=await task(()=>T.design(D.rows[source.table],source.code,"all",["",WorldData.reminders[source.code]]));
         begin(blank);
       },"solid","arrow");
-      main.querySelector(".anchor-choices").append(group(start,save));
+      const actions=group(start,save);
+      if(D.ties) {
+        const id=D.ties[source.table];
+        const tie=button(t.placesTie,"places-tie",()=>focus(id),"outline","arrow");
+        actions.prepend(tie);
+      }
+      main.querySelector(".anchor-choices").append(actions);
       main.append(TrialUI.actions(view,null));
       if(linked) queueMicrotask(()=>{if(main.isConnected) GuideReview.focusQuestion();});
     }
@@ -116,4 +124,6 @@ const GuideAnchor=(()=>{
     });
   }
   return {read,write,valid,show,rebuild};
-})();
+}
+const GuideAnchor=recordedTrials(AnchorData,"anchor","Anchor-72 II",
+  ()=>[t.ferryRoutes,t.siloStock,t.temperatureProbes]);

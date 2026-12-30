@@ -27,7 +27,7 @@ from .key_sheet import render as render_review
 from .package_release import git, write_zip
 from .world import package as language_kit
 
-NAME = "Veritas-1.7.0rc1-research"
+NAME = "Veritas-1.7.0-research"
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("batch-responses", "fresh-study", "agreement", "omission", "filters", "key-review", "queue", "value-probe", "paired-review",
           "overlap", "lab", "returns", "compatibility", "review")
@@ -45,7 +45,7 @@ NAMES = "CREDIT-NAMES.txt"
 BEROUN = "CREDIT-BEROUN.txt"
 MUNICIPALITIES = "CREDIT-MUNICIPALITIES.txt"
 CREDIT = "https://creativecommons.org/licenses/by/4.0/"
-INTRO = """Veritas Table Bench 1.7.0rc1   /   Offline collection
+INTRO = """Veritas Table Bench 1.7.0   /   Offline collection
 
 Česky
 Rozbal celou složku a otevři index.cs.html.
@@ -135,6 +135,10 @@ Rebuild the studies and demos from the original replies
 cd developer
 python -BS -m tools.recheck --collection
 
+Places-72 · Přepočet bez spuštění modelů / Recheck without running models
+python -BS -m experiments.places.replay
+experiments/places/RESULTS.cs.md · experiments/places/RESULTS.md
+
 Anchor-72 II · Přepočet bez spuštění modelů / Recheck without running models
 python -BS -m experiments.anchor.verify
 experiments/anchor/RESULTS.cs.md · experiments/anchor/RESULTS.md
@@ -157,6 +161,7 @@ def guide_links():
             "../languages/Veritas-Languages.html" + case)
         for topic in ("prompt-trials", "ci"):
             links[f"{topic}{suffix}.md"] = f"../developer/docs/{topic}{suffix}.md"
+        links[f"../experiments/places/RESULTS{suffix}.md"] = f"../developer/experiments/places/RESULTS{suffix}.md"
         links[f"../experiments/anchor/RESULTS{suffix}.md"] = f"../developer/experiments/anchor/RESULTS{suffix}.md"
     links["../examples/study/system.template.json"] = "../developer/examples/study/system.template.json"
     for topic in ("#check-the-cited-rows", "#recompute-a-contribution"):
@@ -311,6 +316,7 @@ def navigation(files):
                      f"languages/index{suffix}.html", "languages/Veritas-Languages.html",
                      f"languages/Veritas-Languages.html?guide=trial#{lang}",
                      f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}",
+                     f"languages/Veritas-Languages.html?guide=places&set={lang}#{lang}",
                      *(f"languages/Veritas-Languages.html#{c}" for c in language_kit.CATALOG),
                      f"explore/FirstSteps{suffix}.html", f"guides/returns{suffix}.html",
                      f"guides/compatibility{suffix}.html", f"guides/review{suffix}.html", "share/Veritas-Return.pyz",
@@ -359,7 +365,7 @@ def assemble(release, commit, source, tmp):
         if name.startswith("share/") and name != "share/SHA256SUMS"
     })
     files["BUILD.txt"] = (
-        f"Veritas Table Bench 1.7.0rc1 · source {commit}\n"
+        f"Veritas Table Bench 1.7.0 · source {commit}\n"
         "Study plan hashes / Kontrolní součty plánů měření\n"
         + "".join(f"{folder:17} {digest(source[f'experiments/{folder}/frozen/plan.json'])}\n"
                   for folder in ("districts", "signal48", "filters", "order", "placement"))

@@ -240,6 +240,8 @@ button.guide-variant[aria-pressed=true] {background:var(--ink);border-color:var(
 .trial-change>span {display:block;height:100%}
 .trial-change:not(:disabled) .trial-delta>span {text-decoration:underline;text-underline-offset:.2em}
 .trial-pattern {font-weight:660}
+.guide-places,.guide-places:hover {background:#50366c}
+.guide-places .guide-archive-text bdi {color:#ebd9ff}
 .guide-anchor,.guide-anchor:hover {background:#214479}
 .guide-anchor .guide-archive-text bdi {color:#cedffb}
 .anchor-overview {border-block-start:5px solid #214479}

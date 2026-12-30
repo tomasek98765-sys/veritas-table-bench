@@ -1,8 +1,14 @@
-# Veritas Table Bench 1.6.0 · Studie bez připojení
+# Veritas Table Bench 1.7.0 · Studie bez připojení
 
 [English](research.md) · [Districts-576](../experiments/districts/README.cs.md) · [Signal-48](../experiments/signal48/README.cs.md) · [Dvojice Qwen2.5](../experiments/matched/README.cs.md)
 
-**Máš zkušební verzi 1.7.0rc1?** Stejné uložené odpovědi porovnáš v [místním přehledu podle skupin](review.cs.md). Odkaz ke stažení a název instalačního souboru níže patří veřejné verzi 1.6.0.
+## Places-72
+
+[Přehrát rozpor](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=smollm3-3b&set=cs&case=a12#cs) · [Výsledky a původní odpovědi](../experiments/places/RESULTS.cs.md) · [Ověřit archiv](../experiments/places/README.md#česky) · [Rozbor podle skupin](review.cs.md)
+
+Pro obě obce jménem Aurora udává americký Census Bureau stejný odhad počtu obyvatel pro rok 2025. Citace přesto musí rozlišit Minnesotu a Texas. Tři místní modely dostaly stejných 72 českých a anglických otázek s původním pokynem a s připomenutím pravidel. Připomenutí zvýšilo počet správných odpovědí z **53/216 na 58/216**. Osm dvojic se zlepšilo a tři se zhoršily. Qwen3 4B i tabulka Ward ztratily v součtu po jednom bodu. U tří dvojic se nově započítalo nepodložené číslo. Ve dvou z nich se číslo objevilo už u A pod chybným ID otázky. Podle předem stanoveného pravidla ponecháváme A. U 72 případů s rozporem nezískal v těchto konfiguracích ani jeden pokyn jediný bod.
+
+[Přehraj si český příklad](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#cs), ve kterém se výsledek zlepšil. Qwen3 8B v obou případech odpověděl 1 643 obyvatel. U [pokynu A](../experiments/places/original/L/journal.jsonl#L82) citoval Minnesotu i Texas. U [pokynu B](../experiments/places/original/L/journal.jsonl#L142) citoval pouze [požadovaný řádek pro Minnesotu](../experiments/places/reference.jsonl#L41). Při kontrole samotného čísla by prošly obě odpovědi.
 
 ## Anchor-72 II
 
@@ -28,11 +34,12 @@ Stáhni [Districts-576.html](demo/Districts-576.html) a otevři soubor v prohlí
 
 ## Jediný soubor ke stažení
 
-Stáhni [**Veritas-1.6.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Stáhni [**Veritas-1.7.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) a rozbal celou složku. Otevři **index.cs.html** pro češtinu nebo **index.html** pro angličtinu. Automatický archiv zdrojů z GitHubu má ukázky ve složce **docs/demo/**. Hotový balíček navíc obsahuje oba rozcestníky, interaktivní přehledy a [původní verzi](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Co chceš udělat | Co otevřít ve výzkumném ZIPu |
 | --- | --- |
 | Cvičení nebo vlastní CSV ve 14 jazycích | **languages/Veritas-Languages.html** · Otázky a výsledky původních studií zůstávají v jazycích měření. |
+| Prověřit citaci ve skutečné tabulce | **languages/Veritas-Languages.html** → **Test AI** → **Places-72**. Zvol **Ukázat rozpor se stejnou hodnotou**. |
 | Porovnat pět místních modelů | **languages/Veritas-Languages.html** → **Test AI** → **Relay-48**. Vyber ukazatel, klikni na sloupec grafu a porovnej různé varianty stejné otázky. |
 | Přehrát chybu v citaci u hodnoty 99,32 kPa | **languages/Veritas-Languages.html** → **Přehrát chybu AI** · Začni u s09 nebo s10 a pak porovnej s18, s01 a s02. K dispozici je všech 48 otázek. Příkazy najdeš v **developer/docs/replay-case.cs.md**. |
 | Tři cvičné otázky | **explore/FirstSteps.cs.html** |
@@ -56,7 +63,7 @@ Stáhni [**Veritas-1.6.0.zip**](https://raw.githubusercontent.com/tomasek98765-s
 | Připravit nový test | **guides/fresh-study.cs.html** |
 | Porovnat pořadí slov nebo vynechat jednu obec | **explore/Filters.cs.html** · **guides/filters.cs.html** |
 | Načíst uložené odpovědi bez odesílání požadavků | **guides/batch-responses.cs.html** |
-| Nainstalovat 1.6.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.6.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
+| Nainstalovat 1.7.0 nebo ověřit původní verzi | Pro aktuální příkazový řádek použij **share/veritas_table_bench-1.7.0-py3-none-any.whl**. Vedle najdeš wheel 0.3.0 a v **audit/** původní ZIP. |
 
 U souboru **Names-240.zip** uchovej [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt). U souborů **Beroun-576.zip** a **Placement-768.zip** uchovej [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt). Obě studie pracují se stejnými 12 obcemi. U souborů **Filters-756.zip** a **Order-1512.zip** ponech [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt). Obě studie pracují se stejnými 55 řádky. U balíčku **Districts-576.zip** ponech **CREDIT.txt**. [Popis dat](../experiments/districts/CREDIT.txt) uvádí obě vydání statistik ČSÚ, výběr 100 hodnot a provedené úpravy. Pilot Territories má [vlastní popis zdroje](../examples/study/territories/README.md). Modelu nepředávej celý balíček, zdrojový kód, výsledné zprávy ani řešení.
 
@@ -88,7 +95,7 @@ Zvlášť lze příkazem `python -BS -m experiments.size_pair.verify` ověřit [
 
 ## Jak sestavit balíček ze zdrojů
 
-Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Tato kopie zdrojového kódu sestavuje aplikaci i panel ve verzi 1.7.0rc1. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
+Použij čistou kopii repozitáře Git a oba [původní soubory 0.3.0](collection.md#rebuild-from-the-companion-git-checkout) vlož do **../frozen/**. Oba jsou v úplném balíčku pod **audit/** a **share/**. V prostředí pro sestavení předem nainstaluj pip, setuptools 77.0.3 nebo novější a wheel. Nástroj pracuje bez připojení, kontroluje původní soubory a sestaví všech devět přehledů. Tato kopie zdrojového kódu sestavuje aplikaci i panel ve verzi 1.7.0. Údaj o verzi v plánech, záznamech sběru a výsledcích označuje původní hodnoticí postup 0.3.0.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

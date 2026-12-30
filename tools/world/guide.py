@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 from base64 import b64encode
+from collections import Counter
 from hashlib import sha256
 
 from veritas.data import parse_jsonl
 from veritas.protocol import read_file
 from veritas.world import LANGUAGES
 from .portable import HERE, label_script, script_data
-from . import anchor, relay
+from . import anchor, places, relay
 
 FIELDS = frozenset("""
     guide testTitle testLead oneAI twoAI shortSet mediumSet allSet readerName beginTest newTest
@@ -41,6 +42,7 @@ TRIAL = frozenset("""
     schemaHint localCheck localVerify invalidBefore invalidAfter commandCopy
 """.split())
 DECISION = frozenset("""
+    placesOpen placesAll placesDesign placesNote placesTie
     qualifier noQualifier qualifierNote repeatedLabel packetHelp findRows evidenceOnly fullTable
     byTask lookupTask attemptCheck hiddenRisk hiddenNote allViews wilsonNote smallWarning
     reviewInspect reviewTie reviewRepeat reviewCandidate ppDelta leaveBlocks leaveTables decisionNote
@@ -75,25 +77,35 @@ def labels() -> dict:
     return entries
 
 
-def replay_script(relay_data: dict, anchor_data: dict) -> str:
-    """Share repeated text across 1,200 recordings without parsing or repairing a reply."""
-    strings = {}
+def replay_script(relay_data: dict, anchor_data: dict, places_data: dict | None = None) -> str:
+    """Share repeated strings across first replies. Never parse or repair the output."""
+    # Quotes occur even in malformed or truncated JSON. Split and join literally
+    # so escaped quotes, whitespace and unfinished answers survive byte for byte.
+    # Give the commonest pieces one ASCII character. A rare piece uses ~index.
+    places_data = {"sessions": {}} if places_data is None else places_data
+    sources = (relay_data["languages"], anchor_data["sessions"], places_data["sessions"])
+    pieces = Counter(part for groups in sources for block in groups.values()
+                     for run in block["outputs"] for raw in run for part in raw.split('"'))
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    codes = {word: alphabet[i] if i < len(alphabet) else f"~{i}."
+             for i, (word, _) in enumerate(pieces.most_common())}
 
     def compact(block):
-        # A literal split / join also preserves escapes, spacing, empty strings
-        # and unfinished answers. The browser checks the full test digest next.
-        outputs = [[[strings.setdefault(part, len(strings)) for part in raw.split('"')]
-                    for raw in run] for run in block["outputs"]]
+        outputs = [["".join(codes[part] for part in raw.split('"')) for raw in run] for run in block["outputs"]]
         return dict(block, outputs=outputs)
 
-    first = dict(relay_data, languages={key: compact(v) for key, v in relay_data["languages"].items()})
-    second = dict(anchor_data, sessions={key: compact(v) for key, v in anchor_data["sessions"].items()})
-    return """const [RelayData,AnchorData]=(()=>{
-  const [words,relay,anchor]=""" + script_data([list(strings), first, second]) + """;
-  for(const block of [...Object.values(relay.languages),...Object.values(anchor.sessions)]) {
-    block.outputs=block.outputs.map(run=>run.map(parts=>parts.map(i=>words[i]).join('"')));
+    first = dict(relay_data, languages={key: compact(v) for key, v in sources[0].items()})
+    second = dict(anchor_data, sessions={key: compact(v) for key, v in sources[1].items()})
+    third = dict(places_data, sessions={key: compact(v) for key, v in sources[2].items()})
+    data = script_data([alphabet, list(codes), first, second, third])
+    return """const [RelayData,AnchorData,PlacesData]=(()=>{
+  const [alphabet,words,relay,anchor,places]=""" + data + """;
+  const expand=s=>s.match(/~[0-9]+[.]|./g).map(k=>
+    words[k[0]==="~"?Number(k.slice(1,-1)):alphabet.indexOf(k)]).join('"');
+  for(const block of [...Object.values(relay.languages),...Object.values(anchor.sessions),...Object.values(places.sessions)]) {
+    block.outputs=block.outputs.map(run=>run.map(expand));
   }
-  return [relay,anchor];
+  return [relay,anchor,places];
 })();"""
 
 
@@ -106,7 +118,7 @@ def script(ui: dict) -> str:
         raise ValueError("unexpected report stylesheet")
     fingerprint = b64encode(sha256(style.encode()).digest()).decode("ascii")
     return "\n".join(("const GuideWords=" + label_script(words) + ";",
-                      replay_script(relay.build(), anchor.build()),
+                      replay_script(relay.build(), anchor.build(), places.build()),
                       "const GuideReportStyle=" + script_data("<style>" + style + "</style>") + ";",
                       "const GuideReportHash=" + script_data(fingerprint) + ";",
                       *(read_file(HERE / name).decode() for name in SOURCES)))

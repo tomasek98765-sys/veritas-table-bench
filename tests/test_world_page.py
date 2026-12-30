@@ -142,7 +142,7 @@ class WorldPageTests(unittest.TestCase):
         fields = inventory()
         exercise = ["text", "structured"] + [
             f"{k}.{i}" for k in ("question", "alternate", "explain") for i in range(1, 4)]
-        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 216 + 11))
+        self.assertEqual(data.count('class="entry"'), len(LANGUAGES) * (130 + 51 + 43 + 221 + 11))
         for code in LANGUAGES:
             self.assertEqual(data.count(code + " · SHA-256 · "), 1)
             block = data.split(f'<section id="{code}">', 1)[1].split("</section>", 1)[0]

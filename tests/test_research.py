@@ -53,6 +53,7 @@ class Research(unittest.TestCase):
             links = {a for a, _ in nav.links}
             self.assertIn(f"Veritas {__version__} · ".encode(), raw)
             self.assertIn(f"languages/Veritas-Languages.html?guide=trial#{lang}", links)
+            self.assertIn(f"languages/Veritas-Languages.html?guide=places&set={lang}#{lang}", links)
             self.assertIn(f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}", links)
             self.assertIn(f"explore/Districts-576{suffix}.html", links)
             self.assertIn(f"explore/Signal-48{suffix}.html", links)

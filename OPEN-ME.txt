@@ -1,7 +1,7 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.7.0rc1    /    Source checkout    /    Zdrojové soubory
+Veritas 1.7.0    /    Source checkout    /    Zdrojové soubory
 
 14 languages  →  Veritas-Languages.html
 English · Čeština · Deutsch · Español · Français · Português · Русский
@@ -11,6 +11,13 @@ EN  Choose your language in the top bar. In the full ZIP this page is in
     languages/. The links at the top of README.md open all translated guides.
 CS  Jazyk změníš v horní nabídce. V celém ZIPu je stránka ve složce
     languages/. Odkazy na překlady najdeš nahoře v README.cs.md.
+
+EN  Try Test AI → Places-72 → Show a conflict with equal values.
+    Check why two identical estimates still require two citations.
+    From the source folder run python -BS -m experiments.places.replay
+CS  V části Test AI → Places-72 vyber Ukázat rozpor se stejnou hodnotou.
+    Zjisti, proč i při shodě čísel potřebuješ dvě citace.
+    Přepočet ze složky se zdroji spustí python -BS -m experiments.places.replay
 
 EN  Test AI → Compare prompts A/B checks an edit on the same questions.
     Open Anchor-72 for the recorded example. See docs/prompt-trials.md

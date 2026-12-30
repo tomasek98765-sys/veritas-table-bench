@@ -1,13 +1,13 @@
 # Change log
 
-## 1.7.0rc1 · Unreleased preview
+## 1.7.0
 
 - Compare task accuracy, invalid attempts and unsupported numbers across readers. A number under a wrong question ID remains a failure and can now be inspected separately.
 - Review matched A/B tests by language, table, reader and task. Check losses, gains after invalid replies, sensitivity to removing one table or control block, and consistency across repeated views. The recommendation is descriptive.
 - Import up to 200 rows and optionally distinguish repeated names with a second column. Search local rows and filter the evidence without changing an issued test.
 - Save aggregate HTML or JSON from the browser. The offline `review` command also writes English and Czech reports. Optional CI checks cover distinct questions and visible unsupported numbers.
-- Prepare [Places-72](experiments/places/PROTOCOL.md) with public US Census Bureau estimates and a separate key. The design has no measured results. Earlier studies retain their original responses.
-- Keep existing downloads at 1.6.0 during preparation. The `--archive-only` development mode lists model-dependent checks left for the full run.
+- [Replay Places-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&set=en#en) on public U.S. Census Bureau estimates. Inspect 432 first replies in 216 matched pairs from SmolLM3 3B and Qwen3 4B and 8B. The ID and citation reminder gained eight passes and lost three (53/216 to 58/216). It failed four of the eight registered conditions, so the baseline stays in place. Jump to conflicts involving identical numbers or [recheck every verdict](experiments/places/README.md) with Python. The [public design](experiments/places/PROTOCOL.md), prior studies and twelve historical task packets retain their original bytes.
+- Verify every recorded reply and all 18 exported Places tests against the published evidence. Nested exports now create each private folder, fixing an error when saving complete study archives. The `--archive-only` development mode lists model-dependent checks deferred to the full run.
 
 ## 1.6.0
 

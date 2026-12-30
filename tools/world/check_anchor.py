@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 from urllib.parse import parse_qs, urlsplit
 
-from experiments.anchor.analysis import aliases
 from veritas.protocol import digest
 from veritas.world import LANGUAGES, trial
 from .anchor import ROUTES, TABLES
@@ -12,15 +11,17 @@ from .guide import labels
 from .check_ui import download, isolated, require, layout, switch
 
 
-def url(model, table, code, case=""):
+def url(model, table, code, case="", *, guide="anchor", routes=ROUTES):
     case_arg = "&case=" + case if case else ""
-    return f"?guide=anchor&table={table}&reader={ROUTES[model]}&set={code}{case_arg}#cs"
+    return f"?guide={guide}&table={table}&reader={routes[model]}&set={code}{case_arg}#cs"
 
 
 def reference(raw, table):
     plan, runs = trial.restore(raw)
     _, report = trial.evaluate(raw)
-    short = aliases(table, plan)
+    groups = sorted({c["group"] for c in plan.base.cases})
+    require(len(groups) == 12, "one public label per selector")
+    short = {group: f"{table[0]}{n:02}" for n, group in enumerate(groups, 1)}
     expected = []
     for i, c in enumerate(plan.base.cases):
         expected.append(dict(case=short[c["group"]], question=c["question"],
@@ -48,11 +49,12 @@ ALL = """() => {
 }"""
 
 
-def all_pairs(browser, data, result, mobile):
+def all_pairs(browser, data, result, mobile, *, guide="anchor", routes=ROUTES, tables=TABLES):
     # The six views of any single model fit under the browser's URL update budget.
-    for model in ROUTES:
-        with isolated(browser, data, mobile=mobile, shortcut=url(model, TABLES[0], "cs")) as tab:
-            for n, table in enumerate(TABLES):
+    for model in routes:
+        shortcut = url(model, tables[0], "cs", guide=guide, routes=routes)
+        with isolated(browser, data, mobile=mobile, shortcut=shortcut) as tab:
+            for n, table in enumerate(tables):
                 for code in (("en", "cs") if n % 2 else ("cs", "en")):
                     tab.wait_for_selector("#anchor-save")
                     for key, value in (("table", table), ("code", code)):
@@ -61,7 +63,8 @@ def all_pairs(browser, data, result, mobile):
                             tab.wait_for_selector("#anchor-save")
                     saved = result["sessions"][f"{model}/{table}/{code}"]
                     query = parse_qs(urlsplit(tab.url).query)
-                    require(query["reader"] == [ROUTES[model]] and query["table"] == [table]
+                    require(query["guide"] == [guide] and query["reader"] == [routes[model]]
+                            and query["table"] == [table]
                             and query["set"] == [code], "shareable research selector")
                     if query["case"] != [table[0] + "01"]:
                         # A language switch keeps the selected question. Return to the first one.

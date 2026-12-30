@@ -36,10 +36,10 @@ Lors d’un [test par lots dont les réponses ont été conservées](../../docs/
 <details>
 <summary>Téléchargements</summary>
 
-Veritas **1.6.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
+Veritas **1.7.0** · Décompressez l’archive ZIP et ouvrez le fichier indiqué.
 
-- [Application hors ligne (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) → **Veritas-Languages.html**
-- [Les 12 séries de questions (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [Application hors ligne (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) → **Veritas-Languages.html**
+- [Les 12 séries de questions (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 L’archive **Source code (zip)** de GitHub contient les fichiers sources. [Autres fichiers et sommes de contrôle (EN)](../../docs/downloads.md)
 
@@ -80,6 +80,8 @@ Veritas a rejeté les deux réponses à la seconde question. Le chiffre correspo
 
 [Comparer les consignes A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#fr) · [La consigne a-t-elle aidé ?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#fr) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Exécuter en local avec Ollama ou LM Studio (EN)](../../docs/prompt-trials.md)
 
+[Même chiffre, lieux différents](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&set=en#fr) · [Places-72 · EN/CS](../../experiments/places/RESULTS.md)
+
 [Voir cinq modèles sur le même test](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#fr) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [Explorer une comparaison enregistrée](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#fr) · [Vérifier une réponse de votre IA](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#fr) · [Quatre modèles, mêmes questions · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
@@ -107,7 +109,7 @@ Depuis le répertoire source, exécutez `python -BS -m tools.lab practice --out 
 
 > Lors d’un [test distinct de Qwen3-1.7B (EN)](../../experiments/gguf/corrections.md), la valeur indiquée pour **B06** était correcte (**−0,120 m**). Un guillemet de trop a rendu le JSON invalide. Veritas s’est donc arrêté avant de vérifier la source.
 
-[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [Code source de START.html](../../START.html)
+[Notation](../../docs/scoring.md) · [Guide de Lab](../../docs/lab.md) · [Connecter un modèle](../../docs/python-reader.md) · [Préparer une étude](../../docs/fresh-study.md) · [Soumettre des résultats](../../docs/submissions.md) · [Comparer des exécutions](../../docs/paired-review.md) · [Paquet wheel pour Python](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [Code source de START.html](../../START.html)
 
 </details>
 

@@ -4,7 +4,7 @@
 
 Dvě měřidla ukazují stejný tlak. Po změně zadání model u prvního měřidla opraví citaci a u druhého ji pokazí. Celkové skóre zůstane stejné. Proto je užitečné porovnat **tutéž otázku** s oběma pokyny. Zvlášť zkontroluj každé nově uvedené číslo, pro které chybí podklad.
 
-**Ukázka 1.7** · [Porovnej uložené testy podle čtenáře, tabulky a jazyka](review.cs.md). Uvidíš, jak se započítá odpověď s chybným ID a kde se za celkovým ziskem skrývá ztráta v jednom jazyce.
+**Veritas 1.7** · [Porovnej uložené testy podle čtenáře, tabulky a jazyka](review.cs.md). Uvidíš, jak se započítá odpověď s chybným ID a kde se za celkovým ziskem skrývá ztráta v jednom jazyce.
 
 ## Vyzkoušej si to v prohlížeči
 

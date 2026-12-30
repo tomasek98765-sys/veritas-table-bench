@@ -67,6 +67,9 @@ class Readmes(unittest.TestCase):
                     question_lang = "cs" if code == "cs" else "en"
                     allowed.add(f"{DEMO}?guide=relay&set={question_lang}#{code}")
                     allowed.add(f"{DEMO}?guide=anchor&set={question_lang}#{code}")
+                    allowed.add(f"{DEMO}?guide=places&set={question_lang}#{code}")
+                    if code in ("cs", "en"):
+                        allowed.add(f"{DEMO}?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#{code}")
                     allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
                     continue
@@ -157,6 +160,10 @@ class Readmes(unittest.TestCase):
             relay = f"{DEMO}?guide=relay&set={question_lang}#{code}"
             self.assertEqual([name for name, url in links if url == relay], [copy["relayOpen"]], code)
             evidence = "RESULTS.cs.md" if code == "cs" else "RESULTS.md"
+            places = f"{DEMO}?guide=places&set={question_lang}#{code}"
+            self.assertEqual([name for name, url in links if url == places], [copy["placesOpen"]], code)
+            self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links
+                              if name == "Places-72 · EN/CS"], [ROOT / "experiments/places" / evidence])
             anchor = f"{DEMO}?guide=anchor&set={question_lang}#{code}"
             self.assertEqual([name for name, url in links if url == anchor], [copy["anchorOpen"]], code)
             self.assertEqual([(GUIDES[code].parent / url).resolve() for name, url in links

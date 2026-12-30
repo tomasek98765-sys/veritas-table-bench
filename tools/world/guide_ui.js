@@ -4,17 +4,22 @@ const GuideUI=(()=>{
   const G=WorldGuided;
   const initialParams=new URLSearchParams(location.search);
   const preset=initialParams.get("guide");
-  const direct=["1","matched","constrained","relay","trial","anchor"].includes(preset)&&!SignalReplay.active()&&
+  const places=recordedTrials(PlacesData,"places","Places-72",()=>["Aurora","Clayton","Ward"]);
+  const direct=["1","matched","constrained","relay","trial","anchor","places"].includes(preset)&&!SignalReplay.active()&&
     initialParams.get("try")!=="1"&&initialParams.get("models")!=="1";
   let archive=direct&&!["1","trial"].includes(preset)?preset:"";
   const official=id=>typeof id==="string"&&Object.prototype.hasOwnProperty.call(RecordingData.cases,id);
   const target=initialParams.get("case");
-  const anchor=GuideAnchor.read(initialParams);
-  let linked=archive==="relay"&&GuideRelay.valid(target)||archive==="anchor"&&GuideAnchor.valid(target,anchor.table);
+  // Model and table choices belong to one public study. Never transfer them
+  // to a different study or to an editable session.
+  const recorded=new Map([["anchor",GuideAnchor],["places",places]].map(([id,api])=>
+    [id,{api,source:api.read(id===archive?initialParams:new URLSearchParams())}]));
+  const paired=recorded.get(archive);
+  let linked=archive==="relay"&&GuideRelay.valid(target)||!!paired&&paired.api.valid(target,paired.source.table);
   let relayLang=initialParams.get("set");
   if (relayLang!=="cs"&&relayLang!=="en") relayLang="";
   const relayCode=()=>relayLang||(S.ui==="cs"?"cs":"en");
-  if (archive==="anchor") GuideReview.reset(linked?target:"");
+  if (paired) GuideReview.reset(linked?target:"");
   else if (archive==="relay") GuideReview.reset(GuideRelay.valid(target)?target:"r01","rightNumber");
   else if (archive) GuideReview.reset(official(target)?target:"s09");
   let state=null, result=null, adding=false;
@@ -35,7 +40,8 @@ const GuideUI=(()=>{
       url.searchParams.delete("table");
       url.searchParams.delete("reader");
       if (tab==="guide") url.searchParams.set("guide",archive||(!state&&setup.ab?"trial":"1"));
-      if (archive==="anchor") GuideAnchor.write(url.searchParams,anchor,caseId);
+      const study=recorded.get(archive);
+      if (study) study.api.write(url.searchParams,study.source,caseId);
       else if (archive==="relay") {
         url.searchParams.set("set",relayCode());
         if (GuideRelay.valid(caseId)) url.searchParams.set("case",caseId);
@@ -46,8 +52,9 @@ const GuideUI=(()=>{
   function showArchive(key) {
     const target=archive&&key?GuideReview.selected():"";
     archive=key;
-    if(key==="anchor") {
-      anchor.code=anchor.code||(S.ui==="cs"?"cs":"en");
+    if(recorded.has(key)) {
+      const {source}=recorded.get(key);
+      source.code=source.code||(S.ui==="cs"?"cs":"en");
       GuideReview.reset();
     } else if(key==="relay") {
       relayLang=relayCode();
@@ -162,9 +169,11 @@ const GuideUI=(()=>{
       el("strong","",t.relayOpen)),"guide-relay",()=>showArchive("relay"),"guide-archive guide-relay","arrow");
     const example=button(el("span","guide-archive-text",bdi("Anchor-72 II","ltr"),
       el("strong","",t.anchorOpen)),"guide-anchor",()=>showArchive("anchor"),"guide-archive guide-anchor","arrow");
+    const census=button(el("span","guide-archive-text",bdi("Places-72","ltr"),
+      el("strong","",t.placesOpen)),"guide-places",()=>showArchive("places"),"guide-archive guide-places","arrow");
     const intro=heading(setup.ab?t.trialTitle:t.testTitle,setup.ab?t.trialIntro:t.testLead);
     main.append(intro,el("div","guide-layout",el("div","stack",form,openTest(),DecisionUI.gridPicker(),GuideHistory.panel()),
-      el("div","stack",data,example,relay,recorded)));
+      el("div","stack",data,census,example,relay,recorded)));
   }
   function controls() {
     const items=el("section","guide-files",group(button(t.saveTest,"guide-save",saveTest,"outline","down"),
@@ -266,19 +275,26 @@ const GuideUI=(()=>{
   }
   function screen(main) {
     main.classList.add("guide-main");
-    if (archive==="anchor") {
-      anchor.code=anchor.code||(S.ui==="cs"?"cs":"en");
+    if (recorded.has(archive)) {
+      const {source,api}=recorded.get(archive);
+      source.code=source.code||(S.ui==="cs"?"cs":"en");
       const change=(key,value,id)=>{
         const selected=GuideReview.selected();
-        anchor[key]=value;
-        GuideReview.reset(GuideAnchor.valid(selected,anchor.table)?selected:"");
+        source[key]=value;
+        GuideReview.reset(api.valid(selected,source.table)?selected:"");
         paint(id,true);
       };
       const begin=blank=>confirmReplace(!!state||pendingSetup(),()=>{
         archive="";setup.ab=true;
         navigate("guide");install(blank);
       });
-      GuideAnchor.show(main,{...anchor},linked,change,()=>showArchive(""),begin);
+      const focus=id=>{
+        if(!api.valid(id,source.table)) return;
+        GuideReview.reset(id);
+        linked=true;
+        paint("",true);
+      };
+      api.show(main,{...source},linked,change,()=>showArchive(""),begin,focus);
       linked=false;
     } else if (archive==="relay") {
       relayLang=relayCode();

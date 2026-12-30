@@ -2,7 +2,7 @@
 
 [Česky](review.cs.md) · [A/B trials](prompt-trials.md) · [CI checks](ci.md) · [Recorded evidence](../experiments/anchor/RESULTS.md)
 
-**1.7 preview.** Open the local `Veritas-Languages.html`, choose **Test AI** and open the recorded **Anchor-72 II** comparison. Expand **Results by group**. The app works offline. The figures come from the stored first replies released with 1.6.
+Open the local `Veritas-Languages.html`, choose **Test AI** and open the recorded **Anchor-72 II** comparison. Expand **Results by group**. The app works offline. The figures come from the stored first replies released with 1.6.
 
 | Same questions | Prompt A | Prompt B | Newly correct | Lost | Net |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -58,4 +58,8 @@ python -BS -m veritas.world trial --table examples/review/places.csv --columns c
 - **Sensitivity** reports the range of the change in exact percentage points when omitting one entire table at a time across readers and languages. For one table it removes one lookup plus its conflict control, or one missing selector, with all repetitions. A single block has no range. No attempt is dropped from the actual score.
 - **Recommendation** prioritizes new strict or visible unsupported numbers, new evidence errors on a correct value, worse validity and hidden declines. A tie still needs inspection of individual changes. A gain limited to recovered invalid replies, a targeted retest, remaining invalid or visible risky replies, a small sample, losses or fragile gains calls for more testing. The strongest recommendation is an independent retest. Use the [explicit policy checks](ci.md) for your own requirements.
 
-All percentages encoded with the `_bp` suffix use hundredths of a percentage point. Round halfway away from zero. The [prospective Places-72 protocol](../experiments/places/PROTOCOL.md) has its own fixed study rule and no new responses in this preview.
+All percentages encoded with the `_bp` suffix use hundredths of a percentage point. Round halfway away from zero.
+
+## Compare real place names
+
+Open **Places-72** and choose **Show a conflict with equal values**. In the Aurora table both rows say 1,643. For case **a12** the Minnesota code and the Texas label disagree. Both citations are required and no number is justified. Try the same case with a different model or language. The [216-pair report](../experiments/places/RESULTS.md) uses the [registered study rule](../experiments/places/PROTOCOL.md) for the entire sample. This is separate from the diagnostic for the 12 pairs currently selected.

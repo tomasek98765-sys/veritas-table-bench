@@ -115,9 +115,16 @@ def deliver(path, parts):
         if os.name == "posix":
             out.chmod(0o700)
         for name, body in {**parts, "SHA256SUMS": inventory(parts)}.items():
-            dest = out / name
-            dest.parent.mkdir(mode=0o700, exist_ok=True)
-            with private_file(dest) as stream:
+            # A replay can include tests/reader/table/language/test.json.
+            # Create each missing level privately, including intermediate folders.
+            relative = Path(name)
+            if relative.anchor or ".." in relative.parts or not relative.name:
+                raise ValueError("use relative output names inside the export")
+            folder = out
+            for component in relative.parts[:-1]:
+                folder = folder / component
+                folder.mkdir(mode=0o700, exist_ok=True)
+            with private_file(folder / relative.name) as stream:
                 stream.write(body)
 
 

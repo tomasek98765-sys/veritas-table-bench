@@ -6,22 +6,23 @@ import subprocess
 import unittest
 
 from tools.verify_release import check_anchor
-from tools.world import anchor, guide, relay
+from tools.world import anchor, guide, places, relay
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class AnchorDelivery(unittest.TestCase):
-    def replay(self, previous, current):
-        before = json.dumps([previous, current], sort_keys=True)
-        code = guide.replay_script(previous, current)
+    def replay(self, previous, current, latest=None):
+        expected = [previous, current, latest if latest is not None else {"sessions": {}}]
+        before = json.dumps(expected, sort_keys=True)
+        code = guide.replay_script(previous, current, latest)
         self.assertNotIn("</script", code.lower())
-        self.assertEqual(json.dumps([previous, current], sort_keys=True), before)
-        code += "\nprocess.stdout.write(JSON.stringify([RelayData, AnchorData]));"
+        self.assertEqual(json.dumps(expected, sort_keys=True), before)
+        code += "\nprocess.stdout.write(JSON.stringify([RelayData, AnchorData, PlacesData]));"
         restored = subprocess.run(["node", "-"], input=code.encode(), capture_output=True,
                                   check=True, timeout=30)
-        self.assertEqual(json.loads(restored.stdout), [previous, current])
+        self.assertEqual(json.loads(restored.stdout), expected)
 
     @unittest.skipUnless(shutil.which("node"), "requires Node")
     def test_literal_storage_preserves_unparseable_and_incomplete_replies(self):
@@ -31,8 +32,16 @@ class AnchorDelivery(unittest.TestCase):
                     {"sessions": {"custom": {"outputs": [examples, examples]}}})
 
     @unittest.skipUnless(shutil.which("node"), "requires Node")
-    def test_both_published_studies_survive_the_browser_round_trip(self):
-        self.replay(relay.build(), anchor.build())
+    def test_strictly_literal_dictionary_across_all_three_archives(self):
+        rare = [str(i) + '~64. " .~"__proto__' for i in range(1100)]
+        rare += ['~0.', '~9000.', 'z', '_', '-', '🛰', '~1.~2.', '""', '١٢', '\\', 'x</script>']
+        self.replay({"languages": {"en": {"outputs": [rare[:63]]}}},
+                    {"sessions": {"custom": {"outputs": [rare[63:66]]}}},
+                    {"sessions": {"custom": {"outputs": [rare[66:], rare[::-1]]}}})
+
+    @unittest.skipUnless(shutil.which("node"), "requires Node")
+    def test_all_published_studies_survive_the_browser_round_trip(self):
+        self.replay(relay.build(), anchor.build(), places.build())
 
     def test_check_archive_without_executing_a_single_file_from_it(self):
         scope = ROOT / "experiments/anchor"

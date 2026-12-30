@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 <details>
 <summary>Ke stažení</summary>
 
-Veritas **1.6.0** · Rozbal ZIP a otevři uvedený soubor.
+Veritas **1.7.0** · Rozbal ZIP a otevři uvedený soubor.
 
-- [Aplikace offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) → **Veritas-Languages.html**
-- [Všech 12 sad otázek (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
+- [Aplikace offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) → **Veritas-Languages.html**
+- [Všech 12 sad otázek (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
 
 Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další soubory a kontrolní součty](docs/downloads.md#jak-ověřit-stažený-soubor)
 
@@ -76,13 +76,15 @@ Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovan�
 
 ## Jak otestovat vlastní AI
 
-> V soukromé verzi **1.7.0rc1** najdeš [rozbor dokončených testů](docs/review.cs.md) a [plán nové studie](experiments/places/PROTOCOL.md#česky). Veřejně je pořád ke stažení 1.6.0. Pro novou studii zatím nemáme odpovědi modelů.
-
 **[Vyzkoušej vlastní AI](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=1#cs)** · Začni třemi otázkami pro jeden až pět modelů. Každé zadání pošli do nového chatu a vlož první odpověď beze změn. V grafu vyber chybu a zkontroluj citované řádky. Přehled si ulož jako HTML nebo PDF.
 
 [Porovnat pokyny A/B](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#cs) · [Změnil pokyn výsledek?](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=cs#cs) · [Anchor-72 II · EN/CS](experiments/anchor/RESULTS.cs.md)
 
 Stejnému modelu pošli původní a upravené zadání. Uvidíš, které odpovědi se zlepšily, které se zhoršily a kdy chybné ID skrylo nepodložené číslo. Chybné případy si můžeš uložit jako soukromý test. [Místní spuštění v aplikaci Ollama nebo LM Studio](docs/prompt-trials.cs.md).
+
+[Stejné číslo, různá místa](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&set=cs#cs) · [Places-72 · EN/CS](experiments/places/RESULTS.cs.md) · [Rozbor podle skupin](docs/review.cs.md)
+
+Na otázku o obci Aurora v Minnesotě odpověděl Qwen3 8B správným číslem **1 643**, ale navíc citoval Auroru v Texasu. Obě obce mají stejný odhad počtu obyvatel. [Přehraj si českou otázku](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#cs) a podívej se, jak se po změně pokynu změnila citace. Studie obsahuje 216 dvojic prvních odpovědí tří místních modelů.
 
 [Prohlédnout pět modelů na stejném testu](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=cs#cs) · [Relay-48 · EN/CS · Q8_0](experiments/relay/RESULTS.cs.md)
 
@@ -111,7 +113,7 @@ Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --
 
 > V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
 
-[Kontroly v CI a JUnit](docs/ci.cs.md) · [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
+[Kontroly v CI a JUnit](docs/ci.cs.md) · [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 
 </details>
 

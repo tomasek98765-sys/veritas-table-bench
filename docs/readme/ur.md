@@ -38,10 +38,10 @@
 <details>
 <summary>ڈاؤن لوڈ</summary>
 
-ورژن **1.6.0** · فائلیں ZIP سے نکالیں اور نیچے دی گئی فائل کھولیں۔
+ورژن **1.7.0** · فائلیں ZIP سے نکالیں اور نیچے دی گئی فائل کھولیں۔
 
-- [آف لائن ایپ (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-Languages-1.6.0.zip) ← **Veritas-Languages.html**
-- [سوالوں کے تمام 12 مجموعے (ZIP, 26 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
+- [آف لائن ایپ (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-Languages-1.7.0.zip) ← **Veritas-Languages.html**
+- [سوالوں کے تمام 12 مجموعے (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) ← <span dir="ltr">**index.html** (EN) · **index.cs.html** (CS)</span>
 
 سورس کوڈ GitHub پر **Source code (zip)** میں ملتا ہے۔ [دیگر فائلیں اور چیک سم (انگریزی)](../../docs/downloads.md)
 
@@ -82,6 +82,8 @@
 
 [ہدایات کا A/B موازنہ](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=trial#ur) · [کیا ہدایت مددگار رہی؟](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#ur) · [Anchor-72 II · EN/CS](../../experiments/anchor/RESULTS.md) · [Ollama یا LM Studio کے ساتھ مقامی طور پر چلائیں (EN)](../../docs/prompt-trials.md)
 
+[ایک ہی عدد، مختلف مقامات](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&set=en#ur) · [Places-72 · EN/CS](../../experiments/places/RESULTS.md)
+
 [ایک ہی ٹیسٹ میں پانچ ماڈل دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=relay&set=en#ur) · [Relay-48 · EN/CS · Q8_0](../../experiments/relay/RESULTS.md)
 
 [ریکارڈ شدہ موازنہ دیکھیں](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=constrained#ur) · [اے آئی کا ایک جواب جانچیں](https://tomasek98765-sys.github.io/veritas-table-bench/?try=1#ur) · [ایک جیسے سوالات پر چار ماڈل · Meter-24 (EN/CS)](https://tomasek98765-sys.github.io/veritas-table-bench/meters/)
@@ -113,7 +115,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > ایک [الگ ٹیسٹ میں Qwen3-1.7B (انگریزی)](../../experiments/gguf/corrections.md) نے **B06** کی درست قدر <span dir="ltr">**−0.120 m**</span> لکھی۔ آخر میں ایک اضافی علامتِ اقتباس کی وجہ سے JSON درست نہیں رہا اور Veritas نے حوالے کی جانچ سے پہلے ہی جواب مسترد کر دیا۔
 
-[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/veritas_table_bench-1.6.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
+[جانچ کے اصول](../../docs/scoring.md) · [Lab کی رہنمائی](../../docs/lab.md) · [ماڈل منسلک کریں](../../docs/python-reader.md) · [مطالعے کی منصوبہ بندی](../../docs/fresh-study.md) · [نتائج جمع کرائیں](../../docs/submissions.md) · [آزمائشوں کا موازنہ](../../docs/paired-review.md) · [Python کے لیے wheel پیکیج](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/veritas_table_bench-1.7.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/SHA256SUMS) · [فائل START.html کا سورس کوڈ](../../START.html)
 
 </details>
 

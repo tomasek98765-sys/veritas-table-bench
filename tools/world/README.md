@@ -1,6 +1,6 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.7.0rc1 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
+Veritas 1.7.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
 ## Compare up to five models
 
@@ -18,6 +18,8 @@ In **Test AI** choose **Compare prompts A/B**. Use one model with fixed settings
 Start each side in a fresh conversation. Keep the unedited first reply, including a Markdown fence or extra lines. The scorer expects a single JSON line. Select gains, losses and newly unsupported numbers. A number can disappear from the count when B becomes invalid. Check these transitions even if neither side passed. Hints about question and row IDs only describe visible text. They never repair an answer.
 
 Choose **Save failures as a new test** for one side. The private file retains the table, instruction, target questions and paired controls. It omits past replies, model names and the scoring key. Reopen it like a saved test. The totals include controls to preserve linked lookups and conflicts, and all four variants in a stability test. The filtered set is unsuitable for estimating general performance, so it has no history panel.
+
+Choose **Same number, different places** to open **Places-72**. Three configurations answered 72 Czech and English questions for each instruction, using selected U.S. Census Bureau estimates for 2025. **Show a conflict with equal values** jumps to a question where a number alone cannot settle which row to cite. Change the model or the question language to inspect the same case. Download one selection or open a fresh test with no prior replies.
 
 Under **Did the instruction help?**, select a model, table and question language to inspect 12 recorded pairs from Anchor-72 II. Check the 360-pair total separately. **Try with your own model** opens the same inputs with no replies.
 

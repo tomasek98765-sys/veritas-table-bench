@@ -77,7 +77,8 @@ def check(files, *, more_guides=(), extra_pages=(), citations=None):
                 home = {"index.html": "en", "index.cs.html": "cs"}.get(name)
                 guide = {"guides/review.html": "en", "guides/review.cs.html": "cs"}.get(name)
                 allowed = {f"languages/Veritas-Languages.html?guide=trial#{home}",
-                           f"languages/Veritas-Languages.html?guide=anchor&set={home}#{home}"} if home else set()
+                           f"languages/Veritas-Languages.html?guide=anchor&set={home}#{home}",
+                           f"languages/Veritas-Languages.html?guide=places&set={home}#{home}"} if home else set()
                 if guide:
                     allowed.add("../languages/Veritas-Languages.html" + REVIEW_EXAMPLE + guide)
                 require(download is None and href in allowed, f"unexpected guide link in {name}")

@@ -33,6 +33,8 @@ class InternationalCoverage(unittest.TestCase):
         original = inventory()["cs"]
         for key, field, before, replacement in (
             ("guide", "reviewCandidate", "B", "A"), ("guide", "wasHidden", "A", "B"),
+            ("guide", "placesAll", "216", "360"), ("guide", "placesNote", "2025", "2026"),
+            ("guide", "placesDesign", "A", "B"), ("guide", "placesNote", "JSON", "CSV"),
             ("guide", "wilsonNote", "95", "99"), ("guide", "smallWarning", "5", "4"),
             ("guide", "archiveNote", "48", "84"), ("guide", "report", "HTML", "TXT"),
             ("guide", "mapError", "128", "256"), ("guide", "shortSet", "3", "7"),
@@ -54,7 +56,7 @@ class InternationalCoverage(unittest.TestCase):
         self.assertEqual(manifest["sample"]["pairs"], 91)
         self.assertEqual(manifest["distinct_requests"], 4704)
         self.assertEqual(manifest["question_instruction_track_combinations"], 392)
-        self.assertEqual(set(manifest["guide_labels"].values()), {216})
+        self.assertEqual(set(manifest["guide_labels"].values()), {221})
         self.assertEqual(set(manifest["replay_labels"].values()), {51})
         self.assertEqual(set(manifest["web_labels"].values()), {43})
         self.assertEqual(set(manifest["interface_labels"].values()), {130})

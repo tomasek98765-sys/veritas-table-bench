@@ -6,12 +6,12 @@
 
 | Co chceš udělat | Kde začít | Co potřebuješ |
 | --- | --- | --- |
-| Vyzkoušet otázky nebo vlastní CSV ve 14 jazycích | Rozbal **Veritas-Languages-1.6.0.zip** a otevři **Veritas-Languages.html** | Moderní prohlížeč s JavaScriptem |
-| Procházet studie v češtině nebo angličtině | Rozbal **Veritas-1.6.0.zip** a otevři **index.cs.html** | Moderní prohlížeč |
+| Vyzkoušet otázky nebo vlastní CSV ve 14 jazycích | Rozbal **Veritas-Languages-1.7.0.zip** a otevři **Veritas-Languages.html** | Moderní prohlížeč s JavaScriptem |
+| Procházet studie v češtině nebo angličtině | Rozbal **Veritas-1.7.0.zip** a otevři **index.cs.html** | Moderní prohlížeč |
 | Porovnat dva systémy a zkoumat důkazy | **Lab.py** v hlavní složce ZIPu | Python 3.10+ |
-| Použít jeden přenosný přehled | **Veritas-1.6.0.html** | Prohlížeč s JavaScriptem |
-| Nainstalovat příkazové nástroje | **veritas_table_bench-1.6.0-py3-none-any.whl** | Python 3.10+ a pip |
-| Pracovat se zdrojovým kódem | **developer/** nebo zdrojové soubory v1.6.0 | Python 3.10+ a knihovny pro vybrané testy |
+| Použít jeden přenosný přehled | **Veritas-1.7.0.html** | Prohlížeč s JavaScriptem |
+| Nainstalovat příkazové nástroje | **veritas_table_bench-1.7.0-py3-none-any.whl** | Python 3.10+ a pip |
+| Pracovat se zdrojovým kódem | **developer/** nebo zdrojové soubory v1.7.0 | Python 3.10+ a knihovny pro vybrané testy |
 
 Malý ZIP obsahuje jediný soubor HTML, který funguje i bez připojení. V celém ZIPu ho najdeš jako **languages/Veritas-Languages.html**. Při prvním otevření se použije první podporovaný jazyk z nastavení prohlížeče. Pokud žádný nevyhovuje, aplikace se otevře anglicky. Jazyk změníš v horní nabídce. Pokud prohlížeč povolí místní úložiště, zapamatuje si ruční volbu jazyka. Po volbě **Uložit skóre** v něm zůstane i název řady, čas, otisk zadání a výsledky. Uvidí je také ostatní uživatelé stejného profilu prohlížeče. Volba **Smazat historii** tyto záznamy odstraní a ponechá volbu jazyka. Před zavřením si ulož práci. Uložený soubor obsahuje tabulku i odpovědi. Před předáním samotných zadání zkontroluj, zda některý řádek neobsahuje citlivé údaje.
 
@@ -21,7 +21,7 @@ Celý ZIP obsahuje vícejazyčnou aplikaci, původní české a anglické návod
 
 ## Zkontroluj stažený soubor před spuštěním
 
-Porovnej SHA-256 celého ZIPu s otiskem pro stejný název souboru v důvěryhodném záznamu vydání. V PowerShellu použij `Get-FileHash Veritas-1.6.0.zip -Algorithm SHA256`, na macOS `shasum -a 256 Veritas-1.6.0.zip` a na Linuxu `sha256sum Veritas-1.6.0.zip`. Kdo může změnit soubor, může změnit i přiložený otisk. Ulož důvěryhodnou kopii očekávané hodnoty odděleně.
+Porovnej SHA-256 celého ZIPu s otiskem pro stejný název souboru v důvěryhodném záznamu vydání. V PowerShellu použij `Get-FileHash Veritas-1.7.0.zip -Algorithm SHA256`, na macOS `shasum -a 256 Veritas-1.7.0.zip` a na Linuxu `sha256sum Veritas-1.7.0.zip`. Kdo může změnit soubor, může změnit i přiložený otisk. Ulož důvěryhodnou kopii očekávané hodnoty odděleně.
 
 Potom celý ZIP rozbal do prázdné složky. V ní spusť první příkaz. Pro druhý příkaz dosaď za `INTERNAL` nezávisle uložený SHA-256 souboru **SHA256SUMS uvnitř ZIPu**. Liší se od otisku ZIPu i od otisku vnějšího seznamu čtyř souborů ke stažení.
 
@@ -48,12 +48,12 @@ Samostatné cvičení se čtyřmi řádky přepočítáš příkazem `python -BS
 
 ## Zachovej starší práci
 
-- Soukromá ukázka 1.7.0rc1 doplňuje [souhrnný rozbor](review.cs.md) a podporu až 200 řádků. Pro soubory nad původní limity použij novější aplikaci. Názvy stažitelných souborů výše odpovídají stabilní 1.6.0.
-- Veritas 1.6 načte uložené testy AI z verzí 1.4 a 1.5. Běžné testy pro jeden či dva modely dál ukládá ve formátu v1. Větší porovnání a testy odolnosti používají v2. Samostatná vícejazyčná plocha nadále přijímá dva soubory odpovědí.
+- Verze 1.7.0 doplňuje [souhrnný rozbor](review.cs.md) a podporu až 200 řádků. Pro soubory nad původní limity použij novější aplikaci.
+- Veritas 1.7 načte uložené testy AI z verzí 1.4, 1.5 a 1.6. Běžné testy pro jeden či dva modely dál ukládá ve formátu v1. Větší porovnání a testy odolnosti používají v2. Samostatná vícejazyčná plocha nadále přijímá dva soubory odpovědí.
 - Porovnání pokynů a výběr dřívějších chyb vyžadují verzi 1.6 a formát `veritas-prompt-trial-v1`. Ulož původní soubor i otisk celého porovnání. Pro `verify-local` uchovej také prázdný test a celou složku běhu. Podrobný postup je v **languages/README.cs.md**.
 - Zálohuj původní vstupy, první odpovědi, plány, otisky zadání a výsledků. Každou verzi ulož do jiné složky. Rozpracovaný sběr dokonči s nástroji, se kterými začal.
 - Interaktivní přehled v JSON a registrovaná studie mají odlišný účel. Přehled přebírá číslo vydání. Registrované studie stále používají jádro **0.3.0**. Změna pravidel hodnocení by vyžadovala samostatné měření.
-- Přehled přijímá podporované verze od 0.2.0 do 1.7.0rc1 včetně uvedených vývojových verzí a kandidátů řady 0.3.0. Použij **Ověřit a otevřít** nebo `python -m veritas restore saved.json --out runs/restored` ve zdrojové složce. Pro ručně sestavené otázky a data z PDF uchovej odpovídající původní sadu. Zadej ji pomocí `--suite` a uveď původní formát zdroje. Skóre se přepočítá z odpovědí. Při neznámé verzi nebo neshodě otázek použij původní prostředí.
+- Přehled přijímá podporované verze od 0.2.0 do 1.7.0 včetně uvedených vývojových verzí a kandidátů řady 0.3.0. Použij **Ověřit a otevřít** nebo `python -m veritas restore saved.json --out runs/restored` ve zdrojové složce. Pro ručně sestavené otázky a data z PDF uchovej odpovídající původní sadu. Zadej ji pomocí `--suite` a uveď původní formát zdroje. Skóre se přepočítá z odpovědí. Při neznámé verzi nebo neshodě otázek použij původní prostředí.
 - Dokončené porovnání z Lab 0.9.0 ověř s uloženými otisky projektu a výsledku. U starších záznamů vynech `--return-sha256`. U nových plánovaných běhů [zaznamenej oba otisky](returns.cs.md) před odevzdáním.
 - Při doplnění dalšího jazyka zachovej původní zadání a identifikátory dvojic. Připrav samostatnou sadu, nezávisle ověř každý překlad, zkontroluj překryv a předem popiš jazykové podmínky. Nové výsledky počítej odděleně od dvojic CS/EN.
 

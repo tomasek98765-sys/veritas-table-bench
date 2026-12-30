@@ -128,7 +128,8 @@ def _roundtrip(ctx, errors, start, lang):
 
 
 def _prompt_links(ctx, errors, start, lang):
-    for query, control in (("guide=trial", "#trial-note-1"), (f"guide=anchor&set={lang}", "#anchor-save")):
+    for query, control in (("guide=trial", "#trial-note-1"), (f"guide=anchor&set={lang}", "#anchor-save"),
+                           (f"guide=places&set={lang}", "#places-tie")):
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(type(e).__name__))
         page.on("console", lambda m: errors.append("console error") if m.type == "error" else None)
@@ -182,7 +183,7 @@ def check(folder):
     app = (folder / LANGUAGE_APP).read_bytes()
     require(app == (Path(__file__).resolve().parents[1] / "Veritas-Languages.html").read_bytes(),
             "use the matching trusted language workspace")
-    for query in ("guide=trial", "guide=anchor&set=cs", "guide=anchor&set=en"):
+    for query in ("guide=trial", "guide=anchor&set=cs", "guide=anchor&set=en", "guide=places&set=cs", "guide=places&set=en"):
         files[ORIGIN + LANGUAGE_APP + "?" + query] = app
     files[ORIGIN + LANGUAGE_APP + REVIEW_EXAMPLE.removesuffix("#")] = app
     errors, requests, checks = [], [], []
@@ -210,8 +211,8 @@ def check(folder):
                 ctx.close()
         finally:
             browser.close()
-    require(len(requests) == 22 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
-    print(f"Both menu languages and {len(WIDTHS)} widths passed, including prompt trials, the group review and Anchor-72 case f08.")
+    require(len(requests) == 26 and not errors and checks[0] == checks[1], "unexpected requests or different runs")
+    print(f"Both menu languages and {len(WIDTHS)} widths passed, including prompt trials, Places-72, the group review and Anchor-72 case f08.")
     print("Offline CSV, export, fresh import and rescore match Python.")
     print("Suite SHA-256", checks[0])
 

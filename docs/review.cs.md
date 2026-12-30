@@ -2,7 +2,7 @@
 
 [English](review.md) · [Porovnání A/B](prompt-trials.cs.md) · [Kontroly pro CI](ci.cs.md) · [Uložené výsledky](../experiments/anchor/RESULTS.cs.md)
 
-**Ukázka 1.7.** Otevři místní soubor `Veritas-Languages.html`, vyber **Test AI** a načti uložené porovnání **Anchor-72 II**. Rozbal **Výsledky podle skupiny**. Připojení není potřeba. Čísla pocházejí z prvních odpovědí uložených ve verzi 1.6.
+Otevři místní soubor `Veritas-Languages.html`, vyber **Test AI** a načti uložené porovnání **Anchor-72 II**. Rozbal **Výsledky podle skupiny**. Připojení není potřeba. Čísla pocházejí z prvních odpovědí uložených ve verzi 1.6.
 
 | Stejné otázky | Pokyn A | Pokyn B | Nově správně | Ztráty | Změna |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -58,4 +58,8 @@ python -BS -m veritas.world trial --table examples/review/places.csv --columns c
 - **Citlivost** ukazuje rozpětí změn v procentních bodech po vynechání vždy jedné tabulky u všech čtenářů a jazyků. U jediné tabulky se postupně vynechá celá dvojice vyhledání a rozporu, případně jedna otázka na chybějící údaj včetně všech opakování. U jediné skupiny rozpětí nelze určit. Ve skutečném skóre zůstávají všechny pokusy.
 - **Doporučení** upozorňuje hlavně na nová nepodložená čísla, nové chybné citace u správné hodnoty, zhoršení platnosti nebo ztráty uvnitř skupin. Při shodě celkového skóre se mohou změnit jednotlivé chyby. Zisk pouze po neplatných výstupech, cílený výběr, zbývající rizika, malý vzorek, ztráty či nestálé zlepšení vyžadují další ověření. Nejsilnějším doporučením je zkouška na nezávislých datech. Vlastní meze nastavíš přes [kontroly pro CI](ci.cs.md).
 
-Hodnoty s příponou `_bp` jsou v setinách procentního bodu. Poloviny zaokrouhlujeme od nuly. [Plán Places-72](../experiments/places/PROTOCOL.md#česky) má vlastní rozhodovací pravidlo. V této ukázce nejsou nové odpovědi ze studie.
+Hodnoty s příponou `_bp` jsou v setinách procentního bodu. Poloviny zaokrouhlujeme od nuly.
+
+## Porovnej skutečné obce
+
+Otevři **Places-72** a zvol **Ukázat rozpor se stejnou hodnotou**. V tabulce Aurora je u obou stejnojmenných obcí 1 643 obyvatel. U otázky **a12** se kód Minnesoty neshoduje s názvem obce v Texasu. Odpověď musí citovat oba řádky a neuvádět číslo. Přepni model nebo jazyk a prohlédni si stejný případ. [Studie 216 dvojic](../experiments/places/RESULTS.cs.md) se řídí [zveřejněným pravidlem](../experiments/places/PROTOCOL.md#česky) pro celý vzorek. Rozbor právě zobrazených 12 dvojic hodnotí jen tento výběr.

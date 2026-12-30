@@ -206,6 +206,8 @@ def main():
     from .check_analysis import verify as verify_analysis
     from .check_trials import verify as verify_trials
     from .check_anchor import verify as verify_anchor
+    from .check_places import verify as verify_places
+    from experiments.places.replay import checked as places_results
     from experiments.anchor.verify import checked as anchor_results
     from .check_relay import reference, verify as verify_relay
     from playwright.sync_api import sync_playwright
@@ -213,6 +215,7 @@ def main():
     words = labels()
     registered = reference(checked())
     anchor = anchor_results()
+    places = places_results()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=shutil.which("google-chrome")
                                      or shutil.which("chromium"), chromium_sandbox=True)
@@ -244,6 +247,7 @@ def main():
                 verify_analysis(browser, data, hosted=hosted)
                 verify_trials(browser, data, hosted=hosted)
                 verify_anchor(browser, data, hosted=hosted, result=anchor)
+                verify_places(browser, data, hosted=hosted, result=places)
                 verify_relay(browser, data, hosted=hosted, registered=registered)
                 print(json.dumps(dict(hosted=hosted, html_sha256=digest(data), browser=browser.version,
                                       languages=list(LANGUAGES), external_requests=0)), flush=True)

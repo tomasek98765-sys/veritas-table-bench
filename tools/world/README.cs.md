@@ -1,6 +1,6 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.7.0rc1 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.7.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
 ## Porovnej až pět modelů
 
@@ -18,6 +18,8 @@ V části **Test AI** zvol **Porovnat pokyny A/B**. Zachovej stejný model a nas
 Pro každou variantu otevři nový chat a zachovej první odpověď včetně Markdownu či řádků navíc. Hodnocení vyžaduje jediný řádek JSON. Projdi získané a ztracené body i nová nepodložená čísla. Číslo může ze statistiky zmizet, když je B neplatné. Zkontroluj i dvojice, kde selhaly obě varianty. Upozornění na záměnu ID popisují viditelný text. Žádnou odpověď neopravují.
 
 Vyber variantu a klikni na **Uložit chyby jako nový test**. Soukromý soubor uchová tabulku, pokyn, výběr chybných otázek a související kontroly. Vynechá původní odpovědi, jména modelů a klíč. Otevři ho jako uložený test. Do celku se počítají i kontroly, aby zůstaly pohromadě přímé dotazy se souvisejícími rozpory a při zkoušce odolnosti všechny čtyři varianty. Výběr podle chyb zkresluje odhad celkové úspěšnosti, proto nemá historii skóre.
+
+Volba **Stejné číslo, různá místa** otevře **Places-72**. Tři konfigurace odpověděly u každého pokynu na 72 českých a anglických otázek nad vybranými odhady amerického Census Bureau pro rok 2025. Tlačítko **Ukázat rozpor se stejnou hodnotou** najde otázku, kde samotné číslo nerozhodne o správné citaci. Přepnutím modelu nebo jazyka otázky zůstaneš u téhož případu. Výběr si můžeš stáhnout nebo otevřít nový test bez předchozích odpovědí.
 
 Pod **Změnil pokyn výsledek?** vyber model, tabulku a jazyk otázek. Otevřeš 12 zaznamenaných dvojic z Anchor-72 II. Souhrn celé studie zahrnuje 360 dvojic. Volba **Vyzkoušet na vlastním modelu** otevře stejná zadání bez odpovědí.
 

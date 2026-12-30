@@ -1,8 +1,16 @@
-# Veritas Table Bench 1.6.0 · Offline studies
+# Veritas Table Bench 1.7.0 · Offline studies
 
 [Česky](research.cs.md) · [Districts-576](../experiments/districts/README.md) · [Signal-48](../experiments/signal48/README.md) · [Paired Qwen2.5 study](../experiments/matched/README.md)
 
-**Working with the 1.7.0rc1 preview?** Use the [offline group review](review.md) to compare the same archived replies. The download and wheel below refer to the public 1.6.0 package.
+## Places-72
+
+[Replay a conflict](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=smollm3-3b&set=en&case=a12#en) · [Results and raw replies](../experiments/places/RESULTS.md) · [Verify the archive](../experiments/places/README.md) · [Group review](review.md)
+
+The Minnesota and Texas entries for Aurora share the same 2025 population estimate. A citation still has to identify the right state. Three local models answered the same 72 Czech and English questions twice, with the original prompt and with a reminder. Compare the 216 pairs and check for losses and unsupported numbers alongside any gains. The study uses selected U.S. Census Bureau data.
+
+The reminder raised exact passes from **53/216 to 58/216**. Eight pairs improved and three got worse. Qwen3 4B and the Ward table each lost one net pass. Three pairs acquired a newly counted unsupported number. Two already showed a number under the wrong question ID in A. The registered rule keeps A. Neither prompt produced an exact pass on any of the 72 conflict cases in these configurations.
+
+[Replay one gain](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#en) in the Czech questions. Qwen3 8B gave 1,643 people both times. Its [first answer to A](../experiments/places/original/L/journal.jsonl#L82) cited Minnesota and Texas together. Its [first answer to B](../experiments/places/original/L/journal.jsonl#L142) cited only the [requested Minnesota row](../experiments/places/reference.jsonl#L41). A number-only check would accept both replies.
 
 ## Anchor-72 II
 
@@ -28,11 +36,12 @@ Download [Districts-576.html](demo/Districts-576.html) and open it locally. On G
 
 ## One download
 
-Download [**Veritas-1.6.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.6.0/Veritas-1.6.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP includes the examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
+Download [**Veritas-1.7.0.zip**](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.7.0/Veritas-1.7.0.zip) and extract the entire folder. Open **index.html** for English or **index.cs.html** for Czech. GitHub’s automatic source ZIP includes the examples under **docs/demo/**. The prepared download adds both home pages, interactive reviews and the [original release](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v0.3.0).
 
 | Goal | Start in the research ZIP |
 | --- | --- |
 | Practice or test your CSV in 14 languages | **languages/Veritas-Languages.html** · The original study questions and results retain their recorded languages. |
+| Check a citation on a real table | **languages/Veritas-Languages.html** → **Test AI** → **Places-72**. Select **Show a conflict with equal values**. |
 | Compare five local models | **languages/Veritas-Languages.html** → **Test AI** → **Relay-48**. Select a metric and bar to inspect an answer. Switch the order or wording while keeping the same target. |
 | Replay the 99.32 kPa citation error | **languages/Veritas-Languages.html** → **Replay the AI error** · Start with s09 or s10, then compare s32, s15 and s05. All 48 questions are available. See **developer/docs/replay-case.md** for the terminal commands. |
 | Try three questions | **explore/FirstSteps.html** |
@@ -56,7 +65,7 @@ Download [**Veritas-1.6.0.zip**](https://raw.githubusercontent.com/tomasek98765-
 | Set up a new comparison | **guides/fresh-study.html** |
 | Compare word order or remove one municipality | **explore/Filters.html** · **guides/filters.html** |
 | Import existing data without sending a request | **guides/batch-responses.html** |
-| Install 1.6.0 or review the original release | **share/veritas_table_bench-1.6.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
+| Install 1.7.0 or review the original release | **share/veritas_table_bench-1.7.0-py3-none-any.whl** for the current CLI. The 0.3.0 wheel is beside it and the original ZIP is in **audit/**. |
 
 Keep [**CREDIT-NAMES.txt**](../experiments/names/CREDIT.txt) alongside **Names-240.zip**. Keep [**CREDIT-BEROUN.txt**](../experiments/cells/CREDIT.txt) alongside **Beroun-576.zip** and **Placement-768.zip**. These share the same 12 municipalities. Keep [**CREDIT-MUNICIPALITIES.txt**](../experiments/filters/CREDIT.txt) alongside **Filters-756.zip** and **Order-1512.zip**. These share the same 55 source rows. Keep **CREDIT.txt** alongside **Districts-576.zip**. The [data credit](../experiments/districts/CREDIT.txt) describes the two Czech Statistical Office editions, the 100 selected cells and the changes. The Territories pilot has its own [credit](../examples/study/territories/README.md). Never give the full collection, source tree, reports or answer keys to a reader.
 
@@ -88,7 +97,7 @@ The [retrospective citation check](criteria.md) is a separate audit. Rebuild it 
 
 ## Build from source
 
-In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. This source checkout builds the 1.7.0rc1 package and dashboard. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
+In a clean Git checkout, place the [0.3.0 ZIP and wheel](collection.md#rebuild-from-the-companion-git-checkout) in **../frozen/**. The full download contains both under **audit/** and **share/**. Install pip, setuptools 77.0.3 or later and wheel in the build environment first. The builder works offline, checks the original artifacts and rebuilds all nine reports. This source checkout builds the 1.7.0 package and dashboard. The study version in plans, sessions and study reports still identifies the unchanged 0.3.0 engine.
 
 ~~~sh
 python -B -m tools.public_release --baseline ../frozen --out runs/release

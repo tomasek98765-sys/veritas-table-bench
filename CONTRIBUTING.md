@@ -15,6 +15,8 @@ For a problem with your own table, reproduce it with fictional rows before shari
 
 ## Report a prompt comparison
 
+For [Places-72](experiments/places/RESULTS.md), pick a public case, such as [a12](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=places&table=aurora&reader=smollm3-3b&set=en&case=a12#en), and specify the selected model, question language and instruction A or B. Link the original journal line and the expected source rows. Include the SHA-256 printed by `python -BS -m experiments.places.replay`. If a number appears under the wrong question ID, it remains a failed reply. Note whether your observation concerns the strict or visible count.
+
 Open [Anchor-72](https://tomasek98765-sys.github.io/veritas-table-bench/?guide=anchor&set=en#en) and select the model, table, question language and case. Copy its public URL. Specify which instruction and field you dispute. A row ID in the question field and the right number with a wrong citation are distinct failures. Include the relevant input row and the expected interpretation.
 
 For an independent [prompt trial](docs/prompt-trials.md), document the exact model and runtime, any format constraint, both instructions, the two packet digests, the combined trial digest, counts for every outcome and any interruptions. Separate a replication from a selected subset of past failures. Never submit private journals, credentials or sensitive rows. A local receipt verifies file consistency and cannot attest to model identity.

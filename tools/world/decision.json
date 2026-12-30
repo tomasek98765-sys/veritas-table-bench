@@ -41,7 +41,12 @@
     "gridOrder": "R a T číslují čtenáře a tabulky podle prvního výskytu. Skupiny se překrývají, nesčítej je.",
     "gridFile": "Vybrat soubory testů",
     "gridDetail": "Výsledky podle skupiny",
-    "gridClear": "Zavřít porovnání"
+    "gridClear": "Zavřít porovnání",
+    "placesOpen": "Stejné číslo, různá místa",
+    "placesAll": "Celá studie · 216 dvojic",
+    "placesDesign": "Tři místní modely, tři tabulky, dva jazyky. A používá původní zadání. B připomíná pravidla pro ID otázky a citace.",
+    "placesNote": "První odpovědi na otázky o vybraných odhadech počtu obyvatel USA pro rok 2025 od U.S. Census Bureau. Gramatika omezuje výstup na formát JSON. Zde můžeš porovnat pokyny. Výsledky nejsou žebříčkem modelů.",
+    "placesTie": "Ukázat rozpor se stejnou hodnotou"
   },
   "de": {
     "qualifier": "Namenszusatz (optional)",
@@ -85,7 +90,12 @@
     "gridOrder": "R und T nummerieren Leser und Tabellen nach erstem Auftreten. Gruppen überschneiden sich. Nicht summieren.",
     "gridFile": "Testdateien wählen",
     "gridDetail": "Ergebnisse nach Gruppe",
-    "gridClear": "Vergleich schließen"
+    "gridClear": "Vergleich schließen",
+    "placesOpen": "Gleiche Zahl, andere Orte",
+    "placesAll": "Gesamte Studie · 216 Paare",
+    "placesDesign": "Drei lokale Modelle, drei Tabellen und zwei Sprachen. A nutzt die ursprüngliche Anweisung. B erinnert zusätzlich an die Frage-ID und die Regeln für Quellenangaben.",
+    "placesNote": "Erste Antworten zu ausgewählten Bevölkerungsschätzungen des U.S. Census Bureau für 2025. Eine Grammatik beschränkt die Ausgabe auf JSON. Die Ergebnisse dienen dem Vergleich der Anweisungen. Für eine Rangliste ist die Stichprobe zu klein.",
+    "placesTie": "Widerspruch bei gleichen Werten zeigen"
   },
   "en": {
     "qualifier": "Label qualifier (optional)",
@@ -129,7 +139,12 @@
     "gridOrder": "R and T number readers and tables in order of first appearance. Groups overlap. Do not add them.",
     "gridFile": "Select test files",
     "gridDetail": "Results by group",
-    "gridClear": "Clear comparison"
+    "gridClear": "Clear comparison",
+    "placesOpen": "Same number, different places",
+    "placesAll": "Full study · 216 pairs",
+    "placesDesign": "Three local models, three tables and two languages. A uses the original prompt. B adds a reminder about the question ID and citation rules.",
+    "placesNote": "First replies on selected 2025 population estimates from the U.S. Census Bureau. A grammar constrains the JSON output. Use the results to compare instructions. The sample is too narrow to rank models.",
+    "placesTie": "Show a conflict with equal values"
   },
   "es": {
     "qualifier": "Dato para distinguir nombres (opcional)",
@@ -173,7 +188,12 @@
     "gridOrder": "R y T numeran lectores y tablas por orden de aparición. Los grupos se solapan. No los sumes.",
     "gridFile": "Elegir archivos de prueba",
     "gridDetail": "Resultados por grupo",
-    "gridClear": "Cerrar comparación"
+    "gridClear": "Cerrar comparación",
+    "placesOpen": "Misma cifra, distintos lugares",
+    "placesAll": "Estudio completo · 216 pares",
+    "placesDesign": "Tres modelos locales, tres tablas y dos idiomas. A usa la instrucción original. B añade un recordatorio sobre el ID de la pregunta y las reglas de citación.",
+    "placesNote": "Primeras respuestas sobre una selección de estimaciones de población de 2025 de la Oficina del Censo de EE. UU. Una gramática limita la salida al formato JSON. La muestra sirve para comparar instrucciones y es demasiado pequeña para clasificar modelos.",
+    "placesTie": "Ver un conflicto con valores iguales"
   },
   "fr": {
     "qualifier": "Précision sur le nom (facultative)",
@@ -217,7 +237,12 @@
     "gridOrder": "R et T numérotent lecteurs et tableaux par ordre d’apparition. Les groupes se recoupent, ne pas les additionner.",
     "gridFile": "Choisir les fichiers de test",
     "gridDetail": "Résultats par groupe",
-    "gridClear": "Fermer la comparaison"
+    "gridClear": "Fermer la comparaison",
+    "placesOpen": "Même chiffre, lieux différents",
+    "placesAll": "Étude complète · 216 paires",
+    "placesDesign": "Trois modèles locaux, trois tableaux et deux langues. A utilise la consigne initiale. B ajoute un rappel sur l’identifiant de la question et les règles de citation.",
+    "placesNote": "Premières réponses sur une sélection d’estimations de population du Bureau du recensement des États-Unis pour 2025. Une grammaire impose le format JSON. Cet échantillon permet de comparer les consignes. Il est trop restreint pour classer les modèles.",
+    "placesTie": "Voir un conflit entre valeurs égales"
   },
   "pt": {
     "qualifier": "Complemento do nome (opcional)",
@@ -261,7 +286,12 @@
     "gridOrder": "R e T numeram leitores e tabelas por ordem de aparição. Os grupos se sobrepõem. Não os some.",
     "gridFile": "Selecionar arquivos de teste",
     "gridDetail": "Resultados por grupo",
-    "gridClear": "Fechar comparação"
+    "gridClear": "Fechar comparação",
+    "placesOpen": "Mesmo número, locais diferentes",
+    "placesAll": "Estudo completo · 216 pares",
+    "placesDesign": "Três modelos locais, três tabelas e dois idiomas. A usa a instrução original. B acrescenta um lembrete sobre o ID da pergunta e as regras de citação.",
+    "placesNote": "Primeiras respostas sobre estimativas populacionais selecionadas do Departamento do Censo dos EUA para 2025. Uma gramática restringe a saída ao formato JSON. A amostra serve para comparar instruções e é pequena demais para classificar os modelos.",
+    "placesTie": "Ver conflito com valores iguais"
   },
   "ru": {
     "qualifier": "Уточнение названия (необязательно)",
@@ -305,7 +335,12 @@
     "gridOrder": "R и T нумеруют читателей и таблицы по первому появлению. Группы пересекаются. Не суммируйте их.",
     "gridFile": "Выбрать файлы тестов",
     "gridDetail": "Результаты по группам",
-    "gridClear": "Закрыть сравнение"
+    "gridClear": "Закрыть сравнение",
+    "placesOpen": "Одинаковые числа, разные города",
+    "placesAll": "Всё исследование · 216 пар",
+    "placesDesign": "Три локальные модели, три таблицы и два языка. A использует исходную инструкцию. B добавляет напоминание об идентификаторе вопроса и правилах указания источников.",
+    "placesNote": "Первые ответы по выбранным оценкам численности населения Бюро переписи США за 2025 год. Грамматика ограничивает вывод форматом JSON. Выборка позволяет сравнить инструкции, но слишком мала для рейтинга моделей.",
+    "placesTie": "Показать противоречие при равных значениях"
   },
   "zh": {
     "qualifier": "名称限定信息（可选）",
@@ -349,7 +384,12 @@
     "gridOrder": "R 和 T 按首次出现的顺序为读取器和表格编号。分组有重叠，请勿相加。",
     "gridFile": "选择测试文件",
     "gridDetail": "分组结果",
-    "gridClear": "关闭比较"
+    "gridClear": "关闭比较",
+    "placesOpen": "数字相同，地点不同",
+    "placesAll": "完整研究 · 216 对",
+    "placesDesign": "三个本地模型、三张表、两种语言。A 使用原始提示。B 额外提醒模型注意问题 ID 和引用规则。",
+    "placesNote": "针对美国人口普查局 2025 年人口估计数据中部分记录的首次回答。语法规则将输出限制为 JSON 格式。样本可用于比较提示，但范围太小，无法对模型进行排名。",
+    "placesTie": "查看数值相同的冲突"
   },
   "ja": {
     "qualifier": "名称の補足（任意）",
@@ -393,7 +433,12 @@
     "gridOrder": "R と T は読み手と表に初出順で付けた番号です。グループは重なるので合計しないでください。",
     "gridFile": "テストファイルを選択",
     "gridDetail": "グループ別の結果",
-    "gridClear": "比較を閉じる"
+    "gridClear": "比較を閉じる",
+    "placesOpen": "同じ数値、異なる場所",
+    "placesAll": "研究全体 · 216 組",
+    "placesDesign": "ローカルモデルは3種類、表は3つ、言語は2つです。A は元の指示を使います。B は質問 ID と引用規則についての注意を加えます。",
+    "placesNote": "米国国勢調査局による 2025 年の推計人口から一部を選び、各質問への初回回答を記録しました。文法規則で出力を JSON に制限しています。指示を比較するための標本で、モデルを順位付けするには範囲が狭すぎます。",
+    "placesTie": "同じ数値で内容が矛盾する例を見る"
   },
   "hi": {
     "qualifier": "नाम की अतिरिक्त पहचान (वैकल्पिक)",
@@ -437,7 +482,12 @@
     "gridOrder": "R और T पहली बार आने के क्रम में पाठकों और तालिकाओं के अंक हैं। समूहों में दोहराव है। इन्हें न जोड़ें।",
     "gridFile": "परीक्षण फ़ाइलें चुनें",
     "gridDetail": "समूह के अनुसार नतीजे",
-    "gridClear": "तुलना बंद करें"
+    "gridClear": "तुलना बंद करें",
+    "placesOpen": "संख्या एक, जगहें अलग",
+    "placesAll": "पूरा अध्ययन · 216 जोड़े",
+    "placesDesign": "तीन स्थानीय मॉडल, तीन तालिकाएँ और दो भाषाएँ। A में मूल निर्देश है। B में प्रश्न की आईडी और उद्धरण के नियम भी याद दिलाए गए हैं।",
+    "placesNote": "अमेरिकी जनगणना ब्यूरो के 2025 के चुनिंदा जनसंख्या अनुमानों से जुड़े पहले उत्तर। व्याकरण आउटपुट को JSON तक सीमित रखता है। यह नमूना निर्देशों की तुलना के लिए है। मॉडलों की रैंकिंग के लिए यह बहुत छोटा है।",
+    "placesTie": "एक जैसे मानों में विरोध देखें"
   },
   "bn": {
     "qualifier": "নামের অতিরিক্ত পরিচয় (ঐচ্ছিক)",
@@ -481,7 +531,12 @@
     "gridOrder": "R ও T প্রথম উপস্থিতি অনুযায়ী পাঠক ও সারণির নম্বর। দলে পুনরাবৃত্তি আছে। যোগ করবেন না।",
     "gridFile": "পরীক্ষার ফাইল বাছুন",
     "gridDetail": "দল অনুযায়ী ফল",
-    "gridClear": "তুলনা বন্ধ করুন"
+    "gridClear": "তুলনা বন্ধ করুন",
+    "placesOpen": "একই সংখ্যা, ভিন্ন স্থান",
+    "placesAll": "পুরো গবেষণা · 216 জোড়া",
+    "placesDesign": "তিনটি স্থানীয় মডেল, তিনটি সারণি ও দুটি ভাষা। A মূল নির্দেশনা ব্যবহার করে। B প্রশ্নের আইডি ও উদ্ধৃতির নিয়মও মনে করিয়ে দেয়।",
+    "placesNote": "মার্কিন জনগণনা ব্যুরোর 2025 সালের কয়েকটি জনসংখ্যা প্রাক্কলন নিয়ে প্রথম উত্তর। ব্যাকরণ আউটপুটকে JSON বিন্যাসে সীমিত রাখে। এই নমুনা দিয়ে নির্দেশনার তুলনা করা যায়। মডেলগুলোর ক্রম নির্ধারণের জন্য এটি খুবই ছোট।",
+    "placesTie": "সমান মানের ক্ষেত্রে বিরোধ দেখুন"
   },
   "id": {
     "qualifier": "Pembeda nama (opsional)",
@@ -525,7 +580,12 @@
     "gridOrder": "R dan T menomori pembaca dan tabel sesuai urutan kemunculan pertama. Kelompok bertumpang tindih. Jangan dijumlahkan.",
     "gridFile": "Pilih berkas uji",
     "gridDetail": "Hasil per kelompok",
-    "gridClear": "Tutup perbandingan"
+    "gridClear": "Tutup perbandingan",
+    "placesOpen": "Angka sama, tempat berbeda",
+    "placesAll": "Seluruh studi · 216 pasangan",
+    "placesDesign": "Tiga model lokal, tiga tabel, dan dua bahasa. A memakai instruksi awal. B menambahkan pengingat tentang ID pertanyaan dan aturan rujukan.",
+    "placesNote": "Jawaban pertama untuk beberapa estimasi populasi tahun 2025 dari Biro Sensus AS. Tata bahasa membatasi keluaran ke format JSON. Sampel ini cocok untuk membandingkan instruksi dan terlalu kecil untuk memeringkat model.",
+    "placesTie": "Lihat konflik dengan nilai yang sama"
   },
   "ar": {
     "qualifier": "مميّز الاسم (اختياري)",
@@ -569,7 +629,12 @@
     "gridOrder": "يرقّم R وT القراء والجداول بترتيب أول ظهور. تتداخل المجموعات فلا تجمعها.",
     "gridFile": "اختيار ملفات الاختبار",
     "gridDetail": "النتائج حسب المجموعة",
-    "gridClear": "إغلاق المقارنة"
+    "gridClear": "إغلاق المقارنة",
+    "placesOpen": "العدد واحد والأماكن مختلفة",
+    "placesAll": "الدراسة كاملة · 216 زوجًا",
+    "placesDesign": "ثلاثة نماذج محلية وثلاثة جداول ولغتان. يستخدم A التعليمات الأصلية. يضيف B تذكيرًا بمعرّف السؤال وقواعد الاستشهاد.",
+    "placesNote": "الإجابات الأولى عن مجموعة مختارة من تقديرات مكتب الإحصاء الأمريكي لعدد السكان لعام 2025. تقيّد القواعد المخرجات بتنسيق JSON. تتيح العينة مقارنة التعليمات وهي أصغر من أن تصلح لترتيب النماذج.",
+    "placesTie": "عرض تعارض بين قيم متساوية"
   },
   "ur": {
     "qualifier": "نام کی اضافی پہچان (اختیاری)",
@@ -613,6 +678,11 @@
     "gridOrder": "R اور T پہلی بار آنے کی ترتیب میں قارئین اور جدولوں کے نمبر ہیں۔ گروہوں میں تکرار ہے۔ انہیں جمع نہ کریں۔",
     "gridFile": "جانچ کی فائلیں چنیں",
     "gridDetail": "گروہ کے لحاظ سے نتائج",
-    "gridClear": "موازنہ بند کریں"
+    "gridClear": "موازنہ بند کریں",
+    "placesOpen": "ایک ہی عدد، مختلف مقامات",
+    "placesAll": "مکمل مطالعہ · 216 جوڑے",
+    "placesDesign": "تین مقامی ماڈل، تین جدولیں اور دو زبانیں۔ A میں اصل ہدایت ہے۔ B میں سوال کی شناخت اور حوالوں کے اصول بھی یاد دلائے گئے ہیں۔",
+    "placesNote": "امریکی مردم شماری بیورو کے 2025 کے منتخب آبادی کے تخمینوں پر پہلے جوابات۔ قواعد نتیجے کو JSON تک محدود رکھتے ہیں۔ اس نمونے سے ہدایات کا موازنہ کیا جا سکتا ہے۔ ماڈلوں کی درجہ بندی کے لیے یہ بہت چھوٹا ہے۔",
+    "placesTie": "یکساں قدروں میں تضاد دیکھیں"
   }
 }

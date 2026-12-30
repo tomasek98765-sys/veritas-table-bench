@@ -47,7 +47,10 @@ def check_terms(code, groups):
                         ("schemaHint", "JSON Schema"), ("markdownFence", "Markdown"), ("lineBreaks", "JSON"), ("printReport", "PDF")):
         if term not in help_text[field]:
             raise ValueError(f"{code}: missing technical term in {field}")
-    for field, expected in (("anchorAll", [360]), ("anchorSlice", [12]),
+    if re.findall(r"\b[AB]\b", help_text["placesDesign"]) != ["A", "B"] or "JSON" not in help_text["placesNote"]:
+        raise ValueError(f"{code}: missing Places-72 condition or output constraint")
+    for field, expected in (("placesAll", [216]), ("placesNote", [2025]),
+                            ("anchorAll", [360]), ("anchorSlice", [12]),
                             ("smallWarning", [5]), ("wilsonNote", [95]),
                             ("shortSet", [3]), ("mediumSet", [6]), ("mapError", [3, 128]),
                             ("nameError", [60]), ("archiveNote", [48])):

@@ -76,7 +76,7 @@ python -BS -m veritas.world gate Veritas-test.json --min-exact 90 --max-invalid 
 
 Pro dva až pět modelů přidej `--max-regressions 0`, pokud nechceš přijít ani o jednu dříve správnou odpověď. Do výsledku vstupují všechny otázky. U tří otázek dvě správné na hranici 67 % nestačí.
 
-## Volitelné kontroly v ukázce 1.7
+## Volitelné kontroly ve verzi 1.7
 
 Přepínač `--min-selectors 20` vyžaduje alespoň 20 různých otázek. Více variant a překlady téže otázky počítá jednou. `--max-visible-unsupported 0` zachytí při rozporu nebo chybějících údajích i čísla v jinak platných odpovědích pod chybným ID. `--max-new-visible-unsupported 0` porovná viditelná čísla u prvního a posledního čtenáře a vyžaduje alespoň dva. Ponech i dosavadní přísné kontroly. Chybný formát může riziko skrýt. Nejdřív si projdi [párový rozbor](review.cs.md).
 

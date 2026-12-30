@@ -51,14 +51,14 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertTrue(all((ROOT / path).is_file() for path in collection.ADDITIONS))
 
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "1.7.0rc1")
+        self.assertEqual(__version__, "1.7.0")
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
         self.assertEqual(REPORT_VERSIONS[-15:], (
             STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0",
             "1.3.0", "1.4.0", "1.5.0", "1.6.0", __version__))
-        self.assertEqual(public_release.BASE, "Veritas-1.7.0rc1")
-        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.7.0rc1-py3-none-any.whl")
+        self.assertEqual(public_release.BASE, "Veritas-1.7.0")
+        self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.7.0-py3-none-any.whl")
 
     def test_entry_points_and_layout_are_the_only_changes_to_the_pinned_assets(self):
         for path, (addition, expected) in engine_030.START_LINKS.items():
@@ -135,12 +135,12 @@ class ReleaseBoundary(unittest.TestCase):
     def test_guide_distinguishes_the_complete_zip_from_automatic_source_downloads(self):
         detailed = (ROOT / "docs/downloads.md").read_text(encoding="utf-8")
         for section in detailed.split("## Jak ověřit stažený soubor"):
-            self.assertIn("**Veritas-1.6.0.zip**", section)
+            self.assertIn("**Veritas-1.7.0.zip**", section)
             self.assertIn("**Source code (zip)**", section)
             self.assertIn("/releases/tag/v0.3.0", section)
         for name in ("README.md", "README.cs.md"):
             raw = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn("/downloads/v1.6.0/Veritas-1.6.0.zip)", raw)
+            self.assertIn("/downloads/v1.7.0/Veritas-1.7.0.zip)", raw)
             self.assertIn("**index.cs.html**", raw)
             self.assertIn("**Source code (zip)**", raw)
             self.assertIn("](docs/downloads.md", raw)

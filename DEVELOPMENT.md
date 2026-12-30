@@ -1,20 +1,22 @@
 # Development checks
 
-## 1.7.0rc1 · Offline review preview
+## 1.7.0 · Group review and Places-72
 
-Start with the [recorded review](docs/review.md) or [český návod](docs/review.cs.md). The same archived first replies drive the totals in the CLI and the browser. The [Places-72 design](experiments/places/PROTOCOL.md) is prospective. Its offline verifier checks source tables, prompts and plan without collecting responses.
+Start with the [recorded review](docs/review.md) or [český návod](docs/review.cs.md). The same archived first replies drive the totals in the CLI and the browser. For [Places-72](experiments/places/README.md), `verify` checks the original public design. `replay` validates all first replies, reconstructs the 18 browser tests and compares the resulting totals with the published evidence. Both paths are offline. Run these checks in a clean checkout with Python 3.10+ and use fresh output directories.
 
 ~~~sh
 python -BS -m experiments.places.verify
+python -BS -m experiments.places.replay --out runs/places
+python -BS -m unittest -v tests.test_places_replay tests.test_anchor_delivery
 python -BS -m unittest -v tests.test_world_decision tests.test_world_decision_browser tests.test_world_review_docs tests.test_world_tables
 python -BS -m tools.world.audit
 python -B -m tools.world.check_tables --out runs/table-ui
 python -B -m tools.world.check_decision --out runs/review-ui
 python -B -m tools.world.check_guide
-python -B -m tools.ci_suite --workers 3 --archive-only
+python -B -m tools.ci_suite --workers 3
 ~~~
 
-Node is needed for the browser parity tests. The three interactive checks use Playwright and a sandboxed Chromium. They exercise generated offline and hosted pages locally. Recheck the historical downloads with `python -BS -m tools.check_history ../downloads`. The archive-only suite prints each deferred model test. Keep that count separate. A local preview build takes the same `--archive-only` flag in `tools.public_release`. It writes files to a new local directory without publishing. For a final release rerun the full suite and the independent package checks. Do not mix proof of an offline replay with evidence from new model runs.
+Node is needed for the browser parity tests. The three interactive checks use Playwright and a sandboxed Chromium. They exercise generated offline and hosted pages locally. Recheck the historical downloads with `python -BS -m tools.check_history ../downloads`. For development without model dependencies, `--archive-only` lists every deferred test. It is also available on `tools.public_release`. For a final release use the full suite and the independent package checks. Replaying a journal never adds a new observation. The [operator notes](experiments/places/OPERATOR.md) preserve the procedure at registration. Use a separate working directory and distinct identification for any independent run.
 
 ## 1.6.0 · Prompt comparisons and recorded evidence
 

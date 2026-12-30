@@ -76,7 +76,7 @@ python -BS -m veritas.world gate Veritas-test.json --min-exact 90 --max-invalid 
 
 For two to five readers add `--max-regressions 0` to forbid losing a single exact pass. The population is every question in the test. On three questions, even two passes fall short of 67%.
 
-## Optional review checks in the 1.7 preview
+## Optional review checks in 1.7
 
 With a completed test, add `--min-selectors 20` to require at least 20 distinct questions. Repeated presentations and languages count once. `--max-visible-unsupported 0` also checks numbers in otherwise valid responses with wrong IDs on missing or conflicting data. `--max-new-visible-unsupported 0` compares the first and last reader for those visible numbers and requires both readers. Keep the existing strict checks alongside them. A malformed response can conceal a risk. [Read the paired review](review.md) first.
 
