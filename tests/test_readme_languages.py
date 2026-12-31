@@ -29,6 +29,7 @@ DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", re.
 REPO = "tomasek98765-sys/veritas-table-bench"
 DEMO = "https://tomasek98765-sys.github.io/veritas-table-bench/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{PUBLISHED}/"
+PREVIEW = f"https://github.com/{REPO}/releases/tag/v2.0.0-rc1"
 
 
 def read(path):
@@ -69,6 +70,7 @@ class Readmes(unittest.TestCase):
                     allowed.add(f"{DEMO}?guide=anchor&set={question_lang}#{code}")
                     allowed.add(f"{DEMO}?guide=places&set={question_lang}#{code}")
                     if code in ("cs", "en"):
+                        allowed.add(PREVIEW)
                         allowed.add(f"{DEMO}?evidence=p01#{code}")
                         allowed.add(f"{DEMO}?evidence=p02&view=compare#{code}")
                         allowed.add(f"{DEMO}?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#{code}")
@@ -90,6 +92,13 @@ class Readmes(unittest.TestCase):
                         headings = re.findall(r"^#+ (.+)$", read(target), re.M)
                         slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                         self.assertIn(unquote(url.fragment), slugs, (code, href))
+            previews = [name for name, url in LINK.findall(text) if url == PREVIEW]
+            if code in ("cs", "en"):
+                self.assertEqual(previews, ["Studio 2.0.0-rc1"], code)
+                guide = "docs/studio.cs.md" if code == "cs" else "docs/studio.md"
+                self.assertIn(guide, visited, code)
+            else:
+                self.assertEqual(previews, [], code)
             self.assertCountEqual(selected, set(CATALOG) - {code}, code)
             self.assertTrue({"START.html", "Veritas-Languages.html", "examples/astra/answers.tsv",
                              "experiments/districts/CREDIT.txt", "benchmark/gold.jsonl",
