@@ -25,7 +25,9 @@ intentional changes. Never pool timings across different materials. For actual m
 freeze a new [replication directory](experiments/bench20/REPLICA.md) outside the source checkout.
 Do not modify earlier results or resubmit interrupted calls.
 
-For UI checks, use Playwright with sandboxed Chromium. The [CI file](.github/workflows/ci.yml)
+For UI checks, use sandboxed Chromium and install the browser and PDF test dependencies with
+`python -m pip install playwright==1.56.0 -r requirements-pdf.txt`. The review tour reads every
+page of each printed report to check for exposed private data. The [CI file](.github/workflows/ci.yml)
 lists the individual suites. Run `python -B -m tools.studio.language_browser` without `--quick`
 before a release. Exercise the [actual extracted downloads](docs/studio-package.md) as well as a
 source build. A browser fixture does not establish human task completion or support for opening

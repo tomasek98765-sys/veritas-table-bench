@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from copy import deepcopy
 from hashlib import sha256
+from io import BytesIO
 import json
-import subprocess
 
+import pdfplumber
 from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
@@ -49,7 +50,10 @@ def redacted(page, forbidden):
     require(b"Veritas Studio" in blob and all(value.encode() not in blob for value in forbidden),
             "HTML includes private content")
     doc = page.pdf(format="A4", print_background=True)
-    text = subprocess.check_output(["pdftotext", "-layout", "-", "-"], input=doc).decode()
+    with pdfplumber.open(BytesIO(doc)) as pdf:
+        pages = [sheet.extract_text() for sheet in pdf.pages]
+    require(pages and all(part.strip() for part in pages), "empty printed report")
+    text = "\n".join(pages)
     require("Veritas Studio" in text and all(value not in text for value in forbidden), "print contains private data")
     require(page.locator("#safe-print").count() == 0, "print surface left on screen")
     return len(blob), len(doc)

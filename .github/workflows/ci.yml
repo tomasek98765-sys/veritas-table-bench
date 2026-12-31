@@ -161,7 +161,7 @@ jobs:
           python -BS -m experiments.bench20.replica prepare "$RUNNER_TEMP/empty-journal"
       - name: Exercise the UI with sandboxed Chrome and local fixtures only
         run: |
-          python -m pip install playwright==1.56.0
+          python -m pip install playwright==1.56.0 -r requirements-pdf.txt
           for suite in parity first_run browser author_browser review_browser benchmark_browser collection_browser legacy_browser tryout_browser
           do
             python -B -m "tools.studio.$suite"
