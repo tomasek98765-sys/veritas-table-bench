@@ -4,7 +4,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -18,7 +18,7 @@ CASES = ("cite-0100", "read-0014", "gap-0148", "gap-0940", "gap-1000", "calc-077
 
 
 def wait_id(page, case):
-    page.wait_for_function("v=>document.querySelector('#catalog-case-id')?.textContent===v", arg=case)
+    expect(page.locator("#catalog-case-id")).to_have_text(case, timeout=7500)
 
 
 def select(page, case):
@@ -67,7 +67,7 @@ def audit_table(page, case, activate):
     for i, ids in enumerate(key["groups"]):
         if i:
             activate("proof-next")
-            page.wait_for_function("ids=>JSON.stringify([...document.querySelectorAll('#key-ids bdi')].map(e=>e.textContent))===JSON.stringify(ids)",arg=ids)
+            expect(page.locator("#key-ids bdi")).to_have_text(ids, timeout=7500)
         require(page.locator("#key-ids bdi").all_text_contents()==ids, (case,"proof"))
     activate("answer-reference")
     page.locator("#table-verdict.pass").wait_for()

@@ -1,6 +1,6 @@
 # Change log
 
-## 2.0.0rc1 · Unreleased
+## 2.0.0rc1 · Release candidate
 
 - [Open Studio offline](docs/studio.md) in 14 languages. Start with a fictional invoice. See the first unauthorized edit even if the agent later restores the correct balance. [Český průvodce](docs/studio.cs.md)
 - [Build a table task](docs/studio-tables.md) from CSV. Choose evidence and exclusions, inspect the answer key and test alternate answers. A blocked task receives no model grade. Check extraction separately with the [six-format Python exercise](docs/studio-formats.md).

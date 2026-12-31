@@ -33,7 +33,7 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 
 </details>
 
-> **Zkoušíš Studio 2.0.0rc1?** Začni [návodem k místnímu spuštění](docs/studio.cs.md) v této kopii. Odkazy na živou ukázku a stažení zatím vedou na veřejnou verzi 1.9.0.
+> **Vyzkoušej [Studio 2.0.0-rc1](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1).** Rozbal malý ZIP se Studiem a otevři `Veritas-Studio.html`. Příklady najdeš v [českém návodu](docs/studio.cs.md). Živá ukázka a níže uvedené soubory patří ke stabilní verzi 1.9.0.
 
 <details>
 <summary>Ke stažení</summary>

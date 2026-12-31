@@ -2,7 +2,7 @@
 
 [English](studio.md) · [První kroky v prohlížeči](../tools/studio/START-CS.txt)
 
-Tento kandidát 2.0 umožňuje převést chybu v odpovědi nebo v postupu agenta na opakovatelný test.
+[Zkušební verze 2.0.0-rc1](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1) umožňuje převést chybu v odpovědi nebo v postupu agenta na opakovatelný test.
 Pro následující příklady stačí Python 3.10 nebo novější se SQLite. V úplném ZIPu nejdřív přejdi
 do složky `developer`. Příkazy počítají s novými výstupními složkami. Žádný z nich nevyžaduje
 účet ani přístup k internetu. Na Windows můžeš místo `python` použít `py -3`.

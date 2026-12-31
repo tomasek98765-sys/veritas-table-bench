@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -121,7 +121,7 @@ def agent(browser,html):
             activate("rerun")
             page.locator("#finding.fail").wait_for()
             activate("reduce")
-            page.wait_for_function("document.querySelectorAll('#invoices tbody tr').length === 2")
+            expect(page.locator("#invoices tbody tr")).to_have_count(2, timeout=7500)
             reduced=unseal(loads(download(page,"save-reduction")))
             require(len(reduced["reduced"]["rows"])==2 and reduced["runs"]==3 and reduced["reproduction"],"reduction")
             activate("rerun")
@@ -129,7 +129,8 @@ def agent(browser,html):
             for name,(_,expected,_,__,___) in EXAMPLES.items():
                 body=page.locator("#finding").element_handle()
                 page.locator("#scenario").select_option(name)
-                page.wait_for_function("el => !el.isConnected",arg=body)
+                body.wait_for_element_state("hidden")
+                require(body.evaluate("el => !el.isConnected"), "previous finding still attached")
                 page.locator("#finding."+expected).wait_for()
                 layout(page,(width,name))
             upload(page,files["save-project"])

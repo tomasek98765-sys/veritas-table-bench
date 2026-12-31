@@ -5,7 +5,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -80,7 +80,7 @@ def examples(page, mobile):
     page.locator("#cite-row-P1").check()
     page.locator("#proof-next").wait_for()
     activate("proof-next")
-    page.wait_for_function("document.querySelector('#key-ids').innerText.includes('P2')")
+    expect(page.locator("#key-ids")).to_contain_text("P2", use_inner_text=True, timeout=7500)
     page.locator("#cite-mode").select_option("allow")
     require(actual(page, "save-case")["allow"] == ["P1", "P2", "K8", "H7"], "include mode")
     upload(page, work)
@@ -122,14 +122,14 @@ def author(page):
     page.locator("#csv-preview table").wait_for()
     page.locator("#csv-bridge").check()
     staged_input(page, 1, LINKS)
-    page.wait_for_function("document.querySelectorAll('#csv-preview table').length===2")
+    expect(page.locator("#csv-preview table")).to_have_count(2, timeout=7500)
     layout(page, "mapped preview")
     require("SECRET_CELL" not in page.locator("#csv-preview").inner_text(), "unmapped cells")
     require(page.locator("#csv-preview script").count() == 0, "active content")
     page.locator("#csv-apply").click()
     page.locator("#task-block").wait_for()
     page.locator("#table-op").select_option("sum")
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='13.3 kg'")
+    expect(page.locator("#key-value")).to_have_text("13.3 kg", use_inner_text=True, timeout=7500)
     layout(page, "aggregate")
     require(page.locator("#key-ids bdi").all_text_contents() == ["A", "B", "T"], "mapping provenance")
     work = download(page, "save-project")
@@ -143,19 +143,19 @@ def author(page):
     require(not any(k in safe for k in (b"SECRET_CELL", b"Praha", b"kg", b"<script>", b"13.3")),
             "unsafe summary")
     page.locator("#table-selector").select_option("all")
-    page.wait_for_function("!document.querySelector('#mappings')")
+    page.locator("#mappings").wait_for(state="detached")
     require(not actual(page, "save-reader")["links"], "unused join was sent")
     page.locator("#table-selector").select_option("join")
     page.locator("#mappings").wait_for()
     page.locator("#table-match").fill("South")
     page.locator("#table-match").press("Enter")
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='0 kg'")
+    expect(page.locator("#key-value")).to_have_text("0 kg", use_inner_text=True, timeout=7500)
     page.locator("#table-import").click()
     page.locator("#csv-0").fill("město;množství\nPraha;3")
     page.locator("#csv-0-parse").click()
     page.locator("#csv-0-constant").fill("ks")
     page.locator("#csv-apply").click()
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='3 ks'")
+    expect(page.locator("#key-value")).to_have_text("3 ks", use_inner_text=True, timeout=7500)
     require(page.locator("#key-ids").inner_text() == "r2", "generated ID")
     page.locator("#table-import").click()
     page.locator("#csv-0-sample").click()
@@ -163,11 +163,11 @@ def author(page):
     page.locator("#csv-0").fill("other")
     require(page.locator("#csv-apply").is_disabled(), "stale preview")
     page.locator("#csv-cancel").click()
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='3 ks'")
+    expect(page.locator("#key-value")).to_have_text("3 ks", use_inner_text=True, timeout=7500)
     page.locator("#nav-agent").click()
     page.locator("#invoices").wait_for()
     page.locator("#nav-studio").click()
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='3 ks'")
+    expect(page.locator("#key-value")).to_have_text("3 ks", use_inner_text=True, timeout=7500)
     return {"joinder": "13.3 kg", "zero": "0 kg", "constant": "3 ks", "generated_id": "r2"}
 
 
@@ -186,7 +186,7 @@ def live_filter(page, mobile):
     field = page.locator("#table-match")
     field.fill("A")
     field.press_sequentially("loe XL")
-    page.wait_for_function("document.querySelector('#key-value')?.innerText==='690 CZK'")
+    expect(page.locator("#key-value")).to_have_text("690 CZK", use_inner_text=True, timeout=7500)
     require(field.evaluate("el => el===document.activeElement && el.selectionStart===7"), "lost caret")
     require(page.locator("#table-verdict").count() == 0, "stale verdict")
     click("answer-reference")
@@ -201,14 +201,14 @@ def live_filter(page, mobile):
 
     field.fill("Aloe XL")
     field.press("Tab")
-    page.wait_for_function("document.activeElement?.id==='table-proof'")
+    expect(page.locator("#table-proof")).to_be_focused(timeout=7500)
     field.fill("Aloe")
     click("answer-value")
     require(page.evaluate("document.activeElement?.id") == "answer-value", "first click lost")
     page.locator("#answer-value").fill("490")
     field.fill("Aloe XL")
     field.fill("Aloe")
-    page.wait_for_function("document.querySelector('#answer-value')?.value==='490'")
+    expect(page.locator("#answer-value")).to_have_value("490", timeout=7500)
     for invalid in ("", " Aloe", "A"*257):
         field.fill(invalid)
         page.locator("#match-problem").wait_for()
@@ -228,7 +228,8 @@ def live_filter(page, mobile):
         el.value='東京';
         el.dispatchEvent(new CompositionEvent('compositionend',{data:el.value}));
     }""")
-    page.wait_for_function("document.querySelector('#key-ids')?.querySelectorAll('bdi').length===0")
+    page.locator("#key-ids").wait_for(state="attached")
+    expect(page.locator("#key-ids bdi")).to_have_count(0, timeout=7500)
     require(actual(page, "save-case")["query"]["match"] == "東京", "composed text lost")
 
 
@@ -242,9 +243,9 @@ def mapping_policy(page, mode):
     if mode == "allow":
         page.locator("#cite-mode").select_option("allow")
     page.locator("#cite-row-U").uncheck()
-    page.wait_for_function("document.querySelector('#key-ids')?.innerText.includes('V')")
+    expect(page.locator("#key-ids")).to_contain_text("V", use_inner_text=True, timeout=7500)
     page.locator("#table-selector").select_option("all")
-    page.wait_for_function("!document.querySelector('#mappings')")
+    page.locator("#mappings").wait_for(state="detached")
     active = actual(page, "save-reader")
     require(active["links"] == [] and b"Cold" not in canonical(active)
             and "U" not in active["exclude"] and "V" not in (active["allow"] or []), "inactive mapping leaked")
@@ -271,11 +272,11 @@ def mapping_policy(page, mode):
     reconnect()
     damaged = dict(private, mapping_exclude=["A"])
     upload(page, canonical(seal(damaged)))
-    page.wait_for_function("document.querySelector('#notice').classList.contains('error')")
+    page.locator("#notice.error").wait_for(state="attached")
     require(not page.locator("#cite-row-U").is_checked(), "invalid mapping overwrote the project")
     empty = new_task([row("X", "No group", "54", "kg")], selector="group", match="G", on_missing="report")
     upload(page, canonical(seal(empty)))
-    page.wait_for_function("document.querySelector('#table-match')?.value==='G'")
+    expect(page.locator("#table-match")).to_have_value("G", timeout=7500)
     require(page.locator("#table-selector").input_value() == "group", "wrong filter on empty groups")
     layout(page, "empty group filter")
 

@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 import subprocess
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -76,7 +76,7 @@ def main():
                 require(unseal(loads(download(page, "review-save"))) == bundle, "raw repeat preservation")
                 require(page.locator("#score-left").inner_text() == "2 / 6", "first attempts")
                 page.locator("#review-filter").select_option("right_only")
-                page.wait_for_function("document.querySelector('#review-case').options.length===2")
+                expect(page.locator("#review-case option")).to_have_count(2, timeout=7500)
                 require(page.locator("#review-case").input_value() == "1", "first B improvement")
                 page.locator("#review-repeat").select_option("1")
                 page.locator("#answer-right .badge.fail").wait_for()
@@ -85,7 +85,7 @@ def main():
                     page.locator("#case-next").tap()
                 else:
                     page.locator("#case-next").press("Enter")
-                page.wait_for_function("document.querySelector('#review-case').value==='5'")
+                expect(page.locator("#review-case")).to_have_value("5", timeout=7500)
                 require(page.locator("#review-repeat").input_value() == "0", "previous repeat persisted")
                 page.locator("#answer-left details").first.locator("summary").click()
                 require(page.locator("#answer-left .turn").count() == 3, "missing receipt")
@@ -101,7 +101,7 @@ def main():
                 page.locator("#notice.error").wait_for()
                 require(page.locator("#review-case").input_value() == "5", "invalid input replaced the workspace")
                 page.locator("#review-filter").select_option("ungraded")
-                page.wait_for_function("document.querySelector('#review-case').value==='4'")
+                expect(page.locator("#review-case")).to_have_value("4", timeout=7500)
                 page.locator("#answer-left .badge.incomplete").wait_for()
                 page.locator("#language").select_option("en")
                 page.locator("html[lang=en]").wait_for()

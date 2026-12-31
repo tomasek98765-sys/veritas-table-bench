@@ -1,4 +1,4 @@
-"""Private Veritas Studio preview. No network access on import or replay."""
+"""Veritas Studio release candidate. No network access on import or replay."""
 from .contracts import Invalid, digest, loads, seal, unseal
 from .ledger import Ledger, evaluate, matches, reader, reply
 

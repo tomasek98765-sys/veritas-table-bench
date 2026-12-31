@@ -4,7 +4,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -32,7 +32,7 @@ def main():
                     else:
                         b.press("Enter")
                 activate("legacy-open")
-                page.wait_for_function("document.activeElement?.id==='old-select'")
+                expect(page.locator("#old-select")).to_be_focused(timeout=7500)
                 layout(page,"recovery")
                 choose(page,inputs[0])
                 page.locator("#old-edit").wait_for()
@@ -40,7 +40,7 @@ def main():
                 if width not in (320,1280):
                     continue
                 page.keyboard.press("Escape")
-                page.wait_for_function("document.activeElement?.id==='legacy-open'")
+                expect(page.locator("#legacy-open")).to_be_focused(timeout=7500)
                 activate("legacy-open")
                 for i in (0, 1, 2, 3, 4, 5, 6, 7, -1):
                     raw = inputs[i]

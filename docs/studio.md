@@ -2,7 +2,7 @@
 
 [Česky](studio.cs.md) · [Browser quick start](../tools/studio/START-EN.txt)
 
-Private 2.0 release candidate. Use Python 3.10+ in the source checkout or the full download’s `developer` folder. These commands do not call a model, a payment service or a remote server.
+For the [2.0.0-rc1 preview](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1), use Python 3.10+ in the source checkout or the full download’s `developer` folder. These commands do not call a model, a payment service or a remote server.
 
 ## Open the offline app
 

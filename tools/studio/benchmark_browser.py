@@ -4,7 +4,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
@@ -32,10 +32,12 @@ def verify_panel(page, stats):
         require(row.locator("td").all_inner_texts() == expected, label)
     page.locator("#exports summary").click()
     layout(page, "opened pilot menu")
-    page.wait_for_function("""() => {
-        const r=document.querySelector('#exports .menu-pop').getBoundingClientRect();
+    menu = page.locator("#exports .menu-pop")
+    menu.wait_for()
+    require(menu.evaluate("""element => {
+        const r=element.getBoundingClientRect();
         return r.left>=0 && r.right<=document.documentElement.clientWidth;
-    }""")
+    }"""), "pilot export menu outside viewport")
     page.locator("#exports summary").press("Escape")
 
 
@@ -58,7 +60,7 @@ def main():
                     else:
                         b.press("Enter")
                 activate("pilot-example")
-                page.wait_for_function("document.querySelector('#review-case')?.value==='9'")
+                expect(page.locator("#review-case")).to_have_value("9", timeout=7500)
                 layout(page, "wrong year")
                 require("154" in page.locator("#answer-left .response-pair").inner_text(), "lost quantity")
                 require("R3" in page.locator("#answer-left .response-pair").inner_text(), "lost citation")
@@ -71,15 +73,14 @@ def main():
                         activate("nav-benchmark")
                         page.locator("#pilot-case").select_option("28")
                         activate("pilot-instruction")
-                        page.wait_for_function("document.querySelector('#review-case')?.value==='28'")
+                        expect(page.locator("#review-case")).to_have_value("28", timeout=7500)
                     expected = cp.analyze(p.compare(study, "small", arm))
                     require(json.loads(download(page, "share")) == expected, "redaction or pairing mismatch")
                     if width == 1280:
                         for i, row in enumerate(study["tasks"]):
                             page.locator("#review-case").select_option(str(i))
-                            page.wait_for_function("(id)=>document.querySelector('.task-review .ref')?.textContent===id || "
-                                                   "document.querySelector('.task-review .caption bdi')?.textContent===id",
-                                                   arg=row["item"]["task"]["id"])
+                            expect(page.locator(".task-review .caption bdi.ref")).to_have_text(
+                                row["item"]["task"]["id"], timeout=7500)
                             for side, name in (("left", "small"), ("right", arm)):
                                 slot = page.locator("#answer-"+side)
                                 s = row["runs"][name]
