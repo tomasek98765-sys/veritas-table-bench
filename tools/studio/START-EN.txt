@@ -1,0 +1,54 @@
+VERITAS STUDIO   /   Offline guide
+
+Unzip the complete folder first. Open index.html in a current desktop browser,
+or open Veritas-Studio.html directly. No account, installation or internet
+connection is needed for Studio. If a mail or cloud preview shows only text,
+save the file locally and open the saved copy in a browser with JavaScript.
+Try the built-in examples before using a private table.
+
+1   Inspect an agent action
+
+    Open Agent audit. The only permitted change is marking ALFA's F-184 paid.
+    Select step 2. BETA's F-182 was marked paid and then reopened at step 3.
+    The final state is correct, but the history proves the extra write.
+    Choose Run corrected script to compare with a fresh simulation.
+    All invoices are fictional. There is no connection to a payment system.
+
+2   Try a citation
+
+    Open Table Studio and choose Try P1 on the original Aloe example.
+    The value 490 and unit CZK both pass. P1 is archived, so cite P2.
+    Choose Summary without private data to save the scores. Choose Export
+    and Save project instead if you want to resume work on the table.
+    Before editing a rule, save any results that you need to keep.
+
+3   Inspect model evidence
+
+    Compare opens two scripted answers. Benchmark opens recorded outputs
+    from two local Qwen2.5 configurations and one instruction change.
+    The 90 attempts cover 30 of the 5,000 development tasks. Practice opens
+    the larger collection. The 14 interface languages do not translate the
+    original recordings. No model is downloaded or run by this page.
+
+4   Keep control of your files
+
+    Studio keeps the current workspace in this tab. Before closing or
+    refreshing, export a private project and try opening it in a new tab.
+    Projects and traces can contain personal data. Even a reader file
+    contains the input rows. Check every file before sharing.
+    The 1.x button inspects supported saved projects. Keep your original.
+    The classic/index.html page opens the complete earlier 1.9.0 version.
+
+5   Use Python or run a usability session
+
+    The standard-library examples in developer/docs/studio.md use Python
+    3.10 or later. Run them from developer/. An installable wheel is in
+    install/. Models and optional format tools are separate.
+    For a supervised usability session, consult tryout/guide.md first.
+    The participant ZIP in tryout/ contains only Veritas-Studio.html
+    and TASK.txt. The observer keeps OBSERVER.html on a separate screen.
+    Recording is voluntary.
+    No activity or feedback is sent to the project automatically.
+
+Data credits are in CREDIT.txt. The code license and additional notices
+are in developer/LICENSE and developer/NOTICE.md.

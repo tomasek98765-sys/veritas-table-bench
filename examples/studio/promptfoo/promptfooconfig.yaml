@@ -1,0 +1,16 @@
+description: Veritas source checks using two local echo fixtures
+prompts:
+  - '{{submission}}'
+providers:
+  - echo
+defaultTest:
+  assert:
+    - type: python
+      value: file://grade.py
+tests:
+  - description: Permitted source
+    vars:
+      submission: '{"status":"answer","value":"490","unit":"CZK","citations":["P2"]}'
+  - description: Archived source (intentional failure)
+    vars:
+      submission: '{"status":"answer","value":"490","unit":"CZK","citations":["P1"]}'

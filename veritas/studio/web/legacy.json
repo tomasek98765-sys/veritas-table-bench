@@ -1,0 +1,21 @@
+{
+  "old_title":["Open 1.x work","Otevřít práci z 1.x"],
+  "old_choose":["Choose a 1.x file","Vybrat soubor z 1.x"],
+  "old_close":["Close","Zavřít"],
+  "old_intro":["Recover a saved workspace, guided test or prompt comparison. Studio checks the original data and scores complete runs using the 1.9 rules.","Obnov uložený projekt, test s průvodcem nebo porovnání pokynů. Studio ověří původní data a vyhodnotí dokončené běhy podle pravidel 1.9."],
+  "old_types":["JSON up to 12 MiB. For classic report.json files, use Restore in the original dashboard or the Python command.","JSON do 12 MiB. Klasické soubory report.json obnov v původním přehledu nebo příkazem v Pythonu."],
+  "old_wait":["Checking the saved work…","Ověřuji uloženou práci…"],
+  "old_success":["Verified · {rows} rows · {n} questions","Ověřeno · {rows} řádků · {n} otázek"],
+  "old_progress":["{done} of {n} responses","Odpovědí {done} z {n}"],
+  "old_pass":["{n} passed","Úspěšných odpovědí {n}"],
+  "old_partial":["The test is unfinished. You can resume with the original file in 1.9.","Test ještě není dokončený. S původním souborem můžeš pokračovat v 1.9."],
+  "old_copy":["Save the original","Uložit originál"],
+  "old_receipt":["Save the check","Uložit kontrolu"],
+  "old_draft":["Save a 2.0 draft","Uložit návrh pro 2.0"],
+  "old_edit":["Open a copy in Table Studio","Otevřít kopii ve Vlastní tabulce"],
+  "old_explain":["The draft copies the table and asks about its first row. Set your own rules. Previous questions, names and replies stay in the original.","Návrh zkopíruje tabulku a zeptá se na první řádek. Nastav si vlastní pravidla. Původní otázky, jména a odpovědi zůstanou v originálu."],
+  "old_draft_only":["There is work in Table Studio. Save it before opening the draft there.","Ve Vlastní tabulce je rozpracovaná úloha. Před otevřením návrhu ji ulož."],
+  "old_unsupported":["Some fields cannot be copied into Studio exactly. Keep the original and continue in 1.9.","Některá pole nelze přesně přenést. Uchovej originál a pokračuj v 1.9."],
+  "old_privacy":["Keep these files private. Nothing leaves this device.","Soubory uchovej v soukromí. Nic se neodesílá."],
+  "old_error":["Could not verify the file. Check its type, size and original checksum. Your current work is unchanged.","Soubor se nepodařilo ověřit. Zkontroluj typ, velikost a původní kontrolní součet. Rozpracovaná úloha zůstala beze změny."]
+}

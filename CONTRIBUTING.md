@@ -5,6 +5,18 @@ relevant words in the question and identify the source rows that justify your
 answer. For a software bug, include the smallest command or sequence of clicks
 that reproduces it. Use [private reporting](SECURITY.md) for security issues.
 
+## Reproduce a Studio result
+
+For a [development task](experiments/bench20/COLLECTION.md), include the collection ID, task ID,
+Studio version and the disputed value, unit, source or tool event. State the expected outcome and why.
+For your own data, rebuild the example with fictional cells first. A [redacted report](docs/studio-comparison.md)
+can show the failure class. Keep originals, complete traces, journals, private test cases and observer
+notes off the issue tracker. An integrity digest alone cannot establish what model ran.
+
+For a [replication](experiments/bench20/REPLICA.md), report the frozen plan hash, settings, hardware,
+first attempts and ungraded cases. Separate replays, fresh runs and later corrections. For a first-use
+observation, describe the interface obstacle on a clean example and omit all details about the volunteer.
+
 ## Comment on a single question
 
 Open [a case with conflicting evidence](https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s15#en). Under **Feedback on this question**, choose scoring, translation or navigation. Check the public example, open the GitHub draft and describe one thing that was hard to understand. Any language is welcome. GitHub publishes only after you submit. To keep the example private, use [the offline commands](docs/replay-case.md) instead.

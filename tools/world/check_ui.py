@@ -10,7 +10,7 @@ from struct import unpack
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
 from veritas.world import LANGUAGES
@@ -391,7 +391,7 @@ def report_link(tab, code, view):
             and not target.fragment and link.get_attribute("rel") == "noopener noreferrer", "issue link")
     require(parse_qs(target.query) == {
         "template": ["bug_report.yml"],
-        "environment": [f"Veritas {__version__} · GitHub Pages · {view} · {code}"],
+        "environment": [f"Veritas {CLASSIC_VERSION} · GitHub Pages · {view} · {code}"],
         "title": [f"[Demo / {view} / {code}] "]}, code + " safe issue context")
 
 
@@ -581,7 +581,7 @@ def check_feedback_destination(browser, data):
         target = link.get_attribute("href")
         require("PRIVATE" not in target and parse_qs(urlsplit(target).query) == {
             "template": ["demo_feedback.yml"],
-            "context": [f"Veritas {__version__} · Signal-48 · "
+            "context": [f"Veritas {CLASSIC_VERSION} · Signal-48 · "
                         "https://tomasek98765-sys.github.io/veritas-table-bench/?replay=s02&model=own#cs"],
             "title": ["[Signal-48 / s02 / cs / translation] "],
         }, "public details and no other fields")
@@ -925,7 +925,7 @@ def check_feedback(tab, code, case, model):
     """Build the public draft without opening GitHub or submitting an issue."""
     base = "https://tomasek98765-sys.github.io/veritas-table-bench/"
     href = f"{base}?replay={case}" + ("" if model == "qwen" else f"&model={model}") + "#" + code
-    expected = f"Veritas {__version__} · Signal-48 · {href}"
+    expected = f"Veritas {CLASSIC_VERSION} · Signal-48 · {href}"
     tab.evaluate("probe.copy=false")
     tab.locator("#replay-link").click()
     manual = tab.locator("#replay-url")

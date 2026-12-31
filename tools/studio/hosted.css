@@ -1,0 +1,4 @@
+#editions.wrap{display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:4px 24px;margin-top:-10px;padding-block:0 24px}
+#editions a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:.865rem;font-weight:625;text-decoration:underline;text-underline-offset:.2em}
+#editions a:hover{color:var(--deep);text-decoration-thickness:2px}
+@media print{#editions.wrap{display:none}}

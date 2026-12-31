@@ -1,5 +1,37 @@
 # Development checks
 
+## 2.0.0rc1 · Studio
+
+Use an unmodified source checkout. Start with the [English](docs/studio.md) or
+[Czech](docs/studio.cs.md) walk-through. The commands below rebuild keys and replay the recorded
+development evidence locally. They require no account or generation. Use Python 3.10+ with SQLite,
+Node.js for cross-engine checks and a writable temporary directory. For the full set of optional
+format tests, see the [format dependencies](docs/studio-formats.md). Record any skips.
+
+~~~sh
+python -BS -m tools.studio.bridge
+python -BS -m tools.studio.worksheet
+python -BS -m experiments.bench20.collect audit
+python -BS -m experiments.bench20.results
+python -BS -m experiments.bench20.collection
+node tests/studio_collection.cjs
+python -B -m tools.ci_suite --workers 3
+~~~
+
+For a proposed interface change, review the script and stylesheet hashes, the content of both
+[session files](docs/studio-tryout.md) and the generated app. Use
+`python -BS -m tools.studio.worksheet --refresh` to update the observer page after reviewing
+intentional changes. Never pool timings across different materials. For actual model calls,
+freeze a new [replication directory](experiments/bench20/REPLICA.md) outside the source checkout.
+Do not modify earlier results or resubmit interrupted calls.
+
+For UI checks, use Playwright with sandboxed Chromium. The [CI file](.github/workflows/ci.yml)
+lists the individual suites. Run `python -B -m tools.studio.language_browser` without `--quick`
+before a release. Exercise the [actual extracted downloads](docs/studio-package.md) as well as a
+source build. A browser fixture does not establish human task completion or support for opening
+an HTML file in every operating system. Keep private evaluation materials out of the checkout.
+The older checks below describe their original releases. Use the Studio builder for this version.
+
 ## 1.9.0 · Comparing two replies
 
 Use the [English](docs/evidence.md) or [Czech](docs/evidence.cs.md) walkthrough. The 22 pairs are authored separately from the answer key. Cross-check their expected outcomes in `tests/test_evidence_compare.py`. The scorer matches question IDs, checks both sides independently and only compares validated fields. No user answer belongs in the URL or in the copied prompt.

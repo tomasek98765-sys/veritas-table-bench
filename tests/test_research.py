@@ -16,7 +16,7 @@ from experiments.districts import page as district_page
 from experiments.signal48 import page as signal_page
 from tools import collection, collection_guides, collection_links, research, research_page, review_run
 from tools.package_release import write_zip
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.protocol import digest as sha
 
 ROOT = research.ROOT
@@ -51,7 +51,7 @@ class Research(unittest.TestCase):
             self.assertEqual(nav.scripts, 0)
             self.assertTrue({"studies", "develop", "main", "results", "packets"} <= nav.ids)
             links = {a for a, _ in nav.links}
-            self.assertIn(f"Veritas {__version__} · ".encode(), raw)
+            self.assertIn(f"Veritas {CLASSIC_VERSION} · ".encode(), raw)
             self.assertIn(f"languages/Veritas-Languages.html?guide=trial#{lang}", links)
             self.assertIn(f"languages/Veritas-Languages.html?guide=places&set={lang}#{lang}", links)
             self.assertIn(f"languages/Veritas-Languages.html?guide=anchor&set={lang}#{lang}", links)

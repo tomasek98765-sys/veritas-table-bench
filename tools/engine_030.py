@@ -7,7 +7,7 @@ comparison and for packaging the frozen reader.
 
 from __future__ import annotations
 
-from veritas import STUDY_VERSION, __version__
+from veritas import CLASSIC_VERSION, STUDY_VERSION, __version__
 from veritas.protocol import digest
 
 OPERATOR_SHA = {
@@ -57,8 +57,35 @@ STUDY_VERSION = "0.3.0"
 '''
 
 
+# Studio ships alongside the original report and study engines. Only restore
+# the precise version declarations when reconstructing their frozen sources.
+_CLASSIC_PINS = {
+    "veritas/__init__.py": "b6a4d2eb7f8c7864e5000e2c6816905fd5f53c0fc8772a9d5a1661884c14492c",
+    "veritas/archive.py": "8e5397bc5fec7b89bbb86597d7d86e05b4417e1799a246d1e74bc2d461b93812",
+    "veritas/report.py": "7f7c2ddb8526ed671cd709b7cbfb4c20775608404e27242abed667dd367cf75d",
+}
+
+
+def classic_member(path: str, data: bytes) -> bytes:
+    if path not in _CLASSIC_PINS:
+        return data
+    if path == "veritas/__init__.py":
+        version = f'__version__ = "{__version__}"\nCLASSIC_VERSION = '.encode("ascii")
+        if data.count(version) != 1:
+            raise ValueError("unexpected distribution version declaration")
+        data = data.replace(version, b"__version__ = ")
+    else:
+        if data.count(b"CLASSIC_VERSION") != 2 or b"__version__" in data:
+            raise ValueError("unexpected classic report references in " + path)
+        data = data.replace(b"CLASSIC_VERSION", b"__version__")
+    if digest(data) != _CLASSIC_PINS[path]:
+        raise ValueError("different source for the 1.9.0 engine in " + path)
+    return data
+
+
 def original(path: str, data: bytes) -> bytes:
-    if (__version__, STUDY_VERSION) != ("1.9.0", "0.3.0"):
+    data = classic_member(path, data)
+    if (CLASSIC_VERSION, STUDY_VERSION) != ("1.9.0", "0.3.0"):
         raise ValueError("review the study engine before changing release versions")
     if path == "veritas/__init__.py":
         if not data.endswith(VERSION_SPLIT):

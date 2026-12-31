@@ -5,7 +5,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 
 
 REPORTS = (
@@ -93,7 +93,7 @@ def _language(report: dict, lang: str) -> str:
     return f"""
 <article id="{lang}" lang="{lang}">
 <header>
-  <b>Veritas <span>Table Bench</span> <small>{escape(__version__)}</small></b>
+  <b>Veritas <span>Table Bench</span> <small>{escape(CLASSIC_VERSION)}</small></b>
   <nav aria-label="{tr('Language', 'Jazyk')}">
     <a href="#en" lang="en" hreflang="en"{' aria-current="true"' if lang == 'en' else ''}>English</a>
     <a href="#cs" lang="cs" hreflang="cs"{' aria-current="true"' if lang == 'cs' else ''}>Česky</a>

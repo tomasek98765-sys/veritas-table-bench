@@ -1,0 +1,43 @@
+Adapted statistics • Upravené statistické údaje
+Czech Statistical Office (Český statistický úřad, ČSÚ)
+Population of Municipalities, table 3 • Počet obyvatel v obcích, tabulka 3
+Population of municipalities of the Czech Republic as at 1 January.
+Počet obyvatel v obcích České republiky k 1. lednu.
+Retrieved 31 December 2026 • Ověřeno 31. prosince 2026
+
+2024 · product 130072-24 · v1.0, pp. 1–112
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-9vln2prayv
+https://csu.gov.cz/docs/107508/3e00574b-cd53-1cad-359c-b74df951754d/1300722403.pdf?version=1.0
+SHA-256 cc85b893ad992c5c2251726e892fcbd6a4818b1388bc94cc985291c2accb0ef4
+
+2025 · product 130072-25 · v1.0, pp. 1–112
+https://csu.gov.cz/produkty/pocet-obyvatel-v-obcich-rlm0s92pwn
+https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1300722503.pdf?version=1.0
+SHA-256 115cbbe5fe5d6d144c00063f12e20aefcf823342d2efc84e05db6341889f6cd9
+
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu
+
+Column mapping · Převod sloupců
+district, municipality, name = district and municipal codes, municipality name / kód okresu, kód obce, název obce
+total, men, women = population / počet obyvatel, celkem, muži, ženy
+age, age_men, age_women = average age / průměrný věk, celkem, muži, ženy
+
+Veritas converted the two editions to CSV, joined split names, used decimal points,
+added the year and PDF page, selected observations and added labels, units and local IDs.
+We created the questions, comparisons, selected subsets, evidence constraints, joins and
+deliberate omissions. A blank is a withheld value in a task. Different observations for
+different dates or population groups are not errors in the original statistics.
+The fictional invoices have no connection with the described municipalities.
+ČSÚ did not design or endorse this project. Keep this credit with copies and
+derivatives including reader bundles, outside the model conversation.
+
+Veritas převedl obě vydání do CSV, spojil části názvů, použil desetinnou tečku,
+doplnil ročník a číslo strany, vybral údaje a přiřadil popisky, jednotky a místní ID.
+Otázky, porovnání, výřezy, pravidla pro citace, spojení a záměrné vynechání hodnot
+vytvořil Veritas. Prázdná buňka znamená, že jsme údaj v úloze skryli. Odlišné
+hodnoty z různých let nebo skupin obyvatel nejsou chybou původní statistiky.
+Fiktivní faktury nemají s uvedenými obcemi souvislost. ČSÚ projekt nevytvářel
+ani nezaštiťuje. Při dalším šíření ponech u dat a zadání toto uvedení zdroje.
+Modelu ho do samotného dotazu nevkládej.

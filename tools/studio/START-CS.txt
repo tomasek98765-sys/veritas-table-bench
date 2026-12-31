@@ -1,0 +1,54 @@
+VERITAS STUDIO   /   Stručný návod
+
+Nejdřív rozbal celý ZIP. V aktuálním prohlížeči na počítači otevři
+index.cs.html nebo přímo Veritas-Studio.html. Studio nevyžaduje účet,
+instalaci ani připojení k internetu. Pokud náhled e-mailu nebo úložiště
+ukazuje jen text, ulož soubor a otevři ho v prohlížeči s JavaScriptem.
+Než načteš soukromou tabulku, vyzkoušej si vestavěné příklady.
+
+1   Zkontroluj postup agenta
+
+    V části Kontrola agenta má agent označit jako uhrazenou pouze fakturu
+    F-184 firmy ALFA. Vyber druhý krok. Agent změnil fakturu F-182 firmy
+    BETA a ve třetím kroku ji znovu otevřel. Konečný stav sedí, ale historie
+    ukazuje nepovolený zápis. Tlačítkem Spustit opravený postup spusť novou
+    simulaci. Faktury jsou fiktivní a žádná skutečná platba neproběhne.
+
+2   Vyzkoušej citaci
+
+    Otevři záložku Vlastní tabulka. U původní ukázky Aloe zvol Zkusit P1.
+    Číslo 490 i jednotka CZK jsou správně. P1 je v archivu, proto cituj P2.
+    Přes Souhrn bez soukromých dat si ulož hodnocení. Pokud chceš později
+    pokračovat s tabulkou, zvol Export a Uložit projekt. Před změnou pravidel
+    si ulož všechny výsledky, které budeš potřebovat.
+
+3   Projdi si doklady k měření
+
+    V Porovnání najdeš dvě skriptované odpovědi. Benchmark obsahuje původní
+    odpovědi dvou místních konfigurací Qwen2.5 a pokus se změnou pokynu.
+    Celkem 90 pokusů pokrývá 30 z 5 000 vývojových úloh. Další úlohy najdeš
+    v Procvičování. Volba ze 14 jazyků mění rozhraní. Původní záznamy zůstávají
+    ve svém jazyce. Tato stránka žádný model nestahuje ani nespouští.
+
+4   Měj své soubory pod kontrolou
+
+    Studio si práci drží v otevřené kartě. Před zavřením nebo obnovením stránky
+    si ulož soukromý projekt a zkus ho otevřít v nové kartě. Projekty a průběhy
+    mohou obsahovat osobní údaje. Vstup pro model obsahuje použitá data.
+    Každý soubor před sdílením zkontroluj.
+    Tlačítkem 1.x zkontroluješ podporované uložené projekty. Originál si nech.
+    Celou původní verzi 1.9.0 otevřeš přes classic/index.cs.html.
+
+5   Zkus Python nebo zkoušku s dobrovolníky
+
+    Příklady v developer/docs/studio.cs.md spouštěj ze složky developer/
+    pomocí Pythonu 3.10 nebo novějšího. Instalační balíček je v install/.
+    Modely a volitelné nástroje pro další formáty se instalují zvlášť.
+    Před zkouškou s lidmi si přečti tryout/guide.md. ZIP pro dobrovolníka
+    ve složce tryout/ obsahuje jen Veritas-Studio.html a TASK.txt.
+    Formulář OBSERVER.html si nech na své obrazovce.
+    Účast je dobrovolná. Aplikace sama neodesílá údaje o tom,
+    co člověk dělal, ani jeho zpětnou vazbu.
+
+Zdroje dat jsou v CREDIT.txt. Licenci ke kódu a další podmínky najdeš
+v developer/LICENSE a developer/NOTICE.md.

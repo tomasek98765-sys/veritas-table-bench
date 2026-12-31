@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZipInfo
 
 from tools import verify_release as checker
 from tools.package_release import write_wheel
-from veritas import __version__
+from veritas import CLASSIC_VERSION, __version__
 from veritas.protocol import TASK
 
 
@@ -46,8 +46,9 @@ class DownloadVerification(unittest.TestCase):
         self.folder = Path(tmp.name)
         self.manifest = self.folder / "SHA256SUMS"
         self.commit = "1" * 40
-        self.version = __version__
+        self.version = CLASSIC_VERSION
         self.code = f'__version__ = "{self.version}"\nraise RuntimeError("never import downloads")\n'.encode()
+        self.package_code = f'__version__ = "{__version__}"\nraise RuntimeError("never import wheels")\n'.encode()
         self.body = b"fixture request\n"
         self.digest = sha256(self.body).hexdigest()
         mapping = patch.dict(checker.PACKETS, {"Example-1": self.digest}, clear=True)
@@ -58,8 +59,8 @@ class DownloadVerification(unittest.TestCase):
                      "requests.jsonl": self.body, "TASK.txt": TASK.encode()}
 
     def test_release_wheel_is_independent_of_build_umask_and_file_order(self):
-        source = {"veritas/__init__.py": self.code}
-        original = checker.contents(wheel(self.version, self.code))
+        source = {"veritas/__init__.py": self.package_code}
+        original = checker.contents(wheel(__version__, self.package_code))
         outputs = []
         for mode, names in [(0o600, sorted(original)), (0o644, sorted(original, reverse=True))]:
             stream = BytesIO()
@@ -83,9 +84,9 @@ class DownloadVerification(unittest.TestCase):
         self.assertEqual(outputs[0], outputs[1])
 
     def test_unverified_wheel_never_becomes_a_release_file(self):
-        source = {"veritas/__init__.py": self.code}
+        source = {"veritas/__init__.py": self.package_code}
         dest = self.folder / "result.whl"
-        for payload in (wheel(self.version, self.code, valid=False), wheel(self.version, self.code + b"# edit")):
+        for payload in (wheel(__version__, self.package_code, valid=False), wheel(__version__, self.package_code + b"# edit")):
             with self.assertRaises(ValueError):
                 write_wheel(dest, payload, source)
             self.assertFalse(dest.exists())

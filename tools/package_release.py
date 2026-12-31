@@ -86,6 +86,8 @@ def check_source_archive(path: Path, snapshot: dict[str, bytes]) -> int:
 
 
 def build(target, *, archive_only=False):
+    if __version__ != "1.9.0":
+        raise ValueError("the classic builder is frozen at 1.9.0, use python -m tools.studio.package")
     if git("status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("commit or set aside local changes first")
     commit = git("rev-parse", "HEAD").decode().strip()

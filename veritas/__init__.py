@@ -1,6 +1,7 @@
 """Veritas AI · row-level citation tests for document assistants."""
 
-__version__ = "1.9.0"
+__version__ = "2.0.0rc1"
+CLASSIC_VERSION = "1.9.0"
 
 # The version field in study plans and sessions identifies the frozen study
 # engine. Keep it separate from the distribution and interactive report version.

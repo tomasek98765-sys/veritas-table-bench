@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from . import __version__
+from . import CLASSIC_VERSION
 from .data import Suite, write_jsonl
 from .scoring import evaluate
 
@@ -63,7 +63,7 @@ def build_report(suite: Suite, runs: list[tuple[str, list[dict]]], *,
                            separators=(",", ":"), allow_nan=False)
     return {"suite_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
             "changes": _changes(suite.gold, entries),
-            "version": __version__, "source": suite.source, "track": track,
+            "version": CLASSIC_VERSION, "source": suite.source, "track": track,
             "demo": demo, "documents": suite.documents, "cases": cases, "runs": entries}
 
 

@@ -14,7 +14,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from tools.prices import FORMAT, PRICES
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.archive import read_run
 from veritas.data import load_suite
 from veritas.datasets import create_suite, packet_guide
@@ -30,7 +30,7 @@ NODE = os.environ.get("VERITAS_NODE") or shutil.which("node")
 def request(*files, fmt=None, lang="both", track="text"):
     fmt = fmt or CsvFormat()
     return {"tables": [base64.b64encode(f).decode() for f in files],
-            "version": __version__, "guide": packet_guide(track, "csv"),
+            "version": CLASSIC_VERSION, "guide": packet_guide(track, "csv"),
             "columns": fmt.columns, "encoding": fmt.encoding, "delimiter": fmt.delimiter,
             "decimalComma": fmt.decimal_comma, "lang": lang, "track": track}
 

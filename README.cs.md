@@ -33,6 +33,8 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 
 </details>
 
+> **Zkoušíš Studio 2.0.0rc1?** Začni [návodem k místnímu spuštění](docs/studio.cs.md) v této kopii. Odkazy na živou ukázku a stažení zatím vedou na veřejnou verzi 1.9.0.
+
 <details>
 <summary>Ke stažení</summary>
 

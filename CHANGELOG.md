@@ -1,5 +1,13 @@
 # Change log
 
+## 2.0.0rc1 · Unreleased
+
+- [Open Studio offline](docs/studio.md) in 14 languages. Start with a fictional invoice. See the first unauthorized edit even if the agent later restores the correct balance. [Český průvodce](docs/studio.cs.md)
+- [Build a table task](docs/studio-tables.md) from CSV. Choose evidence and exclusions, inspect the answer key and test alternate answers. A blocked task receives no model grade. Check extraction separately with the [six-format Python exercise](docs/studio-formats.md).
+- [Replay a recorded failure](experiments/studio_preview/README.md), reduce it with fresh local trials and turn it into a standalone test. Compare [matched settings](docs/studio-comparison.md) and use the [Agents SDK and Promptfoo examples](docs/studio-adapters.md).
+- Explore [5,000 development tasks](experiments/bench20/COLLECTION.md). The [model pilot](experiments/bench20/README.md) records 90 first attempts on 30 of those tasks. The rest are available for practice and reproducible local testing.
+- Inspect [supported 1.x files](docs/studio-recovery.md) without overwriting them. The [full kit](docs/studio-package.md) retains the original 1.9.0 package. A separate [usability worksheet](docs/studio-tryout.md) supports a supervised trial. Human completion times have yet to be measured.
+
 ## 1.9.0
 
 - [Compare two replies](docs/evidence.md) to any of the 22 English and Czech exercises. Try a prepared pair, edit the source rows or paste two replies. Differences in the value, unit, status and evidence are separate from the verdict. Two different correct proofs can pass together.

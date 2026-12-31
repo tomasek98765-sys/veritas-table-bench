@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import __version__
+from . import CLASSIC_VERSION
 from .data import (
     FIELDS,
     Suite,
@@ -41,7 +41,7 @@ REPORT_VERSIONS = (
     "1.6.0",
     "1.7.0",
     "1.8.0",
-    __version__,
+    CLASSIC_VERSION,
 )
 
 

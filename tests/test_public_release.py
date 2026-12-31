@@ -10,7 +10,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 
 from tools import collection, engine_030, package_operator, public_release, verify_release
-from veritas import STUDY_VERSION, __version__
+from veritas import CLASSIC_VERSION, STUDY_VERSION, __version__, studio
 from veritas.archive import REPORT_VERSIONS
 from veritas.junit import write_junit
 from veritas.protocol import digest, encoded
@@ -51,12 +51,15 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertTrue(all((ROOT / path).is_file() for path in collection.ADDITIONS))
 
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "1.9.0")
+        self.assertEqual(__version__, "2.0.0rc1")
+        self.assertEqual(studio.__version__, __version__)
+        self.assertEqual(CLASSIC_VERSION, "1.9.0")
+        self.assertNotIn(__version__, REPORT_VERSIONS)
         self.assertEqual(STUDY_VERSION, "0.3.0")
         self.assertEqual(example_system("both")["revision"], STUDY_VERSION)
         self.assertEqual(REPORT_VERSIONS[-17:], (
             STUDY_VERSION, "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.1.0", "1.2.0",
-            "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.8.0", __version__))
+            "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.8.0", CLASSIC_VERSION))
         self.assertEqual(public_release.BASE, "Veritas-1.9.0")
         self.assertEqual(public_release.WHEEL, "veritas_table_bench-1.9.0-py3-none-any.whl")
 
@@ -66,6 +69,17 @@ class ReleaseBoundary(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(digest(engine_030.original(path, raw)), expected)
                 for other in (raw + b"\n", raw.replace(addition, b""), raw + addition):
+                    with self.assertRaises(ValueError):
+                        engine_030.original(path, other)
+
+    def test_classic_engine_is_pinned_before_reconstructing_the_study_engine(self):
+        for path, pin in engine_030._CLASSIC_PINS.items():
+            raw = (ROOT / path).read_bytes()
+            with self.subTest(path=path):
+                self.assertEqual(digest(engine_030.classic_member(path, raw)), pin)
+                for other in (raw + b"# changed\n", raw.replace(b"CLASSIC_VERSION", b"__version__", 1)):
+                    with self.assertRaises(ValueError):
+                        engine_030.classic_member(path, other)
                     with self.assertRaises(ValueError):
                         engine_030.original(path, other)
 
@@ -106,11 +120,11 @@ class ReleaseBoundary(unittest.TestCase):
         source["SHA256SUMS"] = verify_release.inventory(source)
         source["evidence/order/results.json"] = b"null"
         with self.assertRaisesRegex(ValueError, "manifest"):
-            verify_release.collection_source(source, __version__, None)
+            verify_release.collection_source(source, CLASSIC_VERSION, None)
         del source["SHA256SUMS"]
         source["SHA256SUMS"] = verify_release.inventory(source)
         with self.assertRaisesRegex(ValueError, "registered content"):
-            verify_release.collection_source(source, __version__, None)
+            verify_release.collection_source(source, CLASSIC_VERSION, None)
 
     def test_nonportable_paths_and_links_in_downloads_are_rejected(self):
         for names in (["dataset", "DataSet"], ["folder:stream"], ["../abc"], ["link"]):

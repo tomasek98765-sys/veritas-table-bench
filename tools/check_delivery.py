@@ -13,7 +13,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.archive import restore
 from .audit_citations import require
 from . import lab_project
@@ -46,7 +46,7 @@ def _cross_check(saved):
         path = Path(work) / "report.json"
         path.write_text(json.dumps(saved), encoding="utf-8")
         fresh, _ = restore(path, path.parent, source="csv", original=None, counts_only=True)
-    require(fresh["version"] == saved["version"] == __version__, "different dashboard version")
+    require(fresh["version"] == saved["version"] == CLASSIC_VERSION, "different dashboard version")
     require(len(fresh["runs"]) == len(saved["runs"]) == 2, "wrong number of rule runs")
     require(len(fresh["cases"]) == 24 and fresh["suite_sha256"] == saved["suite_sha256"],
             "different questions in the browser and the CLI")
@@ -135,7 +135,7 @@ def _prompt_links(ctx, errors, start, lang):
         page.on("pageerror", lambda e: errors.append(type(e).__name__))
         page.on("console", lambda m: errors.append("console error") if m.type == "error" else None)
         page.goto(ORIGIN + start)
-        require(f"Veritas {__version__}" in page.locator(".hero .kicker").text_content(),
+        require(f"Veritas {CLASSIC_VERSION}" in page.locator(".hero .kicker").text_content(),
                 "wrong version on the download landing page")
         page.locator(f'a[href="{LANGUAGE_APP}?{query}#{lang}"]').press("Enter")
         page.locator(control).wait_for(state="visible")

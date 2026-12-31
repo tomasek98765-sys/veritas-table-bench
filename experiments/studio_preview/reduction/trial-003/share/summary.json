@@ -1,0 +1,58 @@
+{
+  "schema": "veritas-summary-v1",
+  "total": 3,
+  "scored": 3,
+  "counts": {
+    "pass": 0,
+    "fail": 3,
+    "incomplete": 0,
+    "blocked": 0
+  },
+  "rows": [
+    {
+      "index": 1,
+      "rule": "table-v1",
+      "origin": "model",
+      "mode": "fresh",
+      "status": "fail",
+      "first": "invalid_reply",
+      "step": 1,
+      "issues": 1,
+      "gaps": 0,
+      "value_ok": null,
+      "unit_ok": null,
+      "citations_ok": null,
+      "task_state": "ready"
+    },
+    {
+      "index": 2,
+      "rule": "table-v1",
+      "origin": "model",
+      "mode": "fresh",
+      "status": "fail",
+      "first": "invalid_reply",
+      "step": 1,
+      "issues": 1,
+      "gaps": 0,
+      "value_ok": null,
+      "unit_ok": null,
+      "citations_ok": null,
+      "task_state": "ready"
+    },
+    {
+      "index": 3,
+      "rule": "table-v1",
+      "origin": "model",
+      "mode": "fresh",
+      "status": "fail",
+      "first": "invalid_reply",
+      "step": 1,
+      "issues": 1,
+      "gaps": 0,
+      "value_ok": null,
+      "unit_ok": null,
+      "citations_ok": null,
+      "task_state": "ready"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"content":{"output":{"completion_tokens":24,"content":"{\"status\":\"answer\",\"value\":\"490\",\"unit\":\"CZK\",\"citations\":[\"P1\"]}","elapsed_ms":10722,"finish":"stop","model":"qwen2.5-0.5b-instruct-q8_0.gguf","prompt_tokens":363},"schema":"veritas-capture-v1"},"schema":"veritas-file-v1","sha256":"fc6455ff921413bf360200efc1f64c81803b5e59ff3bbeff5e412fe4ae8e60a3"}

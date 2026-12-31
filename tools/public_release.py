@@ -8,15 +8,15 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.cli import _new_output
 from veritas.protocol import digest, read_file
 from . import collection, package_release, queue_demo, research, verify_release
 from .audit_citations import require
 
-BASE = "Veritas-" + __version__
-WHEEL = f"veritas_table_bench-{__version__}-py3-none-any.whl"
-LANGUAGE_ZIP = f"Veritas-Languages-{__version__}.zip"
+BASE = "Veritas-" + CLASSIC_VERSION
+WHEEL = f"veritas_table_bench-{CLASSIC_VERSION}-py3-none-any.whl"
+LANGUAGE_ZIP = f"Veritas-Languages-{CLASSIC_VERSION}.zip"
 
 
 def integrate(files, core: Path, commit: str):
@@ -33,7 +33,7 @@ def integrate(files, core: Path, commit: str):
         packet = "reader-tasks/" + task + ".zip"
         require(classic[packet] == files["explore/" + packet], "the original reader packet changed")
 
-    require(classic["BUILD.txt"] == f"Veritas Table Bench {__version__}\nGit commit {commit}\n".encode(),
+    require(classic["BUILD.txt"] == f"Veritas Table Bench {CLASSIC_VERSION}\nGit commit {commit}\n".encode(),
             "inconsistent toolkit commit")
     _, queues = queue_demo.review()
     collection.put(files, "review", queues)
@@ -49,7 +49,7 @@ def integrate(files, core: Path, commit: str):
         anchor = b'<a href="developer/docs/submissions.md">'
         require(files[key].count(anchor) == 1, "missing contributor link")
         label = "Install the Python toolkit" if lang == "en" else "Instalace nástrojů pro Python"
-        link = f'<a href="share/{WHEEL}" download>{label} · {__version__} · wheel</a>'
+        link = f'<a href="share/{WHEEL}" download>{label} · {CLASSIC_VERSION} · wheel</a>'
         tool = "Review tool" if lang == "en" else "Kontrola odpovědí"
         link += f'\n    <a href="review/Veritas-Queue.pyz" download>{tool} · Python</a>'
         files[key] = files[key].replace(anchor, link.encode() + b"\n    " + anchor)

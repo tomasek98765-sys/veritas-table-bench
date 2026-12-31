@@ -1,7 +1,17 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.9.0    /    Source checkout    /    Zdrojové soubory
+Veritas 2.0.0rc1    /    Source checkout    /    Zdrojové soubory
+
+EN  Start in docs/studio.md. In the complete ZIP, open index.html one level up.
+CS  Začni v docs/studio.cs.md. V úplném ZIPu otevři index.cs.html o složku výš.
+
+    python -BS -m veritas.studio.webpage ../Studio.html
+
+EN  The command writes a new offline page with Python 3.10 or later.
+CS  Příkaz vytvoří novou offline stránku. Stačí Python 3.10 nebo novější.
+
+Veritas 1.9.0    /    Classic    /    Původní verze
 
 EN  Veritas-Languages.html → Which rows prove the answer? → Compare two
     Exclude B. Both replies say 10 JPY. Which one can you trust? (docs/evidence.md)

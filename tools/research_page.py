@@ -5,7 +5,7 @@ from __future__ import annotations
 from html import escape
 import json
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.world.catalog import CATALOG
 from . import collection_page as base
 from .audit_citations import require
@@ -210,7 +210,7 @@ def render(lang, data, signal, wheel, order, placement, names):
     more = base.development(lang, wheel).replace('id="develop"', 'id="work"')
     main = f"""<section class="hero">
   <div>
-    <p class="kicker">Veritas {__version__} · {tr("Offline table benchmark", "Test odpovědí nad tabulkami")}</p>
+    <p class="kicker">Veritas {CLASSIC_VERSION} · {tr("Offline table benchmark", "Test odpovědí nad tabulkami")}</p>
     <h1>{tr("Correct age.", "Správný věk.")}<span>{tr("Wrong district.", "Chybný okres.")}</span></h1>
     <p class="intro">{tr("Two small language models both gave the right age for Sokolov. Both cited Cheb. Veritas checks the value, unit and evidence together.",
         "Dva malé jazykové modely uvedly správný věk pro okres Sokolov. Oba citovaly Cheb. Veritas ověřuje hodnotu, jednotku i zdrojový řádek.")}</p>

@@ -15,7 +15,7 @@ from xml.etree import ElementTree
 
 from tools.prices import generate
 from tools.replay import PANELS, comparison
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.archive import REPORT_VERSIONS
 from veritas.cli import main
 from veritas.data import load_suite, read_jsonl
@@ -117,7 +117,7 @@ class RestoreTests(unittest.TestCase):
         self.assertEqual(len(json.loads((out / "breakdown.json").read_bytes())["groups"]), 2)
         self.assertEqual(len(ElementTree.parse(out / "junit.xml").findall(".//failure")), 14)
         recovered = json.loads((out / "report.json").read_bytes())
-        self.assertEqual(recovered["version"], __version__)
+        self.assertEqual(recovered["version"], CLASSIC_VERSION)
         self.assertEqual(recovered["runs"][0]["summary"]["passed"], 58)
         named = self.root / "named"
         self.cli("restore", out, "--out", named, "--suite", out / "suite", "--fail-on-regression")

@@ -40,6 +40,7 @@ MANIFESTS = {
     "1.7.0": "2d60b1ac0b48b97229ebfd2072b1b8d9029ecf1db78ad3550f43cbc55b73fd26",
     "1.8.0": "c59aae68aa0ea90877b0e413e983d84c0efd690eeb7e9e2fe794c35e891f6d33",
 }
+CLASSIC = MANIFESTS | {"1.9.0": "b47e2af3d8cf0a43865fd8dbcff293efba42f8a99757e26928addf2db898da6d"}
 MARKER = b'<script type="application/json" id="data">'
 COUNTS = ((864, 2), (120, 3), (20, 3), (320, 3), (40, 3), (60, 2), (60, 2))
 
@@ -71,9 +72,10 @@ def rescore(item, suite, work):
     return sum(len(r["items"]) for r in current["runs"])
 
 
-def check(root, versions=None):
-    selected = list(MANIFESTS) if versions is None else list(versions)
-    require(selected and len(set(selected)) == len(selected) and all(v in MANIFESTS for v in selected),
+def check(root, versions=None, *, include_classic=False):
+    inventory = CLASSIC if include_classic else MANIFESTS
+    selected = list(inventory) if versions is None else list(versions)
+    require(selected and len(set(selected)) == len(selected) and all(v in inventory for v in selected),
             "select each supported release at most once")
     results = []
     with TemporaryDirectory() as tmp:
@@ -86,7 +88,7 @@ def check(root, versions=None):
         originals = (str(work / "draw/suite"), "benchmark", "challenge", "stress", "reference", orders, orders)
         for version in selected:
             folder = root / ("v" + version)
-            pin = MANIFESTS[version]
+            pin = inventory[version]
             receipt = verify_release.verify(folder, expected=pin)
             require(receipt["version"] == version, "different download version")
             # Recheck the page bytes used below, even if a download was replaced after validation.

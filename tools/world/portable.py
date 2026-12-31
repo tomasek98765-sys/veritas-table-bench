@@ -3,8 +3,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tools.engine_030 import classic_member
 from tools.queue_app import archive
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.protocol import encoded, read_file
 from veritas.world import LANGUAGES, PROTOCOL, REPORT, SCHEMA
 from veritas.world.catalog import CATALOG
@@ -29,13 +30,13 @@ def program() -> bytes:
     paths.extend(f"veritas/{name}.py" for name in MODULES)
     paths.extend(f"veritas/world/{name}.py" for name in WORLD)
     paths.extend(f"veritas/world/languages/{code}.json" for code in LANGUAGES)
-    parts = {path: read_file(ROOT / path) for path in paths}
+    parts = {path: classic_member(path, read_file(ROOT / path)) for path in paths}
     parts["__main__.py"] = b"from veritas.world.cli import main\nraise SystemExit(main())\n"
     return archive(parts)
 
 
 def data() -> dict:
-    return dict(version=__version__, codes=LANGUAGES, catalog=CATALOG, alternate=ALTERNATE, reminders=REMINDERS,
+    return dict(version=CLASSIC_VERSION, codes=LANGUAGES, catalog=CATALOG, alternate=ALTERNATE, reminders=REMINDERS,
                 protocol=PROTOCOL, schema=SCHEMA,
                 reportSchema=REPORT, digits={chr(k): chr(v) for k, v in CONVERT.items()}, sample=SAMPLE,
                 limits=dict(csv=MAX_CSV, rows=MAX_ROWS, table=MAX_TABLE, output=MAX_OUTPUT,

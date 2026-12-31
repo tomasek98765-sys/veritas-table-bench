@@ -51,7 +51,7 @@ jobs:
           package-manager-cache: false
       - name: Validate PDF and Excel imports and run the full test suite
         run: |
-          python -m pip install -r requirements-pdf.txt ".[xlsx]"
+          python -m pip install -r requirements-pdf.txt ".[formats]"
           python -m veritas check --source pdf
           python -B -m tools.ci_suite --workers 2
       - name: Reproduce the checked-in dashboard byte for byte
@@ -80,6 +80,18 @@ jobs:
           unset PYTHONPATH
           python -m venv env
           env/bin/python -m pip install --no-index --no-deps ./*.whl
+          env/bin/veritas-studio --version
+          env/bin/veritas-studio catalog cite-0100 --out citation
+          env/bin/veritas-studio example rollback --out invoice
+          if env/bin/veritas-studio replay invoice/case.json invoice/trace.json --out diagnosis
+          then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+          env/bin/veritas-studio regression invoice/case.json invoice/trace.json \
+            --separate "$GITHUB_WORKSPACE/examples/studio/invoice-transfer.json" --out regress
+          (cd regress && ../env/bin/python -BS -m unittest -v test_regression)
           env/bin/veritas-table-bench check
           env/bin/veritas-table-bench check --suite stress
           env/bin/veritas-table-bench check --suite reference
@@ -129,8 +141,37 @@ jobs:
           python -m pip install playwright==1.56.0
           python -B -m tools.world.check_guide
 
+  studio:
+    name: Reproduce Studio evidence and check the offline interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Validate the development collection and replay original first responses
+        run: |
+          python -BS -m tools.studio.bridge
+          python -BS -m experiments.bench20.collect audit
+          python -BS -m experiments.bench20.results
+          python -BS -m experiments.bench20.collection
+          python -BS -m experiments.bench20.replica prepare "$RUNNER_TEMP/empty-journal"
+      - name: Exercise the UI with sandboxed Chrome and local fixtures only
+        run: |
+          python -m pip install playwright==1.56.0
+          for suite in parity first_run browser author_browser review_browser benchmark_browser collection_browser legacy_browser tryout_browser
+          do
+            python -B -m "tools.studio.$suite"
+          done
+          python -B -m tools.studio.language_browser --quick
+          python -BS -m tools.studio.site "$RUNNER_TEMP/preview"
+          python -B -m tools.studio.site_browser --site "$RUNNER_TEMP/preview"
+
   package:
-    name: Rebuild and verify the four public download formats
+    name: Rebuild and inspect four Studio downloads and the classic fallback
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/versions/v')
     runs-on: ubuntu-latest
     timeout-minutes: 22
@@ -141,34 +182,46 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Fetch only the two pinned public 0.3.0 inputs
+      - name: Fetch the pinned public 1.9.0 fallback
         run: |
           set -eu
-          base=https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/24d72dc45142d68a1a68696609648455e6edb35a/v0.3.0
-          mkdir "$RUNNER_TEMP/frozen"
-          cd "$RUNNER_TEMP/frozen"
-          curl --proto '=https' --fail --show-error --silent --retry 2 -O "$base/Veritas-0.3.0.zip"
-          curl --proto '=https' --fail --show-error --silent --retry 2 -O "$base/veritas_table_bench-0.3.0-py3-none-any.whl"
-          sha256sum --check <<'SUMS'
-          93218d9d50d9dfa050471470bb6b4343e51654ea54ae4eeea56b99906977fd7a  Veritas-0.3.0.zip
-          bea74e49e29ba543f7c4a4da4035e20f0f09d9876e04e5b73c628c54c61777ef  veritas_table_bench-0.3.0-py3-none-any.whl
-          SUMS
+          base=https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/2ba8ab159c2ebc5589c9f2f8475fc1063c06d862/v1.9.0
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --fail --show-error --silent --retry 2 -O "$base/Veritas-1.9.0.zip"
+          echo 'aa6f2de5f9a91bbd01c5f9b8ec19eb5fc37cb8cb4fa9203e6a2a0799a8318141  Veritas-1.9.0.zip' | sha256sum --check
       - name: Build from a clean checkout and recheck all downloads
         run: |
           python -m pip install setuptools==80.9.0 wheel==0.45.1 playwright==1.56.0
-          python -B -m tools.public_release --baseline "$RUNNER_TEMP/frozen" --out "$RUNNER_TEMP/dist"
-          python -IBS tools/verify_release.py "$RUNNER_TEMP/dist" --commit "$GITHUB_SHA"
-          (cd "$RUNNER_TEMP/dist" && sha256sum -c SHA256SUMS && cat SHA256SUMS)
-          python -BS -m tools.world.page --hosted "$RUNNER_TEMP/index.html"
-          sha256sum Veritas-Languages.html "$RUNNER_TEMP/index.html"
-      - name: Exercise the extracted ZIP and command line
+          python -B -m tools.studio.package --classic "$RUNNER_TEMP/Veritas-1.9.0.zip" --out "$RUNNER_TEMP/dist"
+          python -BS -m tools.studio.verify "$RUNNER_TEMP/dist" --commit "$GITHUB_SHA" > "$RUNNER_TEMP/checked.json"
+          cat "$RUNNER_TEMP/checked.json"
+          (cd "$RUNNER_TEMP/dist" && sha256sum -c SHA256SUMS && sha256sum SHA256SUMS)
+      - name: Exercise Studio and the original 1.9 distribution from the extracted ZIP
         run: |
           version=$(python -BS -c 'from veritas import __version__; print(__version__)')
-          python -m zipfile -e "$RUNNER_TEMP/dist/Veritas-$version.zip" "$RUNNER_TEMP/unpacked"
+          pin=$(python -IBS -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive_manifest_sha256"])' "$RUNNER_TEMP/checked.json")
+          python -IBS -m zipfile -e "$RUNNER_TEMP/dist/Veritas-$version.zip" "$RUNNER_TEMP/unpacked"
           kit="$RUNNER_TEMP/unpacked/Veritas-$version"
-          python -B -m tools.check_delivery "$kit"
-          python -IBS "$kit/languages/Veritas-Languages.pyz" gate "$kit/languages/example/workspace.json" --max-regressions 0 --out "$RUNNER_TEMP/example-gate"
+          python -IBS "$kit/verify.py" --strict --json --manifest-sha256 "$pin"
+          export VERITAS_STUDIO_HTML="$kit/Veritas-Studio.html"
+          export VERITAS_OBSERVER_HTML="$kit/tryout/OBSERVER.html"
+          python -B -m tools.studio.delivery_browser "$kit" --manifest-sha256 "$pin"
+          python -B -m tools.studio.first_run
+          python -B -m tools.studio.tryout_browser
+          python -B -m tools.studio.language_browser
+          python -B -m tools.check_delivery "$kit/classic"
+          python -IBS "$kit/classic/languages/Veritas-Languages.pyz" gate \
+            "$kit/classic/languages/example/workspace.json" --max-regressions 0 --out "$RUNNER_TEMP/example-gate"
           test -s "$RUNNER_TEMP/example-gate/junit.xml"
+      - name: Install only the inspected wheel and compare the offline page
+        run: |
+          version=$(python -BS -c 'from veritas import __version__; print(__version__)')
+          cd "$RUNNER_TEMP"
+          python -m venv clean
+          clean/bin/python -I -m pip install --no-index --no-deps dist/*.whl
+          clean/bin/python -IB -m veritas.studio.webpage installed.html
+          cmp "dist/Veritas-Studio-$version.html" installed.html
+          clean/bin/veritas-studio catalog act-1000 --out installed-practice
       - name: Keep the exact inspected files together for review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BuofLgOJcub/Og5tROsuk716VwbtsECsQL9iewAEjFM='; style-src 'sha256-wiupfUy+Qtb3dIjiP8CRrzF8Qp1DAWNaq6hOMyyCi7I='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="veritas-studio" content="2.0.0rc1">
+<meta name="veritas-app-sha256" content="f8b710e29592233b271360bce7a3dd70533100f8610603697efc776f170e4fc3">
+<meta name="veritas-task-sha256" content="a9e86d14864104215c616db46930d6f9613e43e2a43c416f06359bc4732853e9">
+<title>Veritas Studio · Observer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f4f7f6;color:#172a2d;max-width:57rem;padding:1.5rem;font:16px/1.53 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row,.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b,.tag{color:#086756}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+h1,h2{line-height:1.25;font-weight:700;margin:.5rem 0}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:-.03em}
+h2{font-size:1.1rem}
+p{margin:.5rem 0;color:#455f62}
+header{margin-bottom:1.6rem}
+form,section{margin-top:1.1rem;padding:1.25rem;border:1px solid #d5e0dc;border-radius:16px;background:white}
+.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.2rem 0}
+label{display:grid;align-content:space-between;gap:4px;font-size:.94rem;font-weight:580}
+input,select,button{padding:.62rem .7rem;max-width:100%;min-height:44px;border:1px solid #748981;border-radius:8px;
+  background:white;font:inherit;color:inherit;min-width:0}
+input[type=checkbox]{flex:0 0 24px;min-width:24px;width:24px;height:24px;min-height:24px;margin:0;accent-color:#086756}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;margin:3px 0;cursor:pointer}
+button,select{cursor:pointer}
+button{color:#07594a;font-weight:620;font-size:.89rem}
+button:hover{background:#e2f4eb}
+button.primary{color:white;background:#086756;border-color:#086756}
+button.primary:hover{background:#07483d}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1964ca;outline-offset:3px}
+.small,small{font-size:.86rem;color:#486366;font-weight:450}
+details{margin-top:10px}
+summary{font-weight:620;color:#086756;cursor:pointer;min-height:36px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{border-radius:10px;background:#edf7f2;padding:12px;font-size:.9rem}
+.stats b{display:block;font-size:1.4rem;line-height:1.15;margin-bottom:.3rem}
+#log>.row{font-size:.87rem;border-top:1px solid #dbebe4;padding:9px 0}
+#alert{color:#922e19;font-weight:600}
+#alert:empty{margin:0}
+[hidden]{display:none}
+#timer{margin:1rem 0;border-radius:12px;background:#edf7f2;padding:1rem}
+#timer-face{font-weight:770;font-size:1.75rem;font-variant-numeric:tabular-nums;line-height:1}
+#timer-state{color:#34544e;font-size:.95rem;font-weight:650}
+#timer .row{justify-content:flex-start;gap:.45rem}
+#timer .row:first-child{gap:1rem;margin-bottom:.75rem}
+#timer button:disabled{opacity:1;color:#586c65;background:#e6eeea;border-color:transparent}
+#timer p{margin-bottom:0}
+#discard{border:none;text-decoration:underline;text-underline-offset:.2em}
+#materials code{display:block;direction:ltr;overflow-wrap:anywhere;font-size:.84rem;margin:.5rem 0}
+#materials p{font-size:.9rem}
+@media print{
+ #entry,#log,#save,#lang,#intro,#rubric,#materials,header select{display:none!important}
+ #study h2{margin-bottom:0}
+}
+@media(max-width:600px){
+ body{padding:1rem}
+ form,section{padding:1rem}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .stats b{display:inline;margin-right:8px}
+ .row button{flex-grow:1}
+}
+</style>
+</head>
+<body>
+<header><strong><b>Veritas</b> Studio</strong><select id="lang" aria-label="Language / Jazyk"><option value="cs">Čeština</option><option value="en">English</option></select></header>
+<noscript>Enable JavaScript to use this local worksheet. Tento formulář potřebuje JavaScript.</noscript>
+<main>
+<div class="tag" data-i="who"></div>
+<h1 data-i="title"></h1>
+<p id="intro" data-i="intro"></p>
+<details id="rubric"><summary data-i="criteria"></summary><p data-i="first"></p><p data-i="whole"></p></details>
+<details id="materials"><summary><span data-i="materials"></span> · <bdi id="version"></bdi></summary>
+<p data-i="pins"></p>
+<code id="app-pin"></code><code id="task-pin"></code></details>
+<form id="entry" autocomplete="off">
+<h2 data-i="new"></h2>
+<label class="check"><input type="checkbox" id="consent" required><span data-i="consent"></span></label>
+<div id="timer">
+<div class="row"><b id="timer-face" role="timer" aria-live="off">05:00</b><span role="status" id="timer-state"></span></div>
+<div class="row">
+<button type="button" class="primary" id="start" data-i="start" disabled></button>
+<button type="button" id="mark" data-i="mark" disabled></button>
+<button type="button" id="done" data-i="done" disabled></button>
+<button type="button" id="stop" data-i="stop" disabled></button>
+</div>
+<p class="small" data-i="watch"></p>
+</div>
+<p class="small" data-i="clock"></p>
+<div class="grid">
+<label><span data-i="group"></span><select id="group" required><option value="" data-i="choose"></option><option value="beginner" data-i="beginner"></option><option value="developer" data-i="developer"></option></select></label>
+<label><span data-i="device"></span><select id="device" required><option value="" data-i="choose"></option><option value="phone" data-i="phone"></option><option value="desktop" data-i="desktop"></option></select></label>
+<label><span data-i="verdict"></span><input id="verdict" type="number" step="1" inputmode="numeric" min="1" max="300" aria-describedby="v-note"><small id="v-note" data-i="vNote"></small></label>
+<label><span data-i="total"></span><input id="total" type="number" step="1" inputmode="numeric" min="1" max="300" aria-describedby="t-note"><small id="t-note" data-i="tNote"></small></label>
+<label><span data-i="reason"></span><select id="reason" required><option value="" data-i="choose"></option><option value="none" data-i="none"></option><option value="setup" data-i="setup"></option><option value="find" data-i="find"></option><option value="run" data-i="run"></option><option value="explain" data-i="explain"></option><option value="export" data-i="export"></option><option value="raw" data-i="raw"></option><option value="other" data-i="other"></option></select></label>
+<label><span data-i="outcome"></span><select id="outcome" required><option value="" data-i="choose"></option><option value="complete" data-i="complete"></option><option value="timeout" data-i="timeout"></option><option value="help" data-i="help"></option><option value="stopped" data-i="stopped"></option><option value="technical" data-i="technical"></option></select></label>
+</div>
+<label class="check"><input type="checkbox" id="why"><span data-i="why"></span></label>
+<label class="check"><input type="checkbox" id="saved"><span data-i="saved"></span></label>
+<label class="check"><input type="checkbox" id="private"><span data-i="unsafe"></span></label>
+<p id="alert" role="alert"></p>
+<div class="row"><button id="add" type="submit" class="primary" data-i="add"></button><button type="button" id="discard" data-i="discard"></button><span class="small" data-i="limit"></span></div>
+</form>
+<section id="study">
+<div class="summary"><h2 data-i="summary"></h2><button id="save" type="button" disabled data-i="save"></button></div>
+<div class="stats" id="stats" aria-live="polite"></div><p id="median"></p>
+<p id="warn"></p>
+<div id="log"></div>
+<p class="small" data-i="end"></p>
+</section>
+</main>
+<script>
+"use strict";
+(()=>{
+const labels={
+ who:["Observer only · 5 minutes","Jen pro pozorovatele · 5 minut"],
+ title:["Can a newcomer check a source?","Dokáže nový uživatel ověřit zdroj?"],
+ intro:["Give the volunteer TASK.txt and a fresh copy of Studio. Keep this sheet out of view. Start a watch when they see the task. Give no directions. Stop at 300 seconds.","Dej dobrovolníkovi TASK.txt a čerstvě otevřené Studio. Tento list mu neukazuj. Při zobrazení zadání spusť stopky. Neraď a po 300 sekundách zkoušku ukonči."],
+ criteria:["What counts as success","Co se počítá jako úspěch"],
+ first:["First check • The volunteer sees a verdict on 490 CZK citing P1 in the original Aloe example. Viewing the key alone is insufficient. The built-in example button is allowed.","První kontrola • Dobrovolník vidí výsledek kontroly 490 CZK s citací P1 v původní úloze Aloe. Samotné zobrazení klíče nestačí. Ukázkové tlačítko je povolené."],
+ whole:["Full task • They also explain why the price is right but P1 is excluded, name P2 and save a summary with private data omitted. Count only unaided steps within five minutes.","Celé zadání • Navíc vysvětlí, že cena je správná, ale P1 je vyloučený, uvede P2 a uloží souhrn bez soukromých údajů. Počítej jen kroky bez vnější pomoci do pěti minut."],
+ new:["One observed attempt","Jeden pozorovaný pokus"],
+ materials:["Participant files","Soubory pro účastníky"],
+ pins:["Use the same Studio page and task for everyone. The file hashes below identify the intended build. No files are read from your device.","Dej všem stejnou stránku Studia a stejné zadání. Níže jsou kontrolní součty SHA-256 očekávaných souborů. Formulář nečte soubory v zařízení."],
+ watch:["Optional timer. Mark each milestone as it happens, or enter times below. Stop when helping or ending early.","Stopky jsou volitelné. Označ každý krok hned při splnění, nebo časy vyplň ručně níže. Při nápovědě nebo předčasném konci stopky zastav."],
+ idle:["Time available","Čas na úlohu"],running:["Time remaining","Zbývající čas"],ended:["Timer stopped","Stopky zastaveny"],
+ expired:["Time is up. Count only previous milestones.","Čas vypršel. Počítej jen dříve splněné kroky."],
+ start:["Start timer","Spustit stopky"],mark:["First check","První kontrola"],done:["Full task","Celá úloha"],stop:["Stop","Zastavit"],
+ discard:["Clear current attempt","Vymazat tento pokus"],
+ clock:["Use whole seconds, rounding up. Leave milestones blank if missed or reached after a hint. Include setup failures and timeouts with consent.","Čas zaokrouhli nahoru na celé sekundy. Nesplněné kroky i kroky po nápovědě nech prázdné. Se souhlasem započítej i problémy s otevřením a vypršení času."],
+ group:["First-time user","První použití"],device:["Device","Zařízení"],choose:["Choose…","Vyber…"],
+ beginner:["Non-developer","Běžný uživatel"],developer:["Developer","Vývojář"],phone:["Phone or tablet","Telefon nebo tablet"],desktop:["Computer","Počítač"],
+ verdict:["Time to first check (seconds)","Čas k první kontrole (sekundy)"],vNote:["Only the verdict for P1.","Pouze výsledek kontroly P1."],
+ total:["Time to full completion (seconds)","Čas k dokončení celé úlohy (sekundy)"],tNote:["From the same start, including the export.","Od stejného začátku včetně exportu."],
+ reason:["First obstacle","První překážka"],none:["No obstacle","Bez překážky"],setup:["Opening Studio","Otevření Studia"],find:["Finding the example","Nalezení úlohy"],
+ run:["Checking the answer","Kontrola odpovědi"],explain:["Reading the verdict","Pochopení výsledku"],export:["Saving a summary","Uložení souhrnu"],raw:["Accidental private export","Nechtěný soukromý export"],other:["Something else","Něco jiného"],
+ outcome:["How the attempt ended","Jak pokus skončil"],complete:["Completed unaided","Samostatně dokončeno"],timeout:["Time expired","Vypršel čas"],help:["Received a hint","Dostal radu"],stopped:["Stopped early, retained with consent","Dřívější konec se souhlasem k uložení"],technical:["Technical problem","Technický problém"],
+ why:["Explained P1 and identified P2 without help.","Bez pomoci vysvětlil problém s P1 a zvolil P2."],saved:["Saved a redacted summary without help.","Samostatně uložil souhrn bez soukromých údajů."],
+ unsafe:["An accidental private export occurred at any step.","Účastník omylem vyvezl soukromá data."],
+ consent:["This is a real, consenting first-time volunteer, counted only once.","Účastník používá Studio poprvé a souhlasí se záznamem. Započítávám ho jen jednou."],
+ add:["Add observation","Přidat pozorování"],limit:["Up to 5 participants per build.","Až 5 lidí pro stejnou verzi."],
+ summary:["Session totals","Součet zkoušek"],save:["Save totals · JSON","Uložit souhrn · JSON"],
+ n:["Volunteers","Dobrovolníci"],v:["First check","První kontrola"],c:["Full task","Celé zadání"],
+ med:["Median among successes in seconds","Medián úspěšných časů v sekundách"],
+ caution:["Review the repeated obstacle or accidental private export before another round.","Před dalším kolem prověř opakovanou překážku nebo nechtěný soukromý export."],
+ error:["Check the times, outcome and completed steps. Setup failures have no milestones. A full success needs both steps and both times.","Zkontroluj časy, výsledek a splněné kroky. Při selhání otevření nemůže být nic splněno. Úplný úspěch potřebuje oba kroky i časy."],
+ remove:["Remove","Odstranit"],end:["No tracking or automatic saving. Closing or refreshing clears the sheet. Even totals for a small group can identify someone. Keep the file private. Remove entries on withdrawal and discard outdated exports.","Bez sledování a automatického ukládání. Zavření nebo obnovení smaže záznamy. U malé skupiny lze někdy poznat člověka i ze součtů. Soubor uchovej soukromě. Po odvolání souhlasu odstraň záznam i staré exporty."]
+};
+const $=id=>document.getElementById(id);
+const pin=key=>document.querySelector('meta[name="veritas-'+key+'"]').content;
+const materials={studio:pin("studio"),app_sha256:pin("app-sha256"),task_sha256:pin("task-sha256")};
+$("version").textContent=materials.studio;
+$("app-pin").textContent="Veritas-Studio.html · "+materials.app_sha256;
+$("task-pin").textContent="TASK.txt · "+materials.task_sha256;
+let lang=location.hash==="#cs"||(!location.hash&&navigator.language.startsWith("cs"))?"cs":"en";
+const t=k=>labels[k][lang==="cs"?1:0], rows=[];
+let timer=null, intervalID=null;
+const active=()=>timer?.state==="running";
+function controls(){
+ const on=active(), first=$("verdict").value!=="";
+ $("start").disabled=!!timer||first||$("total").value!==""||rows.length>=5||!$("consent").checked;
+ $("mark").disabled=!on||first;
+ $("done").disabled=!on||!first;
+ $("stop").disabled=!on;
+ $("add").disabled=on||rows.length>=5;
+ $("total").readOnly=$("verdict").readOnly=on;
+ const state=t(timer?timer.state:"idle");
+ if($("timer-state").textContent!==state)$("timer-state").textContent=state;
+}
+function tick(){
+ if(active()){
+   timer.ms=Math.max(timer.ms,performance.now()-timer.begin,Date.now()-timer.wall);
+   if(timer.ms>300000){
+     clearInterval(intervalID);timer.state="expired";controls();
+   }
+ }
+ const remaining=Math.max(0,300-Math.floor((timer?.ms??0)/1000));
+ const two=n=>String(n).padStart(2,"0");
+ const face=two(Math.floor(remaining/60))+":"+two(remaining%60);
+ if($("timer-face").textContent!==face)$("timer-face").textContent=face;
+}
+function stop(){
+ tick();
+ if(active()){clearInterval(intervalID);timer.state="ended";controls();}
+}
+function clearAttempt(){
+ clearInterval(intervalID);timer=null;
+ $("entry").reset();tick();controls();$("alert").textContent="";
+}
+$("start").onclick=()=>{
+ if($("start").disabled)return;
+ timer={begin:performance.now(),wall:Date.now(),ms:0,state:"running"};
+ tick();controls();intervalID=setInterval(tick,200);$("mark").focus();
+};
+function mark(id){
+ tick();
+ if(!active()||$(id).value)return;
+ $(id).value=String(Math.max(1,Math.ceil(timer.ms/1000)));
+ if(id==="total"){stop();$("group").focus();}
+ else {controls();$("done").focus();}
+}
+$("mark").onclick=()=>mark("verdict");
+$("done").onclick=()=>{if(!$("done").disabled)mark("total");};
+$("stop").onclick=()=>{stop();$("group").focus();};
+$("discard").onclick=()=>{clearAttempt();$("consent").focus();};
+$("consent").onchange=()=>{$("consent").checked?controls():clearAttempt();};
+$("verdict").oninput=$("total").oninput=controls;
+const median=a=>a.length?(a.sort((x,y)=>x-y), (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2):null;
+const count=f=>rows.filter(f).length;
+const dist=k=>Object.fromEntries([...$(k).options].slice(1).map(o=>[o.value,count(r=>r[k]===o.value)]));
+function totals(){
+ const yes=rows.filter(r=>r.verdict!==null), full=rows.filter(r=>r.total!==null);
+ return {schema:"veritas-observation-totals-v2",materials,limit_seconds:300,observations:rows.length,
+   group:dist("group"),device:dist("device"),outcome:dist("outcome"),obstacle:dist("reason"),
+   unaided_check:yes.length,unaided_check_beginner:yes.filter(r=>r.group==="beginner").length,
+   explained:count(r=>r.why),redacted_export:count(r=>r.saved),accidental_export:count(r=>r.private),complete:full.length,
+   median_check_seconds:median(yes.map(r=>r.verdict)),median_complete_seconds:median(full.map(r=>r.total))};
+}
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function paint(){
+ document.documentElement.lang=lang;
+ document.title="Veritas Studio · "+t("who");
+ $("lang").value=lang;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ const n=totals();
+ $("alert").textContent="";
+ tick();controls();$("save").disabled=!rows.length;
+ $("stats").replaceChildren(...[[n.observations,"n"],[n.unaided_check,"v"],[n.complete,"c"]].map(([value,k])=>{
+    const d=node("div",t(k));d.prepend(node("b",String(value)));return d;
+ }));
+ $("median").textContent=n.observations?t("med")+" · "+t("v")+" "+(n.median_check_seconds??"—")+" · "+t("c")+" "+(n.median_complete_seconds??"—"):"";
+ $("warn").textContent=n.accidental_export||Object.entries(n.obstacle).some(([k,v])=>k!=="none"&&v>1)?t("caution"):"";
+ $("log").replaceChildren(...rows.map((r,i)=>{
+   const d=node("div",(i+1)+" · "+[r.group,r.device,r.outcome,r.reason].map(t).join(" · ")+" · "+(r.verdict??"—")+" / "+(r.total??"—")+" s");
+   d.className="row";
+   const b=node("button",t("remove")+" "+(i+1));b.type="button";b.onclick=()=>{rows.splice(i,1);paint();$("group").focus();};
+   d.append(b);return d;
+ }));
+}
+$("lang").onchange=e=>{lang=e.target.value;paint();};
+$("entry").onsubmit=e=>{
+ e.preventDefault();
+ if(active()||rows.length>=5||!$("entry").checkValidity()||!$("consent").checked)return;
+ const time=k=>$(k).value===""?null:$(k).valueAsNumber;
+ const r={verdict:time("verdict"),total:time("total"),group:$("group").value,device:$("device").value,
+          outcome:$("outcome").value,reason:$("reason").value,why:$("why").checked,saved:$("saved").checked,private:$("private").checked||$("reason").value==="raw"};
+ const complete=r.outcome==="complete", all=r.verdict!==null&&r.why&&r.saved;
+ if(complete!==all||complete!==(r.total!==null)||(complete&&r.total<r.verdict)||
+    (r.reason==="setup"&&(r.verdict!==null||r.why||r.saved||r.private||r.outcome!=="technical"))||
+    (r.verdict===null&&r.saved)){
+   $("alert").textContent=t("error");return;
+ }
+ rows.push(r);clearAttempt();paint();$(rows.length===5?"save":"consent").focus();
+};
+$("save").onclick=()=>{
+ if(!rows.length)return;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(totals(),null,2)+"\n"],{type:"application/json"}));
+ a.download="Veritas-observation-totals.json";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+clearAttempt();paint();
+window.addEventListener("pagehide",()=>{rows.length=0;clearAttempt();paint();});
+})();
+</script>
+</body>
+</html>

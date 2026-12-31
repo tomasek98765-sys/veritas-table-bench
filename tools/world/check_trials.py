@@ -1,7 +1,7 @@
 """Exercise both A/B routes with explicit controls, entirely offline in Chromium."""
 from __future__ import annotations
 
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.protocol import encoded
 from veritas.world import LANGUAGES, trial
 from veritas.world.engine import SAMPLE, parse_csv
@@ -44,7 +44,7 @@ def local(tab, p):
                 "copy the selected prompt, without the other instruction")
     open_panel(tab, "trial-local")
     require("Python 3.10+" in tab.inner_text("#trial-local") and
-            f"Veritas-{__version__}.zip → languages/" in tab.inner_text("#trial-local-format"),
+            f"Veritas-{CLASSIC_VERSION}.zip → languages/" in tab.inner_text("#trial-local-format"),
             "portable app comes from the full download")
     require("python -IBS Veritas-Languages.pyz run-local" in tab.inner_text("#trial-local"), "ZIP command")
     tab.click("#trial-command-check")

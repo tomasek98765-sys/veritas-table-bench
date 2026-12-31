@@ -78,7 +78,7 @@ class DownloadTests(unittest.TestCase):
         for name in ("README.md", "README.cs.md"):
             with self.subTest(guide=name):
                 guide = (ROOT / name).read_text(encoding="utf-8")
-                self.assertIn(f"**{__version__}**", guide)
+                self.assertIn(f"**{PUBLISHED}**", guide)
                 panels = [part.split("</details>", 1)[0] for part in guide.split("<details>")[1:]]
                 downloads, = [body for body in panels if f"{BASE}Veritas-{PUBLISHED}.zip" in body]
                 self.assertLess(guide.index(downloads), guide.index("## "))

@@ -11,8 +11,9 @@ from zipfile import ZipFile
 
 from tools import verify_release as checker
 from tools.collection_verify import audit
+from tools.engine_030 import classic_member
 from tools.world.portable import ROOT
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.world.catalog import CATALOG
 from veritas.world import LANGUAGES, guided, indicators, results
 from tools.world.package import KIT, PAGE, PROGRAM, write
@@ -71,7 +72,7 @@ class LanguagePackage(unittest.TestCase):
         parts = {p.relative_to(self.folder).as_posix(): p.read_bytes()
                  for p in self.folder.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
         modules = set(checker.contents(parts[PROGRAM])) - {"__main__.py"}
-        source = {name: (ROOT / name).read_bytes() for name in modules | {
+        source = {name: classic_member(name, (ROOT / name).read_bytes()) for name in modules | {
             PAGE, "tools/world/README.md", "tools/world/README.cs.md",
             "tools/collection_verify.py", "tools/world/vendor/NOTICE.txt"}}
         homes = {f: parts[f].replace(f'href="{PAGE}'.encode(), f'href="languages/{PAGE}'.encode())
@@ -80,7 +81,7 @@ class LanguagePackage(unittest.TestCase):
         def verify(kit, original=source, menus=homes):
             entries = {"languages/" + k: v for k, v in kit.items()}
             entries["languages/SHA256SUMS"] = checker.inventory(kit)
-            checker.check_languages({**menus, **entries}, original, __version__)
+            checker.check_languages({**menus, **entries}, original, CLASSIC_VERSION)
 
         verify(parts)
         for key in (PAGE, "README.cs.md", "example/reader/requests.jsonl", "example/reader/answers.jsonl",

@@ -33,6 +33,8 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 
 </details>
 
+> **Testing Studio 2.0.0rc1?** Follow the [offline start guide](docs/studio.md) in this checkout. The live demo and downloads here still point to the public 1.9.0 release.
+
 <details>
 <summary>Downloads</summary>
 

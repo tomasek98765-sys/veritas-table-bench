@@ -7,7 +7,7 @@ from pathlib import Path
 
 from tools.collection_verify import audit as verify_files
 from tools.package_release import write_zip
-from veritas import __version__
+from veritas import CLASSIC_VERSION
 from veritas.cli import _new_output
 from veritas.protocol import digest, encoded, read_file
 from .audit import matrix
@@ -111,7 +111,7 @@ def welcome(lang: str) -> bytes:
 </section>
 </main>
 <footer><span>{msg("Překlady čekají na nezávislou kontrolu.", "Independent language review is pending.")}</span>
-<span>Veritas {__version__} · {label}</span></footer>
+<span>Veritas {CLASSIC_VERSION} · {label}</span></footer>
 </body></html>
 """.encode()
 

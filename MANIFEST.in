@@ -4,6 +4,7 @@ include veritas/review/excluded_rows.json
 include Veritas-Languages.html
 include veritas/world/languages/*.json
 recursive-include tools/world *.md *.txt *.json
+include tools/studio/START-EN.txt tools/studio/START-CS.txt
 recursive-include veritas/assets *.css *.html *.js
 recursive-include docs *.md *.txt *.png *.svg
 include docs/demo/Districts-576.html docs/demo/Signal-48.html docs/demo/Agreement.html docs/demo/Filters.html
@@ -47,3 +48,8 @@ recursive-include experiments/twins *.py *.md *.json *.jsonl *.csv
 recursive-include experiments/relay *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS
 recursive-include experiments/anchor *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS
 recursive-include experiments/places *.py *.md *.json *.jsonl *.csv *.cjs SHA256SUMS
+include veritas/studio/LICENSE.txt
+recursive-include veritas/studio/web *.js *.css *.html *.json
+recursive-include examples/studio *.png *.yaml *.html
+recursive-include experiments/bench20 *.py *.md *.csv *.json *.txt
+recursive-include experiments/studio_preview *.md *.json *.html *.xml SHA256SUMS
