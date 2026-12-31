@@ -13,7 +13,7 @@ from veritas.studio.webpage import labels, LOCALES
 from .browser import download, layout, require, visit
 
 SIZES = (320,390,768,960,1100,1440)
-QUICK = (320,960)
+QUICK = (320,390,960)
 VIEWS = ("agent","studio","compare","benchmark")
 
 

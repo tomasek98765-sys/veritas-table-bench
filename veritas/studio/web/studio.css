@@ -244,7 +244,6 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
   .i-mark{height:28px;width:28px}
 }
 @media(max-width:365px){
-  .version{display:none}
   .tab .icon{display:none}
   .bar .button{font-size:.79rem}
   .verdict-grid .badge .icon{display:none}
@@ -695,13 +694,15 @@ input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--teal);cu
   .locale select{max-width:138px}
 }
 @media(max-width:640px){.settings{gap:5px}#legacy-open{min-width:38px}}
-@media(max-width:385px){
+/* Reserve space for wider system fonts before the settings drop to a second row. */
+@media(max-width:410px){
   #legacy-open .icon{display:none}
   .locale select{max-width:118px}
   .locale>.icon{display:none}
   .locale select{padding-inline-start:2px}
   .top{column-gap:4px}
 }
+@media(max-width:385px){.version{display:none}}
 @media(max-width:350px){.brand{font-size:.91rem;gap:4px}.brand .i-mark{width:26px;height:26px}.locale select{max-width:108px}}
 @media(min-width:581px) and (max-width:700px){nav{gap:14px}.tab{font-size:.865rem}.tab .icon{display:none}}
 .match-error,.field .match-error{font-weight:550;color:var(--red)}

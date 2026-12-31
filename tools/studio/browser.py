@@ -72,6 +72,9 @@ def visit(browser,html,fragment,*,width=1280,height=860):
 
 
 def download(page,key):
+    # Model separate choices in the export menu. Chromium can drop the 11th
+    # download in a one-second burst. Still require every event and its bytes.
+    page.wait_for_timeout(200)
     page.locator("#exports summary").click()
     with page.expect_download() as waiting:
         page.locator("#"+key).click()
