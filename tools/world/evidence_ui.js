@@ -26,8 +26,12 @@ const EvidenceLab=(()=>{
   const known=id=>Object.prototype.hasOwnProperty.call(cases,id);
   const direct=s.getAll("evidence").length===1&&known(s.get("evidence"))&&
     !["replay","models","guide","try"].some(k=>s.has(k));
-  let id=direct?s.get("evidence"):EvidencePreview&&s.size===0?"p01":"";
-  let edited=null, showRaw=false, raw="", reader="window", variant="both";
+  const preview=EvidencePreview&&s.size===0;
+  let id=direct?s.get("evidence"):preview?"p02":"";
+  const views=["single","compare","check"];
+  let view=preview?"compare":"single";
+  if (id&&s.getAll("view").length===1&&views.includes(s.get("view"))) view=s.get("view");
+  let design="current", edited=null, showRaw=false, raw="", reader="window", variant="both";
   const code=()=>S.ui==="cs"?"cs":"en";
   const say=(en,cs)=>code()==="cs"?cs:en;
   const title=k=>say(...titles[k]);
@@ -40,18 +44,22 @@ const EvidenceLab=(()=>{
     try {
       const url=new URL(location.href);
       url.searchParams.delete("evidence");
+      url.searchParams.delete("view");
       if (k) url.searchParams.set("evidence",k);
+      if (k&&view!=="single") url.searchParams.set("view",view);
       if (url.href!==location.href) history.replaceState(null,"",url);
     } catch { /* Local previews may not allow URL changes. */ }
   }
   function leave() {
     if (!id) return;
     id="";edited=null;raw="";showRaw=false;
+    pair.reset();view="single";design="current";
     locationFor("");
   }
   function choose(k,focus="heading",keep=false) {
-    if (!known(k)) return;
-    const retain=id&&id[0]==="p"&&k[0]==="p"&&!showRaw;
+    if (!known(k)||k===id) return;
+    const retain=view==="single"&&id&&id[0]==="p"&&k[0]==="p"&&!showRaw;
+    pair.reset();design="current";
     if (!retain) edited=null;
     raw="";showRaw=false;
     id=k;locationFor(id);paint(focus,keep);
@@ -147,11 +155,14 @@ const EvidenceLab=(()=>{
   }
   function refresh() {
     const item=cases[id];
+    if (view==="check") return;
+    if (view==="compare") return pair.refresh(item);
     const text=showRaw?raw:JSON.stringify(prediction());
     let result=null, ids=showRaw?[]:edited.citations;
     try {
-      result=EvidenceScore.check(item.key,text);
-      ids=EvidenceScore.parse(item.key,text).citations;
+      const checked=EvidenceScore.inspect(item.key,text);
+      result=checked.result;
+      ids=checked.reply.citations;
     } catch { /* Never repair an invalid reply silently. */ }
     for (const row of item.task.rows) {
       const b=get("ev-row-"+row.id);
@@ -201,9 +212,23 @@ const EvidenceLab=(()=>{
   }
   function entry(name,label,value,update) {
     const field=tag(el("input"),"ev-"+name);
-    field.type="text";field.value=value;field.maxLength=256;field.autocomplete="off";field.spellcheck=false;
+    field.type="text";field.value=value;field.autocomplete="off";field.spellcheck=false;
     field.addEventListener("input",()=>{update(field.value);refresh();});
     return el("label","ev-field",el("span","",label),field);
+  }
+  function promptFor(item) {
+    const task={...item.task,question:item.text[code()]};
+    const schema={id,status:"answer",value:"...",unit:"...",citations:["..."]};
+    const prompt=[say("Use the table below. Return a single JSON object with the following fields.",
+                      "Použij tabulku níže. Vrať jediný objekt JSON s těmito poli."),
+                  JSON.stringify(schema),JSON.stringify(task)].join("\n");
+    const source=el("textarea","ev-prompt");source.readOnly=true;source.value=prompt;
+    source.setAttribute("aria-label",say("Prompt without key","Zadání bez řešení"));
+    const copy=button(say("Copy question","Kopírovat zadání"),"ev-copy",async()=>{
+      try {await navigator.clipboard.writeText(prompt); copy.textContent=t.copied;}
+      catch {source.focus();source.select();}
+    },"outline","copy");
+    return el("details","ev-fold",el("summary","",say("Question for an AI","Zadání pro AI")),source,copy);
   }
   function tryPanel(item) {
     const box=line("paper");
@@ -214,21 +239,12 @@ const EvidenceLab=(()=>{
     }
     box.append(tabs);
     if (showRaw) {
-      const task={...item.task,question:item.text[code()]};
       const schema={id,status:"answer",value:"...",unit:"...",citations:["..."]};
-      const prompt=[say("Use the table below. Return a single JSON object with the following fields.",
-                        "Použij tabulku níže. Vrať jediný objekt JSON s těmito poli."),
-                    JSON.stringify(schema),JSON.stringify(task)].join("\n");
-      const source=el("textarea","ev-prompt");source.readOnly=true;source.value=prompt;
-      source.setAttribute("aria-label",say("Prompt without key","Zadání bez řešení"));
-      const copy=button(say("Copy question","Kopírovat zadání"),"ev-copy",async()=>{
-        try {await navigator.clipboard.writeText(prompt); copy.textContent=t.copied;}
-        catch {source.focus();source.select();}
-      },"outline","copy");
-      const answer=tag(el("textarea"),"ev-json");answer.rows=4;answer.value=raw;answer.spellcheck=false;
-      answer.placeholder=JSON.stringify(schema);answer.maxLength=16384;
+      const answer=tag(el("textarea"),"ev-json");answer.rows=4;answer.value=raw;answer.spellcheck=false;answer.autocomplete="off";
+      // Reject oversized JSON in the parser. Never truncate a pasted reply.
+      answer.placeholder=JSON.stringify(schema);
       answer.addEventListener("input",()=>{raw=answer.value;refresh();});
-      box.append(el("details","ev-fold",el("summary","",say("Question for an AI","Zadání pro AI")),source,copy),
+      box.append(promptFor(item),
         labelFor(say("One JSON reply","Jedna odpověď JSON"),answer.id),answer,
         para(say("Local only. Changing the exercise clears pasted text.",
                  "Vše zůstane v prohlížeči. Přepnutí úlohy smaže vložený text.")));
@@ -251,7 +267,24 @@ const EvidenceLab=(()=>{
     box.append(more);
     return box;
   }
+  const matrices=new Map();
   function matrix() {
+    // The grid belongs to the practice cases alone. Reuse its static markup.
+    if (!matrices.has(code())) matrices.set(code(),matrixContent());
+    const grid=matrices.get(code()).cloneNode(true);
+    grid.addEventListener("click",event=>{
+      const b=event.target.closest("button[data-price]");
+      if (!b) return;
+      perform(()=>{
+        const key=b.dataset.price, k=b.dataset.row;
+        id=key; edited={value:"10",unit:"JPY",citations:[k]};showRaw=false;raw="";
+        pair.reset();design="current";view="single";
+        locationFor(id);paint("heading");
+      });
+    });
+    return grid;
+  }
+  function matrixContent() {
     const grid=el("table","ev-matrix");
     const names=["P · "+say("Wed","st"),"P · "+say("Wed, no B","st, bez B"),"P · "+say("Wed, no A","st, bez A"),
                  "P · "+say("Tue","út"),"P · "+say("Thu","čt"),"Q · "+say("Wed","st")];
@@ -267,10 +300,8 @@ const EvidenceLab=(()=>{
         const sample={id:key,status:"answer",value:"10",unit:"JPY",citations:[k]};
         const win=EvidenceScore.check(cases[key].key,JSON.stringify(sample)).passed;
         if (win) count++;
-        const b=button(win?say("Yes","Ano"):say("No","Ne"),"ev-"+key+"-"+k,()=>{
-          id=key; edited={value:"10",unit:"JPY",citations:[k]};showRaw=false;raw="";
-          locationFor(id);paint("heading");
-        },win?"ev-yes":"ev-no");
+        const b=tag(el("button",win?"ev-yes":"ev-no",win?say("Yes","Ano"):say("No","Ne")),"ev-"+key+"-"+k);
+        b.type="button";b.dataset.price=key;b.dataset.row=k;
         b.setAttribute("aria-label",names[i]+" · "+k+" · "+b.textContent);
         row.append(el("td","",b));
       }
@@ -282,39 +313,91 @@ const EvidenceLab=(()=>{
         "Všechny odpovědi uvádějí 10 JPY. Kliknutím na verdikt ho vyzkoušej. Jde o kontrolní případy bez modelu.")),
       grid,para(say(count+" accepted out of 18.", "Uznáno "+count+" z 18.")));
   }
-  function preflight() {
-    const panel=el("details","ev-foot",el("summary","",say("Is the question answerable?","Dá se zadání vůbec splnit?")));
-    const rows=[
-      ["ok",say("P on Wednesday","P ve středu")],
-      ["banned",say("Tuesday, A cannot be cited","Úterý, A se nesmí citovat")],
-      ["withdrawn",say("Tuesday, A was withdrawn","Úterý, A bylo zrušeno")],
-      ["missing",say("Plan R on Wednesday","Tarif R ve středu")],
-      ["conflict",say("Wednesday, B costs 11 JPY but cannot be cited","Středa, B stojí 11 JPY a nesmí se citovat")],
-      ["priority",say("Wednesday, overlap forbidden","Středa, překryvy jsou zakázané")],
-      ["trace",say("Which rule did billing use?","Které pravidlo pokladna skutečně použila?")]];
+  function preflight(item) {
+    // Design trials replace the editor. There is deliberately no reader verdict
+    // or copy-to-model action on this screen.
+    const options=[
+      ["current",say("Current exercise","Vybraná úloha")+" · "+id.toUpperCase()],
+      ["ok",say("Two equal prices","Dvě shodné ceny")],
+      ["banned",say("Only source forbidden","Jediný zdroj je zakázaný")],
+      ["withdrawn",say("Rule withdrawn","Zrušené pravidlo")],
+      ["missing",say("Plan missing","Chybějící tarif")],
+      ["conflict",say("Conflicting prices","Rozdílné ceny")],
+      ["priority",say("Overlap forbidden","Zakázaný překryv")],
+      ["trace",say("Missing billing record","Chybí doklad o účtování")],
+      ["intent",say("When conflict is the answer","Když je rozpor řešením")]
+    ];
     const messages={
-      ready:say("A or B is sufficient.","Stačí A nebo B."),
-      no_permitted_citation:say("The price is known but there is no permitted citation.","Cena je známá, ale chybí povolený zdroj."),
-      no_rule:say("The table gives no applicable price.","V ceníku není žádné platné pravidlo."),
-      ambiguous_price:say("Prices disagree. A citation ban cannot resolve this.","Ceny se liší. Zákaz citace rozpor neřeší."),
-      non_unique_rule:say("More than one rule matches. Fix the overlap.","Platí více pravidel. Nejprve vyřeš překryv."),
-      selection_unobserved:say("The billing record is missing. A price alone cannot tell us.","Chybí záznam o účtování. Cena sama o sobě nestačí.")
+      ready:say("A complete permitted proof exists. This question can be scored.",
+        "Existuje úplný přípustný důkaz. Odpověď lze hodnotit."),
+      no_permitted_citation:say("Only A covers Tuesday, but the question forbids citing it. Permit A or provide a second valid source.",
+        "V úterý platí pouze A, ale otázka ho zakazuje citovat. Povol A nebo doplň další platný zdroj."),
+      no_rule:say("No row sets the requested price. Check the plan and day or supply the missing rule.",
+        "Žádný řádek neurčuje požadovanou cenu. Zkontroluj tarif a den nebo doplň pravidlo."),
+      ambiguous_price:say("A and B both apply, but they give 10 and 11 JPY. B still applies even though it cannot be cited. Resolve the price conflict first.",
+        "Platí A i B, ale ceny jsou 10 a 11 JPY. Zákaz citovat B neruší jeho platnost. Nejdřív vyřeš rozpor cen."),
+      non_unique_rule:say("The question requires a single rule. Both A and B apply. State a priority or explicitly permit matching prices.",
+        "Otázka vyžaduje jediné pravidlo. Vyhovují A i B. Urči přednost nebo výslovně povol shodné ceny."),
+      selection_unobserved:say("A price list describes what could apply. To show which rule was actually used, supply the billing record.",
+        "Ceník ukazuje možné volby. Pro určení skutečně použitého pravidla je potřeba záznam o účtování.")
     };
-    const output=line("review");
-    output.setAttribute("role","status");
+    const panel=line("paper");
+    const selector=select("ev-check",options,design,k=>{design=k;display(k);});
+    const output=tag(line("design-output"),"ev-design-output");
+    output.setAttribute("role","status");output.setAttribute("aria-atomic","true");
+    panel.append(el("label","ev-field",say("Question check","Kontrola zadání"),selector),output);
     function display(k) {
-      const {state,known}=EvidenceData.review[k];
-      const value=known?" · "+textItem(known.value,known.unit):"";
-      output.replaceChildren(el("strong","",state==="ready"?say("Ready","Připraveno")+value:
-        say("Hold for review","Pozastavit hodnocení")+value),para(messages[state]));
+      if (k==="intent") {
+        const lesson=Tutorial.lessons.find(t=>t.choices.some(c=>c.passed&&c.reply.status==="conflict"));
+        const solution=lesson.choices.find(c=>c.passed).reply;
+        const {id:code,label}=lesson.query;
+        const rows=Tutorial.rows.filter(r=>solution.citations.includes(r.id));
+        output.replaceChildren(el("h2","",say("Does this code match the name?","Souhlasí kód s názvem?")),
+          line("request",bdi(code+" · "+label)),
+          ...rows.map(r=>line("design-row",bdi(r.id,"ltr","ev-id"),el("span","",r.label),bdi(textItem(r.value,r.unit)))),
+          line("review ev-pass",el("strong","ev-yes",say("Ready · conflict expected","Lze hodnotit · hledá se rozpor")),
+            para(say("In the classic exercise the code and name refer to different rows. Report the conflict and cite both. Matching weights do not resolve it.",
+              "V původním cvičení ukazují kód a název na různé řádky. Označ rozpor a cituj oba. Shodná hmotnost rozpor neřeší.")),
+            para(say("A question demanding a single weight for this combination would have to be fixed first.",
+              "Kdyby otázka pro tuto kombinaci vyžadovala jedinou hmotnost, bylo by nutné nejdřív opravit zadání."))));
+        return;
+      }
+      const current=k==="current";
+      const chosen=current?item:EvidenceData.trials[k];
+      const {state,known}=current?item.key:EvidenceData.review[k];
+      const ready=state==="ready";
+      const note=para(say("Separate example. Return to the reply tabs for ","Samostatná ukázka. Při hodnocení se vrátíš k úloze ")+id.toUpperCase()+".","scenario");
+      const decision=ready?say("Ready to score","Lze hodnotit"):say("Do not score","Nehodnotit odpovědi");
+      const summary=line(ready?"review ev-pass":"review ev-fail",el("strong",ready?"ev-yes":"ev-no",decision),
+        para(messages[state]));
+      if (!current&&known&&!ready)
+        summary.append(para(say("Known price · ","Známá cena · ")+textItem(known.value,known.unit)));
+      if (!ready) summary.append(para(say("This is a task design issue. No reader is graded.",
+        "Jde o problém v zadání. Hodnocení modelu se nemění.")));
+      const table=chosen.task.rows.map(row=>{
+        const [main,sub,value]=description(row);
+        const info=el("span","ev-entry",el("strong","",main),el("small","",sub));
+        if (chosen.task.exclude.includes(row.id))
+          info.append(el("span","ev-excluded",say("Do not cite","Necitovat")));
+        return line("design-row",bdi(row.id,"ltr","ev-id"),info,bdi(value,"ltr","ev-amount"));
+      });
+      output.replaceChildren(...(current?[]:[note]),el("h2","",chosen.text[code()]),summary,...table);
+      if (current&&id==="e01") output.append(para(credit,"credit"));
     }
-    const test=select("ev-check",rows,"banned",display);
-    test.setAttribute("aria-label",say("Alternative conditions","Změněné podmínky"));
-    display(test.value);
-    panel.append(para(say("Independent checks using plan P unless stated. A flawed question must not count against the reader.",
-      "Samostatná kontrola tarifu P, pokud není uvedeno jinak. Chyba v zadání se nesmí započítat jako chyba modelu.")),
-      test,output);
-    return panel;
+    display(design);
+    const about=line("paper",el("h3","",say("Before grading a reply","Než vyhodnotíš odpověď")),
+      para(say("Is there a definite answer under these rules? Can a reader cite a complete proof?",
+        "Dají se při daných pravidlech určit odpověď a úplná sada přípustných citací?")),
+      para(say("Explore separate examples here. They leave the selected exercise and drafts unchanged.",
+        "Zde můžeš projít samostatné ukázky. Vybraná úloha i rozepsané odpovědi zůstanou beze změny.")));
+    for (const [k,label] of [["conflict",say("See conflicting prices","Ukázat rozporné ceny")],
+                             ["intent",say("When conflict is correct","Kdy je rozpor správně")]]) {
+      about.append(button(label,"ev-check-"+k,()=>{
+        selector.value=k;design=k;display(k);selector.focus({preventScroll:true});
+        selector.scrollIntoView({block:"start"});
+      },"outline"));
+    }
+    return line("panes",panel,about);
   }
   function experiment() {
     const panel=line("foot");
@@ -346,6 +429,32 @@ const EvidenceLab=(()=>{
       el("details","ev-fold",el("summary","",say("Data and licence","Zdroj dat a licence")),para(credit,"credit")));
     return panel;
   }
+  const pair=EvidenceComparison({say,para,line,textItem,description,prompt:promptFor,selected,help,explanation});
+  function modePanel() {
+    const group=line("views");
+    group.setAttribute("role","group");
+    group.setAttribute("aria-label",say("What to check","Co zkontrolovat"));
+    const names=[say("One reply","Jedna odpověď"),say("Compare two","Porovnat dvě"),say("Check task","Zadání")];
+    views.forEach((v,i)=>group.append(selected(button(names[i],"ev-view-"+v,()=>{
+      if (view===v) return;
+      design="current";
+      view=v;locationFor(id);paint("ev-view-"+v,true);
+    },"ev-kind"),view===v)));
+    return group;
+  }
+  function mobilePicker() {
+    const order=sets.flat(), index=order.indexOf(id);
+    const picker=select("ev-all",order.map(k=>[k,title(k)]),id,k=>choose(k,"ev-all",true));
+    picker.setAttribute("aria-label",say("Exercise","Úloha"));
+    function step(n,label,glyph) {
+      const key=n===1?"ev-next":"ev-prev";
+      const b=button("",key,()=>choose(order[(index+n+order.length)%order.length],key,true),"outline",glyph);
+      b.setAttribute("aria-label",label);b.title=label;
+      return b;
+    }
+    return line("mobile-picker",step(-1,say("Previous exercise","Předchozí úloha"),"back"),
+      picker,step(1,say("Next exercise","Další úloha"),"arrow"));
+  }
   function screen(main) {
     const item=cases[id];
     if (!edited) edited=starting(item);
@@ -360,7 +469,7 @@ const EvidenceLab=(()=>{
     mark(language,code()==="cs"?"en":"cs");
     const h=tag(el("h1","",labels[code()]),"heading");h.tabIndex=-1;
     document.title="Veritas · "+title(id);
-    win.append(line("top",back,language),h);
+    win.append(line("top",back,language),line("heading",h,modePanel()));
     const nav=line("nav");
     const cats=[say("Prices","Ceník"),say("Districts","Okresy"),say("Calculations","Výpočty"),say("Pairs","Dvojice")];
     cats.forEach((name,i)=>nav.append(selected(button(name,"ev-cat-"+i,()=>{
@@ -368,11 +477,16 @@ const EvidenceLab=(()=>{
     },"ev-kind"),i===category)));
     const picker=select("ev-case",sets[category].map(k=>[k,title(k)]),id,k=>choose(k,"ev-case",true));
     picker.setAttribute("aria-label",say("Exercise","Úloha"));
-    win.append(line("toolbar",nav,picker));
-    const left=line("paper");
+    win.append(line("toolbar",nav,picker),mobilePicker());
+    if (view==="check") {
+      win.append(preflight(item));
+      main.append(win);
+      return;
+    }
+    const left=line(view==="compare"?"shared-task":"paper");
     left.append(line("eyebrow",bdi(id.toUpperCase()),el("span","",id==="e01"?
       say("Two published cells · 2024","Dvě publikované hodnoty · 2024"):
-      say("Constructed exercise","Připravená úloha"))),el("h2","",item.text[code()]));
+      title(id))),el("h2","",item.text[code()]));
     if (["p01","p02","p03"].includes(id)) {
       const buttons=line("switch");
       for (const [k,name] of [["p01",say("No ban","Bez zákazu")],["p02",say("Exclude B","Zakázat B")],["p03",say("Exclude A","Zakázat A")]]) {
@@ -380,16 +494,20 @@ const EvidenceLab=(()=>{
       }
       left.append(buttons);
     }
-    if (!showRaw) left.append(button("","ev-jump",()=>{
-      get("ev-result").focus({preventScroll:true});get("ev-result").scrollIntoView({block:"center"});
-    },"ev-quick"));
-    left.append(para(showRaw?say("Citations in the pasted reply are marked below.","Níže jsou označené citace z vložené odpovědi."):
-      say("Select rows to cite. The check updates immediately.","Kliknutím vyber citace. Výsledek se přepočítá hned.")));
-    const rows=line("rows",...item.task.rows.map(r=>rowButton(item,r)));
-    rows.setAttribute("role","group");rows.setAttribute("aria-label",say("Source rows","Zdrojové řádky"));
-    left.append(rows);
-    win.append(line("panes",left,tryPanel(item)));
-    if (category===0) win.append(matrix(),preflight());
+    if (view==="compare") {
+      win.append(left,pair.screen(item));
+    } else {
+      if (!showRaw) left.append(button("","ev-jump",()=>{
+        get("ev-result").focus({preventScroll:true});get("ev-result").scrollIntoView({block:"center"});
+      },"ev-quick"));
+      left.append(para(showRaw?say("Citations in the pasted reply are marked below.","Níže jsou označené citace z vložené odpovědi."):
+        say("Select rows to cite. The check updates immediately.","Kliknutím vyber citace. Výsledek se přepočítá hned.")));
+      const rows=line("rows",...item.task.rows.map(r=>rowButton(item,r)));
+      rows.setAttribute("role","group");rows.setAttribute("aria-label",say("Source rows","Zdrojové řádky"));
+      left.append(rows);
+      win.append(line("panes",left,tryPanel(item)));
+    }
+    if (category===0) win.append(matrix());
     if (id==="e01") win.append(experiment());
     win.append(para(say("22 teaching exercises · English and Czech · separate from classic benchmark scores",
       "22 výukových úloh · česky a anglicky · oddělené od původního skóre benchmarku"),"credit"));

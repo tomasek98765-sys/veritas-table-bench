@@ -1,5 +1,12 @@
 # Change log
 
+## 1.9.0
+
+- [Compare two replies](docs/evidence.md) to any of the 22 English and Czech exercises. Try a prepared pair, edit the source rows or paste two replies. Differences in the value, unit, status and evidence are separate from the verdict. Two different correct proofs can pass together.
+- Check whether a question is answerable before scoring it. The price examples distinguish missing rules, citation bans and contradictory evidence. The classic conflict exercise shows when identifying a conflict is the requested result.
+- Run `veritas-evidence compare` on two complete JSONL files. Match by ID, preserve both scores and inspect the differences. The reviewer gets English or Czech guidance for each question. Blocked inputs stop grading before reading the reply files.
+- Navigate with the keyboard or use the compact exercise picker on a phone. Private replies stay off the URL and out of the reader prompt. [Český návod](docs/evidence.cs.md) covers the same workflow. The new pairs are teaching examples. All historical studies retain their original rules.
+
 ## 1.8.0
 
 - Verify an answer against any complete, admissible group of rows. Distinguish sufficient support, exact citations and evidence for the specific answer. Existing study scores, reader assignments and published task packets retain their original semantics.

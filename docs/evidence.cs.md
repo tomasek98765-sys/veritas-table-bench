@@ -6,6 +6,18 @@
 
 Všech **22 českých a anglických úloh** slouží k procvičení a ověření hodnocení. Příklad se Sokolovem používá dva [skutečné údaje ČSÚ](../experiments/districts/CREDIT.txt). Pod ním je samostatný záznam pokusu na úplné tabulce. Tlačítkem **Vložit JSON** si zobrazíš zadání bez řešení a vyzkoušíš vlastní odpověď. Kontrola probíhá v prohlížeči. Pro vlastní tabulku s novými pravidly použij Python. Původní testy nad CSV a zveřejněné studie si zachovávají svá pravidla.
 
+## Dvě odpovědi na stejnou otázku
+
+[Otevři porovnání](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p02&view=compare#cs) nebo v libovolné úloze zvol **Porovnat dvě**. Na začátku uvidíš dvě výukové odpovědi. Nejde o výstupy skutečných modelů.
+
+1. U **P02** uvádějí obě odpovědi **10 JPY**. První cituje zakázaný řádek B. Druhá cituje A, takže projde. U B klepni na **1**, tím ho odebereš. U A klepni na **1** a první odpověď bude správně.
+2. Zvol **Bez zákazu**. U **P01** obstojí každý z obou zdrojů. U **E12** mohou být správná dokonce dvě různá čísla, pokud každé doložíš vlastní dvojicí řádků. U **P09** nerozhoduje přidaná desetinná nula ani pořadí citací.
+3. Změň hodnotu nebo jednotku v jednom ze sloupců. Rozdíly jsou označené modře a popsané nad tabulkou. Samotná odlišnost není chyba. Volba **Obnovit dvojici** vrátí obě původní ukázky. Na telefonu procházej všech 22 úloh šipkami.
+4. Po prvním klepnutí na **Vložit JSON** dostaneš kopie obou upravitelných odpovědí. Každou můžeš nahradit jedním řádkem JSON o nejvýše 16 384 jednotkách UTF-16. Tyto návrhy se dál upravují odděleně od výběru řádků. Při chybě formátu se porovnání polí zastaví. Druhá odpověď dál dostane vlastní hodnocení. V tabulce je vidět prvních 12 citací a počet zbývajících. Kontrola zahrne všechny.
+5. V režimu **Zadání** vyber **Rozdílné ceny**. Zákaz citace nevyřeší rozpor cen. Potom zvol **Když je rozpor řešením**. Původní cvičení výslovně uznává rozpor doložený oběma řádky. Tyto samostatné ukázky nemění vybranou otázku ani výsledek.
+
+Modelu zkopíruj pouze **Zadání pro AI**. Vložené odpovědi zůstanou v otevřené stránce. Po přepnutí úlohy, odchodu do jiné části aplikace nebo obnovení stránky se smažou. Adresa odkazuje na úlohu a režim, žádná odpověď v ní není. Režimy **Jedna odpověď** a **Porovnat dvě** se upravují samostatně.
+
 ## První zkouška bez připojení
 
 V úplném balíčku otevři složku **developer**. Stačí Python 3.10 nebo novější. Použij nové výstupní složky.
@@ -16,6 +28,20 @@ python -BS -m veritas.evidence score --cases ukazka/cases.jsonl --predictions uk
 ~~~
 
 Pokud jsi nainstaloval wheel, použij `python -m veritas.evidence` bez přepínače `-S` nebo příkaz `veritas-evidence`. Kontrola **22/22** používá vzorové odpovědi. Nevypovídá o výkonu žádného modelu. Pro skutečné měření dej čtečce pouze složku **reader/**. Obsahuje zadání, podmínky, tabulky a pokyny. **review/** s řešením a zdrojové soubory si nech zvlášť. Uchovej první odpovědi, verzi modelu, zadání a nastavení. Veřejné ukázky se nehodí jako dosud neviděná testovací sada.
+
+### Porovnání dvou ukázkových souborů
+
+Spusť po předchozím příkazu `demo`. Tento příklad záměrně vrátí kód **1**.
+
+~~~sh
+python -BS -m veritas.evidence compare --cases ukazka/cases.jsonl --first ukazka/review/first.jsonl --second ukazka/review/second.jsonl --out dvojice
+~~~
+
+Z 22 dvojic uspějí obě odpovědi v 5 případech, jen první ve 3, jen druhá ve 13 a ani jedna v 1 případě. Pokud za druhý soubor dosadíš **worked.jsonl** ze složky **review/** a zvolíš novou výstupní složku, dostaneš kód **0**.
+
+Odpovědi se přiřadí podle ID otázky a vyhodnotí se podle stejných pravidel. V **report.json** najdeš pod `first` a `second` samostatné souhrny. Každý řádek v **results.jsonl** obsahuje oba verdikty, výsledek dvojice, změněná pole, společné citace a ID uvedená jen na jedné straně. Přehled dokládá SHA-256 všech tří vstupních souborů. Ponech ho v soukromí, ID a navržené opravy mohou prozradit část dat.
+
+Kód **1** znamená chybu ve druhém souboru nebo vadnou odpověď se známým ID na kterékoli straně. Taková dvojice má `difference: null` a samostatné počítadlo. Kód **2** označuje problém se zadáním, souborem nebo přiřazením odpovědí. Porovnání se v tom případě nezapíše. Volba `--expect-cases-sha256` pohlídá změnu sady otázek. Shoda ID sama o sobě nedokazuje, jaká data model skutečně dostal.
 
 ## Vlastní tabulka
 
@@ -30,6 +56,8 @@ Do **odpovedi.jsonl** ulož pro každou otázku jeden řádek. Tato odpověď pr
 ~~~json
 {"id":"q1","status":"answer","value":"10","unit":"JPY","citations":["B"]}
 ~~~
+
+**Kontrola před odesláním.** Po příkazu `prepare` otevři **review/checks.jsonl**. U každé otázky je stav, počet přípustných možností a stručná rada ve zvoleném jazyce. Při závadě se složka **reader/** nevytvoří. Oprav podmínky zadání a připrav celou sadu znovu.
 
 ~~~sh
 python -BS -m veritas.evidence prepare --lang cs --cases moje.jsonl --out priprava

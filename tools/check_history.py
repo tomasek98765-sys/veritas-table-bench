@@ -38,6 +38,7 @@ MANIFESTS = {
     "1.5.0": "3b1ea76c5e6e1894b514edad3ae844f266246aaea1ae1439904f05d9e2cd5db5",
     "1.6.0": "5f335c5f6cce1ad2290d149861e4a81a44a554882fb13344c7a54cf3e4335585",
     "1.7.0": "2d60b1ac0b48b97229ebfd2072b1b8d9029ecf1db78ad3550f43cbc55b73fd26",
+    "1.8.0": "c59aae68aa0ea90877b0e413e983d84c0efd690eeb7e9e2fe794c35e891f6d33",
 }
 MARKER = b'<script type="application/json" id="data">'
 COUNTS = ((864, 2), (120, 3), (20, 3), (320, 3), (40, 3), (60, 2), (60, 2))

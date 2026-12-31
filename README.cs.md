@@ -36,10 +36,10 @@ GPT-6.3 Astra Ultra [správně označila rozpor a citovala oba řádky](examples
 <details>
 <summary>Ke stažení</summary>
 
-Veřejná verze **1.8.0** · Rozbal ZIP a otevři uvedený soubor.
+Veritas **1.9.0** · Rozbal ZIP a otevři uvedený soubor.
 
-- [Aplikace offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-Languages-1.8.0.zip) → **Veritas-Languages.html**
-- [Všech 12 sad otázek (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-1.8.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
+- [Aplikace offline (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/Veritas-Languages-1.9.0.zip) → **Veritas-Languages.html**
+- [Všech 12 sad otázek (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/Veritas-1.9.0.zip) → **index.cs.html** (CS) · **index.html** (EN)
 
 Pod názvem **Source code (zip)** nabízí GitHub zdrojové soubory. [Další soubory a kontrolní součty](docs/downloads.md#jak-ověřit-stažený-soubor)
 
@@ -61,7 +61,7 @@ V okresech **Sokolov** a **Cheb** byl k 1. lednu 2024 průměrný věk obyvatel 
 
 Veritas obě odpovědi na druhou otázku označil za chybné. Číslo v citovaném řádku sedělo, ale zadání tento okres výslovně vyloučilo.
 
-[Vyzkoušej otázku se dvěma platnými zdroji](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p01#cs). Jeden z nich zakaž a zkontroluj stejnou odpověď znovu. V [návodu](docs/evidence.cs.md) najdeš pravidla i odkaz na pokus s okresy.
+[Vyzkoušej otázku se dvěma platnými zdroji](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p01#cs). Po zákazu citace B [porovnej dvě odpovědi](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p02&view=compare#cs). Obě uvádějí 10 JPY. Obstojí jen ta, která cituje A. V [návodu](docs/evidence.cs.md) najdeš pravidla i odkaz na pokus s okresy.
 
 <details>
 <summary>Ukázat snímek s původní otázkou a oběma řádky</summary>
@@ -115,7 +115,7 @@ Ve zdrojovém repozitáři použij příkaz `python -BS -m tools.lab practice --
 
 > V [samostatném testu Qwen3-1.7B](experiments/gguf/corrections.cs.md) byla hodnota pro **B06** správná (**−0,120 m**). Kvůli uvozovce navíc nebyl JSON platný, takže Veritas citaci už nehodnotil.
 
-[Kontroly v CI a JUnit](docs/ci.cs.md) · [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/veritas_table_bench-1.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
+[Kontroly v CI a JUnit](docs/ci.cs.md) · [Pravidla hodnocení (EN)](docs/scoring.md) · [Návod k porovnání](docs/lab.cs.md) · [Připojení modelu](docs/python-reader.cs.md) · [Příprava nové studie](docs/fresh-study.cs.md) · [Odevzdání výsledků (EN)](docs/submissions.md) · [Porovnání výsledků](docs/paired-review.cs.md) · [Python wheel](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/veritas_table_bench-1.9.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/SHA256SUMS) · [Zdrojový kód START.html](START.html)
 
 </details>
 

@@ -36,10 +36,10 @@ Veritas एआई के जवाब का मिलान तालिका 
 <details>
 <summary>डाउनलोड</summary>
 
-Veritas **1.8.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
+Veritas **1.9.0** · ZIP फ़ाइल को अनज़िप करें और नीचे बताई गई फ़ाइल खोलें।
 
-- [ऑफ़लाइन ऐप (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-Languages-1.8.0.zip) → **Veritas-Languages.html**
-- [सवालों के सभी 12 सेट (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/Veritas-1.8.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
+- [ऑफ़लाइन ऐप (ZIP)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/Veritas-Languages-1.9.0.zip) → **Veritas-Languages.html**
+- [सवालों के सभी 12 सेट (ZIP, 27 MB)](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/Veritas-1.9.0.zip) → **index.html** (EN) · **index.cs.html** (CS)
 
 GitHub पर **Source code (zip)** में सोर्स कोड मिलता है। [अन्य फ़ाइलें और चेकसम (अंग्रेज़ी)](../../docs/downloads.md)
 
@@ -109,7 +109,7 @@ python -IBS Lab.py practice --out trial --lang en
 
 > [Qwen3-1.7B के एक अलग परीक्षण (अंग्रेज़ी)](../../experiments/gguf/corrections.md) में **B06** का मान **−0.120 m** सही था। एक अतिरिक्त उद्धरण चिह्न के कारण JSON अमान्य हो गया और Veritas ने स्रोत की जाँच से पहले ही मूल्यांकन रोक दिया।
 
-[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/veritas_table_bench-1.8.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.8.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
+[अंक देने की विधि](../../docs/scoring.md) · [Lab की गाइड](../../docs/lab.md) · [मॉडल जोड़ें](../../docs/python-reader.md) · [अध्ययन की योजना बनाएँ](../../docs/fresh-study.md) · [नतीजे भेजें](../../docs/submissions.md) · [अलग-अलग परीक्षणों की तुलना करें](../../docs/paired-review.md) · [Python का wheel पैकेज](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/veritas_table_bench-1.9.0-py3-none-any.whl) · [SHA-256](https://raw.githubusercontent.com/tomasek98765-sys/veritas-table-bench/refs/heads/downloads/v1.9.0/SHA256SUMS) · [START.html का सोर्स कोड](../../START.html)
 
 </details>
 

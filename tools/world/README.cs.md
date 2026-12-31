@@ -1,8 +1,8 @@
 # Veritas Table Bench ve 14 jazycích
 
-Ve Veritasu 1.8.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
+Ve Veritasu 1.9.0 si můžeš procvičit citování řádků, vytvořit otázky z vlastní tabulky a vyhodnotit odpovědi ve 14 jazycích. Historické studie, jejich jazyky, odpovědi a skóre zůstávají stejné. Nové překlady zatím neprošly nezávislou jazykovou kontrolou. Přehrát si můžeš původní česká a anglická zadání s vysvětlením ve zvoleném jazyce.
 
-V části **Cvičení** zvol **Které řádky dokazují odpověď?**. U tarifu P vyzkoušej citaci B s povolením i bez něj. Těchto 22 českých a anglických úloh má samostatná pravidla. Práci s vlastními podmínkami popisuje soubor **developer/docs/evidence.cs.md** v úplném balíčku.
+V části **Cvičení** zvol **Které řádky dokazují odpověď?**. Přepni na **Porovnat dvě** a u tarifu P zvol **Zakázat B**. Uvidíš dvě stejné ceny a dvě různá hodnocení. V části **Zadání** vyber **Rozdílné ceny** a zjisti, kdy musí hodnocení počkat. Těchto 22 českých a anglických úloh má samostatná pravidla. Práci s vlastními podmínkami popisuje soubor **developer/docs/evidence.cs.md** v úplném balíčku.
 
 ## Porovnej až pět modelů
 

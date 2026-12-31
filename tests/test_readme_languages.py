@@ -70,6 +70,7 @@ class Readmes(unittest.TestCase):
                     allowed.add(f"{DEMO}?guide=places&set={question_lang}#{code}")
                     if code in ("cs", "en"):
                         allowed.add(f"{DEMO}?evidence=p01#{code}")
+                        allowed.add(f"{DEMO}?evidence=p02&view=compare#{code}")
                         allowed.add(f"{DEMO}?guide=places&table=aurora&reader=qwen3-8b&set=cs&case=a09#{code}")
                     allowed.add(DEMO + ("meters/cs.html" if code == "cs" else "meters/"))
                     self.assertTrue(href in allowed or href.startswith(RAW), (code, href))
@@ -134,7 +135,8 @@ class Readmes(unittest.TestCase):
             self.assertIn(f"](docs/{filename})", guide)
             for text in (guide, read(ROOT / "docs" / filename)):
                 links = [u for _, u in LINK.findall(text) if "?evidence=" in u]
-                self.assertEqual(links, [f"{DEMO}?evidence=p01#{code}"], code)
+                self.assertEqual(links, [f"{DEMO}?evidence=p01#{code}",
+                                         f"{DEMO}?evidence=p02&view=compare#{code}"], code)
 
     def test_download_guide_distinguishes_the_online_and_offline_builds(self):
         downloads = read(ROOT / "docs/downloads.md")

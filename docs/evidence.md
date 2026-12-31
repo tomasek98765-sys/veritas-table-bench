@@ -6,6 +6,18 @@
 
 The **22 English and Czech exercises** are constructed checks. The Sokolov question uses two [published ages](../experiments/districts/CREDIT.txt). Its follow-up displays actual recordings on the full table separately. The app checks examples locally. Choose **Paste JSON** to copy just the question and try a reply. Only the structured Python mode below accepts new tables for these exercises. Existing CSV workspaces and frozen benchmarks retain their original rules.
 
+## Compare two replies to the same question
+
+[Open the comparison](https://tomasek98765-sys.github.io/veritas-table-bench/?evidence=p02&view=compare#en) or select **Compare two** on any exercise. The two columns start with teaching examples. They do not represent real model runs.
+
+1. In **P02**, both replies say **10 JPY**. Reply 1 cites B, which the question forbids. Reply 2 cites A and passes. Select **1** beside B to remove it, then **1** beside A to repair the first reply.
+2. Select **No ban**. In **P01** either source works. In **E12** even the two numbers can differ, provided each is paired with two rows showing its own value. In **P09** a decimal zero and a change of row order make no difference.
+3. Edit either value or unit directly. Blue marks show differences, and the text above the table names them. A difference alone is never a failure. **Reset pair** restores both examples. On narrow screens the arrows move through all 22 exercises.
+4. Choose **Paste JSON** to start with a copy of the two editable replies. Replace each with one JSON line, up to 16,384 UTF-16 code units per reply. These drafts stay separate from the row editor. Invalid input stops comparison of fields. The other reply still gets its own check. The table shows the first 12 citations per reply and the remaining count. The check uses all submitted IDs.
+5. In **Check task**, try **Conflicting prices**. Ignoring a citation does not resolve a price conflict. Then try **When conflict is the answer**. The classic exercise explicitly accepts a conflict supported by both rows. These separate examples never change the selected question or its scores.
+
+Copy only **Question for an AI** to a reader. Pasted replies stay in the page and are cleared on a change of exercise, exit to another activity or reload. The address contains the exercise and the view, without either reply. The **One reply** and **Compare two** editors are independent.
+
 ## Try it offline
 
 Use Python 3.10+ from the **developer** folder or install the supplied wheel. No model or network is needed. Use fresh folders.
@@ -16,6 +28,20 @@ python -BS -m veritas.evidence score --cases exercise/cases.jsonl --predictions 
 ~~~
 
 For an installed wheel use `python -m veritas.evidence` or `veritas-evidence`. The **22/22** check uses generated example answers. It is not a measurement of a reader. For real tests give the respondent **only reader/**. That directory contains the questions, explicit constraints, tables and instructions. Do not send **review/** or the source project. Keep the first replies and report which model, revision, inputs and settings produced them. These examples are public development material. They are unsuitable as an unseen holdout.
+
+### Compare the two example files
+
+Run after the demo command above. This example deliberately returns exit code **1**.
+
+~~~sh
+python -BS -m veritas.evidence compare --cases exercise/cases.jsonl --first exercise/review/first.jsonl --second exercise/review/second.jsonl --out paired
+~~~
+
+Of the 22 pairs, both pass in 5, only the first passes in 3, only the second passes in 13 and neither passes in 1. Replace the second file with **worked.jsonl** from **review/** and choose a new output directory to see exit code **0**.
+
+The command matches by question ID and checks both files against one set of rules. In **report.json**, `first` and `second` are the original scoring summaries. Each record in **results.jsonl** contains both verdicts, the outcome, changed fields, shared citations and IDs unique to each side. The report pins the three input files by SHA-256. Keep it private. IDs and corrections can disclose information.
+
+Exit **1** means the second file has a failed reply or either file has an invalid reply with a known ID. An invalid pair has `difference: null` and a separate count. Exit **2** means a design, file or alignment problem. No comparison is written. Use `--expect-cases-sha256` to guard against a changed question set. Matching IDs do not prove which inputs were sent to a model.
 
 ## Bring your own table
 
@@ -30,6 +56,8 @@ Save one reply per ID in **mine.jsonl**. The same record can pass a Wednesday lo
 ~~~json
 {"id":"q1","status":"answer","value":"10","unit":"JPY","citations":["B"]}
 ~~~
+
+**Check before sending.** Open **review/checks.jsonl** after `prepare`. Each question has a reason, a count of permitted alternatives and a short suggestion in the selected language. A blocked set has no **reader/** folder. Correct the source conditions and prepare the entire set again.
 
 ~~~sh
 python -BS -m veritas.evidence prepare --cases my.jsonl --out checked

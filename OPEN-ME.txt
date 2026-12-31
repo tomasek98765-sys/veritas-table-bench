@@ -1,10 +1,12 @@
 Veritas Table Bench
 ===================
 
-Veritas 1.8.0    /    Source checkout    /    Zdrojové soubory
+Veritas 1.9.0    /    Source checkout    /    Zdrojové soubory
 
-EN  Veritas-Languages.html → Which rows prove the answer? (docs/evidence.md)
-CS  Veritas-Languages.html → Které řádky dokazují odpověď? (docs/evidence.cs.md)
+EN  Veritas-Languages.html → Which rows prove the answer? → Compare two
+    Exclude B. Both replies say 10 JPY. Which one can you trust? (docs/evidence.md)
+CS  Veritas-Languages.html → Které řádky dokazují odpověď? → Porovnat dvě
+    Zakaž B. Obě odpovědi uvádějí 10 JPY. Které můžeš věřit? (docs/evidence.cs.md)
 
 14 languages  →  Veritas-Languages.html
 English · Čeština · Deutsch · Español · Français · Português · Русский

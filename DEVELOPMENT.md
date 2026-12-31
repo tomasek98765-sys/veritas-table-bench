@@ -1,5 +1,22 @@
 # Development checks
 
+## 1.9.0 · Comparing two replies
+
+Use the [English](docs/evidence.md) or [Czech](docs/evidence.cs.md) walkthrough. The 22 pairs are authored separately from the answer key. Cross-check their expected outcomes in `tests/test_evidence_compare.py`. The scorer matches question IDs, checks both sides independently and only compares validated fields. No user answer belongs in the URL or in the copied prompt.
+
+~~~sh
+python -BS -m unittest -v tests.test_evidence_compare tests.test_evidence_browser tests.test_evidence_cli tests.test_evidence_rules tests.test_evidence_properties
+python -BS -m tests.test_evidence_compare
+python -BS -m tools.world.page
+git diff --exit-code -- Veritas-Languages.html
+python -B -m tools.world.check_evidence --out runs/paired-ui
+python -B -m tools.world.check_evidence --hosted --out runs/paired-hosted
+python -BS -m tools.check_history ../downloads
+python -B -m tools.ci_suite --workers 3
+~~~
+
+Node.js runs the paired parity check. Use sandboxed Chromium with Playwright for both page variants. The development checks cover decimal precision, alternative and overlapping citations, malformed inputs, question validation, prompt separation, keyboard controls, navigation, clearing replies and the 320 px layout. Check older downloads through 1.8.0 against their original manifests. Rebuild the four files twice from a clean commit. Verify the archive and run `python -B -m tools.check_delivery ../Veritas-1.9.0` against the extracted kit. Its two menu links must reach the same P02 example in the requested language.
+
 ## 1.8.0 · Alternative evidence
 
 See the [contract](docs/evidence.md), [Czech guide](docs/evidence.cs.md) and [post-hoc follow-up](experiments/edits/README.md). The browser uses references derived from the exact same 22 structured questions as the Python command. The independent manual oracle lives in `tools/evidence_audit.py`. Do not generate the oracle from the scorer. For each new condition, add both a valid alternative and a near miss.

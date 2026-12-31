@@ -153,3 +153,35 @@ def question(case, lang):
     if case["exclude"]:
         ask += t(" Do not cite ", " Necituj ") + ", ".join(case["exclude"]) + "."
     return ask
+
+
+def example_pair(uid):
+    """Two teaching replies per exercise. These are authored examples, never model recordings."""
+    # Keep the examples independent from the computed answer key. A second answer
+    # isn't always a repair. Two different replies can both be perfectly valid.
+    samples = {
+        "p01": (("10", "JPY", "B"), ("10", "JPY", "A")),
+        "p02": (("10", "JPY", "B"), ("10", "JPY", "A")),
+        "p03": (("10", "JPY", "B"), ("10", "JPY", "A")),
+        "p04": (("10", "JPY", "B"), ("10", "JPY", "C")),
+        "p05": (("10", "JPY", "B"), ("10", "USD", "B")),
+        "p06": (("10", "JPY", "A"), ("10", "JPY", "C")),
+        "p07": (("10", "JPY", "A"), ("10", "JPY", "B")),
+        "p08": (("10", "JPY", "B"), ("10", "JPY", "A B")),
+        "p09": (("10", "JPY", "A B"), ("10.0", "JPY", "B A")),
+        "e01": (("43.2", "years", "CZ0411"), ("43.2", "years", "CZ0413")),
+        "e02": (("43.2", "years", "S1"), ("43.2", "years", "S2")),
+        "e03": (("3", "districts", "D1 D3"), ("3", "districts", "D1 D3 D5")),
+        "e04": (("43.2", "years", "Y1"), ("43.2", "years", "L1 Y1")),
+        "e05": (("Dub", "district", "D3"), ("Buk", "district", "D3")),
+        "e06": (("10", "points", "N1"), ("10", "points", "N2")),
+        "e07": (("10", "points", "N1"), ("10", "points", "N1 N2")),
+        "e08": (("10", "points", "N2"), ("11", "points", "N2")),
+        "e09": (("10", "points", "N1"), ("10", "points", "N1 N2")),
+        "e10": (("2", "legs", "R1 R4"), ("2", "legs", "R1 R2")),
+        "e11": (("19", "min", "T2"), ("24", "min", "T2")),
+        "e12": (("12", "kg", "B1 B3"), ("17", "kg", "B2 B4")),
+        "e13": (("3", "districts", "D1 D3 D5"), ("3", "districts", "D1 D2 D3 D4 D5")),
+    }
+    return tuple(dict(id=uid, status="answer", value=v, unit=u, citations=ids.split())
+                 for v, u, ids in samples[uid])

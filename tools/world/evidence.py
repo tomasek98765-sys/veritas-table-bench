@@ -5,12 +5,12 @@ import json
 
 from tools.verify_release import EDIT_PINS
 from veritas.evidence import keys
-from veritas.evidence_examples import CREDIT, examples, price, question
+from veritas.evidence_examples import CREDIT, example_pair, examples, price, question
 from veritas.protocol import digest, read_file
 from .portable import HERE, ROOT, script_data
 
 
-def review():
+def _trials():
     """Design changes are kept apart from the 22 scoreable reader exercises."""
     withdrawn = price("withdrawn", day="Tue")
     withdrawn["rows"] = withdrawn["rows"][1:]
@@ -19,7 +19,15 @@ def review():
     trials = [price("ok"), price("banned", day="Tue", exclude=["A"]), withdrawn,
               price("missing", plan="R"), conflict, price("priority", policy="unique"),
               price("trace", evidence="trace")]
-    return {k["id"]: dict(state=k["state"], known=k["known"]) for k in keys(trials)}
+    return trials
+
+
+def review():
+    return {k["id"]: dict(state=k["state"], known=k["known"]) for k in keys(_trials())}
+
+
+def _item(case):
+    return dict(task=case, text={lang: question(case, lang) for lang in ("cs", "en")})
 
 
 def data():
@@ -28,7 +36,7 @@ def data():
     for c, k in zip(exercises, keys(exercises), strict=True):
         if k["state"] != "ready":
             raise ValueError(f"{k['id']}: cannot build a blocked exercise")
-        cases[c["id"]] = dict(task=c, key=k, text={lang: question(c, lang) for lang in ("cs", "en")})
+        cases[c["id"]] = dict(**_item(c), key=k, pair=example_pair(c["id"]))
     folder = ROOT / "experiments/edits/results"
     saved = {}
     for filename, pin in EDIT_PINS.items():
@@ -44,11 +52,13 @@ def data():
     if len(records) != 4 or {(r["lang"], r["reader"]) for r in records} != {
             (lang, reader) for lang in ("cs", "en") for reader in ("window", "gru")}:
         raise ValueError("incomplete Sokolov replay")
-    return dict(cases=cases, review=review(), credit=CREDIT, probes=records, results=summary["readers"])
+    return dict(cases=cases, review=review(), trials={c["id"]: _item(c) for c in _trials()},
+                credit=CREDIT, probes=records, results=summary["readers"])
 
 
 def script(*, direct=False):
     return "\n".join(("const EvidenceData=" + script_data(data()) + ";",
                       "const EvidencePreview=" + ("true" if direct else "false") + ";",
                       read_file(HERE / "evidence_score.js").decode(),
+                      read_file(HERE / "evidence_compare.js").decode(),
                       read_file(HERE / "evidence_ui.js").decode()))

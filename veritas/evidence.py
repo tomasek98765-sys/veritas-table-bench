@@ -9,13 +9,15 @@ from pathlib import Path
 import sys
 
 from .data import parse_jsonl
-from .evidence_examples import CREDIT, examples, question
+from .evidence_examples import CREDIT, example_pair, examples, question
 from .evidence_rules import derive, require, string
 from .protocol import digest, encoded, read_file
 from .scoring import validate_prediction
 from .world.trial_cli import deliver
 
 SCHEMA = "veritas-evidence-v1"
+PAIR_SCHEMA = "veritas-evidence-comparison-v1"
+OUTCOMES = ("both_pass", "only_first", "only_second", "both_fail", "invalid")
 METRICS = ("answer_correct", "evidence_sufficient", "evidence_exact", "joint", "passed")
 MAX_CASES = 1000
 
@@ -130,15 +132,29 @@ def keys(cases):
 
 def evaluate(cases, replies):
     """Invalid identifiable replies count as failures. Ambiguous inputs stop the run."""
+    references = _ready(cases)
+    return _evaluate(references, _aligned(references, replies))
+
+
+def _ready(cases):
     references = keys(cases)
+    for k in references:
+        require(k["state"] == "ready", f"{k['id']}: cannot score {k['state']}")
+    return references
+
+
+def _aligned(references, replies):
     given = _index(replies, "predictions")
     expected = {key["id"] for key in references}
     require(expected == given.keys(), f"prediction ID mismatch, missing {sorted(expected-given.keys())[:5]}, "
             f"extra {sorted(given.keys()-expected)[:5]}")
+    return given
+
+
+def _evaluate(references, given):
     results = []
     for key in references:
         uid = key["id"]
-        require(key["state"] == "ready", f"{uid}: cannot score {key['state']}")
         try:
             result = _judge(key, given[uid])
         except ValueError as exc:
@@ -150,14 +166,91 @@ def evaluate(cases, replies):
     return dict(schema=SCHEMA, summary=totals, results=results)
 
 
+def _difference(op, first, second):
+    """Compare only validated fields using the grading semantics, including long decimals."""
+    def fields(p):
+        if p["status"] != "answer":
+            return p["status"], None, None
+        value = p["value"] if op == "argmax" else _number(p["value"])
+        return p["status"], value, p["unit"].strip()
+
+    names = ("status", "value", "unit")
+    changed = [name for name, a, b in zip(names, fields(first), fields(second), strict=True) if a != b]
+    a, b = set(first["citations"]), set(second["citations"])
+    if a != b:
+        changed.append("citations")
+    return dict(changed=changed, first_only=sorted(a - b), second_only=sorted(b - a), shared=sorted(a & b))
+
+
+def compare(cases, first, second):
+    """Grade both complete sets on one table per ID. Never align by file order."""
+    return _compare(_ready(cases), first, second)
+
+
+def _compare(references, first, second):
+    left, right = _aligned(references, first), _aligned(references, second)
+    a, b = _evaluate(references, left), _evaluate(references, right)
+    counts = dict.fromkeys(OUTCOMES, 0)
+    pairs = []
+    for x, y in zip(a["results"], b["results"], strict=True):
+        uid = x["id"]
+        if "invalid_prediction" in x["errors"] or "invalid_prediction" in y["errors"]:
+            outcome, difference = "invalid", None
+        else:
+            if x["passed"]:
+                outcome = "both_pass" if y["passed"] else "only_first"
+            else:
+                outcome = "only_second" if y["passed"] else "both_fail"
+            difference = _difference(x["op"], left[uid], right[uid])
+        counts[outcome] += 1
+        pairs.append(dict(id=uid, outcome=outcome, difference=difference, first=x, second=y))
+    return dict(schema=PAIR_SCHEMA, summary=dict(total=len(pairs), **counts),
+                first=a["summary"], second=b["summary"], results=pairs)
+
+
 def jsonl(items):
     return b"".join(encoded(item) + b"\n" for item in items)
 
 
+# Guidance belongs to the reviewer only. Keep the machine-readable reasons
+# stable while making blocked cases actionable before any answers are collected.
+GUIDANCE = {
+    "ready": ("A complete permitted proof exists.", "Existuje úplný přípustný důkaz."),
+    "no_rule": ("Check the day and plan or supply the missing pricing rule.",
+                "Zkontroluj den a tarif nebo doplň chybějící pravidlo."),
+    "no_match": ("No solution meets the conditions. Check the selection and table coverage.",
+                 "Žádné řešení nevyhovuje. Zkontroluj výběr a úplnost tabulky."),
+    "no_permitted_citation": ("Check the citation restrictions. No complete proof is permitted.",
+                              "Prověř omezení citací. Žádný úplný důkaz není přípustný."),
+    "selector_conflict": ("The code and name point to different rows. Correct the lookup or ask for conflict detection.",
+                          "Kód a název ukazují na různé řádky. Oprav výběr nebo zadej rozpoznání rozporu."),
+    "ambiguous_identity": ("Resolve the name-to-code mapping before joining.",
+                           "Před spojením tabulek vyjasni přiřazení názvu ke kódu."),
+    "non_unique_rule": ("Several rules match. Clarify the priority or the overlap policy.",
+                        "Vyhovuje několik pravidel. Upřesni jejich přednost nebo podmínky překryvu."),
+    "ambiguous_price": ("Resolve conflicting prices or units. A citation ban cannot remove a rule.",
+                        "Vyřeš rozpor cen nebo jednotek. Zákaz citace neruší platnost pravidla."),
+    "conflicting_values": ("Reconcile the conflicting values or units for this selection.",
+                           "Vyřeš rozpor v hodnotách nebo jednotkách vybraných záznamů."),
+    "selection_unobserved": ("Provide the billing record or ask which rules could apply.",
+                             "Doplň záznam o účtování nebo se zeptej, která pravidla mohla platit."),
+    "mixed_or_unexpected_units": ("Check the requested unit and every row in the group.",
+                                  "Zkontroluj požadovanou jednotku a všechny řádky skupiny."),
+    "cap_violated": ("The data exceed the stated cap. Verify the cap and the scores.",
+                     "Data přesahují zadaný strop. Ověř horní hranici a výsledky."),
+}
+
+
 def materials(cases, lang):
+    require(lang in ("cs", "en"), "use cs or en")
     reference = keys(cases)
     blocked = [k["id"] for k in reference if k["state"] != "ready"]
     parts = {"review/keys.jsonl": jsonl(reference), "cases.jsonl": jsonl(cases)}
+    parts["review/checks.jsonl"] = jsonl(
+        dict(id=k["id"], state=k["state"], alternatives=len(k["alternatives"]),
+             guidance=GUIDANCE[k["state"]][1 if lang == "cs" else 0])
+        for k in reference
+    )
     if not blocked:
         # Project only the closed table, constraints and instructions. No key or worked reply.
         requests = [dict(id=c["id"], question=question(c, lang), rows=c["rows"],
@@ -186,13 +279,18 @@ def main(argv=None):
     sub = cli.add_subparsers(dest="command", required=True)
     commands = {"demo": "write 22 practice questions, a separate key and worked answers",
                 "prepare": "validate custom questions and separate the reader packet from the key",
+                "compare": "compare two sets on the same questions (exit 1 for invalid pairs or second-set failures)",
                 "score": "check one complete reply set (exit 0 clean, 1 failures, 2 design/input error)"}
     for name, purpose in commands.items():
         p = sub.add_parser(name, help=purpose, description=purpose, allow_abbrev=False)
         if name != "demo":
             p.add_argument("--cases", type=Path, required=True, help="structured questions, one JSON object per line")
-        if name == "score":
-            p.add_argument("--predictions", type=Path, required=True)
+        if name in ("score", "compare"):
+            if name == "score":
+                p.add_argument("--predictions", type=Path, required=True)
+            else:
+                p.add_argument("--first", type=Path, required=True, help="first set of replies (JSONL)")
+                p.add_argument("--second", type=Path, required=True, help="second set of replies (JSONL)")
             p.add_argument("--expect-cases-sha256", help="pin the exact questions file")
         else:
             p.add_argument("--lang", choices=("cs", "en"), default="en")
@@ -204,27 +302,42 @@ def main(argv=None):
             source = digest(jsonl(cases))
         else:
             cases, source = _load(args.cases)
-        if args.command == "score":
+        if args.command in ("score", "compare"):
             require(args.expect_cases_sha256 is None or args.expect_cases_sha256 == source, "different questions file")
-            replies, fingerprint = _load(args.predictions)
-            report = evaluate(cases, replies)
-            report.update(cases_sha256=source, predictions_sha256=fingerprint)
+            # Refuse a broken design before even opening a predictions file.
+            reference = _ready(cases)
+            if args.command == "compare":
+                first, a = _load(args.first)
+                second, b = _load(args.second)
+                report = _compare(reference, first, second)
+                report.update(cases_sha256=source, first_sha256=a, second_sha256=b)
+                failed = report["summary"]["invalid"] or report["second"]["passed"] != len(reference)
+            else:
+                replies, fingerprint = _load(args.predictions)
+                report = _evaluate(reference, _aligned(reference, replies))
+                report.update(cases_sha256=source, predictions_sha256=fingerprint)
+                failed = report["summary"]["passed"] != len(reference)
             parts = {"report.json": encoded(report) + b"\n", "results.jsonl": jsonl(report["results"]),
-                     "keys.jsonl": jsonl(keys(cases))}
+                     "keys.jsonl": jsonl(reference)}
             deliver(args.out, parts)
             counts = report["summary"]
             print(" ".join(f"{key}={value}" for key, value in counts.items()))
-            return int(counts["passed"] != counts["total"])
+            return int(bool(failed))
 
         parts, blocked = materials(cases, args.lang)
         if args.command == "demo":
             parts["reader/CREDIT.txt"] = (CREDIT + "\n").encode()
+            pairs = [example_pair(c["id"]) for c in cases]
+            for i, name in enumerate(("first", "second")):
+                parts[f"review/{name}.jsonl"] = jsonl(pair[i] for pair in pairs)
             parts["review/worked.jsonl"] = jsonl(dict(id=k["id"], status="answer", **k["alternatives"][0])
                                                   for k in keys(cases))
         parts["inventory.json"] = encoded(dict(schema=SCHEMA, language=args.lang, total=len(cases), blocked=blocked,
                                                 input_sha256=source, cases_sha256=digest(parts["cases.jsonl"]))) + b"\n"
         deliver(args.out, parts)
         print(f"questions={len(cases)} blocked={len(blocked)} cases_sha256={digest(parts['cases.jsonl'])}")
+        if blocked:
+            print("See review/checks.jsonl for design issues. No reader packet was written.", file=sys.stderr)
         return 2 if blocked else 0
     except (ValueError, OSError) as exc:
         print(f"veritas-evidence: {exc}", file=sys.stderr)

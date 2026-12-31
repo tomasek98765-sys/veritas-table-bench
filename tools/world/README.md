@@ -1,8 +1,8 @@
 # Veritas Table Bench • multilingual workspace
 
-Veritas 1.8.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
+Veritas 1.9.0 lets you practice, build questions from a CSV and check answers in 14 languages. The browser and Python use the same request and workspace formats. The original studies retain their languages and recorded answers. The new translations await independent language review. The replay uses original English and Czech prompts and shows explanations in your interface language.
 
-In **Practice**, choose **Which rows prove the answer?** and compare the same citation with and without a ban. These 22 English and Czech exercises have a separate contract. To test custom rules, see **developer/docs/evidence.md** in the full kit.
+In **Practice**, choose **Which rows prove the answer?** and select **Compare two**. Choose **Exclude B** to see how two identical prices can receive different verdicts. In **Check task** try **Conflicting prices** to see when scoring must stop. These 22 English and Czech exercises have a separate contract. To test custom rules, see **developer/docs/evidence.md** in the full kit.
 
 ## Compare up to five models
 

@@ -176,6 +176,8 @@ class Research(unittest.TestCase):
                 self.assertEqual(nav.scripts, 0)
                 url = {a for a, _ in nav.links if a.startswith("https:")}
                 self.assertEqual(url, set(research.ORIGINALS) if name == "batch-responses" else set())
+                if name == "compatibility":
+                    self.assertIn((f"../developer/docs/evidence{suffix}.md", None), nav.links)
                 if name == "review":
                     self.assertIn(("../languages/Veritas-Languages.html" + collection_links.REVIEW_EXAMPLE + lang,
                                    None), nav.links)
