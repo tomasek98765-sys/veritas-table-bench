@@ -1,0 +1,4 @@
+id,label,value,unit,group
+R1,Counter A,120,CZK,counter
+R2,Daily total,200,CZK,summary
+R3,Counter B,80,CZK,counter

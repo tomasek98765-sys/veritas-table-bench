@@ -12,6 +12,7 @@ from experiments.bench20 import results as p
 from veritas.studio import comparison as cp
 from veritas.studio.contracts import loads, read, unseal
 from .browser import download, layout, require, visit
+from .citation_browser import run as check_citations
 
 WIDTHS = (320, 360, 390, 540, 768, 940, 960, 1024, 1152, 1280, 1440)
 
@@ -96,7 +97,8 @@ def main():
                 activate("nav-benchmark")
                 page.locator("#pilot-reminder").wait_for()
                 verify_panel(page, stats)
-        print(json.dumps(dict(browser=browser.version, sha256=sha256(html).hexdigest(),
+        supplement = check_citations(browser, html)
+        print(json.dumps(dict(browser=browser.version, sha256=sha256(html).hexdigest(), supplement=supplement,
                               capture=stats["capture_sha256"], widths=list(WIDTHS), comparisons=2,
                               distinct_replays=90, cases=30, requests=0, touch=True, keyboard=True)))
         browser.close()

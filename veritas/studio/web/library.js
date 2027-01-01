@@ -6,7 +6,9 @@ globalThis.VeritasLibrary=(()=>{
   const D=VeritasCatalog, asset=VData.collection, pin=VData.collection_sha256;
   const get=D.open(asset,pin);
   const recent=new Map();
-  let practice=initial[1]==="benchmark"&&Boolean(initial[2]);
+  let citations=initial[1]==="benchmark"&&(initial[2]==="citations"||
+    VData.citations.tasks.some(({task})=>task.id===initial[2]));
+  let practice=!citations&&initial[1]==="benchmark"&&Boolean(initial[2]);
   let domain="evidence",number=100;
   if(practice&&initial[2]!=="collection"){
     const input=initial[2];
@@ -18,11 +20,14 @@ globalThis.VeritasLibrary=(()=>{
   function tabs(){
     return el("div",{class:"practice-tabs"},
       el("div",{class:"segment",role:"group","aria-label":t("nav_benchmark")},
-        [false,true].map(v=>btn(v?"catalog-open":"catalog-pilot","seg",
-          t(v?"catalog_title":"catalog_pilot"),()=>{
-            practice=v;render(v?"catalog-open":"catalog-pilot",false);
-          },null,{"aria-pressed":String(v===practice)}))),
-      el("p",{class:"caption"},t("catalog_scale")));
+        [["pilot","catalog_pilot"],["citations","ev_tab"],["open","catalog_title"]].map(([key,label])=>{
+          const id="catalog-"+key;
+          const text=t(label).split(/([0-9]+ [0-9]{3})/).map((part,i)=>i%2?el("bdi",{dir:"ltr",class:"ev-count"},part):part);
+          return btn(id,"seg",text,()=>{
+            practice=key==="open";citations=key==="citations";render(id,false);
+          },null,{"aria-pressed":String(key===(citations?"citations":practice?"open":"pilot"))});
+        })),
+      el("p",{class:"caption"},t(citations?"ev_scope":"catalog_scale")));
   }
   function references(item) {
     return el("details",{class:"panel source-notes"},el("summary",{},t("bench_cells")),
@@ -86,6 +91,7 @@ globalThis.VeritasLibrary=(()=>{
   }
   async function view(pilot){
     const selector=tabs();
+    if(citations)return [selector,...await VeritasCitations.page()];
     if(!practice)return [selector,...await pilot()];
     if(typeof DecompressionStream!=="function")return [selector,
       el("section",{class:"panel practice-task"},el("h1",{},t("catalog_title")),el("p",{},t("catalog_support")))];

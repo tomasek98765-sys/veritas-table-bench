@@ -1,5 +1,11 @@
 # Change log
 
+## 2.0.0rc2 · Release candidate
+
+- Open **Benchmark → Citation checks** to test a two-row sum and a day pass. Change a citation or switch the date while the amount stays fixed. The [walk-through](experiments/bench20/CITATIONS.md) separates the interactive examples from nine recorded first replies.
+- Specify a [single-day exception](docs/studio-tables.md#date-exceptions-and-complete-proofs) when building a table task in Studio or from CSV. Studio shows which row was ineligible on the requested date. It does not interpret free-text footnotes.
+- Recheck the [separate development supplement](experiments/bench20/CITATION-PROTOCOL.md) offline. The original 90 replies and the 5,000-task collection are unchanged. The stable download remains 1.9.0.
+
 ## 2.0.0rc1 · Release candidate
 
 - [Open Studio offline](docs/studio.md) in 14 languages. Start with a fictional invoice. See the first unauthorized edit even if the agent later restores the correct balance. [Český průvodce](docs/studio.cs.md)

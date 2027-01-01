@@ -49,7 +49,7 @@ globalThis.VeritasSession = (() => {
       payload=await T.reader(c);
       const q=payload.query;
       policy=[strings.operations[q.op],strings.selectors[q.selector],strings.witnesses[q.proof],
-        strings.evidence,strings.table].join(" ");
+        strings.evidence,...(q.as_of?[strings.date_rule]:[]),strings.table].join(" ");
     } else {
       const {id,query}=await L.reader(c);
       payload={schema:"veritas-ledger-query-v1",id,query};

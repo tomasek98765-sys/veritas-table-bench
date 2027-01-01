@@ -1,0 +1,16 @@
+{
+  "feedback":["Feedback","Zpětná vazba"],
+  "feedback_prompt":["Pick a topic or add a note.","Vyber téma nebo napiš poznámku."],
+  "feedback_stuck":["I got stuck","Nevím, jak dál"],
+  "feedback_result":["Unexpected result","Nečekaný výsledek"],
+  "feedback_bug":["Bug","Chyba"],
+  "feedback_wording":["Unclear wording","Nejasný text"],
+  "feedback_idea":["Idea","Nápad"],
+  "feedback_note":["What happened, or what would help?","Co se stalo nebo co by ti pomohlo?"],
+  "feedback_privacy":["Leave out private data. Studio copies only the preview and sends nothing.","Vynech soukromé údaje. Studio zkopíruje jen náhled a nic neodešle."],
+  "feedback_preview":["Message preview","Náhled zprávy"],
+  "feedback_copy":["Copy message","Kopírovat zprávu"],
+  "feedback_copied":["Copied. Paste the message in the discussion to share it.","Zkopírováno. Zprávu můžeš vložit do diskuse."],
+  "feedback_manual":["The message is selected. Copy it manually.","Zpráva je označená. Zkopíruj ji ručně."],
+  "feedback_forum":["Public discussion on Hugging Face","Veřejná diskuse na Hugging Face"]
+}

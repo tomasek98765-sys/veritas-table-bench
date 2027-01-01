@@ -1,6 +1,6 @@
 # Development checks
 
-## 2.0.0rc1 · Studio
+## 2.0.0rc2 · Studio
 
 Use an unmodified source checkout. Start with the [English](docs/studio.md) or
 [Czech](docs/studio.cs.md) walk-through. The commands below rebuild keys and replay the recorded
@@ -14,6 +14,8 @@ python -BS -m tools.studio.worksheet
 python -BS -m experiments.bench20.collect audit
 python -BS -m experiments.bench20.results
 python -BS -m experiments.bench20.collection
+python -BS -m experiments.bench20.citation_cases plan
+python -BS -m experiments.bench20.citation_cases audit
 node tests/studio_collection.cjs
 python -B -m tools.ci_suite --workers 3
 ~~~
@@ -28,7 +30,8 @@ Do not modify earlier results or resubmit interrupted calls.
 For UI checks, use sandboxed Chromium and install the browser and PDF test dependencies with
 `python -m pip install playwright==1.56.0 -r requirements-pdf.txt`. The review tour reads every
 page of each printed report to check for exposed private data. The [CI file](.github/workflows/ci.yml)
-lists the individual suites. Run `python -B -m tools.studio.language_browser` without `--quick`
+lists the core suites. Run `python -B -m tools.studio.citation_browser` to check the two new
+exercises and their exports. Run `python -B -m tools.studio.language_browser` without `--quick`
 before a release. Exercise the [actual extracted downloads](docs/studio-package.md) as well as a
 source build. A browser fixture does not establish human task completion or support for opening
 an HTML file in every operating system. Keep private evaluation materials out of the checkout.

@@ -73,7 +73,8 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
       [t(q.selector==="join"?"sel_join":"col_"+q.selector)," = ",el("bdi",{},q.match)];
     return el("div",{class:"bar author-bar"},
       el("div",{class:"intro"},el("h1",{},t("query_"+q.op)),
-        el("div",{class:"criterion"},icon("funnel"),el("span",{},criteria)),
+        el("div",{class:"criterion"},icon("funnel"),el("span",{},criteria,
+          q.as_of?[" · ",ref(q.as_of)]:null)),
         el("p",{class:"task-note"},t(example?"table_example_tip":"table_custom_tip")),
         example&&!reports.length?btn("quick-example","button primary",t("answer_trap"),tryExample,"play"):null),
       el("div",{class:"actions"},
@@ -106,7 +107,8 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
         el("th",{scope:"col"},t("col_cite")))),
         el("tbody",{},rows.map(r=>{
           const active=!exercise&&(links?r.label===c.query.match:key.selected.includes(r.id));
-          const kind=active?"selected-row":"",blocked=!allowed.has(r.id);
+          const off=!links&&T.inactive(c,r);
+          const kind=active?"selected-row":"",blocked=off||!allowed.has(r.id);
           return el("tr",{class:kind+(blocked?" cannot-cite":""),"data-row":r.id},
             cols.map(k=>k==="id"?el("th",{scope:"row"},ref(r.id),
               active?el("span",{class:"sr"},t("table_selected")):null):
@@ -114,9 +116,13 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
               r[k]!==null?el("bdi",{},r[k]):[el("span",{"aria-hidden":"true",class:"muted"},"—"),
                 el("span",{class:"sr"},t("answer_missing"))],
               !links && k==="value"?el("span",{class:"folded"}," ",el("bdi",{},r.unit)):null,
+              k==="label" && r.except_on?el("small",{class:"ev-note"},
+                t("ev_except")," ",el("bdi",{dir:"ltr"},r.except_on)):null,
               !links && k==="label" && r.group!==null?
                 el("span",{class:"folded group-line"},t("col_group")," ",el("bdi",{},r.group)):null)),
-            el("td",{},exercise?el("span",{class:"eligibility "+(blocked?"no":"yes")},
+            el("td",{},off?el("span",{class:"eligibility no",title:t("date_exception")},
+              icon("bad"),el("span",{class:"sr"},t("date_exception"))):
+              exercise?el("span",{class:"eligibility "+(blocked?"no":"yes")},
               icon(blocked?"bad":"good"),el("span",{class:"sr"},t(blocked?"catalog_no":"catalog_yes"))):rowToggle(c,r.id,allowed)));
         }))));
   }
@@ -244,6 +250,11 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
           }
         },"table-selector")),
         q.selector==="all"?null:field(matchId,"table_match",match),
+        q.as_of?field("table-date","ev_date",el("input",{type:"date",id:"table-date",dir:"ltr",required:true,
+          min:"0001-01-01",max:"9999-12-31",value:q.as_of,onchange:e=>{
+            const day=e.target.value;
+            change(next=>{next.query.as_of=day;},"table-date");
+          }})):null,
         one?picker("table-proof","table_proof",[["one",t("table_one")],["all",t("table_all")]],
           q.proof,v=>change(next=>{next.query.proof=v;},"table-proof")):
           el("div",{class:"field constant"},el("span",{},t("table_proof")),el("b",{},t("table_all")))),details),
@@ -311,7 +322,7 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
       if(revision===stamp)await submit(entry,raw);
     } catch(e) {flash(t(e.message==="full"?"answer_limit":"invalid_reply"),true);}
   }
-  function verdict(reports) {
+  function verdict(reports,key) {
     const r=reports.at(-1), answer=current.records.at(-1).response.answer;
     const example=eq(current.task,sample)&&r.first?.code==="excluded_citation";
     const dimensions=[["col_value",r.value_ok],["col_unit",r.unit_ok],["source",r.citations_ok]];
@@ -322,6 +333,7 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
         el("strong",{},answer.status==="answer"?Studio.quantity(answer.value,answer.unit):t("answer_"+answer.status)),
         el("div",{class:"chips"},answer.citations.length?answer.citations.map(ref):t("table_nocite"))):null,
       first?el("p",{},first.row?[ref(first.row)," · "]:null,t(first.code)):null,
+      !exercise?Studio.proofDiff(key,answer,r):null,
       example?el("p",{class:"example-explanation"},t("explain_p1")):null,
       el("div",{class:"checks"},dimensions.map(([label,ok])=>
         el("span",{class:ok===null?"unverified":ok?"yes":"no"},
@@ -365,7 +377,7 @@ globalThis.VeritasAuthor=(function editor(exercise=null){
           eq(current.task,sample)?btn("answer-trap","button subtle",t("answer_trap"),tryExample):null,
           btn("answer-reference","button subtle",t("answer_reference"),()=>checkAnswer(T.solution(key,proof)))),
         el("p",{class:"caption"},t("answer_manual"))):hint("answer_limit","warning"),
-      reports.length?[verdict(reports),history(reports)]:null);
+      reports.length?[verdict(reports,key),history(reports)]:null);
   }
   async function page() {
     if(VeritasCSV.active())return VeritasCSV.page(useCSV,cancelCSV);

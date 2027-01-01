@@ -29,7 +29,7 @@ DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", re.
 REPO = "tomasek98765-sys/veritas-table-bench"
 DEMO = "https://tomasek98765-sys.github.io/veritas-table-bench/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/refs/heads/downloads/v{PUBLISHED}/"
-PREVIEW = f"https://github.com/{REPO}/releases/tag/v2.0.0-rc1"
+PREVIEW = f"https://github.com/{REPO}/releases/tag/v2.0.0-rc2"
 
 
 def read(path):
@@ -94,7 +94,7 @@ class Readmes(unittest.TestCase):
                         self.assertIn(unquote(url.fragment), slugs, (code, href))
             previews = [name for name, url in LINK.findall(text) if url == PREVIEW]
             if code in ("cs", "en"):
-                self.assertEqual(previews, ["Studio 2.0.0-rc1"], code)
+                self.assertEqual(previews, ["Studio 2.0.0-rc2"], code)
                 guide = "docs/studio.cs.md" if code == "cs" else "docs/studio.md"
                 self.assertIn(guide, visited, code)
             else:

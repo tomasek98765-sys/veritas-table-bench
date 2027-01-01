@@ -20,6 +20,10 @@ and [2025](https://csu.gov.cz/docs/107508/14c8ceab-3376-874e-eb28-22b7c5889655/1
 table 3, page 46, code 565091. Veritas added the local IDs and the citation rule.
 This illustration was chosen after collection. It counts once in each arm.
 
+In **Benchmark → Citation checks**, [two more synthetic challenges](CITATIONS.md) test
+a sum and a date exception. Their nine first replies are tracked separately and leave all
+counts below unchanged.
+
 ## What was measured
 
 Thirty selected development cases. One attempt per case per configuration. All 90 attempts

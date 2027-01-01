@@ -36,7 +36,14 @@ globalThis.VeritasReview=(()=>{
     const n=++serial;
     const r=await verified(data);
     if(n!==serial)return;
-    sets.set("custom",data);selectRecord("custom",r);
+    // Keep the paired-date warning for exactly reproduced exports. Matching just
+    // the case names could give an unrelated run the original pilot's provenance.
+    const name="citations_"+r.axis, original=sets.get(name);
+    if(original&&data.cases.length===original.cases.length&&VeritasFile.eq(data,original)){
+      selectRecord(name,r);
+    }else{
+      sets.set("custom",data);selectRecord("custom",r);
+    }
     await render("study",false);
   }
   async function choose(name,i,fromLibrary=false) {
@@ -54,9 +61,11 @@ globalThis.VeritasReview=(()=>{
     const cfg=data.cases[0][side][0].config;
     return cfg.model.replace(/\.gguf$/i,"");
   }
+  const isCitation=name=>name==="citations_model"||name==="citations_instruction";
+  const studyTitle=name=>isCitation(name)?t("ev_tab")+" · "+t("compare_title_"+name.slice("citations_".length)):t("compare_title_"+name);
   function bar(data,r) {
     const options=[...sets.keys()].map(k=>[k,k==="custom"?t("your_project"):k==="fixture"?
-      t("compare_example"):t("compare_title_"+k)]);
+      t("compare_example"):studyTitle(k)]);
     const pilot=["model","instruction"].includes(selected);
     return el("div",{class:"bar review-bar"},
       el("label",{class:"scenario"},el("span",{class:"overline"},t("compare_mode")),
@@ -76,23 +85,25 @@ globalThis.VeritasReview=(()=>{
           el("p",{},t("compare_instruction")),raw(cfg.instruction||t("compare_base")),
           raw(Object.fromEntries(Object.entries(cfg).filter(([k])=>k!=="instruction"))));
       })),
-      el("p",{class:"caption"},t("compare_variants")+" · "+r.repeats+". "+t("compare_how")+" "+t("compare_limit")));
+      el("p",{class:"caption"},t("compare_variants")+" · "+r.repeats+". "+t("compare_how"),
+        isCitation(selected)?null:" "+t("compare_limit")));
   }
   function metrics(data,r) {
     const origin=r.left.rows[0].origin,demo=data===VData.fixture;
-    const title=demo?t("compare_title_fixture"):t("compare_title_"+r.axis);
+    const supplement=isCitation(selected);
+    const title=demo?t("compare_title_fixture"):studyTitle(supplement?selected:r.axis);
     return el("section",{class:"panel compare-overview"},
       el("div",{class:"overview-copy"},
         el("span",{class:"overline"},t(origin)+" · "+t("replay")),
         el("h1",{id:"compare-title"},title),
-        el("p",{},t(demo?"compare_fixture":"compare_source"))),
+        el("p",{},t(demo?"compare_fixture":supplement?"ev_scope":"compare_source"))),
       !demo?el("div",{class:"score-pair"},D.sides.map(s=>{
         const side=r[s],num=side.counts.pass, range=side.wilson95_bp.map(points).join(" – ");
         return el("div",{class:"score-side"},
           el("div",{class:"score-model"},el("strong",{},letter(s)),bdi(names(data,s))),
           el("div",{class:"score-value"},el("strong",{id:"score-"+s,dir:"ltr"},num+" / "+r.total),t("pass")),
           el("progress",{max:r.total,value:num,"aria-label":t("compare_total")+" · "+letter(s)}),
-          el("p",{class:"caption"},t("compare_interval")+" · ",el("bdi",{dir:"ltr"},range)),
+          !supplement?el("p",{class:"caption"},t("compare_interval")+" · ",el("bdi",{dir:"ltr"},range)):null,
           r.repeats>1?el("p",{class:"caption"},t("compare_attempts")+" · ",el("bdi",{dir:"ltr"},side.all_attempts.counts.pass+
             " / "+side.all_attempts.total)):null);
       })):null,
@@ -133,7 +144,8 @@ globalThis.VeritasReview=(()=>{
     if(c.rules!==TABLE)return [
       t("instruction",{company:"\u2068"+q.company+"\u2069",amount:"\u2066"+q.amount+" "+q.currency+"\u2069"}),
       q.invoice?[" · ",bdi(q.invoice,"ref")]:null];
-    return [t("query_"+q.op)," · ",t((["all","join"].includes(q.selector)?"sel_":"col_")+q.selector),q.match!==null?[" = ",bdi(q.match,"ref")]:null];
+    return [t("query_"+q.op)," · ",t((["all","join"].includes(q.selector)?"sel_":"col_")+q.selector),
+      q.match!==null?[" = ",bdi(q.match,"ref")]:null,q.as_of?[" · ",bdi(q.as_of,"ref")]:null];
   }
   function evidenceRows(c,key) {
     const table=c.rules===TABLE;
@@ -147,14 +159,16 @@ globalThis.VeritasReview=(()=>{
         r.evidence.answer.citations:[]);
     });
     const rows=c.rows.map(r=>{
-      const ok=!table||allowed(r.id), part=witnesses.has(r.id);
+      const off=table&&T.inactive(c,r),ok=!table||allowed(r.id)&&!off, part=witnesses.has(r.id);
       const kind=!ok?"forbidden":part?"allowed":"irrelevant";
       const names=D.sides.filter((_,i)=>citations[i].has(r.id)).map(letter);
       const permitted=el("span",{class:"proof-state "+(!ok?"no":part?"yes":"maybe")},
-        icon(!ok?"bad":part?"good":"info"),t(!ok?"proof_banned":part?"proof_part":"proof_other"));
+        icon(!ok?"bad":part?"good":"info"),t(off?"date_exception":!ok?"proof_banned":part?"proof_part":"proof_other"));
       const td=(col,value)=>el("td",{"data-title":t(col)},value);
       return el("tr",{class:table&&names.length?kind:""},
-        el("th",{scope:"row","data-title":t(cols[0])},bdi(r.id,"ref")),td(cols[1],[bdi(table?r.label:r.company),names.length?el("small",{class:"used-by"},
+        el("th",{scope:"row","data-title":t(cols[0])},bdi(r.id,"ref")),td(cols[1],[bdi(table?r.label:r.company),
+          r.except_on?el("small",{class:"ev-note"},t("ev_except")," ",bdi(r.except_on)):null,
+          names.length?el("small",{class:"used-by"},
           t("proof_used",{who:names.join(" + ")})):null]),
         td(cols[2],bdi(table?r.value??"—":r.amount)),td(cols[3],bdi(table?r.unit:r.currency)),
         td(cols[4],bdi(table?r.group??"—":t(r.status))),table?td("col_cite",permitted):null);
@@ -186,7 +200,7 @@ globalThis.VeritasReview=(()=>{
     return el("div",{class:"check-item "+(v===null?"maybe":v?"yes":"no")},
       icon(v===null?"warning":v?"good":"bad"),t(label),el("span",{class:"sr"},t(v===null?"unknown":v?"right":"wrong")));
   }
-  function resultCard(data,side) {
+  function resultCard(data,side,key) {
     const record=data.cases[index][side][repeat],r=record.result,table=r.rules===TABLE;
     const answer=record.evidence.answer, bad=r.first||r.gaps[0];
     const valid=answer&&!r.issues.some(f=>f.code==="invalid_reply");
@@ -208,6 +222,7 @@ globalThis.VeritasReview=(()=>{
       el("div",{class:"review-reason "+r.status},icon(bad?"warning":"good"),
         bad?el("span",{},bad.row?[bdi(bad.row,"ref")," · "]:null,issue(bad.code),
           !table?" "+t("at",{n:bad.step}):null):t("pass")),
+      table&&valid?Studio.proofDiff(key,answer,r):null,
       details(t("compare_raw"),rawTurns),
       details(t("compare_all_inputs"),raw(record)));
   }
@@ -215,12 +230,15 @@ globalThis.VeritasReview=(()=>{
     const data=sets.get(selected),r=await verified(data);
     const item=data.cases[index],key=item.task.rules===TABLE?await T.derive(item.task):null;
     return [bar(data,r),el("div",{class:"comparison-work"},metrics(data,r),filters(data,r),
-      el("div",{class:"pair-grid",id:"compare-outcomes","aria-live":"polite"},D.sides.map(s=>resultCard(data,s))),
+      el("div",{class:"pair-grid",id:"compare-outcomes","aria-live":"polite"},D.sides.map(s=>resultCard(data,s,key))),
       taskPanel(item,key),details(t("compare_guide"),el("p",{},t("compare_help")),
         raw("python -m veritas.studio compare runs/a runs/b --out runs/report --private-out runs/private")),
       el("p",{class:"caption"},t("compare_evidence")))];
   }
-  function add(name,data) {check(["model","instruction"].includes(name));sets.set(name,data);}
+  function add(name,data) {
+    check((["model","instruction"].includes(name)||isCitation(name))&&!sets.has(name));
+    sets.set(name,data);
+  }
   register("compare",{icon:"compare",render:page,foot:()=>t("compare_foot")});
   return Object.freeze({add,verified,show:(name,i)=>choose(name,i,true)});
 })();

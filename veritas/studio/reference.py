@@ -19,9 +19,10 @@ def _selection(case):
     q = case["query"]
     chosen = q["selector"]
     with closing(sqlite3.connect(":memory:")) as db:
-        db.execute("CREATE TABLE facts (id TEXT PRIMARY KEY, label TEXT, grp TEXT, amount TEXT, unit TEXT)")
-        db.executemany("INSERT INTO facts VALUES(?,?,?,?,?)",
-                       [(r["id"], r["label"], r["group"], r["value"], r["unit"]) for r in case["rows"]])
+        db.execute("CREATE TABLE facts (id TEXT PRIMARY KEY, label TEXT, grp TEXT, amount TEXT, unit TEXT, off_day TEXT)")
+        db.executemany("INSERT INTO facts VALUES(?,?,?,?,?,?)",
+                       [(r["id"], r["label"], r["group"], r["value"], r["unit"], r.get("except_on"))
+                        for r in case["rows"]])
         evidence = []
         params = ()
         if chosen == "all":
@@ -40,6 +41,9 @@ def _selection(case):
         else:
             where = {"label": "label=?", "id": "id=?", "group": "grp=?"}[chosen]
             params = (q["match"],)
+        if "as_of" in q:
+            where += " AND (off_day IS NULL OR off_day <> ?)"
+            params += (q["as_of"],)
         return list(db.execute("SELECT id, amount, unit FROM facts WHERE " + where + " ORDER BY id", params)), evidence
 
 

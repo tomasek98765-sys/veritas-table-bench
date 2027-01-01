@@ -2,7 +2,7 @@
 
 [Česky](studio.cs.md) · [Browser quick start](../tools/studio/START-EN.txt)
 
-For the [2.0.0-rc1 preview](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1), use Python 3.10+ in the source checkout or the full download’s `developer` folder. These commands do not call a model, a payment service or a remote server.
+For the [2.0.0-rc2 preview](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc2), use Python 3.10+ in the source checkout or the full download’s `developer` folder. These commands do not call a model, a payment service or a remote server.
 
 ## Open the offline app
 
@@ -70,6 +70,10 @@ The test preserves the raw first reply, configuration and source checksum. A sep
 These separately authored fixtures are public development examples in this source tree. No human validation or hidden sample is implied. The example replacement is a reference script. To assess a real fix, supply your own decision function and a separately chosen task. The harness replays the old record and executes the replacement. It cannot change any model weights or certify that a future invocation of that model will pass.
 
 For a second walk-through, follow the [CSV citation exercise](studio-tables.md). The [collection](../experiments/bench20/COLLECTION.md) contains 5,000 known development tasks, including the 30 used in the [recorded pilot](../experiments/bench20/README.md).
+
+Open **Benchmark → Citation checks** to test a two-row sum and a fare with a date exception.
+Try changing only the cited rows or the date. Compare the nine [recorded replies](../experiments/bench20/CITATIONS.md)
+with the manual demonstration. These synthetic questions have a separate denominator.
 
 For an extraction check follow [one table in six formats](studio-formats.md). To compare runs and
 export scores, use [the report guide](studio-comparison.md). Keep your existing work with

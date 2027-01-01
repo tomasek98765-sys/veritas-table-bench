@@ -30,6 +30,10 @@ Try the built-in examples before using a private table.
     the larger collection. The 14 interface languages do not translate the
     original recordings. No model is downloaded or run by this page.
 
+    Under Benchmark → Citation checks, try the two-counter sum. Then keep
+    one fare row selected and change the date. The nine first replies below
+    the examples belong to a separate study with two related date questions.
+
 4   Keep control of your files
 
     Studio keeps the current workspace in this tab. Before closing or
@@ -38,6 +42,12 @@ Try the built-in examples before using a private table.
     contains the input rows. Check every file before sharing.
     The 1.x button inspects supported saved projects. Keep your original.
     The classic/index.html page opens the complete earlier 1.9.0 version.
+
+    To share feedback, choose Feedback at the bottom of the page. Pick
+    a topic or add a note. Studio adds the version, interface language
+    and current tab. Review the preview before copying. The forum is
+    public. Only paste and post what you want to share. Closing the
+    dialog discards the draft. Opening the forum requires internet access.
 
 5   Use Python or run a usability session
 

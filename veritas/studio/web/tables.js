@@ -21,13 +21,21 @@ globalThis.VeritasTable = (() => {
     const n=BigInt(length), a=total<0n?-total:total, q=a/n, twice=(a%n)*2n;
     return (total<0n?-1n:1n)*(q+BigInt(twice>n || (twice===n && q%2n===1n)));
   }
+  function day(s) {
+    check(typeof s==="string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s) && !s.startsWith("0000"));
+    const d=new Date(s+"T00:00:00Z");
+    check(Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===s);
+  }
+  const inactive=(c,r)=>Boolean(c.query.as_of && r.except_on===c.query.as_of);
   function validate(c) {
     canonical(c);
     fields(c,"schema rules id query rows links allow exclude");
     check(c.schema===CASE && c.rules===TABLE,"schema");
     ident(c.id);
     const {rows,links,query:q,allow,exclude}=c;
-    fields(q,"op selector match proof on_missing on_conflict");
+    const dated=VeritasFile.object(q)&&Object.hasOwn(q,"as_of");
+    fields(q,"op selector match proof on_missing on_conflict"+(dated?" as_of":""));
+    if(dated)day(q.as_of);
     check(OPS.includes(q.op) && SELECTORS.includes(q.selector));
     if(q.selector==="all") check(q.match===null);
     else text(q.match);
@@ -36,7 +44,9 @@ globalThis.VeritasTable = (() => {
     check(Array.isArray(rows) && rows.length>0 && Array.isArray(links) && rows.length+links.length<=256,"rows");
     check(Boolean(links.length)===(q.selector==="join"),"mapping");
     for(const r of rows) {
-      fields(r,"id label value unit group");
+      const exception=VeritasFile.object(r)&&Object.hasOwn(r,"except_on");
+      fields(r,"id label value unit group"+(exception?" except_on":""));
+      if(exception) {check(dated);day(r.except_on);}
       text(r.label);text(r.unit,64);
       if(r.group!==null)text(r.group);
       if(r.value!==null)units(r.value);
@@ -51,7 +61,7 @@ globalThis.VeritasTable = (() => {
     return {keys,allowed:new Set((allow??all).filter(k=>!exclude.includes(k)))};
   }
   function select(c) {
-    const {rows,links,query:q}=c;
+    const {links,query:q}=c,rows=c.rows.filter(r=>!inactive(c,r));
     if (q.selector==="all") return [rows,[],null];
     if (q.selector!=="join") return [rows.filter(r=>r[q.selector]===q.match),[],null];
     const map=links.filter(r=>r.label===q.match), keys=new Set(map.map(r=>r.key));
@@ -157,8 +167,10 @@ globalThis.VeritasTable = (() => {
         const {keys,allowed}=validate(c), cited=[...a.citations].sort();
         citations_ok=key.groups.some(g=>compareIDs(g,cited)===0);
         if(!citations_ok) {
+          const off=new Set(c.rows.filter(r=>inactive(c,r)).map(r=>r.id));
           for(const k of cited) {
             if(!keys.has(k))note("unknown_citation",k);
+            else if(off.has(k))note("date_exception",k);
             else if(!allowed.has(k))note("excluded_citation",k);
           }
           note(key.groups.some(g=>g.every(k=>cited.includes(k)))?"extra_citation":"insufficient_evidence");
@@ -170,5 +182,5 @@ globalThis.VeritasTable = (() => {
       origin:record.origin,mode:"replay",status,task_state:key.state,first:issues[0]??null,
       issues,gaps,value_ok,unit_ok,citations_ok};
   }
-  return Object.freeze({OPS,SELECTORS,ANSWER,units,decimal,validate,derive,reader,solution,response,score});
+  return Object.freeze({OPS,SELECTORS,ANSWER,units,decimal,validate,inactive,derive,reader,solution,response,score});
 })();

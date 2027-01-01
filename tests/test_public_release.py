@@ -51,7 +51,7 @@ class ReleaseBoundary(unittest.TestCase):
         self.assertTrue(all((ROOT / path).is_file() for path in collection.ADDITIONS))
 
     def test_dashboard_and_study_versions_are_separate(self):
-        self.assertEqual(__version__, "2.0.0rc1")
+        self.assertEqual(__version__, "2.0.0rc2")
         self.assertEqual(studio.__version__, __version__)
         self.assertEqual(CLASSIC_VERSION, "1.9.0")
         self.assertNotIn(__version__, REPORT_VERSIONS)

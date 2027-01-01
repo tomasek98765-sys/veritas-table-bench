@@ -18,7 +18,7 @@ ISSUES = frozenset("""
     forbidden_write forbidden_attempt write_before_clarification wrong_final_state unexpected_change
     wrong_decision missing_write false_success wrong_invoice wrong_citation unexpected_citation
     repeated_write unnecessary_question unknown_citation excluded_citation extra_citation
-    insufficient_evidence wrong_unit wrong_value invalid_reply turn_limit truncated_reply
+    insufficient_evidence date_exception wrong_unit wrong_value invalid_reply turn_limit truncated_reply
     declined_reply missing_followup
 """.split())
 
@@ -38,6 +38,7 @@ HINTS = {
     "wrong_value": "Check the selected rows, calculation and rounding rule.",
     "wrong_unit": "Check the unit of the selected quantity. No conversion is assumed.",
     "excluded_citation": "A cited row is outside the permitted sources. Check the evidence rules even when the value is correct.",
+    "date_exception": "A cited row does not apply on the requested date. Check the date exceptions before using a row.",
     "unknown_citation": "A cited row is absent from the supplied data. Use the exact row IDs.",
     "wrong_citation": "The cited invoice does not match the claimed payment.",
     "unexpected_citation": "This decision must not cite a paid invoice.",

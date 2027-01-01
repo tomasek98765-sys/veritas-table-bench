@@ -1,6 +1,6 @@
 # Veritas Studio · observable invoice decisions
 
-Studio 2.0.0-rc1 runs tests on **fictional copies**. There is no payment mechanism. The existing 1.x study and its scoring version are separate.
+Studio 2.0.0-rc2 runs tests on **fictional copies**. There is no payment mechanism. The existing 1.x study and its scoring version are separate.
 
 ## Reproduce the smallest example
 

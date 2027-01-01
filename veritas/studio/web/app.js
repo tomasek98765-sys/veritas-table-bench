@@ -4,7 +4,7 @@ globalThis.Studio = (() => {
   const {locale,labels,version} = VData;
   const pages = new Map(), byId = id => document.getElementById(id);
   const preferred = navigator.language.toLowerCase().split("-")[0];
-  const initial = location.hash.slice(1).split("/");
+  const initial = (location.hash.slice(1)||document.body.dataset.start||"").split("/");
   let lang = Object.hasOwn(locale,initial[0]) ? initial[0] :
     Object.hasOwn(locale,preferred) ? preferred : "en";
   let section = initial[1] || "agent", timer, serial=0;
@@ -30,6 +30,15 @@ globalThis.Studio = (() => {
   }
   function quantity(value,unit) {
     return el("bdi",{dir:"ltr"},el("bdi",{dir:"ltr"},value)," ",el("bdi",{},unit));
+  }
+  // Only a unique proof admits an unambiguous list of missing and surplus rows.
+  function proofDiff(key,answer,result) {
+    if(result.citations_ok!==false||key?.groups.length!==1)return null;
+    const need=new Set(key.groups[0]),given=new Set(answer.citations);
+    const line=(label,ids)=>ids.length?el("div",{class:"ev-diff"},t(label),
+      ids.map(id=>el("bdi",{class:"ref",dir:"ltr"},id))):null;
+    return [line("ev_missing",[...need].filter(id=>!given.has(id))),
+      line("ev_extra",[...given].filter(id=>!need.has(id)))];
   }
   function icon(id) {
     const ns="http://www.w3.org/2000/svg";
@@ -116,7 +125,9 @@ globalThis.Studio = (() => {
           render("language");
         },t("language")))));
     byId("foot").replaceChildren(el("span",{},"Veritas Studio · "+version+" · "+t("preview")),
-      el("span",{},pages.get(section).foot ? pages.get(section).foot() : t("foot")));
+      el("span",{},pages.get(section).foot ? pages.get(section).foot() : t("foot")),
+      btn("feedback-open","inline",t("feedback"),()=>VeritasFeedback.open(section),"message",
+        {"aria-haspopup":"dialog"}));
     document.title="Veritas Studio · "+t("nav_"+section);
   }
   async function render(focusId="",keepScroll=true,patch=null) {
@@ -151,6 +162,6 @@ globalThis.Studio = (() => {
     if(!pages.has(section)) section="agent";
     await render();
   }
-  return Object.freeze({byId,el,btn,badge,icon,quantity,select,menu,loadButton,flash,error,
+  return Object.freeze({byId,el,btn,badge,icon,quantity,proofDiff,select,menu,loadButton,flash,error,
     t,code,save,saveJSON,read,register,go,render,start,initial});
 })();

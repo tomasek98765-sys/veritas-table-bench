@@ -33,7 +33,7 @@ GPT-6.3 Astra Ultra [correctly flagged the conflict and cited both rows](example
 
 </details>
 
-> **Try [Studio 2.0.0-rc1](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1).** Unzip the small Studio download and open `Veritas-Studio.html`. See the [offline guide](docs/studio.md) for examples. The live demo and downloads below use stable 1.9.0.
+> **Try [Studio 2.0.0-rc2](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc2).** Unzip the small Studio download and open `Veritas-Studio.html`. See the [offline guide](docs/studio.md) for examples. The live demo and downloads below use stable 1.9.0.
 
 <details>
 <summary>Downloads</summary>

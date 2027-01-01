@@ -96,6 +96,39 @@ assert result["value_ok"] and not result["citations_ok"]
 assert result["first"]["code"] == "excluded_citation"
 ```
 
+## Date exceptions and complete proofs
+
+The [citation checks](../experiments/bench20/CITATIONS.md) can be reconstructed from two CSV files.
+Run these commands from the source root or the developer directory. Each writes to a new folder.
+
+~~~sh
+python -BS -m veritas.studio table examples/studio/counters.csv --op sum --selector group --match counter --proof all --out runs/counters
+python -BS -m veritas.studio table examples/studio/passes.csv --selector label --match "Day pass" --proof one --as-of 2026-06-01 --except-on R1=2026-06-01 --except-on R2=2026-06-02 --out runs/day-1
+python -BS -m veritas.studio table examples/studio/passes.csv --selector label --match "Day pass" --proof one --as-of 2026-06-02 --except-on R1=2026-06-01 --except-on R2=2026-06-02 --out runs/day-2
+~~~
+
+Compare the exported `reader/task.json` files with the pilot prompts. The proof groups in
+`key.json` should be `[["R1","R3"]]`, `[["R2"]]` and `[["R1"]]`, respectively.
+Only the group `counter` contributes to the sum. A citation of the printed total cannot
+stand in for the two inputs.
+
+`query.as_of` is an optional calendar date. A fact row may have one `except_on` date only
+when `as_of` is present. Use real calendar days in `YYYY-MM-DD` format. Time zones, date
+ranges, free-form footnotes and exceptions on join mappings are outside this rule. Use one
+`--except-on ID=YYYY-MM-DD` per affected data row. The importer does not infer exceptions
+from unused CSV columns. In Python the respective keyword arguments are `task(..., as_of=...)`
+and `row(..., except_on=...)`.
+
+On the excluded day the row contributes nothing to selection, missingness, conflict checks
+or arithmetic. Citing it raises `date_exception`, even alongside a complete proof. On any
+other day the usual rules apply. Static `--exclude` and `--allow` still govern citations only.
+An older evaluator that does not understand these new optional fields will reject such a case.
+Use a build with date support. Undated inputs keep their original structure and prompts.
+
+Open `case.json` in Table Studio to change the query date and run the check again. Changing
+the date invalidates previous scores. With one possible proof, the private view identifies
+missing and extra row IDs. Shared summaries omit the rows, dates and model outputs.
+
 ## Controlled variations
 
 ```sh

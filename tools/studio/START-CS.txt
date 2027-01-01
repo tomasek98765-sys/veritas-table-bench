@@ -30,6 +30,10 @@ Než načteš soukromou tabulku, vyzkoušej si vestavěné příklady.
     v Procvičování. Volba ze 14 jazyků mění rozhraní. Původní záznamy zůstávají
     ve svém jazyce. Tato stránka žádný model nestahuje ani nespouští.
 
+    V nabídce Benchmark → Testy citací zkus doložit součet obou pokladen.
+    U jízdenky nech vybraný jeden řádek a změň datum. Dole najdeš prvních
+    devět odpovědí ze samostatné zkoušky se dvěma souvisejícími daty.
+
 4   Měj své soubory pod kontrolou
 
     Studio si práci drží v otevřené kartě. Před zavřením nebo obnovením stránky
@@ -38,6 +42,12 @@ Než načteš soukromou tabulku, vyzkoušej si vestavěné příklady.
     Každý soubor před sdílením zkontroluj.
     Tlačítkem 1.x zkontroluješ podporované uložené projekty. Originál si nech.
     Celou původní verzi 1.9.0 otevřeš přes classic/index.cs.html.
+
+    Dole na stránce zvol Zpětná vazba. Vyber téma nebo napiš poznámku.
+    Studio doplní verzi, jazyk rozhraní a otevřenou záložku. Před
+    kopírováním si zprávu přečti. Diskuse je veřejná. Vlož do ní a odešli
+    jen to, co chceš sdílet. Zavřením okna se návrh smaže. K otevření
+    diskuse potřebuješ připojení k internetu.
 
 5   Zkus Python nebo zkoušku s dobrovolníky
 

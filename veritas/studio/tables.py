@@ -6,6 +6,7 @@ from the table. A blocked task is excluded from scoring, even with a malformed a
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import date
 from itertools import combinations
 import re
 
@@ -43,18 +44,38 @@ def rounded(value, n):
     return -q if value<0 else q
 
 
-def row(key, label, value, unit, group=None):
-    return dict(id=key, label=label, value=value, unit=unit, group=group)
+def row(key, label, value, unit, group=None, *, except_on=None):
+    item = dict(id=key, label=label, value=value, unit=unit, group=group)
+    if except_on is not None:
+        item["except_on"] = except_on
+    return item
 
 
 def task(rows, *, name="task", op="lookup", selector="all", match=None, proof="all",
-         on_missing="block", on_conflict="block", allow=None, exclude=(), links=()):
+         on_missing="block", on_conflict="block", allow=None, exclude=(), links=(), as_of=None):
     case = dict(schema=CASE, rules=TABLE, id=name, rows=deepcopy(list(rows)), links=deepcopy(list(links)),
                 query=dict(op=op, selector=selector, match=match, proof=proof,
                            on_missing=on_missing, on_conflict=on_conflict),
                 allow=None if allow is None else list(allow), exclude=list(exclude))
+    if as_of is not None:
+        case["query"]["as_of"] = as_of
     validate(case)
     return case
+
+
+def _day(value):
+    check(type(value) is str and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value),
+          "expected a calendar day in YYYY-MM-DD format")
+    try:
+        date.fromisoformat(value)
+    except ValueError as exc:
+        raise Invalid("invalid calendar day") from exc
+
+
+def _inactive(case):
+    """A date exception removes a fact before calculation. Citation bans do not."""
+    day = case["query"].get("as_of")
+    return {r["id"] for r in case["rows"] if day and r.get("except_on") == day}
 
 
 def validate(case):
@@ -63,7 +84,10 @@ def validate(case):
     check(case["schema"]==CASE and case["rules"]==TABLE,"unsupported table task")
     ident(case["id"])
     q, rows, links = case["query"],case["rows"],case["links"]
-    fields(q,"op selector match proof on_missing on_conflict")
+    dated = type(q) is dict and "as_of" in q
+    fields(q,"op selector match proof on_missing on_conflict" + (" as_of" if dated else ""))
+    if dated:
+        _day(q["as_of"])
     check(q["op"] in OPS and q["selector"] in SELECTORS, "unsupported table operation")
     if q["selector"]=="all":
         check(q["match"] is None, "all has no selection value")
@@ -78,7 +102,11 @@ def validate(case):
           "expected 1–256 rows in total")
     check(bool(links)==(q["selector"]=="join"),"use a mapping table exactly for a join")
     for item in rows:
-        fields(item,"id label value unit group")
+        footnote = type(item) is dict and "except_on" in item
+        fields(item,"id label value unit group" + (" except_on" if footnote else ""))
+        if footnote:
+            check(dated, "a row exception requires an as_of date")
+            _day(item["except_on"])
         text(item["label"],"label")
         text(item["unit"],"unit",64)
         if item["group"] is not None:
@@ -99,6 +127,9 @@ def validate(case):
 
 def _select(case):
     q,rows=case["query"],case["rows"]
+    inactive = _inactive(case)
+    if inactive:
+        rows = [r for r in rows if r["id"] not in inactive]
     selector,match=q["selector"],q["match"]
     if selector=="all":
         return rows, [], None
@@ -253,9 +284,12 @@ def score(case, record):
             cited=sorted(answer["citations"])
             citations_ok=cited in key["groups"]
             if not citations_ok:
+                inactive = _inactive(case)
                 for k in cited:
                     if k not in keys:
                         note("unknown_citation",k)
+                    elif k in inactive:
+                        note("date_exception",k)
                     elif k not in allowed:
                         note("excluded_citation",k)
                 note("extra_citation" if any(set(g)<=set(cited) for g in key["groups"]) else "insufficient_evidence")

@@ -31,6 +31,9 @@ def register(sub):
     cmd.add_argument("--op", choices=tables.OPS, default="lookup")
     cmd.add_argument("--selector", choices=tables.SELECTORS, default="all")
     cmd.add_argument("--match", help="exact selection text, omit for all")
+    cmd.add_argument("--as-of", help="date of the question, YYYY-MM-DD")
+    cmd.add_argument("--except-on", action="append", metavar="ID=YYYY-MM-DD",
+                     help="ignore a data row on this date, once per row, requires --as-of")
     cmd.add_argument("--proof", choices=("one", "all"), default="all")
     for flag in ("missing", "conflict"):
         cmd.add_argument("--on-" + flag, choices=("block", "report"), default="block")
@@ -73,13 +76,19 @@ def author(args):
         check(not args.unit_column, "choose either a unit column or a fixed unit")
         mapping["unit"] = None
     rows = project(sheet, mapping, fixed_unit=args.constant, comma=args.comma)
+    by_id = {r["id"]: r for r in rows}
+    for spec in args.except_on or ():
+        key, sep, day = spec.partition("=")
+        check(sep and key in by_id and "except_on" not in by_id[key],
+              "expected one ID=YYYY-MM-DD exception per existing data row")
+        by_id[key]["except_on"] = day
     links = []
     if args.links:
         link_sheet = parse_csv(data(args.links))
         links = project(link_sheet, {"id": "id", "label": "label", "key": "key"}, links=True)
     return tables.task(rows, op=args.op, selector=args.selector, match=args.match, proof=args.proof,
                        on_missing=args.on_missing, on_conflict=args.on_conflict, allow=args.allow,
-                       exclude=args.exclude or [], links=links)
+                       exclude=args.exclude or [], links=links, as_of=args.as_of)
 
 
 def separate(case):

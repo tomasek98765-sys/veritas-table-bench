@@ -2,7 +2,7 @@
 
 [English](studio.md) · [První kroky v prohlížeči](../tools/studio/START-CS.txt)
 
-[Zkušební verze 2.0.0-rc1](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc1) umožňuje převést chybu v odpovědi nebo v postupu agenta na opakovatelný test.
+[Zkušební verze 2.0.0-rc2](https://github.com/tomasek98765-sys/veritas-table-bench/releases/tag/v2.0.0-rc2) umožňuje převést chybu v odpovědi nebo v postupu agenta na opakovatelný test.
 Pro následující příklady stačí Python 3.10 nebo novější se SQLite. V úplném ZIPu nejdřív přejdi
 do složky `developer`. Příkazy počítají s novými výstupními složkami. Žádný z nich nevyžaduje
 účet ani přístup k internetu. Na Windows můžeš místo `python` použít `py -3`.
@@ -63,6 +63,18 @@ Pevně zadaná odpověď `490 CZK / P2` na dalším vstupu selže. Tentokrát jd
 28,25 kg a důkazy ze dvou tabulek. Úspěch dodané vzorové funkce dokládá použitelnost
 testu. Případnou opravu skutečného modelu musí potvrdit nové měření. Úlohy přiložené
 k testu už jsou známé. Vlastní kontrolní případ si vyber před laděním a uchovej ho odděleně.
+
+## Testy citací
+
+V nabídce **Benchmark → Testy citací** vyber obě pokladny, které dokládají součet 200 Kč.
+Pak v části **Výjimka podle data** nech vybraný stejný řádek a přepni den. Cena jízdenky
+zůstane 90 Kč, ale změní se platný zdroj. Pod ukázkou můžeš rozbalit původní odpovědi.
+U [devíti nových pokusů](../experiments/bench20/CITATIONS.md#dva-testy-citací) uvádíme
+výsledky samostatně. Dvě otázky s různým datem sdílejí stejné řádky.
+
+V nabídce **Export** ulož zadání a otevři soubor `case.json` v části **Vlastní tabulka**.
+U jízdenky můžeš upravit datum dotazu. Po změně data ověř odpověď znovu. Výjimka vyřadí
+daný řádek z výpočtu i z citací. Platí jen pro jedno uvedené datum.
 
 ## Vlastní tabulka
 

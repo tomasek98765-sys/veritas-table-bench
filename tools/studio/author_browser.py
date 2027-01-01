@@ -9,12 +9,14 @@ from playwright.sync_api import expect, sync_playwright
 
 from .fixture import build, launch
 
+from veritas.studio import __version__
 from veritas.studio.contracts import canonical, loads, seal, unseal
 from veritas.studio.projects import MAPPED_PROJECT, restore
 from veritas.studio.reference import verified
 from veritas.studio.reports import share
 from veritas.studio.table_variants import RECIPES, validate_variant
 from veritas.studio.tables import reader, row, task as new_task
+from veritas.studio.webpage import labels
 
 from .browser import download, layout, require, visit
 
@@ -281,9 +283,64 @@ def mapping_policy(page, mode):
     layout(page, "empty group filter")
 
 
+def feedback_draft(page, language):
+    """Keep clipboard tests inside this disposable tab, including permission refusal."""
+    words = labels()[language]
+    context = f'Veritas Studio {__version__} · {language} · {words["nav_studio"]}'
+    page.evaluate("""() => {
+        window.copies = [];
+        Object.defineProperty(navigator, "clipboard", {value: {
+            writeText: async text => { window.copies.push(text); }
+        }});
+    }""")
+    page.locator("#answer-trap").click()
+    page.locator("#table-verdict.fail").wait_for()
+    page.locator("#use-json").click()
+    page.locator("#answer-json").fill("PRIVATE_MODEL_OUTPUT")
+    trigger = page.locator("#feedback-open")
+    trigger.press("Enter")
+    draft = page.locator("#feedback-preview")
+    copy = page.locator("#feedback-copy")
+    note = page.locator("#feedback-note")
+    status = page.locator("#feedback-status")
+    require(draft.input_value() == context and not draft.is_editable() and copy.is_disabled(), "initial draft")
+    page.locator("#feedback-idea").click()
+    page.locator("#feedback-bug").click()
+    require(page.locator("#feedback [aria-pressed=true]").count() == 1, "two topics selected")
+    text = "Příliš malé <b>písmo</b>\n東京"
+    note.fill("  " + text + "  ")
+    expected = context + "\n" + words["feedback_bug"] + "\n" + text
+    require(draft.input_value() == expected and not page.evaluate("window.copies"), "unexpected content or copy")
+    forum = page.locator("#feedback a")
+    url = "https://discuss.huggingface.co/t/right-number-wrong-row-would-your-table-qa-metric-catch-it/194910"
+    require(forum.get_attribute("href") == url and forum.get_attribute("target") == "_blank"
+            and forum.get_attribute("rel") == "noopener noreferrer", "disclosure in forum link")
+    copy.click()
+    expect(status).to_have_text(words["feedback_copied"])
+    require(page.evaluate("window.copies") == [expected], "clipboard differs from preview")
+    page.locator("#feedback-bug").click()
+    require(draft.input_value() == context + "\n" + text and not status.inner_text(), "stale copy")
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new DOMException('Denied') } }")
+    copy.click()
+    expect(status).to_have_text(words["feedback_manual"])
+    require(draft.evaluate("""el => el === document.activeElement && el.selectionStart === 0 &&
+            el.selectionEnd === el.value.length"""), "manual copy selection")
+    page.keyboard.press("Escape")
+    page.locator("#feedback").wait_for(state="detached")
+    expect(trigger).to_be_focused()
+    trigger.click()
+    require(not note.input_value() and draft.input_value() == context, "draft survived close")
+    page.locator("#feedback-close").click()
+    require(page.locator("#answer-json").input_value() == "PRIVATE_MODEL_OUTPUT" and
+            page.locator("#table-verdict.fail").is_visible(), "work changed")
+    require(page.evaluate("()=>!localStorage.length && !sessionStorage.length"), "unexpected storage")
+
+
 def test(browser, html):
     proofs = []
     for width, language in ((1280, "cs"), (360, "en")):
+        with visit(browser, html, language + "/studio", width=width, height=610) as page:
+            feedback_draft(page, language)
         with visit(browser, html, language + "/studio", width=width) as page:
             mapping_policy(page, "allow" if width < 600 else "exclude")
         with visit(browser, html, language + "/studio", width=width) as page:

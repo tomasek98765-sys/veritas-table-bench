@@ -17,9 +17,10 @@ CORE_LANGUAGES = ("en", "cs")
 LOCALES = {"en":"English", "cs":"Čeština", "de":"Deutsch", "es":"Español", "fr":"Français",
            "pt":"Português", "ru":"Русский", "zh":"中文", "ja":"日本語", "hi":"हिन्दी",
            "bn":"বাংলা", "id":"Bahasa Indonesia", "ar":"العربية", "ur":"اردو"}
-SCRIPTS = ("classic", "contracts", "ledger", "simulator", "tables", "sources", "variants", "project", "sessions", "comparison", "app", "share", "csv", "agent", "author", "review", "catalog", "library", "benchmark", "legacy")
-WORDS = ("agent", "issues", "studio", "compare", "benchmark", "library", "legacy")
+SCRIPTS = ("classic", "contracts", "ledger", "simulator", "tables", "sources", "variants", "project", "sessions", "comparison", "app", "feedback", "share", "csv", "agent", "author", "review", "catalog", "library", "benchmark", "citations", "legacy")
+WORDS = ("agent", "issues", "studio", "compare", "benchmark", "library", "legacy", "feedback", "citations")
 PILOT_SHA256 = "dbae5ccbfc6961c9d88dbde1c43cb4a58a6c76ebed7a3ca97d1cc6a4d79a8be0"
+CITATION_SHA256 = "068881a8d7d478fb34e3e71142fddb70d9a62ae9c3dad53ec918a489556af2ba"
 
 
 _SLOT = re.compile(r"\{[a-z][a-z0-9_]*\}")
@@ -70,7 +71,8 @@ def protocol():
         return sessions._rule_parts(dict(op=op, selector=selector, proof=proof))
 
     return dict(schema=sessions.PROTOCOL, common=sessions.COMMON, invoice=sessions.INVOICE_SHAPE,
-                table=sessions.TABLE_SHAPE, operations={k: parts(op=k)[0] for k in tables.OPS},
+                table=sessions.TABLE_SHAPE, date_rule=sessions.DATE_RULE,
+                operations={k: parts(op=k)[0] for k in tables.OPS},
                 selectors={k: parts(selector=k)[1] for k in tables.SELECTORS},
                 witnesses={k: parts(proof=k)[2] for k in ("one", "all")}, evidence=parts()[3])
 
@@ -98,7 +100,10 @@ def content():
         examples[name]=dict(task=case,trace=trace)
     pilot = read(WEB / "pilot.json", "veritas-pilot-captures-v1")
     check(digest(pilot) == PILOT_SHA256, "development pilot changed")
+    citations = read(WEB / "citation-pilot.json", "veritas-citation-supplement-v1")
+    check(digest(citations) == CITATION_SHA256, "citation recordings changed")
     return dict(collection=catalog.package(), collection_sha256=catalog.COLLECTION,
+                citations=citations, citations_sha256=CITATION_SHA256,
                 preview=sessions.settings("fixture", "preview", "offline"),
                 pilot=pilot, pilot_sha256=PILOT_SHA256, locale=LOCALES, labels=labels(), examples=examples, protocol=protocol(),
                 fixture=fixture(), version=__version__)
@@ -126,16 +131,21 @@ def document(script, css):
             .replace("@CSS@",css).replace("@JS@",script)).encode()
 
 
-def build():
+def build(*, citation_preview=False):
     script, css = assets()
-    return document(script + "\nStudio.start();", css)
+    html = document(script + "\nStudio.start();", css)
+    if citation_preview:
+        check(html.count(b"<body>") == 1, "missing preview entry point")
+        html = html.replace(b"<body>", b'<body data-start="/benchmark/citations">')
+    return html
 
 
 def main(argv=None):
     cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--citations", action="store_true", help="Open the citation checks by default")
     cli.add_argument("output",type=Path)
     args=cli.parse_args(argv)
-    html=build()
+    html=build(citation_preview=args.citations)
     with args.output.open("xb") as stream:
         stream.write(html)
     print("Veritas Studio",__version__,len(html),sha256(html).hexdigest())
